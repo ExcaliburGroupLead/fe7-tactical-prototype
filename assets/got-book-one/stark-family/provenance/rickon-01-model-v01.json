@@ -1,0 +1,14 @@
+{
+  "name": "rickon-01-model-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-a9929ecf-7c38-4b02-9e71-06f8fef6ec4b.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/rickon-01-model-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/rickon-01-model-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "sha256": "36d2db7afcd7fe108d8ccb79b8c7bcfde9207816b99898346f646b8a835b5455",
+  "prompt_sha256": "57d8d08fff9580bdc494174516165b321ea1fa25a173e250ca9ed4fbd3681996",
+  "reference_sha256": {},
+  "image_mutation": "None; byte-for-byte copy from built-in tool output"
+}

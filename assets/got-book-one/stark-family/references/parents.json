@@ -1,0 +1,28 @@
+{
+  "status": "approval_pending",
+  "evidence_policy": "Book appearance anchors; original faces, outfits, construction and props proposed. Stable appearance descriptions may also be summarized in later-book character references.",
+  "parents": [
+    {
+      "id": "eddard",
+      "name": "Eddard Stark",
+      "age": "~35",
+      "version": "v02",
+      "anchors": "Long solemn face, grey eyes, brown hair and a trimmed beard with some grey. A mature northern lord, about 35 in Book I. Ice is a broad two-handed Valyrian-steel greatsword.",
+      "proposal": "Slate-blue wool, charcoal travel cloak, restrained fur, weathered leather and a small direwolf clasp. The sword uses a plain metal pommel; the exact hilt is a design choice.",
+      "timeline": "Early Book I, before later injuries. Three outfit studies do not select a playable battle.",
+      "review": "Keep the family resemblance with Arya and Jon. Ice must remain a broad greatsword; its pommel is plain, not a wolf head.",
+      "source": "https://awoiaf.westeros.org/index.php/Eddard_Stark"
+    },
+    {
+      "id": "catelyn",
+      "name": "Catelyn Stark",
+      "age": "~33",
+      "version": "v01",
+      "anchors": "Born Tully; fair skin, thick auburn hair, blue eyes and high cheekbones. A mature adult and mother, approximately 33 in Book I.",
+      "proposal": "Blue-grey gowns with muted red trim, a practical travel cloak, half-up braids, correspondence and small household accessories. The clasp, seal and exact costume construction are proposals.",
+      "timeline": "Early Book I, living and uninjured. No later transformations or costume spoilers.",
+      "review": "Her Tully coloring should connect with Sansa while her face, stature and bearing read as an adult mother.",
+      "source": "https://awoiaf.westeros.org/index.php/Catelyn_Stark"
+    }
+  ]
+}

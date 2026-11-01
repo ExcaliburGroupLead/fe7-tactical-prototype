@@ -1,0 +1,9 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/eddard-02-details-v02-effective.txt",
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-7833d48a-8e00-44e9-8094-385dac314315.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png",
+  "date": "2026-11-01",
+  "approval": "pending",
+  "reference_images": []
+}

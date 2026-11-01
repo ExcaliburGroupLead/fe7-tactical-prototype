@@ -1,0 +1,91 @@
+{
+  "generator": "Codex built-in image_gen",
+  "reference_images_used": false,
+  "approval": "pending",
+  "attempts": [
+    {
+      "region": "north",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "save_note": "Initial local path parser included explanatory directory text. Corrected regex recovered the original PNG without a new generation."
+    },
+    {
+      "region": "vale",
+      "attempt": 1,
+      "result": "failed_network_send",
+      "output_saved": false
+    },
+    {
+      "region": "riverlands",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "save_note": "Recovered original generated output after correcting path parser."
+    },
+    {
+      "region": "north",
+      "attempt": 2,
+      "result": "failed_network_send",
+      "output_saved": false,
+      "note": "Launched before original success was recognized; original v01 retained."
+    },
+    {
+      "region": "westerlands",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "save_note": "Recovered original generated output after correcting path parser."
+    },
+    {
+      "region": "reach",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "save_note": "Recovered original generated output after correcting path parser."
+    },
+    {
+      "region": "vale",
+      "attempt": 2,
+      "result": "generated_and_saved_v01",
+      "output_saved": true
+    },
+    {
+      "region": "stormlands",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "output_saved": true
+    },
+    {
+      "region": "dorne",
+      "attempt": 1,
+      "result": "failed_network_send",
+      "output_saved": false
+    },
+    {
+      "region": "crownlands",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "output_saved": true
+    },
+    {
+      "region": "iron-islands",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "output_saved": true
+    },
+    {
+      "region": "free-folk",
+      "attempt": 1,
+      "result": "generated_and_saved_v01",
+      "output_saved": true
+    },
+    {
+      "region": "dorne",
+      "attempt": 2,
+      "result": "generated_and_saved_v01",
+      "output_saved": true
+    }
+  ],
+  "status": "complete_for_review",
+  "successful_unique_boards": 10,
+  "total_attempts": 13,
+  "failed_network_attempts": 3,
+  "qa_report": "assets/got-book-one/world-design/provenance/soldier-qa-v01.json"
+}

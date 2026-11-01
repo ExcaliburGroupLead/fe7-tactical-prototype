@@ -1,0 +1,44 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/prompts/shireen-01-model-v01.txt",
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-51936575-d02c-4287-875e-70e05b20a123.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/sheets/shireen-01-model-v01.png",
+  "date": "2026-11-01",
+  "approval": "pending",
+  "reference_images": [],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Shireen_Baratheon#Appearance_and_Character",
+      "citations": [
+        "AGOT appendix House Baratheon: nine-year-old daughter",
+        "ACOK Prologue: stable jaw, ears and healed infancy greyscale",
+        "Shireen wiki combined sentence cites ACOK Prologue and ASOS54 Davos V for blue eyes/jaw/ears; eye-first occurrence not isolated"
+      ]
+    }
+  ],
+  "canonicalAnchors": [
+    "Nine in AGOT appendix",
+    "Large ears, projecting square jaw, healed greyscale on anatomical left cheek and neck",
+    "Blue eyes from later description; individual hair color unverified"
+  ],
+  "timelineBoundary": "AGOT age/identity; later prose describes stable appearance acquired in infancy. Dark brown hair and prop choices are art proposals; no later story content.",
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Natural child appearance, age9 label, blue eyes, prominent ears and healed scar texture are present.",
+      "Greyscale remains on anatomical left cheek and neck, viewer-right in frontal portraits; no side reversal found.",
+      "Dark brown hair, hairstyle, costume colors and props are proposed art direction.",
+      "The broad/projecting jaw cue is softened by the youthful rendering rather than strongly emphasized.",
+      "Four complete views, including labeled left profile, portrait, hair views, material strip, palette and silhouette present.",
+      "Model uses side braids gathered behind head; details sheet uses a more visible hanging side braid."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  },
+  "fileVerification": {
+    "width": 1448,
+    "height": 1086,
+    "bytes": 2714044,
+    "sha256": "5380e92fc2fda01769c49220e133be2a9c83ec055018bb6fafb7b0602929714b"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "got-world-threat-art-briefs.v1",
+  "researched_on": "2026-11-01",
+  "status": "proposal_awaiting_user_visual_approval",
+  "baseline": "Book 1 visual threat concepts; no selected battles or mechanics.",
+  "global_rules": [
+    "The Others/white walkers and wights are distinct categories.",
+    "No television Night King, spiked crown, invented canonical leader, army ranks or commander hierarchy.",
+    "The legendary book Night’s King is a separate figure, not a verified present-day Other leader.",
+    "No borrowed adaptation or fan-art silhouette; interpret the book evidence with original faces and construction.",
+    "Keep the boards non-graphic: intact clothed figures, frost, worn fabric and restrained discoloration.",
+    "All exact measurements, palette values, armor segmentation, facial identity and animation poses are proposals."
+  ],
+  "threats": [
+    {
+      "id": "others",
+      "name": "The Others · White Walkers",
+      "ontology": "Inhuman beings distinct from resurrected human corpses. Do not make them decayed human wights.",
+      "direct_book_one_anchors": [
+        {
+          "anchor": "Tall, gaunt humanoid body and very pale skin; cold blue eyes.",
+          "evidence": "AGOT Prologue, as cited in the reviewed Others page."
+        },
+        {
+          "anchor": "Delicate reflective armor shifts its appearance with movement and surroundings.",
+          "evidence": "AGOT Prologue."
+        },
+        {
+          "anchor": "Narrow pale translucent-looking sword with a faint blue light.",
+          "evidence": "AGOT Prologue."
+        },
+        {
+          "anchor": "A severe cold atmosphere accompanies their appearance.",
+          "evidence": "AGOT Prologue; cause is not established by the depiction."
+        }
+      ],
+      "broader_author_context": [
+        {
+          "anchor": "Elegant, uncanny and beautiful rather than rotting; Martin described a different form of life.",
+          "evidence": "Attributed Martin/Patterson development discussion cited by AWOIAF to the AGOT graphic-novel material; not an independently retrieved primary interview."
+        },
+        {
+          "anchor": "The sword material is extraordinary ice rather than ordinary frozen water.",
+          "evidence": "AWOIAF cites Robert Shaw’s 2003 Interview with the Dragon. Direct primary archive not retrieved; use as attributed supporting context, not a new Book 1 quotation."
+        }
+      ],
+      "model_proposal": {
+        "body": "Tall and narrow, restrained elongated proportions, quiet precise posture, smooth pale face with uncanny symmetrical structure; avoid exaggerated monster muscles.",
+        "armor": "Thin overlapping reflective surfaces with subtle environmental color shifts; show the same armor in three light conditions. Exact seams and underlying material are unestablished design choices.",
+        "palette": [
+          "milk white",
+          "pale silver",
+          "near-black reflected forest tones",
+          "icy blue eyes",
+          "very faint blue sword glow"
+        ],
+        "weapon": "A single thin crystal-like straight sword. Do not import television throwing ice spears.",
+        "identity_consistency": "One unnamed specimen across the two sheets; any alternative silhouette is labeled an art exploration, not a rank or sex taxonomy."
+      },
+      "pages": [
+        {
+          "id": "others-01-model",
+          "content": [
+            "Front, three-quarter, side and back of the same unnamed Other",
+            "Large head and blue-eye study",
+            "Armor reflection comparison in white snow, black forest and grey shadow",
+            "Proposed palette and adult human scale comparison"
+          ]
+        },
+        {
+          "id": "others-02-details",
+          "content": [
+            "Reflective armor overlap and edge studies",
+            "Thin sword full profile, grip and translucence detail",
+            "Three poised gestures: still watchfulness, measured step, restrained sword guard",
+            "Clear small comparison showing elegant Other versus clothed human wight; no action violence"
+          ]
+        }
+      ],
+      "exclude": [
+        "TV Night King face or crown",
+        "rot, exposed bone or corpse wounds",
+        "spiked black plate as default",
+        "inferred official ranks or named leader",
+        "later-book origin explanation",
+        "unverified combat weaknesses or gameplay rules"
+      ]
+    },
+    {
+      "id": "wights",
+      "name": "Wights · Reanimated Dead",
+      "ontology": "Resurrected dead people or creatures; these boards focus on clothed adult human wights.",
+      "direct_book_one_anchors": [
+        {
+          "anchor": "Former humans rise again with bright blue eyes; familiar clothing and body shape can remain recognizable.",
+          "evidence": "AGOT Prologue and Jon VII/AGOT 52, cited by reviewed Wights page."
+        },
+        {
+          "anchor": "Black cold hands are described in Osha’s explanation.",
+          "evidence": "AGOT Bran VI/AGOT 53 quote citation on Wights page."
+        },
+        {
+          "anchor": "A body can initially appear still before moving.",
+          "evidence": "AGOT 52 cited in Wights page."
+        }
+      ],
+      "later_stable_context": [
+        {
+          "anchor": "Preservation varies; extremities may be dark and swollen.",
+          "evidence": "AWOIAF points to later ASOS and ADWD appearance descriptions. Use restrained discoloration, not graphic decay."
+        },
+        {
+          "anchor": "Movement can be awkward and less graceful than the Others.",
+          "evidence": "ASOS Samwell I/18 comparison, not a coded speed or combat rule."
+        }
+      ],
+      "model_proposal": {
+        "body": "Ordinary adult human anatomy, varied former occupations and builds; cold pale or greyed complexion appropriate to the original person, blue eyes, darkened hands.",
+        "clothing": "The clothing they died in, rendered intact or patched and weather-worn: faded Watch black, northern travel wool or Free Folk hide layers. These are anonymous example identities, not named dead characters.",
+        "palette": [
+          "faded charcoal",
+          "ash grey",
+          "mud brown",
+          "weathered cream",
+          "small intense blue eye accent"
+        ],
+        "surface": "Frost, damp fabric, worn hems and muted discoloration; no exposed organs, open wounds or gore.",
+        "roles": [
+          "Former black-cloaked Watch ranger: lean adult man in black wool and old mail",
+          "Former northern traveler: older adult woman in thick wool and practical cloak",
+          "Former Free Folk hunter: broad adult man in sewn hide layers"
+        ]
+      },
+      "pages": [
+        {
+          "id": "wights-01-model",
+          "content": [
+            "Three separate clothed adult body silhouettes with clear anonymous former-role labels",
+            "Front and back per figure",
+            "Face and blue-eye comparison, darkened-hand study",
+            "Proposed frost and cloth palette"
+          ]
+        },
+        {
+          "id": "wights-02-details",
+          "content": [
+            "Worn black wool, northern wool and sewn hide construction details",
+            "Subtle eye-light and dark-hand comparison against living human reference",
+            "Restrained motion studies: inert stance, stiff reach, uneven step",
+            "A clear Others-versus-wights distinction inset without inventing a leader or magical command mechanic"
+          ]
+        }
+      ],
+      "exclude": [
+        "Every wight in matching armor",
+        "TV skeletal horde as the only form",
+        "changing them into graceful crystal-armored Others",
+        "named character deaths beyond user-approved scope",
+        "graphic wounds or dismemberment",
+        "automatic dragonglass/Valyrian-steel rules inferred from Others"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Others",
+      "type": "chapter_cited_secondary_reference",
+      "use": "AGOT Prologue appearance citations; author remarks are attributed through graphic-novel/interview references."
+    },
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Wights",
+      "type": "chapter_cited_secondary_reference",
+      "use": "Appearance, AGOT events and explicitly labeled later stable descriptions."
+    },
+    {
+      "url": "https://www.penguinrandomhouse.ca/books/108336/a-game-of-thrones-hbo-tie-in-edition-by-george-r-r-martin/9780553386790/excerpt",
+      "type": "publisher_excerpt_checked_not_used_for_threat_claims",
+      "use": "Publisher excerpt was inspected but did not contain the Prologue threat appearance passage. No claim is attributed to this page."
+    }
+  ],
+  "evidence_limit": "The physical anchors are paraphrased from chapter-cited secondary evidence. A primary author/publisher source was sought; the retrieved publisher excerpt did not verify the supernatural description. No direct book quotations or third-party artwork are reproduced."
+}

@@ -1,0 +1,45 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/prompts/shireen-02-details-v01.txt",
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-8407751e-9ebd-4b18-99f5-8d099a313357.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/sheets/shireen-02-details-v01.png",
+  "date": "2026-11-01",
+  "approval": "pending",
+  "reference_images": [],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Shireen_Baratheon#Appearance_and_Character",
+      "citations": [
+        "AGOT appendix House Baratheon: nine-year-old daughter",
+        "ACOK Prologue: stable jaw, ears and healed infancy greyscale",
+        "Shireen wiki combined sentence cites ACOK Prologue and ASOS54 Davos V for blue eyes/jaw/ears; eye-first occurrence not isolated"
+      ]
+    }
+  ],
+  "canonicalAnchors": [
+    "Nine in AGOT appendix",
+    "Large ears, projecting square jaw, healed greyscale on anatomical left cheek and neck",
+    "Blue eyes from later description; individual hair color unverified"
+  ],
+  "timelineBoundary": "AGOT age/identity; later prose describes stable appearance acquired in infancy. Dark brown hair and prop choices are art proposals; no later story content.",
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Natural child appearance, age9 label, blue eyes, prominent ears and healed scar texture are present.",
+      "Greyscale remains on anatomical left cheek and neck, viewer-right in frontal portraits; no side reversal found.",
+      "Dark brown hair, hairstyle, costume colors and props are proposed art direction.",
+      "The broad/projecting jaw cue is softened by the youthful rendering rather than strongly emphasized.",
+      "Six expression portraits, three complete outfits and practical prop studies present.",
+      "Two seated full-body gestures present; the small waving gesture is cropped around the hips.",
+      "Hair braid construction varies moderately from the model; unify before any sprite-production lock."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  },
+  "fileVerification": {
+    "width": 1447,
+    "height": 1087,
+    "bytes": 2824372,
+    "sha256": "a8660460215766d86b529c86434ea1d22825e7c5416707f847f7e1d242f6a887"
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "north",
+    "name": "The North",
+    "stem": "north-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/north-02-soldiers-v01.txt"
+  },
+  {
+    "id": "vale",
+    "name": "The Vale",
+    "stem": "vale-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/vale-02-soldiers-v01.txt"
+  },
+  {
+    "id": "riverlands",
+    "name": "The Riverlands",
+    "stem": "riverlands-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/riverlands-02-soldiers-v01.txt"
+  },
+  {
+    "id": "westerlands",
+    "name": "The Westerlands",
+    "stem": "westerlands-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/westerlands-02-soldiers-v01.txt"
+  },
+  {
+    "id": "reach",
+    "name": "The Reach",
+    "stem": "reach-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/reach-02-soldiers-v01.txt"
+  },
+  {
+    "id": "stormlands",
+    "name": "The Stormlands",
+    "stem": "stormlands-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/stormlands-02-soldiers-v01.txt"
+  },
+  {
+    "id": "dorne",
+    "name": "Dorne",
+    "stem": "dorne-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/dorne-02-soldiers-v01.txt"
+  },
+  {
+    "id": "crownlands",
+    "name": "The Crownlands",
+    "stem": "crownlands-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/crownlands-02-soldiers-v01.txt"
+  },
+  {
+    "id": "iron-islands",
+    "name": "The Iron Islands",
+    "stem": "iron-islands-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/iron-islands-02-soldiers-v01.txt"
+  },
+  {
+    "id": "free-folk",
+    "name": "Free Folk \u00b7 Beyond the Wall",
+    "stem": "free-folk-02-soldiers-v01",
+    "output": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+    "prompt_file": "assets/got-book-one/world-design/prompts/free-folk-02-soldiers-v01.txt"
+  }
+]

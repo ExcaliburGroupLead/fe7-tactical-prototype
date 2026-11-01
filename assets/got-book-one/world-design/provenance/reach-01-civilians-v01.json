@@ -1,0 +1,17 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/reach-01-civilians-v01.txt",
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-f98f1dd6-7c82-4586-a838-656373304d2d.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+  "date": "2026-11-01",
+  "approval": "pending",
+  "reference_images": [],
+  "visual_qa": {
+    "status": "usable approval draft",
+    "notes": [
+      "Three adult occupations have front/back views, portraits, tools,working poses and material swatches.",
+      "Orchard laborer, barrel cooper and bookseller have distinct builds, clothing and economic roles.",
+      "Small text/embroidery illustrative, not production sprite specifications."
+    ]
+  }
+}

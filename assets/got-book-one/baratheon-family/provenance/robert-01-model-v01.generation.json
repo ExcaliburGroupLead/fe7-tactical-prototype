@@ -1,0 +1,42 @@
+{
+  "id": "robert-01-model-v01",
+  "characterId": "robert",
+  "generator": "built-in image_gen",
+  "date": "2026-11-01",
+  "prompt": "assets/got-book-one/baratheon-family/prompts/robert-01-model-v01.txt",
+  "output": "assets/got-book-one/baratheon-family/sheets/robert-01-model-v01.png",
+  "sourcePath": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-9ed1be05-a32e-4df3-885d-b92630a57696.png",
+  "referenceMode": "Unreferenced full-text generation",
+  "referencedImagePaths": [],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Robert_Baratheon#Appearance_and_Character",
+      "citations": [
+        "AGOT4 Eddard I: height, weight gain, beard, current appearance",
+        "AGOT58 Eddard XV: black hair and blue eyes"
+      ]
+    }
+  ],
+  "canonicalAnchors": [
+    "Very tall, heavy present-day body, black hair/beard and blue eyes",
+    "Preserve current adult body across outfits"
+  ],
+  "timelineBoundary": "Direct AGOT visual evidence. Age approximately35–36 from birth chronology; exact outfit construction is proposed.",
+  "approvalStatus": "pending",
+  "fileVerification": {
+    "width": 1448,
+    "height": 1086,
+    "bytes": 2877840,
+    "sha256": "cf07c38ab37989081e543c419abb7c5164866776b8dc2fb2ef1de2840c9c1847"
+  },
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Very heavy adult body, black hair/beard and blue eyes visible consistently.",
+      "Four complete views, portrait, hair views, material strip, palette and silhouette present."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  },
+  "saveRecovery": "First copy failed because sheets directory did not yet exist. Generated source retained, visually identified, then copied without regenerating."
+}

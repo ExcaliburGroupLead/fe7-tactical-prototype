@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-01",
+  "url": "http://127.0.0.1:5173/",
+  "browser": "Existing Chrome, browser-harness CDP, task-owned tab",
+  "checks": [
+    { "id": "desktop-movement-rollback", "status": "passed", "method": "coordinate-input", "observed": "Mara moves from C5 to E5; Back restores C5 and movement mode." },
+    { "id": "mobile-viewport-combat", "status": "passed", "method": "coordinate-input; desktop Chrome viewport 390x844, mobile=false", "observed": "390px scroll width, visible forecast, confirmed combat, actor done, empty UI error.", "capture": "test-results/pass2-mobile-forecast.png" },
+    { "id": "canto-presentation", "status": "passed", "method": "controlled original-unit mounted-class fixture via debugger; coordinate inputs", "observed": "Healing item reaches 24 HP, Canto retains four spent movement points, destination offers only Wait, Back restores E5 and budget, Wait ends at E6.", "capture": "test-results/pass2-canto-wait.png", "cleanup": "Page reloaded, ordinary scenario restored, temporary debugger reference removed." },
+    { "id": "brave-forecast-presentation", "status": "passed", "method": "controlled original-unit weapon/Speed fixture via CDP closure inspection; DOM-dispatched clicks, not pointer E2E", "observed": "One-use Brave forecast 15 x2; three-use forecast 15 x4; empty UI error.", "capture": "test-results/pass2-brave-forecast.png", "cleanup": "CDP object group released and page reloaded." },
+    { "id": "playwright-keyboard-retry", "status": "failed-before-app-assertions", "command": "npx playwright test tests/e2e/prototype.spec.ts --grep 'keyboard selection'", "error": "page.goto: Target page, context or browser has been closed" },
+    { "id": "physical-mobile-touch", "status": "not-tested", "reason": "Viewport emulation is not physical-device or touch acceptance." }
+  ],
+  "scope": "Direct checks and instrumented component fixtures are distinguished. No permanent production test hooks, FE7 assets or new campaign units added. This does not establish complete automated UI acceptance."
+}

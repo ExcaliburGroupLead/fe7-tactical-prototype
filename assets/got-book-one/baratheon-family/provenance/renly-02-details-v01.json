@@ -1,0 +1,12 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-7e3f1668-18da-4fc7-bd64-6704ec89d539.png",
+  "output": "assets/got-book-one/baratheon-family/sheets/renly-02-details-v01.png",
+  "prompt": "assets/got-book-one/baratheon-family/prompts/renly-02-details-v01.txt",
+  "generator": "Codex built-in image_gen",
+  "referenced_images": [],
+  "generated_on": "2026-11-01",
+  "approval": "pending",
+  "id": "renly-02-details-v01",
+  "attempt": 3,
+  "note": "Generated from existing saved prompt; original generated file preserved."
+}

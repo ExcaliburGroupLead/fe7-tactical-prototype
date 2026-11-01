@@ -1,0 +1,16 @@
+{
+  "name": "robb-01-model-v01",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/robb-01-model-v01.png",
+  "sha256": "9c81e3671c4b5b9dab63eed5c2c234b9467bd8e17e77ea5bbaaf3317e2305008",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-7fd36b5a-9dfd-4d0d-9fd0-67111c08a280.png",
+  "source_match": "exact SHA256 match",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/robb-01-model-v01.txt",
+  "prompt_sha256": "8334de71c9f18d27b78fc1363844beaaa50f65da39a9604b71f57cdaf96d2691",
+  "prompt_note": "Saved project specification associated with previously generated model; invocation recovered from parent task context, not tool-result store",
+  "references": null,
+  "reference_note": "Initial generation reference arguments not captured in this agent context",
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "image_mutation": "None; exact source match when listed"
+}

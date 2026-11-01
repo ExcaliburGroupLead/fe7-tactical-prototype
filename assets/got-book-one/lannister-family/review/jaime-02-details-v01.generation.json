@@ -1,0 +1,26 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-d44aa391-97c5-4543-b8c5-480ebdcbe063.png",
+  "output": "sheets/jaime-02-details-v01.png",
+  "prompt": "prompts/jaime-02-details-v01-effective.txt",
+  "model_inspected": "sheets/jaime-01-model-v01.png",
+  "reference_passed": false,
+  "generator": "built-in image_gen",
+  "approval": "pending",
+  "previous_attempt": {
+    "route": "built-in image_gen with model reference",
+    "outcome": "No image returned; earlier wrapper did not retain rejection reason"
+  },
+  "visual_qa": {
+    "inspected": true,
+    "status": "reviewed_draft_approval_pending",
+    "notes": [
+      "Golden curls, green eyes, clean-shaven adult face and BOTH natural hands are preserved in all costume and pose studies.",
+      "Six expressions, white/gold/civilian outfits, five equipment/material studies and three full-body poses present.",
+      "Unreferenced recovery generation: face is slightly more angular than the model; identity match remains a visual approval decision."
+    ],
+    "image_dimensions": [
+      1448,
+      1086
+    ]
+  }
+}

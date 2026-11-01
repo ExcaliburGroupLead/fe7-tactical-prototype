@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-31",
+  "scope": "Book-one Lannister core and royal children; Joanna as separate historical reference",
+  "status": "Character design references awaiting visual approval",
+  "rules": [
+    "Book-one appearances and roles are separated from later stable physical descriptors.",
+    "Clothing cut, exact scale, palette hex values, face identity and accessories without explicit source are art direction.",
+    "Keep the public Baratheon surnames for Joffrey, Myrcella and Tommen.",
+    "These references do not authorize gameplay/story scene implementation."
+  ],
+  "characters": [
+    {
+      "id": "tywin",
+      "name": "Tywin Lannister",
+      "scope": "book_one_active",
+      "age": "In his fifties",
+      "appearance": {
+        "hair": "Shaved bald head with bushy golden side-whiskers",
+        "eyes": "Pale green with gold flecks",
+        "build": "Tall, lean, broad-shouldered; thin but muscular arms"
+      },
+      "book_one_wardrobe": [
+        "Crimson enamel steel plate with gold detailing and sunburst rondels; cloth-of-gold greatcloak; lion greathelm (AGOT 62)"
+      ],
+      "direction": [
+        "Severe controlled posture; keep bald scalp and separate side-whiskers clear",
+        "Civilian crimson/gold tailoring is proposed"
+      ],
+      "boundary": "Appearance supported by AGOT 56; detailed armor by AGOT 62.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tywin_Lannister"
+      ]
+    },
+    {
+      "id": "cersei",
+      "name": "Cersei Lannister",
+      "scope": "book_one_active",
+      "age": "Early thirties",
+      "appearance": {
+        "hair": "Golden curls",
+        "eyes": "Emerald green",
+        "build": "Slender, graceful adult; fair skin; strong family resemblance to Jaime"
+      },
+      "book_one_wardrobe": [
+        "Sea-green silk with pale lace (AGOT 49)",
+        "Black silk with ruby decoration on bodice (AGOT 51)",
+        "Hunting green, leather boots and brown cloak (AGOT 45)"
+      ],
+      "direction": [
+        "Regal posture and controlled expressions; original crown/fastener design if used",
+        "Age-appropriate adult queen, no later short-hair style"
+      ],
+      "boundary": "Green eyes directly cited to AGOT 5; some curl/skin/build details corroborated by later stable descriptions, not later story styling.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Cersei_Lannister"
+      ]
+    },
+    {
+      "id": "jaime",
+      "name": "Jaime Lannister",
+      "scope": "book_one_active",
+      "age": "Early thirties; Cersei's twin",
+      "appearance": {
+        "hair": "Curled golden hair",
+        "eyes": "Vivid green",
+        "build": "Tall, muscular and handsome adult; both hands intact"
+      },
+      "book_one_wardrobe": [
+        "Crimson silk tunic with golden lion embroidery, black boots and cloak (AGOT 5)",
+        "Gold lion-decorated armor, gilt longsword and lion helm (AGOT 29/30/35)",
+        "White Kingsguard armor and white cloak (AGOT 58)"
+      ],
+      "direction": [
+        "Confident, balanced swordsman poses",
+        "Differentiate white Kingsguard and gold Lannister armor variants"
+      ],
+      "boundary": "No later injuries, cropped disguise hairstyle or later named swords.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Jaime_Lannister"
+      ]
+    },
+    {
+      "id": "tyrion",
+      "name": "Tyrion Lannister",
+      "scope": "book_one_active",
+      "age": "Mid-twenties",
+      "appearance": {
+        "hair": "Thin pale flaxen blond, light enough to appear nearly white",
+        "eyes": "One green and one black; left/right assignment not verified",
+        "build": "Adult with dwarfism, short legs and prominent forehead; adult facial proportions"
+      },
+      "book_one_wardrobe": [],
+      "direction": [
+        "Original rich red/gold travel and court clothes; seated reading pose and book prop",
+        "Keep the chosen eye-side convention consistent across sheets but label it art direction"
+      ],
+      "boundary": "Hair/body/eye contrast supported by AGOT 5/35. No later facial injury; avoid using an adult beard with later source details as default.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tyrion_Lannister"
+      ]
+    },
+    {
+      "id": "kevan",
+      "name": "Kevan Lannister",
+      "scope": "book_one_active",
+      "age": "In his fifties",
+      "appearance": {
+        "hair": "Balding short blond hair; close-cropped yellow beard tracing a large jaw",
+        "eyes": "Green",
+        "build": "Large, broad-shouldered and thick-waisted/portly; fair skin"
+      },
+      "book_one_wardrobe": [
+        "Sword (AGOT 56)"
+      ],
+      "direction": [
+        "Practical crimson/charcoal knight and advisor clothes",
+        "Crimson cloak and gold lion brooch are a plausible design but their detailed source is later"
+      ],
+      "boundary": "Balding, yellow beard and portly body supported by AGOT 56; green eyes/fair skin and exact crimson cloak description are later stable references.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Kevan_Lannister"
+      ]
+    },
+    {
+      "id": "lancel",
+      "name": "Lancel Lannister",
+      "scope": "book_one_active",
+      "age": "Mid-teens, approximately 15–16",
+      "appearance": {
+        "hair": "Thick sandy blond",
+        "eyes": "Green",
+        "build": "Handsome strong adolescent resembling a less refined young Jaime"
+      },
+      "book_one_wardrobe": [
+        "Royal squire role (AGOT 30); exact uniform not established here"
+      ],
+      "direction": [
+        "Original practical squire layers with red/gold family accents",
+        "Healthy youthful face; omit or minimize mustache for opening-era model"
+      ],
+      "boundary": "Physical descriptors and wispy mustache cited to ACOK 25/29. Slashed red velvet outfit is also ACOK, not confirmed AGOT. No later rank or religious appearance.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Lancel_Lannister"
+      ]
+    },
+    {
+      "id": "tyrek",
+      "name": "Tyrek Lannister",
+      "scope": "book_one_active",
+      "age": "Around Sansa's age; roughly 11–12",
+      "appearance": {
+        "hair": "Long golden curls",
+        "eyes": "Not established by sources reviewed",
+        "build": "Handsome child/young adolescent"
+      },
+      "book_one_wardrobe": [
+        "Royal squire role (AGOT 30); exact uniform not established here"
+      ],
+      "direction": [
+        "Original royal squire clothes distinct from Lancel",
+        "Any chosen eye color must be labeled an invented detail"
+      ],
+      "boundary": "Long curls and approximate age directly supported by AGOT 30. No later wedding mantle or later status.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tyrek_Lannister"
+      ]
+    },
+    {
+      "id": "joffrey",
+      "name": "Joffrey Baratheon",
+      "scope": "book_one_active_royal_child",
+      "age": "12 at opening",
+      "appearance": {
+        "hair": "Curly blond",
+        "eyes": "Deep green",
+        "build": "Tall and strong for his age, youthful face and pouty lips"
+      },
+      "book_one_wardrobe": [
+        "Divided stag-and-lion surcoat (AGOT 7)",
+        "Deep-blue doublet with paired rows of gold lion heads; slim gold-and-sapphire coronet (AGOT 29)",
+        "Blue wool and black leather; sword Lion's Tooth (AGOT 15)"
+      ],
+      "direction": [
+        "Opening-era prince baseline; any king variant separately labeled within book one",
+        "Keep face and body adolescent"
+      ],
+      "boundary": "Public surname remains Baratheon. Lion's Tooth is scene-timeline-specific; do not replace with a later sword.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Joffrey_Baratheon"
+      ]
+    },
+    {
+      "id": "myrcella",
+      "name": "Myrcella Baratheon",
+      "scope": "book_one_active_royal_child",
+      "age": "Nearly 8 / 8 at opening",
+      "appearance": {
+        "hair": "Golden curls",
+        "eyes": "Emerald green",
+        "build": "Delicate child, youthful facial proportions"
+      },
+      "book_one_wardrobe": [],
+      "direction": [
+        "Original modest royal child gown and travel cloak",
+        "Courteous, attentive expressions; no adult styling"
+      ],
+      "boundary": "Golden curls AGOT 32; age AGOT 5/appendix. Green eyes are stable appearance evidence cited to AFFC. No later regional wardrobe or injuries.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Myrcella_Baratheon"
+      ]
+    },
+    {
+      "id": "tommen",
+      "name": "Tommen Baratheon",
+      "scope": "book_one_active_royal_child",
+      "age": "7 at opening",
+      "appearance": {
+        "hair": "Long very pale/white-blond hair with golden curls",
+        "eyes": "Emerald green",
+        "build": "Plump young child"
+      },
+      "book_one_wardrobe": [
+        "Wooden practice sword in Winterfell (AGOT 7)"
+      ],
+      "direction": [
+        "Original royal child tunic and padded practice clothes",
+        "Friendly, earnest expressions and playful training poses"
+      ],
+      "boundary": "Plumpness and white-blond hair AGOT 5; curls/emerald eyes later stable descriptions. No later crown, marriage styling or named later pets.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tommen_Baratheon"
+      ]
+    },
+    {
+      "id": "joanna",
+      "name": "Joanna Lannister",
+      "scope": "historical_reference_only",
+      "age": "Historical adult; exact chosen portrait age is reconstruction",
+      "appearance": {
+        "hair": "Not established by sources reviewed",
+        "eyes": "Not established by sources reviewed",
+        "build": "Not established by sources reviewed"
+      },
+      "book_one_wardrobe": [],
+      "direction": [
+        "Clearly label historical reconstruction, deceased before book one",
+        "Any family resemblance, golden hair, green eyes, gown or jewelry is proposed art direction"
+      ],
+      "boundary": "Named deceased wife/mother in book-one appendix; do not present as a living active book-one character. Do not conflate Joanna with historical Johanna Lannister.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Joanna_Lannister"
+      ]
+    }
+  ]
+}

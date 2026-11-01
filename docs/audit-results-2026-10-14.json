@@ -1,0 +1,37 @@
+{
+  "reviewedAt": "2026-10-14",
+  "evidenceKind": "local-prototype-probes",
+  "referenceGameExecuted": false,
+  "reaSessionExecuted": false,
+  "command": "node scripts/audit-reevaluation.mjs",
+  "exitCode": 1,
+  "scope": "Selected fidelity and invariant checks; not exhaustive FE7 verification",
+  "passed": 2,
+  "failed": 13,
+  "sourceHashes": {
+    "src/content/referenceScenario.ts": "1216750ff8f37579506667b7981a2e9c81b31444e3ed76f67e924d19eac11cd8",
+    "src/rules/actions.ts": "c335e85143e3dd4290257063935e44127774e39b797a7f375d3ea598343e7cc6",
+    "src/rules/combat.ts": "681ff9fb1397a1cb023144c8b2df2836e45528598ef0b9d9fb27c86675562e97",
+    "src/rules/movement.ts": "5fe1fe55847fd0e22888eb7b68dedcb9db567f7bd81f4d5fe3bc44f9874172f6",
+    "src/rules/stats.ts": "8d1d81f4cbda9de0d7b14b941bd662b832f30b86945f75d3034ae39cdccb09fe",
+    "src/rules/objectives.ts": "fa94f0ffd5d9de958b28514e077d02cb527fd8c12096674beee2bbfea3a6c209",
+    "src/rules/random.ts": "071ffb243d002d5b9ddb2e6b2f2104116f0d54554f0b97243579dd4241e4c52e"
+  },
+  "results": [
+    { "id": "AUD-01-carried-lord-survives", "expected": null, "observed": "lord-defeated", "passed": false },
+    { "id": "AUD-02-movement-budget", "expected": false, "observed": true, "passed": false },
+    { "id": "AUD-03-acted-unit-cannot-attack", "expected": false, "observed": true, "passed": false },
+    { "id": "AUD-04-attack-speed-floor", "expected": 0, "observed": -8, "passed": false },
+    { "id": "AUD-05-displayed-hit-cap", "expected": 100, "observed": 115, "passed": false },
+    { "id": "AUD-06-last-use-stops-followup", "expected": 1, "observed": 2, "passed": false },
+    { "id": "AUD-07-out-of-range-followup", "expected": 0, "observed": 1, "passed": false },
+    { "id": "AUD-08-physical-miss-durability", "expected": 46, "observed": 45, "passed": false },
+    { "id": "AUD-09-equipment-stays-owned-after-trade", "expected": true, "observed": false, "passed": false },
+    { "id": "AUD-10-drop-cannot-teleport-into-wall", "expected": false, "observed": true, "passed": false },
+    { "id": "AUD-11-sleep-prevents-command", "expected": false, "observed": true, "passed": false },
+    { "id": "AUD-12-distinct-starting-positions", "expected": [], "observed": [["1,0", ["cavalier", "armor"]]], "passed": false },
+    { "id": "AUD-13-phase-ownership", "expected": false, "observed": true, "passed": false },
+    { "id": "AUD-14-independent-uniform-two-rn", "expected": 8230, "observed": 8230, "passed": true },
+    { "id": "AUD-15-rescue-aid-equality", "expected": true, "observed": true, "passed": true }
+  ]
+}

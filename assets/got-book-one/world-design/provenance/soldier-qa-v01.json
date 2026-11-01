@@ -1,0 +1,212 @@
+{
+  "checked_on": "2026-11-01",
+  "scope": "10 regional military design proposal boards; 30 adult soldier/warrior archetypes",
+  "status": "complete_for_art_direction_review",
+  "expected": 10,
+  "decoded": 10,
+  "unique_hashes": 10,
+  "all_native_dimensions": [
+    1448,
+    1086
+  ],
+  "reference_images_used": false,
+  "source_briefs": "assets/got-book-one/world-design/references/regions.json",
+  "approval": "pending",
+  "shared_visual_findings": [
+    "Three role columns per board with front, three-quarter, back, portrait, equipment details, material palettes, and small movement/readiness studies.",
+    "Practical adult armor and clothing; no gore or combat statistics.",
+    "Regional costume, heraldry, individual casting and proposed female military roles are original design decisions, not assertions of a standardized canonical army.",
+    "These illustrated concept boards are not aligned production sprite sheets or approved animation frames."
+  ],
+  "browser_qa": "Not part of this image-production check; root owns gallery integration.",
+  "items": [
+    {
+      "region": "north",
+      "file": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/north-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/north-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3282488,
+      "sha256": "562f3adfc43119e6476e4d84a750ef1264903d2da9051053de3e158ce7e36e3e",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Fur, wool and repaired layers distinguish cold-weather retainer, bow levy and clan fighter; all adult and functionally clothed.",
+      "refinement_notes": [
+        "Proposed crest and checked textiles are design choices, not asserted canonical regional uniform."
+      ],
+      "approval": "pending"
+    },
+    {
+      "region": "vale",
+      "file": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/vale-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/vale-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3173455,
+      "sha256": "1d99095072b83a2b1b5d94700e6932ac081deb5c28504310051ac40d6bb341d2",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Armored knight, older gate guard and lightly equipped bow levy differ in status, age and silhouette.",
+      "refinement_notes": [],
+      "approval": "pending"
+    },
+    {
+      "region": "riverlands",
+      "file": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/riverlands-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/riverlands-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3109038,
+      "sha256": "c60f0817c2e9902a5db6c182682f3a38543d9a287db3bf70a5a4e812ea44ee85",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Quilted levy, mail household retainer and archer have varied equipment and palette; heraldry is a proposal rather than a regional uniform.",
+      "refinement_notes": [
+        "Main retainer views emphasize a spear while sword remains in detail/movement views; final selected equipment should be unified before sprite production."
+      ],
+      "approval": "pending"
+    },
+    {
+      "region": "westerlands",
+      "file": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/westerlands-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/westerlands-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3152184,
+      "sha256": "7640b9a5e4e91cca77d001b597dbfdeebe1079e4555d30e1926716f9e7fce0ab",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Plain levy, wealthy red/gold household retainer and dark-clothed crossbow guard show clear class/equipment contrast.",
+      "refinement_notes": [
+        "Some arrow/bolt proportions vary between crossbow guard views and equipment detail; resolve at sprite-production stage."
+      ],
+      "approval": "pending"
+    },
+    {
+      "region": "reach",
+      "file": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/reach-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/reach-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3135569,
+      "sha256": "d823592173ca20d5d0bb44d84a7cd4130bac00a91e1bb276cb7015f0fd7ed896",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Ornate rose/green knight is distinct from plain quilted spear guard and rural archer; not every role wears household colors.",
+      "refinement_notes": [
+        "A few very small generated equipment/palette labels are imperfect; primary role headings and approval footer are readable."
+      ],
+      "approval": "pending"
+    },
+    {
+      "region": "stormlands",
+      "file": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/stormlands-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/stormlands-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3291254,
+      "sha256": "9101a6cf39c5a2e82e577d8854d15794eddefa45891a3d4edf7ede3e9aba922c",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Castle mail, forest bow and heavier mounted-retainer equipment remain distinct; mounted role is studied dismounted with saddle details.",
+      "refinement_notes": [],
+      "approval": "pending"
+    },
+    {
+      "region": "dorne",
+      "file": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/dorne-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/dorne-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3275846,
+      "sha256": "abdaf2341f7ecedd4854c1e1ab0f7f8c355533678791f72e0128440183a4dfd4",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Spear/round-shield retainer, desert bow scout and heavier mountain-pass soldier have varied adult appearances and practical covered armor.",
+      "refinement_notes": [],
+      "approval": "pending"
+    },
+    {
+      "region": "crownlands",
+      "file": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/crownlands-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/crownlands-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3182961,
+      "sha256": "89f363e3f548ffcc1747aef8135f39211deb982261491fcd417e8f6877abb991",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Gold-cloaked city watch is distinct from plain rural levy and blue/silver household retainer; not all Crownlands troops share Watch uniform.",
+      "refinement_notes": [],
+      "approval": "pending"
+    },
+    {
+      "region": "iron-islands",
+      "file": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/iron-islands-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/iron-islands-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3197843,
+      "sha256": "ebb0ea2bc29172371f9da60eeed26bbbbda6dcc32dbaaf3f9257d71d08200ac4",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Boarding axe fighter, sea-green archer and harbor spear guard use maritime ropes and practical gear without horned helmets or universal Greyjoy heraldry.",
+      "refinement_notes": [],
+      "approval": "pending"
+    },
+    {
+      "region": "free-folk",
+      "file": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+      "prompt": "assets/got-book-one/world-design/prompts/free-folk-02-soldiers-v01.txt",
+      "provenance": "assets/got-book-one/world-design/provenance/free-folk-02-soldiers-v01.json",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 3298700,
+      "sha256": "d3dbc2cfad26104b5433c238b9d0adcde69c45310280d351a2d14fbb58abd234",
+      "visual_review": "reviewed_native_generated_output",
+      "visual_notes": "Warrior Studies title, independent spearwife/hunter/axe fighter, individually repaired hides and wool; no centralized army or national uniform.",
+      "refinement_notes": [],
+      "approval": "pending"
+    }
+  ]
+}

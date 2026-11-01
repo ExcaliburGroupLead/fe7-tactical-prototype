@@ -1,0 +1,791 @@
+{
+  "capturedAt": "2026-11-01T17:02:14.515Z",
+  "reference": {
+    "game": "FE7",
+    "region": "US",
+    "route": "Eliwood",
+    "difficulty": "Normal",
+    "romSha1": "c735fdbb9e8abe19e0c6a44708df19acc962e204"
+  },
+  "emulator": {
+    "version": "0.10.5",
+    "sourceCommit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+    "frontend": "local C driver",
+    "bios": "mGBA built-in",
+    "renderer": "software",
+    "build": "LIBMGBA_ONLY; M_CORE_GB=OFF; ENABLE_SCRIPTING=OFF; USE_DEBUGGERS=OFF"
+  },
+  "sourceReference": {
+    "repository": "https://github.com/StanHash/fe7_us",
+    "commit": "5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b"
+  },
+  "previousManifestSha256": "cfd9c962c08ac8713823abc4b312d89f9dbaaf0e533915765bd4477baecfaa99",
+  "baselineHashes": {
+    "observed-baseline": "f4b4a91d3253510b64aff0db6ebe2522a2721bda3a6dd84ebc24ae91227ccd1e",
+    "observed-melee-forecast": "758a67e21eca276e7c3540611e12070d027edc3f98cd8955da73ddfeed73679e"
+  },
+  "scope": "Second action-flow/combat batch. RAM setups and isolated probes are not ordinary campaign play. Take is observed, not implemented. Give and other untested triggers remain unresolved.",
+  "log": "extended-1793552530364.jsonl",
+  "logSha256": "5841e984552d314a9159c3e5967ad246ee72ada0c75922c1f80ebb418b02bf6b",
+  "fixtures": {
+    "specialWeapons": {
+      "braveSword": {
+        "might": 9,
+        "hit": 75,
+        "weight": 12,
+        "crit": 0,
+        "maxUses": 30
+      },
+      "thunder": {
+        "might": 8,
+        "hit": 80,
+        "weight": 6,
+        "crit": 5,
+        "maxUses": 35
+      },
+      "rapier": {
+        "might": 7,
+        "hit": 95,
+        "weight": 5,
+        "crit": 10,
+        "maxUses": 40
+      }
+    },
+    "itemIdentities": [
+      {
+        "iid": 11,
+        "name": "Brave sword",
+        "method": "isolated-GetItemName",
+        "verified": true
+      },
+      {
+        "iid": 56,
+        "name": "Thunder",
+        "method": "isolated-GetItemName",
+        "verified": true
+      },
+      {
+        "iid": 9,
+        "name": "Rapier",
+        "method": "isolated-GetItemName",
+        "verified": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "EXT-SETUP-01",
+      "method": "baseline-state-and-RAM-read",
+      "observed": {
+        "chapter": 12,
+        "phase": 0,
+        "turn": 1,
+        "hard": false,
+        "route": 2
+      },
+      "expected": {
+        "chapter": 12,
+        "phase": 0,
+        "turn": 1,
+        "hard": false,
+        "route": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-TRADE-01-command",
+      "method": "normal-input",
+      "observed": {
+        "ended": false,
+        "canto": false
+      },
+      "expected": {
+        "ended": false,
+        "canto": false
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-TRADE-02-back-canto",
+      "method": "normal-input",
+      "observed": {
+        "ended": false,
+        "canto": true,
+        "items": [
+          7683,
+          10249,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "ended": false,
+        "canto": true,
+        "items": [
+          7683,
+          10249,
+          0,
+          0,
+          0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-01-back-cannot-undo-commit",
+      "method": "normal-input",
+      "observed": {
+        "ended": false,
+        "canto": true,
+        "items": [
+          7683,
+          10249,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "ended": false,
+        "canto": true,
+        "items": [
+          7683,
+          10249,
+          0,
+          0,
+          0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-02-remaining-six",
+      "method": "normal-input-and-movement-map-read",
+      "observed": {
+        "ended": false,
+        "canto": true,
+        "spent": 2,
+        "boundaryCost": 6,
+        "beyondCost": 255
+      },
+      "expected": {
+        "ended": false,
+        "canto": true,
+        "spent": 2,
+        "boundaryCost": 6,
+        "beyondCost": 255
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-03-reject-over-budget",
+      "method": "normal-input",
+      "observed": {
+        "x": 15,
+        "y": 10,
+        "ended": false,
+        "canto": true
+      },
+      "expected": {
+        "x": 15,
+        "y": 10,
+        "ended": false,
+        "canto": true
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-04-cancel-preview-anchor",
+      "method": "normal-input",
+      "observed": {
+        "x": 15,
+        "y": 10,
+        "boundaryCost": 6,
+        "passenger": 1
+      },
+      "expected": {
+        "x": 15,
+        "y": 10,
+        "boundaryCost": 6,
+        "passenger": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-05-exact-budget-wait",
+      "method": "normal-input",
+      "observed": {
+        "x": 16,
+        "y": 5,
+        "ended": true
+      },
+      "expected": {
+        "x": 16,
+        "y": 5,
+        "ended": true
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-06-forest-budget",
+      "method": "RAM-terrain-setup-then-normal-input",
+      "observed": {
+        "spent": 4,
+        "boundaryCost": 4,
+        "beyondCost": 255
+      },
+      "expected": {
+        "spent": 4,
+        "boundaryCost": 4,
+        "beyondCost": 255
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-07-exhausted-rescue",
+      "method": "RAM-MOV-setup-then-normal-input",
+      "observed": {
+        "ended": true,
+        "canto": false
+      },
+      "expected": {
+        "ended": true,
+        "canto": false
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-08-item-use",
+      "method": "RAM-HP-inventory-setup-then-normal-input",
+      "observed": {
+        "ended": false,
+        "canto": true,
+        "hp": 31,
+        "uses": 2
+      },
+      "expected": {
+        "ended": false,
+        "canto": true,
+        "hp": 31,
+        "uses": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CANTO-09-drop",
+      "method": "RAM-carrier-setup-then-normal-input",
+      "observed": {
+        "ended": false,
+        "canto": true,
+        "carrierPassenger": 0,
+        "passengerCarrier": 0,
+        "passengerEnded": true,
+        "passengerHp": 18
+      },
+      "expected": {
+        "ended": false,
+        "canto": true,
+        "carrierPassenger": 0,
+        "passengerCarrier": 0,
+        "passengerEnded": true,
+        "passengerHp": 18
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-RESCUE-01-foot-ends",
+      "method": "normal-input",
+      "observed": {
+        "ended": true,
+        "canto": false,
+        "passenger": 4,
+        "passengerHp": 17
+      },
+      "expected": {
+        "ended": true,
+        "canto": false,
+        "passenger": 4,
+        "passengerHp": 17
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-TAKE-01-retains-command",
+      "method": "RAM-carrier-setup-then-normal-input",
+      "observed": {
+        "ended": false,
+        "canto": false,
+        "passenger": 1,
+        "oldCarrierPassenger": 0,
+        "passengerCarrier": 3
+      },
+      "expected": {
+        "ended": false,
+        "canto": false,
+        "passenger": 1,
+        "oldCarrierPassenger": 0,
+        "passengerCarrier": 3
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-TAKE-02-back-canto",
+      "method": "RAM-carrier-setup-then-normal-input",
+      "observed": {
+        "ended": false,
+        "canto": true
+      },
+      "expected": {
+        "ended": false,
+        "canto": true
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-BRAVE-01",
+      "method": "RAM-HP-weapon-rank-Speed-setup-then-normal-input",
+      "observed": {
+        "actorHp": 18,
+        "targetHp": 32,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": true,
+            "miss": false,
+            "damage": 5
+          }
+        ]
+      },
+      "expected": {
+        "actorHp": 18,
+        "targetHp": 32,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": true,
+            "miss": false,
+            "damage": 5
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-BRAVE-02",
+      "method": "RAM-HP-weapon-rank-Speed-setup-then-normal-input",
+      "observed": {
+        "actorHp": 18,
+        "targetHp": 32,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": true,
+            "miss": false,
+            "damage": 5
+          }
+        ]
+      },
+      "expected": {
+        "actorHp": 18,
+        "targetHp": 32,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": true,
+            "miss": false,
+            "damage": 5
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-BRAVE-03",
+      "method": "RAM-HP-weapon-rank-Speed-setup-then-normal-input",
+      "observed": {
+        "actorHp": 18,
+        "targetHp": 4,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": true,
+            "miss": false,
+            "damage": 5
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          }
+        ]
+      },
+      "expected": {
+        "actorHp": 18,
+        "targetHp": 4,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": true,
+            "miss": false,
+            "damage": 5
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          },
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 14
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-COMBAT-01-lethal-prevents-counter",
+      "method": "RAM-HP-setup-then-normal-input",
+      "observed": {
+        "actorHp": 23,
+        "targetHp": 0,
+        "targetUses": 45,
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 10
+          }
+        ]
+      },
+      "expected": {
+        "actorHp": 23,
+        "targetHp": 0,
+        "targetUses": 45,
+        "rounds": [
+          {
+            "defender": false,
+            "miss": false,
+            "damage": 10
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-REAVER-00",
+      "method": "RAM-attributes-and-isolated-triangle-function",
+      "observed": {
+        "hit": 15,
+        "damage": 1
+      },
+      "expected": {
+        "hit": 15,
+        "damage": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-REAVER-10",
+      "method": "RAM-attributes-and-isolated-triangle-function",
+      "observed": {
+        "hit": -30,
+        "damage": -2
+      },
+      "expected": {
+        "hit": -30,
+        "damage": -2
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-REAVER-01",
+      "method": "RAM-attributes-and-isolated-triangle-function",
+      "observed": {
+        "hit": -30,
+        "damage": -2
+      },
+      "expected": {
+        "hit": -30,
+        "damage": -2
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-REAVER-11",
+      "method": "RAM-attributes-and-isolated-triangle-function",
+      "observed": {
+        "hit": 15,
+        "damage": 1
+      },
+      "expected": {
+        "hit": 15,
+        "damage": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CRITICAL-0",
+      "method": "RAM-battle-inputs-and-isolated-damage-function",
+      "observed": {
+        "damage": 10,
+        "critical": false
+      },
+      "expected": {
+        "damage": 10,
+        "critical": false
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-CRITICAL-100",
+      "method": "RAM-battle-inputs-and-isolated-damage-function",
+      "observed": {
+        "damage": 30,
+        "critical": true
+      },
+      "expected": {
+        "damage": 30,
+        "critical": true
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-MISS-1",
+      "method": "RAM-miss-flag-and-isolated-hit-effects-function",
+      "observed": {
+        "uses": 5,
+        "targetHp": 10
+      },
+      "expected": {
+        "uses": 5,
+        "targetHp": 10
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-MISS-56",
+      "method": "RAM-miss-flag-and-isolated-hit-effects-function",
+      "observed": {
+        "uses": 4,
+        "targetHp": 10
+      },
+      "expected": {
+        "uses": 4,
+        "targetHp": 10
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-EFFECTIVE--1",
+      "method": "RAM-weapon-Power-class-triangle-and-isolated-attack-function",
+      "observed": {
+        "attack": 22
+      },
+      "expected": {
+        "attack": 22
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-EFFECTIVE-0",
+      "method": "RAM-weapon-Power-class-triangle-and-isolated-attack-function",
+      "observed": {
+        "attack": 24
+      },
+      "expected": {
+        "attack": 24
+      },
+      "passed": true
+    },
+    {
+      "id": "EXT-EFFECTIVE-1",
+      "method": "RAM-weapon-Power-class-triangle-and-isolated-attack-function",
+      "observed": {
+        "attack": 26
+      },
+      "expected": {
+        "attack": 26
+      },
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "extended-trade-canto",
+      "frame": 4908,
+      "rgbaSha256": "e54a8a473ee4d70d4f1672e113de7ad53116fbb02be3c95f8d26bc41774ddfd5"
+    },
+    {
+      "name": "extended-canto-wait-only",
+      "frame": 5334,
+      "rgbaSha256": "434d0f8dfdfdb07876513873399bf0a3d5e78cad6c4f602a766cee02de6caf9d"
+    },
+    {
+      "name": "extended-take-command",
+      "frame": 4813,
+      "rgbaSha256": "4d846a300f4d4fd6c855be0c4e23b10ac269fb80dae61a3e1a3b93f2b29e268a"
+    },
+    {
+      "name": "extended-brave-forecast-1",
+      "frame": 4736,
+      "rgbaSha256": "8540bb49c5cb5fb6ccb67dfb6308154562b48eddcd93e5bfe18c06419ce8dc83"
+    },
+    {
+      "name": "extended-brave-1-use-result",
+      "frame": 6141,
+      "rgbaSha256": "518c4edaa00beb7e559a2ca5a920a980070e733ae528ef805637b1e6592fd057"
+    },
+    {
+      "name": "extended-brave-forecast-2",
+      "frame": 4736,
+      "rgbaSha256": "8540bb49c5cb5fb6ccb67dfb6308154562b48eddcd93e5bfe18c06419ce8dc83"
+    },
+    {
+      "name": "extended-brave-2-use-result",
+      "frame": 6141,
+      "rgbaSha256": "518c4edaa00beb7e559a2ca5a920a980070e733ae528ef805637b1e6592fd057"
+    },
+    {
+      "name": "extended-brave-forecast-3",
+      "frame": 4736,
+      "rgbaSha256": "65d3b90e86fbddc25ddc205591578b9e28a9248ab86522a2499acb148aec8382"
+    },
+    {
+      "name": "extended-brave-3-use-result",
+      "frame": 6141,
+      "rgbaSha256": "fffdda40fa7b339caf38be27469f08bb43dc56755dc1dc4ec5364a8afe7ab192"
+    }
+  ],
+  "manualVisualChecks": [
+    {
+      "id": "VIS-BRAVE-FORECAST-1",
+      "method": "manual-capture-inspection-not-automated-OCR",
+      "reviewedOn": "2026-11-01",
+      "capture": "extended-brave-forecast-1",
+      "weaponUses": 1,
+      "asGap": 4,
+      "displayedMultiplier": 2
+    },
+    {
+      "id": "VIS-BRAVE-FORECAST-2",
+      "method": "manual-capture-inspection-not-automated-OCR",
+      "reviewedOn": "2026-11-01",
+      "capture": "extended-brave-forecast-2",
+      "weaponUses": 2,
+      "asGap": 4,
+      "displayedMultiplier": 2
+    },
+    {
+      "id": "VIS-BRAVE-FORECAST-3",
+      "method": "manual-capture-inspection-not-automated-OCR",
+      "reviewedOn": "2026-11-01",
+      "capture": "extended-brave-forecast-3",
+      "weaponUses": 3,
+      "asGap": 4,
+      "displayedMultiplier": 4
+    }
+  ]
+}

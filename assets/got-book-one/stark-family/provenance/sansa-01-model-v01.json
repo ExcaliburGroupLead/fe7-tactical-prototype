@@ -1,0 +1,16 @@
+{
+  "name": "sansa-01-model-v01",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/sansa-01-model-v01.png",
+  "sha256": "4b175a51740108f45a3575d360d9eeb8cb62a473efc55c000599cfb0380e674a",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-c8335aaf-c1fe-4460-8320-5921891d193e.png",
+  "source_match": "exact SHA256 match",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/sansa-01-model-v01.txt",
+  "prompt_sha256": "c2a5d93df8ec1b21aa9e85c263f6b88b2189f5b8670960b5888dddd0efcba864",
+  "prompt_note": "Saved project specification associated with previously generated model; invocation recovered from parent task context, not tool-result store",
+  "references": null,
+  "reference_note": "Initial generation reference arguments not captured in this agent context",
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "superseded_by_sansa-01-model-v02",
+  "image_mutation": "None; exact source match when listed"
+}

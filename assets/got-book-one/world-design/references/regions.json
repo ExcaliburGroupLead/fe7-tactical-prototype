@@ -1,0 +1,931 @@
+{
+  "schema": "got-world-regional-art-briefs.v1",
+  "researched_on": "2026-11-01",
+  "status": "proposal_awaiting_user_visual_approval",
+  "scope": "Nine major Westerosi regions plus the Free Folk beyond the Wall; two proposed sheets per group, civilians and military/warriors.",
+  "baseline": "Book-based world for a Book 1 project. Later stable cultural/geographical evidence is labeled and does not authorize later plot events.",
+  "global_rules": [
+    "All six unnamed individuals per region are original designs, not canonical named people.",
+    "Environmental and cultural evidence informs the proposal; exact palettes, garment construction, faces, social-role sampling and uniform cuts are invented art direction.",
+    "Represent adult ages, builds, occupations, social classes and genders with practical coverage and dignified faces. No sexualized armor.",
+    "Equipment, wealth and employer distinguish people; do not turn the ruling house colors into universal regional clothing.",
+    "Do not depict all civilians as poor or all soldiers as heavily armored knights.",
+    "No combat stats, unit rules, story battles or map implementation are defined here.",
+    "Where a woman is proposed in a generic feudal military role, that is explicitly an individual design choice, not an assertion of gender-equal military institutions in Book 1."
+  ],
+  "page_structure": {
+    "civilian_sheet": "Three distinct adult occupation models, each front and back; head/expression details; practical tool/material close-ups; modest proposed palette; clear region and role labels.",
+    "military_sheet": "Three distinct adult retainer/levy/specialist silhouettes, each full-body and equipment study; functional protective coverage; separate household insignia options; no implication that this is a canon standard army."
+  },
+  "regions": [
+    {
+      "id": "north",
+      "name": "The North",
+      "evidence_anchors": [
+        "Cold, sparsely settled land with forests, mountains, moors and coastal settlements; White Harbor provides an urban contrast.",
+        "Northern martial equipment includes mail, heavy wool/fur cloaks and varied weapons; northern subcultures are not interchangeable."
+      ],
+      "environment": "Cold woodland settlement, working harbor and upland paths; show weather exposure through layers, not permanent snow on everyone.",
+      "proposed_materials": [
+        "coarse and fine wool",
+        "linen underlayers",
+        "weathered leather",
+        "restrained fur",
+        "iron and mail"
+      ],
+      "proposed_palette": [
+        "peat brown",
+        "slate grey",
+        "faded indigo",
+        "cream wool",
+        "muted forest green"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Winter-town wool worker",
+          "person_proposal": "Adult woman, broad practical build, modest working household",
+          "silhouette_proposal": "Layered apron and wrapped shoulders; upright work posture",
+          "clothing_proposal": "Plain grey wool dress over linen, removable warm shawl, leather shoes",
+          "equipment_proposal": "Spindle, folded wool, shears shown as a craft tool",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "White Harbor fish seller",
+          "person_proposal": "Older adult man, lean coastal worker",
+          "silhouette_proposal": "Short outer coat, basket carried low, visible sturdy boots",
+          "clothing_proposal": "Blue-grey wool coat, stained work apron, knitted or woven cap",
+          "equipment_proposal": "Fish basket, rope handle, small balance scale",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Upland household trader",
+          "person_proposal": "Adult woman of modest prosperity, weathered face",
+          "silhouette_proposal": "Long travel cloak over a neat narrow tunic/dress, satchel",
+          "clothing_proposal": "Better-finished brown wool, fur-lined collar used sparingly, plain silver fastening",
+          "equipment_proposal": "Ledger board, cloth bundle, walking staff",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Household spear retainer",
+          "person_proposal": "Adult man, trained, average athletic build",
+          "silhouette_proposal": "Mail column beneath broad wool-cloaked shoulders; vertical spear",
+          "clothing_proposal": "Mail shirt over padded wool, plain iron helm, worn boots",
+          "equipment_proposal": "Spear, wooden shield, side knife; one optional clearly labeled house badge",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Woodland bow levy",
+          "person_proposal": "Adult man, lean rural build",
+          "silhouette_proposal": "Compact hood, unarmored elbows, long bow silhouette",
+          "clothing_proposal": "Brown and moss wool, padded vest, simple leather bracer",
+          "equipment_proposal": "Wooden bow, mixed quiver, small utility knife",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Upland clan fighter",
+          "person_proposal": "Adult woman, sturdy older warrior; proposed individual, not a universal gender rule",
+          "silhouette_proposal": "Heavy rectangular cloak, round shield, practical stance",
+          "clothing_proposal": "Layered wool, modest leather protection, small mail repair pieces",
+          "equipment_proposal": "Short axe and round shield; no generic horned helmet",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "Do not give every northerner a direwolf or Stark grey uniform.",
+        "The Neck, White Harbor, mountain clans and inland towns have different traditions. These three studies are samples.",
+        "Exact female clan-warrior identity and every garment cut are original choices; no claim of uniform recruitment practice."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/North",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Geography/economy; a mixture of book and worldbook citations, not all direct AGOT."
+        },
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Northmen",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Mail and wool/fur equipment; many clothing details are later stable cultural descriptions."
+        }
+      ]
+    },
+    {
+      "id": "vale",
+      "name": "The Vale",
+      "evidence_anchors": [
+        "Fertile valleys and settlements are enclosed by high mountains; trade also runs through Gulltown.",
+        "Vale noble culture values knighthood; mountain clans and the Three Sisters are distinct populations."
+      ],
+      "environment": "Cultivated valley, windy pass and trading town.",
+      "proposed_materials": [
+        "wool",
+        "linen",
+        "leather",
+        "steel/mail",
+        "plain ceramic"
+      ],
+      "proposed_palette": [
+        "stone grey",
+        "oat cream",
+        "muted blue",
+        "russet",
+        "dark green"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Valley orchard keeper",
+          "person_proposal": "Adult woman, strong working build",
+          "silhouette_proposal": "Full work apron, rolled outer sleeves, broad picking basket",
+          "clothing_proposal": "Cream linen underdress, russet wool overskirt, kerchief, muddy shoes",
+          "equipment_proposal": "Apples, pruning tool, woven basket",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Pass muleteer",
+          "person_proposal": "Adult man, wiry working traveler",
+          "silhouette_proposal": "Hooded short cloak, compact tied baggage, planted walking stance",
+          "clothing_proposal": "Thick undyed wool, leather belt and gloves, hard-worn boots",
+          "equipment_proposal": "Lead rope, pack straps, walking staff; mule equipment study only",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Gulltown cloth merchant",
+          "person_proposal": "Older adult woman, prosperous but not noble",
+          "silhouette_proposal": "Neat layered gown, tailored mantle, ordered bundles",
+          "clothing_proposal": "Fine muted-blue wool, cream linen, small practical jewelry",
+          "equipment_proposal": "Cloth bolts, account booklet, coin purse",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Household knight",
+          "person_proposal": "Adult man, well-equipped noble retainer",
+          "silhouette_proposal": "Articulated steel silhouette with a modest surcoat",
+          "clothing_proposal": "Mail and partial plate over padding; well-kept riding boots",
+          "equipment_proposal": "Lance shown separately, sword, heater-shaped shield",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Pass gate guard",
+          "person_proposal": "Adult man, seasoned local retainer",
+          "silhouette_proposal": "Broad protective shoulder shape, open-faced helm, upright polearm",
+          "clothing_proposal": "Mail, thick grey wool, practical leather gloves",
+          "equipment_proposal": "Spear, side sword, compact shield",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Valley bow levy",
+          "person_proposal": "Adult man, younger working farmer",
+          "silhouette_proposal": "Light padded torso and long bow, small cloak",
+          "clothing_proposal": "Undyed wool and quilted vest, soft cap, plain shoes",
+          "equipment_proposal": "Bow, arrows, belt knife",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "No region-wide Arryn falcon-and-moon uniform; only a labeled retainer may wear its employer’s badge.",
+        "Do not depict mountain clans as if they were Vale feudal knights.",
+        "Orchard/muleteer/merchant compositions are proposed occupation samples."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Vale_of_Arryn",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Geography, fertile valley, Gulltown and knightly culture; referenced AGOT and broader setting material."
+        }
+      ]
+    },
+    {
+      "id": "riverlands",
+      "name": "The Riverlands",
+      "evidence_anchors": [
+        "Fertile plains, forests and rivers around the Trident support fishing, grain and river trade.",
+        "Central location makes the region vulnerable to war; people are not a single lord’s household."
+      ],
+      "environment": "Riverbank ferry, grain village and market road; use damp hems and workwear without automatically depicting wartime devastation.",
+      "proposed_materials": [
+        "linen",
+        "wool",
+        "reed wicker",
+        "rope",
+        "leather",
+        "wood and mail"
+      ],
+      "proposed_palette": [
+        "river blue-grey",
+        "reed green",
+        "mud brown",
+        "unbleached linen",
+        "faded red"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Ferry keeper",
+          "person_proposal": "Adult woman, middle-aged, strong arms",
+          "silhouette_proposal": "Long pole and rolled cloak create a tall narrow silhouette",
+          "clothing_proposal": "Layered wool tunic and practical trousers or tucked skirt, leather belt",
+          "equipment_proposal": "Ferry pole, coiled rope, toll pouch",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Grain mill worker",
+          "person_proposal": "Adult man, stocky working build",
+          "silhouette_proposal": "Wide flour-dusted apron and sack carried at hip",
+          "clothing_proposal": "Cream linen shirt, brown wool trousers, cloth cap",
+          "equipment_proposal": "Small grain sack, wooden scoop, mill tally",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Roadside innkeeper",
+          "person_proposal": "Adult woman, older, modestly prosperous",
+          "silhouette_proposal": "Orderly apron over a full skirt, keys at waist",
+          "clothing_proposal": "Muted red-brown wool gown, linen coif and apron",
+          "equipment_proposal": "Key ring, pottery jug, wooden cup",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "River-ford spear levy",
+          "person_proposal": "Adult man, farming background",
+          "silhouette_proposal": "Padded narrow torso, spear taller than wearer, broad practical shield",
+          "clothing_proposal": "Patched quilted coat, short wool cloak, simple iron cap",
+          "equipment_proposal": "Spear, wooden shield, small utility blade",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "River-lord man-at-arms",
+          "person_proposal": "Adult man, trained retainer",
+          "silhouette_proposal": "Mail and steel helm; compact sword-and-shield profile",
+          "clothing_proposal": "Mail shirt, blue-grey surcoat proposed for an unnamed household",
+          "equipment_proposal": "Sword, shield, glove; badges differ by employer",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Woodland scout archer",
+          "person_proposal": "Adult woman, skilled local hunter; proposed individual",
+          "silhouette_proposal": "Hood and short cloak with low-profile equipment",
+          "clothing_proposal": "Green-brown wool, soft leather footwear, simple bracer",
+          "equipment_proposal": "Bow, arrows, rope and small belt pouch",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "Do not put every person in Tully trout heraldry.",
+        "The three military roles are design samples, not a documented standardized Riverlands troop list.",
+        "A woman scout is an original individual proposal, not a claim about typical feudal levy composition."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Riverlands",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Geography and economy include book-cited fishing, grain barges and river commerce."
+        }
+      ]
+    },
+    {
+      "id": "westerlands",
+      "name": "The Westerlands",
+      "evidence_anchors": [
+        "Hills and mines produce gold and silver; the region also has farms, forests and towns.",
+        "Lannisport and Casterly Rock’s wealth does not mean every resident is richly dressed."
+      ],
+      "environment": "Mine settlement, workshop district and prosperous town; material wear and tailoring separate social class.",
+      "proposed_materials": [
+        "rough wool",
+        "linen",
+        "leather aprons",
+        "steel/mail",
+        "small copper or brass trim",
+        "fine cloth only for wealthier roles"
+      ],
+      "proposed_palette": [
+        "earth brown",
+        "charcoal",
+        "ochre",
+        "muted burgundy",
+        "cream"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Mine laborer",
+          "person_proposal": "Adult man, broad working build, tired but dignified",
+          "silhouette_proposal": "Heavy apron, compact cap, tool held safely at side",
+          "clothing_proposal": "Patched wool and linen, leather gloves, reinforced boots",
+          "equipment_proposal": "Hand pick, hooded lamp, ore sample basket; no fantasy glowing ore",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Lannisport metalworker",
+          "person_proposal": "Adult woman, skilled craft worker",
+          "silhouette_proposal": "Sleeveless leather work apron over covered arms",
+          "clothing_proposal": "Plain linen shirt, charcoal wool skirt/trousers, practical shoes",
+          "equipment_proposal": "Hammer, tongs and finished buckle study",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Prosperous town factor",
+          "person_proposal": "Older adult woman, comfortable merchant class",
+          "silhouette_proposal": "Tailored mantle and neat belt pouch, measured posture",
+          "clothing_proposal": "Burgundy wool gown, fine linen neckline, restrained metal clasp",
+          "equipment_proposal": "Account ledger, sealed packet, coin scale",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Local farm levy",
+          "person_proposal": "Adult man, rural working build",
+          "silhouette_proposal": "Simple padded coat and upright spear, little polished metal",
+          "clothing_proposal": "Brown quilted clothing, iron cap, mismatched leather repairs",
+          "equipment_proposal": "Spear, plain wooden shield, utility knife",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Household armored retainer",
+          "person_proposal": "Adult man, trained professional",
+          "silhouette_proposal": "Mail and partial plate with a clean cloth silhouette",
+          "clothing_proposal": "Steel/mail over padding, muted red cloth only for a labeled Lannister household option",
+          "equipment_proposal": "Sword, shield and optional lion-badge comparison inset",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Town crossbow guard",
+          "person_proposal": "Adult woman, proposed hired guard; practical athletic build",
+          "silhouette_proposal": "Compact bow across chest, quiver at belt, open-faced helm",
+          "clothing_proposal": "Padded charcoal coat, short mail collar, plain leather belt",
+          "equipment_proposal": "Crossbow, bolt case, belt sword",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "House Lannister red/gold and lion badges belong to that household, not all Westermen.",
+        "Gender of the unnamed town guard is proposed game art direction.",
+        "Do not show all miners as slaves or all soldiers as heavy knights."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Westerlands",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Mines, farms, forests and local wealth gradient; regional citations span AGOT and worldbook."
+        }
+      ]
+    },
+    {
+      "id": "reach",
+      "name": "The Reach",
+      "evidence_anchors": [
+        "The Reach is fertile and heavily settled, with fruit, grain, vineyards and prosperous towns.",
+        "Knightly culture and substantial wealth coexist with ordinary agricultural labor."
+      ],
+      "environment": "Orchards, fields, wine trade and an Oldtown craft quarter.",
+      "proposed_materials": [
+        "linen",
+        "fine and coarse wool",
+        "leather",
+        "wicker",
+        "ceramic",
+        "mail and steel"
+      ],
+      "proposed_palette": [
+        "flax cream",
+        "leaf green",
+        "soft russet",
+        "wine plum",
+        "warm grey"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Orchard laborer",
+          "person_proposal": "Adult man, lean outdoor worker",
+          "silhouette_proposal": "Broad harvest basket, short work coat, sun hat",
+          "clothing_proposal": "Undyed linen, faded green wool outer layer, practical boots",
+          "equipment_proposal": "Fruit basket, pruning tool, cloth wrap",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Vineyard cooper",
+          "person_proposal": "Adult woman, strong skilled craft worker",
+          "silhouette_proposal": "Leather apron, barrel hoop and mallet distinguish role",
+          "clothing_proposal": "Covered linen sleeves, brown wool trousers/skirt, apron and gloves",
+          "equipment_proposal": "Wooden mallet, barrel stave, hoop sample",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Oldtown bookseller",
+          "person_proposal": "Older adult woman, literate prosperous tradesperson",
+          "silhouette_proposal": "Long neat gown and short mantle, small stacked books",
+          "clothing_proposal": "Fine muted-plum wool, cream linen, modest belt purse",
+          "equipment_proposal": "Bound books, wrapping cord, inventory tally",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Landed household knight",
+          "person_proposal": "Adult man, young adult noble retainer",
+          "silhouette_proposal": "Well-fitted plate/mail and restrained cloth surcoat",
+          "clothing_proposal": "Polished but functional armor; subdued house-specific cloth option",
+          "equipment_proposal": "Lance shown separately, sword, shield",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Town pike or spear guard",
+          "person_proposal": "Adult man, solid professional build",
+          "silhouette_proposal": "Long vertical polearm, short practical mantle",
+          "clothing_proposal": "Quilted cream/grey coat, mail collar and plain steel helm",
+          "equipment_proposal": "Long spear or pike, short side sword; exact length is proposed",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Rural bow levy",
+          "person_proposal": "Adult woman, proposed experienced hunter",
+          "silhouette_proposal": "Light torso, bow and quiver, cloak pinned out of way",
+          "clothing_proposal": "Plain wool over linen, simple leather bracer",
+          "equipment_proposal": "Wooden bow, arrows, small work knife",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "Green-and-gold roses identify a Tyrell household option, not all Reach citizens or soldiers.",
+        "The bookseller/cooper roles and military outfit cuts are plausible art proposals; do not mark them as named canonical people.",
+        "No magical woodland elf appearance or floral armor on every farmer."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Reach",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Geography, agricultural products, wine, towns and wealth; many details use broader setting citations."
+        }
+      ]
+    },
+    {
+      "id": "stormlands",
+      "name": "The Stormlands",
+      "evidence_anchors": [
+        "Rain, rugged shores, mountains and forests such as the rainwood define much of the region.",
+        "Rainy land also supports farming and ports; people include coastal, woodland and marcher communities."
+      ],
+      "environment": "Wet woodland, windswept fishing town and stony border road.",
+      "proposed_materials": [
+        "dense wool",
+        "linen underlayers",
+        "oiled leather proposal",
+        "rope",
+        "wood",
+        "mail and steel"
+      ],
+      "proposed_palette": [
+        "wet slate",
+        "dark moss",
+        "weathered brown",
+        "undyed cream",
+        "muted amber"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Rainwood forester",
+          "person_proposal": "Adult woman, robust practical worker",
+          "silhouette_proposal": "Shoulder cape and bundled timber, broad boot stance",
+          "clothing_proposal": "Dense green-grey wool, leather gloves, reinforced boots",
+          "equipment_proposal": "Wood axe used as a work tool, measuring cord, cut timber",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Coastal net maker",
+          "person_proposal": "Older adult man, wiry maritime craft worker",
+          "silhouette_proposal": "Net draped over forearm and short protective cape",
+          "clothing_proposal": "Brown wool, apron, soft cap, worn shoes",
+          "equipment_proposal": "Netting shuttle, rope, mended net",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Market household steward",
+          "person_proposal": "Adult woman, middling household employee",
+          "silhouette_proposal": "Neat hooded cloak and account pouch, long skirt",
+          "clothing_proposal": "Better wool cloak, linen gown, simple bronze fastening",
+          "equipment_proposal": "Provision ledger, keys, bundled cloth",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Castle household retainer",
+          "person_proposal": "Adult man, seasoned professional",
+          "silhouette_proposal": "Rain cloak over mail, broad shield and closed belt line",
+          "clothing_proposal": "Mail shirt, dark wool, practical open-faced helmet",
+          "equipment_proposal": "Spear and shield, belt sword; optional employer’s badge",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Forest archer",
+          "person_proposal": "Adult man, lean woodsman",
+          "silhouette_proposal": "Low hood, short cloak, long bow",
+          "clothing_proposal": "Brown-green padded clothing, leather bracer",
+          "equipment_proposal": "Bow, quiver and utility knife",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Marcher mounted retainer",
+          "person_proposal": "Adult man, athletic adult; mounted role shown dismounted",
+          "silhouette_proposal": "Higher riding boots, mail/partial plate, sword-bearing stance",
+          "clothing_proposal": "Practical steel and wool with no compulsory stag colors",
+          "equipment_proposal": "Lance study, sword, shield, saddle-tack detail",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "Do not equate all Stormlanders with House Baratheon black/gold stags.",
+        "The archer is a plausible woodland role, not a claim that all Stormlanders are uniquely superior archers.",
+        "No permanent lightning motifs, fantasy storm magic or ceremonial antlers on ordinary troops."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Stormlands",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Regional geography, rainfall, forests and port economy; broader setting evidence explicitly used."
+        }
+      ]
+    },
+    {
+      "id": "dorne",
+      "name": "Dorne",
+      "evidence_anchors": [
+        "Hot southern region includes deserts, river valleys, coasts and the Red Mountains.",
+        "Dornish people are physically and culturally varied; coastal, desert/river and mountain populations must not be given a single face or skin tone.",
+        "Loose layered robes and spears, round shields and double-curved bows are supported by later stable cultural descriptions."
+      ],
+      "environment": "Shaded river market, sunlit caravan road and mountain pass; cloth manages sun and heat.",
+      "proposed_materials": [
+        "linen",
+        "light wool where appropriate",
+        "leather",
+        "reed wicker",
+        "ceramic",
+        "small metal plates/mail for protection"
+      ],
+      "proposed_palette": [
+        "sand cream",
+        "terracotta",
+        "faded blue",
+        "olive",
+        "dark brown; skin tones vary across individuals"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "River produce seller",
+          "person_proposal": "Adult woman, brown complexion, working household",
+          "silhouette_proposal": "Loose covered sleeves, shaded headwrap, broad produce basket",
+          "clothing_proposal": "Layered undyed linen robe, muted blue sash, practical shoes",
+          "equipment_proposal": "Fruit basket, ceramic water jug, woven mat sample",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Desert caravan handler",
+          "person_proposal": "Adult man, darker sun-exposed complexion, wiry traveler",
+          "silhouette_proposal": "Long outer robe and wrapped head covering, narrow baggage profile",
+          "clothing_proposal": "Breathable cream and earth-toned layers, sturdy footwear",
+          "equipment_proposal": "Lead rope, waterskin, bundled goods",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Mountain-town craft merchant",
+          "person_proposal": "Older adult woman, lighter freckled complexion, prosperous artisan",
+          "silhouette_proposal": "Structured light-wool mantle over modest robe, orderly tools",
+          "clothing_proposal": "Terracotta/brown wool and linen, simple metal belt fastening",
+          "equipment_proposal": "Ceramic samples, small ledger, cloth-wrapped tools",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Spear-and-round-shield retainer",
+          "person_proposal": "Adult woman, athletic adult, coastal/river background proposed",
+          "silhouette_proposal": "Long spear, round shield, protected torso with mobile layered hem",
+          "clothing_proposal": "Linen layers and functional leather/mail protection, head cloth or simple helm",
+          "equipment_proposal": "Spear, round metal-faced shield, belt blade",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Desert bow scout",
+          "person_proposal": "Adult man, lean darker-complexioned traveler",
+          "silhouette_proposal": "Wrapped hood and compact double-curved bow, light quiver",
+          "clothing_proposal": "Loose layered linen with practical bracer and covered torso",
+          "equipment_proposal": "Double-curved bow, arrows, waterskin",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Mountain-pass man-at-arms",
+          "person_proposal": "Adult man, lighter complexion, stout adult",
+          "silhouette_proposal": "Mail and thicker short mantle, broad shield silhouette",
+          "clothing_proposal": "Mail over padding, light wool and linen, practical steel cap",
+          "equipment_proposal": "Spear, shield and side sword",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "These three faces are individual proposals illustrating diversity, not rigid racial uniforms or a complete population taxonomy.",
+        "Do not translate an in-universe stereotype into personality, sensual costume or moral character.",
+        "No universal Martell sun-and-spear orange uniform. Armor protects the same body areas regardless of gender.",
+        "Clothing and armament evidence often comes from later books; use stable culture without importing later plot."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Dorne",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Geography, rivers and climate."
+        },
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Dornishmen",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Physical diversity, layered robes and weapon preferences; in-universe categories and later-book sources require qualification."
+        }
+      ]
+    },
+    {
+      "id": "crownlands",
+      "name": "The Crownlands",
+      "evidence_anchors": [
+        "King’s Landing is a major port and craft/trade center; surrounding country includes fishing, farming and the kingswood.",
+        "King’s Landing City Watch are specifically gold cloaks; Book 1 descriptions support heavy golden wool, black armor/boots/gloves, mail, spears and cudgels."
+      ],
+      "environment": "Crowded city street, dockside workshop and rural market; separate metropolitan uniforms from local household service.",
+      "proposed_materials": [
+        "coarse and fine wool",
+        "linen",
+        "leather",
+        "mail",
+        "iron",
+        "rope",
+        "gold-dyed wool only for the Watch"
+      ],
+      "proposed_palette": [
+        "stone grey",
+        "brick russet",
+        "indigo",
+        "brown",
+        "gold watch accent"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Street bread seller",
+          "person_proposal": "Adult woman, working class, varied urban complexion",
+          "silhouette_proposal": "Apron and wide shallow carrying tray",
+          "clothing_proposal": "Plain linen and patched wool, kerchief, practical shoes",
+          "equipment_proposal": "Bread tray, cloth cover and small coin pouch",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Dockside rope worker",
+          "person_proposal": "Adult man, strong craft worker, foreign-trade-influenced city population possible",
+          "silhouette_proposal": "Rolled rope coil and long apron, sleeves covered or rolled for work",
+          "clothing_proposal": "Dark wool trousers, plain linen shirt, leather apron",
+          "equipment_proposal": "Rope spool, marlinspike work tool, gloves",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Prosperous city clerk",
+          "person_proposal": "Adult woman, literate merchant household employee",
+          "silhouette_proposal": "Neat fitted mantle, small document satchel",
+          "clothing_proposal": "Good indigo wool, cream linen neckline, modest fastening",
+          "equipment_proposal": "Ledger, quill case, wax-sealed packet",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "King’s Landing City Watch",
+          "person_proposal": "Adult man, professional watchman",
+          "silhouette_proposal": "Heavy golden cloak over black mail/armor and upright spear",
+          "clothing_proposal": "Gold-dyed wool cloak, black armor, black boots and gloves",
+          "equipment_proposal": "Long iron-headed spear and iron cudgel; optional sword detail",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Rural local levy",
+          "person_proposal": "Adult man, farming background",
+          "silhouette_proposal": "Plain padded coat, simple shield and spear; no gold cloak",
+          "clothing_proposal": "Undyed wool and patched linen, iron cap if affordable",
+          "equipment_proposal": "Spear, wooden shield, small utility blade",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Crownlands household retainer",
+          "person_proposal": "Adult woman, proposed individual guard",
+          "silhouette_proposal": "Mail/partial plate and short dark mantle, clear fitted armor",
+          "clothing_proposal": "Practical steel and wool, one small fictional or omitted employer badge",
+          "equipment_proposal": "Sword, shield, gloves; no automatic City Watch colors",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "Do not use Gold Cloaks as a uniform for every Crownlands soldier.",
+        "Avoid the four-gold-disk officer breastplate as verified Book 1 evidence: reviewed citations for that detail are ACOK.",
+        "The female household guard is original art direction, not a statement about standard recruitment in AGOT.",
+        "No universal modern city ethnic coding; the capital has local and visiting people."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Crownlands",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Capital economy, geography and rural contrast."
+        },
+        {
+          "url": "https://awoiaf.westeros.org/index.php/City_Watch_of_King%27s_Landing",
+          "type": "chapter_cited_secondary_reference",
+          "use": "AGOT 49 supports long spears; AGOT 65 supports golden wool cloaks, mail, black clothing/armor and cudgels."
+        }
+      ]
+    },
+    {
+      "id": "iron-islands",
+      "name": "The Iron Islands",
+      "evidence_anchors": [
+        "Rocky, rainy islands with difficult farming rely heavily on fishing; iron mining and metalworking are important.",
+        "Seafaring and raiding traditions exist, but the population also includes ordinary laborers, craftspeople and merchants."
+      ],
+      "environment": "Wet stone quay, fishing settlement and metalworking shop; salt wear, patched fabrics and restrained ornament.",
+      "proposed_materials": [
+        "dense wool",
+        "linen",
+        "weathered leather",
+        "rope",
+        "wood",
+        "iron/mail",
+        "limited brass"
+      ],
+      "proposed_palette": [
+        "charcoal",
+        "salt grey",
+        "sea green",
+        "brown",
+        "rust"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Coastal fish processor",
+          "person_proposal": "Adult woman, sturdy working adult",
+          "silhouette_proposal": "Long washable apron and basket, practical tied hair",
+          "clothing_proposal": "Layered wool with linen apron, sturdy shoes, covered arms",
+          "equipment_proposal": "Fish basket, wooden tray, small work knife sheathed",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Lordsport smith",
+          "person_proposal": "Adult man, broad skilled craft worker",
+          "silhouette_proposal": "Heavy leather apron and compact tool belt",
+          "clothing_proposal": "Plain linen shirt, wool trousers, leather gloves",
+          "equipment_proposal": "Hammer, tongs, axe-head and buckle samples",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Ship-owning trader",
+          "person_proposal": "Older adult woman, prosperous maritime household",
+          "silhouette_proposal": "Weathered but well-cut long coat, document case",
+          "clothing_proposal": "Fine dark wool, good boots, restrained metal brooch",
+          "equipment_proposal": "Cargo tally, rolled chart, seal pouch",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Longship boarding fighter",
+          "person_proposal": "Adult man, muscular adult sailor",
+          "silhouette_proposal": "Compact mail torso, short axe, round shield",
+          "clothing_proposal": "Mail over wool, leather belt, practical helmet",
+          "equipment_proposal": "Single-bladed axe, round wooden shield, small side knife",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Shipboard bowman",
+          "person_proposal": "Adult woman, proposed experienced sailor-warrior",
+          "silhouette_proposal": "Short coat and compact standing stance with bow",
+          "clothing_proposal": "Wool and leather protection, bracer, firm footwear",
+          "equipment_proposal": "Bow, quiver, coiled line; no flintlock or fantasy harpoon",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Harbor household guard",
+          "person_proposal": "Adult man, older seasoned retainer",
+          "silhouette_proposal": "Heavier mail and simple steel cap, vertical spear",
+          "clothing_proposal": "Dark wool cloak, mail, leather gloves",
+          "equipment_proposal": "Spear, shield and sword",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "Do not mark every islander with Greyjoy krakens or make every civilian a raider.",
+        "Ordinary equipment and named occupations are illustrative design proposals; specific headgear is not a uniform claim.",
+        "Do not copy television costume templates or use a generic horned Viking helmet.",
+        "Island culture has social hierarchies and coercive labor, but these six studies are not a complete social census."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Iron_Islands",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Weather, fishing, ore and metalworking economy; sources include worldbook and novels."
+        },
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Ironborn",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Seafaring/reaving culture with AGOT appendix citation; visual particulars remain proposed."
+        }
+      ]
+    },
+    {
+      "id": "free-folk",
+      "name": "Free Folk · Beyond the Wall",
+      "evidence_anchors": [
+        "Free Folk comprise varied settlements and clans beyond the Wall, not one uniform nation or standing army.",
+        "Women can fight as spearwives; common equipment varies widely, with hides/leather, bows, spears, axes and limited salvaged metal.",
+        "Specific Thenn bronze equipment is a distinct tradition, documented later; it must not be assigned to everyone."
+      ],
+      "environment": "Forest homestead, trapping route and rough communal camp; functional repairs, warm layers and individual ownership.",
+      "proposed_materials": [
+        "sewn sheepskin",
+        "wool",
+        "hide",
+        "leather",
+        "wood",
+        "bone fittings sparingly",
+        "small salvaged metal pieces"
+      ],
+      "proposed_palette": [
+        "undyed brown",
+        "cream hide",
+        "charcoal",
+        "lichen green",
+        "small faded cloth accents"
+      ],
+      "civilian_archetypes": [
+        {
+          "role": "Hide worker",
+          "person_proposal": "Adult woman, older skilled household worker",
+          "silhouette_proposal": "Warm layered coat, tied apron, careful seated or standing work pose",
+          "clothing_proposal": "Sewn hide and wool, practical mitts and boots",
+          "equipment_proposal": "Scraping tool, folded hide, bone needle case",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Forest trapper",
+          "person_proposal": "Adult man, lean experienced adult",
+          "silhouette_proposal": "Hood, small pack and fur-wrapped boot silhouette",
+          "clothing_proposal": "Patched wool and sheepskin, simple leather bindings",
+          "equipment_proposal": "Rope snare, staff, food pouch; hunting tools, not a uniform arsenal",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Camp provision keeper",
+          "person_proposal": "Adult woman, strong adult community member",
+          "silhouette_proposal": "Broad load-carrying frame and layered winter clothing",
+          "clothing_proposal": "Warm sheepskin/wool garments, hood and mitts",
+          "equipment_proposal": "Basket, cooking pot, wooden scoop and bundled provisions",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "soldier_or_warrior_archetypes": [
+        {
+          "role": "Spearwife",
+          "person_proposal": "Adult woman, muscular practical adult",
+          "silhouette_proposal": "Long spear and skin-covered round shield, fully protected torso",
+          "clothing_proposal": "Sewn sheepskin and boiled-leather protection, warm boots",
+          "equipment_proposal": "Spear, round hide-on-wicker shield, utility knife",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Forest bow hunter-warrior",
+          "person_proposal": "Adult man, wiry adult",
+          "silhouette_proposal": "Low hood and short cloak, wooden bow and small quiver",
+          "clothing_proposal": "Wool/hide layers, patched leather bracer",
+          "equipment_proposal": "Wooden bow, mixed arrows, small hatchet",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        },
+        {
+          "role": "Independent axe fighter",
+          "person_proposal": "Adult man, broad older adult",
+          "silhouette_proposal": "Mismatched protective layers and compact axe, irregular shield",
+          "clothing_proposal": "Heavy hide coat with one salvaged mail patch, no standard insignia",
+          "equipment_proposal": "Simple axe, repaired round shield, rope belt",
+          "status": "original_archetype_design_not_a_canonical_uniform"
+        }
+      ],
+      "design_boundaries": [
+        "Call this a warrior study, not a national soldier uniform or centralized army.",
+        "These are independent generic individuals, not named later-book leaders or a scene from a later march.",
+        "Do not copy TV Thenn facial scars/cannibal stereotype as universal Free Folk identity.",
+        "Bone decorations are optional crafted fittings, not automatic skeletal armor on everyone.",
+        "Military/cultural detail relies heavily on later stable descriptions; no later storyline is imported."
+      ],
+      "sources": [
+        {
+          "url": "https://awoiaf.westeros.org/index.php/Free_folk",
+          "type": "chapter_cited_secondary_reference",
+          "use": "Culture, independent communities, spearwives and varied equipment; many detailed citations are ACOK/ASOS and later."
+        }
+      ]
+    }
+  ],
+  "research_note": "Primary-author/publisher evidence was sought for the supernatural brief. Regional summaries here rely on chapter-cited A Wiki of Ice and Fire pages, whose source books range beyond AGOT. Source text and third-party illustrations are not copied into assets."
+}

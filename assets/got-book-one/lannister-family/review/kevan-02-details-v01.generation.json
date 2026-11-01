@@ -1,0 +1,26 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-8866cdc7-7c5e-413d-8c02-7a95f4ae9fe7.png",
+  "output": "sheets/kevan-02-details-v01.png",
+  "prompt": "prompts/kevan-02-details-v01-effective.txt",
+  "model_inspected": "sheets/kevan-01-model-v01.png",
+  "reference_passed": false,
+  "generator": "built-in image_gen",
+  "approval": "pending",
+  "previous_attempt": {
+    "route": "built-in image_gen with model reference",
+    "outcome": "No image returned; earlier wrapper did not retain rejection reason"
+  },
+  "visual_qa": {
+    "inspected": true,
+    "status": "reviewed_draft_approval_pending",
+    "notes": [
+      "Broad shoulders, thick waist, balding blond hair and clipped full blond beard preserved.",
+      "Six expressions, three outfits, five equipment studies, two complete standing poses and seated map gesture present.",
+      "Unreferenced recovery generation stays close to supplied model; seated study crops lower legs behind the table/panel."
+    ],
+    "image_dimensions": [
+      1448,
+      1086
+    ]
+  }
+}

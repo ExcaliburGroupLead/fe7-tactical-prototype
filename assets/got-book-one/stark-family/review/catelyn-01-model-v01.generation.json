@@ -1,0 +1,46 @@
+{
+  "id": "catelyn-01-model-v01",
+  "generator": "built-in image_gen",
+  "useCase": "stylized-concept",
+  "date": "2026-11-01",
+  "prompt": "assets/got-book-one/stark-family/prompts/catelyn-01-model-v01.txt",
+  "output": "assets/got-book-one/stark-family/sheets/catelyn-01-model-v01.png",
+  "sourcePath": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-93577b8c-4885-4650-b46b-57cf758f1ce0.png",
+  "referencedImagePaths": [],
+  "visualContinuityGuideViewed": "assets/got-book-one/stark-family/sheets/sansa-01-model-v02.png",
+  "referenceMode": "Unreferenced full-text generation. Sansa model visually consulted but not passed into tool.",
+  "approvalStatus": "pending",
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "checkedDate": "2026-11-01",
+    "notes": [
+      "Fair skin, auburn hair, blue eyes and mature adult face are readable.",
+      "Original visual identity has Tully family coloring with more mature facial structure than the Sansa model.",
+      "No weapons, injury, magic or later-story visual changes visible.",
+      "Parchment pixel-art approval-board style and proposed-design footer present.",
+      "Generated independently from text; small facial and garment-detail variation between boards remains a draft continuity consideration.",
+      "Four complete turnarounds with consistent gown, head height and baseline; front, three-quarter, side and back included.",
+      "Portrait, two hair-construction views, four material closeups, twelve palette swatches and silhouette are present.",
+      "Braid/coil hairstyle, gown cut and red ornament are design proposals; visible long hair extends to mid-back."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  },
+  "canonicalAnchors": [
+    "Book one: Catelyn Stark, born Tully, approximately 33",
+    "Fair skin, thick auburn hair, blue eyes, high cheekbones",
+    "Living adult character, no later-story changes"
+  ],
+  "artDirectionProposals": [
+    "Costume cuts, colors, trims, props, hairstyle construction and scale are design proposals",
+    "Early-book uninjured timeline",
+    "Original book-based face, no actress likeness"
+  ],
+  "fileVerification": {
+    "format": "PNG",
+    "width": 1448,
+    "height": 1086,
+    "bytes": 2953807,
+    "sha256": "10a271553346e166ef0caf20a41f44f5c5eab9adc0ecacac4fc684a5e203b967"
+  }
+}

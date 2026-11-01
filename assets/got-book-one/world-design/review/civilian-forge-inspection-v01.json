@@ -1,0 +1,759 @@
+{
+  "schema": "character-art.still-inspection.v1",
+  "status": "pass",
+  "tool": {
+    "name": "inspect_stills",
+    "version": "1.0.0",
+    "forge_commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "forge_version": "0.4.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
+  "not_proven": [
+    "Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
+    "These are concept boards, not runtime sprites or approved animation masters.",
+    "No animation, grid-cell, motion or game-size readability checks were run."
+  ],
+  "files": [
+    {
+      "input": {
+        "path": "../sheets/north-01-civilians-v01.png",
+        "sha256": "d91d827a136ed41ee787b0efefff5f2ead098cc1178757a65a1c1b33b284a796",
+        "bytes": 3175189
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1572528,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 1448,
+          "expected": 1448,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 1086,
+          "expected": 1086,
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "d91d827a136ed41ee787b0efefff5f2ead098cc1178757a65a1c1b33b284a796",
+        "bytes": 3175189,
+        "format": "PNG",
+        "source_mode": "RGB",
+        "bit_depth": 8,
+        "size": [
+          1448,
+          1086
+        ],
+        "frames": 1,
+        "conversion": "RGB -> RGBA"
+      },
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "transparent_pixels": 0,
+        "partial_pixels": 0,
+        "opaque_pixels": 1572528,
+        "binary": true,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 218837,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#EBDDC6",
+            "pixels": 13856
+          },
+          {
+            "hex": "#EADCC5",
+            "pixels": 13771
+          },
+          {
+            "hex": "#EBDDC7",
+            "pixels": 13278
+          },
+          {
+            "hex": "#EADCC6",
+            "pixels": 11411
+          },
+          {
+            "hex": "#ECDEC8",
+            "pixels": 10861
+          },
+          {
+            "hex": "#E9DBC4",
+            "pixels": 10708
+          },
+          {
+            "hex": "#EADBC4",
+            "pixels": 10539
+          },
+          {
+            "hex": "#E9DAC3",
+            "pixels": 10143
+          },
+          {
+            "hex": "#ECDEC7",
+            "pixels": 9629
+          },
+          {
+            "hex": "#EBDCC5",
+            "pixels": 8644
+          },
+          {
+            "hex": "#E9DAC2",
+            "pixels": 8525
+          },
+          {
+            "hex": "#E9DBC5",
+            "pixels": 7935
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../sheets/vale-01-civilians-v01.png",
+        "sha256": "2feac795d67ff023c45382726d9eb9cc830e71dfcd33752a1f37df104186686e",
+        "bytes": 2943175
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1572528,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 1448,
+          "expected": 1448,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 1086,
+          "expected": 1086,
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "2feac795d67ff023c45382726d9eb9cc830e71dfcd33752a1f37df104186686e",
+        "bytes": 2943175,
+        "format": "PNG",
+        "source_mode": "RGB",
+        "bit_depth": 8,
+        "size": [
+          1448,
+          1086
+        ],
+        "frames": 1,
+        "conversion": "RGB -> RGBA"
+      },
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "transparent_pixels": 0,
+        "partial_pixels": 0,
+        "opaque_pixels": 1572528,
+        "binary": true,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 291110,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#EBE0CA",
+            "pixels": 14639
+          },
+          {
+            "hex": "#EBDFC9",
+            "pixels": 13867
+          },
+          {
+            "hex": "#ECE1CB",
+            "pixels": 13270
+          },
+          {
+            "hex": "#ECE0CA",
+            "pixels": 11535
+          },
+          {
+            "hex": "#EBDFC8",
+            "pixels": 11397
+          },
+          {
+            "hex": "#EADEC8",
+            "pixels": 11259
+          },
+          {
+            "hex": "#EADEC7",
+            "pixels": 10879
+          },
+          {
+            "hex": "#EADFC9",
+            "pixels": 10756
+          },
+          {
+            "hex": "#ECE1CC",
+            "pixels": 10153
+          },
+          {
+            "hex": "#EBE0CB",
+            "pixels": 9491
+          },
+          {
+            "hex": "#EBE0C9",
+            "pixels": 7873
+          },
+          {
+            "hex": "#EDE2CC",
+            "pixels": 7843
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../sheets/riverlands-01-civilians-v01.png",
+        "sha256": "a81b2255a79fff40f2146cb8a64128c25df3211c3ceae7b801c5ebfb467c570b",
+        "bytes": 2651938
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1572528,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 1448,
+          "expected": 1448,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 1086,
+          "expected": 1086,
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "a81b2255a79fff40f2146cb8a64128c25df3211c3ceae7b801c5ebfb467c570b",
+        "bytes": 2651938,
+        "format": "PNG",
+        "source_mode": "RGB",
+        "bit_depth": 8,
+        "size": [
+          1448,
+          1086
+        ],
+        "frames": 1,
+        "conversion": "RGB -> RGBA"
+      },
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "transparent_pixels": 0,
+        "partial_pixels": 0,
+        "opaque_pixels": 1572528,
+        "binary": true,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 229520,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#F4F0E2",
+            "pixels": 23153
+          },
+          {
+            "hex": "#F3EFE1",
+            "pixels": 21074
+          },
+          {
+            "hex": "#F4F0E3",
+            "pixels": 17939
+          },
+          {
+            "hex": "#F4EFE1",
+            "pixels": 17105
+          },
+          {
+            "hex": "#F3EEE0",
+            "pixels": 16181
+          },
+          {
+            "hex": "#F5F1E4",
+            "pixels": 15010
+          },
+          {
+            "hex": "#F3EEDF",
+            "pixels": 13136
+          },
+          {
+            "hex": "#F5F1E3",
+            "pixels": 12893
+          },
+          {
+            "hex": "#F3EFE0",
+            "pixels": 12423
+          },
+          {
+            "hex": "#F4EFE2",
+            "pixels": 11931
+          },
+          {
+            "hex": "#F3EFE2",
+            "pixels": 11264
+          },
+          {
+            "hex": "#F2EDDE",
+            "pixels": 10853
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../sheets/westerlands-01-civilians-v01.png",
+        "sha256": "583df96dfe6a2594b8212b0b8d45c87c8b5bdcd205625cc9f56bca8dad786cb5",
+        "bytes": 2880429
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1572528,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 1448,
+          "expected": 1448,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 1086,
+          "expected": 1086,
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "583df96dfe6a2594b8212b0b8d45c87c8b5bdcd205625cc9f56bca8dad786cb5",
+        "bytes": 2880429,
+        "format": "PNG",
+        "source_mode": "RGB",
+        "bit_depth": 8,
+        "size": [
+          1448,
+          1086
+        ],
+        "frames": 1,
+        "conversion": "RGB -> RGBA"
+      },
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "transparent_pixels": 0,
+        "partial_pixels": 0,
+        "opaque_pixels": 1572528,
+        "binary": true,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 197416,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#EFE1C7",
+            "pixels": 17428
+          },
+          {
+            "hex": "#EFE1C6",
+            "pixels": 14922
+          },
+          {
+            "hex": "#EEE0C6",
+            "pixels": 14806
+          },
+          {
+            "hex": "#EEE0C5",
+            "pixels": 14196
+          },
+          {
+            "hex": "#EEDFC4",
+            "pixels": 13474
+          },
+          {
+            "hex": "#EFE0C5",
+            "pixels": 12798
+          },
+          {
+            "hex": "#EFE0C6",
+            "pixels": 11819
+          },
+          {
+            "hex": "#F0E2C8",
+            "pixels": 11351
+          },
+          {
+            "hex": "#EEDFC5",
+            "pixels": 11049
+          },
+          {
+            "hex": "#F0E2C7",
+            "pixels": 9269
+          },
+          {
+            "hex": "#EDDEC3",
+            "pixels": 9221
+          },
+          {
+            "hex": "#EFE1C8",
+            "pixels": 9039
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../sheets/iron-islands-01-civilians-v01.png",
+        "sha256": "6695fd477f310830ac0e5cf5b687392748806a8d844c95cc69c623e19828aeba",
+        "bytes": 2986112
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1572528,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 1448,
+          "expected": 1448,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 1086,
+          "expected": 1086,
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "6695fd477f310830ac0e5cf5b687392748806a8d844c95cc69c623e19828aeba",
+        "bytes": 2986112,
+        "format": "PNG",
+        "source_mode": "RGB",
+        "bit_depth": 8,
+        "size": [
+          1448,
+          1086
+        ],
+        "frames": 1,
+        "conversion": "RGB -> RGBA"
+      },
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "transparent_pixels": 0,
+        "partial_pixels": 0,
+        "opaque_pixels": 1572528,
+        "binary": true,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 199805,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#EEE0C7",
+            "pixels": 13562
+          },
+          {
+            "hex": "#EDDFC5",
+            "pixels": 13326
+          },
+          {
+            "hex": "#EEE0C6",
+            "pixels": 12654
+          },
+          {
+            "hex": "#EDDFC6",
+            "pixels": 12010
+          },
+          {
+            "hex": "#EDDEC4",
+            "pixels": 10760
+          },
+          {
+            "hex": "#EEDFC5",
+            "pixels": 9977
+          },
+          {
+            "hex": "#EEE1C8",
+            "pixels": 9816
+          },
+          {
+            "hex": "#EDE0C7",
+            "pixels": 8702
+          },
+          {
+            "hex": "#EFE1C8",
+            "pixels": 8395
+          },
+          {
+            "hex": "#ECDEC4",
+            "pixels": 8076
+          },
+          {
+            "hex": "#EDE0C6",
+            "pixels": 8046
+          },
+          {
+            "hex": "#EEE1C7",
+            "pixels": 7974
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../sheets/free-folk-01-civilians-v01.png",
+        "sha256": "9c135ceda3bba0ffd3a5f629345d8e0f81fa0b57b2146913e1c3cb183fd6c0be",
+        "bytes": 3027173
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1572528,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 1448,
+          "expected": 1448,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 1086,
+          "expected": 1086,
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "9c135ceda3bba0ffd3a5f629345d8e0f81fa0b57b2146913e1c3cb183fd6c0be",
+        "bytes": 3027173,
+        "format": "PNG",
+        "source_mode": "RGB",
+        "bit_depth": 8,
+        "size": [
+          1448,
+          1086
+        ],
+        "frames": 1,
+        "conversion": "RGB -> RGBA"
+      },
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "transparent_pixels": 0,
+        "partial_pixels": 0,
+        "opaque_pixels": 1572528,
+        "binary": true,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 216770,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#ECE2D0",
+            "pixels": 15900
+          },
+          {
+            "hex": "#ECE3D1",
+            "pixels": 15897
+          },
+          {
+            "hex": "#EBE1CF",
+            "pixels": 14382
+          },
+          {
+            "hex": "#EBE1CE",
+            "pixels": 13799
+          },
+          {
+            "hex": "#EDE4D2",
+            "pixels": 12782
+          },
+          {
+            "hex": "#EBE2D0",
+            "pixels": 12337
+          },
+          {
+            "hex": "#ECE2CF",
+            "pixels": 11905
+          },
+          {
+            "hex": "#EDE3D1",
+            "pixels": 11437
+          },
+          {
+            "hex": "#EAE0CD",
+            "pixels": 10943
+          },
+          {
+            "hex": "#ECE3D0",
+            "pixels": 10108
+          },
+          {
+            "hex": "#EBE2CF",
+            "pixels": 9892
+          },
+          {
+            "hex": "#EDE4D3",
+            "pixels": 9093
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    }
+  ]
+}

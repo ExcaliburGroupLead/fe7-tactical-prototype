@@ -1,0 +1,16 @@
+{
+  "name": "jon-01-model-v01",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/jon-01-model-v01.png",
+  "sha256": "87b8c2ee86ab3fbec4c496631503a5f6a967d9aa61d0635dd8015377079b986b",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-191cac57-c4e8-44a0-91d3-30c1bb9b45f1.png",
+  "source_match": "exact SHA256 match",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/jon-01-model-v01.txt",
+  "prompt_sha256": "573e45afecc6a53e6fc2a91c2be07cff35bd3cc31ddc02ef2b6e59e0ba4f7f44",
+  "prompt_note": "Saved project specification associated with previously generated model; invocation recovered from parent task context, not tool-result store",
+  "references": null,
+  "reference_note": "Initial generation reference arguments not captured in this agent context",
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "image_mutation": "None; exact source match when listed"
+}

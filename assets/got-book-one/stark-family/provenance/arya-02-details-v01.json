@@ -1,0 +1,15 @@
+{
+  "name": "arya-02-details-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-f41f60c5-6838-445d-a393-2c7c6568e5b1.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/arya-02-details-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/arya-02-details-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "continuity": "Generated from saved identity prompt without image references; continuity needs visual review",
+  "sha256": "e8fa1d112e2ff5344416d689f6b5e86345de74b4ebdfc3cad5b3792c9ee732c8",
+  "prompt_sha256": "28f10832831513c200652d4b20fab7e68847a829fd734551b04b4ce0b86f585a",
+  "reference_sha256": {},
+  "image_mutation": "None; byte-for-byte copy from built-in tool output"
+}

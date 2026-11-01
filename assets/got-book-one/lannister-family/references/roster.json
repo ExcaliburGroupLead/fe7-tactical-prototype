@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-31",
+  "scope_definition": "24 named family members in AGOT House Lannister appendix plus three royal children in House Baratheon appendix. This is the finite proposed family approval-sheet roster, not every ancestor ever mentioned.",
+  "source_method": "A Wiki of Ice and Fire actual AGOT appendix transcription and individual book-specific citations. No licensed publisher appendix inspected.",
+  "appendix_source": "https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Appendix#House_Lannister",
+  "total": 27,
+  "counts": {
+    "core_active": 10,
+    "contemporary_background": 14,
+    "historical_deceased": 2,
+    "historical_missing": 1
+  },
+  "naming": "Keep Baratheon for Joffrey, Myrcella and Tommen; Frey for Emmon, Cleos and Tion; Hill for Joy; married women's recorded family names are retained.",
+  "evidence_rules": [
+    "Appendix named/background does not assert complete absence from narrative; wiki indexes sometimes identify unnamed participants retrospectively.",
+    "Unknown appearance is a legitimate result. Any chosen detail is an original proposal awaiting approval.",
+    "Later stable appearance evidence is distinct from a direct AGOT description. Do not project later changes or equipment backward.",
+    "No later story spoilers need appear on the review sheets."
+  ],
+  "roster": [
+    {
+      "id": "tywin",
+      "name": "Tywin Lannister",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#tywin",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tywin_Lannister"
+      ]
+    },
+    {
+      "id": "cersei",
+      "name": "Cersei Lannister",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#cersei",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Cersei_Lannister"
+      ]
+    },
+    {
+      "id": "jaime",
+      "name": "Jaime Lannister",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#jaime",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Jaime_Lannister"
+      ]
+    },
+    {
+      "id": "tyrion",
+      "name": "Tyrion Lannister",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#tyrion",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tyrion_Lannister"
+      ]
+    },
+    {
+      "id": "kevan",
+      "name": "Kevan Lannister",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#kevan",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Kevan_Lannister"
+      ]
+    },
+    {
+      "id": "lancel",
+      "name": "Lancel Lannister",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#lancel",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Lancel_Lannister"
+      ]
+    },
+    {
+      "id": "tyrek",
+      "name": "Tyrek Lannister",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#tyrek",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tyrek_Lannister"
+      ]
+    },
+    {
+      "id": "joffrey",
+      "name": "Joffrey Baratheon",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#joffrey",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Joffrey_Baratheon"
+      ]
+    },
+    {
+      "id": "myrcella",
+      "name": "Myrcella Baratheon",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#myrcella",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Myrcella_Baratheon"
+      ]
+    },
+    {
+      "id": "tommen",
+      "name": "Tommen Baratheon",
+      "category": "core_active",
+      "book_one_status": "Book-one active character",
+      "visual_reference": "core-visual-anchors.json#tommen",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tommen_Baratheon"
+      ]
+    },
+    {
+      "id": "joanna",
+      "name": "Joanna Lannister",
+      "category": "historical_deceased",
+      "book_one_status": "Named deceased in AGOT appendix",
+      "visual_reference": "core-visual-anchors.json#joanna",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Joanna_Lannister"
+      ]
+    },
+    {
+      "id": "dorna",
+      "name": "Dorna Swyft",
+      "category": "contemporary_background",
+      "relation": "Kevan's wife",
+      "book_one_status": "Named in appendix; referenced in AGOT 69",
+      "age": "Adult; exact age unestablished",
+      "canon": "Weak/receding chin, supported by AGOT 69; hair and eyes unestablished.",
+      "later_evidence": "Additional body descriptions occur in AFFC and are not required for this design.",
+      "art_direction": "Original noblewoman gown, hair color, eye color and exact build; label these proposals.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Dorna_Swyft"
+      ]
+    },
+    {
+      "id": "willem",
+      "name": "Willem Lannister",
+      "category": "contemporary_background",
+      "relation": "Kevan and Dorna's son; Martyn's twin",
+      "book_one_status": "Appendix named; connected to captives in AGOT 63",
+      "age": "Youth; exact book-one age not fixed by this review",
+      "canon": "Twin relationship established; individual physical description sparse.",
+      "later_evidence": "ASOS 20 gives long blond/brown hair to Willem and Tion without a secure individual assignment.",
+      "art_direction": "Original youthful face, hair color and clothing; do not assert that blond hair is individually confirmed.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Willem_Lannister"
+      ]
+    },
+    {
+      "id": "martyn",
+      "name": "Martyn Lannister",
+      "category": "contemporary_background",
+      "relation": "Kevan and Dorna's son; Willem's twin",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Youth; exact book-one age not fixed by this review",
+      "canon": "Twin relationship established; identical appearance is not established.",
+      "later_evidence": "Squire designation is cited to the ACOK appendix.",
+      "art_direction": "Original youthful appearance, distinct from Willem if desired; mark all color and costume choices proposed.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Martyn_Lannister"
+      ]
+    },
+    {
+      "id": "janei",
+      "name": "Janei Lannister",
+      "category": "contemporary_background",
+      "relation": "Kevan and Dorna's daughter",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Infant",
+      "canon": "Infancy explicitly stated in AGOT appendix; no individual physical description found.",
+      "later_evidence": "Do not turn inferred birth-date ranges into an exact book-one age.",
+      "art_direction": "Swaddled or supported infant reference; no standing child turnaround or combat poses.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Janei_Lannister"
+      ]
+    },
+    {
+      "id": "genna",
+      "name": "Genna Lannister",
+      "category": "contemporary_background",
+      "relation": "Tywin's sister; Emmon Frey's wife",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Mature adult; exact model age is a proposal",
+      "canon": "No detailed individual appearance established in AGOT reference.",
+      "later_evidence": "Broad smooth face and heavy square build in AFFC 33 are stable appearance corroboration.",
+      "art_direction": "May retain broad heavy build with explicit later-descriptive-evidence tag; hair and eye colors unestablished.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Genna_Lannister"
+      ]
+    },
+    {
+      "id": "emmon",
+      "name": "Emmon Frey",
+      "category": "contemporary_background",
+      "relation": "Genna's husband",
+      "book_one_status": "Appendix named and appears at Hand's tourney, AGOT 29",
+      "age": "Mature adult; exact model age is a proposal",
+      "canon": "Book-one presence verified; detailed appearance sparse.",
+      "later_evidence": "Thin face, weak chin and stringy brown hair: ACOK 7. Near baldness/white wisps: AFFC 33.",
+      "art_direction": "Use thin weak-chinned adult and conservative brown/greying hair; do not call later aging details direct AGOT evidence.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Emmon_Frey"
+      ]
+    },
+    {
+      "id": "cleos",
+      "name": "Cleos Frey",
+      "category": "contemporary_background",
+      "relation": "Genna and Emmon's son",
+      "book_one_status": "Appendix named / background relative; later sources establish captive connections",
+      "age": "Adult",
+      "canon": "No detailed individual appearance established in AGOT reference.",
+      "later_evidence": "Thin face, weak chin and thinning stringy brown hair: ACOK 7/20/25. Quartered Frey/Lannister surcoat described in ASOS 1.",
+      "art_direction": "Adult knight with restrained original family heraldry; tag later physical corroboration and proposed book-one costume.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Cleos_Frey"
+      ]
+    },
+    {
+      "id": "tion",
+      "name": "Tion Frey",
+      "category": "contemporary_background",
+      "relation": "Genna and Emmon's son",
+      "book_one_status": "Appendix named as squire; connected to captives in AGOT 63",
+      "age": "Youth",
+      "canon": "Squire role established; individual hair/eyes unestablished.",
+      "later_evidence": "ASOS 20 long-blond/brown assignment between Tion and Willem is ambiguous.",
+      "art_direction": "Original youthful squire; do not claim either hair color as independently canonical.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tion_Frey"
+      ]
+    },
+    {
+      "id": "tygett",
+      "name": "Tygett Lannister",
+      "category": "historical_deceased",
+      "relation": "Tywin's brother; Darlessa's husband and Tyrek's father",
+      "book_one_status": "Named deceased in AGOT appendix",
+      "age": "Historical adult; selected portrait age is reconstruction",
+      "canon": "No individual physical description found.",
+      "later_evidence": "Martial characterization does not establish golden hair or green eyes.",
+      "art_direction": "Historical reconstruction clearly separated from living book-one cast; appearance and equipment are proposals.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Tygett_Lannister"
+      ]
+    },
+    {
+      "id": "darlessa",
+      "name": "Darlessa Marbrand",
+      "category": "contemporary_background",
+      "relation": "Tygett's widow; Tyrek's mother",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Adult",
+      "canon": "No individual physical description found.",
+      "later_evidence": "Family name does not establish personal red hair.",
+      "art_direction": "Original noblewoman appearance and mourning/travel/court clothes, with no invented detail labeled canon.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Darlessa_Marbrand"
+      ]
+    },
+    {
+      "id": "gerion",
+      "name": "Gerion Lannister",
+      "category": "historical_missing",
+      "relation": "Tywin's brother; Joy's father",
+      "book_one_status": "Listed lost at sea in AGOT appendix",
+      "age": "Historical adult; selected portrait age is reconstruction",
+      "canon": "Missing before main book-one action; no individual hair/eye colors established.",
+      "later_evidence": "Readiness to laugh and smile resemblance to Jaime are later recollections.",
+      "art_direction": "Separate missing-relative historical portrait; smiling explorer direction is interpretive, not an active-book-one appearance.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Gerion_Lannister"
+      ]
+    },
+    {
+      "id": "joy",
+      "name": "Joy Hill",
+      "category": "contemporary_background",
+      "relation": "Gerion's daughter",
+      "book_one_status": "Appendix named / background relative",
+      "age": "10",
+      "canon": "Age ten explicitly in AGOT appendix; individual hair/eyes/build unestablished.",
+      "later_evidence": "Sweet/lonely characterization is AFFC 44.",
+      "art_direction": "Original fully clothed ten-year-old reference; do not give adult proportions or assert inherited colors as fact.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Joy_Hill"
+      ]
+    },
+    {
+      "id": "stafford",
+      "name": "Stafford Lannister",
+      "category": "contemporary_background",
+      "relation": "Tywin's cousin and Joanna's brother",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Adult",
+      "canon": "No individual physical description found.",
+      "later_evidence": "Later military role is not evidence of a particular book-one costume.",
+      "art_direction": "Original mature family knight appearance; distinguish from Tywin and Kevan through proposed face/build.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Stafford_Lannister"
+      ]
+    },
+    {
+      "id": "cerenna",
+      "name": "Cerenna Lannister",
+      "category": "contemporary_background",
+      "relation": "Stafford's daughter",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Exact book-one age unestablished",
+      "canon": "No individual physical description found.",
+      "later_evidence": "No reliable age or color anchor established here.",
+      "art_direction": "Age selection, face, hair, eyes and gown must be explicitly proposed; modest fully clothed design.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Cerenna_Lannister"
+      ]
+    },
+    {
+      "id": "myrielle",
+      "name": "Myrielle Lannister",
+      "category": "contemporary_background",
+      "relation": "Stafford's daughter",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Exact book-one age unestablished",
+      "canon": "No individual physical description found.",
+      "later_evidence": "No reliable age or color anchor established here.",
+      "art_direction": "Age selection, face, hair, eyes and gown must be explicitly proposed; modest fully clothed design.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Myrielle_Lannister"
+      ]
+    },
+    {
+      "id": "daven",
+      "name": "Daven Lannister",
+      "category": "contemporary_background",
+      "relation": "Stafford's son",
+      "book_one_status": "Appendix named / background relative",
+      "age": "Adult",
+      "canon": "No detailed individual appearance established in AGOT reference.",
+      "later_evidence": "Hazel eyes, yellow hair, large chin and pug nose: AFFC 33. Huge uncut mane is tied to later events and is not a book-one default.",
+      "art_direction": "Use moderate hair length and proposed beard; later stable face/eye descriptors may be retained only with evidence tag.",
+      "sources": [
+        "https://awoiaf.westeros.org/index.php/Daven_Lannister"
+      ]
+    }
+  ],
+  "ancestors_outside_proposed_scope": [
+    {
+      "name": "Tytos Lannister",
+      "status": "Mentioned in AGOT, but not in this appendix household roster; optional separate ancestor reference",
+      "source": "https://awoiaf.westeros.org/index.php/Tytos_Lannister"
+    },
+    {
+      "name": "Lann the Clever",
+      "status": "Ancestral background in appendix; optional legendary-ancestor reference",
+      "source": "https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Appendix#House_Lannister"
+    }
+  ],
+  "excluded_later_additions": [
+    {
+      "name": "Damion Lannister",
+      "reason": "Index begins with ASOS appendix",
+      "source": "https://awoiaf.westeros.org/index.php/Damion_Lannister"
+    },
+    {
+      "name": "Lucion Lannister",
+      "reason": "Index begins with ASOS appendix",
+      "source": "https://awoiaf.westeros.org/index.php/Lucion_Lannister"
+    }
+  ]
+}

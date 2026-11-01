@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-10-31T20:58:42.275Z",
+  "tool": "browser-harness, existing Chrome, direct CDP",
+  "url": "http://127.0.0.1:5173/",
+  "passed": [
+    "desktop movement rollback, forecast cancellation, combat confirmation, enemy phase and return to turn-two player phase",
+    "healing six HP and ending the healer action",
+    "Vulnerary use and cancelled/confirmed restart",
+    "arrow-key selection, Enter activation and Escape cancellation using one keyDown/keyUp pair"
+  ],
+  "playwright": {
+    "passed": 0,
+    "failedBeforeGameplay": 5,
+    "error": "page.goto: Target page, context or browser has been closed"
+  },
+  "mobile": {
+    "status": "incomplete",
+    "reason": "Owned prototype tab unavailable during follow-up; no completed mobile acceptance claim"
+  },
+  "screenshots": [
+    {
+      "path": "test-results/reference-validation-desktop.png",
+      "sha256": "2b2735f7c1eb019ace5d04795de2eb0bdae5f774f8ce4bb3bbd937c1d95cf82f"
+    },
+    {
+      "path": "test-results/reference-validation-desktop-forecast.png",
+      "sha256": "70d970deb3f0a439989a4bd4030e07cade5bac5cf6edfa53c2398f7953912a8b"
+    }
+  ]
+}

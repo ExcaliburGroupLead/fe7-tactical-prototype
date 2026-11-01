@@ -1,0 +1,152 @@
+{
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "jobs": [
+    {
+      "name": "north-01-civilians-v01",
+      "region": "north",
+      "roles": [
+        "Winter-town wool worker",
+        "White Harbor fish seller",
+        "Upland household trader"
+      ],
+      "prompt": "prompts/north-01-civilians-v01.txt",
+      "output": "sheets/north-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "approval_pending",
+      "provenance": "provenance/north-01-civilians-v01.json"
+    },
+    {
+      "name": "vale-01-civilians-v01",
+      "region": "vale",
+      "roles": [
+        "Valley orchard keeper",
+        "Pass muleteer",
+        "Gulltown cloth merchant"
+      ],
+      "prompt": "prompts/vale-01-civilians-v01.txt",
+      "output": "sheets/vale-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "approval_pending",
+      "provenance": "provenance/vale-01-civilians-v01.json"
+    },
+    {
+      "name": "riverlands-01-civilians-v01",
+      "region": "riverlands",
+      "roles": [
+        "Ferry keeper",
+        "Grain mill worker",
+        "Roadside innkeeper"
+      ],
+      "prompt": "prompts/riverlands-01-civilians-v01.txt",
+      "output": "sheets/riverlands-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "approval_pending",
+      "provenance": "provenance/riverlands-01-civilians-v01.json"
+    },
+    {
+      "name": "westerlands-01-civilians-v01",
+      "region": "westerlands",
+      "roles": [
+        "Mine laborer",
+        "Lannisport metalworker",
+        "Prosperous town factor"
+      ],
+      "prompt": "prompts/westerlands-01-civilians-v01.txt",
+      "output": "sheets/westerlands-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "approval_pending",
+      "provenance": "provenance/westerlands-01-civilians-v01.json"
+    },
+    {
+      "name": "reach-01-civilians-v01",
+      "region": "reach",
+      "roles": [
+        "Orchard laborer",
+        "Vineyard cooper",
+        "Oldtown bookseller"
+      ],
+      "prompt": "prompts/reach-01-civilians-v01.txt",
+      "output": "sheets/reach-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "generation_pending"
+    },
+    {
+      "name": "stormlands-01-civilians-v01",
+      "region": "stormlands",
+      "roles": [
+        "Rainwood forester",
+        "Coastal net maker",
+        "Market household steward"
+      ],
+      "prompt": "prompts/stormlands-01-civilians-v01.txt",
+      "output": "sheets/stormlands-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "generation_pending"
+    },
+    {
+      "name": "dorne-01-civilians-v01",
+      "region": "dorne",
+      "roles": [
+        "River produce seller",
+        "Desert caravan handler",
+        "Mountain-town craft merchant"
+      ],
+      "prompt": "prompts/dorne-01-civilians-v01.txt",
+      "output": "sheets/dorne-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "generation_pending"
+    },
+    {
+      "name": "crownlands-01-civilians-v01",
+      "region": "crownlands",
+      "roles": [
+        "Street bread seller",
+        "Dockside rope worker",
+        "Prosperous city clerk"
+      ],
+      "prompt": "prompts/crownlands-01-civilians-v01.txt",
+      "output": "sheets/crownlands-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "generation_pending"
+    },
+    {
+      "name": "iron-islands-01-civilians-v01",
+      "region": "iron-islands",
+      "roles": [
+        "Coastal fish processor",
+        "Lordsport smith",
+        "Ship-owning trader"
+      ],
+      "prompt": "prompts/iron-islands-01-civilians-v01.txt",
+      "output": "sheets/iron-islands-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "approval_pending",
+      "provenance": "provenance/iron-islands-01-civilians-v01.json"
+    },
+    {
+      "name": "free-folk-01-civilians-v01",
+      "region": "free-folk",
+      "roles": [
+        "Hide worker",
+        "Forest trapper",
+        "Camp provision keeper"
+      ],
+      "prompt": "prompts/free-folk-01-civilians-v01.txt",
+      "output": "sheets/free-folk-01-civilians-v01.png",
+      "references": [],
+      "source_brief": "references/regions.json",
+      "status": "approval_pending",
+      "provenance": "provenance/free-folk-01-civilians-v01.json"
+    }
+  ]
+}

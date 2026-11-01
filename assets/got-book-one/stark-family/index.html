@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stark Family — Character Design Review</title>
+<style>
+:root{--paper:#f5f2eb;--card:#fffdf8;--ink:#202b30;--muted:#5e686b;--line:#d4d8d4;--accent:#5a3022;--wash:#e9eeeb;--focus:#2061a9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:5px;border-radius:3px}
+.skip{position:absolute;top:-100px;left:20px;padding:10px 16px;background:#fff;z-index:10}.skip:focus{top:12px}
+.wrap{width:min(1360px,calc(100% - 80px));margin:auto}
+.masthead{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+.eyebrow{text-transform:uppercase;font-size:11px;font-weight:750;letter-spacing:.16em;margin:0 0 10px;color:var(--muted)}
+.hero-line{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+h1{font:clamp(40px,5vw,68px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0;max-width:780px}
+h1 span{display:block;color:#64716e;font-style:italic}
+.hero-aside{font-size:12px;line-height:1.9;text-transform:uppercase;letter-spacing:.08em;border-left:1px solid #acb7b0;padding:5px 0 5px 25px;min-width:190px}
+.hero-aside strong{display:block;font-size:28px;letter-spacing:-.04em;line-height:1.1;font-family:Georgia,serif;font-weight:400;margin-bottom:7px}
+.intro{font-size:15px;max-width:800px;color:var(--muted);margin:25px 0 0}
+nav{position:sticky;top:0;z-index:3;background:rgba(245,242,235,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav-inner{display:flex;gap:10px;align-items:center;padding:12px 0}
+.nav-label{font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+nav a{font-size:13px;font-weight:650;text-decoration:none;line-height:1.3;padding:7px 15px;border-radius:4px}
+nav a:hover{background:var(--wash);color:var(--ink)}
+nav a span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+main{padding-top:32px}
+.overview{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;padding:22px 27px;background:var(--wash);border:1px solid #d5ddd7;border-radius:4px;margin-bottom:42px}
+.overview h2{font-size:13px;margin:0 0 5px}
+.overview p{font-size:12px;margin:0;color:#4f5d58}
+.character{padding:0 0 42px;margin-bottom:40px;border-bottom:1px solid var(--line);scroll-margin-top:95px}
+.section-heading{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.section-number{font:32px/1 Georgia,serif;color:#798780;border-right:1px solid #bfc8c1;padding-right:18px}
+.section-heading .eyebrow{margin-bottom:4px;font-size:10px}
+h2{font:29px/1.2 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.02em}
+.section-heading h2 span{color:var(--muted)}
+.status{font-size:10px;white-space:nowrap;background:#eee4ce;color:#61491c;border:1px solid #d9c69f;border-radius:30px;line-height:1.25;padding:7px 11px;margin-left:auto;font-weight:650}
+.status span{margin-right:4px}
+.anchors{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-bottom:22px;padding-left:56px;max-width:1190px}
+.anchors h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 6px}
+.anchors p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.anchors .sources{font-size:10px;margin-top:7px}
+.sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+figure{margin:0;min-width:0}
+.sheet-link{display:block;text-decoration:none;background:#e8e0d2;border:1px solid #c9c5bc;border-radius:4px;overflow:hidden;transition:box-shadow .15s ease,transform .15s ease}
+.sheet-link:hover{transform:translateY(-2px);box-shadow:0 6px 15px #25352716;color:var(--ink)}
+.image-wrap{display:block;aspect-ratio:4/3;overflow:hidden;background:#e8e0d2}
+img{display:block;width:100%;height:100%;object-fit:contain;color:var(--muted);font-size:12px}
+.open-image{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #d6d1c7;padding:9px 13px;background:var(--card);color:#536158;font-size:11px;font-weight:600}
+.sheet-link[aria-disabled="true"]{background:#eeece5;box-shadow:none;transform:none;cursor:default}
+.pending-image{height:100%;padding:30px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--muted)}
+.progress-note{border-left:3px solid #a87d32;padding:8px 15px;margin:20px 0 0;font-size:12px;background:#efe7d6;color:#604b27}
+figcaption{display:flex;gap:11px;padding:13px 2px 0}
+.sheet-number{font-size:11px;color:#6a776f;border-right:1px solid #bec8c0;padding-right:10px;line-height:1.3;margin-top:3px}
+figcaption h3{font-size:12px;margin:0;font-weight:700}
+figcaption p{font-size:10px;margin:2px 0 0;color:var(--muted)}
+.review-note{display:flex;gap:18px;align-items:baseline;margin:24px 0 0;padding:13px 0;border-top:1px dashed #c7cdc8}
+.review-note strong{font-size:10px;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase}
+.review-note p{font-size:12px;margin:0;color:var(--muted)}
+.checklist{font-size:12px;background:#f0eee7;padding:11px 15px;border:1px solid #dbddd6;border-radius:4px}
+.checklist summary{font-weight:650;cursor:pointer;padding:2px}
+.checklist>p{color:var(--muted);margin:10px 0}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;line-height:1.5}
+input{accent-color:#52675a;margin-top:3px}
+.checklist .decision-note{margin-bottom:0;border-top:1px solid #d1d6ce;padding-top:10px}
+footer{padding:0 0 45px;display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:11px;color:var(--muted)}
+footer strong{font-size:11px;color:var(--ink);display:block;margin-bottom:4px}
+footer p{margin:0}
+@media(max-width:1000px){.wrap{width:calc(100% - 40px)}.nav-label{display:none}.nav-inner{justify-content:space-between;gap:0}nav a{padding:7px 10px}.anchors{padding-left:0;gap:25px}.overview{gap:25px}.section-heading h2 span{display:block;font-size:20px;margin-top:3px}.sheet-grid{gap:12px}.hero-aside{min-width:160px}}
+@media(max-width:680px){.wrap{width:calc(100% - 30px)}.masthead{padding:32px 0 24px}.hero-line{display:block}.hero-aside{border-left:0;border-top:1px solid #c7d0c9;padding:15px 0 0;margin-top:22px;font-size:10px}.hero-aside strong{display:inline;font-size:18px;margin-right:10px}h1{font-size:43px}.intro{font-size:13px;margin-top:18px}.nav-inner{overflow:auto;justify-content:flex-start;gap:5px}nav a{font-size:12px;flex:0 0 auto;padding:5px 10px}nav a span{font-size:9px}.overview{grid-template-columns:1fr;gap:16px;padding:17px;margin-bottom:30px}.section-heading{gap:10px;flex-wrap:wrap}.section-number{font-size:25px;padding-right:10px}.section-heading h2{font-size:25px}.section-heading h2 span{font-size:18px}.status{margin-left:44px;font-size:9px}.anchors{grid-template-columns:1fr;gap:15px}.anchors p{font-size:12px}.sheet-grid{grid-template-columns:1fr;gap:23px}.review-note{display:block}.review-note p{margin-top:5px}.character{margin-bottom:28px;padding-bottom:30px}fieldset{grid-template-columns:1fr}footer{grid-template-columns:1fr;gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet-link{transition:none}.sheet-link:hover{transform:none}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff;color:#000;font-size:10pt}.wrap{width:100%}nav,.skip,.overview,.checklist,.open-image,.hero-aside,footer{display:none}.masthead{padding:0 0 10px;margin-bottom:15px}h1{font-size:27pt}h1 span{display:inline;font-size:25pt}.intro{font-size:9pt;max-width:none;margin:9px 0}main{padding:0}.character{break-before:page;break-inside:avoid;border:0;margin:0;padding:0}.character:first-of-type{break-before:auto}.section-heading{margin-bottom:12px}.section-heading h2 span{display:inline;font-size:22px}.anchors{padding:0;gap:25px;margin-bottom:12px}.anchors p{font-size:9pt}.anchors .sources{font-size:7pt}.sheet-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sheet-link{border:1px solid #aaa;box-shadow:none}.image-wrap{aspect-ratio:4/3}figcaption{padding-top:7px}figcaption h3{font-size:9pt}figcaption p{font-size:7pt}.review-note{margin-top:15px}.review-note p{font-size:9pt}.status{background:#fff;border-color:#888;color:#222}.sources a{color:#555}}
+
+[hidden]{display:none!important}.library-links{font-size:12px;color:var(--muted);margin:18px 0 0}.library-links a{display:inline-block;margin:0 15px 5px 0}.evidence{margin:18px 0 0;border:1px solid var(--line);padding:12px 16px;border-radius:4px;font-size:12px}.evidence summary{font-weight:650;cursor:pointer}.evidence+.checklist{margin-top:12px}.evidence dl{display:grid;grid-template-columns:120px 1fr;gap:9px 16px;margin:16px 0 2px}.evidence dt{font-weight:650}.evidence dd{margin:0;color:var(--muted)}.evidence ul{padding-left:17px;margin:0}.collection-progress{font-size:12px}.extension{border:1px solid var(--line);padding:22px 26px;margin:20px 0 35px;background:var(--card);border-radius:4px}.extension h2{font-size:25px;margin-bottom:12px}.extension p{font-size:13px;color:var(--muted)}.extension li{font-size:12px;color:var(--muted);margin:5px 0}.family-links{display:flex;gap:18px;font-size:12px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:680px){.evidence dl{grid-template-columns:1fr;gap:5px}.evidence dd{margin-bottom:9px}.extension{padding:18px}.library-links{line-height:1.9}}
+
+.sheet-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-inner{overflow-x:auto}.nav-inner>a{flex:0 0 auto}.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.role-grid h4{margin:14px 0 5px}.role-grid p{margin:3px 0 12px}.role-grid ul{padding-left:18px}.subtle{color:var(--muted);font-size:12px}.evidence dd{overflow-wrap:anywhere}.source-list{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;list-style:none}.jump-links{display:flex;gap:15px;flex-wrap:wrap;margin:18px 0;font-size:12px}@media(max-width:680px){.sheet-grid.two,.role-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#review">Skip to character review</a>
+<header class="masthead"><div class="wrap">
+  <p class="eyebrow">A Game of Thrones · Book one · Concept development</p>
+  <div class="hero-line"><h1>The Stark family.<span>Parents, children &amp; wolves.</span></h1><div class="hero-aside"><strong data-sheet-count>22 sheets for review</strong>8 character packs<br>Design review · Current drafts</div></div>
+  <p class="intro">A deeper visual exploration of Ned, Catelyn, all six Stark children and their six direwolves. Review each model, its details and its companion together; open any sheet to inspect the original at full size.</p>
+  <p class="progress-note"><span data-collection-progress>Checking local sheet availability…</span> <a href="../index.html">Back to all character reviews</a>.</p>
+<p class="library-links"><a href="references/canon-and-art-direction.md">Read canon and art direction notes</a><a href="references/roster.json">View sourced roster</a><a href="../lannister-family/index.html">Lannister family review</a></p>
+<p class="library-links"><a href="../index.html">All design reviews</a><a href="../stark-family/index.html">Starks</a><a href="../lannister-family/index.html">Lannisters</a><a href="../baratheon-family/index.html">Baratheons</a><a href="../world-design/index.html">Regions & threats</a></p></div></header>
+<nav aria-label="Jump to character"><div class="wrap nav-inner"><span class="nav-label">Review the family</span><a href="#eddard">Ned<span>Father</span></a><a href="#catelyn">Catelyn<span>Mother</span></a><a href="#robb">Robb<span>Grey Wind</span></a>
+<a href="#jon">Jon<span>Ghost</span></a>
+<a href="#sansa">Sansa<span>Lady</span></a>
+<a href="#arya">Arya<span>Nymeria</span></a>
+<a href="#bran">Bran<span>Summer</span></a>
+<a href="#rickon">Rickon<span>Shaggydog</span></a></div></nav>
+<main class="wrap" id="review">
+  <aside class="overview" aria-label="How to review">
+    <div><h2>Start with identity and consistency</h2><p>Look at age, facial structure, proportions, equipment and wolf identity across each pack’s sheets. Then choose the costume and palette choices you want carried forward.</p></div>
+    <div><h2>Your approval is still pending</h2><p>These are concept boards. No sheet has been approved or converted into runtime sprites. Send the character, sheet number and requested changes, or explicitly approve a pack.</p></div>
+  </aside>
+<section class="character" id="eddard" aria-labelledby="eddard-title"><header class="section-heading"><div><p class="eyebrow">Parent pack · ~35 years</p><h2 id="eddard-title">Eddard Stark</h2></div><span class="status" data-pack-status>Approval pending</span></header><div class="anchors"><div><h3>Book evidence</h3><p>Long solemn face, grey eyes, brown hair and a trimmed beard with some grey. A mature northern lord, about 35 in Book I. Ice is a broad two-handed Valyrian-steel greatsword.</p></div><div><h3>Proposed art direction</h3><p>Slate-blue wool, charcoal travel cloak, restrained fur, weathered leather and a small direwolf clasp. The sword uses a plain metal pommel; the exact hilt is a design choice.</p></div></div><div class="sheet-grid two"><figure><a class="sheet-link" href="sheets/eddard-01-model-v02.png" target="_blank" rel="noopener" aria-label="Open Model &amp; materials at full size"><span class="image-wrap"><img src="sheets/eddard-01-model-v02.png" alt="Four views, portrait, hair, fabric construction and palette" width="1448" height="1086" loading="lazy" decoding="async"></span><span class="open-image">Open full image ↗</span></a><figcaption><span class="sheet-number">01</span><div><h3>Model &amp; materials</h3><p>Four views, portrait, hair, fabric construction and palette</p></div></figcaption></figure><figure><a class="sheet-link" href="sheets/eddard-02-details-v02.png" target="_blank" rel="noopener" aria-label="Open Expressions, costume &amp; equipment at full size"><span class="image-wrap"><img src="sheets/eddard-02-details-v02.png" alt="Six expressions, three costumes, props and gesture studies" width="1448" height="1086" loading="lazy" decoding="async"></span><span class="open-image">Open full image ↗</span></a><figcaption><span class="sheet-number">02</span><div><h3>Expressions, costume &amp; equipment</h3><p>Six expressions, three costumes, props and gesture studies</p></div></figcaption></figure></div><div class="review-note"><strong>Look closely</strong><p>Keep the family resemblance with Arya and Jon. Ice must remain a broad greatsword; its pommel is plain, not a wolf head.</p></div><details class="evidence"><summary>Detailed brief &amp; timeline</summary><dl><dt>Identity</dt><dd>Long solemn face, grey eyes, brown hair and a trimmed beard with some grey. A mature northern lord, about 35 in Book I. Ice is a broad two-handed Valyrian-steel greatsword.</dd><dt>Costume &amp; props</dt><dd>Slate-blue wool, charcoal travel cloak, restrained fur, weathered leather and a small direwolf clasp. The sword uses a plain metal pommel; the exact hilt is a design choice.</dd><dt>Timeline</dt><dd>Early Book I, before later injuries. Three outfit studies do not select a playable battle.</dd></dl><ul class="source-list"><li><a href="https://awoiaf.westeros.org/index.php/Eddard_Stark">Eddard Stark reference</a></li></ul></details></section><section class="character" id="catelyn" aria-labelledby="catelyn-title"><header class="section-heading"><div><p class="eyebrow">Parent pack · ~33 years</p><h2 id="catelyn-title">Catelyn Stark</h2></div><span class="status" data-pack-status>Approval pending</span></header><div class="anchors"><div><h3>Book evidence</h3><p>Born Tully; fair skin, thick auburn hair, blue eyes and high cheekbones. A mature adult and mother, approximately 33 in Book I.</p></div><div><h3>Proposed art direction</h3><p>Blue-grey gowns with muted red trim, a practical travel cloak, half-up braids, correspondence and small household accessories. The clasp, seal and exact costume construction are proposals.</p></div></div><div class="sheet-grid two"><figure><a class="sheet-link" href="sheets/catelyn-01-model-v01.png" target="_blank" rel="noopener" aria-label="Open Model &amp; materials at full size"><span class="image-wrap"><img src="sheets/catelyn-01-model-v01.png" alt="Four views, portrait, hair, fabric construction and palette" width="1448" height="1086" loading="lazy" decoding="async"></span><span class="open-image">Open full image ↗</span></a><figcaption><span class="sheet-number">01</span><div><h3>Model &amp; materials</h3><p>Four views, portrait, hair, fabric construction and palette</p></div></figcaption></figure><figure><a class="sheet-link" href="sheets/catelyn-02-details-v01.png" target="_blank" rel="noopener" aria-label="Open Expressions, costume &amp; equipment at full size"><span class="image-wrap"><img src="sheets/catelyn-02-details-v01.png" alt="Six expressions, three costumes, props and gesture studies" width="1448" height="1086" loading="lazy" decoding="async"></span><span class="open-image">Open full image ↗</span></a><figcaption><span class="sheet-number">02</span><div><h3>Expressions, costume &amp; equipment</h3><p>Six expressions, three costumes, props and gesture studies</p></div></figcaption></figure></div><div class="review-note"><strong>Look closely</strong><p>Her Tully coloring should connect with Sansa while her face, stature and bearing read as an adult mother.</p></div><details class="evidence"><summary>Detailed brief &amp; timeline</summary><dl><dt>Identity</dt><dd>Born Tully; fair skin, thick auburn hair, blue eyes and high cheekbones. A mature adult and mother, approximately 33 in Book I.</dd><dt>Costume &amp; props</dt><dd>Blue-grey gowns with muted red trim, a practical travel cloak, half-up braids, correspondence and small household accessories. The clasp, seal and exact costume construction are proposals.</dd><dt>Timeline</dt><dd>Early Book I, living and uninjured. No later transformations or costume spoilers.</dd></dl><ul class="source-list"><li><a href="https://awoiaf.westeros.org/index.php/Catelyn_Stark">Catelyn Stark reference</a></li></ul></details></section>
+  <section class="character" id="robb" aria-labelledby="robb-title">
+  <header class="section-heading">
+    <div class="section-number" aria-hidden="true">01</div>
+    <div><p class="eyebrow">Character pack · 14 years</p><h2 id="robb-title">Robb Stark <span>&amp; Grey Wind</span></h2></div>
+    <span class="status" data-pack-status>Approval pending</span>
+  </header>
+  <div class="anchors">
+    <div><h3>Book anchors</h3><p>A broad, athletic teenager with auburn hair and blue eyes. Grey Wind has smoke-grey fur and golden eyes.</p><p class="sources"><a href="https://awoiaf.westeros.org/index.php/Robb_Stark">Robb Stark reference</a><span aria-hidden="true"> · </span><a href="https://awoiaf.westeros.org/index.php/Grey_Wind">Grey Wind reference</a></p></div>
+    <div><h3>Art direction to review</h3><p>Grey wool, weathered leather and a strong shoulder silhouette; restrained warm accents. The exact outfit, trim, swatches and child–wolf scale remain art choices.</p></div>
+  </div>
+  <div class="sheet-grid">
+    <figure>
+      <a class="sheet-link" href="sheets/robb-01-model-v01.png" target="_blank" rel="noopener" aria-label="Open Character model for Robb Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/robb-01-model-v01.png" alt="Robb Stark character model sheet with multiple design views" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">01</span><div><h3>Character model</h3><p>Views, proportions &amp; silhouette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/robb-02-details-v01.png" target="_blank" rel="noopener" aria-label="Open Costume &amp; details for Robb Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/robb-02-details-v01.png" alt="Robb Stark costume, expression and detail sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">02</span><div><h3>Costume &amp; details</h3><p>Expressions, equipment &amp; palette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/robb-03-grey-wind-v01.png" target="_blank" rel="noopener" aria-label="Open Grey Wind &amp; companion for Robb Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/robb-03-grey-wind-v01.png" alt="Grey Wind direwolf and Robb Stark companion design sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">03</span><div><h3>Grey Wind &amp; companion</h3><p>Wolf design, scale &amp; relationship</p></div></figcaption>
+    </figure>
+  </div>
+  <div class="review-note"><strong>Look closely</strong><p>Keep his face young; distinguish his broad silhouette from Jon’s. Keep Grey Wind’s smoke-grey coat and gold eyes consistent.</p></div>
+  <details class="evidence"><summary>Detailed design brief &amp; timeline</summary><dl><dt>Primary design</dt><dd>Northern heir&#x27;s practical blue-grey wool tunic, muted russet leather jerkin, grey fur-edged travelling cloak, dark trousers and scuffed brown boots. Small simple direwolf clasp.</dd><dt>Outfit studies</dt><dd>WINTERFELL: blue-grey wool indoor tunic without cloak; TRAVEL: complete grey cloak and leather jerkin; FIELD STUDY: modest fitted leather armor and small mail details over the same wool tunic, no crown.</dd><dt>Props &amp; detail</dt><dd>Plain single-handed steel sword, simple leather belt and scabbard, grey cloak clasp, sturdy boot, leather glove. Sword is normal medieval steel, no named magical weapon.</dd><dt>Pose studies</dt><dd>standing attentive, studying a map, cautious practice-sword guard</dd><dt>Wolf identity</dt><dd>smoke-grey coat with somewhat darker dorsal fur, dark golden eyes</dd><dt>Wolf behavior</dt><dd>lean and quick-footed; attentive cooperative gaze, energetic but still juvenile</dd><dt>Timeline</dt><dd>Book I youth; proposed field outfit does not imply a selected battle. No king crown.</dd></dl><p>Exact costumes, materials, props, wolf scale and poses are design proposals for approval. The linked evidence notes separate direct Book 1 anchors from later stable appearance descriptions.</p></details>
+  <details class="checklist"><summary>Review checklist for Robb &amp; Grey Wind</summary>
+    <p>Tick these as temporary reading notes. They do not record an approval and are not saved by this page.</p>
+    <fieldset><legend>Design checks</legend>
+      <label><input type="checkbox">Age, face and body proportions feel right</label>
+      <label><input type="checkbox">Hair, eyes, clothing and equipment stay consistent between sheets</label>
+      <label><input type="checkbox">Wolf identity, colors, anatomy and juvenile scale work together</label>
+      <label><input type="checkbox">Angles, hands, feet, tails and accessories are clear and complete</label>
+      <label><input type="checkbox">Proposed costume and palette choices are ready for a decision</label>
+    </fieldset>
+    <p class="decision-note">Send the pack name and sheet number with “approve” or the changes you want. Approval is recorded separately after your decision.</p>
+  </details>
+</section>
+<section class="character" id="jon" aria-labelledby="jon-title">
+  <header class="section-heading">
+    <div class="section-number" aria-hidden="true">02</div>
+    <div><p class="eyebrow">Character pack · 14 years</p><h2 id="jon-title">Jon Snow <span>&amp; Ghost</span></h2></div>
+    <span class="status" data-pack-status>Approval pending</span>
+  </header>
+  <div class="anchors">
+    <div><h3>Book anchors</h3><p>A lean teenager with a long face, dark-brown hair and very dark-grey eyes. Ghost is white with red eyes and an unusually silent presence.</p><p class="sources"><a href="https://awoiaf.westeros.org/index.php/Jon_Snow">Jon Snow reference</a><span aria-hidden="true"> · </span><a href="https://awoiaf.westeros.org/index.php/Ghost">Ghost reference</a></p></div>
+    <div><h3>Art direction to review</h3><p>Charcoal wool, practical leather and clean pale accents from Ghost. Review all-black clothing against the intended Book 1 point in Jon’s journey; exact construction is invented.</p></div>
+  </div>
+  <div class="sheet-grid">
+    <figure>
+      <a class="sheet-link" href="sheets/jon-01-model-v01.png" target="_blank" rel="noopener" aria-label="Open Character model for Jon Snow at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/jon-01-model-v01.png" alt="Jon Snow character model sheet with multiple design views" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">01</span><div><h3>Character model</h3><p>Views, proportions &amp; silhouette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/jon-02-details-v01.png" target="_blank" rel="noopener" aria-label="Open Costume &amp; details for Jon Snow at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/jon-02-details-v01.png" alt="Jon Snow costume, expression and detail sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">02</span><div><h3>Costume &amp; details</h3><p>Expressions, equipment &amp; palette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/jon-03-ghost-v01.png" target="_blank" rel="noopener" aria-label="Open Ghost &amp; companion for Jon Snow at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/jon-03-ghost-v01.png" alt="Ghost direwolf and Jon Snow companion design sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">03</span><div><h3>Ghost &amp; companion</h3><p>Wolf design, scale &amp; relationship</p></div></figcaption>
+    </figure>
+  </div>
+  <div class="review-note"><strong>Look closely</strong><p>Preserve his lean frame and youthful face; keep Ghost white with red eyes in every view. Avoid television-actor likeness.</p></div>
+  <details class="evidence"><summary>Detailed design brief &amp; timeline</summary><dl><dt>Primary design</dt><dd>Night&#x27;s Watch recruit wearing plain layered faded black wool, black trousers, black boots, a black cloak with restrained charcoal fur collar, plain belt. No noble ornament.</dd><dt>Outfit studies</dt><dd>WINTERFELL: plain brown-grey wool tunic with no heraldry; RECRUIT: black layered wool and cloak; TRAINING: same black tunic without cloak with simple padded protection.</dd><dt>Props &amp; detail</dt><dd>Plain training sword with round pommel, leather gloves, worn boots, simple belt and wool cloak fastening. No Longclaw in this early recruit pack.</dd><dt>Pose studies</dt><dd>quiet attentive stance, controlled training guard, kneeling to inspect tracks</dd><dt>Wolf identity</dt><dd>PURE WHITE thick fur, pink nose/inner ear details, striking RED eyes, no grey patches and no black nose</dd><dt>Wolf behavior</dt><dd>quiet and silent, attentive, bushy tail, ears alert; all behavior studies have mouth closed or softly relaxed, NO howling pose</dd><dt>Timeline</dt><dd>Early Castle Black recruit; no later scars, beard, crown or later armor.</dd></dl><p>Exact costumes, materials, props, wolf scale and poses are design proposals for approval. The linked evidence notes separate direct Book 1 anchors from later stable appearance descriptions.</p></details>
+  <details class="checklist"><summary>Review checklist for Jon &amp; Ghost</summary>
+    <p>Tick these as temporary reading notes. They do not record an approval and are not saved by this page.</p>
+    <fieldset><legend>Design checks</legend>
+      <label><input type="checkbox">Age, face and body proportions feel right</label>
+      <label><input type="checkbox">Hair, eyes, clothing and equipment stay consistent between sheets</label>
+      <label><input type="checkbox">Wolf identity, colors, anatomy and juvenile scale work together</label>
+      <label><input type="checkbox">Angles, hands, feet, tails and accessories are clear and complete</label>
+      <label><input type="checkbox">Proposed costume and palette choices are ready for a decision</label>
+    </fieldset>
+    <p class="decision-note">Send the pack name and sheet number with “approve” or the changes you want. Approval is recorded separately after your decision.</p>
+  </details>
+</section>
+<section class="character" id="sansa" aria-labelledby="sansa-title">
+  <header class="section-heading">
+    <div class="section-number" aria-hidden="true">03</div>
+    <div><p class="eyebrow">Character pack · 11 years</p><h2 id="sansa-title">Sansa Stark <span>&amp; Lady</span></h2></div>
+    <span class="status" data-pack-status>Approval pending</span>
+  </header>
+  <div class="anchors">
+    <div><h3>Book anchors</h3><p>An eleven-year-old girl with auburn hair and blue eyes. Lady is grey with golden-yellow eyes, small and gentle in temperament.</p><p class="sources"><a href="https://awoiaf.westeros.org/index.php/Sansa_Stark">Sansa Stark reference</a><span aria-hidden="true"> · </span><a href="https://awoiaf.westeros.org/index.php/Lady">Lady reference</a></p></div>
+    <div><h3>Art direction to review</h3><p>Soft blue-grey cloth, simple embroidery and carefully arranged hair; quiet, modest shapes. Dress patterns, jewelry, palette values and relative scale are proposed designs.</p></div>
+  </div>
+  <div class="sheet-grid">
+    <figure>
+      <a class="sheet-link" href="sheets/sansa-01-model-v02.png" target="_blank" rel="noopener" aria-label="Open Character model for Sansa Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/sansa-01-model-v02.png" alt="Sansa Stark character model sheet with multiple design views" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">01</span><div><h3>Character model</h3><p>Views, proportions &amp; silhouette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/sansa-02-details-v01.png" target="_blank" rel="noopener" aria-label="Open Costume &amp; details for Sansa Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/sansa-02-details-v01.png" alt="Sansa Stark costume, expression and detail sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">02</span><div><h3>Costume &amp; details</h3><p>Expressions, equipment &amp; palette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/sansa-03-lady-v01.png" target="_blank" rel="noopener" aria-label="Open Lady &amp; companion for Sansa Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/sansa-03-lady-v01.png" alt="Lady direwolf and Sansa Stark companion design sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">03</span><div><h3>Lady &amp; companion</h3><p>Wolf design, scale &amp; relationship</p></div></figcaption>
+    </figure>
+  </div>
+  <div class="review-note"><strong>Look closely</strong><p>Keep child proportions, consistent hair and an unforced upright posture. Review Lady’s gentle expression and smaller juvenile scale.</p></div>
+  <details class="evidence"><summary>Detailed design brief &amp; timeline</summary><dl><dt>Primary design</dt><dd>Modest high-neck long-sleeved pale blue-grey gown, understated silver embroidery and woven girdle, practical soft shoes, simple half-braided auburn hairstyle. Hem covers legs.</dd><dt>Outfit studies</dt><dd>WINTERFELL: modest blue wool gown with restrained embroidered trim; JOURNEY: same gown under a warm grey cloak; COURT STUDY: modest dusty blue formal child&#x27;s gown with restrained silver trim, no crown.</dd><dt>Props &amp; detail</dt><dd>Embroidery hoop with simple flower, small spool of blue thread, hair ribbon, simple silver dress clasp, soft shoe. No weapon.</dd><dt>Pose studies</dt><dd>standing composed, seated sewing, gently offering an open hand toward an off-page companion</dd><dt>Wolf identity</dt><dd>soft grey coat, golden-yellow eyes, lighter underside</dd><dt>Wolf behavior</dt><dd>delicate and gentle, compact graceful juvenile proportions, attentive and protective without aggression</dd><dt>Timeline</dt><dd>Early Book I before separation from Lady. No later queen costume or crown.</dd></dl><p>Exact costumes, materials, props, wolf scale and poses are design proposals for approval. The linked evidence notes separate direct Book 1 anchors from later stable appearance descriptions.</p></details>
+  <details class="checklist"><summary>Review checklist for Sansa &amp; Lady</summary>
+    <p>Tick these as temporary reading notes. They do not record an approval and are not saved by this page.</p>
+    <fieldset><legend>Design checks</legend>
+      <label><input type="checkbox">Age, face and body proportions feel right</label>
+      <label><input type="checkbox">Hair, eyes, clothing and equipment stay consistent between sheets</label>
+      <label><input type="checkbox">Wolf identity, colors, anatomy and juvenile scale work together</label>
+      <label><input type="checkbox">Angles, hands, feet, tails and accessories are clear and complete</label>
+      <label><input type="checkbox">Proposed costume and palette choices are ready for a decision</label>
+    </fieldset>
+    <p class="decision-note">Send the pack name and sheet number with “approve” or the changes you want. Approval is recorded separately after your decision.</p>
+  </details>
+</section>
+<section class="character" id="arya" aria-labelledby="arya-title">
+  <header class="section-heading">
+    <div class="section-number" aria-hidden="true">04</div>
+    <div><p class="eyebrow">Character pack · 9 years</p><h2 id="arya-title">Arya Stark <span>&amp; Nymeria</span></h2></div>
+    <span class="status" data-pack-status>Approval pending</span>
+  </header>
+  <div class="anchors">
+    <div><h3>Book anchors</h3><p>A skinny, athletic nine-year-old with brown hair and grey eyes. Arya is left-handed. Nymeria has grey fur and dark-gold eyes.</p><p class="sources"><a href="https://awoiaf.westeros.org/index.php/Arya_Stark">Arya Stark reference</a><span aria-hidden="true"> · </span><a href="https://awoiaf.westeros.org/index.php/Nymeria_(direwolf)">Nymeria reference</a></p></div>
+    <div><h3>Art direction to review</h3><p>Plain brown-grey layers, practical footwear and an agile silhouette. Review the intended haircut and Needle-era outfit; stitching, wear and wolf markings are art choices.</p></div>
+  </div>
+  <div class="sheet-grid">
+    <figure>
+      <a class="sheet-link" href="sheets/arya-01-model-v02.png" target="_blank" rel="noopener" aria-label="Open Character model for Arya Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/arya-01-model-v02.png" alt="Arya Stark character model sheet with multiple design views" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">01</span><div><h3>Character model</h3><p>Views, proportions &amp; silhouette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/arya-02-details-v02.png" target="_blank" rel="noopener" aria-label="Open Costume &amp; details for Arya Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/arya-02-details-v02.png" alt="Arya Stark costume, expression and detail sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">02</span><div><h3>Costume &amp; details</h3><p>Expressions, equipment &amp; palette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/arya-03-nymeria-v01.png" target="_blank" rel="noopener" aria-label="Open Nymeria &amp; companion for Arya Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/arya-03-nymeria-v01.png" alt="Nymeria direwolf and Arya Stark companion design sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">03</span><div><h3>Nymeria &amp; companion</h3><p>Wolf design, scale &amp; relationship</p></div></figcaption>
+    </figure>
+  </div>
+  <div class="review-note"><strong>Look closely</strong><p>Keep Needle in her left hand when shown. Check the same face, hair and practical silhouette across angles; Nymeria should feel lively and protective.</p></div>
+  <details class="evidence"><summary>Detailed design brief &amp; timeline</summary><dl><dt>Primary design</dt><dd>Modest long-sleeved grey-brown tunic, loose brown trousers, simple belt and scuffed boots, muted olive-grey short outer layer. Practical northern child&#x27;s clothing.</dd><dt>Outfit studies</dt><dd>WINTERFELL: plain modest brown-grey wool dress for a child; PRACTICE: simple tunic and trousers with all limbs covered; JOURNEY: same practical outfit plus short grey cloak.</dd><dt>Props &amp; detail</dt><dd>Two short plain-steel daggers, simple leather sheaths and a small pouch for a thief-style option. Needle remains the alternate slender sword. All action grips use her anatomical LEFT hand. Daggers are a user-requested game adaptation, not a claim about her canonical Book I loadout.</dd><dt>Pose studies</dt><dd>left-handed dagger guard, left-handed stealth crouch, left-handed Needle alternate</dd><dt>Wolf identity</dt><dd>grey fur and dark golden eyes, slightly darker topcoat and paler underside</dd><dt>Wolf behavior</dt><dd>alert, affectionate and lively juvenile wolf, protective alert posture, healthy athletic anatomy</dd><dt>Timeline</dt><dd>Book I child identity. The user requested daggers as an additional thief-style loadout on 2026-11-01; this authorizes art direction, not combat rules or a later assassin costume.</dd></dl><p>Exact costumes, materials, props, wolf scale and poses are design proposals for approval. The linked evidence notes separate direct Book 1 anchors from later stable appearance descriptions.</p></details>
+  <details class="checklist"><summary>Review checklist for Arya &amp; Nymeria</summary>
+    <p>Tick these as temporary reading notes. They do not record an approval and are not saved by this page.</p>
+    <fieldset><legend>Design checks</legend>
+      <label><input type="checkbox">Age, face and body proportions feel right</label>
+      <label><input type="checkbox">Hair, eyes, clothing and equipment stay consistent between sheets</label>
+      <label><input type="checkbox">Wolf identity, colors, anatomy and juvenile scale work together</label>
+      <label><input type="checkbox">Angles, hands, feet, tails and accessories are clear and complete</label>
+      <label><input type="checkbox">Proposed costume and palette choices are ready for a decision</label>
+    </fieldset>
+    <p class="decision-note">Send the pack name and sheet number with “approve” or the changes you want. Approval is recorded separately after your decision.</p>
+  </details>
+</section>
+<section class="character" id="bran" aria-labelledby="bran-title">
+  <header class="section-heading">
+    <div class="section-number" aria-hidden="true">05</div>
+    <div><p class="eyebrow">Character pack · 7 years</p><h2 id="bran-title">Bran Stark <span>&amp; Summer</span></h2></div>
+    <span class="status" data-pack-status>Approval pending</span>
+  </header>
+  <div class="anchors">
+    <div><h3>Book anchors</h3><p>A seven-year-old boy with auburn hair and deep-blue eyes. Summer has silver and smoke-grey fur with golden eyes. Using the name Summer places the pair after Bran’s fall.</p><p class="sources"><a href="https://awoiaf.westeros.org/index.php/Bran_Stark">Bran Stark reference</a><span aria-hidden="true"> · </span><a href="https://awoiaf.westeros.org/index.php/Summer">Summer reference</a></p></div>
+    <div><h3>Art direction to review</h3><p>Blue-grey northern layers and a clearly supported seated pose. Seating, fabric, fastenings and the support design are proposed visual solutions.</p></div>
+  </div>
+  <div class="sheet-grid">
+    <figure>
+      <a class="sheet-link" href="sheets/bran-01-model-v01.png" target="_blank" rel="noopener" aria-label="Open Character model for Bran Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/bran-01-model-v01.png" alt="Bran Stark character model sheet with multiple design views" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">01</span><div><h3>Character model</h3><p>Views, proportions &amp; silhouette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/bran-02-details-v01.png" target="_blank" rel="noopener" aria-label="Open Costume &amp; details for Bran Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/bran-02-details-v01.png" alt="Bran Stark costume, expression and detail sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">02</span><div><h3>Costume &amp; details</h3><p>Expressions, equipment &amp; palette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/bran-03-summer-v01.png" target="_blank" rel="noopener" aria-label="Open Summer &amp; companion for Bran Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/bran-03-summer-v01.png" alt="Summer direwolf and Bran Stark companion design sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">03</span><div><h3>Summer &amp; companion</h3><p>Wolf design, scale &amp; relationship</p></div></figcaption>
+    </figure>
+  </div>
+  <div class="review-note"><strong>Look closely</strong><p>Use seated post-fall staging with Summer; do not mix it with an unsupported standing pose. Preserve a child’s frame and Summer’s silver/smoke-grey coat.</p></div>
+  <details class="evidence"><summary>Detailed design brief &amp; timeline</summary><dl><dt>Primary design</dt><dd>Dark grey wool surcoat with silver buttons, muted blue underlayer, soft fur-lined boots, grey fur-trimmed cloak with heavy simple silver pin. Seated in a plain wooden medieval chair with lap blanket.</dd><dt>Outfit studies</dt><dd>INDOORS: seated in grey wool tunic with soft lap blanket; COURTYARD: seated with fur-trimmed grey cloak and gloves; TRAVEL STUDY: same seated child with warmer wool blanket and practical outer layer. All three views seated.</dd><dt>Props &amp; detail</dt><dd>Silver cloak pin, fur-lined glove and boot, wool blanket fold, wooden chair joinery detail. No weapon.</dd><dt>Pose studies</dt><dd>seated reading, seated looking upward with curiosity, seated reaching a hand toward an off-page companion</dd><dt>Wolf identity</dt><dd>silver-and-smoke-grey fur, golden eyes, soft pale undercoat</dd><dt>Wolf behavior</dt><dd>watchful and protective, a strong but juvenile same-litter wolf, attentive rather than snarling</dd><dt>Timeline</dt><dd>After Bran wakes in Book I, when Summer is named. All full body studies seated, never standing or walking. Plain chair is a presentation prop, not a canonical wheelchair; no wheels, crown, magic or raven costume.</dd></dl><p>Exact costumes, materials, props, wolf scale and poses are design proposals for approval. The linked evidence notes separate direct Book 1 anchors from later stable appearance descriptions.</p></details>
+  <details class="checklist"><summary>Review checklist for Bran &amp; Summer</summary>
+    <p>Tick these as temporary reading notes. They do not record an approval and are not saved by this page.</p>
+    <fieldset><legend>Design checks</legend>
+      <label><input type="checkbox">Age, face and body proportions feel right</label>
+      <label><input type="checkbox">Hair, eyes, clothing and equipment stay consistent between sheets</label>
+      <label><input type="checkbox">Wolf identity, colors, anatomy and juvenile scale work together</label>
+      <label><input type="checkbox">Angles, hands, feet, tails and accessories are clear and complete</label>
+      <label><input type="checkbox">Proposed costume and palette choices are ready for a decision</label>
+    </fieldset>
+    <p class="decision-note">Send the pack name and sheet number with “approve” or the changes you want. Approval is recorded separately after your decision.</p>
+  </details>
+</section>
+<section class="character" id="rickon" aria-labelledby="rickon-title">
+  <header class="section-heading">
+    <div class="section-number" aria-hidden="true">06</div>
+    <div><p class="eyebrow">Character pack · Age 3 at opening</p><h2 id="rickon-title">Rickon Stark <span>&amp; Shaggydog</span></h2></div>
+    <span class="status" data-pack-status>Approval pending</span>
+  </header>
+  <div class="anchors">
+    <div><h3>Book anchors</h3><p>Very young, with auburn hair and bright-blue eyes; Rickon is three at the opening and four later in Book 1. Shaggydog is black with bright-green eyes.</p><p class="sources"><a href="https://awoiaf.westeros.org/index.php/Rickon_Stark">Rickon Stark reference</a><span aria-hidden="true"> · </span><a href="https://awoiaf.westeros.org/index.php/Shaggydog">Shaggydog reference</a></p></div>
+    <div><h3>Art direction to review</h3><p>Soft, simple layered wool and a small, rounder child silhouette. Exact clothing, hair shape, scale chart and juvenile wolf size require design approval.</p></div>
+  </div>
+  <div class="sheet-grid">
+    <figure>
+      <a class="sheet-link" href="sheets/rickon-01-model-v01.png" target="_blank" rel="noopener" aria-label="Open Character model for Rickon Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/rickon-01-model-v01.png" alt="Rickon Stark character model sheet with multiple design views" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">01</span><div><h3>Character model</h3><p>Views, proportions &amp; silhouette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/rickon-02-details-v01.png" target="_blank" rel="noopener" aria-label="Open Costume &amp; details for Rickon Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/rickon-02-details-v01.png" alt="Rickon Stark costume, expression and detail sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">02</span><div><h3>Costume &amp; details</h3><p>Expressions, equipment &amp; palette</p></div></figcaption>
+    </figure>
+<figure>
+      <a class="sheet-link" href="sheets/rickon-03-shaggydog-v01.png" target="_blank" rel="noopener" aria-label="Open Shaggydog &amp; companion for Rickon Stark at full size in a new tab">
+        <span class="image-wrap"><img src="sheets/rickon-03-shaggydog-v01.png" alt="Shaggydog direwolf and Rickon Stark companion design sheet" width="1536" height="1024" loading="lazy" decoding="async"></span>
+        <span class="open-image">View full image <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption><span class="sheet-number">03</span><div><h3>Shaggydog &amp; companion</h3><p>Wolf design, scale &amp; relationship</p></div></figcaption>
+    </figure>
+  </div>
+  <div class="review-note"><strong>Look closely</strong><p>Keep him visibly much younger than Bran. Shaggydog’s black coat and bright-green eyes should remain readable without making the wolf look demonic.</p></div>
+  <details class="evidence"><summary>Detailed design brief &amp; timeline</summary><dl><dt>Primary design</dt><dd>Simple modest russet-brown wool tunic, tiny dark trousers, soft rounded leather boots, short warm grey cloak with plain fastening. Practical soft clothes suitable for a toddler.</dd><dt>Outfit studies</dt><dd>INDOORS: soft russet wool tunic and trousers; COURTYARD: same outfit under a small warm grey cloak; COLD DAY: thicker brown wool outer layer, mittens and small soft boots. Fully modest toddler clothing.</dd><dt>Props &amp; detail</dt><dd>Tiny soft boot, wool mitten, simple cloak fastener, tunic fabric, small carved wooden animal toy. Toy is a proposed game-design prop. NO weapon, armor, sharp tools or combat poses.</dd><dt>Pose studies</dt><dd>sitting on floor playing with toy, looking up holding cloak edge, small cautious standing pose</dd><dt>Wolf identity</dt><dd>ENTIRELY BLACK thick shaggy fur with readable charcoal lighting only, vivid BRIGHT GREEN eyes; no white markings</dd><dt>Wolf behavior</dt><dd>energetic, restless and fiercely attentive juvenile wolf, shaggy silhouette, play bow and alert stance; not snarling viciously at a child</dd><dt>Timeline</dt><dd>Rickon at about three near start of Book I (he turns four within book); no older-child proportions. Wolf scale provisional, no monster size.</dd></dl><p>Exact costumes, materials, props, wolf scale and poses are design proposals for approval. The linked evidence notes separate direct Book 1 anchors from later stable appearance descriptions.</p></details>
+  <details class="checklist"><summary>Review checklist for Rickon &amp; Shaggydog</summary>
+    <p>Tick these as temporary reading notes. They do not record an approval and are not saved by this page.</p>
+    <fieldset><legend>Design checks</legend>
+      <label><input type="checkbox">Age, face and body proportions feel right</label>
+      <label><input type="checkbox">Hair, eyes, clothing and equipment stay consistent between sheets</label>
+      <label><input type="checkbox">Wolf identity, colors, anatomy and juvenile scale work together</label>
+      <label><input type="checkbox">Angles, hands, feet, tails and accessories are clear and complete</label>
+      <label><input type="checkbox">Proposed costume and palette choices are ready for a decision</label>
+    </fieldset>
+    <p class="decision-note">Send the pack name and sheet number with “approve” or the changes you want. Approval is recorded separately after your decision.</p>
+  </details>
+</section>
+</main>
+<footer class="wrap"><div><strong>About these boards</strong><p>Art generation: Codex built-in imagegen. Offline file inspection: pinned Agent Sprite Forge utilities. Technical checks cover file properties; they do not approve identity, anatomy or visual design.</p></div><div><strong>Scope &amp; references</strong><p><a href="../review/manifest.json">Collection inventory &amp; provenance</a></p><p>Appearance anchors are limited to Book 1. Costume construction, palettes, exact measurements and juvenile wolf scale are proposed art direction. Reference links lead to character pages; those pages may cover later books.</p></div></footer>
+<script>
+// Inspect the actual local image files; unavailable drafts stay explicitly pending.
+const sheetImages = [...document.querySelectorAll('.sheet-link img')];
+const inspected = new Set();
+function refreshAvailability() {
+  const available = sheetImages.filter(img => img.dataset.available === 'true').length;
+  const done = inspected.size === sheetImages.length;
+  document.querySelectorAll('[data-sheet-count]').forEach(el => el.textContent = `${available} / ${sheetImages.length} sheets available`);
+  document.querySelectorAll('.character').forEach(section => {
+    const imgs = [...section.querySelectorAll('.sheet-link img')];
+    const n = imgs.filter(img => img.dataset.available === 'true').length;
+    const status = section.querySelector('[data-pack-status]');
+    if (status) status.textContent = `${n}/${imgs.length} available · Approval pending`;
+  });
+  const progress = document.querySelector('[data-collection-progress]');
+  if (progress) progress.textContent = !done ? 'Checking local sheet availability…' : available === sheetImages.length ? 'All listed sheets are available for review. Your design approval is pending.' : `${available} of ${sheetImages.length} listed sheets are available. Unfinished sheets are marked below; refresh after new sheets arrive. Your design approval is pending.`;
+}
+function inspectImage(img, valid) {
+  if (inspected.has(img)) return;
+  inspected.add(img);
+  img.dataset.available = String(valid);
+  const link = img.closest('a');
+  if (valid) {
+    link.querySelector('.open-image').textContent = `Open full image · ${img.naturalWidth} × ${img.naturalHeight} ↗`;
+    img.width = img.naturalWidth; img.height = img.naturalHeight;
+    img.parentElement.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+  } else {
+    link.removeAttribute('href'); link.removeAttribute('target');
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute('aria-label', img.alt + ': not available yet');
+    img.hidden = true;
+    const note = document.createElement('span'); note.className = 'pending-image';
+    note.textContent = 'Sheet not available yet'; img.parentElement.append(note);
+    link.querySelector('.open-image').textContent = 'Generation pending';
+  }
+  refreshAvailability();
+}
+sheetImages.forEach(img => {
+  img.addEventListener('load', () => inspectImage(img, true), {once:true});
+  img.addEventListener('error', () => inspectImage(img, false), {once:true});
+  img.loading = 'eager';
+  if (img.complete) inspectImage(img, img.naturalWidth > 0);
+});
+refreshAvailability();
+</script>
+</body>
+</html>

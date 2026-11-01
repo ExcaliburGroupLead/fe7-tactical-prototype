@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-01",
+  "scope": "Root tool failures; agents keep separate per-attempt records",
+  "records": [
+    {
+      "file": "stark-family/sheets/arya-02-details-v02.png",
+      "failed_attempts": 3,
+      "error": "image generation failed: network error: error sending request",
+      "next_attempt": "shortened exact prompt + model reference, active"
+    },
+    {
+      "file": "world-design/sheets/stormlands-01-civilians-v01.png",
+      "failed_attempts": 1,
+      "error": "image generation failed: network error: error sending request",
+      "next_attempt": "same prompt, active"
+    },
+    {
+      "file": "baratheon-family/sheets/stannis-02-details-v01.png",
+      "failed_attempts": 1,
+      "error": "image generation failed: network error: error sending request",
+      "next_attempt": "agent handles retry"
+    }
+  ]
+}

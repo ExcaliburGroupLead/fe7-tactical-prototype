@@ -1,0 +1,84 @@
+{
+  "name": "eddard-01-model-v02",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-226d795f-5819-4351-98e3-d160a00a02ce.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/eddard-01-model-v02.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/eddard-01-model-v02.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "continuity": "Generated from a shared full-text identity specification without image attachments; original Eddard draft inspected for style context only",
+  "revision": "Expanded parent pack; Ice is specified with a plain pommel instead of the original draft's incorrect wolf-head pommel",
+  "sha256": "8ad73eaff5d8d033ce8deaa05e5aac8f31f024706d218b133bc28ba88a75216c",
+  "prompt_sha256": "25777befb4b83d387f53f68c1615ac4e575de51b5abb3645146c27a848634e52",
+  "reference_sha256": {},
+  "dimensions": [
+    1448,
+    1086
+  ],
+  "image_mutation": "None; byte-for-byte copy from built-in tool output",
+  "file_inspection": {
+    "status": "pass",
+    "checks": [
+      {
+        "id": "png_format",
+        "value": "PNG",
+        "expected": "PNG",
+        "status": "pass"
+      },
+      {
+        "id": "still_image",
+        "value": 1,
+        "expected": 1,
+        "status": "pass"
+      },
+      {
+        "id": "nonempty_visible_pixels",
+        "value": 1572528,
+        "expected": "> 0",
+        "status": "pass"
+      }
+    ],
+    "image": {
+      "sha256": "8ad73eaff5d8d033ce8deaa05e5aac8f31f024706d218b133bc28ba88a75216c",
+      "bytes": 2910758,
+      "format": "PNG",
+      "source_mode": "RGB",
+      "bit_depth": 8,
+      "size": [
+        1448,
+        1086
+      ],
+      "frames": 1,
+      "conversion": "RGB -> RGBA"
+    },
+    "alpha": {
+      "minimum": 255,
+      "maximum": 255,
+      "transparent_pixels": 0,
+      "partial_pixels": 0,
+      "opaque_pixels": 1572528,
+      "binary": true,
+      "geometry_threshold": 16,
+      "geometry_bbox_xyxy": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+    }
+  },
+  "visual_review": {
+    "status": "assistant_reviewed_user_approval_pending",
+    "observations": [
+      "Four full-body views, portrait, hair construction, four material details, palette and silhouette present",
+      "Brown shoulder-length hair with grey temples,grey eyes and trimmed beard; slate-blue tunic and charcoal fur cloak",
+      "No weapon on this model page; no blood,crown or later injuries"
+    ],
+    "remaining_review": [
+      "Age reading is weathered; user should decide whether the face needs to look younger",
+      "Exact textile patterns and cloak clasp remain proposed design choices"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "renly-01-model-v01",
+  "characterId": "renly",
+  "generator": "built-in image_gen",
+  "date": "2026-11-01",
+  "attempt": 1,
+  "prompt": "assets/got-book-one/baratheon-family/prompts/renly-01-model-v01.txt",
+  "output": "assets/got-book-one/baratheon-family/sheets/renly-01-model-v01.png",
+  "sourcePath": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-09c1e4a2-d6b4-48b9-9611-d6fb6c6dface.png",
+  "referenceMode": "Unreferenced full-text generation",
+  "referencedImagePaths": [],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Renly_Baratheon#Appearance_and_Character",
+      "citations": [
+        "AGOT15 Sansa I: powerful build, clean-shaven face, shoulder-length black hair, green eyes",
+        "AGOT20 Eddard IV: green velvet doublet, golden stags, cloth-of-gold half-cape and emerald brooch",
+        "AGOT27 Eddard VI: resemblance to young Robert"
+      ]
+    }
+  ],
+  "canonicalAnchors": [
+    "Clean-shaven, powerful young adult, shoulder-length black hair",
+    "AGOT green eye description; later blue descriptions, reconciled as blue-green proposal"
+  ],
+  "timelineBoundary": "Direct AGOT anchors. Blue-green eye color explicitly reconciles AGOT green with later blue wording; author signing report suggests color varies with attire.",
+  "approvalStatus": "pending",
+  "fileVerification": {
+    "width": 1447,
+    "height": 1087,
+    "bytes": 2723500,
+    "sha256": "726e3fc9778b0042fe4f80043977dedb6321044c6482c9556b67b707b24326f0"
+  },
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Four full model views, portrait, hair views, materials, palette and silhouette present.",
+      "Young clean-shaven adult with dark shoulder-length hair and teal eyes; green/gold attire matches proposed direction.",
+      "Hair rendered slightly wavy instead of strictly straight; draft interpretation to review."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  }
+}

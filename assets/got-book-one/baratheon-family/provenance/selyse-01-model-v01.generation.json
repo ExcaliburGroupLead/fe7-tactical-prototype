@@ -1,0 +1,44 @@
+{
+  "id": "selyse-01-model-v01",
+  "characterId": "selyse",
+  "generator": "built-in image_gen",
+  "date": "2026-11-01",
+  "attempt": 2,
+  "prompt": "assets/got-book-one/baratheon-family/prompts/selyse-01-model-v01.txt",
+  "output": "assets/got-book-one/baratheon-family/sheets/selyse-01-model-v01.png",
+  "sourcePath": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-fd8c6404-0527-4be0-ad75-bfc964760906.png",
+  "referenceMode": "Unreferenced full-text generation",
+  "referencedImagePaths": [],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Selyse_Florent#Appearance_and_Character",
+      "citations": [
+        "ACOK Prologue: stable physical description",
+        "AGOT appendix: wife of Stannis, born Florent"
+      ]
+    }
+  ],
+  "canonicalAnchors": [
+    "Very tall/thin, thin face, sharp nose, prominent ears, pale eyes, subtle upper-lip hairs",
+    "No exact age or scalp hair color established"
+  ],
+  "timelineBoundary": "Book-one identity, later ACOK stable appearance description. Hair charcoal-brown and pale grey eye hue are explicit art proposals, not verified individual canon.",
+  "approvalStatus": "pending",
+  "fileVerification": {
+    "width": 1447,
+    "height": 1087,
+    "bytes": 2705334,
+    "sha256": "d6c16f7dba918bf0951d5c3755407aff3d8bdb004b6ccd999cc4c98e6258a8e2"
+  },
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Tall thin adult, narrow face, sharp nose, large ears and pale eyes readable; no exact age asserted.",
+      "Four complete model views, portrait, hair views, materials, palette and silhouette present.",
+      "Brown hair and pale-grey eye hue remain proposed choices. Upper-lip hairs are very subtle and not strongly readable at board size.",
+      "Face and costume are consistent enough with the separate details board for an approval draft."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  }
+}

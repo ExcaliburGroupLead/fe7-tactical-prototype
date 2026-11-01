@@ -1,0 +1,21 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-8cac6367-56ff-4a57-8475-594909df5998.png",
+  "output": "sheets/lancel-02-details-v01.png",
+  "prompt": "prompts/lancel-02-details-v01.txt",
+  "reference": "sheets/lancel-01-model-v01.png",
+  "generator": "built-in image_gen",
+  "approval": "pending",
+  "visual_qa": {
+    "inspected": true,
+    "status": "reviewed_draft_approval_pending",
+    "notes": [
+      "Youthful sandy-haired green-eyed squire continuity preserved.",
+      "All six expression labels, three costumes, five equipment studies and three full-body poses are present.",
+      "Training sword is drawn as conventional steel; this is a proposed equipment study, not a gameplay weapon decision."
+    ],
+    "image_dimensions": [
+      1448,
+      1086
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "robert-02-details-v01",
+  "attempt": 2,
+  "date": "2026-11-01",
+  "generator": "built-in image_gen",
+  "referenceMode": "Unreferenced full-text generation",
+  "error": "image generation failed: network error: error sending request",
+  "outputCreated": false
+}

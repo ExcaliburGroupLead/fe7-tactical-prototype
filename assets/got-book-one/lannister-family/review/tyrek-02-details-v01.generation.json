@@ -1,0 +1,21 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-353d2e24-3c06-4015-8bea-3b30f603d327.png",
+  "output": "sheets/tyrek-02-details-v01.png",
+  "prompt": "prompts/tyrek-02-details-v01.txt",
+  "reference": "sheets/tyrek-01-model-v01.png",
+  "generator": "built-in image_gen",
+  "approval": "pending",
+  "visual_qa": {
+    "inspected": true,
+    "status": "reviewed_draft_approval_pending",
+    "notes": [
+      "Golden curls and young adolescent proportions preserved; eye shade remains proposed rather than verified canon.",
+      "Six expressions, three costume options and five equipment studies present.",
+      "Folded-cloak pose crops the lower legs at the panel boundary; standing and walking studies show full bodies."
+    ],
+    "image_dimensions": [
+      1448,
+      1086
+    ]
+  }
+}

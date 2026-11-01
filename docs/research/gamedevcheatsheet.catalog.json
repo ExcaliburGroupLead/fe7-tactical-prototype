@@ -1,0 +1,1690 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-31",
+  "site": "https://gamedevcheatsheet.com/",
+  "project_reference": "FE7 / The Blazing Blade, US release, Eliwood Normal",
+  "interpretation": {
+    "source_status": "Observed means present in the retrieved reference, not independently verified engine or FE7 behavior.",
+    "application_status": "FE7/future applications and validation checks are our recommendations, not claims made by the source.",
+    "priorities": {
+      "now": "Useful while validating/polishing the existing reference loop; not authorization to implement.",
+      "later": "Revisit when a measured need or separate game design justifies it.",
+      "engine-specific": "Bookmark for a deliberate renderer/engine change, not a current dependency.",
+      "reference": "Troubleshooting, provenance or maintenance reference."
+    },
+    "reuse": "No site source code, art, audio or generated snippets were imported into the game in this review."
+  },
+  "tools": [
+    {
+      "id": "easing",
+      "title": "Easing functions",
+      "category": "Animation",
+      "priority": "now",
+      "reuse": "portable-math-and-recipes",
+      "components": {
+        "Curves": [
+          "Linear",
+          "Sine In",
+          "Sine Out",
+          "Sine InOut",
+          "Quad In",
+          "Quad Out",
+          "Quad InOut",
+          "Cubic In",
+          "Cubic Out",
+          "Cubic InOut",
+          "Quart In",
+          "Quart Out",
+          "Quart InOut",
+          "Quint In",
+          "Quint Out",
+          "Quint InOut",
+          "Expo In",
+          "Expo Out",
+          "Expo InOut",
+          "Circ In",
+          "Circ Out",
+          "Circ InOut",
+          "Back In",
+          "Back Out",
+          "Back InOut",
+          "Elastic In",
+          "Elastic Out",
+          "Elastic InOut",
+          "Bounce In",
+          "Bounce Out",
+          "Bounce InOut"
+        ],
+        "Recipes": [
+          "Panel slide in",
+          "Camera follow",
+          "Floating damage",
+          "Jump arc",
+          "Bounce landing",
+          "Button press",
+          "Loading spinner",
+          "Chest opening"
+        ],
+        "Tools": [
+          "Two-curve comparison",
+          "Duration control",
+          "DOTween export",
+          "LeanTween export",
+          "AnimationCurve export",
+          "Raw C# export",
+          "Godot export"
+        ]
+      },
+      "fe7": "Animate cursor, movement paths, menus and resolved damage without changing battle timing or outcomes.",
+      "future": "Presentation for leaps, knockback, charge anticipation and transformation reveals; these do not define their rules.",
+      "cautions": [
+        "Overshooting curves are inappropriate for authoritative HP, resources and grid coordinates.",
+        "Keep cosmetic randomness separate from battle RNG."
+      ],
+      "validate": "At duration zero and normal duration, skip/reduced-motion and cancel paths reach the same final state exactly once; clamp displayed HP.",
+      "url": "https://gamedevcheatsheet.com/easing",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "dotween-reference",
+      "title": "DOTween API and recipes",
+      "category": "Animation",
+      "priority": "now",
+      "reuse": "port-concepts-not-csharp",
+      "components": {
+        "Transform APIs": [
+          "DOMove",
+          "DOLocalMove",
+          "DORotate",
+          "DOLocalRotate",
+          "DOScale",
+          "DOJump",
+          "DOPunchPosition",
+          "DOPunchRotation",
+          "DOPunchScale",
+          "DOShakePosition",
+          "DOShakeRotation",
+          "DOShakeScale",
+          "DOPath",
+          "DOLookAt"
+        ],
+        "Material/sprite": [
+          "Material DOColor",
+          "Material DOFade",
+          "SpriteRenderer DOColor",
+          "SpriteRenderer DOFade"
+        ],
+        "UI": [
+          "DOAnchorPos",
+          "DOSizeDelta",
+          "CanvasGroup DOFade",
+          "DOFillAmount",
+          "DOText"
+        ],
+        "Sequence controls": [
+          "Append",
+          "Join",
+          "AppendInterval",
+          "AppendCallback",
+          "SetLoops"
+        ],
+        "Modifiers": [
+          "Ease",
+          "Delay",
+          "Loop",
+          "OnComplete",
+          "OnUpdate",
+          "Relative",
+          "From",
+          "AutoKill",
+          "ID",
+          "Kill by ID",
+          "Kill all"
+        ],
+        "Recipes": [
+          "Button press",
+          "Health drain",
+          "Screen shake",
+          "Panel slide",
+          "Fade then destroy",
+          "Floating damage",
+          "TMP typewriter",
+          "Idle hover/breathing"
+        ]
+      },
+      "fe7": "Translate scoped timelines into Phaser tweens for forecasts, panels and strike feedback.",
+      "future": "Cinematic chains, dialogue reveals, charge-up feedback and character entrances.",
+      "cautions": [
+        "DOTween is a separate Unity dependency with its own terms; not a Phaser plugin.",
+        "Avoid global kill-all and stale callbacks; visual completion must not apply damage twice."
+      ],
+      "validate": "Restart during a sequence, skip text and cancel a panel transition; no orphaned callbacks or state mutation.",
+      "url": "https://gamedevcheatsheet.com/dotween-reference",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "animator",
+      "title": "Animator reference",
+      "category": "Animation",
+      "priority": "later",
+      "reuse": "state-machine-concepts",
+      "components": {
+        "Parameters": [
+          "SetBool",
+          "SetTrigger",
+          "SetFloat",
+          "SetInteger",
+          "ResetTrigger"
+        ],
+        "States": [
+          "Play",
+          "CrossFade",
+          "CrossFadeInFixedTime"
+        ],
+        "Queries": [
+          "GetCurrentAnimatorStateInfo",
+          "IsInTransition",
+          "normalizedTime"
+        ],
+        "Layers": [
+          "SetLayerWeight",
+          "Layer-index state queries"
+        ],
+        "Composition": [
+          "1D blend tree",
+          "2D blend tree",
+          "Avatar masks",
+          "Upper/lower body separation",
+          "Aim while moving",
+          "Carrying",
+          "Face animation",
+          "Hit reactions"
+        ],
+        "Recipes": [
+          "Locomotion blend",
+          "Attack to idle",
+          "One-shot death completion"
+        ]
+      },
+      "fe7": "Small presentation states such as idle, moving, attacking, hurt and defeated can consume resolved battle events.",
+      "future": "Stances and transformation visuals; upper-body aiming during movement for a future 3D game.",
+      "cautions": [
+        "Unity controllers, masks and skeletal blending are not portable files.",
+        "Animation state is not authoritative tactical state or a transformation rules implementation."
+      ],
+      "validate": "Interrupted attacks and repeated death events cannot duplicate gameplay effects or revive a defeated unit.",
+      "url": "https://gamedevcheatsheet.com/animator",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "frame-budget",
+      "title": "Frame budget calculator",
+      "category": "Performance",
+      "priority": "now",
+      "reuse": "calculator-and-profiling-checklist",
+      "components": {
+        "Targets": [
+          "30 FPS",
+          "60 FPS",
+          "90 FPS",
+          "120 FPS",
+          "144 FPS",
+          "Custom FPS"
+        ],
+        "Buckets": [
+          "Game logic",
+          "Physics",
+          "Rendering",
+          "Audio",
+          "UI",
+          "Overhead"
+        ],
+        "Profiling topics": [
+          "CPU time",
+          "GPU time",
+          "Draw calls",
+          "Overdraw",
+          "Batching",
+          "Shadows/LOD",
+          "Collision filtering",
+          "Static/dynamic UI",
+          "Allocation/pooling",
+          "Voice limits",
+          "Cached queries",
+          "Event-driven updates"
+        ]
+      },
+      "fe7": "Measure board rendering, overlay changes and input response on desktop/mobile. Frame interval is 1000/FPS milliseconds.",
+      "future": "Budget richer particles, animation and larger battles from measured device performance.",
+      "cautions": [
+        "Preset allocations and platform estimates are illustrative, not measured limits.",
+        "CPU and GPU can overlap; adding percentages is not a complete profiler."
+      ],
+      "validate": "Capture frame-time distributions and worst interactions on target devices; compare with VFX and overlays enabled/disabled.",
+      "url": "https://gamedevcheatsheet.com/frame-budget",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "texture-compression",
+      "title": "Texture compression comparison",
+      "category": "Assets",
+      "priority": "later",
+      "reuse": "planning-tool-not-encoder",
+      "components": {
+        "Formats": [
+          "ASTC 4x4",
+          "ASTC 5x5",
+          "ASTC 6x6",
+          "ASTC 8x8",
+          "ASTC 10x10",
+          "ASTC 12x12",
+          "ETC2 RGB",
+          "ETC2 RGBA",
+          "ETC1",
+          "BC1/DXT1",
+          "BC3/DXT5",
+          "BC7",
+          "PVRTC 4bpp"
+        ],
+        "Comparison": [
+          "One-to-four formats",
+          "Bits per pixel",
+          "Alpha",
+          "Quality",
+          "Platform support",
+          "Crunch",
+          "VRAM sizes 256-4096"
+        ]
+      },
+      "fe7": "Choose texture/atlas delivery only after inspecting original pixel art and UI on actual browser devices.",
+      "future": "Larger terrain, portraits and 3D texture sets can use capability-selected formats and fallbacks.",
+      "cautions": [
+        "Preview is simulated, not actual encoder output.",
+        "Browser GPU format support must be detected; platform tables are not guarantees.",
+        "BC1 alpha is simplified in the table; check the actual format variant. Count mipmaps, block rounding and copies separately from download bytes."
+      ],
+      "validate": "Encode real assets, inspect alpha and small text, measure downloaded and GPU-resident sizes, and exercise unsupported-format fallback.",
+      "url": "https://gamedevcheatsheet.com/texture-compression",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "audio-calculator",
+      "title": "Audio gain calculator",
+      "category": "Audio",
+      "priority": "now",
+      "reuse": "portable-math",
+      "components": {
+        "Conversions": [
+          "Linear gain to dB",
+          "dB to linear gain",
+          "Quadratic volume slider",
+          "Inverse slider mapping"
+        ],
+        "Preset labels": [
+          "Silence",
+          "Ambient",
+          "Dialogue",
+          "SFX",
+          "Music",
+          "UI",
+          "Master"
+        ]
+      },
+      "fe7": "Independent master/music/effects/UI volume settings with explicit mute; gain=s*s, dB=20*log10(gain), gain=10^(dB/20).",
+      "future": "Dialogue ducking and charge/ambient mixing may reuse the same gain controls.",
+      "cautions": [
+        "Zero gain needs a silence branch, not log10(0); a -80 dB floor is not exact mute.",
+        "Quadratic slider and preset levels are starting choices, not universal perceptual loudness targets."
+      ],
+      "validate": "Round-trip nonzero values; slider endpoints and persisted mute work; overlapping effects do not clip.",
+      "url": "https://gamedevcheatsheet.com/audio-calculator",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "build-size",
+      "title": "Build size analyzer",
+      "category": "Performance",
+      "priority": "later",
+      "reuse": "workflow-concept-unity-tool",
+      "components": {
+        "Inputs": [
+          "Unity Editor.log",
+          "Library/LastBuild.buildreport"
+        ],
+        "Categories": [
+          "Textures",
+          "Meshes",
+          "Animations",
+          "Sounds",
+          "Shaders",
+          "Levels",
+          "Other assets",
+          "Headers"
+        ],
+        "Analysis": [
+          "Latest build selection",
+          "Asset-path deduplication",
+          "Sorting/filtering",
+          "Removal estimates",
+          "Resources flags",
+          "Asset-level versus summary totals"
+        ]
+      },
+      "fe7": "Apply the measurement workflow to Vite bundles and original asset manifests, not the Unity report parser.",
+      "future": "Track delivery size, decoded memory and optional/downloadable content separately.",
+      "cautions": [
+        "The site states local-only analysis; network behavior was not independently audited.",
+        "Uncompressed asset totals are not compressed download size; remote content is outside the local report.",
+        "Store-size limits and savings estimates need fresh verification."
+      ],
+      "validate": "Compare an actual production build, compressed transfer and first-load network trace; ensure required assets are never removed solely for size.",
+      "url": "https://gamedevcheatsheet.com/build-size",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "screen-reference",
+      "title": "Screen/device reference",
+      "category": "Interface",
+      "priority": "now",
+      "reuse": "test-matrix",
+      "components": {
+        "Device groups": [
+          "iOS",
+          "Android",
+          "PC monitors",
+          "Consoles",
+          "Handhelds"
+        ],
+        "Aspect ratios": [
+          "4:3",
+          "4.3:3",
+          "16:10",
+          "16:9",
+          "19.5:9",
+          "20:9",
+          "21:9",
+          "32:9"
+        ],
+        "Tools": [
+          "Device filters",
+          "Resolution/PPI",
+          "Up to four-device comparison",
+          "Safe-area preview",
+          "Aspect-ratio matching",
+          "120 Hz filter",
+          "4K filter",
+          "Notch/Dynamic Island filter",
+          "OLED filter",
+          "Ultrawide filter"
+        ]
+      },
+      "fe7": "Build a viewport/safe-area test matrix for map, unit inspector, action menu and combat forecast.",
+      "future": "Handheld and ultrawide layouts; input-target sizing across platforms.",
+      "cautions": [
+        "Observed table has 41 entries while introductory copy says 42; it is a snapshot, not a complete device database.",
+        "Physical pixels, logical points and browser CSS pixels are different; read actual viewport/insets instead of copying device constants."
+      ],
+      "validate": "Small portrait, landscape, desktop and ultrawide views: no clipped commands or pointer-to-tile drift across DPR and zoom.",
+      "url": "https://gamedevcheatsheet.com/screen-reference",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "game-maths",
+      "title": "Game mathematics",
+      "category": "Math",
+      "priority": "now",
+      "reuse": "portable-formulas-with-domain-checks",
+      "components": {
+        "Recipes": [
+          "Euclidean distance",
+          "atan2 angle",
+          "MoveTowards",
+          "Lerp",
+          "Dot product",
+          "Cross product",
+          "Normalize",
+          "Reflection",
+          "Point in circle",
+          "Point in AABB",
+          "Sine wave",
+          "Uniform random point in circle",
+          "SmoothDamp camera",
+          "Remap with InverseLerp/Lerp"
+        ]
+      },
+      "fe7": "Use for visual interpolation, camera and hit testing only where appropriate. Do not replace weighted grid traversal or Manhattan targeting with Euclidean distance.",
+      "future": "Design candidates: directional beams, cones, radial areas, reflected projectiles, free-flight vectors and hover motion.",
+      "cautions": [
+        "Normalize needs zero-vector handling; remap needs zero-width handling; frame-dependent Lerp is not constant speed.",
+        "Choose future area geometry explicitly. Presentation sampling must not consume combat RNG."
+      ],
+      "validate": "Test zero distance, exact boundaries, diagonals, elapsed-time variation and seeded cosmetic sampling independently of tactical fixtures.",
+      "url": "https://gamedevcheatsheet.com/game-maths",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "input-mapping",
+      "title": "Cross-engine input mapping",
+      "category": "Controls",
+      "priority": "now",
+      "reuse": "mapping-reference-not-browser-bindings",
+      "components": {
+        "Keyboard": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "A",
+          "Backspace",
+          "C",
+          "D",
+          "DownArrow",
+          "E",
+          "Enter/Return",
+          "Escape",
+          "F",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "LeftAlt",
+          "LeftArrow",
+          "LeftCtrl",
+          "LeftShift",
+          "Q",
+          "R",
+          "RightArrow",
+          "S",
+          "Space",
+          "Tab",
+          "UpArrow",
+          "W",
+          "X",
+          "Z"
+        ],
+        "Gamepad": [
+          "A/Cross",
+          "B/Circle",
+          "D-pad down",
+          "D-pad left",
+          "D-pad right",
+          "D-pad up",
+          "Left bumper",
+          "Left stick press",
+          "Left stick X",
+          "Left stick Y",
+          "Left trigger",
+          "Right bumper",
+          "Right stick press",
+          "Right stick X",
+          "Right stick Y",
+          "Right trigger",
+          "Select/Back/View",
+          "Start/Menu",
+          "X/Square",
+          "Y/Triangle"
+        ],
+        "Mouse": [
+          "Delta",
+          "Left",
+          "Middle",
+          "Right",
+          "Scroll down",
+          "Scroll up"
+        ],
+        "Exports": [
+          "Unity old Input",
+          "Unity Input System",
+          "Unreal",
+          "Godot"
+        ]
+      },
+      "fe7": "Centralize select, confirm, cancel, inspect, cycle unit and end-phase intents; map pointer/keyboard/controller to the same controller.",
+      "future": "Rebinding, contextual prompts and separate movement/aim/ability actions.",
+      "cautions": [
+        "The 59 mappings are engine examples, not browser key codes or universal controller layouts.",
+        "Physical key versus character intent matters for non-QWERTY layouts. Avoid browser-reserved shortcuts."
+      ],
+      "validate": "Keyboard-only and controller-only select/move/forecast/cancel; held input, dead zones, focus loss, hot-plug and remapped confirm/cancel.",
+      "url": "https://gamedevcheatsheet.com/input-mapping",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "platform-capabilities",
+      "title": "Platform capabilities matrix",
+      "category": "Platforms",
+      "priority": "later",
+      "reuse": "requirements-checklist",
+      "components": {
+        "Features": [
+          "Ray tracing",
+          "HDR",
+          "Variable refresh rate",
+          "Display/render resolution",
+          "Advanced haptics",
+          "Gyroscope",
+          "Touchscreen",
+          "Keyboard/mouse",
+          "Local multiplayer",
+          "Cloud saves",
+          "Achievements",
+          "Background audio",
+          "Suspend/resume",
+          "RAM for games",
+          "Storage speed"
+        ],
+        "Example platforms": [
+          "PS5",
+          "Xbox Series X",
+          "Xbox Series S",
+          "Nintendo Switch",
+          "Steam Deck LCD",
+          "Steam Deck OLED",
+          "PC high",
+          "PC mid",
+          "iOS flagship",
+          "iOS budget",
+          "Android flagship",
+          "Android budget"
+        ]
+      },
+      "fe7": "Prioritize runtime browser capability checks, touch fallback and interruption-safe state; no engine migration is justified.",
+      "future": "Optional haptics, achievements, save adapters and platform-specific quality tiers.",
+      "cautions": [
+        "Broad yes/no rows and hardware figures are not API contracts, guaranteed budgets or certification guidance.",
+        "Actual peripherals, browser policies, OS lifecycle and service access vary; recheck official sources when targeting a platform."
+      ],
+      "validate": "Disable optional capabilities and suspend/resume mid-interaction; core battle remains operable without controllers, vibration or background audio.",
+      "url": "https://gamedevcheatsheet.com/platform-capabilities",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "audio-settings",
+      "title": "Audio import/settings reference",
+      "category": "Audio",
+      "priority": "later",
+      "reuse": "asset-pipeline-concepts",
+      "components": {
+        "Categories": [
+          "Background music",
+          "Ambient loops",
+          "Sound effects",
+          "UI sounds",
+          "Voice/dialogue",
+          "Footsteps",
+          "Long one-shot",
+          "Looping SFX"
+        ],
+        "Controls": [
+          "Streaming",
+          "Compressed in memory",
+          "Decompress on load",
+          "PCM",
+          "ADPCM",
+          "Vorbis",
+          "Quality",
+          "Sample rate",
+          "Preload",
+          "Background load",
+          "Mono/stereo",
+          "Platform overrides"
+        ],
+        "Source formats": [
+          "WAV",
+          "AIFF",
+          "FLAC",
+          "Ogg",
+          "MP3"
+        ],
+        "Techniques": [
+          "Seamless loops",
+          "Music crossfade",
+          "Mixer groups",
+          "Dialogue ducking",
+          "Subtitle timing",
+          "Surface footstep variations",
+          "Animation-synced steps",
+          "Distance attenuation"
+        ]
+      },
+      "fe7": "Keep lossless original masters, preload short feedback, and load long tracks/voices deliberately.",
+      "future": "Surface audio, layered ambience, voiced dialogue and continuous charge/flight sounds.",
+      "cautions": [
+        "Unity importer settings do not translate directly to Web Audio codecs or scheduling.",
+        "Preset quality/sample-rate/stream limits require listening and device tests.",
+        "Footsteps should follow step events, not every rendered frame; mono/stereo is content-dependent despite categorical wording in parts of the page."
+      ],
+      "validate": "First-interaction audio unlock, muted start, loop seam, rapid repeats, interruption/resume, memory use and subtitle sync on mobile.",
+      "url": "https://gamedevcheatsheet.com/audio-settings",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "shader-properties",
+      "title": "Shader property reference",
+      "category": "Rendering",
+      "priority": "engine-specific",
+      "reuse": "unity-native-reference",
+      "components": {
+        "Pipelines": [
+          "Standard",
+          "URP",
+          "HDRP",
+          "Sprite",
+          "UI"
+        ],
+        "Properties": [
+          "_Color",
+          "_MainTex",
+          "_BumpMap",
+          "_BumpScale",
+          "_Metallic",
+          "_Glossiness",
+          "_MetallicGlossMap",
+          "_EmissionColor",
+          "_EmissionMap",
+          "_OcclusionMap",
+          "_OcclusionStrength",
+          "_Cutoff",
+          "_DetailAlbedoMap",
+          "_DetailNormalMap",
+          "_DetailNormalMapScale",
+          "_Parallax",
+          "_BaseColor",
+          "_BaseMap",
+          "_BaseColorMap",
+          "_NormalMap",
+          "_NormalScale",
+          "_MaskMap",
+          "_EmissiveColor",
+          "_EmissiveColorMap",
+          "_AlphaCutoff",
+          "_RendererColor",
+          "_StencilComp",
+          "_Stencil"
+        ],
+        "Operations": [
+          "Get/set values",
+          "Texture tiling/offset",
+          "MaterialPropertyBlock"
+        ]
+      },
+      "fe7": "Concepts only: faction tint, selection flash, transparency and masking in the existing renderer.",
+      "future": "Emissive auras, material changes and 3D armor/surface presentation.",
+      "cautions": [
+        "These identifiers belong to specific Unity shaders, not Phaser/WebGL uniforms.",
+        "Property changes may require keywords and render-state changes; material instances and shared state have different costs."
+      ],
+      "validate": "If adapted later, verify effect isolation between units, alpha sorting and target renderer/color-space behavior.",
+      "url": "https://gamedevcheatsheet.com/shader-properties",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "physics-layers",
+      "title": "Physics layer collision matrix",
+      "category": "Physics",
+      "priority": "later",
+      "reuse": "filtering-concept",
+      "components": {
+        "Presets": [
+          "Default",
+          "Platformer",
+          "Top-down shooter",
+          "Physics puzzle"
+        ],
+        "Editor": [
+          "Ten visible layer slots",
+          "55 unordered pairs including self-pairs",
+          "Symmetric collision toggles",
+          "Layer names",
+          "C# export"
+        ],
+        "Concepts": [
+          "Collision masks",
+          "Raycast masks",
+          "2D versus 3D settings",
+          "Collider-owner layer",
+          "Runtime overrides"
+        ]
+      },
+      "fe7": "Do not replace tactical occupancy, ally pass-through, terrain movement or enemy blocking with physics collisions.",
+      "future": "Explicit interaction categories for ground/air entities, projectiles, environment and triggers in a separately designed action ruleset.",
+      "cautions": [
+        "Page editor marks 0-5 built-in, while its FAQ describes 27 user layers; verify Unity version rather than copying indices.",
+        "A collision mask is not an alliance/target-eligibility policy."
+      ],
+      "validate": "For any future physics mode, test pair symmetry, triggers, nested objects and projectile ownership independently of tactical legality.",
+      "url": "https://gamedevcheatsheet.com/physics-layers",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "coroutine-vs-async",
+      "title": "Coroutine versus async",
+      "category": "Lifecycle",
+      "priority": "now",
+      "reuse": "async-ownership-patterns",
+      "components": {
+        "Paired examples": [
+          "Wait duration",
+          "Wait condition",
+          "Sequential work",
+          "Parallel work",
+          "Cancellation",
+          "Return a value"
+        ],
+        "APIs": [
+          "Coroutines/yield",
+          "Task",
+          "Awaitable",
+          "CancellationToken"
+        ],
+        "Tradeoffs": [
+          "Object ownership",
+          "Pause/time scale",
+          "Exceptions",
+          "Main-thread access"
+        ]
+      },
+      "fe7": "Use explicit ownership and cancellation for AI delays, combat playback and scene restarts; keep rules transitions synchronous/deterministic.",
+      "future": "Asset loading and scripted sequences can use browser promises and AbortController with explicit cleanup.",
+      "cautions": [
+        "Unity Awaitable/coroutine semantics are not JavaScript promise semantics.",
+        "Async work can outlive a scene; cancellation must prevent stale work from affecting a replacement battle."
+      ],
+      "validate": "Restart while waiting for AI/animation/assets; stale completions have no effect and pending work is cleaned up.",
+      "url": "https://gamedevcheatsheet.com/coroutine-vs-async",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "ui-anchoring",
+      "title": "UI anchoring",
+      "category": "Interface",
+      "priority": "now",
+      "reuse": "layout-patterns",
+      "components": {
+        "Anchor presets": [
+          "Top left",
+          "Top centre",
+          "Top right",
+          "Top stretch",
+          "Middle left",
+          "Centre",
+          "Middle right",
+          "Middle stretch horizontal",
+          "Bottom left",
+          "Bottom centre",
+          "Bottom right",
+          "Bottom stretch",
+          "Stretch left",
+          "Stretch centre",
+          "Stretch right",
+          "Stretch both"
+        ],
+        "Patterns": [
+          "Health bar",
+          "Minimap",
+          "Full-screen overlay",
+          "Centered popup",
+          "Bottom navigation",
+          "Score text"
+        ],
+        "Scaling": [
+          "Constant pixel size",
+          "Scale with screen size",
+          "Constant physical size",
+          "Safe-area root",
+          "Orientation updates"
+        ]
+      },
+      "fe7": "Translate to CSS layout, bounded panels and accurate canvas coordinate conversion for map/commands/forecast.",
+      "future": "HUD resource bars, tactical minimaps, inventories and dialogue.",
+      "cautions": [
+        "Unity RectTransform numbers are not CSS/Phaser settings.",
+        "Prevent overlays stealing unintended board actions; safe areas and text expansion require real layout tests."
+      ],
+      "validate": "Resize, rotate and zoom with a forecast open; controls stay visible, text fits, and pointer coordinates remain correct.",
+      "url": "https://gamedevcheatsheet.com/ui-anchoring",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "touch-input",
+      "title": "Touch and gesture reference",
+      "category": "Controls",
+      "priority": "now",
+      "reuse": "gesture-design-and-port",
+      "components": {
+        "Touch phases": [
+          "Began",
+          "Moved",
+          "Stationary",
+          "Ended",
+          "Canceled"
+        ],
+        "Unity APIs": [
+          "Input.touches",
+          "Touchscreen",
+          "EnhancedTouch",
+          "Touch simulation"
+        ],
+        "Gestures": [
+          "Tap duration/distance thresholds",
+          "Swipe direction",
+          "Two-finger pinch",
+          "Stable finger IDs",
+          "Multi-touch"
+        ],
+        "Godot APIs": [
+          "InputEventScreenTouch",
+          "InputEventScreenDrag",
+          "InputEventMagnifyGesture",
+          "InputEventPanGesture"
+        ]
+      },
+      "fe7": "Explicit tap-to-select/confirm versus drag-to-pan, with zoom and cancellation that never accidentally commit an action.",
+      "future": "Optional ability targeting gestures only after equivalent accessible controls exist.",
+      "cautions": [
+        "EnhancedTouch supplies touch tracking, not a full rebinding system.",
+        "Thresholds need CSS-space/device testing; two fingers and pointer cancellation must not become combat clicks."
+      ],
+      "validate": "Drag across a unit, pinch above a target, cancel a pointer and leave/re-enter the window; no unintended move/attack.",
+      "url": "https://gamedevcheatsheet.com/touch-input",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "navmesh",
+      "title": "NavMesh agent reference",
+      "category": "Navigation",
+      "priority": "later",
+      "reuse": "free-movement-concepts-only",
+      "components": {
+        "Properties": [
+          "speed",
+          "angularSpeed",
+          "acceleration",
+          "stoppingDistance",
+          "radius",
+          "height",
+          "isStopped",
+          "hasPath",
+          "remainingDistance",
+          "pathStatus",
+          "areaMask"
+        ],
+        "Operations": [
+          "SetDestination",
+          "pathPending checks",
+          "Arrival checks",
+          "NavMeshSurface",
+          "BuildNavMesh",
+          "UpdateNavMesh",
+          "SamplePosition",
+          "CalculatePath"
+        ],
+        "Environment": [
+          "Area costs",
+          "Area masks",
+          "Local avoidance",
+          "Obstacle carving"
+        ],
+        "Recipes": [
+          "Waypoint patrol",
+          "Flee",
+          "Stop/resume",
+          "NavMesh versus A* comparison"
+        ]
+      },
+      "fe7": "No direct substitution: retain weighted grid reachability, discrete occupancy and explicitly evidenced AI.",
+      "future": "Optional free-moving overworld patrol/retreat and dynamic obstacles, with a separate navigation policy.",
+      "cautions": [
+        "NavMesh surface navigation is not FE7 AI or volumetric 3D flight.",
+        "A route reaching near a destination is not automatically a valid tactical endpoint."
+      ],
+      "validate": "If adopted for a separate mode, test unreachable/partial routes, obstacles added mid-route, stopping distance and movement cancellation.",
+      "url": "https://gamedevcheatsheet.com/navmesh",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "shader-keywords",
+      "title": "Shader keyword reference",
+      "category": "Rendering",
+      "priority": "engine-specific",
+      "reuse": "unity-native-reference",
+      "components": {
+        "Shared keywords": [
+          "_NORMALMAP",
+          "_EMISSION",
+          "_ALPHATEST_ON"
+        ],
+        "Standard keywords": [
+          "_METALLICGLOSSMAP",
+          "_SPECGLOSSMAP",
+          "_PARALLAXMAP",
+          "_DETAIL_MULX2",
+          "_ALPHABLEND_ON",
+          "_ALPHAPREMULTIPLY_ON"
+        ],
+        "URP keywords": [
+          "_METALLICSPECGLOSSMAP",
+          "_OCCLUSIONMAP",
+          "_SPECULAR_SETUP",
+          "_RECEIVE_SHADOWS_OFF",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "Management": [
+          "Enable/disable/check",
+          "LocalKeyword",
+          "Local versus global scope",
+          "Shader variant collections",
+          "Build stripping",
+          "shader_feature versus multi_compile",
+          "Render queue/blend/ZWrite"
+        ]
+      },
+      "fe7": "No Unity keyword dependency. General lesson: verify custom visual effects in production builds, not only a dev preview.",
+      "future": "Feature-controlled aura, transparency and material pipelines in a future renderer.",
+      "cautions": [
+        "Setting a property is not necessarily enabling its shader path; renderer and version determine requirements.",
+        "Variant counts can multiply. Do not enable all variants globally just to hide a missing-variant bug."
+      ],
+      "validate": "Test the exact target build with each intended effect combination, including disabled effects and fallback quality.",
+      "url": "https://gamedevcheatsheet.com/shader-keywords",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "errors",
+      "title": "Unity error decoder",
+      "category": "Diagnostics",
+      "priority": "reference",
+      "reuse": "debugging-workflow",
+      "components": {
+        "Categories": [
+          "Runtime",
+          "Compiler",
+          "Editor",
+          "Build"
+        ],
+        "Features": [
+          "Stack-trace matching",
+          "Multiple candidate results",
+          "Local matching per site claim",
+          "Ranked checks",
+          "Version notes",
+          "13 linked error articles"
+        ]
+      },
+      "fe7": "Use the habit of reducing an error to its origin, ownership, type or dependency boundary; do not apply Unity fixes to TypeScript.",
+      "future": "Reusable troubleshooting checklist if a separate Unity project is approved.",
+      "cautions": [
+        "Matching is a diagnostic hint, not a verified cause.",
+        "The site says logs stay in-browser; this review did not perform a network privacy audit. Redact private data before sharing logs elsewhere."
+      ],
+      "validate": "Reproduce the smallest failure, inspect the first relevant stack frame and verify any fix with a targeted regression test.",
+      "url": "https://gamedevcheatsheet.com/errors",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "ccu-estimator",
+      "title": "Concurrent-user hosting estimator",
+      "category": "Networking",
+      "priority": "later",
+      "reuse": "scenario-calculator-not-quote",
+      "components": {
+        "Inputs": [
+          "Peak CCU",
+          "Dedicated server",
+          "Autoscaling",
+          "P2P relay",
+          "Tick rate",
+          "Bytes per player/tick",
+          "Region count"
+        ],
+        "Providers": [
+          "AWS",
+          "Google Cloud",
+          "Azure",
+          "Hetzner",
+          "Edgegap"
+        ],
+        "Outputs": [
+          "Monthly cost bands",
+          "Cost per CCU",
+          "Traffic",
+          "Instances"
+        ],
+        "Assumptions": [
+          "Instance capacity",
+          "Headroom",
+          "Utilization hours",
+          "Regional rounding",
+          "Self-hosted versus managed relay"
+        ]
+      },
+      "fe7": "No networking required for the reference prototype.",
+      "future": "Estimate alternative multiplayer architectures after measuring a real protocol; turn-based games may need command/event synchronization rather than continuous ticks.",
+      "cautions": [
+        "Provider rates and capacities are illustrative snapshots, not live quotations or commitments.",
+        "Default concurrency utilization, regional splits and overhead can dominate the result; relay tariffs differ."
+      ],
+      "validate": "Use measured payloads, concurrent sessions and regional distributions; obtain current provider quotes and include operational costs.",
+      "url": "https://gamedevcheatsheet.com/ccu-estimator",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "tick-rate",
+      "title": "Tick-rate and bandwidth calculator",
+      "category": "Networking",
+      "priority": "later",
+      "reuse": "portable-budget-math",
+      "components": {
+        "Inputs": [
+          "Tick rate",
+          "Upstream bytes per tick/client",
+          "Downstream bytes per tick/client",
+          "Player count",
+          "Session duration"
+        ],
+        "Outputs": [
+          "Per-player rates",
+          "Per-session traffic",
+          "Aggregate monthly traffic"
+        ],
+        "Genre examples": [
+          "Turn-based",
+          "MMO",
+          "Co-op",
+          "PvP",
+          "Fighting",
+          "Competitive FPS"
+        ]
+      },
+      "fe7": "Keep simulation turn-based; render frame rate and network send frequency are separate concerns.",
+      "future": "Budget command logs, snapshots, replay/reconnect and state checksums once multiplayer is deliberately scoped.",
+      "cautions": [
+        "Traffic per direction equals payload bytes times sends per second; include protocol overhead and actual duty cycle.",
+        "Simulation tick need not equal transmission rate. Genre ranges are suggestions, not requirements."
+      ],
+      "validate": "Measure real serialization, acknowledgments and reconnect snapshots; deterministic peers must agree independently of render FPS.",
+      "url": "https://gamedevcheatsheet.com/tick-rate",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "colour-palette",
+      "title": "Colour palette and accessibility checks",
+      "category": "Accessibility",
+      "priority": "now",
+      "reuse": "palette-output-and-design-tests",
+      "components": {
+        "Presets": [
+          "Retro Platformer",
+          "Dark Fantasy",
+          "Pastel Cosy",
+          "Neon Cyberpunk",
+          "Earthy Survival",
+          "Ocean Depths",
+          "Desert Sands",
+          "Frozen Tundra"
+        ],
+        "Harmonies": [
+          "Complementary",
+          "Triadic",
+          "Analogous",
+          "Split complementary",
+          "Tetradic"
+        ],
+        "Vision simulations": [
+          "Normal",
+          "Protanopia",
+          "Deuteranopia",
+          "Tritanopia",
+          "Achromatopsia"
+        ],
+        "Checks": [
+          "Pairwise contrast",
+          "Silhouette on grass",
+          "Silhouette on sky",
+          "Silhouette on stone",
+          "Silhouette on cave"
+        ],
+        "Outputs": [
+          "Unity C#",
+          "CSS variables",
+          "Hex values",
+          "PNG swatches",
+          "Randomize/share"
+        ]
+      },
+      "fe7": "Design distinct factions, movement/attack overlays and selected/exhausted states with redundant icons/shapes.",
+      "future": "Faction themes and transformation/resource palettes that remain distinguishable under effects.",
+      "cautions": [
+        "Vision simulation is not user testing. Text contrast scores alone do not cover focus, non-text contrast or color-only semantics.",
+        "Verify sRGB/linear conversion against the actual renderer before importing numeric colors."
+      ],
+      "validate": "Grayscale and simulated deficiency checks plus keyboard focus, overlay contrast and readable HP/forecast text on real terrain.",
+      "url": "https://gamedevcheatsheet.com/colour-palette",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "particle-presets",
+      "title": "Particle preset generator",
+      "category": "Effects",
+      "priority": "later",
+      "reuse": "adaptable-configurations-not-art-pack",
+      "components": {
+        "Presets": [
+          "Campfire",
+          "Smoke puff",
+          "Sparks/impact",
+          "Rain",
+          "Blood splatter",
+          "Magic trail",
+          "Dust poof"
+        ],
+        "Parameters": [
+          "Lifetime",
+          "Speed",
+          "Size",
+          "Color",
+          "Rate/burst emission",
+          "Shape",
+          "Gravity",
+          "Size/color over lifetime",
+          "Noise",
+          "Trails",
+          "Blend mode",
+          "World/local space",
+          "Sub-emitters",
+          "Collision"
+        ]
+      },
+      "fe7": "Original dust, hit sparks and spell feedback driven by resolved events; visual rain must not change weather rules.",
+      "future": "Torches/siege smoke, flight trails, charge auras and beam impacts. These applications are our design ideas.",
+      "cautions": [
+        "Generator settings are Unity-oriented, not ready-made Phaser sprites/assets.",
+        "Use original textures; cap particles and honor reduced motion/flash settings. Blood effects are optional, not a default requirement."
+      ],
+      "validate": "Rapid overlapping effects, restart cleanup, transparency/overdraw and low-end performance; effects never obscure target/legal-action information.",
+      "url": "https://gamedevcheatsheet.com/particle-presets",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "git-gamedev",
+      "title": "Git for game development",
+      "category": "Workflow",
+      "priority": "now",
+      "reuse": "workflow-and-selected-templates",
+      "components": {
+        "Templates": [
+          "Unity .gitignore",
+          "Unreal .gitignore",
+          "Godot .gitignore"
+        ],
+        "Repository topics": [
+          "Generated caches",
+          "IDE/OS clutter",
+          "Build artifacts",
+          "Profiler/recording output",
+          "Asset metadata",
+          "Package manifests/locks",
+          "Already-tracked ignored files"
+        ],
+        "LFS": [
+          "Track binary types",
+          "Commit .gitattributes",
+          "Team setup"
+        ],
+        "Workflows": [
+          "Feature branch",
+          "Revert",
+          "Stash",
+          "Merge conflict",
+          "Release tag"
+        ],
+        "Asset strategies": [
+          "Git LFS",
+          "git-annex",
+          "Perforce",
+          "External binary storage"
+        ]
+      },
+      "fe7": "Keep TypeScript/Vite conventions, reproducible lockfiles and original asset sources. Consider LFS only when binary growth justifies it.",
+      "future": "Separate source assets from build output and record licenses/provenance for every imported asset.",
+      "cautions": [
+        "Unity ignore templates are not the correct root template for this project; Unity .meta guidance applies only there.",
+        "Do not run deletion/history-rewrite commands from examples without reviewing scope and obtaining needed authorization. File-size quotas change."
+      ],
+      "validate": "A clean checkout can install/build and find every referenced asset; ignored caches/builds are regenerable.",
+      "url": "https://gamedevcheatsheet.com/git-gamedev",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "scripting-order",
+      "title": "Scripting lifecycle reference",
+      "category": "Lifecycle",
+      "priority": "now",
+      "reuse": "ownership-and-ordering-concepts",
+      "components": {
+        "Initialize": [
+          "Awake",
+          "OnEnable",
+          "Start"
+        ],
+        "Physics/input": [
+          "FixedUpdate",
+          "OnTriggerEnter/Stay/Exit",
+          "OnCollisionEnter/Stay/Exit",
+          "OnMouseDown/Up/Over/Enter/Exit"
+        ],
+        "Frame": [
+          "Update",
+          "LateUpdate"
+        ],
+        "Render": [
+          "OnBecameVisible/Invisible",
+          "OnPreRender/OnPostRender",
+          "OnRenderObject",
+          "OnGUI"
+        ],
+        "Yield": [
+          "null",
+          "WaitForFixedUpdate",
+          "WaitForEndOfFrame",
+          "WaitForSeconds"
+        ],
+        "Teardown": [
+          "OnDisable",
+          "OnDestroy",
+          "OnApplicationQuit"
+        ],
+        "Tools": [
+          "Lifecycle flowchart",
+          "Callback search",
+          "Timing/code examples"
+        ]
+      },
+      "fe7": "Specify initialization, event subscription, presentation update and disposal responsibilities in Phaser/controller code.",
+      "future": "Long-lived services must not retain scene-owned views or targets across loads.",
+      "cautions": [
+        "Unity callbacks and simplified ordering diagrams are not browser scheduling guarantees.",
+        "Do not use render visibility, frame callbacks or shutdown hooks as the sole authority for battle transitions or saving."
+      ],
+      "validate": "Repeated start/restart/dispose cycles keep listener/timer counts stable and produce identical seeded battle outcomes.",
+      "url": "https://gamedevcheatsheet.com/scripting-order",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    },
+    {
+      "id": "object-pool",
+      "title": "Object pool generator",
+      "category": "Performance",
+      "priority": "later",
+      "reuse": "pooling-pattern",
+      "components": {
+        "Implementations": [
+          "Unity built-in pool",
+          "Custom pool"
+        ],
+        "Configuration": [
+          "Object type",
+          "Initial size",
+          "Maximum size",
+          "Unlimited option",
+          "Auto-expand",
+          "OnGet",
+          "OnRelease",
+          "Timed return",
+          "Debug logs",
+          "Optional singleton"
+        ],
+        "Applications": [
+          "Projectiles",
+          "Particle effects",
+          "Floating damage",
+          "Repeated UI indicators"
+        ]
+      },
+      "fe7": "Pool short-lived visual objects only if profiling shows allocation or lifecycle costs.",
+      "future": "Dense projectile/impact/charge effects can share bounded pools.",
+      "cautions": [
+        "Do not pool authoritative battle units merely because a generator exists.",
+        "Reset timers, references, transforms and callbacks. A previous timed return must not reclaim a reused object; use lease/generation ownership. Singleton is optional, not required."
+      ],
+      "validate": "Exhaust and reuse a small pool; stale timers cannot deactivate new leases, and release clears all per-use state.",
+      "url": "https://gamedevcheatsheet.com/object-pool",
+      "source_status": "observed-in-site-reference",
+      "application_status": "recommendation-not-implemented-by-this-review",
+      "runtime_validated": false
+    }
+  ],
+  "error_articles": [
+    {
+      "id": "scene-not-in-build-settings",
+      "title": "Scene absent from build",
+      "url": "https://gamedevcheatsheet.com/errors/scene-not-in-build-settings",
+      "checks": [
+        "Scene inclusion/enabled flag",
+        "Name/path mismatch",
+        "Moved scene",
+        "Empty identifier",
+        "CI scene list",
+        "Invisible characters"
+      ],
+      "portable_lesson": "Validate content identifiers and the production asset manifest, not just dev loading.",
+      "caution": "Unity scene registration APIs are engine-specific; test actual built output.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "nullreferenceexception",
+      "title": "Null reference",
+      "url": "https://gamedevcheatsheet.com/errors/nullreferenceexception",
+      "checks": [
+        "Missing assignment",
+        "Missing component",
+        "Failed lookup",
+        "Initialization order",
+        "Empty collection entry"
+      ],
+      "portable_lesson": "Validate content at load time and inspect the first relevant stack frame.",
+      "caution": "Do not hide a required dependency failure with indiscriminate optional chaining.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "missingreferenceexception",
+      "title": "Destroyed object reference",
+      "url": "https://gamedevcheatsheet.com/errors/missingreferenceexception",
+      "checks": [
+        "Cached stale target",
+        "Work after destruction",
+        "Scene replacement",
+        "Unremoved listeners"
+      ],
+      "portable_lesson": "Cancel scene-owned async work and re-resolve targets after state changes.",
+      "caution": "Pooling does not guarantee semantic reference validity; an object can be reused for a different lease.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "unassignedreferenceexception",
+      "title": "Unassigned reference",
+      "url": "https://gamedevcheatsheet.com/errors/unassignedreferenceexception",
+      "checks": [
+        "Empty serialized field",
+        "Instance versus prefab default",
+        "Scene reference in reusable asset",
+        "Field rename/migration"
+      ],
+      "portable_lesson": "Validate reusable content defaults and make schema migrations explicit.",
+      "caution": "Unity serialization attributes do not migrate JSON; author a deliberate migration if schemas change.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "coroutine-gameobject-inactive",
+      "title": "Coroutine on inactive object",
+      "url": "https://gamedevcheatsheet.com/errors/coroutine-gameobject-inactive",
+      "checks": [
+        "Deactivation order",
+        "Inactive parent",
+        "Scene transition",
+        "Lifetime race"
+      ],
+      "portable_lesson": "Give each sequence an owner with a known lifetime and cancellation policy.",
+      "caution": "Moving work to a global manager can create leaks; do not blindly make everything persistent.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "look-rotation-viewing-vector-is-zero",
+      "title": "Zero direction vector",
+      "url": "https://gamedevcheatsheet.com/errors/look-rotation-viewing-vector-is-zero",
+      "checks": [
+        "Coincident positions",
+        "Stationary input/velocity",
+        "Invalid target",
+        "Degenerate transform"
+      ],
+      "portable_lesson": "Retain facing when stationary; guard computed vectors before normalization/orientation.",
+      "caution": "Choose a scale-appropriate epsilon; a zero direction is not a meaningful facing.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "non-convex-meshcollider",
+      "title": "Non-convex dynamic collision",
+      "url": "https://gamedevcheatsheet.com/errors/non-convex-meshcollider",
+      "checks": [
+        "Dynamic versus static body",
+        "Convex hull",
+        "Compound colliders",
+        "Kinematic mover"
+      ],
+      "portable_lesson": "Distinguish visual geometry from collision geometry when designing a separate physics mode.",
+      "caution": "Convexification changes the playable shape. No mesh physics is needed for FE7 grid movement.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "cs0246",
+      "title": "Missing type or namespace",
+      "url": "https://gamedevcheatsheet.com/errors/cs0246",
+      "checks": [
+        "Spelling/case",
+        "Imports",
+        "Earlier compiler errors",
+        "Assembly dependency",
+        "Editor-only code",
+        "Missing/excluded package"
+      ],
+      "portable_lesson": "Resolve the first compiler error, pin dependencies and test production builds.",
+      "caution": "Translate the diagnosis to TypeScript modules, not Unity assembly settings.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "cs1061",
+      "title": "Missing member",
+      "url": "https://gamedevcheatsheet.com/errors/cs1061",
+      "checks": [
+        "Name/case",
+        "Wrong receiver type",
+        "Access boundary",
+        "Extension namespace",
+        "Versioned API"
+      ],
+      "portable_lesson": "Inspect the actual type and installed version before copying tutorial code.",
+      "caution": "Do not widen encapsulation merely to suppress an error.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "script-class-cannot-be-found",
+      "title": "Script class cannot attach",
+      "url": "https://gamedevcheatsheet.com/errors/script-class-cannot-be-found",
+      "checks": [
+        "Compile errors",
+        "File/class mismatch",
+        "Component base class",
+        "Abstract/generic/nested type",
+        "Assembly constraints"
+      ],
+      "portable_lesson": "Distinguish registrable components from plain model classes; verify imports/registration.",
+      "caution": "Unity MonoBehaviour attachment restrictions do not apply to our rules objects.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "referenced-script-missing",
+      "title": "Missing script binding",
+      "url": "https://gamedevcheatsheet.com/errors/referenced-script-missing",
+      "checks": [
+        "Deleted/renamed source",
+        "Lost metadata/GUID",
+        "Compiler failure",
+        "Removed package",
+        "Changed base class"
+      ],
+      "portable_lesson": "Use stable content IDs, preserve provenance and verify references before removal.",
+      "caution": "Do not mass-delete missing bindings as a first response; restore or migrate intentionally.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "multiple-precompiled-assemblies",
+      "title": "Duplicate dependency assemblies",
+      "url": "https://gamedevcheatsheet.com/errors/multiple-precompiled-assemblies",
+      "checks": [
+        "Bundled versus managed copy",
+        "Two package copies",
+        "Accidental duplicate",
+        "Platform overlap",
+        "Unused integration"
+      ],
+      "portable_lesson": "Audit dependency ownership and compatibility; test every consumer after deduplication.",
+      "caution": "Do not automatically delete a dependency or keep the newest version without checking contracts.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    },
+    {
+      "id": "unexpected-error-in-burst-compilation",
+      "title": "Burst compilation failure",
+      "url": "https://gamedevcheatsheet.com/errors/unexpected-error-in-burst-compilation",
+      "checks": [
+        "Inner exception",
+        "Cache consistency",
+        "OS/security block",
+        "Toolchain integrity",
+        "Package/engine compatibility",
+        "Target SDK"
+      ],
+      "portable_lesson": "Diagnose the inner error, verify trusted toolchain versions and reproduce in a clean build.",
+      "caution": "Do not adopt advice to disable OS security or broadly exclude files from scanning. Use approved tooling and narrow, reviewed remediation; Burst is not used here.",
+      "priority": "reference",
+      "reuse": "diagnostic-concept",
+      "runtime_validated": false
+    }
+  ],
+  "support_pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "title": "Catalog homepage",
+      "use": "Discovery index for the 27 tools; not an additional gameplay subsystem.",
+      "priority": "reference",
+      "url": "https://gamedevcheatsheet.com/"
+    },
+    {
+      "id": "sitemap",
+      "path": "/sitemap.xml",
+      "title": "XML sitemap",
+      "use": "Coverage and later refresh discovery; compare added/removed URLs.",
+      "priority": "reference",
+      "url": "https://gamedevcheatsheet.com/sitemap.xml"
+    },
+    {
+      "id": "changelog",
+      "path": "/changelog",
+      "title": "Changelog",
+      "use": "Refresh trigger. Latest observed entry: 21 October 2026 accuracy pass. Advice and table data can change.",
+      "priority": "reference",
+      "url": "https://gamedevcheatsheet.com/changelog"
+    },
+    {
+      "id": "privacy",
+      "path": "/privacy",
+      "title": "Privacy policy",
+      "use": "Site describes browser-local preferences/snippets and no account/analytics. These are publisher statements, not an independent security audit.",
+      "priority": "reference",
+      "url": "https://gamedevcheatsheet.com/privacy"
+    },
+    {
+      "id": "terms",
+      "path": "/terms",
+      "title": "Terms of use",
+      "use": "Generated outputs are permitted for personal/commercial use per the site; generated code is described as MIT-style. Do not label the entire site MIT-licensed.",
+      "priority": "reference",
+      "url": "https://gamedevcheatsheet.com/terms"
+    },
+    {
+      "id": "my-snippets",
+      "path": "/my-snippets",
+      "title": "My Snippets",
+      "use": "Browser-local saved outputs are convenient scratch storage, not repository memory or a backed-up team library. Record adopted outputs and provenance in this project.",
+      "priority": "later",
+      "url": "https://gamedevcheatsheet.com/my-snippets"
+    },
+    {
+      "id": "compression-test-card",
+      "path": "/compression-test-card",
+      "title": "Compression test card",
+      "use": "Generated 1024x1024 PNG with color bars, skin tones, linear/radial gradients, rings, checkerboards, diagonals, sharp edges, text and shadow/highlight zones. Candidate QA asset; download and actual codec tests were not performed.",
+      "priority": "later",
+      "url": "https://gamedevcheatsheet.com/compression-test-card"
+    }
+  ]
+}
+

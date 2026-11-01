@@ -1,0 +1,38 @@
+import type { GameState, Phase } from "./types";
+import { performAction } from "./actions";
+import { chooseAiAction } from "./ai";
+import { evaluateObjective } from "./objectives";
+import { canControl, isOnMap } from "./stats";
+import { applyStartOfPhaseEffects } from "./status";
+
+export function availableUnits(state: GameState) {
+  return Object.values(state.units).filter((unit) => unit.faction === state.phase && canControl(unit));
+}
+
+export function advancePhase(state: GameState): void {
+  if (Object.keys(evaluateObjective(state)).length) throw new Error("The battle is finished");
+  if (state.activation) throw new Error("Finish or cancel the active unit first");
+  const draft = structuredClone(state);
+  const phases: Phase[] = ["player", "enemy", "npc"];
+  do {
+    draft.phase = phases[(phases.indexOf(draft.phase) + 1) % phases.length];
+    if (draft.phase === "player") draft.turn += 1;
+  } while (draft.phase !== "player" && !Object.values(draft.units).some((unit) => unit.faction === draft.phase && isOnMap(unit)));
+  for (const unit of Object.values(draft.units)) if (unit.faction === draft.phase) unit.hasActed = false;
+  applyStartOfPhaseEffects(draft, draft.phase);
+  draft.log.push(`Turn ${draft.turn}: ${draft.phase} phase.`);
+  Object.assign(state, draft);
+}
+
+export function runAiUnit(state: GameState, unitId: string): void {
+  if (state.phase === "player") throw new Error("Player units require player commands");
+  if (!availableUnits(state).some((unit) => unit.id === unitId)) return;
+  const draft = structuredClone(state);
+  const first = chooseAiAction(draft, unitId);
+  performAction(draft, first);
+  if (first.type === "move") {
+    const next = chooseAiAction(draft, unitId);
+    performAction(draft, next.type === "attack" ? next : { type: "wait", unitId });
+  }
+  Object.assign(state, draft);
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-01",
+  "assignment": "Dorne civilians, Crownlands civilians, Renly details handoff",
+  "outputs_saved": 2,
+  "missing": [
+    "world-design/sheets/crownlands-01-civilians-v01.png"
+  ],
+  "active_requests": 0,
+  "generation_attempts_in_this_handoff": 5,
+  "network_failures_in_this_handoff": 3,
+  "items": [
+    {
+      "id": "dorne-01-civilians-v01",
+      "file": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+      "native_dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2914560,
+      "sha256": "4cb7f9a5bb033362a5e9ca211fa4d74d6c9d4e7902ac8463b520988a370080c7",
+      "visual_review": "reviewed generated image output",
+      "visual_notes": [
+        "Three distinct adult occupations, two complete full-body views per person, portraits, tools, working poses and palettes present.",
+        "Age, skin tone, costume and prosperity vary; all clothing practical and covered; regional designs are proposals."
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "renly-02-details-v01",
+      "file": "assets/got-book-one/baratheon-family/sheets/renly-02-details-v01.png",
+      "native_dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 2708135,
+      "sha256": "5667ba7758edd6795c8830c581e5c6c137285255e66818a40204147aa0d45f68",
+      "visual_review": "reviewed generated image output",
+      "visual_notes": [
+        "Six expressions, three complete council/hunt/training outfits, four material/prop studies and three gestures present.",
+        "Bottom gesture studies are waist-up rather than the requested full-body poses; retain this as a review limitation.",
+        "No crown, flames or later-story attire; original face with black shoulder-length hair and blue-green eyes."
+      ],
+      "approval": "pending"
+    }
+  ]
+}

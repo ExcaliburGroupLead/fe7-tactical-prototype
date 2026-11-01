@@ -1,0 +1,653 @@
+{
+  "schema": "got-book-one.approval-sheets.v1",
+  "created": "2026-10-31",
+  "status": "all_artifacts_saved_approval_pending",
+  "current_sheets": 39,
+  "stark_sheets": 18,
+  "lannister_sheets": 21,
+  "review_gallery": "index.html",
+  "generator": "Codex built-in image_gen; model identifier not exposed by tool",
+  "forge_usage": {
+    "commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "purpose": "Read-only file integrity, alpha, dimensions and color observations",
+    "report": "review/forge-inspection-v01.json"
+  },
+  "scope": {
+    "stark_children": [
+      "ROBB STARK",
+      "JON SNOW",
+      "SANSA STARK",
+      "ARYA STARK",
+      "BRAN STARK",
+      "RICKON STARK"
+    ],
+    "direwolves": [
+      "GREY WIND",
+      "GHOST",
+      "LADY",
+      "NYMERIA",
+      "SUMMER",
+      "SHAGGYDOG"
+    ],
+    "lannister_core": [
+      "TYWIN LANNISTER",
+      "CERSEI LANNISTER",
+      "JAIME LANNISTER",
+      "TYRION LANNISTER",
+      "KEVAN LANNISTER",
+      "LANCEL LANNISTER",
+      "TYREK LANNISTER",
+      "JOFFREY BARATHEON",
+      "MYRCELLA BARATHEON",
+      "TOMMEN BARATHEON"
+    ],
+    "historical_reference": [
+      "JOANNA LANNISTER"
+    ],
+    "minor_appendix_relatives": "Researched, excluded from artwork batch by explicit user choice"
+  },
+  "review_notes": [
+    "All designs await user approval; no sprites, animation frames or game rules implemented.",
+    "Costume variants, exact palette choices, faces without book descriptions and juvenile wolf scale are proposals.",
+    "Some unreferenced follow-on images vary in face/costume detail from the model; review continuity before approving a master.",
+    "Some gesture panels crop the lower body. These remain concept studies, not animation frames.",
+    "Palette swatches are illustrative; full images contain many colors and are not indexed pixel sprites.",
+    "Joanna is a historical reconstruction, not active book-one cast."
+  ],
+  "legacy_and_superseded": [
+    "sheets/01-eddard-stark-v01.png",
+    "stark-family/sheets/sansa-01-model-v01.png"
+  ],
+  "sources": [
+    "stark-family/references/canon-and-art-direction.md",
+    "lannister-family/references/core-visual-anchors.json",
+    "lannister-family/references/scope-and-design-notes.md"
+  ],
+  "artifacts": [
+    {
+      "character": "ROBB STARK",
+      "kind": "model",
+      "file": "stark-family/sheets/robb-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2589998,
+      "sha256": "9c81e3671c4b5b9dab63eed5c2c234b9467bd8e17e77ea5bbaaf3317e2305008",
+      "prompt": "stark-family/prompts/robb-01-model-v01.txt",
+      "prompt_sha256": "8334de71c9f18d27b78fc1363844beaaa50f65da39a9604b71f57cdaf96d2691",
+      "generation_record": "stark-family/provenance/robb-01-model-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "ROBB STARK",
+      "kind": "details",
+      "file": "stark-family/sheets/robb-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2724354,
+      "sha256": "e0c08e5881d3d3138471c06e7c7d439b816737b2bc451b03bd45e24e26593aa7",
+      "prompt": "stark-family/prompts/robb-02-details-v01.txt",
+      "prompt_sha256": "204450cb9b24ea840ca76101e235da7ade4d974b0fb54f603d41e50055b8fb31",
+      "generation_record": "stark-family/provenance/robb-02-details-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "GREY WIND",
+      "kind": "direwolf",
+      "file": "stark-family/sheets/robb-03-grey-wind-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2628798,
+      "sha256": "9459a7cfc8e71f3d09ba62554c47e00e2dfe0a706cf519dd734ea01859d5499b",
+      "prompt": "stark-family/prompts/robb-03-grey-wind-v01.txt",
+      "prompt_sha256": "8c8e0a1921a160639498dfc5c3b898a0ce09dfa7ce273c30d36ab8b468744957",
+      "generation_record": "stark-family/review/robb-03-grey-wind-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "JON SNOW",
+      "kind": "model",
+      "file": "stark-family/sheets/jon-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2746587,
+      "sha256": "87b8c2ee86ab3fbec4c496631503a5f6a967d9aa61d0635dd8015377079b986b",
+      "prompt": "stark-family/prompts/jon-01-model-v01.txt",
+      "prompt_sha256": "573e45afecc6a53e6fc2a91c2be07cff35bd3cc31ddc02ef2b6e59e0ba4f7f44",
+      "generation_record": "stark-family/provenance/jon-01-model-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "JON SNOW",
+      "kind": "details",
+      "file": "stark-family/sheets/jon-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2594192,
+      "sha256": "7a035f19cb4dfae88d9fbe8f0fec1fb8380455cac2036268623718a8a103cb77",
+      "prompt": "stark-family/prompts/jon-02-details-v01.txt",
+      "prompt_sha256": "f178db9e5e404002b9a78f9a5d43cce3987c1fdf0a208f7ea0baab9a8ef3dd27",
+      "generation_record": "stark-family/provenance/jon-02-details-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "GHOST",
+      "kind": "direwolf",
+      "file": "stark-family/sheets/jon-03-ghost-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2471740,
+      "sha256": "7a164fd5f51d6fc085bd6fa098238d34c2e6ecb9dcb96cef55c6cd1a8ee54481",
+      "prompt": "stark-family/prompts/jon-03-ghost-v01.txt",
+      "prompt_sha256": "a87627dcc4da15ea46e3a8c201c5da12267b432019e2e25e239a0f0f9fdf2840",
+      "generation_record": "stark-family/review/jon-03-ghost-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "SANSA STARK",
+      "kind": "model",
+      "file": "stark-family/sheets/sansa-01-model-v02.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2426029,
+      "sha256": "e58e497cfb3ec7a601cb448ce1fce47f9af1c533f2baae5435933ec80269b2d1",
+      "prompt": "stark-family/prompts/sansa-01-model-v02.txt",
+      "prompt_sha256": "7af0180cc729e1322ce9d9824f35698553cddd0e8108dd91472398f41d562fd1",
+      "generation_record": "stark-family/provenance/sansa-01-model-v02.json",
+      "approval": "pending"
+    },
+    {
+      "character": "SANSA STARK",
+      "kind": "details",
+      "file": "stark-family/sheets/sansa-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2931058,
+      "sha256": "6ef24cf2484edd427f5e608c894f395fdc4f9aa6a717f288b824ba40f02967c4",
+      "prompt": "stark-family/prompts/sansa-02-details-v01.txt",
+      "prompt_sha256": "48c3d8da18c677bb713866d6a10fd152d16115db366ca49eae3379b427e3aefd",
+      "generation_record": "stark-family/provenance/sansa-02-details-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "LADY",
+      "kind": "direwolf",
+      "file": "stark-family/sheets/sansa-03-lady-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2505474,
+      "sha256": "34700fab20321c5743ce884bf906d58f2868e15d9f5e55501661582d616bb07d",
+      "prompt": "stark-family/prompts/sansa-03-lady-v01.txt",
+      "prompt_sha256": "f8fbe64011dffe1cc24ef1fe0bd6c7d6408ad9f7bf62c171c753e0a006ded9a2",
+      "generation_record": "stark-family/review/sansa-03-lady-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "ARYA STARK",
+      "kind": "model",
+      "file": "stark-family/sheets/arya-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2842398,
+      "sha256": "02272870b4a7aefab35931b64d572c4ca0159c9eb1908967c2397d50d1ab713c",
+      "prompt": "stark-family/prompts/arya-01-model-v01.txt",
+      "prompt_sha256": "ad8f17b0e27232e4389891af8bb13a6fbb7cfe46bb06e89b492aa0e803246423",
+      "generation_record": "stark-family/provenance/arya-01-model-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "ARYA STARK",
+      "kind": "details",
+      "file": "stark-family/sheets/arya-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2540949,
+      "sha256": "e8fa1d112e2ff5344416d689f6b5e86345de74b4ebdfc3cad5b3792c9ee732c8",
+      "prompt": "stark-family/prompts/arya-02-details-v01.txt",
+      "prompt_sha256": "28f10832831513c200652d4b20fab7e68847a829fd734551b04b4ce0b86f585a",
+      "generation_record": "stark-family/provenance/arya-02-details-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "NYMERIA",
+      "kind": "direwolf",
+      "file": "stark-family/sheets/arya-03-nymeria-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2664970,
+      "sha256": "ade3ae670b5e6bb4b854b6e47835cd2c1162ebd89aa91e89ff774596c0dc6202",
+      "prompt": "stark-family/prompts/arya-03-nymeria-v01.txt",
+      "prompt_sha256": "f166a9f2c57d35950375fd94d4d6a9a56689d797fc9085f80727488c06d848cd",
+      "generation_record": "stark-family/review/arya-03-nymeria-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "BRAN STARK",
+      "kind": "model",
+      "file": "stark-family/sheets/bran-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2922465,
+      "sha256": "6667b7c2b38d97cca16af73cf6ed2c365ad36d90c8cd234c3e9a5353f298f099",
+      "prompt": "stark-family/prompts/bran-01-model-v01.txt",
+      "prompt_sha256": "c251c2c73466fb0d6ed6898e435af27a7b3abaf67f14d5db4a4212d408370940",
+      "generation_record": "stark-family/provenance/bran-01-model-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "BRAN STARK",
+      "kind": "details",
+      "file": "stark-family/sheets/bran-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2836961,
+      "sha256": "cdecc3d3292aa4562f0ceed6163653aad4c40469da37c0893cda9c7a2a5f419e",
+      "prompt": "stark-family/prompts/bran-02-details-v01.txt",
+      "prompt_sha256": "8394f544a3ad907e1bf3aa9c630da9b857c3589cfdd559e89e3e451d07997d44",
+      "generation_record": "stark-family/provenance/bran-02-details-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "SUMMER",
+      "kind": "direwolf",
+      "file": "stark-family/sheets/bran-03-summer-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2725338,
+      "sha256": "2bf5a4346f6d9bd4584675b3d43479c897deadefc1d4a65d46b83f95d7e27f5a",
+      "prompt": "stark-family/prompts/bran-03-summer-v01.txt",
+      "prompt_sha256": "a7c2865415f60decc22e56f5106628f93d175257ad02995fcc29d09486afa0dd",
+      "generation_record": "stark-family/review/bran-03-summer-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "RICKON STARK",
+      "kind": "model",
+      "file": "stark-family/sheets/rickon-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2763409,
+      "sha256": "36d2db7afcd7fe108d8ccb79b8c7bcfde9207816b99898346f646b8a835b5455",
+      "prompt": "stark-family/prompts/rickon-01-model-v01.txt",
+      "prompt_sha256": "57d8d08fff9580bdc494174516165b321ea1fa25a173e250ca9ed4fbd3681996",
+      "generation_record": "stark-family/provenance/rickon-01-model-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "RICKON STARK",
+      "kind": "details",
+      "file": "stark-family/sheets/rickon-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2643258,
+      "sha256": "ab104af2652d4a3f0beba3d037bf3a219bb961a29a993475e2736ce9d08ca2bb",
+      "prompt": "stark-family/prompts/rickon-02-details-v01.txt",
+      "prompt_sha256": "af15dbe32f6173413d1a8b9c7647e9e3293bc052c112b9f4102d4c001eed1e1d",
+      "generation_record": "stark-family/provenance/rickon-02-details-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "SHAGGYDOG",
+      "kind": "direwolf",
+      "file": "stark-family/sheets/rickon-03-shaggydog-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2514833,
+      "sha256": "ceb889751e0627f726b63b7987563ad3ad53a3d3580d7f07e0cafce3dc9944af",
+      "prompt": "stark-family/prompts/rickon-03-shaggydog-v01.txt",
+      "prompt_sha256": "1e9077109d6a907655f0b6791560aed85ae8e80a311dc74d45650fbbca488d90",
+      "generation_record": "stark-family/review/rickon-03-shaggydog-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TYWIN LANNISTER",
+      "kind": "model",
+      "file": "lannister-family/sheets/tywin-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2612492,
+      "sha256": "ff25a2c3c8ad6566849526a68cd2a36d22fd0a18036f97c8d39c1294384eaacf",
+      "prompt": "lannister-family/prompts/tywin-01-model-v01.txt",
+      "prompt_sha256": "6a2fb95a1040be788b93202671274587083a302d66a7a61969dcae01941b92a5",
+      "generation_record": "lannister-family/review/tywin-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TYWIN LANNISTER",
+      "kind": "details",
+      "file": "lannister-family/sheets/tywin-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2817588,
+      "sha256": "ded249132e13d7c2b4e9e342c65293617d3e8d91da967652f30dc475ae661e00",
+      "prompt": "lannister-family/prompts/tywin-02-details-v01.txt",
+      "prompt_sha256": "69f48eb274cbf9da3b88ec5a199392b1e27236b4b0c59dd9a94cf7940cd70474",
+      "generation_record": "lannister-family/review/tywin-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "CERSEI LANNISTER",
+      "kind": "model",
+      "file": "lannister-family/sheets/cersei-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 3069216,
+      "sha256": "7049de9fc3aa7bdf93e05f326431993856417196de00e9ef03d2452566068627",
+      "prompt": "lannister-family/prompts/cersei-01-model-v01.txt",
+      "prompt_sha256": "bd171641ae55c88aac323b800fd7a8809e7aae0ac0c9f49e031b579bf9189f1b",
+      "generation_record": "lannister-family/review/cersei-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "CERSEI LANNISTER",
+      "kind": "details",
+      "file": "lannister-family/sheets/cersei-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 3057144,
+      "sha256": "d38ba8035e2baa77c756691540e790cf8ca949f1d50a7d22d5e524286b833e79",
+      "prompt": "lannister-family/prompts/cersei-02-details-v01-effective.txt",
+      "prompt_sha256": "f3ac538d556f5c09354bca1160e9717b69539c1a6b62592a57fb559f04ec99c1",
+      "generation_record": "lannister-family/review/cersei-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "JAIME LANNISTER",
+      "kind": "model",
+      "file": "lannister-family/sheets/jaime-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 3045888,
+      "sha256": "00c5d779a9576f12db6812777faa36425821891d6598bd317a89ce1089448d91",
+      "prompt": "lannister-family/prompts/jaime-01-model-v01.txt",
+      "prompt_sha256": "8a5d4ef1ab783048e05663b84ef2a7264ddca451eb1e51489d7a06b7a9783270",
+      "generation_record": "lannister-family/review/jaime-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "JAIME LANNISTER",
+      "kind": "details",
+      "file": "lannister-family/sheets/jaime-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2943264,
+      "sha256": "d6e33365b1803055936ab23effd555d8820fd72e601dd2fa512c90268275f406",
+      "prompt": "lannister-family/prompts/jaime-02-details-v01-effective.txt",
+      "prompt_sha256": "9a0b0037d9661807c68bde72f154b2a26a7505e341bea9844e77c7a6b3965427",
+      "generation_record": "lannister-family/review/jaime-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TYRION LANNISTER",
+      "kind": "model",
+      "file": "lannister-family/sheets/tyrion-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2862793,
+      "sha256": "48a0014226d2dd98550affa089b295422c39eae85108753decad3c446b7de470",
+      "prompt": "lannister-family/prompts/tyrion-01-model-v01.txt",
+      "prompt_sha256": "9e47dc2441051f7e9adab6bca71513b9f72da7155c2995c047094198eb1630fe",
+      "generation_record": "lannister-family/review/tyrion-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TYRION LANNISTER",
+      "kind": "details",
+      "file": "lannister-family/sheets/tyrion-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2933249,
+      "sha256": "fecedd8d1100a6aa65da97f3836b6c2b8496f917ccc9422c31bd577de1481052",
+      "prompt": "lannister-family/prompts/tyrion-02-details-v01.txt",
+      "prompt_sha256": "963b4117b4076e10209319c7e2f017538cb4a312906e24f883c98cf623f4dabf",
+      "generation_record": "lannister-family/review/tyrion-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "KEVAN LANNISTER",
+      "kind": "model",
+      "file": "lannister-family/sheets/kevan-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2914656,
+      "sha256": "deaacf2e1c156b204937f940b3f5a696d69b632d4218b268ca200d68a4b07df3",
+      "prompt": "lannister-family/prompts/kevan-01-model-v01.txt",
+      "prompt_sha256": "df8d766dcb9f88e07b7a99cfabcdcb5ee19f52bf02c8eabe7cbfeded52aa30a4",
+      "generation_record": "lannister-family/review/kevan-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "KEVAN LANNISTER",
+      "kind": "details",
+      "file": "lannister-family/sheets/kevan-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2895923,
+      "sha256": "d9c1c07b208a8e0006abae80e990e18ee70340fb35ae310f8b45783141cc0008",
+      "prompt": "lannister-family/prompts/kevan-02-details-v01-effective.txt",
+      "prompt_sha256": "83683839a3ca81e2e9964b4a00630b19d52dc084d3291701bf781f7907e89d93",
+      "generation_record": "lannister-family/review/kevan-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "LANCEL LANNISTER",
+      "kind": "model",
+      "file": "lannister-family/sheets/lancel-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2717263,
+      "sha256": "af0c8973a7f997539c0a7107101ac16393de32bea8a75096dd53e6365e537d90",
+      "prompt": "lannister-family/prompts/lancel-01-model-v01.txt",
+      "prompt_sha256": "aac321b62236570e6988d03a61dbc0fdb157b5d860f550cc35bbaed1c9a3d5a2",
+      "generation_record": "lannister-family/review/lancel-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "LANCEL LANNISTER",
+      "kind": "details",
+      "file": "lannister-family/sheets/lancel-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2609017,
+      "sha256": "e40ec195a20a4345ebde5f0e745f3b8e7bc5d4afdee408ba7d4ff1bfaeca474f",
+      "prompt": "lannister-family/prompts/lancel-02-details-v01.txt",
+      "prompt_sha256": "e92e36bbd2ffc2aa390fc256c94c3979861a7543e48f640cb9296044ffe17e42",
+      "generation_record": "lannister-family/review/lancel-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TYREK LANNISTER",
+      "kind": "model",
+      "file": "lannister-family/sheets/tyrek-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2788554,
+      "sha256": "8522bec63a7f4fc5972d655cb976b9c417845aba00d0a892262d7ac1b5210196",
+      "prompt": "lannister-family/prompts/tyrek-01-model-v01.txt",
+      "prompt_sha256": "49ea7bdc394a1a9cdda8324b1e3130cfe57e232f73e323052042beff154a2e85",
+      "generation_record": "lannister-family/review/tyrek-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TYREK LANNISTER",
+      "kind": "details",
+      "file": "lannister-family/sheets/tyrek-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2745078,
+      "sha256": "e821d2cb21aefd3050c4c80e141eb112adb1826636a06f5f20193a7f9a252d70",
+      "prompt": "lannister-family/prompts/tyrek-02-details-v01.txt",
+      "prompt_sha256": "b006b21f1ac42aa188be7df5e1b17f54264bf34206a152b9188cf30181ad216f",
+      "generation_record": "lannister-family/review/tyrek-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "JOFFREY BARATHEON",
+      "kind": "model",
+      "file": "lannister-family/sheets/joffrey-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2933307,
+      "sha256": "390a1efa3194bc799073280947e8fd6f1f9e8801d8407771640032d595414430",
+      "prompt": "lannister-family/prompts/joffrey-01-model-v01.txt",
+      "prompt_sha256": "3a9f9f253d7b89c5aee5acec27e9ab7b960f77e729a07e19c4cb019d1ee8c3f8",
+      "generation_record": "lannister-family/review/joffrey-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "JOFFREY BARATHEON",
+      "kind": "details",
+      "file": "lannister-family/sheets/joffrey-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2897950,
+      "sha256": "93b973524abcb03b8156ee764361b4a80c1f250b9d53ba918f3d236c4d1205cf",
+      "prompt": "lannister-family/prompts/joffrey-02-details-v01.txt",
+      "prompt_sha256": "15266bf607c79e5df1bf2aa04a82981f908b605c9f8ab2c6a03be870c9f45ebe",
+      "generation_record": "lannister-family/review/joffrey-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "MYRCELLA BARATHEON",
+      "kind": "model",
+      "file": "lannister-family/sheets/myrcella-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2809953,
+      "sha256": "e9c5e0f3c89db48083573924d177972c625a4cea5e24fbb3f9dc7f2338c0fa7a",
+      "prompt": "lannister-family/prompts/myrcella-01-model-v01.txt",
+      "prompt_sha256": "8036663b33ea5f8a77cd957dc3f472964f68d620c0b8ea6ec27ab94bbb5241e5",
+      "generation_record": "lannister-family/review/myrcella-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "MYRCELLA BARATHEON",
+      "kind": "details",
+      "file": "lannister-family/sheets/myrcella-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2774946,
+      "sha256": "c6da272c3f49c1bbb486154d3eff08dee404ce5aa3ee68efead6c93f3e536580",
+      "prompt": "lannister-family/prompts/myrcella-02-details-v01.txt",
+      "prompt_sha256": "aa1333d95dbe9632b46dc35aeb75306217ee39fead3c19b88de45e11e10025fd",
+      "generation_record": "lannister-family/review/myrcella-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TOMMEN BARATHEON",
+      "kind": "model",
+      "file": "lannister-family/sheets/tommen-01-model-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2941808,
+      "sha256": "adf36c5b475b0e3ec568da05ee9548d457c4544886e6cf0685395dcf058366fd",
+      "prompt": "lannister-family/prompts/tommen-01-model-v01.txt",
+      "prompt_sha256": "a59a81fbf83ed2faf546d560938dc1b38196e49c9b2297d9a3fd6e908db2533b",
+      "generation_record": "lannister-family/review/tommen-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "TOMMEN BARATHEON",
+      "kind": "details",
+      "file": "lannister-family/sheets/tommen-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2863164,
+      "sha256": "8c0fad16d0dd6ef4e6517a5b09d8ccb6656d694711ad68242fa29116867fbce7",
+      "prompt": "lannister-family/prompts/tommen-02-details-v01-effective.txt",
+      "prompt_sha256": "cfcee15f17b0a01dcaa7ddb7c5aa8541be1b2102b6683e103dcfe4bf8ee1aacd",
+      "generation_record": "lannister-family/review/tommen-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "JOANNA LANNISTER",
+      "kind": "historical_reconstruction",
+      "file": "lannister-family/sheets/joanna-01-historical-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2906445,
+      "sha256": "b7253998aadced13341dbeaf89e5654cee8a2335188a25724619ed0423652b93",
+      "prompt": "lannister-family/prompts/joanna-01-historical-v01.txt",
+      "prompt_sha256": "5d0f5edd57c4e5bd0575efabb2dac5fa1760c8502b957c5a0715910625e83ae4",
+      "generation_record": "lannister-family/review/joanna-01-historical-v01.generation.json",
+      "approval": "pending"
+    }
+  ]
+}

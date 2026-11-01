@@ -1,0 +1,21 @@
+{
+  "tool": "image_gen.imagegen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-3506a3ef-016e-4885-8898-c990f5c61383.png",
+  "file": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/wights-02-details-v02.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/wights-02-details-v02.txt",
+  "referenced_image_paths": [
+    "world-design/sheets/wights-02-details-v01.png",
+    "world-design/sheets/others-01-model-v01.png"
+  ],
+  "date": "2026-11-01",
+  "approval": "pending",
+  "visual_qa": {
+    "status": "usable approval draft after targeted correction",
+    "notes": [
+      "Crowned television-style head from v01 removed; comparison now follows our smooth-headed pale reflective-armored Other.",
+      "All three clothed adult human wights and motion/material panels retained.",
+      "Miniature Other comparison has overlapping blade rendering; use Others model as authoritative weapon study.",
+      "Exact faces, scale, armor and clothes remain proposed art."
+    ]
+  }
+}

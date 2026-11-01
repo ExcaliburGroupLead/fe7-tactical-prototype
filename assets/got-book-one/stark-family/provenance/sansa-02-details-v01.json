@@ -1,0 +1,16 @@
+{
+  "name": "sansa-02-details-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-b5f0678a-5401-426a-b953-3104817cea85.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/sansa-02-details-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/sansa-02-details-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "continuity": "Generated from saved identity prompt without image references; continuity needs visual review",
+  "prior_attempt": "Referenced built-in batch returned no usable results after approximately20 minutes; rejected reason not captured",
+  "sha256": "6ef24cf2484edd427f5e608c894f395fdc4f9aa6a717f288b824ba40f02967c4",
+  "prompt_sha256": "48c3d8da18c677bb713866d6a10fd152d16115db366ca49eae3379b427e3aefd",
+  "reference_sha256": {},
+  "image_mutation": "None; byte-for-byte copy from built-in tool output"
+}

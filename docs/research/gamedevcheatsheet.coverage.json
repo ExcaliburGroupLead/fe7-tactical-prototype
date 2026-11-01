@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "site": "https://gamedevcheatsheet.com/",
+  "reviewed_on": "2026-10-31",
+  "retrieval": {
+    "method": "Firecrawl rendered same-domain crawl plus homepage/map discovery",
+    "crawl_id": "01a1938a-a9b0-7564-90ec-6d881a20d084",
+    "completed": 47,
+    "total": 47,
+    "limit": 100,
+    "max_depth": 3,
+    "max_concurrency": 4,
+    "include_sitemap": true,
+    "allow_external_links": false,
+    "allow_subdomains": false,
+    "unfetched_discovered_internal_pages": 0
+  },
+  "scope": "Every discovered same-domain non-anchor page in this snapshot; not an assurance about unlinked routes, every generator configuration, external products or runtime correctness.",
+  "counts": {
+    "tool": 27,
+    "error-article": 13,
+    "support": 7
+  },
+  "pages": [
+    {
+      "url": "https://gamedevcheatsheet.com/",
+      "title": "Unity Tools and References | Game Dev Cheat Sheet",
+      "kind": "support",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": null
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/animator",
+      "title": "Unity Animator Reference: Controllers, Parameters, and Blend Trees",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/audio-calculator",
+      "title": "Unity Audio Gain and Decibel Calculator",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/audio-settings",
+      "title": "Unity Audio Import Settings: Music, SFX, UI, Dialogue",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/build-size",
+      "title": "Unity Build Size Analyser: Drop In Your Editor.log",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/ccu-estimator",
+      "title": "Multiplayer CCU Cost Estimator for Unity Game Servers",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/changelog",
+      "title": "What's New: Game Dev Cheat Sheet Changelog",
+      "kind": "support",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 October 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/colour-palette",
+      "title": "Game Colour Palette Generator with Unity C# Export",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/compression-test-card",
+      "title": "Compression Test Card",
+      "kind": "support",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": null
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/coroutine-vs-async",
+      "title": "Unity Coroutine vs Async/Await: Comparison and Code Examples",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/dotween-reference",
+      "title": "Unity DOTween Quick Reference and Cheat Sheet",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/easing",
+      "title": "Unity Easing Visualiser: DOTween and AnimationCurve",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors",
+      "title": "Unity Error Decoder: Paste a Stack Trace, Get the Fix",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/coroutine-gameobject-inactive",
+      "title": "Coroutine Couldn't Be Started, Game Object Is Inactive: Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/cs0246",
+      "title": "Unity Error CS0246: Type or Namespace Could Not Be Found",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/cs1061",
+      "title": "Unity Error CS1061: Does Not Contain a Definition For",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/look-rotation-viewing-vector-is-zero",
+      "title": "Unity: Look Rotation Viewing Vector Is Zero, Causes and Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/missingreferenceexception",
+      "title": "MissingReferenceException in Unity: Causes and Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/multiple-precompiled-assemblies",
+      "title": "Multiple Precompiled Assemblies With the Same Name: Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/non-convex-meshcollider",
+      "title": "Non-convex MeshCollider With Non-kinematic Rigidbody: Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/nullreferenceexception",
+      "title": "NullReferenceException in Unity: Causes and Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/referenced-script-missing",
+      "title": "The Referenced Script on This Behaviour Is Missing: Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/scene-not-in-build-settings",
+      "title": "Scene Couldn't Be Loaded, Not Added to Build Settings: Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/script-class-cannot-be-found",
+      "title": "Can't Add Script Component Because the Class Cannot Be Found",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/unassignedreferenceexception",
+      "title": "UnassignedReferenceException in Unity: Causes and Fixes",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/errors/unexpected-error-in-burst-compilation",
+      "title": "Unexpected Error in Burst Compilation: How to Fix It",
+      "kind": "error-article",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/frame-budget",
+      "title": "Frame Budget Calculator for Unity Game Development",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/game-maths",
+      "title": "Unity Game Maths Cheat Sheet with C# Code",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/git-gamedev",
+      "title": "Unity .gitignore and Git LFS for Game Development",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/input-mapping",
+      "title": "Unity Input Mapping Reference: Keycodes, Gamepad, Mouse",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/my-snippets",
+      "title": "My Snippets",
+      "kind": "support",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": null
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/navmesh",
+      "title": "Unity NavMesh Reference: Setup, Baking, and Runtime",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/object-pool",
+      "title": "Unity Object Pool Generator",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/particle-presets",
+      "title": "Unity Particle System Presets: Fire, Smoke, Sparks, Rain",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "2 May 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/physics-layers",
+      "title": "Unity Physics Layers and Collision Matrix Editor",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/platform-capabilities",
+      "title": "Unity Platform Capabilities Matrix: Haptics, HDR, Ray Tracing",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/privacy",
+      "title": "Privacy Policy",
+      "kind": "support",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "22 April 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/screen-reference",
+      "title": "Screen Resolution and Aspect Ratio Reference for Unity UI",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/scripting-order",
+      "title": "Unity Script Execution Order and MonoBehaviour Lifecycle",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/shader-keywords",
+      "title": "Unity Shader Keywords: Why SetTexture Does Nothing",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/shader-properties",
+      "title": "Unity Shader Properties Reference: Standard, URP, HDRP",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/sitemap.xml",
+      "title": null,
+      "kind": "support",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": null
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/terms",
+      "title": "Terms of Use",
+      "kind": "support",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "22 April 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/texture-compression",
+      "title": "Unity Texture Compression Comparison: ASTC, BC7, ETC2",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/tick-rate",
+      "title": "Multiplayer Tick Rate and Bandwidth Calculator for Unity",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "21 September 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/touch-input",
+      "title": "Unity Touch Input Reference: Legacy, Enhanced Touch, Godot",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "2 May 2026"
+    },
+    {
+      "url": "https://gamedevcheatsheet.com/ui-anchoring",
+      "title": "Unity RectTransform Anchors and UI Anchoring Reference",
+      "kind": "tool",
+      "http_status": 200,
+      "retrieved_on": "2026-10-31",
+      "review": "rendered-content-reviewed",
+      "runtime_exercised": false,
+      "source_reported_update": "25 July 2026"
+    }
+  ]
+}
+

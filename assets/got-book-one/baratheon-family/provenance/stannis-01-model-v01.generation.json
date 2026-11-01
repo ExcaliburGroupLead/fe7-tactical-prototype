@@ -1,0 +1,42 @@
+{
+  "id": "stannis-01-model-v01",
+  "characterId": "stannis",
+  "generator": "built-in image_gen",
+  "date": "2026-11-01",
+  "prompt": "assets/got-book-one/baratheon-family/prompts/stannis-01-model-v01.txt",
+  "output": "assets/got-book-one/baratheon-family/sheets/stannis-01-model-v01.png",
+  "sourcePath": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-97ea29b7-4628-4a13-8500-cd94e2216d65.png",
+  "referenceMode": "Unreferenced full-text generation",
+  "referencedImagePaths": [],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Stannis_Baratheon#Appearance_and_Character",
+      "citations": [
+        "ACOK Prologue: stable physical appearance",
+        "AGOT27 Eddard VI and AGOT appendix: role and serious character"
+      ]
+    }
+  ],
+  "canonicalAnchors": [
+    "Tall/broad/sinewy, hollow cheeks, dark blue eyes",
+    "Bald top with black side fringe, close blue-black beard, square jaw"
+  ],
+  "timelineBoundary": "Mentioned in AGOT; stable physical details first described in ACOK Prologue. Retrospective depiction in book-one timeline, excluding later heraldry/costumes/events.",
+  "approvalStatus": "pending",
+  "fileVerification": {
+    "width": 1448,
+    "height": 1086,
+    "bytes": 2567400,
+    "sha256": "b6fc914ed674cf3e46b2c307ebb662f313b33c6e2e2a5de49d17af6d9b232472"
+  },
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Bald scalp with side/rear fringe, cropped beard and blue eyes visible.",
+      "Lean broad-shouldered body, four complete views and reference panels present."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  },
+  "saveRecovery": "First copy failed because sheets directory did not yet exist. Generated source retained, visually identified, then copied without regenerating."
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "page": "assets/got-book-one/index.html",
+    "listedImages": 1,
+    "availableImages": 1,
+    "missingLinks": [],
+    "brokenAnchorLinks": [],
+    "duplicateIds": 0,
+    "images": [
+      {
+        "file": "sheets/01-eddard-stark-v01.png",
+        "exists": true,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
+  },
+  {
+    "page": "assets/got-book-one/stark-family/index.html",
+    "listedImages": 18,
+    "availableImages": 18,
+    "missingLinks": [],
+    "brokenAnchorLinks": [],
+    "duplicateIds": 0,
+    "images": [
+      {
+        "file": "sheets/robb-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/robb-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/robb-03-grey-wind-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/jon-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/jon-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/jon-03-ghost-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/sansa-01-model-v02.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/sansa-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/sansa-03-lady-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/arya-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/arya-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/arya-03-nymeria-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/bran-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/bran-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/bran-03-summer-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/rickon-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/rickon-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/rickon-03-shaggydog-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      }
+    ]
+  },
+  {
+    "page": "assets/got-book-one/lannister-family/index.html",
+    "listedImages": 21,
+    "availableImages": 21,
+    "missingLinks": [],
+    "brokenAnchorLinks": [],
+    "duplicateIds": 0,
+    "images": [
+      {
+        "file": "sheets/tywin-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/tywin-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/cersei-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/cersei-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/jaime-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/jaime-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/tyrion-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/tyrion-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/kevan-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/kevan-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/lancel-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/lancel-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/tyrek-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/tyrek-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/joffrey-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/joffrey-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/myrcella-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/myrcella-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/tommen-01-model-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/tommen-02-details-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "file": "sheets/joanna-01-historical-v01.png",
+        "exists": true,
+        "width": 1448,
+        "height": 1086
+      }
+    ]
+  }
+]

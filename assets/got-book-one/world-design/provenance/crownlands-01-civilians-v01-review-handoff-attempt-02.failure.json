@@ -1,0 +1,9 @@
+{
+  "id": "crownlands-01-civilians-v01",
+  "handoff_attempt": 2,
+  "date": "2026-11-01",
+  "generator": "Codex built-in image_gen",
+  "error": "image generation failed: network error: error sending request",
+  "outputCreated": false,
+  "nextAction": "No active request; root coordinates any subsequent serialized retry."
+}

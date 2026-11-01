@@ -1,0 +1,25 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/prompts/robert-02-details-v01.txt",
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-7929bdec-035a-4c17-ba5a-4a7b65768953.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/sheets/robert-02-details-v01.png",
+  "date": "2026-11-01",
+  "approval": "pending",
+  "previous_attempts": "Two agent calls failed with network sending-request errors; records retained.",
+  "fileVerification": {
+    "width": 1448,
+    "height": 1086,
+    "bytes": 2865852,
+    "sha256": "6e908919fe4879f5feeafe1fe5b2f6bc9393945a63b8614c3b050cb5b30ae7e4"
+  },
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Current heavy adult body, black hair/beard, blue eyes and black-gold wardrobe match the model well.",
+      "Six expression portraits and three complete outfit studies present.",
+      "Three gesture studies present; the central command gesture is cropped around the knees instead of fully standing.",
+      "Proposed-design and approval-pending footer present."
+    ],
+    "retakeRequired": false
+  }
+}

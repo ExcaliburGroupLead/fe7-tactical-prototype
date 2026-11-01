@@ -1,0 +1,866 @@
+{
+  "capturedAt": "2026-11-01T16:57:07.513Z",
+  "reference": {
+    "game": "FE7",
+    "region": "US",
+    "route": "Eliwood",
+    "difficulty": "Normal",
+    "romSha1": "c735fdbb9e8abe19e0c6a44708df19acc962e204"
+  },
+  "emulator": {
+    "version": "0.10.5",
+    "sourceCommit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+    "frontend": "local C driver",
+    "bios": "mGBA built-in",
+    "renderer": "software",
+    "build": "LIBMGBA_ONLY; M_CORE_GB=OFF; ENABLE_SCRIPTING=OFF; USE_DEBUGGERS=OFF"
+  },
+  "sourceReference": {
+    "repository": "https://github.com/StanHash/fe7_us",
+    "commit": "5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b"
+  },
+  "setup": {
+    "originalSaveHash": "3c797fb4ee3b6939f6eedc0bbf6dac20fcd6fbee1d97eb15688e832296118c68",
+    "selectionSaveHash": "d1318b1b9d7b471813accc4d04b3994af333fa43c2e752ef7f5c8289aa31c0cb",
+    "metadataFlagOffset": 14,
+    "metadataFlagValue": 3,
+    "checksumOffset": 96,
+    "newGameRoutine": "0x080A06C4",
+    "newGameArguments": [
+      0,
+      0,
+      2
+    ],
+    "tactician": "none",
+    "chapter": "11: Taking Leave"
+  },
+  "scope": "Runtime observations in mGBA. Normal-input captures and explicitly instrumented function probes are distinguished per check. Not exhaustive FE7 or hardware validation.",
+  "log": "observations-1793552221945.jsonl",
+  "logSha256": "a39b49f42b2429714eaf58861e4ae3195b341178fd349036f62443206f508e97",
+  "fixtures": {
+    "combatUnits": {
+      "attacker": {
+        "address": 33734112,
+        "flags": 4194304,
+        "x": 15,
+        "y": 9,
+        "hp": 23,
+        "maxHp": 23,
+        "pow": 7,
+        "skl": 5,
+        "spd": 7,
+        "def": 7,
+        "res": 0,
+        "lck": 3,
+        "con": 10,
+        "items": [
+          11777,
+          5148,
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      },
+      "defender": {
+        "address": 33738864,
+        "flags": 4194304,
+        "x": 15,
+        "y": 5,
+        "hp": 20,
+        "maxHp": 20,
+        "pow": 5,
+        "skl": 1,
+        "spd": 5,
+        "def": 3,
+        "res": 0,
+        "lck": 0,
+        "con": 12,
+        "items": [
+          11551,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      }
+    },
+    "weapons": {
+      "ironSword": {
+        "might": 5,
+        "hit": 90,
+        "weight": 5,
+        "crit": 0,
+        "maxUses": 46
+      },
+      "ironAxe": {
+        "might": 8,
+        "hit": 75,
+        "weight": 10,
+        "crit": 0,
+        "maxUses": 45
+      },
+      "javelin": {
+        "might": 6,
+        "hit": 65,
+        "weight": 11,
+        "crit": 0,
+        "maxUses": 20
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "REF-SETUP-01-valid-save-metadata",
+      "method": "isolated-ROM-function",
+      "observed": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "id": "REF-SETUP-02-eliwood-normal",
+      "method": "normal-input-and-RAM-observation",
+      "observed": {
+        "chapter": 12,
+        "faction": 0,
+        "turn": 1,
+        "hard": false,
+        "route": 2
+      },
+      "expected": {
+        "chapter": 12,
+        "faction": 0,
+        "turn": 1,
+        "hard": false,
+        "route": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-FLOW-01-cancel-before-commit",
+      "method": "normal-input",
+      "observed": {
+        "address": 33733968,
+        "flags": 4194304,
+        "x": 15,
+        "y": 11,
+        "hp": 18,
+        "maxHp": 18,
+        "pow": 5,
+        "skl": 5,
+        "spd": 7,
+        "def": 5,
+        "res": 0,
+        "lck": 7,
+        "con": 7,
+        "items": [
+          10249,
+          875,
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      },
+      "expected": {
+        "address": 33733968,
+        "flags": 4194304,
+        "x": 15,
+        "y": 11,
+        "hp": 18,
+        "maxHp": 18,
+        "pow": 5,
+        "skl": 5,
+        "spd": 7,
+        "def": 5,
+        "res": 0,
+        "lck": 7,
+        "con": 7,
+        "items": [
+          10249,
+          875,
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-FLOW-02-abandoned-trade",
+      "method": "normal-input",
+      "observed": {
+        "address": 33733968,
+        "flags": 4194304,
+        "x": 15,
+        "y": 11,
+        "hp": 18,
+        "maxHp": 18,
+        "pow": 5,
+        "skl": 5,
+        "spd": 7,
+        "def": 5,
+        "res": 0,
+        "lck": 7,
+        "con": 7,
+        "items": [
+          10249,
+          875,
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      },
+      "expected": {
+        "address": 33733968,
+        "flags": 4194304,
+        "x": 15,
+        "y": 11,
+        "hp": 18,
+        "maxHp": 18,
+        "pow": 5,
+        "skl": 5,
+        "spd": 7,
+        "def": 5,
+        "res": 0,
+        "lck": 7,
+        "con": 7,
+        "items": [
+          10249,
+          875,
+          0,
+          0,
+          0
+        ],
+        "rescue": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-FLOW-03-trade-retains-command",
+      "method": "normal-input",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "REF-FLOW-04-back-after-trade-ends-action",
+      "method": "normal-input",
+      "observed": {
+        "ended": true,
+        "actorItems": [
+          10249,
+          7683,
+          0,
+          0,
+          0
+        ],
+        "partnerItems": [
+          875,
+          7702,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "ended": true,
+        "actorItems": [
+          10249,
+          7683,
+          0,
+          0,
+          0
+        ],
+        "partnerItems": [
+          875,
+          7702,
+          0,
+          0,
+          0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-RESCUE-01-carried-is-alive",
+      "method": "normal-input",
+      "observed": {
+        "rescuing": true,
+        "ended": false,
+        "passengerHidden": true,
+        "rescued": true,
+        "dead": false,
+        "hp": 18
+      },
+      "expected": {
+        "rescuing": true,
+        "ended": false,
+        "passengerHidden": true,
+        "rescued": true,
+        "dead": false,
+        "hp": 18
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-RESCUE-02-canto-displacement",
+      "method": "normal-input",
+      "observed": {
+        "x": 13,
+        "y": 11,
+        "ended": true
+      },
+      "expected": {
+        "x": 13,
+        "y": 11,
+        "ended": true
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-01-melee-forecast",
+      "method": "normal-input-and-working-copy-read",
+      "observed": {
+        "actor": {
+          "canCounter": 1,
+          "triangleHit": 15,
+          "triangleMight": 1,
+          "attack": 13,
+          "defense": 7,
+          "as": 7,
+          "hit": 100,
+          "crit": 2
+        },
+        "target": {
+          "canCounter": 1,
+          "triangleHit": -15,
+          "triangleMight": -1,
+          "attack": 12,
+          "defense": 3,
+          "as": 5,
+          "hit": 45,
+          "crit": 0
+        }
+      },
+      "expected": {
+        "actor": {
+          "canCounter": 1,
+          "triangleHit": 15,
+          "triangleMight": 1,
+          "attack": 13,
+          "defense": 7,
+          "as": 7,
+          "hit": 100,
+          "crit": 2
+        },
+        "target": {
+          "canCounter": 1,
+          "triangleHit": -15,
+          "triangleMight": -1,
+          "attack": 12,
+          "defense": 3,
+          "as": 5,
+          "hit": 45,
+          "crit": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-02-forecast-cancel",
+      "method": "normal-input",
+      "observed": {
+        "actor": {
+          "address": 33734112,
+          "flags": 4194305,
+          "x": 15,
+          "y": 6,
+          "hp": 23,
+          "maxHp": 23,
+          "pow": 7,
+          "skl": 5,
+          "spd": 7,
+          "def": 7,
+          "res": 0,
+          "lck": 3,
+          "con": 10,
+          "items": [
+            11777,
+            5148,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        "target": {
+          "address": 33738864,
+          "flags": 4194304,
+          "x": 15,
+          "y": 5,
+          "hp": 20,
+          "maxHp": 20,
+          "pow": 5,
+          "skl": 1,
+          "spd": 5,
+          "def": 3,
+          "res": 0,
+          "lck": 0,
+          "con": 12,
+          "items": [
+            11551,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        }
+      },
+      "expected": {
+        "actor": {
+          "address": 33734112,
+          "flags": 4194305,
+          "x": 15,
+          "y": 6,
+          "hp": 23,
+          "maxHp": 23,
+          "pow": 7,
+          "skl": 5,
+          "spd": 7,
+          "def": 7,
+          "res": 0,
+          "lck": 3,
+          "con": 10,
+          "items": [
+            11777,
+            5148,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        "target": {
+          "address": 33738864,
+          "flags": 4194304,
+          "x": 15,
+          "y": 5,
+          "hp": 20,
+          "maxHp": 20,
+          "pow": 5,
+          "skl": 1,
+          "spd": 5,
+          "def": 3,
+          "res": 0,
+          "lck": 0,
+          "con": 12,
+          "items": [
+            11551,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-03-resolution",
+      "method": "normal-input",
+      "observed": {
+        "actorHp": 18,
+        "targetHp": 10,
+        "actorUses": 45,
+        "targetUses": 44,
+        "ended": true
+      },
+      "expected": {
+        "actorHp": 18,
+        "targetHp": 10,
+        "actorUses": 45,
+        "targetUses": 44,
+        "ended": true
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-04-identical-state-replay",
+      "method": "save-state-replay",
+      "observed": {
+        "actor": {
+          "address": 33734112,
+          "flags": 4194306,
+          "x": 15,
+          "y": 6,
+          "hp": 18,
+          "maxHp": 23,
+          "pow": 7,
+          "skl": 5,
+          "spd": 7,
+          "def": 7,
+          "res": 0,
+          "lck": 3,
+          "con": 10,
+          "items": [
+            11521,
+            5148,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        "target": {
+          "address": 33738864,
+          "flags": 4194304,
+          "x": 15,
+          "y": 5,
+          "hp": 10,
+          "maxHp": 20,
+          "pow": 5,
+          "skl": 1,
+          "spd": 5,
+          "def": 3,
+          "res": 0,
+          "lck": 0,
+          "con": 12,
+          "items": [
+            11295,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        "pixels": "a26b131a268a0f1692ca221cc1b4afcf5c0666a85a190a735c386b38871d95f5"
+      },
+      "expected": {
+        "actor": {
+          "address": 33734112,
+          "flags": 4194306,
+          "x": 15,
+          "y": 6,
+          "hp": 18,
+          "maxHp": 23,
+          "pow": 7,
+          "skl": 5,
+          "spd": 7,
+          "def": 7,
+          "res": 0,
+          "lck": 3,
+          "con": 10,
+          "items": [
+            11521,
+            5148,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        "target": {
+          "address": 33738864,
+          "flags": 4194304,
+          "x": 15,
+          "y": 5,
+          "hp": 10,
+          "maxHp": 20,
+          "pow": 5,
+          "skl": 1,
+          "spd": 5,
+          "def": 3,
+          "res": 0,
+          "lck": 0,
+          "con": 12,
+          "items": [
+            11295,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rescue": 0
+        },
+        "pixels": "a26b131a268a0f1692ca221cc1b4afcf5c0666a85a190a735c386b38871d95f5"
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-05-range-two",
+      "method": "normal-input-and-working-copy-read",
+      "observed": {
+        "damage": 9,
+        "as": 6,
+        "hit": 51,
+        "crit": 2,
+        "counter": 0
+      },
+      "expected": {
+        "damage": 9,
+        "as": 6,
+        "hit": 51,
+        "crit": 2,
+        "counter": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-06-physical-miss-durability",
+      "method": "normal-input",
+      "observed": {
+        "actorHp": 23,
+        "targetHp": 20,
+        "equippedIid": 28,
+        "uses": 20,
+        "targetUses": 45,
+        "ended": true
+      },
+      "expected": {
+        "actorHp": 23,
+        "targetHp": 20,
+        "equippedIid": 28,
+        "uses": 20,
+        "targetUses": 45,
+        "ended": true
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-07-as-gap-3",
+      "method": "RAM-setup-then-normal-input",
+      "observed": {
+        "gap": 3,
+        "targetHp": 10,
+        "actorUses": 45
+      },
+      "expected": {
+        "gap": 3,
+        "targetHp": 10,
+        "actorUses": 45
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-07-as-gap-4",
+      "method": "RAM-setup-then-normal-input",
+      "observed": {
+        "gap": 4,
+        "targetHp": 0,
+        "actorUses": 44
+      },
+      "expected": {
+        "gap": 4,
+        "targetHp": 0,
+        "actorUses": 44
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-COMBAT-08-last-use-no-followup",
+      "method": "RAM-setup-then-normal-input",
+      "observed": {
+        "hp": 10,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "hp": 10,
+        "actorItems": [
+          5148,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-RESCUE-03-aid-14",
+      "method": "RAM-setup-and-isolated-ROM-function",
+      "observed": {
+        "aid": 14,
+        "targetCon": 14,
+        "allowed": 1
+      },
+      "expected": {
+        "aid": 14,
+        "targetCon": 14,
+        "allowed": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-RESCUE-03-aid-15",
+      "method": "RAM-setup-and-isolated-ROM-function",
+      "observed": {
+        "aid": 14,
+        "targetCon": 15,
+        "allowed": 0
+      },
+      "expected": {
+        "aid": 14,
+        "targetCon": 15,
+        "allowed": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-RESCUE-04-carrier-stat-floor",
+      "method": "isolated-ROM-function",
+      "observed": {
+        "skl": 7,
+        "spd": 5
+      },
+      "expected": {
+        "skl": 7,
+        "spd": 5
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-RESCUE-05-drop-phase-0",
+      "method": "RAM-setup-and-isolated-ROM-function",
+      "observed": {
+        "ended": true,
+        "carried": false,
+        "hidden": false,
+        "rescue": 0,
+        "x": 15,
+        "y": 11
+      },
+      "expected": {
+        "ended": true,
+        "carried": false,
+        "hidden": false,
+        "rescue": 0,
+        "x": 15,
+        "y": 11
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-RESCUE-05-drop-phase-128",
+      "method": "RAM-setup-and-isolated-ROM-function",
+      "observed": {
+        "ended": false,
+        "carried": false,
+        "hidden": false,
+        "rescue": 0,
+        "x": 15,
+        "y": 11
+      },
+      "expected": {
+        "ended": false,
+        "carried": false,
+        "hidden": false,
+        "rescue": 0,
+        "x": 15,
+        "y": 11
+      },
+      "passed": true
+    },
+    {
+      "id": "REF-STATS-01-attack-speed-floor",
+      "method": "RAM-setup-and-isolated-ROM-function",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "observed-chapter11-slot",
+      "frame": 826,
+      "rgbaSha256": "459ace019fc10ebb27686d61f7f54b3e853a0e24ea21fd3c3ab767d297421e36"
+    },
+    {
+      "name": "observed-baseline",
+      "frame": 4342,
+      "rgbaSha256": "ea47aa79df5196687e859dec8ad48db3f4537c2843cae614df042491bea8bf64"
+    },
+    {
+      "name": "observed-move-command",
+      "frame": 4471,
+      "rgbaSha256": "a698def71a333fecc42a01ea411e4950d4030b0d843b476da156dd973d1ed626"
+    },
+    {
+      "name": "observed-move-cancel",
+      "frame": 4504,
+      "rgbaSha256": "54c4fd3b850c7e92ce5b1ea380701e99d62b2cc7b3bfb035ea33ee4d1d41d241"
+    },
+    {
+      "name": "observed-trade-open",
+      "frame": 4517,
+      "rgbaSha256": "ae090aa125458054eaafda1cdc1d05925f0001369c848f1c09ee56b6233ee2b6"
+    },
+    {
+      "name": "observed-trade-committed-menu",
+      "frame": 4632,
+      "rgbaSha256": "84cb8eea23f9db49a258eaa14b53242b4df821c3681c08b850a48fa8534bb45e"
+    },
+    {
+      "name": "observed-rescue-canto",
+      "frame": 4677,
+      "rgbaSha256": "9e76ad52b6e9cc57e5debb5a7f8fbdb9ff2ad44173c5815a090bd5bfe12c67b6"
+    },
+    {
+      "name": "observed-canto-wait-menu",
+      "frame": 4783,
+      "rgbaSha256": "7be198b9def931295f371d1b5c897197a0daf39c815d65d49ce15a722e723ee0"
+    },
+    {
+      "name": "observed-melee-forecast",
+      "frame": 4734,
+      "rgbaSha256": "642f09085ef46cbd11c9598d67e60a3031fd7a8f80e681d729ce0b6abefea7c6"
+    },
+    {
+      "name": "observed-melee-result",
+      "frame": 5937,
+      "rgbaSha256": "a26b131a268a0f1692ca221cc1b4afcf5c0666a85a190a735c386b38871d95f5"
+    },
+    {
+      "name": "observed-melee-result",
+      "frame": 5937,
+      "rgbaSha256": "a26b131a268a0f1692ca221cc1b4afcf5c0666a85a190a735c386b38871d95f5"
+    },
+    {
+      "name": "observed-ranged-forecast",
+      "frame": 4739,
+      "rgbaSha256": "2b7bc71273cab571a1b6869f39bdfaf3093fd0081b32683603eff9ee7a963d34"
+    },
+    {
+      "name": "observed-physical-miss",
+      "frame": 5942,
+      "rgbaSha256": "f93f8ca823f9ce870a56e0ff2c8d655dc02d01883f12ce109e21886d7caa6d8c"
+    },
+    {
+      "name": "observed-as-gap-3",
+      "frame": 4734,
+      "rgbaSha256": "b475274f1c4b60fecd545884fa56089afd5459310e01b9d272ad5dc934123c99"
+    },
+    {
+      "name": "observed-as-gap-4",
+      "frame": 4734,
+      "rgbaSha256": "f7be75c0e7b6009980b2e15521cfd556cd357e42be70730fa66631ad7e32a7c1"
+    },
+    {
+      "name": "observed-last-use-forecast",
+      "frame": 4734,
+      "rgbaSha256": "ab3ee677798194bd364200d5d070d279acd73b73f8a247917a2079950dd9404f"
+    }
+  ]
+}

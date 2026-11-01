@@ -1,0 +1,231 @@
+import type { GameState, Position, WeaponCategory, WeaponDefinition } from "./types";
+import { battleRandom, type RandomSource, rollPercent, twoRnSuccessRate } from "./random";
+import { distance, getEffectiveStats, getEquippedWeapon, isOnMap, normalizeEquipment, terrainAt } from "./stats";
+
+export interface StrikeForecast {
+  attackSpeed: number;
+  followUp: boolean;
+  attackCount: number;
+  canCounter: boolean;
+  effectiveMultiplier: number;
+  triangle: { damage: number; hit: number };
+  damage: number;
+  hit: number;
+  crit: number;
+}
+
+export interface CombatForecast {
+  range: number;
+  attacker: StrikeForecast;
+  defender: StrikeForecast;
+}
+
+export interface CombatStrike {
+  actorId: string;
+  targetId: string;
+  hit: boolean;
+  critical: boolean;
+  baseDamage: number;
+  damage: number;
+  targetHpAfter: number;
+}
+
+export interface CombatResult {
+  forecast: CombatForecast;
+  rounds: CombatStrike[];
+}
+
+const TRIANGLE: Partial<Record<WeaponCategory, WeaponCategory>> = {
+  sword: "axe",
+  axe: "lance",
+  lance: "sword",
+  anima: "light",
+  light: "dark",
+  dark: "anima"
+};
+
+export function attackSpeed(state: GameState, unitId: string, weapon: WeaponDefinition): number {
+  const stats = getEffectiveStats(state, unitId);
+  return Math.max(0, stats.spd - Math.max(0, weapon.weight - stats.con));
+}
+
+function triangleBonus(weapon?: WeaponDefinition, defenderWeapon?: WeaponDefinition): { damage: number; hit: number } {
+  if (!weapon || !defenderWeapon) {
+    return { damage: 0, hit: 0 };
+  }
+
+  const winsAgainst = TRIANGLE[weapon.weaponType];
+  const losesTo = TRIANGLE[defenderWeapon.weaponType];
+  let direction = 0;
+  if (winsAgainst === defenderWeapon.weaponType) {
+    direction = 1;
+  } else if (losesTo === weapon.weaponType) {
+    direction = -1;
+  }
+
+  const reversed = Boolean(weapon.reaver) !== Boolean(defenderWeapon.reaver);
+  if (reversed) {
+    direction *= -1;
+  }
+
+  const multiplier = reversed ? 2 : 1;
+  return { damage: direction * multiplier, hit: direction * 15 * multiplier };
+}
+
+function effectiveMultiplier(state: GameState, weapon: WeaponDefinition, targetId: string): number {
+  const targetClass = state.classes[state.units[targetId].classId];
+  return weapon.effectiveAgainst?.some((tag) => targetClass.tags.includes(tag)) ? 2 : 1;
+}
+
+function canReach(weapon: WeaponDefinition | undefined, from: Position, to: Position): boolean {
+  return Boolean(weapon && weapon.range.includes(distance(from, to)));
+}
+
+function strikeForecast(state: GameState, actorId: string, targetId: string): StrikeForecast {
+  const actor = state.units[actorId];
+  const target = state.units[targetId];
+  const weapon = getEquippedWeapon(state, actorId);
+  const targetWeapon = getEquippedWeapon(state, targetId);
+  const actorStats = getEffectiveStats(state, actorId);
+  const targetStats = getEffectiveStats(state, targetId);
+  const terrain = terrainAt(state, target.position);
+
+  if (!weapon) {
+    return {
+      attackSpeed: actorStats.spd,
+      followUp: false,
+      attackCount: 0,
+      canCounter: false,
+      effectiveMultiplier: 1,
+      triangle: { damage: 0, hit: 0 },
+      damage: 0,
+      hit: 0,
+      crit: 0
+    };
+  }
+
+  const actorAs = attackSpeed(state, actorId, weapon);
+  const targetAs = targetWeapon ? attackSpeed(state, targetId, targetWeapon) : targetStats.spd;
+  const triangle = triangleBonus(weapon, targetWeapon);
+  const multiplier = effectiveMultiplier(state, weapon, targetId);
+  const attack = weapon.damageKind === "physical" ? actorStats.str : actorStats.mag;
+  const defense = weapon.damageKind === "physical" ? targetStats.def + terrain.defense : targetStats.res + terrain.resistance;
+  const rawDamage = attack + (weapon.might + triangle.damage) * multiplier - defense;
+  const hit = weapon.hit + actorStats.skl * 2 + Math.floor(actorStats.lck / 2) + triangle.hit - (targetAs * 2 + targetStats.lck + terrain.avoid);
+  const classCritBonus = state.classes[actor.classId].classCritBonus ?? 0;
+  const crit = Math.max(0, weapon.crit + Math.floor(actorStats.skl / 2) + classCritBonus - targetStats.lck);
+  const followUp = actorAs - targetAs >= 4;
+  const canCounter = canReach(weapon, actor.position, target.position);
+  const pairSize = weapon.brave ? 2 : 1;
+  const uses = state.itemInstances[actor.equippedItemId!].uses;
+  const rounds = Math.min(followUp ? 2 : 1, weapon.unbreakable ? 2 : Math.ceil(uses / pairSize));
+
+  return {
+    attackSpeed: actorAs,
+    followUp,
+    attackCount: canCounter ? rounds * pairSize : 0,
+    canCounter,
+    effectiveMultiplier: multiplier,
+    triangle,
+    damage: Math.max(0, rawDamage),
+    hit: Math.max(0, Math.min(100, hit)),
+    crit: Math.min(100, crit)
+  };
+}
+
+export function forecastCombat(state: GameState, attackerId: string, defenderId: string): CombatForecast {
+  const attacker = state.units[attackerId];
+  const defender = state.units[defenderId];
+  const attackerWeapon = getEquippedWeapon(state, attackerId);
+  const defenderWeapon = getEquippedWeapon(state, defenderId);
+  const range = distance(attacker.position, defender.position);
+  const attackerForecast = strikeForecast(state, attackerId, defenderId);
+  const defenderForecast = strikeForecast(state, defenderId, attackerId);
+
+  return {
+    range,
+    attacker: {
+      ...attackerForecast,
+      canCounter: Boolean(attackerWeapon?.range.includes(range))
+    },
+    defender: {
+      ...defenderForecast,
+      canCounter: Boolean(defenderWeapon?.range.includes(range))
+    }
+  };
+}
+
+function spendUse(state: GameState, unitId: string): void {
+  const unit = state.units[unitId];
+  if (!unit.equippedItemId) {
+    return;
+  }
+
+  const instance = state.itemInstances[unit.equippedItemId];
+  instance.uses -= 1;
+  if (instance.uses <= 0) {
+    unit.inventory = unit.inventory.filter((itemId) => itemId !== unit.equippedItemId);
+    unit.equippedItemId = undefined;
+  }
+}
+
+function applyStrike(
+  state: GameState,
+  actorId: string,
+  targetId: string,
+  forecast: StrikeForecast,
+  weapon: WeaponDefinition,
+  random: RandomSource
+): CombatStrike {
+  const target = state.units[targetId];
+  const hit = twoRnSuccessRate(forecast.hit, random);
+  const critical = hit && rollPercent(forecast.crit, random);
+  const damage = hit ? forecast.damage * (critical ? 3 : 1) : 0;
+  if (!weapon.unbreakable && (hit || weapon.damageKind === "magical" || weapon.consumeOnMiss)) spendUse(state, actorId);
+  target.stats.hp = Math.max(0, target.stats.hp - damage);
+  if (target.stats.hp <= 0) {
+    target.defeated = true;
+  }
+
+  return {
+    actorId,
+    targetId,
+    hit,
+    critical,
+    baseDamage: forecast.damage,
+    damage,
+    targetHpAfter: target.stats.hp
+  };
+}
+
+export function resolveCombat(
+  state: GameState,
+  attackerId: string,
+  defenderId: string,
+  random: RandomSource = battleRandom(state)
+): CombatResult {
+  const forecast = forecastCombat(state, attackerId, defenderId);
+  const rounds: CombatStrike[] = [];
+
+  if (!forecast.attacker.canCounter || !isOnMap(state.units[attackerId]) || !isOnMap(state.units[defenderId])) return { forecast, rounds };
+  const strike = (actorId: string, targetId: string, side: StrikeForecast) => {
+    const weapon = getEquippedWeapon(state, actorId);
+    if (!side.canCounter || !weapon) return;
+    const count = weapon.brave ? 2 : 1;
+    // FE7 completes the current Brave pair even if its first strike breaks the weapon.
+    for (let i = 0; i < count; i += 1) {
+      if (!isOnMap(state.units[actorId]) || !isOnMap(state.units[targetId])) break;
+      rounds.push(applyStrike(state, actorId, targetId, side, weapon, random));
+    }
+  };
+  strike(attackerId, defenderId, forecast.attacker);
+  strike(defenderId, attackerId, forecast.defender);
+  if (forecast.attacker.followUp) strike(attackerId, defenderId, forecast.attacker);
+  else if (forecast.defender.followUp) strike(defenderId, attackerId, forecast.defender);
+  // Backup equipment is eligible only after the entire exchange has ended.
+  for (const id of [attackerId, defenderId]) {
+    if (!state.units[id].equippedItemId) normalizeEquipment(state, id);
+  }
+
+  return { forecast, rounds };
+}

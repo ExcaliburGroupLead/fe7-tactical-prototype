@@ -1,0 +1,12 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-9bc1b6fa-4602-42f1-bd5a-14bcbeed6713.png",
+  "output": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+  "prompt": "assets/got-book-one/world-design/prompts/dorne-01-civilians-v01.txt",
+  "generator": "Codex built-in image_gen",
+  "referenced_images": [],
+  "generated_on": "2026-11-01",
+  "approval": "pending",
+  "id": "dorne-01-civilians-v01",
+  "handoff_attempt": 2,
+  "note": "Generated from existing saved prompt; original generated file preserved."
+}

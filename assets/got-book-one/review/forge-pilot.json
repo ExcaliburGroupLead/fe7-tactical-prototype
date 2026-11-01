@@ -1,0 +1,132 @@
+{
+  "schema": "character-art.still-inspection.v1",
+  "status": "pass",
+  "tool": {
+    "name": "inspect_stills",
+    "version": "1.0.0",
+    "forge_commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "forge_version": "0.4.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
+  "not_proven": [
+    "Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
+    "These are concept boards, not runtime sprites or approved animation masters.",
+    "No animation, grid-cell, motion or game-size readability checks were run."
+  ],
+  "files": [
+    {
+      "input": {
+        "path": "../sheets/01-eddard-stark-v01.png",
+        "sha256": "2528cb1b959c4e2133b2d8784238bc689c6f159e772c5f9a0f92f02244789f64",
+        "bytes": 2441354
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1572864,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "2528cb1b959c4e2133b2d8784238bc689c6f159e772c5f9a0f92f02244789f64",
+        "bytes": 2441354,
+        "format": "PNG",
+        "source_mode": "RGB",
+        "bit_depth": 8,
+        "size": [
+          1536,
+          1024
+        ],
+        "frames": 1,
+        "conversion": "RGB -> RGBA"
+      },
+      "alpha": {
+        "minimum": 255,
+        "maximum": 255,
+        "transparent_pixels": 0,
+        "partial_pixels": 0,
+        "opaque_pixels": 1572864,
+        "binary": true,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          0,
+          0,
+          1536,
+          1024
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 94780,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#EDE2CE",
+            "pixels": 27933
+          },
+          {
+            "hex": "#EDE1CD",
+            "pixels": 23642
+          },
+          {
+            "hex": "#ECE0CC",
+            "pixels": 22715
+          },
+          {
+            "hex": "#EEE3CF",
+            "pixels": 21767
+          },
+          {
+            "hex": "#ECE1CD",
+            "pixels": 20556
+          },
+          {
+            "hex": "#ECE0CB",
+            "pixels": 20292
+          },
+          {
+            "hex": "#EBDFCA",
+            "pixels": 17519
+          },
+          {
+            "hex": "#EDE2CD",
+            "pixels": 16605
+          },
+          {
+            "hex": "#EDE1CC",
+            "pixels": 16046
+          },
+          {
+            "hex": "#ECE1CC",
+            "pixels": 15965
+          },
+          {
+            "hex": "#EEE2CE",
+            "pixels": 15159
+          },
+          {
+            "hex": "#EBDFCB",
+            "pixels": 15071
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    }
+  ]
+}

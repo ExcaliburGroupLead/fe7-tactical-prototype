@@ -1,0 +1,43 @@
+{
+  "name": "free-folk-01-civilians-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-f02ed99c-ee4e-4070-b30c-64c2de7e0b80.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/free-folk-01-civilians-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "source_brief": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/references/regions.json",
+  "successful_attempt": 2,
+  "sha256": "9c135ceda3bba0ffd3a5f629345d8e0f81fa0b57b2146913e1c3cb183fd6c0be",
+  "dimensions": [
+    1448,
+    1086
+  ],
+  "prompt_sha256": "cc7c60a14ca0f3fbb033f0a2b1b17dcf393e0c182cc20bcb63fc8428ed7551f6",
+  "source_brief_sha256": "1fcee7281bc3f3eac932741bd8ec3a4dbbcc7670edae6858071cfd7e8fd91421",
+  "image_mutation": "None; byte-for-byte copy from built-in tool output",
+  "visual_review": {
+    "status": "reviewed_for_major_errors_approval_pending",
+    "observations": [
+      "Three adult dossiers show older hide worker, forest trapper, and camp provision keeper.",
+      "Each has complete front-three-quarter and back views, portrait, occupation tools, a working pose, and fabric swatches.",
+      "Repaired warm wool and sheepskin clothing reads as practical civilian workwear, without skeletal armor or universal facial scars.",
+      "No named later-book leader or centralized military uniform is depicted.",
+      "Role headings and approval-pending footer are readable."
+    ],
+    "limitations": [
+      "Exact costume construction, palette, and role sampling are art-direction proposals.",
+      "High-resolution concept board, not a production sprite sheet."
+    ]
+  },
+  "technical_inspection": {
+    "report": "../review/civilian-forge-inspection-v01.json",
+    "status": "pass",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "scope": "PNG integrity, single frame, visible pixels, expected width/height, alpha and RGB observations; no artistic approval or animation QA."
+  }
+}

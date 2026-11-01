@@ -1,0 +1,47 @@
+{
+  "id": "stannis-02-details-v01",
+  "characterId": "stannis",
+  "generator": "built-in image_gen",
+  "date": "2026-11-01",
+  "attempt": 4,
+  "previousAttempts": "Three calls returned network sending-request errors.",
+  "prompt": "assets/got-book-one/baratheon-family/prompts/stannis-02-details-v01-effective.txt",
+  "originalPrompt": "assets/got-book-one/baratheon-family/prompts/stannis-02-details-v01.txt",
+  "output": "assets/got-book-one/baratheon-family/sheets/stannis-02-details-v01.png",
+  "sourcePath": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-f5bef1fd-e642-4c9a-b4a0-b1d1a8924c0c.png",
+  "referenceMode": "Unreferenced full-text generation; shortened equivalent prompt after network errors",
+  "referencedImagePaths": [],
+  "sources": [
+    {
+      "url": "https://awoiaf.westeros.org/index.php/Stannis_Baratheon#Appearance_and_Character",
+      "citations": [
+        "ACOK Prologue: stable physical appearance",
+        "AGOT27 Eddard VI and AGOT appendix: role and serious character"
+      ]
+    }
+  ],
+  "canonicalAnchors": [
+    "Tall/broad/sinewy, hollow cheeks, dark blue eyes",
+    "Bald top with black side fringe, close blue-black beard, square jaw"
+  ],
+  "timelineBoundary": "Mentioned in AGOT; stable physical details first described in ACOK Prologue. Retrospective depiction in book-one timeline, excluding later heraldry/costumes/events.",
+  "approvalStatus": "pending",
+  "fileVerification": {
+    "width": 1448,
+    "height": 1086,
+    "bytes": 2615898,
+    "sha256": "d4f2a93057afc644e2dba747c7c694035c1345c4352eb5a16314bcd0ebdad4af"
+  },
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "notes": [
+      "Bald crown, black fringe, close beard, hollow cheeks and dour mature identity match model.",
+      "Six expression portraits use subtle changes appropriate to Stannis, with all three costume studies and three full-body poses present.",
+      "Plain sword and stag heraldry, no fire, heart, crown or later-story motifs.",
+      "Outfits, gear shapes and nautical-chart contents are proposed art direction."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  },
+  "samePromptAlsoSavedAs": "assets/got-book-one/baratheon-family/prompts/stannis-02-details-v01-recovery.txt"
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-31",
+  "scope": "Six Stark children, including Jon Snow, and their six direwolves; A Game of Thrones character approval packs",
+  "status": "Reference and proposed art direction; not approved production assets or gameplay rules",
+  "global_rules": {
+    "ages": "Ages are at the opening of book one; individual outfit variants may be later within that book and must be tagged.",
+    "wolf_stage": "Juvenile direwolves. Same-litter anatomy and relative display scale are artistic proposals, not canonical measurements.",
+    "timeline": "The six packs are character references, not a claim that all depicted variants coexist in one scene.",
+    "handedness": "Arya is verified left-handed. Handedness for the other five children is unspecified in this research.",
+    "costume": "Separate documented garment types from invented tailoring, trim, fastenings, palette values and alternate costumes.",
+    "later_evidence": "Some stable appearance colors are corroborated by later-book citations; these are explicitly tagged and do not authorize later story developments.",
+    "depiction": "Age-appropriate fully clothed children, original book-based faces, no television actor likeness dependence. Wolves are animals, not armored mounts."
+  },
+  "publisher_source": "https://www.penguinrandomhouseretail.com/book/?isbn=9780553573404",
+  "pairs": [
+    {
+      "id": "robb-grey-wind",
+      "child": "Robb Stark",
+      "wolf": "Grey Wind",
+      "opening_age": 14,
+      "suggested_timeline_tag": "BOOK I / WINTERFELL / EARLY JUVENILE WOLF",
+      "child_canon": {
+        "hair": "Thick red-brown/auburn",
+        "eyes": "Blue",
+        "skin": "Fair",
+        "build": "Broad, athletic adolescent; more muscular than Jon",
+        "book_one_clothing_equipment": ["Grey wool with white trim for formal occasions (AGOT 7)", "Ringmail and boiled leather (AGOT 20)", "Longsword and belt dagger"],
+        "behavior": ["Confident and energetic", "Takes responsibility for younger siblings"]
+      },
+      "wolf_identity": {
+        "coat": "Smoke grey",
+        "eyes": "Golden; dark gold in later descriptive evidence",
+        "behavior": ["Fast runner", "Bold and faithful", "Attentive beside Robb"],
+        "evidence_boundary": "Speed and bond supported by AGOT 8. Smoke-grey coat and gold eyes are stable appearance evidence cited by wiki to ACOK 7; lean build and dark-gold qualifier have later citations."
+      },
+      "art_direction": ["Youthful clean-shaven face for opening-era base", "Training, formal and travel variants use original tailoring", "Lean juvenile wolf with forward-running silhouette; no measured canonical size"],
+      "avoid": ["Dark-haired television coloring", "Adult king styling on the opening-era base", "Crown or later royal props without a separate timeline tag"],
+      "sources": ["https://awoiaf.westeros.org/index.php/Robb_Stark", "https://awoiaf.westeros.org/index.php/Grey_Wind", "https://www.penguinrandomhouseretail.com/book/?isbn=9780553573404"]
+    },
+    {
+      "id": "jon-ghost",
+      "child": "Jon Snow",
+      "wolf": "Ghost",
+      "opening_age": 14,
+      "suggested_timeline_tag": "BOOK I / CASTLE BLACK RECRUIT / JUVENILE WOLF",
+      "child_canon": {
+        "hair": "Dark brown",
+        "eyes": "Grey, so dark they can read almost black",
+        "build": "Lean, quick adolescent with long Stark face",
+        "book_one_clothing_equipment": ["Black Night's Watch clothing after joining", "Sword for training", "Longclaw only as a separately tagged later-book-one variant"],
+        "behavior": ["Solemn", "Watchful", "Protective of companions"]
+      },
+      "wolf_identity": {
+        "coat": "White; thick fur and bushy tail",
+        "eyes": "Red",
+        "behavior": ["Silent", "Observant", "Protective"],
+        "evidence_boundary": "White fur/red eyes directly in publisher Bran I excerpt. Silence AGOT 5; bushy tail AGOT 6. Initially smallest, then already growing larger by AGOT 10; do not treat one size ranking as permanent."
+      },
+      "art_direction": ["Youthful clean-shaven face", "Original black wool/leather layering and subtle neutral highlights", "Silent alert and play poses; no howl panel", "Wolf nose color and exact height are not fixed by sources reviewed"],
+      "avoid": ["Adult beard or later face scars", "Glowing fantasy eyes", "Black/grey coat markings", "Treating a personal Stark heraldic badge as canon Night's Watch uniform"],
+      "sources": ["https://awoiaf.westeros.org/index.php/Jon_Snow", "https://awoiaf.westeros.org/index.php/Ghost", "https://awoiaf.westeros.org/index.php/Longclaw", "https://www.penguinrandomhouseretail.com/book/?isbn=9780553573404"]
+    },
+    {
+      "id": "sansa-lady",
+      "child": "Sansa Stark",
+      "wolf": "Lady",
+      "opening_age": 11,
+      "suggested_timeline_tag": "BOOK I / EARLY KINGSROAD / JUVENILE WOLF",
+      "child_canon": {
+        "hair": "Thick, soft auburn",
+        "eyes": "Deep blue",
+        "build": "Young girl; high cheekbones like Catelyn",
+        "book_one_clothing_equipment": ["Fine silk dress planned for the royal wheelhouse visit (AGOT 15)", "Needlework is an appropriate noncombat activity"],
+        "behavior": ["Courteous", "Careful presentation", "Affectionate with Lady"]
+      },
+      "wolf_identity": {
+        "coat": "Grey",
+        "eyes": "Golden yellow",
+        "behavior": ["Gentle manners", "Delicate when taking offered food", "Protective of Sansa"],
+        "evidence_boundary": "Appearance and small size are cited to AGOT 16/44; protective behavior and fondness for ear scratches to AGOT 15."
+      },
+      "art_direction": ["Modest child-sized gown with original blue/cream or grey detailing", "Hair arrangement, embroidery and travel cloak are proposals", "Slightly smaller juvenile wolf with soft posture; exact size remains artistic"],
+      "avoid": ["Adult proportions", "Later elaborate court or queen wardrobe", "Treating blue/cream gown design as a specific quoted outfit", "Armor or combat weapon as default"],
+      "sources": ["https://awoiaf.westeros.org/index.php/Sansa_Stark", "https://awoiaf.westeros.org/index.php/Lady", "https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Chapter_15"]
+    },
+    {
+      "id": "arya-nymeria",
+      "child": "Arya Stark",
+      "wolf": "Nymeria",
+      "opening_age": 9,
+      "suggested_timeline_tag": "BOOK I / EARLY KINGSROAD / JUVENILE WOLF",
+      "child_canon": {
+        "hair": "Brown",
+        "eyes": "Grey",
+        "build": "Skinny, athletic child with long Stark face",
+        "handedness": "Left-handed (AGOT 22)",
+        "book_one_clothing_equipment": ["Needle: small slender steel sword, smooth pommel, soft grey leather scabbard (AGOT 10)", "A practice stick is appropriate to early-book sword play"],
+        "behavior": ["Spirited", "Curious", "Quick and dexterous"]
+      },
+      "wolf_identity": {
+        "coat": "Grey",
+        "eyes": "Dark golden",
+        "behavior": ["Affectionate toward Arya", "Trainable", "Playful and protective"],
+        "evidence_boundary": "Eyes AGOT 10; coat AGOT 15; learning and bond AGOT 7/10/15."
+      },
+      "art_direction": ["Practical fully covered tunic, breeches and boots with original tailoring", "Tousled hair and energetic poses", "Keep sword in anatomical LEFT hand across all poses; do not fix the problem by blindly mirroring a labeled sheet", "Give Nymeria a lively pose to distinguish her from Lady, not invented canonical stripes"],
+      "avoid": ["Adult assassin styling", "Later face-changing motifs", "Right-handed sword poses", "Oversized ornate rapier"],
+      "sources": ["https://awoiaf.westeros.org/index.php/Arya_Stark", "https://awoiaf.westeros.org/index.php/Nymeria_(direwolf)", "https://awoiaf.westeros.org/index.php/Needle"]
+    },
+    {
+      "id": "bran-summer",
+      "child": "Bran Stark",
+      "wolf": "Summer",
+      "opening_age": 7,
+      "suggested_timeline_tag": "BOOK I / WINTERFELL RECOVERY / JUVENILE WOLF",
+      "child_canon": {
+        "hair": "Thick auburn",
+        "eyes": "Deep blue",
+        "build": "Small boy; Tully coloring",
+        "mobility": "Post-fall seated baseline; any standing/climbing variant must be explicitly labeled pre-fall",
+        "book_one_clothing_equipment": ["Dark-grey wool riding surcoat with silver buttons (AGOT 37)", "Fur-lined boots and gloves, fur-trimmed cloak, heavy silver cloak pin (AGOT 37)", "Special riding support belongs to a separate riding variant"],
+        "behavior": ["Curious", "Thoughtful", "Adventurous"]
+      },
+      "wolf_identity": {
+        "coat": "Silver and smoke grey",
+        "eyes": "Golden",
+        "behavior": ["Attentive", "Protective", "Closely bonded to Bran"],
+        "evidence_boundary": "Coat AGOT 24; golden eyes stable appearance cited by wiki to ACOK 28. The name Summer starts after Bran wakes in AGOT 17."
+      },
+      "art_direction": ["Simple original wooden chair/support, not an asserted reconstruction of a named book prop", "Seated front, side, back and three-quarter views", "Curious/smiling/concerned expressions; seated reaching and reading gestures", "Silver muzzle/ruff placement and all dimensions are proposals"],
+      "avoid": ["Dark-haired television coloring", "Standing combat stance on recovery sheets", "Later mystical costume markers", "Confusing a pre-fall climbing drawing with the post-fall baseline"],
+      "sources": ["https://awoiaf.westeros.org/index.php/Bran_Stark", "https://awoiaf.westeros.org/index.php/Summer", "https://www.penguinrandomhouseretail.com/book/?isbn=9780553573404"]
+    },
+    {
+      "id": "rickon-shaggydog",
+      "child": "Rickon Stark",
+      "wolf": "Shaggydog",
+      "opening_age": 3,
+      "suggested_timeline_tag": "BOOK I / WINTERFELL / AGE THREE / JUVENILE WOLF",
+      "child_canon": {
+        "hair": "Auburn",
+        "eyes": "Bright blue",
+        "build": "Very young child; easy Tully smile",
+        "age_boundary": "Three at the beginning; four late in book one. Keep the selected model stage explicit.",
+        "book_one_clothing_equipment": ["No signature early-book outfit established by this review; use a proposed Winterfell tunic and warm layers"],
+        "behavior": ["Playful", "Stubborn", "Temperamental", "Follows older siblings"]
+      },
+      "wolf_identity": {
+        "coat": "All black",
+        "eyes": "Bright green",
+        "behavior": ["Energetic", "Reactive", "Protective; temper mirrors Rickon's agitation"],
+        "evidence_boundary": "Coat/eyes AGOT 24; early temperament AGOT 53/66."
+      },
+      "art_direction": ["Childlike short limbs and rounder facial proportions, not a miniature adolescent", "Original wool tunic, mittens and boots; toy or soft cloth prop is invented", "All-black wolf with charcoal highlights for readability, no white patches", "Neutral, sniffing, playful and guarded poses; no injury required"],
+      "avoid": ["Aged-up television proportions", "Ermine mantle presented as an early AGOT outfit; wiki garment citation is ACOK", "Swordfighter posing as the default", "Blue or yellow wolf eyes"],
+      "sources": ["https://awoiaf.westeros.org/index.php/Rickon_Stark", "https://awoiaf.westeros.org/index.php/Shaggydog"]
+    }
+  ]
+}

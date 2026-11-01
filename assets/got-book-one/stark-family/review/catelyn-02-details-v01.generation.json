@@ -1,0 +1,47 @@
+{
+  "id": "catelyn-02-details-v01",
+  "generator": "built-in image_gen",
+  "useCase": "stylized-concept",
+  "date": "2026-11-01",
+  "prompt": "assets/got-book-one/stark-family/prompts/catelyn-02-details-v01.txt",
+  "output": "assets/got-book-one/stark-family/sheets/catelyn-02-details-v01.png",
+  "sourcePath": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-f570ad3f-6d5e-40d2-a13c-f2ed0d8ccfc4.png",
+  "referencedImagePaths": [],
+  "visualContinuityGuideViewed": "assets/got-book-one/stark-family/sheets/sansa-01-model-v02.png",
+  "referenceMode": "Unreferenced full-text generation. Sansa model visually consulted but not passed into tool.",
+  "approvalStatus": "pending",
+  "visualQA": {
+    "status": "visually inspected; usable approval draft",
+    "checkedDate": "2026-11-01",
+    "notes": [
+      "Fair skin, auburn hair, blue eyes and mature adult face are readable.",
+      "Original visual identity has Tully family coloring with more mature facial structure than the Sansa model.",
+      "No weapons, injury, magic or later-story visual changes visible.",
+      "Parchment pixel-art approval-board style and proposed-design footer present.",
+      "Generated independently from text; small facial and garment-detail variation between boards remains a draft continuity consideration.",
+      "Six labeled portraits with restrained expression variation, three complete outfit studies and three complete full-body gesture studies are present.",
+      "Court, travel and indoor outfits are legible; travel includes fur-collared cloak and boots.",
+      "Letter seal and cloak clasp use decorative Tully fish designs introduced by generation; these are proposed motifs and not exact book-one props.",
+      "Larger and richer red trim on court outfit is an intentional alternate-costume proposal."
+    ],
+    "significantDefects": [],
+    "retakeRequired": false
+  },
+  "canonicalAnchors": [
+    "Book one: Catelyn Stark, born Tully, approximately 33",
+    "Fair skin, thick auburn hair, blue eyes, high cheekbones",
+    "Living adult character, no later-story changes"
+  ],
+  "artDirectionProposals": [
+    "Costume cuts, colors, trims, props, hairstyle construction and scale are design proposals",
+    "Early-book uninjured timeline",
+    "Original book-based face, no actress likeness"
+  ],
+  "fileVerification": {
+    "format": "PNG",
+    "width": 1447,
+    "height": 1087,
+    "bytes": 3029969,
+    "sha256": "ca8f79dbec2661718c0e04d1e67aa02f7ef518b389c61d62e42ac000e68bfa8c"
+  }
+}

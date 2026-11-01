@@ -1,0 +1,341 @@
+{
+  "lannister-family": {
+    "desktop": {
+      "width": 1728,
+      "pageWidth": 1728,
+      "images": [
+        {
+          "src": "sheets/tywin-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/tywin-02-details-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/cersei-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/cersei-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/jaime-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/jaime-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/tyrion-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/tyrion-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/kevan-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/kevan-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/lancel-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/lancel-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/tyrek-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/tyrek-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/joffrey-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/joffrey-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/myrcella-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/myrcella-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/tommen-01-model-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/tommen-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        }
+      ],
+      "count": "10 / 20 sheets available",
+      "disabledLinks": 10,
+      "availableLinks": 10
+    },
+    "mobile": {
+      "url": "file:///Users/parthbhateja/Documents/ChatGPT/fire%20emblem%20vibe%20coded%20game/assets/got-book-one/lannister-family/index.html",
+      "title": "\ud83d\udfe2 Lannister Family \u2014 Character Design Review",
+      "w": 390,
+      "h": 844,
+      "sx": 0,
+      "sy": 0,
+      "pw": 390,
+      "ph": 15606
+    },
+    "mobileOverflow": false
+  },
+  "stark-family": {
+    "desktop": {
+      "width": 1728,
+      "pageWidth": 1728,
+      "images": [
+        {
+          "src": "sheets/robb-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/robb-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/robb-03-grey-wind-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/jon-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/jon-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/jon-03-ghost-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/sansa-01-model-v02.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/sansa-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/sansa-03-lady-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/arya-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/arya-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/arya-03-nymeria-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/bran-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/bran-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/bran-03-summer-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/rickon-01-model-v01.png",
+          "loaded": true,
+          "nativeWidth": 1448,
+          "nativeHeight": 1086,
+          "hidden": false
+        },
+        {
+          "src": "sheets/rickon-02-details-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        },
+        {
+          "src": "sheets/rickon-03-shaggydog-v01.png",
+          "loaded": false,
+          "nativeWidth": 0,
+          "nativeHeight": 0,
+          "hidden": true
+        }
+      ],
+      "count": "6 / 18 sheets available",
+      "disabledLinks": 12,
+      "availableLinks": 6
+    },
+    "mobile": {
+      "url": "file:///Users/parthbhateja/Documents/ChatGPT/fire%20emblem%20vibe%20coded%20game/assets/got-book-one/stark-family/index.html",
+      "title": "\ud83d\udfe2 Stark Family \u2014 Character Design Review",
+      "w": 390,
+      "h": 844,
+      "sx": 0,
+      "sy": 0,
+      "pw": 390,
+      "ph": 11408
+    },
+    "mobileOverflow": false
+  },
+  "collection": {
+    "desktop": {
+      "width": 1728,
+      "pageWidth": 1728,
+      "images": [
+        {
+          "src": "sheets/01-eddard-stark-v01.png",
+          "loaded": true,
+          "nativeWidth": 1536,
+          "nativeHeight": 1024,
+          "hidden": false
+        }
+      ],
+      "count": "16 of 39 family-pack sheets are available, plus the separate Eddard draft.",
+      "disabledLinks": 0,
+      "availableLinks": 0
+    },
+    "mobile": {
+      "url": "file:///Users/parthbhateja/Documents/ChatGPT/fire%20emblem%20vibe%20coded%20game/assets/got-book-one/index.html",
+      "title": "\ud83d\udfe2 Book One \u2014 Character Art Review",
+      "w": 390,
+      "h": 844,
+      "sx": 0,
+      "sy": 0,
+      "pw": 390,
+      "ph": 2120
+    },
+    "mobileOverflow": false
+  }
+}

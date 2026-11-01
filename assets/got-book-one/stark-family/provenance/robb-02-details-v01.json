@@ -1,0 +1,16 @@
+{
+  "name": "robb-02-details-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-d8149d4a-5938-4af5-91c2-0929429a959e.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/robb-02-details-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/robb-02-details-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "continuity": "Generated from saved identity prompt without image references; continuity needs visual review",
+  "prior_attempt": "Referenced built-in batch returned no usable results after approximately20 minutes; rejected reason not captured",
+  "sha256": "e0c08e5881d3d3138471c06e7c7d439b816737b2bc451b03bd45e24e26593aa7",
+  "prompt_sha256": "204450cb9b24ea840ca76101e235da7ade4d974b0fb54f603d41e50055b8fb31",
+  "reference_sha256": {},
+  "image_mutation": "None; byte-for-byte copy from built-in tool output"
+}

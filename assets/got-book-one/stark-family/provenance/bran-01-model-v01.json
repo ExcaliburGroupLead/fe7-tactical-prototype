@@ -1,0 +1,14 @@
+{
+  "name": "bran-01-model-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-2bbf3ab4-7acc-4815-91a8-34bc4587c5ac.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/bran-01-model-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/bran-01-model-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "sha256": "6667b7c2b38d97cca16af73cf6ed2c365ad36d90c8cd234c3e9a5353f298f099",
+  "prompt_sha256": "c251c2c73466fb0d6ed6898e435af27a7b3abaf67f14d5db4a4212d408370940",
+  "reference_sha256": {},
+  "image_mutation": "None; byte-for-byte copy from built-in tool output"
+}

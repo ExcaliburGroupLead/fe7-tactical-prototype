@@ -1,0 +1,26 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-5e6ae034-ad18-4dfc-9c53-2a9a1458e28b.png",
+  "output": "sheets/cersei-02-details-v01.png",
+  "prompt": "prompts/cersei-02-details-v01-effective.txt",
+  "model_inspected": "sheets/cersei-01-model-v01.png",
+  "reference_passed": false,
+  "generator": "built-in image_gen",
+  "approval": "pending",
+  "previous_attempt": {
+    "route": "built-in image_gen with model reference",
+    "outcome": "No image returned; earlier wrapper did not retain rejection reason"
+  },
+  "visual_qa": {
+    "inspected": true,
+    "status": "reviewed_draft_approval_pending",
+    "notes": [
+      "Adult face, abundant golden curls, green eyes and sea-green gown remain consistent with written continuity anchors.",
+      "Six expressions, three modest costume variants, five equipment/material studies and three complete standing/seated poses present.",
+      "Unreferenced recovery generation: facial details and circlet vary modestly from the model; approval should consider page-to-page identity consistency."
+    ],
+    "image_dimensions": [
+      1448,
+      1086
+    ]
+  }
+}

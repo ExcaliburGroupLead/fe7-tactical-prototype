@@ -1,0 +1,94 @@
+{
+  "status": "approval_pending",
+  "new_characters": [
+    {
+      "id": "robert",
+      "name": "ROBERT BARATHEON",
+      "age": "AGE ~35–36",
+      "role": "KING OF THE SEVEN KINGDOMS",
+      "canonicalAnchors": [
+        "Very tall, heavy present-day body, black hair/beard and blue eyes",
+        "Preserve current adult body across outfits"
+      ],
+      "source": "https://awoiaf.westeros.org/index.php/Robert_Baratheon#Appearance_and_Character",
+      "citations": [
+        "AGOT4 Eddard I: height, weight gain, beard, current appearance",
+        "AGOT58 Eddard XV: black hair and blue eyes"
+      ],
+      "timelineBoundary": "Direct AGOT visual evidence. Age approximately35–36 from birth chronology; exact outfit construction is proposed."
+    },
+    {
+      "id": "stannis",
+      "name": "STANNIS BARATHEON",
+      "age": "AGE ~34",
+      "role": "LORD OF DRAGONSTONE",
+      "canonicalAnchors": [
+        "Tall/broad/sinewy, hollow cheeks, dark blue eyes",
+        "Bald top with black side fringe, close blue-black beard, square jaw"
+      ],
+      "source": "https://awoiaf.westeros.org/index.php/Stannis_Baratheon#Appearance_and_Character",
+      "citations": [
+        "ACOK Prologue: stable physical appearance",
+        "AGOT27 Eddard VI and AGOT appendix: role and serious character"
+      ],
+      "timelineBoundary": "Mentioned in AGOT; stable physical details first described in ACOK Prologue. Retrospective depiction in book-one timeline, excluding later heraldry/costumes/events."
+    },
+    {
+      "id": "renly",
+      "name": "RENLY BARATHEON",
+      "age": "AGE ~21",
+      "role": "LORD OF STORM'S END",
+      "canonicalAnchors": [
+        "Clean-shaven, powerful young adult, shoulder-length black hair",
+        "AGOT green eye description; later blue descriptions, reconciled as blue-green proposal"
+      ],
+      "source": "https://awoiaf.westeros.org/index.php/Renly_Baratheon#Appearance_and_Character",
+      "citations": [
+        "AGOT15 Sansa I: powerful build, clean-shaven face, shoulder-length black hair, green eyes",
+        "AGOT20 Eddard IV: green velvet doublet, golden stags, cloth-of-gold half-cape and emerald brooch",
+        "AGOT27 Eddard VI: resemblance to young Robert"
+      ],
+      "timelineBoundary": "Direct AGOT anchors. Blue-green eye color explicitly reconciles AGOT green with later blue wording; author signing report suggests color varies with attire."
+    },
+    {
+      "id": "selyse",
+      "name": "SELYSE BARATHEON",
+      "age": "ADULT",
+      "role": "LADY SELYSE | NEE FLORENT",
+      "canonicalAnchors": [
+        "Very tall/thin, thin face, sharp nose, prominent ears, pale eyes, subtle upper-lip hairs",
+        "No exact age or scalp hair color established"
+      ],
+      "source": "https://awoiaf.westeros.org/index.php/Selyse_Florent#Appearance_and_Character",
+      "citations": [
+        "ACOK Prologue: stable physical description",
+        "AGOT appendix: wife of Stannis, born Florent"
+      ],
+      "timelineBoundary": "Book-one identity, later ACOK stable appearance description. Hair charcoal-brown and pale grey eye hue are explicit art proposals, not verified individual canon."
+    },
+    {
+      "id": "shireen",
+      "name": "SHIREEN BARATHEON",
+      "age": "AGE 9",
+      "role": "HOUSE BARATHEON",
+      "canonicalAnchors": [
+        "Nine in AGOT appendix",
+        "Large ears, projecting square jaw, healed greyscale on anatomical left cheek and neck",
+        "Blue eyes from later description; individual hair color unverified"
+      ],
+      "source": "https://awoiaf.westeros.org/index.php/Shireen_Baratheon#Appearance_and_Character",
+      "citations": [
+        "AGOT appendix House Baratheon: nine-year-old daughter",
+        "ACOK Prologue: stable jaw, ears and healed infancy greyscale",
+        "Shireen wiki combined sentence cites ACOK Prologue and ASOS54 Davos V for blue eyes/jaw/ears; eye-first occurrence not isolated"
+      ],
+      "timelineBoundary": "AGOT age/identity; later prose describes stable appearance acquired in infancy. Dark brown hair and prop choices are art proposals; no later story content."
+    }
+  ],
+  "reused_packs": [
+    "../lannister-family/index.html#cersei",
+    "../lannister-family/index.html#joffrey",
+    "../lannister-family/index.html#myrcella",
+    "../lannister-family/index.html#tommen"
+  ]
+}

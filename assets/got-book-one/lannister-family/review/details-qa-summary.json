@@ -1,0 +1,138 @@
+{
+  "requested_details_pages": 10,
+  "saved_details_pages": 10,
+  "visually_inspected_pages": 10,
+  "generator": "built-in image_gen only",
+  "status": "all drafts awaiting user approval",
+  "reference_input_successes": 6,
+  "unreferenced_generations": 4,
+  "recovery_notes": "Cersei, Jaime and Kevan reference attempts returned no image. The initial wrapper did not retain exact rejection reasons. They were regenerated successfully without image inputs using inspected-model continuity notes. Tommen used unreferenced generation directly.",
+  "quality_notes": [
+    "All core identities and child ages remain legible.",
+    "Some lower gesture panels are cropped rather than full-body; documented in individual generation files.",
+    "Exact facial continuity on unreferenced pages remains for user approval.",
+    "No sprite extraction, animation, gameplay integration or external provider CLI was performed."
+  ],
+  "pages": [
+    {
+      "id": "tywin",
+      "output": "sheets/tywin-02-details-v01.png",
+      "prompt": "prompts/tywin-02-details-v01.txt",
+      "reference_passed": true,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "ded249132e13d7c2b4e9e342c65293617d3e8d91da967652f30dc475ae661e00",
+      "approval": "pending"
+    },
+    {
+      "id": "cersei",
+      "output": "sheets/cersei-02-details-v01.png",
+      "prompt": "prompts/cersei-02-details-v01-effective.txt",
+      "reference_passed": false,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "d38ba8035e2baa77c756691540e790cf8ca949f1d50a7d22d5e524286b833e79",
+      "approval": "pending"
+    },
+    {
+      "id": "jaime",
+      "output": "sheets/jaime-02-details-v01.png",
+      "prompt": "prompts/jaime-02-details-v01-effective.txt",
+      "reference_passed": false,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "d6e33365b1803055936ab23effd555d8820fd72e601dd2fa512c90268275f406",
+      "approval": "pending"
+    },
+    {
+      "id": "tyrion",
+      "output": "sheets/tyrion-02-details-v01.png",
+      "prompt": "prompts/tyrion-02-details-v01.txt",
+      "reference_passed": true,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "fecedd8d1100a6aa65da97f3836b6c2b8496f917ccc9422c31bd577de1481052",
+      "approval": "pending"
+    },
+    {
+      "id": "kevan",
+      "output": "sheets/kevan-02-details-v01.png",
+      "prompt": "prompts/kevan-02-details-v01-effective.txt",
+      "reference_passed": false,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "d9c1c07b208a8e0006abae80e990e18ee70340fb35ae310f8b45783141cc0008",
+      "approval": "pending"
+    },
+    {
+      "id": "lancel",
+      "output": "sheets/lancel-02-details-v01.png",
+      "prompt": "prompts/lancel-02-details-v01.txt",
+      "reference_passed": true,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "e40ec195a20a4345ebde5f0e745f3b8e7bc5d4afdee408ba7d4ff1bfaeca474f",
+      "approval": "pending"
+    },
+    {
+      "id": "tyrek",
+      "output": "sheets/tyrek-02-details-v01.png",
+      "prompt": "prompts/tyrek-02-details-v01.txt",
+      "reference_passed": true,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "e821d2cb21aefd3050c4c80e141eb112adb1826636a06f5f20193a7f9a252d70",
+      "approval": "pending"
+    },
+    {
+      "id": "joffrey",
+      "output": "sheets/joffrey-02-details-v01.png",
+      "prompt": "prompts/joffrey-02-details-v01.txt",
+      "reference_passed": true,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "93b973524abcb03b8156ee764361b4a80c1f250b9d53ba918f3d236c4d1205cf",
+      "approval": "pending"
+    },
+    {
+      "id": "myrcella",
+      "output": "sheets/myrcella-02-details-v01.png",
+      "prompt": "prompts/myrcella-02-details-v01.txt",
+      "reference_passed": true,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "c6da272c3f49c1bbb486154d3eff08dee404ce5aa3ee68efead6c93f3e536580",
+      "approval": "pending"
+    },
+    {
+      "id": "tommen",
+      "output": "sheets/tommen-02-details-v01.png",
+      "prompt": "prompts/tommen-02-details-v01-effective.txt",
+      "reference_passed": false,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "8c0fad16d0dd6ef4e6517a5b09d8ccb6656d694711ad68242fa29116867fbce7",
+      "approval": "pending"
+    }
+  ]
+}

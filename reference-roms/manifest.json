@@ -1,0 +1,32 @@
+{
+  "visibility": "private-repository-only",
+  "addedAtOwnerRequest": "2026-11-01",
+  "files": [
+    {
+      "file": "fe7-us.gba",
+      "sourceFileName": "Fire Emblem (U) [!].gba",
+      "bytes": 16777216,
+      "sha1": "c735fdbb9e8abe19e0c6a44708df19acc962e204",
+      "sha256": "f1200d19771b366b6ead15dec0eee4a7785b538d894c069c36f7592321ee799b",
+      "role": "FE7 US Eliwood Normal runtime reference"
+    },
+    {
+      "file": "fe6-binding-blade-translated.zip",
+      "sourceFileName": "Fire Emblem_ The Binding Blade.zip",
+      "archiveEntry": "Fire Emblem - The Binding Blade (T).gba",
+      "bytes": 5705377,
+      "sha1": "06a6b7aecf8227fd36e804b609100b63451cbe18",
+      "sha256": "1e27bd576d6ac7117f9c6b92a5b7955db78128f311bb6e2a3596fc84e77d4ed4",
+      "role": "Separate owner-supplied FE6 reference, not the FE7 baseline"
+    },
+    {
+      "file": "fe8-sacred-stones-us-australia.zip",
+      "sourceFileName": "Fire Emblem_ The Sacred Stones.zip",
+      "archiveEntry": "Fire Emblem - The Sacred Stones (USA, Australia).gba",
+      "bytes": 9647008,
+      "sha1": "020ced90c4d6b98c979350f991f687055a170ac8",
+      "sha256": "2e87e3990fe9ba6953946d62ab15d2e6c1d303160b91ce3e0e4e251e3df6c7fb",
+      "role": "Separate owner-supplied FE8 reference, not the FE7 baseline"
+    }
+  ]
+}

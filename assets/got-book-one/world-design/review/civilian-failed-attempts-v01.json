@@ -1,0 +1,41 @@
+{
+  "route": "built-in imagegen",
+  "references": [],
+  "attempts": [
+    {
+      "asset": "north-01-civilians-v01",
+      "number": 1,
+      "status": "failed",
+      "error": "image generation failed: network error: error sending request",
+      "artifact": null
+    },
+    {
+      "asset": "vale-01-civilians-v01",
+      "number": 1,
+      "status": "failed",
+      "error": "image generation failed: network error: error sending request",
+      "artifact": null
+    },
+    {
+      "asset": "riverlands-01-civilians-v01",
+      "number": 1,
+      "status": "failed",
+      "error": "image generation failed: network error: error sending request",
+      "artifact": null
+    },
+    {
+      "asset": "free-folk-01-civilians-v01",
+      "number": 1,
+      "status": "failed",
+      "error": "image generation failed: network error: error sending request",
+      "artifact": null
+    },
+    {
+      "asset": "vale-01-civilians-v01",
+      "number": 2,
+      "status": "failed",
+      "error": "image generation failed: network error: error sending request",
+      "artifact": null
+    }
+  ]
+}

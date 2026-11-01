@@ -1,0 +1,16 @@
+{
+  "name": "jon-02-details-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-16dea75e-1c52-4abc-ad02-3512531c06a9.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/jon-02-details-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/jon-02-details-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "continuity": "Generated from saved identity prompt without image references; continuity needs visual review",
+  "prior_attempt": "Referenced built-in batch returned no usable results after approximately20 minutes; rejected reason not captured",
+  "sha256": "7a035f19cb4dfae88d9fbe8f0fec1fb8380455cac2036268623718a8a103cb77",
+  "prompt_sha256": "f178db9e5e404002b9a78f9a5d43cce3987c1fdf0a208f7ea0baab9a8ef3dd27",
+  "reference_sha256": {},
+  "image_mutation": "None; byte-for-byte copy from built-in tool output"
+}

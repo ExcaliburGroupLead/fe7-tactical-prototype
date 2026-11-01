@@ -1,0 +1,22 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-01043820-3594-463b-8ba8-299ef7724a0b.png",
+  "output": "sheets/tommen-02-details-v01.png",
+  "prompt": "prompts/tommen-02-details-v01-effective.txt",
+  "model_inspected": "sheets/tommen-01-model-v01.png",
+  "reference_passed": false,
+  "generator": "built-in image_gen",
+  "approval": "pending",
+  "visual_qa": {
+    "inspected": true,
+    "status": "reviewed_draft_approval_pending",
+    "notes": [
+      "Plump seven-year-old silhouette, round cheeks, golden curls and green eyes preserved from the inspected model through written continuity anchors.",
+      "Six expressions, three costumes, five equipment/material studies and three full-body/seated poses are present.",
+      "Practice sword is visibly wooden with rounded edges. No crown or later companion included."
+    ],
+    "image_dimensions": [
+      1448,
+      1086
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "riverlands-01-civilians-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-a5bf1470-1464-4d8c-b2ca-0c9ebd7d85cb.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/riverlands-01-civilians-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "source_brief": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/references/regions.json",
+  "successful_attempt": 2,
+  "sha256": "a81b2255a79fff40f2146cb8a64128c25df3211c3ceae7b801c5ebfb467c570b",
+  "dimensions": [
+    1448,
+    1086
+  ],
+  "prompt_sha256": "14224db9d4affdfa0c26a816c7d31cea9ab2f3d5f3e799b9feadf4e00ead380f",
+  "source_brief_sha256": "1fcee7281bc3f3eac932741bd8ec3a4dbbcc7670edae6858071cfd7e8fd91421",
+  "image_mutation": "None; byte-for-byte copy from built-in tool output",
+  "visual_review": {
+    "status": "reviewed_for_major_errors_approval_pending",
+    "observations": [
+      "Three adult occupation dossiers show ferry keeper, grain mill worker, and roadside innkeeper.",
+      "Each has full-body front-three-quarter and back views, portrait, three tool studies, a work pose, and fabric swatches.",
+      "Work poses and practical layered garments distinguish the roles; no universal ruling-house badge.",
+      "Role labels and approval-pending footer are readable."
+    ],
+    "limitations": [
+      "Exact costume construction, palette, and role sampling are art-direction proposals.",
+      "High-resolution concept board, not a production sprite sheet."
+    ]
+  },
+  "technical_inspection": {
+    "report": "../review/civilian-forge-inspection-v01.json",
+    "status": "pass",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "scope": "PNG integrity, single frame, visible pixels, expected width/height, alpha and RGB observations; no artistic approval or animation QA."
+  }
+}

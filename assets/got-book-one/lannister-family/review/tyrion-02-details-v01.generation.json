@@ -1,0 +1,22 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-84d6d18b-81fb-482d-97ec-957454110c2c.png",
+  "output": "sheets/tyrion-02-details-v01.png",
+  "prompt": "prompts/tyrion-02-details-v01.txt",
+  "reference": "sheets/tyrion-01-model-v01.png",
+  "generator": "built-in image_gen",
+  "approval": "pending",
+  "visual_qa": {
+    "inspected": true,
+    "status": "reviewed_draft_approval_pending",
+    "notes": [
+      "Adult dwarf body proportions and intact nose preserved across costumes.",
+      "Green eye on viewer-left and black eye on viewer-right remain consistent across expression portraits; this chosen laterality is art direction.",
+      "Three costume options with front/back studies, six expressions and five equipment studies present. Lower standing gesture panels crop near hips.",
+      "Hair reads pale blond with warm gold shading; thin nearly-white canonical hair remains an approval consideration."
+    ],
+    "image_dimensions": [
+      1448,
+      1086
+    ]
+  }
+}

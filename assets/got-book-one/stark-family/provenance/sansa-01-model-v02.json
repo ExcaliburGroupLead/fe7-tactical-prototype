@@ -1,0 +1,18 @@
+{
+  "name": "sansa-01-model-v02",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-349f9965-af72-4f11-8688-e7f216e0dfee.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/sansa-01-model-v02.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/sansa-01-model-v02.txt",
+  "references": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/sansa-01-model-v01.png"
+  ],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "sha256": "e58e497cfb3ec7a601cb448ce1fce47f9af1c533f2baae5435933ec80269b2d1",
+  "prompt_sha256": "7af0180cc729e1322ce9d9824f35698553cddd0e8108dd91472398f41d562fd1",
+  "reference_sha256": {
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/sansa-01-model-v01.png": "4b175a51740108f45a3575d360d9eeb8cb62a473efc55c000599cfb0380e674a"
+  },
+  "image_mutation": "None; byte-for-byte copy from built-in tool output"
+}

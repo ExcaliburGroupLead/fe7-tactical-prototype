@@ -1,0 +1,12 @@
+{
+  "tool": "image_gen.imagegen",
+  "request": {
+    "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/wights-02-details-v01.txt",
+    "transparent_background": false,
+    "referenced_image_paths": []
+  },
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-341030f0-13fb-4e94-baad-cec5145e54be.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/wights-02-details-v01.png",
+  "status": "generated_awaiting_visual_approval",
+  "generated_on": "2026-11-01"
+}

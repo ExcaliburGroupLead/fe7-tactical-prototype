@@ -1,0 +1,121 @@
+{
+  "status": "approval_pending",
+  "scope": "Ned and Catelyn (two pages each), six Stark children including Jon and all six direwolves (three pages per child).",
+  "artDirection": "Book-based pixel-art concept sheets. No game sprites or battle choices approved. Outfit variants, precise palettes and juvenile wolf scale are proposals.",
+  "characters": [
+    {
+      "child": "robb",
+      "name": "ROBB STARK",
+      "age": 14,
+      "wolf": "grey-wind",
+      "wolfName": "GREY WIND",
+      "identity": "Fourteen-year-old adolescent boy, thick red-brown auburn hair, clear blue eyes, fair skin, broad and sturdy for his age, visibly a boy, no beard. Rounded youthful cheeks with developing determined features. Broader than his lean half-brother Jon.",
+      "outfit": "Northern heir's practical blue-grey wool tunic, muted russet leather jerkin, grey fur-edged travelling cloak, dark trousers and scuffed brown boots. Small simple direwolf clasp.",
+      "alternates": "WINTERFELL: blue-grey wool indoor tunic without cloak; TRAVEL: complete grey cloak and leather jerkin; FIELD STUDY: modest fitted leather armor and small mail details over the same wool tunic, no crown.",
+      "props": "Plain single-handed steel sword, simple leather belt and scabbard, grey cloak clasp, sturdy boot, leather glove. Sword is normal medieval steel, no named magical weapon.",
+      "poses": "standing attentive, studying a map, cautious practice-sword guard",
+      "wolfCoat": "smoke-grey coat with somewhat darker dorsal fur, dark golden eyes",
+      "wolfTemper": "lean and quick-footed; attentive cooperative gaze, energetic but still juvenile",
+      "timeline": "Book I youth; proposed field outfit does not imply a selected battle. No king crown."
+    },
+    {
+      "child": "jon",
+      "name": "JON SNOW",
+      "age": 14,
+      "wolf": "ghost",
+      "wolfName": "GHOST",
+      "identity": "Fourteen-year-old adolescent boy, long youthful face, dark brown slightly unruly hair, extremely dark grey eyes, slender lean build, clean-shaven. Must look distinctly younger than Eddard, not an adult television actor.",
+      "outfit": "Night's Watch recruit wearing plain layered faded black wool, black trousers, black boots, a black cloak with restrained charcoal fur collar, plain belt. No noble ornament.",
+      "alternates": "WINTERFELL: plain brown-grey wool tunic with no heraldry; RECRUIT: black layered wool and cloak; TRAINING: same black tunic without cloak with simple padded protection.",
+      "props": "Plain training sword with round pommel, leather gloves, worn boots, simple belt and wool cloak fastening. No Longclaw in this early recruit pack.",
+      "poses": "quiet attentive stance, controlled training guard, kneeling to inspect tracks",
+      "wolfCoat": "PURE WHITE thick fur, pink nose/inner ear details, striking RED eyes, no grey patches and no black nose",
+      "wolfTemper": "quiet and silent, attentive, bushy tail, ears alert; all behavior studies have mouth closed or softly relaxed, NO howling pose",
+      "timeline": "Early Castle Black recruit; no later scars, beard, crown or later armor."
+    },
+    {
+      "child": "sansa",
+      "name": "SANSA STARK",
+      "age": 11,
+      "wolf": "lady",
+      "wolfName": "LADY",
+      "identity": "Eleven-year-old preteen girl, thick long auburn hair, deep blue eyes, fair skin, youthful high cheekbones, gentle hopeful expression. Child proportions, no adult makeup or adult curves.",
+      "outfit": "Modest high-neck long-sleeved pale blue-grey gown, understated silver embroidery and woven girdle, practical soft shoes, simple half-braided auburn hairstyle. Hem covers legs.",
+      "alternates": "WINTERFELL: modest blue wool gown with restrained embroidered trim; JOURNEY: same gown under a warm grey cloak; COURT STUDY: modest dusty blue formal child's gown with restrained silver trim, no crown.",
+      "props": "Embroidery hoop with simple flower, small spool of blue thread, hair ribbon, simple silver dress clasp, soft shoe. No weapon.",
+      "poses": "standing composed, seated sewing, gently offering an open hand toward an off-page companion",
+      "wolfCoat": "soft grey coat, golden-yellow eyes, lighter underside",
+      "wolfTemper": "delicate and gentle, compact graceful juvenile proportions, attentive and protective without aggression",
+      "timeline": "Early Book I before separation from Lady. No later queen costume or crown."
+    },
+    {
+      "child": "arya",
+      "name": "ARYA STARK",
+      "age": 9,
+      "wolf": "nymeria",
+      "wolfName": "NYMERIA",
+      "identity": "Nine-year-old girl, brown hair tied in a loose practical small tail, grey eyes, long narrow Stark face, wiry skinny athletic child build, alert stubborn lively expression. Clearly a young child.",
+      "outfit": "Modest long-sleeved grey-brown tunic, loose brown trousers, simple belt and scuffed boots, muted olive-grey short outer layer. Practical northern child's clothing.",
+      "alternates": "WINTERFELL: plain modest brown-grey wool dress for a child; PRACTICE: simple tunic and trousers with all limbs covered; JOURNEY: same practical outfit plus short grey cloak.",
+      "props": "Two short plain-steel daggers, simple leather sheaths and a small pouch for a thief-style option. Needle remains the alternate slender sword. All action grips use her anatomical LEFT hand. Daggers are a user-requested game adaptation, not a claim about her canonical Book I loadout.",
+      "poses": "left-handed dagger guard, left-handed stealth crouch, left-handed Needle alternate",
+      "wolfCoat": "grey fur and dark golden eyes, slightly darker topcoat and paler underside",
+      "wolfTemper": "alert, affectionate and lively juvenile wolf, protective alert posture, healthy athletic anatomy",
+      "timeline": "Book I child identity. The user requested daggers as an additional thief-style loadout on 2026-11-01; this authorizes art direction, not combat rules or a later assassin costume."
+    },
+    {
+      "child": "bran",
+      "name": "BRAN STARK",
+      "age": 7,
+      "wolf": "summer",
+      "wolfName": "SUMMER",
+      "identity": "Seven-year-old boy, thick auburn hair, deep blue eyes, small natural child proportions, round youthful face, thoughtful curious expression. Post-fall seated design.",
+      "outfit": "Dark grey wool surcoat with silver buttons, muted blue underlayer, soft fur-lined boots, grey fur-trimmed cloak with heavy simple silver pin. Seated in a plain wooden medieval chair with lap blanket.",
+      "alternates": "INDOORS: seated in grey wool tunic with soft lap blanket; COURTYARD: seated with fur-trimmed grey cloak and gloves; TRAVEL STUDY: same seated child with warmer wool blanket and practical outer layer. All three views seated.",
+      "props": "Silver cloak pin, fur-lined glove and boot, wool blanket fold, wooden chair joinery detail. No weapon.",
+      "poses": "seated reading, seated looking upward with curiosity, seated reaching a hand toward an off-page companion",
+      "wolfCoat": "silver-and-smoke-grey fur, golden eyes, soft pale undercoat",
+      "wolfTemper": "watchful and protective, a strong but juvenile same-litter wolf, attentive rather than snarling",
+      "timeline": "After Bran wakes in Book I, when Summer is named. All full body studies seated, never standing or walking. Plain chair is a presentation prop, not a canonical wheelchair; no wheels, crown, magic or raven costume."
+    },
+    {
+      "child": "rickon",
+      "name": "RICKON STARK",
+      "age": 3,
+      "wolf": "shaggydog",
+      "wolfName": "SHAGGYDOG",
+      "identity": "Three-year-old toddler boy with thick auburn hair, bright blue eyes, round cheeks, large head relative to short toddler body, small hands, lively quick expressions. Must look three, far younger/smaller than Bran, never a teen.",
+      "outfit": "Simple modest russet-brown wool tunic, tiny dark trousers, soft rounded leather boots, short warm grey cloak with plain fastening. Practical soft clothes suitable for a toddler.",
+      "alternates": "INDOORS: soft russet wool tunic and trousers; COURTYARD: same outfit under a small warm grey cloak; COLD DAY: thicker brown wool outer layer, mittens and small soft boots. Fully modest toddler clothing.",
+      "props": "Tiny soft boot, wool mitten, simple cloak fastener, tunic fabric, small carved wooden animal toy. Toy is a proposed game-design prop. NO weapon, armor, sharp tools or combat poses.",
+      "poses": "sitting on floor playing with toy, looking up holding cloak edge, small cautious standing pose",
+      "wolfCoat": "ENTIRELY BLACK thick shaggy fur with readable charcoal lighting only, vivid BRIGHT GREEN eyes; no white markings",
+      "wolfTemper": "energetic, restless and fiercely attentive juvenile wolf, shaggy silhouette, play bow and alert stance; not snarling viciously at a child",
+      "timeline": "Rickon at about three near start of Book I (he turns four within book); no older-child proportions. Wolf scale provisional, no monster size."
+    }
+  ],
+  "parents": [
+    {
+      "id": "eddard",
+      "name": "Eddard Stark",
+      "age": "~35",
+      "version": "v02",
+      "anchors": "Long solemn face, grey eyes, brown hair and a trimmed beard with some grey. A mature northern lord, about 35 in Book I. Ice is a broad two-handed Valyrian-steel greatsword.",
+      "proposal": "Slate-blue wool, charcoal travel cloak, restrained fur, weathered leather and a small direwolf clasp. The sword uses a plain metal pommel; the exact hilt is a design choice.",
+      "timeline": "Early Book I, before later injuries. Three outfit studies do not select a playable battle.",
+      "review": "Keep the family resemblance with Arya and Jon. Ice must remain a broad greatsword; its pommel is plain, not a wolf head.",
+      "source": "https://awoiaf.westeros.org/index.php/Eddard_Stark"
+    },
+    {
+      "id": "catelyn",
+      "name": "Catelyn Stark",
+      "age": "~33",
+      "version": "v01",
+      "anchors": "Born Tully; fair skin, thick auburn hair, blue eyes and high cheekbones. A mature adult and mother, approximately 33 in Book I.",
+      "proposal": "Blue-grey gowns with muted red trim, a practical travel cloak, half-up braids, correspondence and small household accessories. The clasp, seal and exact costume construction are proposals.",
+      "timeline": "Early Book I, living and uninjured. No later transformations or costume spoilers.",
+      "review": "Her Tully coloring should connect with Sansa while her face, stature and bearing read as an adult mother.",
+      "source": "https://awoiaf.westeros.org/index.php/Catelyn_Stark"
+    }
+  ]
+}

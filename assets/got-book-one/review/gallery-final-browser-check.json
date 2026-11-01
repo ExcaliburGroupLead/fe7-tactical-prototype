@@ -1,0 +1,38 @@
+{
+  "scope": "39 current family-pack sheets plus separate legacy Eddard draft",
+  "approval": "pending",
+  "current_file_validation": {
+    "report": "gallery-final-file-check.json",
+    "active_images": 39,
+    "active_dimensions": [
+      1448,
+      1086
+    ],
+    "all_local_links_exist": true,
+    "all_internal_anchors_exist": true,
+    "sansa_active_model": "stark-family/sheets/sansa-01-model-v02.png",
+    "legacy_eddard_excluded_from_39": true
+  },
+  "final_browser_pass": {
+    "status": "not_completed_connection_unavailable",
+    "reason": "Existing Chrome websocket became stale. The permitted fresh isolated connection then timed out during CDP handshake; harness indicated Chrome Allow prompt may require user action. No Chrome restart was attempted.",
+    "all39_browser_image_loads_verified": false,
+    "final_screenshots_captured": false
+  },
+  "last_successful_browser_pass": {
+    "report": "gallery-browser-check-in-progress.json",
+    "phase": "Before all image generation completed and before final Joanna scope update",
+    "desktop_width": 1728,
+    "mobile_width": 390,
+    "all_three_pages_had_no_horizontal_overflow": true,
+    "available_images_rendered_and_missing_images_correctly_labeled": true,
+    "screenshots": [
+      "collection-desktop.png",
+      "collection-mobile.png",
+      "stark-family-desktop.png",
+      "stark-family-mobile.png",
+      "lannister-family-desktop.png",
+      "lannister-family-mobile.png"
+    ]
+  }
+}

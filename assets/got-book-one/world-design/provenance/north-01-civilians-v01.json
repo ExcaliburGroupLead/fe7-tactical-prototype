@@ -1,0 +1,42 @@
+{
+  "name": "north-01-civilians-v01",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-08ea14cd-1626-40e2-8ad5-be20d4e621da.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/north-01-civilians-v01.txt",
+  "references": [],
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "status": "approval_pending",
+  "source_brief": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/references/regions.json",
+  "successful_attempt": 2,
+  "sha256": "d91d827a136ed41ee787b0efefff5f2ead098cc1178757a65a1c1b33b284a796",
+  "dimensions": [
+    1448,
+    1086
+  ],
+  "prompt_sha256": "837a82f5ddbe10980e0726fe2a6147e8792ecd622d51d43d3ced1c6900b58044",
+  "source_brief_sha256": "1fcee7281bc3f3eac932741bd8ec3a4dbbcc7670edae6858071cfd7e8fd91421",
+  "image_mutation": "None; byte-for-byte copy from built-in tool output",
+  "visual_review": {
+    "status": "reviewed_for_major_errors_approval_pending",
+    "observations": [
+      "Three adult occupation dossiers show wool worker, fish seller, and upland trader.",
+      "Each includes full-body front-three-quarter and back views, portrait, tools, work pose, and fabric swatches.",
+      "Warm practical layers and differing means are visible; no universal house badge.",
+      "Readable pending footer; decorative header landscape does not obscure the figures."
+    ],
+    "limitations": [
+      "Exact costume construction, palette, and role sampling are art-direction proposals.",
+      "High-resolution concept board, not a production sprite sheet."
+    ]
+  },
+  "technical_inspection": {
+    "report": "../review/civilian-forge-inspection-v01.json",
+    "status": "pass",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "scope": "PNG integrity, single frame, visible pixels, expected width/height, alpha and RGB observations; no artistic approval or animation QA."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "eddard-02-details-v02",
+  "art_source": "host_image",
+  "route": "built-in imagegen",
+  "prompt": "../prompts/eddard-02-details-v02.txt",
+  "references": [],
+  "attempts": [
+    {"number": 1, "status": "failed", "error": "image generation failed: network error: error sending request", "artifact": null},
+    {"number": 2, "status": "failed", "error": "image generation failed: network error: error sending request", "artifact": null},
+    {"number": 3, "status": "failed", "error": "image generation failed: network error: error sending request", "artifact": null}
+  ]
+}
