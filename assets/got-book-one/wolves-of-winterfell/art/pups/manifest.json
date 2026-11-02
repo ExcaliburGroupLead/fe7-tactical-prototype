@@ -1,0 +1,351 @@
+{
+  "schema": "got-chapter-art-manifest.v1",
+  "chapter": "Wolves of Winterfell",
+  "group": "pups",
+  "count": 6,
+  "status": "technical_and_agent_visual_checks_passed_user_review_pending",
+  "format": "PNG RGBA8888, individual native sprites and lossless unrotated atlas copies",
+  "processing_notice": "Generated artwork was reduced with inverse nearest-neighbor sampling. Each native artwork pixel is one exact source RGBA tuple. Reduction discards detail; no redraw, palette conversion, alpha threshold, or cleanup was performed. Partial alpha is preserved. Padding is transparent.",
+  "generator": "built-in image_gen",
+  "source_provenance_directory": "provenance/",
+  "entries": [
+    {
+      "id": "pup_grey_wind",
+      "file": "pup_grey_wind.png",
+      "sha256": "68188f682e4bf3cb960d31b1ff2c720696b3f8ec5a54d2c462c7cad98c24279d",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        26,
+        51,
+        38,
+        60
+      ],
+      "source_master": "masters/newborn-pups-v01.png",
+      "source_master_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+      "source_rect_xyxy": [
+        0,
+        110,
+        535,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          110,
+          535,
+          520
+        ]
+      ],
+      "source_anchor": [
+        269.5,
+        492
+      ],
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "atlas": "newborn-pups-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "newborn-pups-v02-extraction.json",
+      "extraction_report": "newborn-pups-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "pup_lady",
+      "file": "pup_lady.png",
+      "sha256": "07f8d835d6e64439b334788b3c2bab2f167c99b90f2ce40446da5e233fd7f791",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        26,
+        52,
+        38,
+        60
+      ],
+      "source_master": "masters/newborn-pups-v01.png",
+      "source_master_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+      "source_rect_xyxy": [
+        535,
+        110,
+        1035,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          535,
+          110,
+          1035,
+          520
+        ]
+      ],
+      "source_anchor": [
+        786.5,
+        491
+      ],
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "atlas": "newborn-pups-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "newborn-pups-v02-extraction.json",
+      "extraction_report": "newborn-pups-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "pup_nymeria",
+      "file": "pup_nymeria.png",
+      "sha256": "77420c8bb5dc9fa2179a0a6ec6d3804ffc05330fe7de4933a8eae643ddc69fd1",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        26,
+        52,
+        38,
+        60
+      ],
+      "source_master": "masters/newborn-pups-v01.png",
+      "source_master_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+      "source_rect_xyxy": [
+        1035,
+        110,
+        1536,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          1035,
+          110,
+          1536,
+          520
+        ]
+      ],
+      "source_anchor": [
+        1278,
+        491
+      ],
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "atlas": "newborn-pups-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "newborn-pups-v02-extraction.json",
+      "extraction_report": "newborn-pups-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "pup_summer",
+      "file": "pup_summer.png",
+      "sha256": "bdae5fc79613d55ceb6bcf6d588dea364068f7252c29cb743f95bf0ff479bfb3",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        26,
+        51,
+        38,
+        60
+      ],
+      "source_master": "masters/newborn-pups-v01.png",
+      "source_master_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+      "source_rect_xyxy": [
+        0,
+        570,
+        520,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          570,
+          520,
+          1000
+        ]
+      ],
+      "source_anchor": [
+        258.5,
+        946
+      ],
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "atlas": "newborn-pups-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "newborn-pups-v02-extraction.json",
+      "extraction_report": "newborn-pups-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "pup_shaggydog",
+      "file": "pup_shaggydog.png",
+      "sha256": "24c47dde374da00060aab6a9927c46e28dd1220f83c37de90127c08b9d19a64d",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        26,
+        51,
+        38,
+        60
+      ],
+      "source_master": "masters/newborn-pups-v01.png",
+      "source_master_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+      "source_rect_xyxy": [
+        520,
+        570,
+        1035,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          520,
+          570,
+          1035,
+          1000
+        ]
+      ],
+      "source_anchor": [
+        774.5,
+        955
+      ],
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "atlas": "newborn-pups-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "newborn-pups-v02-extraction.json",
+      "extraction_report": "newborn-pups-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "pup_ghost",
+      "file": "pup_ghost.png",
+      "sha256": "f8384cc338d3664b084311a9a4f985a717a042d6825ef8c5d6beac2954f35d3c",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        26,
+        52,
+        38,
+        60
+      ],
+      "source_master": "masters/newborn-pups-v01.png",
+      "source_master_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+      "source_rect_xyxy": [
+        1035,
+        570,
+        1536,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          1035,
+          570,
+          1536,
+          1000
+        ]
+      ],
+      "source_anchor": [
+        1292.5,
+        970
+      ],
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "atlas": "newborn-pups-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "newborn-pups-v02-extraction.json",
+      "extraction_report": "newborn-pups-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    }
+  ],
+  "atlases": [
+    {
+      "image": "newborn-pups-v02-atlas.png",
+      "metadata": "newborn-pups-v02-atlas.json",
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "5fd3a27f830f739b67776546b69045466ca701cdb400822b4cd7d7894f31d242"
+    }
+  ],
+  "clips": {},
+  "verification": "review/independent-verification-v01.json",
+  "forge_verification": "review/forge-still-inspection-v01.json"
+}

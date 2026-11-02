@@ -1,0 +1,599 @@
+{
+  "schema": "sprite-pilot-alpha-comparison.v1",
+  "status": "inspection_complete_visual_choice_pending",
+  "scope": "Read-only pixel inspection plus separate display composites; no source/output sprite pixel cleanup.",
+  "display_comparison": {
+    "path": "stark-native-alpha-comparison-v01-v02.png",
+    "columns": [
+      "v01",
+      "v02"
+    ],
+    "rows": [
+      "opaque RGB(32,32,32) background",
+      "opaque RGB(238,238,238) background"
+    ],
+    "method": "Standard straight-alpha composite after exact 4x pixel repetition."
+  },
+  "masters": [
+    {
+      "version": "v01",
+      "sha256": "6c2d32e59fbcf9632c06ae2ddb32d3b01fc776825de390b0d5157ee39947c7b0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "transparent_pixels": 989195,
+      "partial_alpha_pixels": 583669,
+      "opaque_pixels": 0,
+      "alpha_histogram_top20": [
+        [
+          0,
+          989195
+        ],
+        [
+          253,
+          298743
+        ],
+        [
+          252,
+          138213
+        ],
+        [
+          1,
+          29805
+        ],
+        [
+          251,
+          24856
+        ],
+        [
+          250,
+          12194
+        ],
+        [
+          2,
+          9950
+        ],
+        [
+          249,
+          7682
+        ],
+        [
+          3,
+          5365
+        ],
+        [
+          248,
+          4908
+        ],
+        [
+          4,
+          3446
+        ],
+        [
+          247,
+          3326
+        ],
+        [
+          246,
+          2544
+        ],
+        [
+          5,
+          2516
+        ],
+        [
+          245,
+          1896
+        ],
+        [
+          6,
+          1872
+        ],
+        [
+          244,
+          1650
+        ],
+        [
+          243,
+          1322
+        ],
+        [
+          7,
+          1302
+        ],
+        [
+          242,
+          1064
+        ]
+      ],
+      "transparent_pixels_with_nonzero_hidden_rgb": 906837,
+      "nonzero_alpha_percentiles": [
+        1.0,
+        1.0,
+        251.0,
+        253.0,
+        253.0,
+        253.0,
+        254.0
+      ],
+      "samples": [
+        {
+          "label": "robb_body",
+          "rect_xyxy": [
+            280,
+            190,
+            380,
+            400
+          ],
+          "alpha_median": 253.0,
+          "alpha_p95": 253.0,
+          "alpha_max": 254,
+          "zero_alpha_fraction": 0.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 66.38979875505758
+        },
+        {
+          "label": "robb_upper_background",
+          "rect_xyxy": [
+            480,
+            70,
+            540,
+            130
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.9644444444444444,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.0020428467683369644
+        },
+        {
+          "label": "robb_left_background",
+          "rect_xyxy": [
+            140,
+            60,
+            220,
+            120
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.9991666666666666,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 1.9063180827886712e-05
+        },
+        {
+          "label": "jon_body",
+          "rect_xyxy": [
+            740,
+            180,
+            810,
+            400
+          ],
+          "alpha_median": 253.0,
+          "alpha_p95": 253.0,
+          "alpha_max": 254,
+          "zero_alpha_fraction": 0.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 47.246030557677614
+        },
+        {
+          "label": "jon_left_background",
+          "rect_xyxy": [
+            590,
+            70,
+            650,
+            130
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.9994444444444445,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 1.0167029774872912e-05
+        },
+        {
+          "label": "sansa_body",
+          "rect_xyxy": [
+            1160,
+            200,
+            1220,
+            500
+          ],
+          "alpha_median": 253.0,
+          "alpha_p95": 253.0,
+          "alpha_max": 254,
+          "zero_alpha_fraction": 0.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 133.42066557734205
+        },
+        {
+          "label": "sansa_right_background",
+          "rect_xyxy": [
+            1300,
+            80,
+            1350,
+            200
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 0,
+          "zero_alpha_fraction": 1.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.0
+        },
+        {
+          "label": "between_top_figures",
+          "rect_xyxy": [
+            550,
+            100,
+            580,
+            500
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.9966666666666667,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.00012189542483660132
+        },
+        {
+          "label": "arya_gap_below_hand",
+          "rect_xyxy": [
+            450,
+            860,
+            520,
+            910
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 0,
+          "zero_alpha_fraction": 1.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.0
+        }
+      ]
+    },
+    {
+      "version": "v02",
+      "sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "transparent_pixels": 900638,
+      "partial_alpha_pixels": 672226,
+      "opaque_pixels": 0,
+      "alpha_histogram_top20": [
+        [
+          0,
+          900638
+        ],
+        [
+          253,
+          392859
+        ],
+        [
+          252,
+          127686
+        ],
+        [
+          1,
+          32250
+        ],
+        [
+          251,
+          25792
+        ],
+        [
+          250,
+          12720
+        ],
+        [
+          2,
+          9335
+        ],
+        [
+          249,
+          7673
+        ],
+        [
+          3,
+          5588
+        ],
+        [
+          248,
+          5009
+        ],
+        [
+          4,
+          4010
+        ],
+        [
+          247,
+          3633
+        ],
+        [
+          5,
+          2806
+        ],
+        [
+          246,
+          2771
+        ],
+        [
+          245,
+          2178
+        ],
+        [
+          6,
+          2062
+        ],
+        [
+          244,
+          1717
+        ],
+        [
+          7,
+          1539
+        ],
+        [
+          243,
+          1409
+        ],
+        [
+          242,
+          1120
+        ]
+      ],
+      "transparent_pixels_with_nonzero_hidden_rgb": 873950,
+      "nonzero_alpha_percentiles": [
+        1.0,
+        2.0,
+        252.0,
+        253.0,
+        253.0,
+        253.0,
+        254.0
+      ],
+      "samples": [
+        {
+          "label": "robb_body",
+          "rect_xyxy": [
+            280,
+            190,
+            380,
+            400
+          ],
+          "alpha_median": 253.0,
+          "alpha_p95": 253.0,
+          "alpha_max": 254,
+          "zero_alpha_fraction": 0.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 70.31104438219732
+        },
+        {
+          "label": "robb_upper_background",
+          "rect_xyxy": [
+            480,
+            70,
+            540,
+            130
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.9775,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.0017846768336964415
+        },
+        {
+          "label": "robb_left_background",
+          "rect_xyxy": [
+            140,
+            60,
+            220,
+            120
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.995625,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.000309640522875817
+        },
+        {
+          "label": "jon_body",
+          "rect_xyxy": [
+            740,
+            180,
+            810,
+            400
+          ],
+          "alpha_median": 253.0,
+          "alpha_p95": 253.0,
+          "alpha_max": 253,
+          "zero_alpha_fraction": 0.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 52.79173728885494
+        },
+        {
+          "label": "jon_left_background",
+          "rect_xyxy": [
+            590,
+            70,
+            650,
+            130
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.9994444444444445,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 3.449527959331881e-05
+        },
+        {
+          "label": "sansa_body",
+          "rect_xyxy": [
+            1160,
+            200,
+            1220,
+            500
+          ],
+          "alpha_median": 253.0,
+          "alpha_p95": 253.0,
+          "alpha_max": 254,
+          "zero_alpha_fraction": 0.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 144.44080392156863
+        },
+        {
+          "label": "sansa_right_background",
+          "rect_xyxy": [
+            1300,
+            80,
+            1350,
+            200
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.998,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.00011394335511982569
+        },
+        {
+          "label": "between_top_figures",
+          "rect_xyxy": [
+            550,
+            100,
+            580,
+            500
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 1,
+          "zero_alpha_fraction": 0.9993333333333333,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 6.274509803921569e-05
+        },
+        {
+          "label": "arya_gap_below_hand",
+          "rect_xyxy": [
+            450,
+            860,
+            520,
+            910
+          ],
+          "alpha_median": 0.0,
+          "alpha_p95": 0.0,
+          "alpha_max": 0,
+          "zero_alpha_fraction": 1.0,
+          "mean_rgb_brightness_composited_on_black_0_to_255": 0.0
+        }
+      ]
+    }
+  ],
+  "native_v02_independent_verification": {
+    "status": "pass",
+    "rgba_pixel_tuples_checked": 24576,
+    "checks": [
+      {
+        "id": "robb_stark",
+        "source_sampling_exact": true,
+        "atlas_rgba_roundtrip_exact": true,
+        "native_size": [
+          64,
+          64
+        ],
+        "source_roi_boundary_alpha_max": 1,
+        "native_alpha_bbox_xyxy": [
+          14,
+          10,
+          50,
+          60
+        ]
+      },
+      {
+        "id": "jon_snow",
+        "source_sampling_exact": true,
+        "atlas_rgba_roundtrip_exact": true,
+        "native_size": [
+          64,
+          64
+        ],
+        "source_roi_boundary_alpha_max": 1,
+        "native_alpha_bbox_xyxy": [
+          16,
+          10,
+          48,
+          60
+        ]
+      },
+      {
+        "id": "sansa_stark",
+        "source_sampling_exact": true,
+        "atlas_rgba_roundtrip_exact": true,
+        "native_size": [
+          64,
+          64
+        ],
+        "source_roi_boundary_alpha_max": 1,
+        "native_alpha_bbox_xyxy": [
+          18,
+          12,
+          46,
+          60
+        ]
+      },
+      {
+        "id": "arya_stark",
+        "source_sampling_exact": true,
+        "atlas_rgba_roundtrip_exact": true,
+        "native_size": [
+          64,
+          64
+        ],
+        "source_roi_boundary_alpha_max": 1,
+        "native_alpha_bbox_xyxy": [
+          16,
+          23,
+          50,
+          60
+        ]
+      },
+      {
+        "id": "bran_stark",
+        "source_sampling_exact": true,
+        "atlas_rgba_roundtrip_exact": true,
+        "native_size": [
+          64,
+          64
+        ],
+        "source_roi_boundary_alpha_max": 1,
+        "native_alpha_bbox_xyxy": [
+          16,
+          23,
+          47,
+          60
+        ]
+      },
+      {
+        "id": "rickon_stark",
+        "source_sampling_exact": true,
+        "atlas_rgba_roundtrip_exact": true,
+        "native_size": [
+          64,
+          64
+        ],
+        "source_roi_boundary_alpha_max": 0,
+        "native_alpha_bbox_xyxy": [
+          21,
+          30,
+          43,
+          60
+        ]
+      }
+    ],
+    "source_hash_unchanged": true
+  },
+  "visual_assessment": {
+    "broad_rectangular_halo_in_correct_composites": false,
+    "v02_improvements": [
+      "Simpler shading and stronger outlines read more clearly at 64x64.",
+      "Less noisy fur and more distinct cloak, dress, chair, and dagger silhouettes."
+    ],
+    "remaining_limits": [
+      "This is lossy nearest sampling, not an authored/recovered exact low-resolution pixel grid.",
+      "Mostly alpha252-253 body pixels remain slightly translucent; partial-alpha edges are intentionally preserved.",
+      "Jon is dark on dark terrain; all characters still require native-size and scene-background review.",
+      "Detailed eyes, embroidery and fine equipment cannot be guaranteed to survive the sampling.",
+      "No 94-design batch should be marked visually approved from this technical pilot."
+    ],
+    "recommendation": "Evaluate v02 as the stronger pilot; do not regenerate merely to remove the broad glow shown in raw-RGB previews."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "native-extraction-independent-check.v1",
+  "status": "pass",
+  "inspection_only": true,
+  "input_images_mutated": false,
+  "source_hash_unchanged": true,
+  "preview_is_exact_4x_pixel_repetition": true,
+  "sprites": [
+    {
+      "id": "robb_stark",
+      "dimensions": [
+        64,
+        64
+      ],
+      "all_rgba_bytes_match_source_sampling": true,
+      "all_rgba_bytes_match_atlas_frame": true,
+      "file_hash_matches_provenance": true,
+      "pixels_checked": 4096
+    },
+    {
+      "id": "jon_snow",
+      "dimensions": [
+        64,
+        64
+      ],
+      "all_rgba_bytes_match_source_sampling": true,
+      "all_rgba_bytes_match_atlas_frame": true,
+      "file_hash_matches_provenance": true,
+      "pixels_checked": 4096
+    },
+    {
+      "id": "sansa_stark",
+      "dimensions": [
+        64,
+        64
+      ],
+      "all_rgba_bytes_match_source_sampling": true,
+      "all_rgba_bytes_match_atlas_frame": true,
+      "file_hash_matches_provenance": true,
+      "pixels_checked": 4096
+    },
+    {
+      "id": "arya_stark",
+      "dimensions": [
+        64,
+        64
+      ],
+      "all_rgba_bytes_match_source_sampling": true,
+      "all_rgba_bytes_match_atlas_frame": true,
+      "file_hash_matches_provenance": true,
+      "pixels_checked": 4096
+    },
+    {
+      "id": "bran_stark",
+      "dimensions": [
+        64,
+        64
+      ],
+      "all_rgba_bytes_match_source_sampling": true,
+      "all_rgba_bytes_match_atlas_frame": true,
+      "file_hash_matches_provenance": true,
+      "pixels_checked": 4096
+    },
+    {
+      "id": "rickon_stark",
+      "dimensions": [
+        64,
+        64
+      ],
+      "all_rgba_bytes_match_source_sampling": true,
+      "all_rgba_bytes_match_atlas_frame": true,
+      "file_hash_matches_provenance": true,
+      "pixels_checked": 4096
+    }
+  ],
+  "limitations": [
+    "No artistic approval implied.",
+    "Scale 49/560 is lossy nearest-neighbor sampling.",
+    "Partial alpha and faint source fringe are preserved."
+  ]
+}

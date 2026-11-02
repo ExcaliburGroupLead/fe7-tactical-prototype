@@ -1,0 +1,100 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "lannister-adults-v02",
+  "master": "../masters/lannister-adults-v02.png",
+  "master_sha256": "7f485a58fb7c7dbbc0dda6b68221bb7c9b7b73b13bacddab4fedcba2672bcabf",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 500
+  },
+  "atlas_columns": 2,
+  "excluded_source_designs": [
+    {
+      "id": "tywin_lannister",
+      "reason": "Generatedchin beard is incorrect; isolated corrected master forthcoming."
+    }
+  ],
+  "entries": [
+    {
+      "id": "cersei_lannister",
+      "source_rect": [
+        570,
+        10,
+        960,
+        550
+      ],
+      "source_anchor": [
+        760,
+        542
+      ],
+      "scale": {
+        "numerator": 35,
+        "denominator": 502
+      },
+      "scale_reason": "Simplified adult/dwarf target35px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only."
+    },
+    {
+      "id": "jaime_lannister",
+      "source_rect": [
+        1025,
+        10,
+        1400,
+        550
+      ],
+      "source_anchor": [
+        1240,
+        544
+      ],
+      "scale": {
+        "numerator": 37,
+        "denominator": 513
+      },
+      "scale_reason": "Simplified adult/dwarf target37px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only."
+    },
+    {
+      "id": "tyrion_lannister",
+      "source_rect": [
+        155,
+        610,
+        450,
+        1020
+      ],
+      "source_anchor": [
+        320,
+        994
+      ],
+      "scale": {
+        "numerator": 26,
+        "denominator": 360
+      },
+      "scale_reason": "Simplified adult/dwarf target26px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only."
+    },
+    {
+      "id": "kevan_lannister",
+      "source_rect": [
+        580,
+        550,
+        940,
+        1024
+      ],
+      "source_anchor": [
+        785,
+        1004
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 450
+      },
+      "scale_reason": "Simplified adult/dwarf target36px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only."
+    }
+  ]
+}

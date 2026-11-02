@@ -1,0 +1,12 @@
+{
+  "schema": "chapter-art-visual-review.v1",
+  "status": "agent_visual_review_passed_user_review_pending",
+  "count": 4,
+  "inspection": "Proper straight-alpha checker composites at exact 4\u00d7 nearest-neighbor enlargement, plus selected generated masters.",
+  "findings": [
+    "Bound old Gared kneels in black; covered body is nongraphic.",
+    "Gray adult mother direwolf lies on her side with antler visible at throat; no visible blood at native scale.",
+    "Ironwood execution stump is broad cut wood, 34\u00d716 visible native pixels."
+  ],
+  "approval": "This records agent inspection, not user approval or final in-scene timing acceptance."
+}

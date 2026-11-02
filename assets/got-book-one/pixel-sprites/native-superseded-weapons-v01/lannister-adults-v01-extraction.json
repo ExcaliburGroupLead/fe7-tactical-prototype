@@ -1,0 +1,14 @@
+{
+  "schema":"generated-native-extraction.v1","id":"lannister-adults-v01",
+  "master":"../masters/lannister-adults-v01.png",
+  "master_sha256":"1215e429ec09100eb84b5de0d66ca35d2c703472c231bc50f4f203fe899c15b8",
+  "output_dir":".","canvas":[64,64],"anchor":[32,60],
+  "scale":{"numerator":52,"denominator":564},"atlas_columns":3,
+  "entries":[
+    {"id":"tywin_lannister","source_rect":[140,0,500,600],"source_anchor":[318,580]},
+    {"id":"cersei_lannister","source_rect":[540,0,970,580],"source_anchor":[754,576],"scale":{"numerator":50,"denominator":553},"scale_reason":"Source layout normalization: adult Cersei target body height 50px; measured visible crown-to-hem span 553 source px."},
+    {"id":"jaime_lannister","source_rect":[980,0,1380,600],"source_anchor":[1182,584],"scale":{"numerator":53,"denominator":568},"scale_reason":"Source layout normalization: tall adult Jaime target height 53px; measured head-to-foot span 568 source px."},
+    {"id":"tyrion_lannister","source_rect":[175,650,440,1024],"source_anchor":[308,1017],"scale":{"numerator":34,"denominator":346},"scale_reason":"Preserve Tyrion's adult dwarf proportions: 34px target from 346px source body span, not the 52px adult human height."},
+    {"id":"kevan_lannister","source_rect":[570,580,930,1024],"source_anchor":[751,1020],"scale":{"numerator":52,"denominator":437},"scale_reason":"The generated sheet incorrectly drew adult Kevan much smaller because of row layout; normalize his 437px source body span to 52px without redrawing any feature."}
+  ]
+}

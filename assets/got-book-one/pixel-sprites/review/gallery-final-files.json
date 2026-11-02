@@ -1,0 +1,27 @@
+{
+  "roster_count": 94,
+  "unique_ids": 94,
+  "embedded_roster_matches_file": true,
+  "native_files": 94,
+  "native_all_64x64_RGBA8": true,
+  "unique_source_boards": 77,
+  "static_page_references": 10,
+  "missing_local_references": [],
+  "atlas_frames": 94,
+  "atlas_ids_match_roster": true,
+  "atlas_files_exist": true,
+  "method": "PNG IHDR inspection plus local-path resolution; deeper decoding/source-pixel checks are in forge and independent verification reports.",
+  "status": "pass",
+  "download_pack_links": [
+    {
+      "href": "book-one-pixel-sprites-v01.zip",
+      "exists": true,
+      "bytes": 1317308
+    },
+    {
+      "href": "README.md",
+      "exists": true,
+      "bytes": 3394
+    }
+  ]
+}

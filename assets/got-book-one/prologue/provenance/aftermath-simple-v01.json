@@ -1,0 +1,11 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-251f18f3-a31c-4f4a-ac09-41f84ab5f745.png",
+  "output": "art/aftermath-simple-v01.png",
+  "prompt": "prompts/aftermath-simple-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/prologue/art/patrol-simple-v01.png"
+  ],
+  "transparent_background": true,
+  "date": "2026-11-01"
+}

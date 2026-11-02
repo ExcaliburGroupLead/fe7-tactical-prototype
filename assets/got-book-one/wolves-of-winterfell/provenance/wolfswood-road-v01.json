@@ -1,0 +1,12 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-c266526f-3a6f-445d-9e09-e489f18a356f.png",
+  "output": "assets/got-book-one/wolves-of-winterfell/art/environments/wolfswood-road-v01-master.png",
+  "prompt": "assets/got-book-one/wolves-of-winterfell/prompts/wolfswood-road-v01.txt",
+  "reference_images": [
+    "assets/got-book-one/prologue/art/forest-ground.png"
+  ],
+  "transparent_background": false,
+  "date": "2026-11-01",
+  "adaptation": "New scene environment using approved simplified CraftPix-derived prologue environment as style reference."
+}

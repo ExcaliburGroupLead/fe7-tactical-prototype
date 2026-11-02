@@ -1,0 +1,29 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-ec8391e6-56b8-4b02-8f96-3938896d7f9d.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/cast/masters/chapter-support-v02.png",
+  "refs": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/cast/masters/chapter-support-v01.png"
+  ],
+  "prompt": "../prompts/chapter-support-v02.txt",
+  "transparent_background": true,
+  "status": "selected_master_exported_and_technically_verified",
+  "corrections": [
+    "Theon neutral brown hair",
+    "Grey carried pup eye closed"
+  ],
+  "output_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+  "output_dimensions": [
+    1536,
+    1024
+  ],
+  "output_repository_path": "assets/got-book-one/wolves-of-winterfell/art/cast/masters/chapter-support-v02.png",
+  "prompt_sha256": "aa7c527eb2928f68a8f661fa1df2d92ad556e14c1b8c941375b18d364599e66f",
+  "generation_vs_processing": "Built-in imagegen generated artwork; local deterministic tools only select exact source RGBA tuples, pad and pack.",
+  "references_repository_paths": [
+    "assets/got-book-one/wolves-of-winterfell/art/cast/masters/chapter-support-v01.png"
+  ],
+  "reference_sha256": {
+    "assets/got-book-one/wolves-of-winterfell/art/cast/masters/chapter-support-v01.png": "48dca660afbf28977157ab63a97c16877d0caa5a4fb3287c3be56f7120c2fd01"
+  }
+}

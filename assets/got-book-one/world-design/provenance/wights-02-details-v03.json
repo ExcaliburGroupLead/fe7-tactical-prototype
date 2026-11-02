@@ -1,0 +1,22 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/wights-02-details-v03.txt",
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-8591a1ae-6af1-461c-b345-daa04818a8ea.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/wights-02-details-v03.png",
+  "date": "2026-11-01",
+  "approval": "pending",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/wights-02-details-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/others-01-model-v02.png"
+  ],
+  "user_direction": "TV-inspired White Walker comparison consistent with revised model.",
+  "visual_qa": {
+    "status": "usable approval draft; user approval pending",
+    "notes": [
+      "User-requested TV-inspired Walker face, long white hair, blue eyes, dark armor and ice sword are present.",
+      "Model, detail and comparison identity aligned through reference-image edits.",
+      "TV-inspired source labels are explicit.",
+      "Exact heights, proportions and equipment construction remain proposed art direction."
+    ]
+  }
+}

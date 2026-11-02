@@ -1,0 +1,22 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-cfbf6514-d0f8-45cd-8344-06fd2baab5d5.png",
+  "output_repository_path": "assets/got-book-one/winterfell-secrets/art/props/masters/bran-bed-v01.png",
+  "output_sha256": "b2ab836168a718d08140b0c60d09b9a64d097b98fc3b423edb691d472c012488",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "reference_repository_paths": [
+    "assets/got-book-one/wolves-of-winterfell/art/cast/masters/chapter-support-v02.png"
+  ],
+  "reference_sha256": {
+    "assets/got-book-one/wolves-of-winterfell/art/cast/masters/chapter-support-v02.png": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0"
+  },
+  "prompt": "../prompts/bran-bed-v01.txt",
+  "prompt_sha256": "33dc354ed9d6a43826c96c679afc3c396704f73316f31a7f6c6b7d4f569012a8",
+  "transparent_background": true,
+  "status": "selected_master",
+  "art_direction": "Unconscious child Bran with auburn hair and closed eyes, fully blanketed to shoulders on a cream pillow, no injury detail; isolated wooden bed.",
+  "processing": "Deterministic exact nearest-neighbor RGBA sampling only; no redraw or alpha cleanup."
+}

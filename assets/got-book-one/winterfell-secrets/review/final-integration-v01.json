@@ -1,0 +1,22 @@
+{
+  "schema": "got-final-integration.v1",
+  "date": "2026-11-02",
+  "scope": "Final chapter artwork integration and cross-device asset sync",
+  "visual_checks": [
+    "Final five-pup and carried-pup tableaux inspected in labeled fixture using production renderer",
+    "Final covered-Bran bedside tableau inspected in labeled fixture using production renderer",
+    "Final Chapter I actual-control playthrough through all25 passages and ending, replay and mobile layout"
+  ],
+  "secrets_gameplay_evidence": "browser-qa-v01.json records actual keyboard/touch playthrough before bed-only visual integration",
+  "bed_screenshot": "bedside-final-fixture.jpg",
+  "portability_audit": {
+    "runtime_asset_paths_present": 108,
+    "active_configs_and_masters_checked": 116,
+    "sprite_editions": "94/94 each",
+    "fresh_device_install_tested": false
+  },
+  "limits": [
+    "Chrome reconnect rejected the isolated helper, so final bed integration is fixture-verified rather than another real-input full playthrough",
+    "Physical phone and audio quality not tested"
+  ]
+}

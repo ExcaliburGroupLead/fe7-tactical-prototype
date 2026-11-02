@@ -1,0 +1,131 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "newborn-pups-v02",
+  "master": "masters/newborn-pups-v01.png",
+  "master_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "pup_grey_wind",
+      "source_rect": [
+        0,
+        110,
+        535,
+        520
+      ],
+      "source_anchor": [
+        269.5,
+        492
+      ],
+      "scale": {
+        "numerator": 12,
+        "denominator": 491
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels."
+    },
+    {
+      "id": "pup_lady",
+      "source_rect": [
+        535,
+        110,
+        1035,
+        520
+      ],
+      "source_anchor": [
+        786.5,
+        491
+      ],
+      "scale": {
+        "numerator": 12,
+        "denominator": 491
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels."
+    },
+    {
+      "id": "pup_nymeria",
+      "source_rect": [
+        1035,
+        110,
+        1536,
+        520
+      ],
+      "source_anchor": [
+        1278,
+        491
+      ],
+      "scale": {
+        "numerator": 12,
+        "denominator": 491
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels."
+    },
+    {
+      "id": "pup_summer",
+      "source_rect": [
+        0,
+        570,
+        520,
+        1000
+      ],
+      "source_anchor": [
+        258.5,
+        946
+      ],
+      "scale": {
+        "numerator": 12,
+        "denominator": 491
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels."
+    },
+    {
+      "id": "pup_shaggydog",
+      "source_rect": [
+        520,
+        570,
+        1035,
+        1000
+      ],
+      "source_anchor": [
+        774.5,
+        955
+      ],
+      "scale": {
+        "numerator": 12,
+        "denominator": 491
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels."
+    },
+    {
+      "id": "pup_ghost",
+      "source_rect": [
+        1035,
+        570,
+        1536,
+        1000
+      ],
+      "source_anchor": [
+        1292.5,
+        970
+      ],
+      "scale": {
+        "numerator": 12,
+        "denominator": 491
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels."
+    }
+  ],
+  "selection_revision": "Move lower-row Summer/Shaggydog separator from535 to520, in the actual transparent gap. This avoids selecting part of the neighboring pup; source artwork is unchanged."
+}

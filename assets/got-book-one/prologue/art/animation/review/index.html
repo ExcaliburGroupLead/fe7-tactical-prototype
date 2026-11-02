@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prologue animation review</title>
+<style>body{font:16px system-ui;background:#151c24;color:#e8edf4;margin:24px}h1{font-size:24px}button{font:inherit;padding:9px 16px;margin-right:8px;cursor:pointer}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1200px}article{border:1px solid #617282;border-radius:8px;padding:12px}h2{font-size:16px}img{width:256px;height:256px;max-width:100%;image-rendering:pixelated;background:repeating-conic-gradient(#d8d8d8 0 25%,#f0f0f0 0 50%) 0/64px 64px}small{display:block;color:#bac7d4}footer{margin-top:20px;max-width:900px}a{color:#a4d2ff}</style>
+<h1>The Others Return — generated animation frames</h1>
+<p>Eight compact clips · four frames each · 64×64 RGBA · origin (32, 60)</p>
+<p><button id="play" type="button">Pause</button><button id="step" type="button">Next frame</button><span id="status" role="status"></span></p>
+<main id="clips"></main>
+<footer>Fresh generated poses, sampled at a fixed scale per actor. This review repeats action clips for inspection; the scene controls their actual story timing. All art faces right. Native alpha is composited by the browser; no image pixels are altered.<p><a href="../manifest.json">Animation manifest</a> · <a href="walk-independent-verification.json">Walk pixel verification</a> · <a href="actions-independent-verification.json">Action pixel verification</a></p></footer>
+<script>
+const clips=[['walk_will','Will — walk',7],['walk_gared','Gared — walk',7],['walk_waymar','Waymar — walk',7],['walk_other','Other — walk',7],['action_waymar','Waymar — guard / parry / thrust / recover',6],['action_other','Other — guard / raise / cut / recover',6],['action_will_climb','Will — alternating reach and pull',6],['action_wight','Risen Waymar — reach and grab',6]];
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,time=0,last=performance.now();
+const views=clips.map(([id,name,fps])=>{const card=document.createElement('article'),title=document.createElement('h2'),img=document.createElement('img'),label=document.createElement('small');title.textContent=name;img.alt=name+' animation';img.width=64;img.height=64;img.src='../'+id+'_0.png';card.append(title,img,label);document.querySelector('#clips').append(card);for(let i=0;i<4;i++){const preload=new Image();preload.src='../'+id+'_'+i+'.png';}return{id,img,label,fps,frame:-1};});
+function render(){for(const v of views){const frame=Math.floor(time*v.fps/1000)%4;if(frame!==v.frame){v.img.src='../'+v.id+'_'+frame+'.png';v.label.textContent='Frame '+(frame+1)+' of 4 · '+v.fps+' fps';v.frame=frame;}}document.querySelector('#play').textContent=playing?'Pause':'Play';document.querySelector('#status').textContent=playing?'Playing':'Paused';}
+document.querySelector('#play').onclick=()=>{playing=!playing;render();};document.querySelector('#step').onclick=()=>{playing=false;time+=1000/6;render();};
+function tick(now){if(playing)time+=Math.min(now-last,100);last=now;render();requestAnimationFrame(tick);}render();requestAnimationFrame(tick);
+</script></html>

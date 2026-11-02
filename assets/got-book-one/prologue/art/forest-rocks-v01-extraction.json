@@ -1,0 +1,35 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "forest-rocks-v01",
+  "master": "forest-props-simple-v01.png",
+  "master_sha256": "07e2b0fb71b637db22ac422bd07b16ca54331a3a83573f286c50ed60cef40840",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    48
+  ],
+  "anchor": [
+    32,
+    44
+  ],
+  "scale": {
+    "numerator": 28,
+    "denominator": 201
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "rocks",
+      "source_rect": [
+        315,
+        750,
+        650,
+        1005
+      ],
+      "source_anchor": [
+        478,
+        980
+      ]
+    }
+  ]
+}

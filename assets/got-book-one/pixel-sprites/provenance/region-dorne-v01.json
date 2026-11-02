@@ -1,0 +1,50 @@
+{
+  "id": "region-dorne-v01",
+  "region": "dorne",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-dorne-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-1166ebfb-74a6-453b-a22c-07024f314b12.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-dorne-v01.png",
+  "ordered_ids": [
+    "dorne_civilian_river_produce_seller",
+    "dorne_civilian_desert_caravan_handler",
+    "dorne_civilian_mountain_town_craft_merchant",
+    "dorne_soldier_spear_and_round_shield_retainer",
+    "dorne_soldier_desert_bow_scout",
+    "dorne_soldier_mountain_pass_man_at_arms"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2272748,
+    "sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained, including variation in skin tones and blue, ochre, cream, and rust attire from source boards.",
+      "Civilian baskets, waterskin, pottery and military round shield remain identifiable.",
+      "No cropped figures or equipment."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "1a3a1d56b7807c9986444ce9a53724089cc90ffc1a6ed4754079ce2016518059"
+}

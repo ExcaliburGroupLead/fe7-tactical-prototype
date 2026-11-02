@@ -1,0 +1,14 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-8f07abbb-ab5f-441e-8c5e-9a3deea77c5c.png",
+  "output": "art/haunted-forest-ground-v01.png",
+  "prompt": "prompts/haunted-forest-ground-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/.local-reference/craftpix/winter-nature/3/10.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/.local-reference/craftpix/winter-nature/2/5.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png"
+  ],
+  "transparent_background": false,
+  "date": "2026-11-01",
+  "craftpix_source": "references/craftpix-source.json"
+}

@@ -1,0 +1,499 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-riverlands-v01.png",
+    "sha256": "b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 900301,
+      "partial_alpha_pixels": 672563,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 320509
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-riverlands-v01-extraction.json",
+    "config_sha256": "8261632ff14a84252cb71964b44efc17e306b74c79c4789b1d8d8430e4931b64",
+    "scale": {
+      "numerator": 52,
+      "denominator": 469,
+      "value": 0.11087420042643924
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-riverlands-v01-atlas.png",
+    "sha256": "4711fdb403cd5790f335ae8a817f2da6403cde25940006dff977ec4cc8b4a957",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-riverlands-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "riverlands_civilian_ferry_keeper",
+      "file": "riverlands_civilian_ferry_keeper.png",
+      "sha256": "fb0417770e95eed11a869bb0a3eed8499638aadcb9ed51d404c24d01a57ec734",
+      "decoded_rgba_sha256": "2d84ee6e9461ce6fb125dd70181f5a66d3fe5aabe915e858e82c24252fd5e61d",
+      "source_rect_xyxy": [
+        105,
+        0,
+        435,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        113,
+        12,
+        434,
+        515
+      ],
+      "source_anchor": [
+        269,
+        513
+      ],
+      "source_regions_xyxy": [
+        [
+          105,
+          0,
+          435,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 82,
+      "source_visible_pixels": 111108,
+      "sampled_visible_source_pixels": 1367,
+      "source_visible_pixels_not_sampled": 109741,
+      "native_alpha_bbox_xyxy": [
+        15,
+        4,
+        48,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1367,
+      "alpha": {
+        "transparent_pixels": 2729,
+        "partial_alpha_pixels": 1367,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1300
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "riverlands_civilian_grain_mill_worker",
+      "file": "riverlands_civilian_grain_mill_worker.png",
+      "sha256": "a346e636fac738386352e894e5f82f8f5a18a90c4edbe530e7209fa29b2688c8",
+      "decoded_rgba_sha256": "64b2473bcff16043103b7b98c7bfd0a95808099f36c4499b87add83775bce2b9",
+      "source_rect_xyxy": [
+        585,
+        25,
+        975,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        585,
+        40,
+        974,
+        515
+      ],
+      "source_anchor": [
+        774,
+        513
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          25,
+          975,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 124,
+      "source_visible_pixels": 109478,
+      "sampled_visible_source_pixels": 1348,
+      "source_visible_pixels_not_sampled": 108130,
+      "native_alpha_bbox_xyxy": [
+        12,
+        8,
+        53,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1348,
+      "alpha": {
+        "transparent_pixels": 2748,
+        "partial_alpha_pixels": 1348,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1316
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "riverlands_civilian_roadside_innkeeper",
+      "file": "riverlands_civilian_roadside_innkeeper.png",
+      "sha256": "97e92eeeaef844a95dcc5a18970b67301d203668298cf46f7b612fec2552753b",
+      "decoded_rgba_sha256": "64d0c3aebdc8504598fdef0a0586135d103bec9e69a00b4f676d6ea59e096949",
+      "source_rect_xyxy": [
+        1075,
+        25,
+        1415,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        1083,
+        33,
+        1408,
+        515
+      ],
+      "source_anchor": [
+        1250,
+        513
+      ],
+      "source_regions_xyxy": [
+        [
+          1075,
+          25,
+          1415,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 105,
+      "source_visible_pixels": 111593,
+      "sampled_visible_source_pixels": 1375,
+      "source_visible_pixels_not_sampled": 110218,
+      "native_alpha_bbox_xyxy": [
+        14,
+        7,
+        50,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1375,
+      "alpha": {
+        "transparent_pixels": 2721,
+        "partial_alpha_pixels": 1375,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1319
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "riverlands_soldier_river_ford_spear_levy",
+      "file": "riverlands_soldier_river_ford_spear_levy.png",
+      "sha256": "a2003e3732a5e68da419cb9eb766baaaffcf2ef10b20234cac1843498404e9bf",
+      "decoded_rgba_sha256": "cb2f0fb0d5fe370ee4ad4cbc35ed92a1b3fa827147f18db6bc337ec11acb4296",
+      "source_rect_xyxy": [
+        105,
+        515,
+        470,
+        1018
+      ],
+      "source_alpha_bbox_xyxy": [
+        111,
+        515,
+        470,
+        1011
+      ],
+      "source_anchor": [
+        276,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          105,
+          515,
+          470,
+          1018
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 24,
+      "source_visible_pixels": 113766,
+      "sampled_visible_source_pixels": 1396,
+      "source_visible_pixels_not_sampled": 112370,
+      "native_alpha_bbox_xyxy": [
+        14,
+        6,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1396,
+      "alpha": {
+        "transparent_pixels": 2700,
+        "partial_alpha_pixels": 1396,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1325
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "riverlands_soldier_river_lord_man_at_arms",
+      "file": "riverlands_soldier_river_lord_man_at_arms.png",
+      "sha256": "81f26bb201145d9c5eda2445a60cd3c304c01c6abd8ea4cb63dfdf58f6f5d686",
+      "decoded_rgba_sha256": "4836d9605a7a98820a56735f7a6398a3d956b2cd17d85f51aefa46400e4b3f2d",
+      "source_rect_xyxy": [
+        585,
+        515,
+        965,
+        1018
+      ],
+      "source_alpha_bbox_xyxy": [
+        585,
+        515,
+        962,
+        1010
+      ],
+      "source_anchor": [
+        770,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          515,
+          965,
+          1018
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 28,
+      "source_visible_pixels": 114003,
+      "sampled_visible_source_pixels": 1413,
+      "source_visible_pixels_not_sampled": 112590,
+      "native_alpha_bbox_xyxy": [
+        11,
+        8,
+        52,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1413,
+      "alpha": {
+        "transparent_pixels": 2683,
+        "partial_alpha_pixels": 1413,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1355
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "riverlands_soldier_woodland_scout_archer",
+      "file": "riverlands_soldier_woodland_scout_archer.png",
+      "sha256": "3b571cdcc1670d25a05537d09c4ca578b36cee7eac33ca80d1351ade31d94064",
+      "decoded_rgba_sha256": "eaeda7dc1c069e80e5345100ab4b0c9c4723fb1ad912553b11b84fed6045675a",
+      "source_rect_xyxy": [
+        1060,
+        530,
+        1430,
+        1018
+      ],
+      "source_alpha_bbox_xyxy": [
+        1063,
+        544,
+        1412,
+        1008
+      ],
+      "source_anchor": [
+        1245,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          1060,
+          530,
+          1430,
+          1018
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 109977,
+      "sampled_visible_source_pixels": 1349,
+      "source_visible_pixels_not_sampled": 108628,
+      "native_alpha_bbox_xyxy": [
+        13,
+        9,
+        51,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1349,
+      "alpha": {
+        "transparent_pixels": 2747,
+        "partial_alpha_pixels": 1349,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1270
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

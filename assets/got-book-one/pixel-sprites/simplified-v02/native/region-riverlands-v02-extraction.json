@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-riverlands-v02",
+  "master": "../masters/region-riverlands-v02.png",
+  "master_sha256": "2f175dacecc6537a392d57ddcf23e23aec70627ece6feca6a08d5a3f47d32139",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 445
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "riverlands_civilian_ferry_keeper",
+      "source_rect": [
+        150,
+        25,
+        495,
+        540
+      ],
+      "source_regions": [
+        [
+          150,
+          25,
+          495,
+          528
+        ],
+        [
+          225,
+          528,
+          495,
+          540
+        ]
+      ],
+      "source_anchor": [
+        338,
+        536
+      ],
+      "region_reason": "Exclude lower spear tip alongside upper ferry keeper’s shoes while preserving whole upper staff."
+    },
+    {
+      "id": "riverlands_civilian_grain_mill_worker",
+      "source_rect": [
+        585,
+        70,
+        1005,
+        540
+      ],
+      "source_anchor": [
+        774,
+        529
+      ]
+    },
+    {
+      "id": "riverlands_civilian_roadside_innkeeper",
+      "source_rect": [
+        1065,
+        70,
+        1405,
+        540
+      ],
+      "source_anchor": [
+        1230,
+        532
+      ]
+    },
+    {
+      "id": "riverlands_soldier_river_ford_spear_levy",
+      "source_rect": [
+        150,
+        528,
+        525,
+        1015
+      ],
+      "source_regions": [
+        [
+          175,
+          528,
+          225,
+          550
+        ],
+        [
+          150,
+          550,
+          525,
+          1015
+        ]
+      ],
+      "source_anchor": [
+        337,
+        992
+      ],
+      "region_reason": "Preserve complete lower spear in a separate upper strip beside the upper civilian’s shoes."
+    },
+    {
+      "id": "riverlands_soldier_river_lord_man_at_arms",
+      "source_rect": [
+        575,
+        545,
+        985,
+        1015
+      ],
+      "source_anchor": [
+        772,
+        993
+      ]
+    },
+    {
+      "id": "riverlands_soldier_woodland_scout_archer",
+      "source_rect": [
+        1045,
+        545,
+        1430,
+        1015
+      ],
+      "source_anchor": [
+        1230,
+        992
+      ]
+    }
+  ]
+}

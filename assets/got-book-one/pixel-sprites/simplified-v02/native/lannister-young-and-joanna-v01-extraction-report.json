@@ -1,0 +1,493 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/lannister-young-and-joanna-v01.png",
+    "sha256": "109e9d731b8ba338fcc6787eea0845719e57efe16e82fa0a4332c422e3d9f4db",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 1051517,
+      "partial_alpha_pixels": 521347,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 165271
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "lannister-young-and-joanna-v01-extraction.json",
+    "config_sha256": "ada98682c78298213b8f3d0853c89cd24d7c22f8249279b0fa64f029adaaf396",
+    "scale": {
+      "numerator": 36,
+      "denominator": 500,
+      "value": 0.072
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "lannister-young-and-joanna-v01-atlas.png",
+    "sha256": "441d7954f1eecc83936a06bf05b8ba15b6fb5616bdce453e6fee59d18426d8c0",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "lannister-young-and-joanna-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "lancel_lannister",
+      "file": "lancel_lannister.png",
+      "sha256": "69ca49218ab56149cae18682e7abb2736804d0d44f5af26cbd781cb29a60764e",
+      "decoded_rgba_sha256": "d365422572ebcdaf003f83b5ad50e3f13948b38a61dd315ad7fb9e30cc8ed583",
+      "source_rect_xyxy": [
+        220,
+        25,
+        555,
+        525
+      ],
+      "source_alpha_bbox_xyxy": [
+        231,
+        37,
+        554,
+        522
+      ],
+      "source_anchor": [
+        405,
+        516
+      ],
+      "source_regions_xyxy": [
+        [
+          220,
+          25,
+          555,
+          525
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 469,
+        "value": 0.07249466950959488
+      },
+      "scale_reason": "Simplified target34px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 98381,
+      "sampled_visible_source_pixels": 510,
+      "source_visible_pixels_not_sampled": 97871,
+      "native_alpha_bbox_xyxy": [
+        20,
+        26,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 510,
+      "alpha": {
+        "transparent_pixels": 3586,
+        "partial_alpha_pixels": 510,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 465
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "tyrek_lannister",
+      "file": "tyrek_lannister.png",
+      "sha256": "bfe501023c379902e41d02125b2e2d517d4b53a73932a915a1af7ad559c2c5de",
+      "decoded_rgba_sha256": "3d41c69d237243c34c36601d9134d3304044db2996156ec3ac8d570cc8f961cf",
+      "source_rect_xyxy": [
+        610,
+        55,
+        915,
+        525
+      ],
+      "source_alpha_bbox_xyxy": [
+        620,
+        71,
+        906,
+        522
+      ],
+      "source_anchor": [
+        775,
+        516
+      ],
+      "source_regions_xyxy": [
+        [
+          610,
+          55,
+          915,
+          525
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 32,
+        "denominator": 437,
+        "value": 0.07322654462242563
+      },
+      "scale_reason": "Simplified target32px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 86444,
+      "sampled_visible_source_pixels": 460,
+      "source_visible_pixels_not_sampled": 85984,
+      "native_alpha_bbox_xyxy": [
+        21,
+        28,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 460,
+      "alpha": {
+        "transparent_pixels": 3636,
+        "partial_alpha_pixels": 460,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 432
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "joffrey_baratheon",
+      "file": "joffrey_baratheon.png",
+      "sha256": "700ebf69cb27d45baa1cbbbd35c5192cf885e7f6ec0c67db78ead6be1a7ba48f",
+      "decoded_rgba_sha256": "ccd7cac9e0c0723359a30023732080b1e45820e26e0e0d105a964cce667578ee",
+      "source_rect_xyxy": [
+        1000,
+        35,
+        1330,
+        525
+      ],
+      "source_alpha_bbox_xyxy": [
+        1005,
+        49,
+        1314,
+        525
+      ],
+      "source_anchor": [
+        1180,
+        516
+      ],
+      "source_regions_xyxy": [
+        [
+          1000,
+          35,
+          1330,
+          525
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 32,
+        "denominator": 457,
+        "value": 0.0700218818380744
+      },
+      "scale_reason": "Simplified target32px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 61,
+      "source_visible_pixels": 92809,
+      "sampled_visible_source_pixels": 459,
+      "source_visible_pixels_not_sampled": 92350,
+      "native_alpha_bbox_xyxy": [
+        20,
+        28,
+        41,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 459,
+      "alpha": {
+        "transparent_pixels": 3637,
+        "partial_alpha_pixels": 459,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 431
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "myrcella_baratheon",
+      "file": "myrcella_baratheon.png",
+      "sha256": "e42f82767d81dc1534817edd4055dc44b7d1e5d8ef86cfc016831b4b03623b60",
+      "decoded_rgba_sha256": "52fed2c74cf32e260a2f02032e60ed39c7455364d01ef8b92b4f5a28c2e87e55",
+      "source_rect_xyxy": [
+        250,
+        590,
+        525,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        262,
+        598,
+        510,
+        1004
+      ],
+      "source_anchor": [
+        385,
+        994
+      ],
+      "source_regions_xyxy": [
+        [
+          250,
+          590,
+          525,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 391,
+        "value": 0.07161125319693094
+      },
+      "scale_reason": "Simplified target28px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 75679,
+      "sampled_visible_source_pixels": 393,
+      "source_visible_pixels_not_sampled": 75286,
+      "native_alpha_bbox_xyxy": [
+        23,
+        32,
+        41,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 393,
+      "alpha": {
+        "transparent_pixels": 3703,
+        "partial_alpha_pixels": 393,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 361
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "tommen_baratheon",
+      "file": "tommen_baratheon.png",
+      "sha256": "5fe54b120476acb63f52b9c21c31dec4189a14ae6f3640e3dac1bea75d4c3efc",
+      "decoded_rgba_sha256": "b8069efa9a0f1bbdbae51a7a201af71cf4b5553fbbdaa1fe1596f3933dea4a6f",
+      "source_rect_xyxy": [
+        640,
+        605,
+        900,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        657,
+        611,
+        881,
+        995
+      ],
+      "source_anchor": [
+        765,
+        993
+      ],
+      "source_regions_xyxy": [
+        [
+          640,
+          605,
+          900,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 26,
+        "denominator": 373,
+        "value": 0.06970509383378017
+      },
+      "scale_reason": "Simplified target26px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 63241,
+      "sampled_visible_source_pixels": 311,
+      "source_visible_pixels_not_sampled": 62930,
+      "native_alpha_bbox_xyxy": [
+        24,
+        34,
+        40,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 311,
+      "alpha": {
+        "transparent_pixels": 3785,
+        "partial_alpha_pixels": 311,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 301
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "joanna_lannister",
+      "file": "joanna_lannister.png",
+      "sha256": "aaf222fec1ef84bc44dba86d803167e73a4473e59a772c6bd91295a5388efb09",
+      "decoded_rgba_sha256": "d0af1c3c8a00d532b7ef5fc69e20a0591e5714eaf3a2583ffa927a92fbe519a7",
+      "source_rect_xyxy": [
+        970,
+        525,
+        1360,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        971,
+        525,
+        1352,
+        1008
+      ],
+      "source_anchor": [
+        1165,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          970,
+          525,
+          1360,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 35,
+        "denominator": 470,
+        "value": 0.07446808510638298
+      },
+      "scale_reason": "Simplified target35px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 62,
+      "source_visible_pixels": 103951,
+      "sampled_visible_source_pixels": 556,
+      "source_visible_pixels_not_sampled": 103395,
+      "native_alpha_bbox_xyxy": [
+        19,
+        25,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 556,
+      "alpha": {
+        "transparent_pixels": 3540,
+        "partial_alpha_pixels": 556,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 497
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "exact-nearest-background-conversion.v1",
+  "source": "tower-exterior-v01-master.png",
+  "source_sha256": "198d351e486d0d816e76b69ea858fc3d1c60f155034490a559624d562ffaee18",
+  "source_size": [
+    1024,
+    1536
+  ],
+  "output": "tower-exterior.png",
+  "output_sha256": "404e9314c5c74a33c9d6460cce6dc9561cdbf933e62b7914511186c8d2971251",
+  "output_size": [
+    768,
+    1152
+  ],
+  "sampling": "floor((output pixel center) * source dimensions / output dimensions); copy exact source RGBA.",
+  "lossy": true,
+  "png_roundtrip": true
+}

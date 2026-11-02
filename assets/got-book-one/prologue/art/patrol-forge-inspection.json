@@ -1,0 +1,537 @@
+{
+  "schema": "character-art.still-inspection.v1",
+  "status": "pass",
+  "tool": {
+    "name": "inspect_stills",
+    "version": "1.0.0",
+    "forge_commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "forge_version": "0.4.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
+  "not_proven": [
+    "Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
+    "Technical checks do not establish runtime readiness or approval as animation masters.",
+    "No animation, grid-cell, motion or game-size readability checks were run."
+  ],
+  "files": [
+    {
+      "input": {
+        "path": "waymar_royce.png",
+        "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+        "bytes": 3480
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 673,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3423,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+        "bytes": 3480,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3423,
+        "partial_pixels": 673,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          19,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 450,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#2C2832",
+            "pixels": 20
+          },
+          {
+            "hex": "#2B2731",
+            "pixels": 14
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 10
+          },
+          {
+            "hex": "#2D2933",
+            "pixels": 10
+          },
+          {
+            "hex": "#040008",
+            "pixels": 8
+          },
+          {
+            "hex": "#000000",
+            "pixels": 7
+          },
+          {
+            "hex": "#040007",
+            "pixels": 7
+          },
+          {
+            "hex": "#030006",
+            "pixels": 6
+          },
+          {
+            "hex": "#040107",
+            "pixels": 6
+          },
+          {
+            "hex": "#2A2630",
+            "pixels": 6
+          },
+          {
+            "hex": "#2C2831",
+            "pixels": 6
+          },
+          {
+            "hex": "#030007",
+            "pixels": 5
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "will_ranger.png",
+        "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+        "bytes": 3510
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 665,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3431,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+        "bytes": 3510,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3431,
+        "partial_pixels": 665,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          19,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 509,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#030007",
+            "pixels": 12
+          },
+          {
+            "hex": "#040008",
+            "pixels": 9
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 9
+          },
+          {
+            "hex": "#040107",
+            "pixels": 8
+          },
+          {
+            "hex": "#050108",
+            "pixels": 8
+          },
+          {
+            "hex": "#020004",
+            "pixels": 7
+          },
+          {
+            "hex": "#010003",
+            "pixels": 5
+          },
+          {
+            "hex": "#050109",
+            "pixels": 5
+          },
+          {
+            "hex": "#07010D",
+            "pixels": 5
+          },
+          {
+            "hex": "#38323B",
+            "pixels": 5
+          },
+          {
+            "hex": "#000000",
+            "pixels": 4
+          },
+          {
+            "hex": "#000001",
+            "pixels": 4
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "gared.png",
+        "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+        "bytes": 3756
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 758,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3338,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+        "bytes": 3756,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3338,
+        "partial_pixels": 758,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          17,
+          24,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 455,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#322C32",
+            "pixels": 20
+          },
+          {
+            "hex": "#312B32",
+            "pixels": 16
+          },
+          {
+            "hex": "#030007",
+            "pixels": 13
+          },
+          {
+            "hex": "#040008",
+            "pixels": 11
+          },
+          {
+            "hex": "#050109",
+            "pixels": 10
+          },
+          {
+            "hex": "#030006",
+            "pixels": 9
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 9
+          },
+          {
+            "hex": "#332D33",
+            "pixels": 9
+          },
+          {
+            "hex": "#2F2930",
+            "pixels": 8
+          },
+          {
+            "hex": "#302A31",
+            "pixels": 8
+          },
+          {
+            "hex": "#322B31",
+            "pixels": 8
+          },
+          {
+            "hex": "#322B32",
+            "pixels": 8
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "waymar_wight.png",
+        "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+        "bytes": 3701
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 702,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3394,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+        "bytes": 3701,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3394,
+        "partial_pixels": 702,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          24,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 447,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#050109",
+            "pixels": 17
+          },
+          {
+            "hex": "#040007",
+            "pixels": 11
+          },
+          {
+            "hex": "#040108",
+            "pixels": 8
+          },
+          {
+            "hex": "#15121A",
+            "pixels": 8
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 7
+          },
+          {
+            "hex": "#17131C",
+            "pixels": 7
+          },
+          {
+            "hex": "#2A262F",
+            "pixels": 7
+          },
+          {
+            "hex": "#2B2731",
+            "pixels": 7
+          },
+          {
+            "hex": "#030006",
+            "pixels": 6
+          },
+          {
+            "hex": "#030007",
+            "pixels": 6
+          },
+          {
+            "hex": "#050009",
+            "pixels": 6
+          },
+          {
+            "hex": "#050108",
+            "pixels": 6
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    }
+  ]
+}

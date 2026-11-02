@@ -1,0 +1,12 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-924d77dc-d765-4272-b476-5918524948a5.png",
+  "output": "assets/got-book-one/winterfell-secrets/art/solar-v01-master.png",
+  "prompt": "assets/got-book-one/winterfell-secrets/prompts/solar-v01.txt",
+  "reference_images": [
+    "assets/got-book-one/prologue/art/forest-ground.png"
+  ],
+  "transparent_background": false,
+  "date": "2026-11-01",
+  "adaptation": "New scene environment using approved simplified CraftPix-derived prologue environment as style reference."
+}

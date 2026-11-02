@@ -1,0 +1,33 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-98f85e1b-658f-4058-a694-03fa0a20e624.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/direwolves-simple-v02.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/direwolves-simple-v02.txt",
+  "references": [
+    "masters/stark-children-simple-v02.png",
+    "../masters/direwolves-v01.png"
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "ordered_ids": [
+    "grey_wind",
+    "ghost",
+    "lady",
+    "nymeria",
+    "summer",
+    "shaggydog"
+  ],
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "sha256": "0683b9e7acd04efe1e4c1a553d203ccc91ccba73d262ac5561e0aed5325268ab",
+  "status": "selected_for_extraction_sprite_review_pending",
+  "visual_notes": [
+    "All6 quadrupeds, full tails and four paws each.",
+    "Ghost white/red eyes/pink nose; Shaggydog black/greeneyes; greys differ subtly.",
+    "Clear chunky outline and reduced fur detail."
+  ]
+}

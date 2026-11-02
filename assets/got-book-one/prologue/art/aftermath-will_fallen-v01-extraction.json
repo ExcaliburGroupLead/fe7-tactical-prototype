@@ -1,0 +1,35 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "aftermath-will_fallen-v01",
+  "master": "aftermath-simple-v01.png",
+  "master_sha256": "f44a4078ac84335d49fcbf59bea8816e2c18174daede283b73c39318722dc5ee",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 45,
+    "denominator": 736
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "will_fallen",
+      "source_rect": [
+        1355,
+        235,
+        2140,
+        550
+      ],
+      "source_anchor": [
+        1747,
+        524
+      ]
+    }
+  ]
+}

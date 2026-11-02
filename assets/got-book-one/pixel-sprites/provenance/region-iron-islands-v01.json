@@ -1,0 +1,50 @@
+{
+  "id": "region-iron-islands-v01",
+  "region": "iron-islands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-iron-islands-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-4716a5fc-6133-44c2-9e15-0b7802ba95bc.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-iron-islands-v01.png",
+  "ordered_ids": [
+    "iron_islands_civilian_coastal_fish_processor",
+    "iron_islands_civilian_lordsport_smith",
+    "iron_islands_civilian_ship_owning_trader",
+    "iron_islands_soldier_longship_boarding_fighter",
+    "iron_islands_soldier_shipboard_bowman",
+    "iron_islands_soldier_harbor_household_guard"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2172454,
+    "sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained; fish processor, smith, older trader, boarding fighter, female bowman, and older harbor guard are distinct.",
+      "Lower bow limb passes behind the leg and reappears; extractor preserved source occlusion.",
+      "Full bodies and equipment retained."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "88459767adc63c9962b158fd1da4261fa179396508ad8659f31ddc0af375b3b8"
+}

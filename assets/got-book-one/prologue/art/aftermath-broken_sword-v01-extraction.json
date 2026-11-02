@@ -1,0 +1,35 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "aftermath-broken_sword-v01",
+  "master": "aftermath-simple-v01.png",
+  "master_sha256": "f44a4078ac84335d49fcbf59bea8816e2c18174daede283b73c39318722dc5ee",
+  "output_dir": ".",
+  "canvas": [
+    48,
+    32
+  ],
+  "anchor": [
+    24,
+    28
+  ],
+  "scale": {
+    "numerator": 28,
+    "denominator": 451
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "broken_sword",
+      "source_rect": [
+        855,
+        300,
+        1355,
+        510
+      ],
+      "source_anchor": [
+        1104.5,
+        489
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "native-independent-verification.v1",
+  "status": "passed",
+  "method": "Independent Pillow/NumPy decoding and inverse nearest-neighbor coordinate calculation; read-only image inspection.",
+  "manifest_sha256": "dc8c9c66208c028e21beac8af2900d5dfae7aa567c45a7cdcd4e0dd937ab68ed",
+  "sprites": 4,
+  "source_rgba_pixels_verified": 16384,
+  "atlas_rgba_pixels_verified": 16384,
+  "masters": 1,
+  "entries": [
+    {
+      "id": "waymar_royce",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 673
+    },
+    {
+      "id": "will_ranger",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 665
+    },
+    {
+      "id": "gared",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 758
+    },
+    {
+      "id": "waymar_wight",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 702
+    }
+  ]
+}

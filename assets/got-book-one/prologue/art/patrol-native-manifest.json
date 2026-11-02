@@ -1,0 +1,151 @@
+{
+  "schema": "got-native-sprite-manifest.v1",
+  "scope": "Four separate prologue patrol identities; not part of the94-design roster.",
+  "status": "saved_pending_visual_review",
+  "counts": {
+    "expected": 4,
+    "saved": 4
+  },
+  "atlas": {
+    "image": "patrol-simple-v01-native-atlas.png",
+    "sha256": "060f1a12fa51c41d3162c9473b8b3d7a90bce94582084a3a654f2902bd074c6b"
+  },
+  "entries": [
+    {
+      "id": "waymar_royce",
+      "native_path": "waymar_royce.png",
+      "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+      "source_master": "patrol-simple-v01.png",
+      "source_master_sha256": "0de93f651a13abd17c5563896d9c475851657691c035168e86a8db798fb3db10",
+      "source_anchor": [
+        465,
+        504
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 466,
+        "value": 0.07725321888412018
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "source_regions_xyxy": [
+        [
+          275,
+          15,
+          655,
+          515
+        ]
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "will_ranger",
+      "native_path": "will_ranger.png",
+      "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+      "source_master": "patrol-simple-v01.png",
+      "source_master_sha256": "0de93f651a13abd17c5563896d9c475851657691c035168e86a8db798fb3db10",
+      "source_anchor": [
+        1040,
+        504
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 448,
+        "value": 0.08035714285714286
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "source_regions_xyxy": [
+        [
+          850,
+          35,
+          1225,
+          515
+        ]
+      ],
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "gared",
+      "native_path": "gared.png",
+      "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+      "source_master": "patrol-simple-v01.png",
+      "source_master_sha256": "0de93f651a13abd17c5563896d9c475851657691c035168e86a8db798fb3db10",
+      "source_anchor": [
+        474,
+        989
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 451,
+        "value": 0.07982261640798226
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "source_regions_xyxy": [
+        [
+          265,
+          520,
+          675,
+          1010
+        ]
+      ],
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "waymar_wight",
+      "native_path": "waymar_wight.png",
+      "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+      "source_master": "patrol-simple-v01.png",
+      "source_master_sha256": "0de93f651a13abd17c5563896d9c475851657691c035168e86a8db798fb3db10",
+      "source_anchor": [
+        1042,
+        989
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 457,
+        "value": 0.0787746170678337
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "source_regions_xyxy": [
+        [
+          840,
+          515,
+          1245,
+          1010
+        ]
+      ],
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    }
+  ]
+}

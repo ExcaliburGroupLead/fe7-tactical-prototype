@@ -1,0 +1,160 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-reach-v01",
+  "master": "../masters/region-reach-v01.png",
+  "master_sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 52,
+    "denominator": 475
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "reach_civilian_orchard_laborer",
+      "source_rect": [
+        95,
+        0,
+        505,
+        515
+      ],
+      "source_anchor": [
+        308,
+        509
+      ],
+      "source_regions": [
+        [
+          95,
+          0,
+          505,
+          485
+        ],
+        [
+          185,
+          485,
+          505,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    },
+    {
+      "id": "reach_civilian_vineyard_cooper",
+      "source_rect": [
+        570,
+        20,
+        970,
+        515
+      ],
+      "source_anchor": [
+        766,
+        509
+      ],
+      "source_regions": [
+        [
+          570,
+          20,
+          970,
+          485
+        ],
+        [
+          653,
+          485,
+          970,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    },
+    {
+      "id": "reach_civilian_oldtown_bookseller",
+      "source_rect": [
+        1090,
+        20,
+        1435,
+        520
+      ],
+      "source_anchor": [
+        1255,
+        509
+      ]
+    },
+    {
+      "id": "reach_soldier_landed_household_knight",
+      "source_rect": [
+        120,
+        485,
+        490,
+        1024
+      ],
+      "source_anchor": [
+        305,
+        1006
+      ],
+      "source_regions": [
+        [
+          130,
+          485,
+          185,
+          520
+        ],
+        [
+          120,
+          520,
+          490,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    },
+    {
+      "id": "reach_soldier_town_pike_or_spear_guard",
+      "source_rect": [
+        600,
+        485,
+        920,
+        1024
+      ],
+      "source_anchor": [
+        776,
+        1006
+      ],
+      "source_regions": [
+        [
+          605,
+          485,
+          653,
+          520
+        ],
+        [
+          600,
+          520,
+          920,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    },
+    {
+      "id": "reach_soldier_rural_bow_levy",
+      "source_rect": [
+        1070,
+        530,
+        1465,
+        1024
+      ],
+      "source_anchor": [
+        1240,
+        1006
+      ]
+    }
+  ]
+}

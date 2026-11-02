@@ -1,0 +1,25 @@
+{
+  "schema": "prologue-art-provenance-audit.v1",
+  "status": "passed",
+  "scene_runtime_image_references": 17,
+  "new_scene_runtime_assets": 16,
+  "reused_library_assets": [
+    "assets/got-book-one/pixel-sprites/simplified-v02/native/white_walker.png"
+  ],
+  "runtime_manifest": "art/scene-assets-independent-verification.json",
+  "manifest_sha256": "2b0933f8531cbdd552dafb483ff9f011e14a0012da474bc5d4ce07926919921b",
+  "checks": [
+    "All16 scene PNGs exist and match recorded hashes, dimensions, sampling and atlas records.",
+    "All17 assets.ts image references exist; exact16scene files plus1reused simplified Walker.",
+    "All4 saved generated masters exactly match their built-in tool source files; prompt and reference paths exist.",
+    "CraftPix archive and both selected image byte lengths/SHA256 match local source files.",
+    "Docs and in-scene credits identify the correct CraftPix winter-background pack and adaptation use; no Forest Objects pack attribution.",
+    "Docs distinguish generated adaptation from raw source pack and separate the16 scene assets from94-character library."
+  ],
+  "correction": {
+    "file": "references/craftpix-selected-images.json",
+    "change": "Renamed both .sha256 keys to sha256; checksum values unchanged."
+  },
+  "discrepancies": [],
+  "scope": "Local records/credits consistency review; no new external license interpretation and no artwork changes."
+}

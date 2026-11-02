@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "forest-props-simple-v01.png",
+    "sha256": "07e2b0fb71b637db22ac422bd07b16ca54331a3a83573f286c50ed60cef40840",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 901169,
+      "partial_alpha_pixels": 671695,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 271030
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "forest-rocks-v01-extraction.json",
+    "config_sha256": "8a4ddbec07d3db386b1e217abbff64697c0232a86e4f8f5cb05c0dfdc42163da",
+    "scale": {
+      "numerator": 28,
+      "denominator": 201,
+      "value": 0.13930348258706468
+    },
+    "canvas": [
+      64,
+      48
+    ],
+    "anchor": [
+      32,
+      44
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "forest-rocks-v01-atlas.png",
+    "sha256": "590a2f59dc10add4062782dc4742553d01786f921d221b88da965cdd29f4a22d",
+    "size": [
+      64,
+      48
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "forest-rocks-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "rocks",
+      "file": "rocks.png",
+      "sha256": "590a2f59dc10add4062782dc4742553d01786f921d221b88da965cdd29f4a22d",
+      "decoded_rgba_sha256": "6e607f89c1abfad166ce9a1dd603d4ba4b103c5fa6923d02e8d4f807e7ac0060",
+      "source_rect_xyxy": [
+        315,
+        750,
+        650,
+        1005
+      ],
+      "source_alpha_bbox_xyxy": [
+        315,
+        750,
+        650,
+        1005
+      ],
+      "source_anchor": [
+        478,
+        980
+      ],
+      "source_regions_xyxy": [
+        [
+          315,
+          750,
+          650,
+          1005
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 201,
+        "value": 0.13930348258706468
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 246,
+      "source_visible_pixels": 53088,
+      "sampled_visible_source_pixels": 1026,
+      "source_visible_pixels_not_sampled": 52062,
+      "native_alpha_bbox_xyxy": [
+        9,
+        12,
+        56,
+        45
+      ],
+      "output_anchor": [
+        32,
+        44
+      ],
+      "output_visible_samples": 1026,
+      "alpha": {
+        "transparent_pixels": 2046,
+        "partial_alpha_pixels": 1026,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 863
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

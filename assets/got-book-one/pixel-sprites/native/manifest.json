@@ -1,0 +1,5351 @@
+{
+  "schema": "got-native-sprite-manifest.v1",
+  "status": "all_roster_assets_saved_pending_sprite_review",
+  "roster": "../roster.json",
+  "roster_sha256": "3e78add2336726303b08780eaebf3dc9a44680f6e4183bf615c77a53fe027cc1",
+  "counts": {
+    "expected": 94,
+    "saved": 94,
+    "unique_ids": 94,
+    "masters": 19
+  },
+  "native_format": {
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA8",
+    "anchor_px": [
+      32,
+      60
+    ],
+    "pose": "static",
+    "animation": false
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "json": "atlas.json",
+    "sha256": "9fd41a42a22661df8517bf146f4d517912d5ff773480d8f93549d8e5e598c858",
+    "width": 768,
+    "height": 512,
+    "roundtrip_verified": true
+  },
+  "processing": "Existing 64x64 RGBA pixels copied into an unrotated atlas. Native sprites were sampled from built-in-generated masters with recorded scales/regions; no redraw or palette quantization.",
+  "limitations": [
+    "Native extraction is lossy nearest-neighbor sampling, not lossless grid recovery.",
+    "Partial alpha is preserved; no binary-alpha or palette-lock claim.",
+    "Technical validation does not approve identity, anatomy, thin weapon readability, animation, or gameplay integration."
+  ],
+  "entries": [
+    {
+      "id": "robb_stark",
+      "name": "Robb Stark",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "robb_stark.png",
+      "sha256": "a0b6bbc384d4fe8988057b6ed6efb4ba55523912e995b1b75639a4c3a8b5d0cf",
+      "decoded_rgba_sha256": "180b9e285ac1e815a6b192fbe69eff603febd159ce7a5b2dd3df47baee3c6bdf",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2903,
+        "visible_pixels": 1193,
+        "partial_alpha_pixels": 1193
+      },
+      "source_master": "../masters/stark-children-v02.png",
+      "source_master_sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+      "extraction_report": "stark-children-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        120,
+        0,
+        565,
+        580
+      ],
+      "source_regions_xyxy": [
+        [
+          120,
+          0,
+          565,
+          580
+        ]
+      ],
+      "source_anchor": [
+        333.5,
+        574
+      ],
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 560,
+        "value": 0.0875
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/robb-01-model-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/robb-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "jon_snow",
+      "name": "Jon Snow",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "jon_snow.png",
+      "sha256": "1fe1a056e7da7ba763cb6737136fe4f01962426c475407fe28198b5547c72251",
+      "decoded_rgba_sha256": "81d5cc14119beaa7f0e59f7b651352fc0d3ef00cb416cec9b1356b9fbc950f82",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2970,
+        "visible_pixels": 1126,
+        "partial_alpha_pixels": 1126
+      },
+      "source_master": "../masters/stark-children-v02.png",
+      "source_master_sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+      "extraction_report": "stark-children-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        575,
+        0,
+        980,
+        580
+      ],
+      "source_regions_xyxy": [
+        [
+          575,
+          0,
+          980,
+          580
+        ]
+      ],
+      "source_anchor": [
+        775.5,
+        576
+      ],
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 560,
+        "value": 0.0875
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/jon-01-model-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/jon-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "sansa_stark",
+      "name": "Sansa Stark",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "sansa_stark.png",
+      "sha256": "0873e2c332b038f4f6a9ccbbe1c530f97b3b025c848c3c004f98a6d6fbed185c",
+      "decoded_rgba_sha256": "e415273dda7c5dfa6a0a205a337ffa69388d0f89dc1433f4cb5d90d0091d1018",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3211,
+        "visible_pixels": 885,
+        "partial_alpha_pixels": 885
+      },
+      "source_master": "../masters/stark-children-v02.png",
+      "source_master_sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+      "extraction_report": "stark-children-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        1020,
+        30,
+        1350,
+        583
+      ],
+      "source_regions_xyxy": [
+        [
+          1020,
+          30,
+          1350,
+          583
+        ]
+      ],
+      "source_anchor": [
+        1193.5,
+        580
+      ],
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 560,
+        "value": 0.0875
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/sansa-01-model-v02.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/sansa-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "arya_stark",
+      "name": "Arya Stark",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "arya_stark.png",
+      "sha256": "6fd6942ee85ff37613140de0fe464062398f56facc03c8af9dcfea4bdd78417c",
+      "decoded_rgba_sha256": "2812d6582641ef6f4e92e23ef80d64d2ecc56586b1d251e8be9dd44e19e24fc8",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3452,
+        "visible_pixels": 644,
+        "partial_alpha_pixels": 644
+      },
+      "source_master": "../masters/stark-children-v02.png",
+      "source_master_sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+      "extraction_report": "stark-children-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        165,
+        583,
+        570,
+        1018
+      ],
+      "source_regions_xyxy": [
+        [
+          165,
+          583,
+          570,
+          1018
+        ]
+      ],
+      "source_anchor": [
+        367.5,
+        1008
+      ],
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 560,
+        "value": 0.0875
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/arya-01-model-v02.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/arya-02-details-v02.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "bran_stark",
+      "name": "Bran Stark",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "bran_stark.png",
+      "sha256": "d6cbb2dda44bf46ea6227130160c4057740284c030dd5ada79398635a55f3aa1",
+      "decoded_rgba_sha256": "fe3ef94c68f516cd024999bd6811fca73fc239b9bb45bfd469817c42e755bf77",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3300,
+        "visible_pixels": 796,
+        "partial_alpha_pixels": 796
+      },
+      "source_master": "../masters/stark-children-v02.png",
+      "source_master_sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+      "extraction_report": "stark-children-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        590,
+        583,
+        975,
+        1018
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          583,
+          975,
+          1018
+        ]
+      ],
+      "source_anchor": [
+        787.5,
+        1010
+      ],
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 560,
+        "value": 0.0875
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/bran-01-model-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/bran-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "rickon_stark",
+      "name": "Rickon Stark",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "rickon_stark.png",
+      "sha256": "97fb93e540d7f8b345c037501ba27636e7211beb19856fe8a0da552aa8baadf0",
+      "decoded_rgba_sha256": "4bf78be143a0a3de888b3a13036910c0fe88dd419cac0b83b779aa1d0a45ec98",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3633,
+        "visible_pixels": 463,
+        "partial_alpha_pixels": 463
+      },
+      "source_master": "../masters/stark-children-v02.png",
+      "source_master_sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+      "extraction_report": "stark-children-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        1050,
+        650,
+        1335,
+        1018
+      ],
+      "source_regions_xyxy": [
+        [
+          1050,
+          650,
+          1335,
+          1018
+        ]
+      ],
+      "source_anchor": [
+        1186.5,
+        1008
+      ],
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 560,
+        "value": 0.0875
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/rickon-01-model-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/rickon-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "eddard_stark",
+      "name": "Eddard Stark",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "eddard_stark.png",
+      "sha256": "8b6f20d552fd36b966b085e9b024a2a424a38c31bc68b289d5fa6ae61c0dedd0",
+      "decoded_rgba_sha256": "51fe9dbc45358d415d7a6d1afde9cec8e2179affeb70e45cd358fd0256857b8b",
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3075,
+        "visible_pixels": 1021,
+        "partial_alpha_pixels": 1021
+      },
+      "source_master": "../masters/stark-parents-v01.png",
+      "source_master_sha256": "6c23a00d19c0696de5a5080554ff207487139863ecdfd147e0f51784fd9d0d79",
+      "extraction_report": "stark-parents-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        250,
+        85,
+        770,
+        990
+      ],
+      "source_regions_xyxy": [
+        [
+          250,
+          85,
+          770,
+          990
+        ]
+      ],
+      "source_anchor": [
+        510.5,
+        990
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 882,
+        "value": 0.05895691609977324
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/eddard-01-model-v02.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "catelyn_stark",
+      "name": "Catelyn Stark",
+      "group_key": "stark",
+      "kind": "named_human",
+      "native_path": "catelyn_stark.png",
+      "sha256": "4d2cdf7c5f40e2b5e5c7a5a55cdd5e1381c791fda1859a670f8b8c0a32cda26e",
+      "decoded_rgba_sha256": "2c767e38aad112aa391e98c073843c552030bb05b6fb44bf57b15282eab5df6c",
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3348,
+        "visible_pixels": 748,
+        "partial_alpha_pixels": 748
+      },
+      "source_master": "../masters/stark-parents-v01.png",
+      "source_master_sha256": "6c23a00d19c0696de5a5080554ff207487139863ecdfd147e0f51784fd9d0d79",
+      "extraction_report": "stark-parents-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        780,
+        100,
+        1220,
+        990
+      ],
+      "source_regions_xyxy": [
+        [
+          780,
+          100,
+          1220,
+          990
+        ]
+      ],
+      "source_anchor": [
+        1000,
+        990
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 882,
+        "value": 0.05895691609977324
+      },
+      "scale_reason": "Shared master scale.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/catelyn-01-model-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/catelyn-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "tywin_lannister",
+      "name": "Tywin Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "tywin_lannister.png",
+      "sha256": "70d468a0510cec32f4155c36aa0d328f4ac1cdd5d8e1c55c5cd16fc49a931378",
+      "decoded_rgba_sha256": "749dc95f0a805c9118978d91e5d286554243d52529a1dc71f41bf1fefaac6c57",
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3004,
+        "visible_pixels": 1092,
+        "partial_alpha_pixels": 1092
+      },
+      "source_master": "../masters/lannister-adults-v01.png",
+      "source_master_sha256": "1215e429ec09100eb84b5de0d66ca35d2c703472c231bc50f4f203fe899c15b8",
+      "extraction_report": "lannister-adults-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        140,
+        0,
+        500,
+        600
+      ],
+      "source_regions_xyxy": [
+        [
+          140,
+          0,
+          500,
+          600
+        ]
+      ],
+      "source_anchor": [
+        318,
+        580
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 564,
+        "value": 0.09219858156028368
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/tywin-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/tywin-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "cersei_lannister",
+      "name": "Cersei Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "cersei_lannister.png",
+      "sha256": "f4c894ff5b730f0a36babbec0153e826b409d4d24eb5dd0d9bab5b244244f5d9",
+      "decoded_rgba_sha256": "ebacac07cde10bf34995549f187e2a5f662097e199777318e0f8972b265c0e3e",
+      "frame": {
+        "x": 576,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3105,
+        "visible_pixels": 991,
+        "partial_alpha_pixels": 991
+      },
+      "source_master": "../masters/lannister-adults-v01.png",
+      "source_master_sha256": "1215e429ec09100eb84b5de0d66ca35d2c703472c231bc50f4f203fe899c15b8",
+      "extraction_report": "lannister-adults-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        540,
+        0,
+        970,
+        580
+      ],
+      "source_regions_xyxy": [
+        [
+          540,
+          0,
+          970,
+          580
+        ]
+      ],
+      "source_anchor": [
+        754,
+        576
+      ],
+      "sampling_scale": {
+        "numerator": 50,
+        "denominator": 553,
+        "value": 0.09041591320072333
+      },
+      "scale_reason": "Source layout normalization: adult Cersei target body height 50px; measured visible crown-to-hem span 553 source px.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/cersei-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/cersei-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "jaime_lannister",
+      "name": "Jaime Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "jaime_lannister.png",
+      "sha256": "14f2219ca0b226c8c127656305a1ec4cdc00339b28e503c861835cccb3294703",
+      "decoded_rgba_sha256": "d0af4ab1666086e6e421af0d61ba49d5c8efeb68afdd4bbb58e800d43ec9acef",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2691,
+        "visible_pixels": 1405,
+        "partial_alpha_pixels": 1400
+      },
+      "source_master": "../masters/weapon-readability-v02.png",
+      "source_master_sha256": "ca4435ec0ba6781eb54183c9b4315a79c4f76eebde092c5adc5b773a78bc111d",
+      "extraction_report": "weapon-readability-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        650,
+        620,
+        1140,
+        1241
+      ],
+      "source_regions_xyxy": [
+        [
+          650,
+          620,
+          1140,
+          1241
+        ]
+      ],
+      "source_anchor": [
+        917,
+        1225
+      ],
+      "sampling_scale": {
+        "numerator": 53,
+        "denominator": 601,
+        "value": 0.08818635607321132
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/jaime-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/jaime-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": [
+        {
+          "severity": "pose",
+          "note": "Idle pose keeps sword sheathed; this selected source repair replaces the earlier thin drawn blade."
+        }
+      ]
+    },
+    {
+      "id": "tyrion_lannister",
+      "name": "Tyrion Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "tyrion_lannister.png",
+      "sha256": "9cadd867e4d1af13dd0e6b7ccd1031b0f4bd03d1d3fb19b9fc69478bff3c05e3",
+      "decoded_rgba_sha256": "41d4c866e0c74686e0c45377c368e3f0e071b4a5c58f1a08cea75c49dc2b74f9",
+      "frame": {
+        "x": 704,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3511,
+        "visible_pixels": 585,
+        "partial_alpha_pixels": 585
+      },
+      "source_master": "../masters/lannister-adults-v01.png",
+      "source_master_sha256": "1215e429ec09100eb84b5de0d66ca35d2c703472c231bc50f4f203fe899c15b8",
+      "extraction_report": "lannister-adults-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        175,
+        650,
+        440,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          175,
+          650,
+          440,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        308,
+        1017
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 346,
+        "value": 0.09826589595375723
+      },
+      "scale_reason": "Preserve Tyrion's adult dwarf proportions: 34px target from 346px source body span, not the 52px adult human height.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/tyrion-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/tyrion-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "kevan_lannister",
+      "name": "Kevan Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "kevan_lannister.png",
+      "sha256": "336062fb0b834c712cf27ef6ae79fd909f04025006f1d2a830d8815c0f68df9e",
+      "decoded_rgba_sha256": "feca9ff93d99230de139449f8311a7c4ec80a58b781aa92d42d23595713eb4ed",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2627,
+        "visible_pixels": 1469,
+        "partial_alpha_pixels": 1469
+      },
+      "source_master": "../masters/lannister-adults-v01.png",
+      "source_master_sha256": "1215e429ec09100eb84b5de0d66ca35d2c703472c231bc50f4f203fe899c15b8",
+      "extraction_report": "lannister-adults-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        570,
+        580,
+        930,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          570,
+          580,
+          930,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        751,
+        1020
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 437,
+        "value": 0.11899313501144165
+      },
+      "scale_reason": "The generated sheet incorrectly drew adult Kevan much smaller because of row layout; normalize his 437px source body span to 52px without redrawing any feature.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/kevan-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/kevan-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "lancel_lannister",
+      "name": "Lancel Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "lancel_lannister.png",
+      "sha256": "1304c9da62c7cefd2203dbea7b0d7de1a7116ce28b990822bae411dce8615f35",
+      "decoded_rgba_sha256": "615b6126bad0b57fc6509bf710b704d00ddb53ad6eb9753bfadb01c0f6ffdf2b",
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3059,
+        "visible_pixels": 1037,
+        "partial_alpha_pixels": 1037
+      },
+      "source_master": "../masters/lannister-young-and-joanna-v01.png",
+      "source_master_sha256": "16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c",
+      "extraction_report": "lannister-young-and-joanna-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        230,
+        0,
+        560,
+        525
+      ],
+      "source_regions_xyxy": [
+        [
+          230,
+          0,
+          560,
+          525
+        ]
+      ],
+      "source_anchor": [
+        396,
+        513
+      ],
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 494,
+        "value": 0.09919028340080972
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/lancel-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/lancel-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "tyrek_lannister",
+      "name": "Tyrek Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "tyrek_lannister.png",
+      "sha256": "4036548feddc2946eafa2e3d6a117456e4c096c0c0d816e350ef34753206eacf",
+      "decoded_rgba_sha256": "2cd6ec4e97a38e391337f94b2ce8f2e9d29245a3b574d09e59422b50fc227b15",
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3259,
+        "visible_pixels": 837,
+        "partial_alpha_pixels": 837
+      },
+      "source_master": "../masters/lannister-young-and-joanna-v01.png",
+      "source_master_sha256": "16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c",
+      "extraction_report": "lannister-young-and-joanna-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        610,
+        30,
+        925,
+        525
+      ],
+      "source_regions_xyxy": [
+        [
+          610,
+          30,
+          925,
+          525
+        ]
+      ],
+      "source_anchor": [
+        766,
+        513
+      ],
+      "sampling_scale": {
+        "numerator": 44,
+        "denominator": 464,
+        "value": 0.09482758620689655
+      },
+      "scale_reason": "Normalize the separately laid-out teen Tyrek to a proposed44px height, preserving his younger age relative to Lancel.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/tyrek-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/tyrek-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "joffrey_baratheon",
+      "name": "Joffrey Baratheon",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "joffrey_baratheon.png",
+      "sha256": "4cfa73d28ed3d515ee7002b51a4e943735d03e4c63e4ca32776aa41d2cc6bc90",
+      "decoded_rgba_sha256": "354ca7082f5c376b470c0cb0b03e34120ba93692a796efd071920b83566ac4a1",
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3166,
+        "visible_pixels": 930,
+        "partial_alpha_pixels": 930
+      },
+      "source_master": "../masters/lannister-young-and-joanna-v01.png",
+      "source_master_sha256": "16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c",
+      "extraction_report": "lannister-young-and-joanna-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        970,
+        15,
+        1310,
+        510
+      ],
+      "source_regions_xyxy": [
+        [
+          970,
+          15,
+          1310,
+          510
+        ]
+      ],
+      "source_anchor": [
+        1138,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 46,
+        "denominator": 477,
+        "value": 0.09643605870020965
+      },
+      "scale_reason": "Normalize Joffrey to proposed46px including crown, preserving preteen/teen scale relative to the adult set.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/joffrey-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/joffrey-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "myrcella_baratheon",
+      "name": "Myrcella Baratheon",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "myrcella_baratheon.png",
+      "sha256": "0da56d0d958e31a9e02cbb07994cbd6f6c28a7e64189a791fb0e62599b9c5891",
+      "decoded_rgba_sha256": "367e9d6a76ffc5ac0f8b2236528486a78219b6404ffb4413009643cf43831818",
+      "frame": {
+        "x": 256,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3420,
+        "visible_pixels": 676,
+        "partial_alpha_pixels": 676
+      },
+      "source_master": "../masters/lannister-young-and-joanna-v01.png",
+      "source_master_sha256": "16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c",
+      "extraction_report": "lannister-young-and-joanna-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        265,
+        570,
+        540,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          265,
+          570,
+          540,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        400,
+        1008
+      ],
+      "sampling_scale": {
+        "numerator": 38,
+        "denominator": 419,
+        "value": 0.09069212410501193
+      },
+      "scale_reason": "Normalize the separately laid-out younger child to38px; do not enlarge to adult height.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/myrcella-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/myrcella-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "tommen_baratheon",
+      "name": "Tommen Baratheon",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "tommen_baratheon.png",
+      "sha256": "aa66ee6d808d79843e0e8c91e9fd2c96a30815727e04e652b7e543075d19d7ce",
+      "decoded_rgba_sha256": "99e6ec3ea7b4a7338b4d94b6a7639f112f0843bb13fe8d90b31afb96bd479845",
+      "frame": {
+        "x": 320,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3520,
+        "visible_pixels": 576,
+        "partial_alpha_pixels": 576
+      },
+      "source_master": "../masters/lannister-young-and-joanna-v01.png",
+      "source_master_sha256": "16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c",
+      "extraction_report": "lannister-young-and-joanna-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        640,
+        595,
+        900,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          640,
+          595,
+          900,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        768,
+        1005
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 393,
+        "value": 0.0916030534351145
+      },
+      "scale_reason": "Normalize younger child Tommen to36px while retaining generated plump proportions.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/tommen-01-model-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/tommen-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "joanna_lannister",
+      "name": "Joanna Lannister",
+      "group_key": "lannister",
+      "kind": "named_human",
+      "native_path": "joanna_lannister.png",
+      "sha256": "fcfd5be5810e0e47824218ef2d694d4bc88d33342b96b68efa69a103cb5bad93",
+      "decoded_rgba_sha256": "953fa5abc17dde3131d12c744f6fe374a951446e5ea18572b3f8f9c27c0dec42",
+      "frame": {
+        "x": 384,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2933,
+        "visible_pixels": 1163,
+        "partial_alpha_pixels": 1163
+      },
+      "source_master": "../masters/lannister-young-and-joanna-v01.png",
+      "source_master_sha256": "16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c",
+      "extraction_report": "lannister-young-and-joanna-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        940,
+        510,
+        1355,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          510,
+          1355,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1146,
+        1009
+      ],
+      "sampling_scale": {
+        "numerator": 50,
+        "denominator": 498,
+        "value": 0.10040160642570281
+      },
+      "scale_reason": "Historical adult Joanna reference: normalize separate row layout to50px adult height.",
+      "reference_model": "assets/got-book-one/lannister-family/sheets/joanna-01-historical-v01.png",
+      "reference_details": "assets/got-book-one/lannister-family/sheets/joanna-01-historical-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": [
+        {
+          "severity": "context",
+          "note": "Historical adult reconstruction, not a living Book1 timeline character."
+        }
+      ]
+    },
+    {
+      "id": "robert_baratheon",
+      "name": "Robert Baratheon",
+      "group_key": "baratheon",
+      "kind": "named_human",
+      "native_path": "robert_baratheon.png",
+      "sha256": "a70a28ebe4553bf1c6993529bbb7731a14568c7a1273d1fe0245c6d3ac46a06d",
+      "decoded_rgba_sha256": "4daa393aa959ed894502de6e37249c8b08c30d2efcb11640f95d023f65ead5b8",
+      "frame": {
+        "x": 448,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2352,
+        "visible_pixels": 1744,
+        "partial_alpha_pixels": 1744
+      },
+      "source_master": "../masters/baratheon-v01.png",
+      "source_master_sha256": "52b8d8d75c041c4a3b0d4f068507b8921cb30ffd6ea81a2ae16c1f566c7d267b",
+      "extraction_report": "baratheon-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        120,
+        0,
+        575,
+        570
+      ],
+      "source_regions_xyxy": [
+        [
+          120,
+          0,
+          575,
+          555
+        ],
+        [
+          120,
+          555,
+          310,
+          570
+        ],
+        [
+          410,
+          555,
+          575,
+          570
+        ]
+      ],
+      "source_anchor": [
+        370,
+        565
+      ],
+      "sampling_scale": {
+        "numerator": 56,
+        "denominator": 550,
+        "value": 0.10181818181818182
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/baratheon-family/sheets/robert-01-model-v01.png",
+      "reference_details": "assets/got-book-one/baratheon-family/sheets/robert-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "stannis_baratheon",
+      "name": "Stannis Baratheon",
+      "group_key": "baratheon",
+      "kind": "named_human",
+      "native_path": "stannis_baratheon.png",
+      "sha256": "8c3a6fe07cc8d3f82ceab5127354fcb50b4d88e1c9486d94b3e44c3b5c4e53e9",
+      "decoded_rgba_sha256": "3013d54ed18090dd73f4c8d063029a4a00f468d5b2fa20ac2f67c7a216ea6132",
+      "frame": {
+        "x": 512,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2872,
+        "visible_pixels": 1224,
+        "partial_alpha_pixels": 1224
+      },
+      "source_master": "../masters/baratheon-v01.png",
+      "source_master_sha256": "52b8d8d75c041c4a3b0d4f068507b8921cb30ffd6ea81a2ae16c1f566c7d267b",
+      "extraction_report": "baratheon-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        595,
+        10,
+        975,
+        580
+      ],
+      "source_regions_xyxy": [
+        [
+          595,
+          10,
+          975,
+          580
+        ]
+      ],
+      "source_anchor": [
+        788,
+        565
+      ],
+      "sampling_scale": {
+        "numerator": 53,
+        "denominator": 533,
+        "value": 0.09943714821763602
+      },
+      "scale_reason": "Normalize tall adult Stannis to53px body height; retain lean build relative to broad56px Robert.",
+      "reference_model": "assets/got-book-one/baratheon-family/sheets/stannis-01-model-v01.png",
+      "reference_details": "assets/got-book-one/baratheon-family/sheets/stannis-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "renly_baratheon",
+      "name": "Renly Baratheon",
+      "group_key": "baratheon",
+      "kind": "named_human",
+      "native_path": "renly_baratheon.png",
+      "sha256": "a9ab2c2a21fb8d614f3cb9bdeb552995e1c83593abac6e81a1a60dc480f63f3c",
+      "decoded_rgba_sha256": "b8172d5d8ebc5e39231faaeaea3d53af2ef0a69bfde67345aef5d4d4b1556924",
+      "frame": {
+        "x": 576,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2823,
+        "visible_pixels": 1273,
+        "partial_alpha_pixels": 1273
+      },
+      "source_master": "../masters/baratheon-v01.png",
+      "source_master_sha256": "52b8d8d75c041c4a3b0d4f068507b8921cb30ffd6ea81a2ae16c1f566c7d267b",
+      "extraction_report": "baratheon-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1030,
+        10,
+        1420,
+        580
+      ],
+      "source_regions_xyxy": [
+        [
+          1030,
+          10,
+          1420,
+          580
+        ]
+      ],
+      "source_anchor": [
+        1242,
+        565
+      ],
+      "sampling_scale": {
+        "numerator": 53,
+        "denominator": 539,
+        "value": 0.09833024118738404
+      },
+      "scale_reason": "Normalize tall adult Renly to53px after unequal source layout.",
+      "reference_model": "assets/got-book-one/baratheon-family/sheets/renly-01-model-v01.png",
+      "reference_details": "assets/got-book-one/baratheon-family/sheets/renly-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "selyse_baratheon",
+      "name": "Selyse Baratheon née Florent",
+      "group_key": "baratheon",
+      "kind": "named_human",
+      "native_path": "selyse_baratheon.png",
+      "sha256": "c083151a1ce143d814a01fe7a90df9d55b066e831aafd1b925b5e528ffbd46e2",
+      "decoded_rgba_sha256": "0be598310b7bdebe4de72bf9993bce05d050709bf3703fb3a7b64539db32f6b7",
+      "frame": {
+        "x": 640,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2986,
+        "visible_pixels": 1110,
+        "partial_alpha_pixels": 1110
+      },
+      "source_master": "../masters/baratheon-v01.png",
+      "source_master_sha256": "52b8d8d75c041c4a3b0d4f068507b8921cb30ffd6ea81a2ae16c1f566c7d267b",
+      "extraction_report": "baratheon-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        185,
+        555,
+        530,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          310,
+          555,
+          410,
+          570
+        ],
+        [
+          185,
+          570,
+          530,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        357,
+        1014
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 454,
+        "value": 0.1145374449339207
+      },
+      "scale_reason": "Normalize adult Selyse from the compressed lower row to52px, preserving her drawn proportions.",
+      "reference_model": "assets/got-book-one/baratheon-family/sheets/selyse-01-model-v01.png",
+      "reference_details": "assets/got-book-one/baratheon-family/sheets/selyse-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "shireen_baratheon",
+      "name": "Shireen Baratheon",
+      "group_key": "baratheon",
+      "kind": "named_human",
+      "native_path": "shireen_baratheon.png",
+      "sha256": "c3c420fcb011d0ad95a4373d15704d38e425cfda4171b10f8a0d23a59aadd15f",
+      "decoded_rgba_sha256": "af5a73a9ee56adaa8e39170196cf775e5841949834bf016104c03d4c9a3a01fb",
+      "frame": {
+        "x": 704,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 3642,
+        "visible_pixels": 454,
+        "partial_alpha_pixels": 454
+      },
+      "source_master": "../masters/shireen-v02.png",
+      "source_master_sha256": "2c6a8a999ce327875d0c22c4e7854c0cc11ed2977fc255efe07cfd475b1c24db",
+      "extraction_report": "shireen-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        230,
+        80,
+        800,
+        1495
+      ],
+      "source_regions_xyxy": [
+        [
+          230,
+          80,
+          800,
+          1495
+        ]
+      ],
+      "source_anchor": [
+        548,
+        1472
+      ],
+      "sampling_scale": {
+        "numerator": 40,
+        "denominator": 1364,
+        "value": 0.02932551319648094
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/baratheon-family/sheets/shireen-01-model-v01.png",
+      "reference_details": "assets/got-book-one/baratheon-family/sheets/shireen-02-details-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "grey_wind",
+      "name": "Grey Wind",
+      "group_key": "direwolves",
+      "kind": "direwolf",
+      "native_path": "grey_wind.png",
+      "sha256": "c5d2bcf65d8ff12937d1475f46d23a3dbb1143258e7b55d8c401e61116cd1009",
+      "decoded_rgba_sha256": "8ffe768346480df0ccb298bd3c0eb14a43ddb09b6acf08be4ae68124f0ea2766",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2748,
+        "visible_pixels": 1348,
+        "partial_alpha_pixels": 1348
+      },
+      "source_master": "../masters/direwolves-v01.png",
+      "source_master_sha256": "b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a",
+      "extraction_report": "direwolves-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        10,
+        60,
+        525,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          10,
+          60,
+          525,
+          515
+        ]
+      ],
+      "source_anchor": [
+        276,
+        498
+      ],
+      "sampling_scale": {
+        "numerator": 48,
+        "denominator": 480,
+        "value": 0.1
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/robb-03-grey-wind-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/robb-03-grey-wind-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "group_key": "direwolves",
+      "kind": "direwolf",
+      "native_path": "ghost.png",
+      "sha256": "03757d4e914561aff3eadc29b5e656799a8aa5430b38bc06c3d332919665d0b9",
+      "decoded_rgba_sha256": "1228e613ec0054429b402cd198f06a4469275923940cc4a632943f54509ebb8a",
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2756,
+        "visible_pixels": 1340,
+        "partial_alpha_pixels": 1340
+      },
+      "source_master": "../masters/direwolves-v01.png",
+      "source_master_sha256": "b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a",
+      "extraction_report": "direwolves-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        525,
+        65,
+        1040,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          525,
+          65,
+          1040,
+          515
+        ]
+      ],
+      "source_anchor": [
+        789,
+        498
+      ],
+      "sampling_scale": {
+        "numerator": 48,
+        "denominator": 480,
+        "value": 0.1
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/jon-03-ghost-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/jon-03-ghost-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "lady",
+      "name": "Lady",
+      "group_key": "direwolves",
+      "kind": "direwolf",
+      "native_path": "lady.png",
+      "sha256": "360511519f7b459492c7f1a0a4ca1419c10f2f180ae89adef6ab1b73ae768c7f",
+      "decoded_rgba_sha256": "3d676c3f96f0c4ea49292797c8937e44593cb6fe8a6ccac4bdcd0a497c1ca10f",
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2962,
+        "visible_pixels": 1134,
+        "partial_alpha_pixels": 1134
+      },
+      "source_master": "../masters/direwolves-v01.png",
+      "source_master_sha256": "b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a",
+      "extraction_report": "direwolves-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1040,
+        85,
+        1525,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          1040,
+          85,
+          1525,
+          515
+        ]
+      ],
+      "source_anchor": [
+        1290,
+        496
+      ],
+      "sampling_scale": {
+        "numerator": 48,
+        "denominator": 480,
+        "value": 0.1
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/sansa-03-lady-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/sansa-03-lady-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "nymeria",
+      "name": "Nymeria",
+      "group_key": "direwolves",
+      "kind": "direwolf",
+      "native_path": "nymeria.png",
+      "sha256": "7598bc6f607e11c79b9ccd816553a5a52dceb46051ca0400d5f9bb5110d67eb5",
+      "decoded_rgba_sha256": "1f4b957f5252b17008bba6bb8492956cc785bf06234c7818e92b46f28888316f",
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2677,
+        "visible_pixels": 1419,
+        "partial_alpha_pixels": 1419
+      },
+      "source_master": "../masters/direwolves-v01.png",
+      "source_master_sha256": "b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a",
+      "extraction_report": "direwolves-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        5,
+        520,
+        525,
+        990
+      ],
+      "source_regions_xyxy": [
+        [
+          5,
+          520,
+          525,
+          990
+        ]
+      ],
+      "source_anchor": [
+        285,
+        967
+      ],
+      "sampling_scale": {
+        "numerator": 48,
+        "denominator": 480,
+        "value": 0.1
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/arya-03-nymeria-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/arya-03-nymeria-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "summer",
+      "name": "Summer",
+      "group_key": "direwolves",
+      "kind": "direwolf",
+      "native_path": "summer.png",
+      "sha256": "2b6e62c776f83789d975ec6bb52c1317addd351afe646133773959f8aa2ab882",
+      "decoded_rgba_sha256": "7d80513b05db9e97505d0836bd5ca4645e4b63e3dea800dbf5370f45e7eca40d",
+      "frame": {
+        "x": 256,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2646,
+        "visible_pixels": 1450,
+        "partial_alpha_pixels": 1450
+      },
+      "source_master": "../masters/direwolves-v01.png",
+      "source_master_sha256": "b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a",
+      "extraction_report": "direwolves-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        525,
+        515,
+        1035,
+        990
+      ],
+      "source_regions_xyxy": [
+        [
+          525,
+          515,
+          1035,
+          990
+        ]
+      ],
+      "source_anchor": [
+        792,
+        967
+      ],
+      "sampling_scale": {
+        "numerator": 48,
+        "denominator": 480,
+        "value": 0.1
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/bran-03-summer-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/bran-03-summer-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "shaggydog",
+      "name": "Shaggydog",
+      "group_key": "direwolves",
+      "kind": "direwolf",
+      "native_path": "shaggydog.png",
+      "sha256": "3854bcc614e0d928fa29f3e87fa15d2ff2eb28f8c4006ddc82c9456428343b29",
+      "decoded_rgba_sha256": "90c6427bf62ca636b0e964675032ff7965124a229f5c62f2a77e092d72ff3480",
+      "frame": {
+        "x": 320,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2725,
+        "visible_pixels": 1371,
+        "partial_alpha_pixels": 1371
+      },
+      "source_master": "../masters/direwolves-v01.png",
+      "source_master_sha256": "b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a",
+      "extraction_report": "direwolves-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1035,
+        520,
+        1530,
+        995
+      ],
+      "source_regions_xyxy": [
+        [
+          1035,
+          520,
+          1530,
+          995
+        ]
+      ],
+      "source_anchor": [
+        1295,
+        973
+      ],
+      "sampling_scale": {
+        "numerator": 48,
+        "denominator": 480,
+        "value": 0.1
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/stark-family/sheets/rickon-03-shaggydog-v01.png",
+      "reference_details": "assets/got-book-one/stark-family/sheets/rickon-03-shaggydog-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "north_civilian_winter_town_wool_worker",
+      "name": "The North — Winter-town wool worker",
+      "group_key": "regional_north",
+      "kind": "regional_civilian",
+      "native_path": "north_civilian_winter_town_wool_worker.png",
+      "sha256": "635ee391f80888f1e02f81098be72381ec95842459f2ab018f57c270caa44cd5",
+      "decoded_rgba_sha256": "e9502e80ec5c5de606bcf8b26b6a4841052346f89a4e4db38f35c3562041cfbe",
+      "frame": {
+        "x": 384,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2848,
+        "visible_pixels": 1248,
+        "partial_alpha_pixels": 1248
+      },
+      "source_master": "../masters/region-north-v01.png",
+      "source_master_sha256": "cc21d905790904c619bffcebaa28651ca965e015a83136f9ecc8a490e87f92d6",
+      "extraction_report": "region-north-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        100,
+        0,
+        440,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          100,
+          0,
+          440,
+          510
+        ],
+        [
+          100,
+          510,
+          135,
+          520
+        ],
+        [
+          175,
+          510,
+          440,
+          520
+        ]
+      ],
+      "source_anchor": [
+        274,
+        516
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 489,
+        "value": 0.10633946830265849
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "north_civilian_white_harbor_fish_seller",
+      "name": "The North — White Harbor fish seller",
+      "group_key": "regional_north",
+      "kind": "regional_civilian",
+      "native_path": "north_civilian_white_harbor_fish_seller.png",
+      "sha256": "0370ebfa75a388e09afc175b3da5a651b9868fb665d7668eaac43eae3d177bca",
+      "decoded_rgba_sha256": "3c06230f9f736c43c08fb866423af9edbc239e88066634594541bee8d9efbf59",
+      "frame": {
+        "x": 448,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2602,
+        "visible_pixels": 1494,
+        "partial_alpha_pixels": 1494
+      },
+      "source_master": "../masters/region-north-v01.png",
+      "source_master_sha256": "cc21d905790904c619bffcebaa28651ca965e015a83136f9ecc8a490e87f92d6",
+      "extraction_report": "region-north-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        530,
+        0,
+        1020,
+        525
+      ],
+      "source_regions_xyxy": [
+        [
+          530,
+          0,
+          1020,
+          525
+        ]
+      ],
+      "source_anchor": [
+        771,
+        519
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 489,
+        "value": 0.10633946830265849
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "north_civilian_upland_household_trader",
+      "name": "The North — Upland household trader",
+      "group_key": "regional_north",
+      "kind": "regional_civilian",
+      "native_path": "north_civilian_upland_household_trader.png",
+      "sha256": "ad6c1364f76f5994d9319af212c9730614e8ab181e40cd11354e1c759ee6329c",
+      "decoded_rgba_sha256": "4e3826a79ac2dea5eea45ebf5c7a472a9a8fdd711ec205b31951f990c3645178",
+      "frame": {
+        "x": 512,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2711,
+        "visible_pixels": 1385,
+        "partial_alpha_pixels": 1385
+      },
+      "source_master": "../masters/region-north-v01.png",
+      "source_master_sha256": "cc21d905790904c619bffcebaa28651ca965e015a83136f9ecc8a490e87f92d6",
+      "extraction_report": "region-north-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1085,
+        0,
+        1450,
+        530
+      ],
+      "source_regions_xyxy": [
+        [
+          1085,
+          0,
+          1450,
+          530
+        ]
+      ],
+      "source_anchor": [
+        1270,
+        523
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 489,
+        "value": 0.10633946830265849
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "north_soldier_household_spear_retainer",
+      "name": "The North — Household spear retainer",
+      "group_key": "regional_north",
+      "kind": "regional_soldier",
+      "native_path": "north_soldier_household_spear_retainer.png",
+      "sha256": "fe27c197be511177a6a3cf0ebcb832dc293bfe141029d23aae9254bd3c1e68ca",
+      "decoded_rgba_sha256": "f6be12a5203dee3ed7045969c6a4fd1e3654b0def2eb16c08a010b7dfd495476",
+      "frame": {
+        "x": 576,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2588,
+        "visible_pixels": 1508,
+        "partial_alpha_pixels": 1508
+      },
+      "source_master": "../masters/region-north-v01.png",
+      "source_master_sha256": "cc21d905790904c619bffcebaa28651ca965e015a83136f9ecc8a490e87f92d6",
+      "extraction_report": "region-north-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        75,
+        510,
+        460,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          135,
+          510,
+          175,
+          525
+        ],
+        [
+          75,
+          525,
+          460,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        272,
+        1009
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 489,
+        "value": 0.10633946830265849
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "north_soldier_woodland_bow_levy",
+      "name": "The North — Woodland bow levy",
+      "group_key": "regional_north",
+      "kind": "regional_soldier",
+      "native_path": "north_soldier_woodland_bow_levy.png",
+      "sha256": "6db0219a664c9ad5b518156f0492fedd083bb22edb26780844a5e2813e2f6fe4",
+      "decoded_rgba_sha256": "b5bc665b733d26512edd8e5fd6fa068ca76f2b5fda9491ee201a6f80690d474c",
+      "frame": {
+        "x": 640,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2652,
+        "visible_pixels": 1444,
+        "partial_alpha_pixels": 1436
+      },
+      "source_master": "../masters/weapon-readability-v02.png",
+      "source_master_sha256": "ca4435ec0ba6781eb54183c9b4315a79c4f76eebde092c5adc5b773a78bc111d",
+      "extraction_report": "weapon-readability-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        115,
+        25,
+        600,
+        620
+      ],
+      "source_regions_xyxy": [
+        [
+          115,
+          25,
+          600,
+          620
+        ]
+      ],
+      "source_anchor": [
+        357,
+        614
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 568,
+        "value": 0.09154929577464789
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "reference_model": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "north_soldier_upland_clan_fighter",
+      "name": "The North — Upland clan fighter",
+      "group_key": "regional_north",
+      "kind": "regional_soldier",
+      "native_path": "north_soldier_upland_clan_fighter.png",
+      "sha256": "145aaae1bf7a5f61da8dcf4b8c164cabb3eb33e3a9311106db6b245751b40431",
+      "decoded_rgba_sha256": "d49ade30b14674ea473fe85f3ef87f907ee6cf88a3fe10cfac2ac8af8e162e28",
+      "frame": {
+        "x": 704,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2610,
+        "visible_pixels": 1486,
+        "partial_alpha_pixels": 1486
+      },
+      "source_master": "../masters/region-north-v01.png",
+      "source_master_sha256": "cc21d905790904c619bffcebaa28651ca965e015a83136f9ecc8a490e87f92d6",
+      "extraction_report": "region-north-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1045,
+        530,
+        1475,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1045,
+          530,
+          1475,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1260,
+        1011
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 489,
+        "value": 0.10633946830265849
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "vale_civilian_valley_orchard_keeper",
+      "name": "The Vale — Valley orchard keeper",
+      "group_key": "regional_vale",
+      "kind": "regional_civilian",
+      "native_path": "vale_civilian_valley_orchard_keeper.png",
+      "sha256": "7844290bef59dca4abae9f7cf69e3dcc573dcb005135775b036466bce4ff208a",
+      "decoded_rgba_sha256": "cd7bea48e46a2bffb4a2c337ddf6cb53bbcdfb9b42b803c464f0d659264868d6",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2843,
+        "visible_pixels": 1253,
+        "partial_alpha_pixels": 1253
+      },
+      "source_master": "../masters/region-vale-v01.png",
+      "source_master_sha256": "454ba8ea82fcb5a05acec9dd3658da24da57ec12f57e84d8da186b3040787d24",
+      "extraction_report": "region-vale-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        100,
+        0,
+        485,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          100,
+          0,
+          485,
+          470
+        ],
+        [
+          180,
+          470,
+          485,
+          515
+        ]
+      ],
+      "source_anchor": [
+        285,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "vale_civilian_pass_muleteer",
+      "name": "The Vale — Pass muleteer",
+      "group_key": "regional_vale",
+      "kind": "regional_civilian",
+      "native_path": "vale_civilian_pass_muleteer.png",
+      "sha256": "2362aed26a7b546c62442e08d017e288f839916a1ed2d90a85b17715d42f0805",
+      "decoded_rgba_sha256": "797e440f58b4c15f7883f9e33ae2ea5f0d3d196ca0dcc30a92aa23585255ad62",
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2708,
+        "visible_pixels": 1388,
+        "partial_alpha_pixels": 1388
+      },
+      "source_master": "../masters/region-vale-v01.png",
+      "source_master_sha256": "454ba8ea82fcb5a05acec9dd3658da24da57ec12f57e84d8da186b3040787d24",
+      "extraction_report": "region-vale-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        575,
+        0,
+        935,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          575,
+          0,
+          935,
+          515
+        ]
+      ],
+      "source_anchor": [
+        760,
+        511
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "vale_civilian_gulltown_cloth_merchant",
+      "name": "The Vale — Gulltown cloth merchant",
+      "group_key": "regional_vale",
+      "kind": "regional_civilian",
+      "native_path": "vale_civilian_gulltown_cloth_merchant.png",
+      "sha256": "524c32d4df1d616793317904a0dada9ce46fcb90acca80606a7a4949d475fd10",
+      "decoded_rgba_sha256": "2024fd4bbe15feee072345457860c0a31c7086802d0ba345e3830530a9349ddb",
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2801,
+        "visible_pixels": 1295,
+        "partial_alpha_pixels": 1295
+      },
+      "source_master": "../masters/region-vale-v01.png",
+      "source_master_sha256": "454ba8ea82fcb5a05acec9dd3658da24da57ec12f57e84d8da186b3040787d24",
+      "extraction_report": "region-vale-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1080,
+        0,
+        1410,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          1080,
+          0,
+          1410,
+          520
+        ]
+      ],
+      "source_anchor": [
+        1250,
+        514
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "vale_soldier_household_knight",
+      "name": "The Vale — Household knight",
+      "group_key": "regional_vale",
+      "kind": "regional_soldier",
+      "native_path": "vale_soldier_household_knight.png",
+      "sha256": "89bd2679944a882f215ea50ba627c68b5d3cc67897845dc64eea4d95c85a0d62",
+      "decoded_rgba_sha256": "4b4c554eb3109c49213b22e8318be2080bf56edc1288a22dc60e441ff91ac10e",
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2555,
+        "visible_pixels": 1541,
+        "partial_alpha_pixels": 1541
+      },
+      "source_master": "../masters/region-vale-v01.png",
+      "source_master_sha256": "454ba8ea82fcb5a05acec9dd3658da24da57ec12f57e84d8da186b3040787d24",
+      "extraction_report": "region-vale-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        100,
+        470,
+        490,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          100,
+          470,
+          180,
+          520
+        ],
+        [
+          100,
+          520,
+          490,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        287,
+        1005
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "vale_soldier_pass_gate_guard",
+      "name": "The Vale — Pass gate guard",
+      "group_key": "regional_vale",
+      "kind": "regional_soldier",
+      "native_path": "vale_soldier_pass_gate_guard.png",
+      "sha256": "86266b261134bfd1494b747dbfad77d196384c43d2a093eb8e32a98524ef0f84",
+      "decoded_rgba_sha256": "a31fe1ba8e84d165129d495408eb93a8dafaff34abea1e9f045f5ae9256e8420",
+      "frame": {
+        "x": 256,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2699,
+        "visible_pixels": 1397,
+        "partial_alpha_pixels": 1397
+      },
+      "source_master": "../masters/region-vale-v01.png",
+      "source_master_sha256": "454ba8ea82fcb5a05acec9dd3658da24da57ec12f57e84d8da186b3040787d24",
+      "extraction_report": "region-vale-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        590,
+        515,
+        965,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          515,
+          965,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        771,
+        1006
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "vale_soldier_valley_bow_levy",
+      "name": "The Vale — Valley bow levy",
+      "group_key": "regional_vale",
+      "kind": "regional_soldier",
+      "native_path": "vale_soldier_valley_bow_levy.png",
+      "sha256": "ac0d148d6981630e0a961644702266f6c073ea1250cb17081b6272cd7447d06a",
+      "decoded_rgba_sha256": "45e594dda2f87dd03bff5dbfafa7b4f76143ce76f1213e512d9e9fc6318518ce",
+      "frame": {
+        "x": 320,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2667,
+        "visible_pixels": 1429,
+        "partial_alpha_pixels": 1423
+      },
+      "source_master": "../masters/weapon-readability-v02.png",
+      "source_master_sha256": "ca4435ec0ba6781eb54183c9b4315a79c4f76eebde092c5adc5b773a78bc111d",
+      "extraction_report": "weapon-readability-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        670,
+        40,
+        1130,
+        620
+      ],
+      "source_regions_xyxy": [
+        [
+          670,
+          40,
+          1130,
+          620
+        ]
+      ],
+      "source_anchor": [
+        900,
+        614
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 554,
+        "value": 0.09386281588447654
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "reference_model": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "riverlands_civilian_ferry_keeper",
+      "name": "The Riverlands — Ferry keeper",
+      "group_key": "regional_riverlands",
+      "kind": "regional_civilian",
+      "native_path": "riverlands_civilian_ferry_keeper.png",
+      "sha256": "fb0417770e95eed11a869bb0a3eed8499638aadcb9ed51d404c24d01a57ec734",
+      "decoded_rgba_sha256": "2d84ee6e9461ce6fb125dd70181f5a66d3fe5aabe915e858e82c24252fd5e61d",
+      "frame": {
+        "x": 384,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2729,
+        "visible_pixels": 1367,
+        "partial_alpha_pixels": 1367
+      },
+      "source_master": "../masters/region-riverlands-v01.png",
+      "source_master_sha256": "b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee",
+      "extraction_report": "region-riverlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        105,
+        0,
+        435,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          105,
+          0,
+          435,
+          515
+        ]
+      ],
+      "source_anchor": [
+        269,
+        513
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "riverlands_civilian_grain_mill_worker",
+      "name": "The Riverlands — Grain mill worker",
+      "group_key": "regional_riverlands",
+      "kind": "regional_civilian",
+      "native_path": "riverlands_civilian_grain_mill_worker.png",
+      "sha256": "a346e636fac738386352e894e5f82f8f5a18a90c4edbe530e7209fa29b2688c8",
+      "decoded_rgba_sha256": "64b2473bcff16043103b7b98c7bfd0a95808099f36c4499b87add83775bce2b9",
+      "frame": {
+        "x": 448,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2748,
+        "visible_pixels": 1348,
+        "partial_alpha_pixels": 1348
+      },
+      "source_master": "../masters/region-riverlands-v01.png",
+      "source_master_sha256": "b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee",
+      "extraction_report": "region-riverlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        585,
+        25,
+        975,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          25,
+          975,
+          515
+        ]
+      ],
+      "source_anchor": [
+        774,
+        513
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "riverlands_civilian_roadside_innkeeper",
+      "name": "The Riverlands — Roadside innkeeper",
+      "group_key": "regional_riverlands",
+      "kind": "regional_civilian",
+      "native_path": "riverlands_civilian_roadside_innkeeper.png",
+      "sha256": "97e92eeeaef844a95dcc5a18970b67301d203668298cf46f7b612fec2552753b",
+      "decoded_rgba_sha256": "64d0c3aebdc8504598fdef0a0586135d103bec9e69a00b4f676d6ea59e096949",
+      "frame": {
+        "x": 512,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2721,
+        "visible_pixels": 1375,
+        "partial_alpha_pixels": 1375
+      },
+      "source_master": "../masters/region-riverlands-v01.png",
+      "source_master_sha256": "b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee",
+      "extraction_report": "region-riverlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1075,
+        25,
+        1415,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          1075,
+          25,
+          1415,
+          515
+        ]
+      ],
+      "source_anchor": [
+        1250,
+        513
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "riverlands_soldier_river_ford_spear_levy",
+      "name": "The Riverlands — River-ford spear levy",
+      "group_key": "regional_riverlands",
+      "kind": "regional_soldier",
+      "native_path": "riverlands_soldier_river_ford_spear_levy.png",
+      "sha256": "a2003e3732a5e68da419cb9eb766baaaffcf2ef10b20234cac1843498404e9bf",
+      "decoded_rgba_sha256": "cb2f0fb0d5fe370ee4ad4cbc35ed92a1b3fa827147f18db6bc337ec11acb4296",
+      "frame": {
+        "x": 576,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2700,
+        "visible_pixels": 1396,
+        "partial_alpha_pixels": 1396
+      },
+      "source_master": "../masters/region-riverlands-v01.png",
+      "source_master_sha256": "b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee",
+      "extraction_report": "region-riverlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        105,
+        515,
+        470,
+        1018
+      ],
+      "source_regions_xyxy": [
+        [
+          105,
+          515,
+          470,
+          1018
+        ]
+      ],
+      "source_anchor": [
+        276,
+        1000
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "riverlands_soldier_river_lord_man_at_arms",
+      "name": "The Riverlands — River-lord man-at-arms",
+      "group_key": "regional_riverlands",
+      "kind": "regional_soldier",
+      "native_path": "riverlands_soldier_river_lord_man_at_arms.png",
+      "sha256": "81f26bb201145d9c5eda2445a60cd3c304c01c6abd8ea4cb63dfdf58f6f5d686",
+      "decoded_rgba_sha256": "4836d9605a7a98820a56735f7a6398a3d956b2cd17d85f51aefa46400e4b3f2d",
+      "frame": {
+        "x": 640,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2683,
+        "visible_pixels": 1413,
+        "partial_alpha_pixels": 1413
+      },
+      "source_master": "../masters/region-riverlands-v01.png",
+      "source_master_sha256": "b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee",
+      "extraction_report": "region-riverlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        585,
+        515,
+        965,
+        1018
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          515,
+          965,
+          1018
+        ]
+      ],
+      "source_anchor": [
+        770,
+        1000
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 469,
+        "value": 0.11087420042643924
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "riverlands_soldier_woodland_scout_archer",
+      "name": "The Riverlands — Woodland scout archer",
+      "group_key": "regional_riverlands",
+      "kind": "regional_soldier",
+      "native_path": "riverlands_soldier_woodland_scout_archer.png",
+      "sha256": "9d27cb51b32d1cadfe29b4430efa61256b1c485f83e387b88e0654091b9527b1",
+      "decoded_rgba_sha256": "b5dcd0427d3dbb5792ed3d2eb5c3057ba5ce26fc93b87df721608c82f8f0fab7",
+      "frame": {
+        "x": 704,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2673,
+        "visible_pixels": 1423,
+        "partial_alpha_pixels": 1414
+      },
+      "source_master": "../masters/weapon-readability-v02.png",
+      "source_master_sha256": "ca4435ec0ba6781eb54183c9b4315a79c4f76eebde092c5adc5b773a78bc111d",
+      "extraction_report": "weapon-readability-v02-extraction-report.json",
+      "source_rect_xyxy": [
+        140,
+        645,
+        590,
+        1230
+      ],
+      "source_regions_xyxy": [
+        [
+          140,
+          645,
+          590,
+          1230
+        ]
+      ],
+      "source_anchor": [
+        355,
+        1212
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 546,
+        "value": 0.09523809523809523
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "reference_model": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "westerlands_civilian_mine_laborer",
+      "name": "The Westerlands — Mine laborer",
+      "group_key": "regional_westerlands",
+      "kind": "regional_civilian",
+      "native_path": "westerlands_civilian_mine_laborer.png",
+      "sha256": "5269f59b4a3cc5faf6bd424845c96f85d3de15069e0447a003fe335ce7cfd4c5",
+      "decoded_rgba_sha256": "75710e6efd5ad724cf70d85f0aee0b47133d9209bae12be4d25dee12d0761a09",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2612,
+        "visible_pixels": 1484,
+        "partial_alpha_pixels": 1484
+      },
+      "source_master": "../masters/region-westerlands-v01.png",
+      "source_master_sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5",
+      "extraction_report": "region-westerlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        115,
+        0,
+        545,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          115,
+          0,
+          545,
+          520
+        ]
+      ],
+      "source_anchor": [
+        306,
+        512
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "westerlands_civilian_lannisport_metalworker",
+      "name": "The Westerlands — Lannisport metalworker",
+      "group_key": "regional_westerlands",
+      "kind": "regional_civilian",
+      "native_path": "westerlands_civilian_lannisport_metalworker.png",
+      "sha256": "f348c8cb589cd43b92599b13bf8e64754a86d36a07e5ce87c373509638cb7080",
+      "decoded_rgba_sha256": "e33582f10e33053700ca46e1c62debae5cdf13b4f905a4fe1e9fba472a231b17",
+      "frame": {
+        "x": 64,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2883,
+        "visible_pixels": 1213,
+        "partial_alpha_pixels": 1213
+      },
+      "source_master": "../masters/region-westerlands-v01.png",
+      "source_master_sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5",
+      "extraction_report": "region-westerlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        605,
+        5,
+        965,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          5,
+          965,
+          520
+        ]
+      ],
+      "source_anchor": [
+        772,
+        512
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "westerlands_civilian_prosperous_town_factor",
+      "name": "The Westerlands — Prosperous town factor",
+      "group_key": "regional_westerlands",
+      "kind": "regional_civilian",
+      "native_path": "westerlands_civilian_prosperous_town_factor.png",
+      "sha256": "8a5ef351a17c1b74b02823a32f4baecab2b05ed35355fc7232778b01dcd41a94",
+      "decoded_rgba_sha256": "1568122a0e6569a8a604e7294c23f43a14b2c6cb5ca4e0263ae22ed250ad0790",
+      "frame": {
+        "x": 128,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2710,
+        "visible_pixels": 1386,
+        "partial_alpha_pixels": 1386
+      },
+      "source_master": "../masters/region-westerlands-v01.png",
+      "source_master_sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5",
+      "extraction_report": "region-westerlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1050,
+        0,
+        1430,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          1050,
+          0,
+          1430,
+          520
+        ]
+      ],
+      "source_anchor": [
+        1242,
+        515
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "westerlands_soldier_local_farm_levy",
+      "name": "The Westerlands — Local farm levy",
+      "group_key": "regional_westerlands",
+      "kind": "regional_soldier",
+      "native_path": "westerlands_soldier_local_farm_levy.png",
+      "sha256": "26d24a42e9af05d2ba51a6bca25b818d0b1c89356458feb484a45f07d3c0c9c8",
+      "decoded_rgba_sha256": "ddc396e2f75e5b50ce447fe39f27e714754be3073ebfbbd3c82e55671facf168",
+      "frame": {
+        "x": 192,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2772,
+        "visible_pixels": 1324,
+        "partial_alpha_pixels": 1324
+      },
+      "source_master": "../masters/region-westerlands-v01.png",
+      "source_master_sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5",
+      "extraction_report": "region-westerlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        155,
+        520,
+        530,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          155,
+          520,
+          530,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        333,
+        1013
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "westerlands_soldier_household_armored_retainer",
+      "name": "The Westerlands — Household armored retainer",
+      "group_key": "regional_westerlands",
+      "kind": "regional_soldier",
+      "native_path": "westerlands_soldier_household_armored_retainer.png",
+      "sha256": "f3fc70112d3f4eff1bd8cc1001a65a2d96b09123ebe68bf3c63980559443eae4",
+      "decoded_rgba_sha256": "311464a305c371c7fad3199b1a8bb96c037ac232b310d53b1c20faf245935f6f",
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2667,
+        "visible_pixels": 1429,
+        "partial_alpha_pixels": 1429
+      },
+      "source_master": "../masters/region-westerlands-v01.png",
+      "source_master_sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5",
+      "extraction_report": "region-westerlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        585,
+        520,
+        975,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          520,
+          975,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        779,
+        1013
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "westerlands_soldier_town_crossbow_guard",
+      "name": "The Westerlands — Town crossbow guard",
+      "group_key": "regional_westerlands",
+      "kind": "regional_soldier",
+      "native_path": "westerlands_soldier_town_crossbow_guard.png",
+      "sha256": "7cf859083c3b0a47f1c5ef2ddc9575805c4d1539d933d21e017d984faef7e9e3",
+      "decoded_rgba_sha256": "b0a1149d629fe5595ccbc87b883aa15922edeb4cdd8ebf91ee67a9a6614f5352",
+      "frame": {
+        "x": 320,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2991,
+        "visible_pixels": 1105,
+        "partial_alpha_pixels": 1105
+      },
+      "source_master": "../masters/region-westerlands-v01.png",
+      "source_master_sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5",
+      "extraction_report": "region-westerlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1080,
+        520,
+        1435,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1080,
+          520,
+          1435,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1231,
+        1013
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "reach_civilian_orchard_laborer",
+      "name": "The Reach — Orchard laborer",
+      "group_key": "regional_reach",
+      "kind": "regional_civilian",
+      "native_path": "reach_civilian_orchard_laborer.png",
+      "sha256": "87ba7f02f0b25444f5783078b295e401ffbdf84f4e367d87c4ee7df020bda356",
+      "decoded_rgba_sha256": "f3159aa9809f08993fef72b0c0facc1b8c3bd2729880386fd9b2b84847205be8",
+      "frame": {
+        "x": 384,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2649,
+        "visible_pixels": 1447,
+        "partial_alpha_pixels": 1447
+      },
+      "source_master": "../masters/region-reach-v01.png",
+      "source_master_sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+      "extraction_report": "region-reach-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        95,
+        0,
+        505,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          95,
+          0,
+          505,
+          485
+        ],
+        [
+          185,
+          485,
+          505,
+          515
+        ]
+      ],
+      "source_anchor": [
+        308,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "reach_civilian_vineyard_cooper",
+      "name": "The Reach — Vineyard cooper",
+      "group_key": "regional_reach",
+      "kind": "regional_civilian",
+      "native_path": "reach_civilian_vineyard_cooper.png",
+      "sha256": "7d468002352bfff49200852162d4eb3ff467ce86b711b84499003ee66a85641f",
+      "decoded_rgba_sha256": "a276c34a733db2a193a49210463ec46d4d3e8df6b27af2b5d52c8d5ab06ea10f",
+      "frame": {
+        "x": 448,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2734,
+        "visible_pixels": 1362,
+        "partial_alpha_pixels": 1362
+      },
+      "source_master": "../masters/region-reach-v01.png",
+      "source_master_sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+      "extraction_report": "region-reach-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        570,
+        20,
+        970,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          570,
+          20,
+          970,
+          485
+        ],
+        [
+          653,
+          485,
+          970,
+          515
+        ]
+      ],
+      "source_anchor": [
+        766,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "reach_civilian_oldtown_bookseller",
+      "name": "The Reach — Oldtown bookseller",
+      "group_key": "regional_reach",
+      "kind": "regional_civilian",
+      "native_path": "reach_civilian_oldtown_bookseller.png",
+      "sha256": "0cd27992fd0abd40049998bdcc6b8a235548b01a7f6b3211f2ed5c4cf3192222",
+      "decoded_rgba_sha256": "9af17569fa83d291a65ba572b8114e0fd37e8affdcf7c45179339c53d8029bdd",
+      "frame": {
+        "x": 512,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2835,
+        "visible_pixels": 1261,
+        "partial_alpha_pixels": 1261
+      },
+      "source_master": "../masters/region-reach-v01.png",
+      "source_master_sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+      "extraction_report": "region-reach-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1090,
+        20,
+        1435,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          1090,
+          20,
+          1435,
+          520
+        ]
+      ],
+      "source_anchor": [
+        1255,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "reach_soldier_landed_household_knight",
+      "name": "The Reach — Landed household knight",
+      "group_key": "regional_reach",
+      "kind": "regional_soldier",
+      "native_path": "reach_soldier_landed_household_knight.png",
+      "sha256": "a5f043ce6474f178b32ec933290c30002ef75a442718b797c9ba30050d49f677",
+      "decoded_rgba_sha256": "b56a831d0564d81aa31982affd2d5a7a3afd700c3b46d9d703aafb391747bdf9",
+      "frame": {
+        "x": 576,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2486,
+        "visible_pixels": 1610,
+        "partial_alpha_pixels": 1610
+      },
+      "source_master": "../masters/region-reach-v01.png",
+      "source_master_sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+      "extraction_report": "region-reach-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        120,
+        485,
+        490,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          130,
+          485,
+          185,
+          520
+        ],
+        [
+          120,
+          520,
+          490,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        305,
+        1006
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "reach_soldier_town_pike_or_spear_guard",
+      "name": "The Reach — Town pike or spear guard",
+      "group_key": "regional_reach",
+      "kind": "regional_soldier",
+      "native_path": "reach_soldier_town_pike_or_spear_guard.png",
+      "sha256": "a12b6268d8f1981b772fe4ea250e91517382ec494f85697cbf719cfe5caeba1a",
+      "decoded_rgba_sha256": "8e8a63535474f77dabc2d28c82ca10b3752d178c9abb11e895ade0e094fc6b81",
+      "frame": {
+        "x": 640,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2822,
+        "visible_pixels": 1274,
+        "partial_alpha_pixels": 1274
+      },
+      "source_master": "../masters/region-reach-v01.png",
+      "source_master_sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+      "extraction_report": "region-reach-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        600,
+        485,
+        920,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          485,
+          653,
+          520
+        ],
+        [
+          600,
+          520,
+          920,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        776,
+        1006
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "reach_soldier_rural_bow_levy",
+      "name": "The Reach — Rural bow levy",
+      "group_key": "regional_reach",
+      "kind": "regional_soldier",
+      "native_path": "reach_soldier_rural_bow_levy.png",
+      "sha256": "d33c9715575709c03be182a3b7e573d400e8dcf0d652830f9e53ee549fada8e9",
+      "decoded_rgba_sha256": "4c9678a7ac237f33dd3a468209a1a19d83316836d03b1e3cee080a11b0bf1d3c",
+      "frame": {
+        "x": 704,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2754,
+        "visible_pixels": 1342,
+        "partial_alpha_pixels": 1342
+      },
+      "source_master": "../masters/region-reach-v01.png",
+      "source_master_sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+      "extraction_report": "region-reach-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1070,
+        530,
+        1465,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1070,
+          530,
+          1465,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1240,
+        1006
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "stormlands_civilian_rainwood_forester",
+      "name": "The Stormlands — Rainwood forester",
+      "group_key": "regional_stormlands",
+      "kind": "regional_civilian",
+      "native_path": "stormlands_civilian_rainwood_forester.png",
+      "sha256": "66411aa54e22e8e1768c4fc6cbd3eb8075cb7b4d3da35ec4e83e008c02472420",
+      "decoded_rgba_sha256": "a59e88835645bdcb4b2276f6bd73b57cadfaee7adc3c86b16bcbdcb9ff69cbb0",
+      "frame": {
+        "x": 0,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2764,
+        "visible_pixels": 1332,
+        "partial_alpha_pixels": 1332
+      },
+      "source_master": "../masters/region-stormlands-v01.png",
+      "source_master_sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+      "extraction_report": "region-stormlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        110,
+        0,
+        550,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          110,
+          0,
+          550,
+          515
+        ]
+      ],
+      "source_anchor": [
+        307,
+        510
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "stormlands_civilian_coastal_net_maker",
+      "name": "The Stormlands — Coastal net maker",
+      "group_key": "regional_stormlands",
+      "kind": "regional_civilian",
+      "native_path": "stormlands_civilian_coastal_net_maker.png",
+      "sha256": "69771c7f7c2a1bfa4e012a0f2652d1015e9e02b3ff7a0866b69a8914b8822350",
+      "decoded_rgba_sha256": "5b03540b428515fa9b677d16bbf0cfc62de3a38fe4ef607598acb43b3de01a1f",
+      "frame": {
+        "x": 64,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2781,
+        "visible_pixels": 1315,
+        "partial_alpha_pixels": 1315
+      },
+      "source_master": "../masters/region-stormlands-v01.png",
+      "source_master_sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+      "extraction_report": "region-stormlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        585,
+        0,
+        980,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          0,
+          980,
+          515
+        ]
+      ],
+      "source_anchor": [
+        769,
+        511
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "stormlands_civilian_market_household_steward",
+      "name": "The Stormlands — Market household steward",
+      "group_key": "regional_stormlands",
+      "kind": "regional_civilian",
+      "native_path": "stormlands_civilian_market_household_steward.png",
+      "sha256": "dbed488357aefd3d7400a2d3f7e3a9bf8bd395d235b828d6145cbcc240b7f511",
+      "decoded_rgba_sha256": "a9af78b17338cb9ef40fd6fd1a7985f22437a7356a70cd0aaa9c02cf56bff474",
+      "frame": {
+        "x": 128,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2756,
+        "visible_pixels": 1340,
+        "partial_alpha_pixels": 1340
+      },
+      "source_master": "../masters/region-stormlands-v01.png",
+      "source_master_sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+      "extraction_report": "region-stormlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1060,
+        0,
+        1450,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          1060,
+          0,
+          1450,
+          495
+        ],
+        [
+          1135,
+          495,
+          1450,
+          515
+        ]
+      ],
+      "source_anchor": [
+        1240,
+        511
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "stormlands_soldier_castle_household_retainer",
+      "name": "The Stormlands — Castle household retainer",
+      "group_key": "regional_stormlands",
+      "kind": "regional_soldier",
+      "native_path": "stormlands_soldier_castle_household_retainer.png",
+      "sha256": "e2d9f7a78473530d986fa3c6dcc6796611f7f7d5ae25b6bc346cf1b63dcd0cdb",
+      "decoded_rgba_sha256": "80f6d9c7d665abf90726c54a10fe9029e6035b0138890c5d700ac3605342d7fe",
+      "frame": {
+        "x": 192,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2482,
+        "visible_pixels": 1614,
+        "partial_alpha_pixels": 1614
+      },
+      "source_master": "../masters/region-stormlands-v01.png",
+      "source_master_sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+      "extraction_report": "region-stormlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        100,
+        515,
+        510,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          100,
+          515,
+          510,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        309,
+        1011
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "stormlands_soldier_forest_archer",
+      "name": "The Stormlands — Forest archer",
+      "group_key": "regional_stormlands",
+      "kind": "regional_soldier",
+      "native_path": "stormlands_soldier_forest_archer.png",
+      "sha256": "347ac8777a8b75dd77d133950e3d3ea2d5a2162b44346672517709d2b6861b73",
+      "decoded_rgba_sha256": "644b277c8aff2d435cc00aab6093347a4a4abce27ab33e4d11d7db847e8e3d04",
+      "frame": {
+        "x": 256,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2738,
+        "visible_pixels": 1358,
+        "partial_alpha_pixels": 1358
+      },
+      "source_master": "../masters/region-stormlands-v01.png",
+      "source_master_sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+      "extraction_report": "region-stormlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        590,
+        515,
+        980,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          515,
+          980,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        769,
+        1011
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "stormlands_soldier_marcher_mounted_retainer",
+      "name": "The Stormlands — Marcher mounted retainer",
+      "group_key": "regional_stormlands",
+      "kind": "regional_soldier",
+      "native_path": "stormlands_soldier_marcher_mounted_retainer.png",
+      "sha256": "69ca99287f5b4875eb946ced10b5a4f66c72916c8c03cad58cf8161761d6e7fc",
+      "decoded_rgba_sha256": "bd4426f5f0814d301255facade3520f7f14d7dfef52b928b79b39c47c452731d",
+      "frame": {
+        "x": 320,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2532,
+        "visible_pixels": 1564,
+        "partial_alpha_pixels": 1564
+      },
+      "source_master": "../masters/region-stormlands-v01.png",
+      "source_master_sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+      "extraction_report": "region-stormlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1080,
+        495,
+        1470,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1090,
+          495,
+          1135,
+          520
+        ],
+        [
+          1080,
+          520,
+          1470,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1255,
+        1011
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "dorne_civilian_river_produce_seller",
+      "name": "Dorne — River produce seller",
+      "group_key": "regional_dorne",
+      "kind": "regional_civilian",
+      "native_path": "dorne_civilian_river_produce_seller.png",
+      "sha256": "e517cba71a7a9364f318034086a4c31d8d67214523a3292f1126389f86e627f7",
+      "decoded_rgba_sha256": "68879de4dfcba7df43e558552812974de8a59d4df7d6707294736a77023e889b",
+      "frame": {
+        "x": 384,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2751,
+        "visible_pixels": 1345,
+        "partial_alpha_pixels": 1345
+      },
+      "source_master": "../masters/region-dorne-v01.png",
+      "source_master_sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c",
+      "extraction_report": "region-dorne-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        110,
+        0,
+        510,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          110,
+          0,
+          510,
+          505
+        ],
+        [
+          195,
+          505,
+          510,
+          515
+        ]
+      ],
+      "source_anchor": [
+        308,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "dorne_civilian_desert_caravan_handler",
+      "name": "Dorne — Desert caravan handler",
+      "group_key": "regional_dorne",
+      "kind": "regional_civilian",
+      "native_path": "dorne_civilian_desert_caravan_handler.png",
+      "sha256": "5b8b8375f688b256a51ef67755daea5aa0eae837f9bd7848e624cd784c81559b",
+      "decoded_rgba_sha256": "1d7f21e98d94bafd910c5f9bb3dde57f42434853043a40e8e94ed919346368a3",
+      "frame": {
+        "x": 448,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2722,
+        "visible_pixels": 1374,
+        "partial_alpha_pixels": 1374
+      },
+      "source_master": "../masters/region-dorne-v01.png",
+      "source_master_sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c",
+      "extraction_report": "region-dorne-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        580,
+        0,
+        930,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          580,
+          0,
+          930,
+          515
+        ]
+      ],
+      "source_anchor": [
+        768,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "dorne_civilian_mountain_town_craft_merchant",
+      "name": "Dorne — Mountain-town craft merchant",
+      "group_key": "regional_dorne",
+      "kind": "regional_civilian",
+      "native_path": "dorne_civilian_mountain_town_craft_merchant.png",
+      "sha256": "3267d27aa4f5c1ea89c15852e4a82de63d2775969962f25c6e143ec7d729e2da",
+      "decoded_rgba_sha256": "ef68fcf1499e2d1500d9c12fab39044b32a26f207ef9f7b3d527f1e44b867604",
+      "frame": {
+        "x": 512,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2684,
+        "visible_pixels": 1412,
+        "partial_alpha_pixels": 1412
+      },
+      "source_master": "../masters/region-dorne-v01.png",
+      "source_master_sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c",
+      "extraction_report": "region-dorne-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1045,
+        10,
+        1430,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          1045,
+          10,
+          1430,
+          508
+        ],
+        [
+          1145,
+          508,
+          1430,
+          515
+        ]
+      ],
+      "source_anchor": [
+        1255,
+        509
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "dorne_soldier_spear_and_round_shield_retainer",
+      "name": "Dorne — Spear-and-round-shield retainer",
+      "group_key": "regional_dorne",
+      "kind": "regional_soldier",
+      "native_path": "dorne_soldier_spear_and_round_shield_retainer.png",
+      "sha256": "a56ba76ce9f02f8d4adbce371db22bdf9a78092f59e95854a1456881a7f4c63f",
+      "decoded_rgba_sha256": "19956f0d82b2b4bcda086ee013c8ce43553c602aa2663ccc9a72ba3e4aec9f45",
+      "frame": {
+        "x": 576,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2660,
+        "visible_pixels": 1436,
+        "partial_alpha_pixels": 1436
+      },
+      "source_master": "../masters/region-dorne-v01.png",
+      "source_master_sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c",
+      "extraction_report": "region-dorne-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        130,
+        505,
+        495,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          140,
+          505,
+          195,
+          520
+        ],
+        [
+          130,
+          520,
+          495,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        307,
+        1000
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "dorne_soldier_desert_bow_scout",
+      "name": "Dorne — Desert bow scout",
+      "group_key": "regional_dorne",
+      "kind": "regional_soldier",
+      "native_path": "dorne_soldier_desert_bow_scout.png",
+      "sha256": "11548fa5809f2edbccce411e9900b009341dded40a7dc40de5d827f2035b4662",
+      "decoded_rgba_sha256": "60f46c0f5d1a40f472b0efd332a1bec9add196f842e2ee53918edadcd62fdd1a",
+      "frame": {
+        "x": 640,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2816,
+        "visible_pixels": 1280,
+        "partial_alpha_pixels": 1280
+      },
+      "source_master": "../masters/region-dorne-v01.png",
+      "source_master_sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c",
+      "extraction_report": "region-dorne-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        605,
+        520,
+        980,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          520,
+          980,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        770,
+        1001
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "dorne_soldier_mountain_pass_man_at_arms",
+      "name": "Dorne — Mountain-pass man-at-arms",
+      "group_key": "regional_dorne",
+      "kind": "regional_soldier",
+      "native_path": "dorne_soldier_mountain_pass_man_at_arms.png",
+      "sha256": "b7f975a1bf39b3ec86897ee1710783bac0ea2c3fbc9ab657357735136795e5ea",
+      "decoded_rgba_sha256": "92c6c3984b3791deabf685ce45f90c2148149a845f38fd01f3a6e44c4fb5e6c8",
+      "frame": {
+        "x": 704,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2578,
+        "visible_pixels": 1518,
+        "partial_alpha_pixels": 1518
+      },
+      "source_master": "../masters/region-dorne-v01.png",
+      "source_master_sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c",
+      "extraction_report": "region-dorne-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1065,
+        508,
+        1445,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1100,
+          508,
+          1145,
+          525
+        ],
+        [
+          1065,
+          525,
+          1445,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1260,
+        1000
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "crownlands_civilian_street_bread_seller",
+      "name": "The Crownlands — Street bread seller",
+      "group_key": "regional_crownlands",
+      "kind": "regional_civilian",
+      "native_path": "crownlands_civilian_street_bread_seller.png",
+      "sha256": "7d9d7db3c8f63f82c03b732df4c4aeea0c26798dff2cdd1eb0c2f0c630612231",
+      "decoded_rgba_sha256": "78d615eccefd0fe43ea0b3b527f866f8a585c7950173df110bb56e0310e13843",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2882,
+        "visible_pixels": 1214,
+        "partial_alpha_pixels": 1214
+      },
+      "source_master": "../masters/region-crownlands-v01.png",
+      "source_master_sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+      "extraction_report": "region-crownlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        165,
+        0,
+        535,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          165,
+          0,
+          535,
+          500
+        ],
+        [
+          220,
+          500,
+          535,
+          520
+        ]
+      ],
+      "source_anchor": [
+        344,
+        511
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "crownlands_civilian_dockside_rope_worker",
+      "name": "The Crownlands — Dockside rope worker",
+      "group_key": "regional_crownlands",
+      "kind": "regional_civilian",
+      "native_path": "crownlands_civilian_dockside_rope_worker.png",
+      "sha256": "889e830e0a229e1c29f3c0949aa24784b96c0331792c9f3ba905751ce039546a",
+      "decoded_rgba_sha256": "d801369554d63e33360f4f55ee63a09b5dbc7e9e6a3637cc1d76f57d1a121dc0",
+      "frame": {
+        "x": 64,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2773,
+        "visible_pixels": 1323,
+        "partial_alpha_pixels": 1323
+      },
+      "source_master": "../masters/region-crownlands-v01.png",
+      "source_master_sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+      "extraction_report": "region-crownlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        590,
+        0,
+        975,
+        518
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          0,
+          975,
+          518
+        ]
+      ],
+      "source_anchor": [
+        765,
+        510
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "crownlands_civilian_prosperous_city_clerk",
+      "name": "The Crownlands — Prosperous city clerk",
+      "group_key": "regional_crownlands",
+      "kind": "regional_civilian",
+      "native_path": "crownlands_civilian_prosperous_city_clerk.png",
+      "sha256": "0d75344232acf36b437ac14d79666f7bdd3a6a35eeb247cbb36f29fc7abcf24e",
+      "decoded_rgba_sha256": "a0c4ffae7f0244db1eefb9558218e3a031ef97627e4cca8a67487aaea31832ea",
+      "frame": {
+        "x": 128,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2889,
+        "visible_pixels": 1207,
+        "partial_alpha_pixels": 1207
+      },
+      "source_master": "../masters/region-crownlands-v01.png",
+      "source_master_sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+      "extraction_report": "region-crownlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1040,
+        10,
+        1375,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          1040,
+          10,
+          1375,
+          520
+        ]
+      ],
+      "source_anchor": [
+        1200,
+        510
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "crownlands_soldier_kings_landing_city_watch",
+      "name": "The Crownlands — King’s Landing City Watch",
+      "group_key": "regional_crownlands",
+      "kind": "regional_soldier",
+      "native_path": "crownlands_soldier_kings_landing_city_watch.png",
+      "sha256": "4f57fe46e1ac31b55fb260c293090eae346bdf24857d083a35663f9cfec8bed0",
+      "decoded_rgba_sha256": "4346d882451cf6024101044c216ebc0d1590b0118ddc2105938425f925c75333",
+      "frame": {
+        "x": 192,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2637,
+        "visible_pixels": 1459,
+        "partial_alpha_pixels": 1459
+      },
+      "source_master": "../masters/region-crownlands-v01.png",
+      "source_master_sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+      "extraction_report": "region-crownlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        115,
+        500,
+        490,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          160,
+          500,
+          220,
+          525
+        ],
+        [
+          115,
+          525,
+          490,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        326,
+        1011
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "crownlands_soldier_rural_local_levy",
+      "name": "The Crownlands — Rural local levy",
+      "group_key": "regional_crownlands",
+      "kind": "regional_soldier",
+      "native_path": "crownlands_soldier_rural_local_levy.png",
+      "sha256": "fdd8e0e8c40c12b9e1ae895a960914149dde6e725fa7dde930afaedfb3b9e095",
+      "decoded_rgba_sha256": "28d6b4935ee34039000a0ee2f89e9c585e852e33c4a3c17ac3de7b2d5937ee15",
+      "frame": {
+        "x": 256,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2858,
+        "visible_pixels": 1238,
+        "partial_alpha_pixels": 1238
+      },
+      "source_master": "../masters/region-crownlands-v01.png",
+      "source_master_sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+      "extraction_report": "region-crownlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        610,
+        518,
+        955,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          610,
+          518,
+          955,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        766,
+        1011
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "crownlands_soldier_crownlands_household_retainer",
+      "name": "The Crownlands — Crownlands household retainer",
+      "group_key": "regional_crownlands",
+      "kind": "regional_soldier",
+      "native_path": "crownlands_soldier_crownlands_household_retainer.png",
+      "sha256": "9c246e315e97a39a38971f8b72bae88d2477b5674184e2b47e51d7d979ca77c9",
+      "decoded_rgba_sha256": "c3521a1f9ccb9cf93943f7beb5dd9cb0bd2bb8f33fbce2ddc82543d2216c5f18",
+      "frame": {
+        "x": 320,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2842,
+        "visible_pixels": 1254,
+        "partial_alpha_pixels": 1254
+      },
+      "source_master": "../masters/region-crownlands-v01.png",
+      "source_master_sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+      "extraction_report": "region-crownlands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1020,
+        525,
+        1375,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1020,
+          525,
+          1375,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1180,
+        1011
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "iron_islands_civilian_coastal_fish_processor",
+      "name": "The Iron Islands — Coastal fish processor",
+      "group_key": "regional_iron_islands",
+      "kind": "regional_civilian",
+      "native_path": "iron_islands_civilian_coastal_fish_processor.png",
+      "sha256": "4b6a25a8f04e6eb12c60b0e65d21b7cdaf3dd14220db9a07a8f0444cc3082f3c",
+      "decoded_rgba_sha256": "ccfe6a068656399810ce53cfdfcbcacce7450c7b11559eab8019efffe6a695fd",
+      "frame": {
+        "x": 384,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2698,
+        "visible_pixels": 1398,
+        "partial_alpha_pixels": 1398
+      },
+      "source_master": "../masters/region-iron-islands-v01.png",
+      "source_master_sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2",
+      "extraction_report": "region-iron-islands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        55,
+        0,
+        490,
+        510
+      ],
+      "source_regions_xyxy": [
+        [
+          55,
+          0,
+          490,
+          510
+        ]
+      ],
+      "source_anchor": [
+        257,
+        504
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "iron_islands_civilian_lordsport_smith",
+      "name": "The Iron Islands — Lordsport smith",
+      "group_key": "regional_iron_islands",
+      "kind": "regional_civilian",
+      "native_path": "iron_islands_civilian_lordsport_smith.png",
+      "sha256": "a5d30e8e4c601c720b24cc76d54091d8307d32c8b0afabbf3a6ea2ec63095b6a",
+      "decoded_rgba_sha256": "058eabeff99808eeab2cc0cfc1ae36ffc499da0c9328fd772d57b28be1965d08",
+      "frame": {
+        "x": 448,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2679,
+        "visible_pixels": 1417,
+        "partial_alpha_pixels": 1417
+      },
+      "source_master": "../masters/region-iron-islands-v01.png",
+      "source_master_sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2",
+      "extraction_report": "region-iron-islands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        530,
+        0,
+        995,
+        510
+      ],
+      "source_regions_xyxy": [
+        [
+          530,
+          0,
+          995,
+          510
+        ]
+      ],
+      "source_anchor": [
+        750,
+        504
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "iron_islands_civilian_ship_owning_trader",
+      "name": "The Iron Islands — Ship-owning trader",
+      "group_key": "regional_iron_islands",
+      "kind": "regional_civilian",
+      "native_path": "iron_islands_civilian_ship_owning_trader.png",
+      "sha256": "499e11da96a94a978679448cc3618c9292a3a212e9256109b457486a68296c0d",
+      "decoded_rgba_sha256": "d99eed7aab97996cb9abd2c6feea13c5783790fead48f42888caafaf3e08a48c",
+      "frame": {
+        "x": 512,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2837,
+        "visible_pixels": 1259,
+        "partial_alpha_pixels": 1259
+      },
+      "source_master": "../masters/region-iron-islands-v01.png",
+      "source_master_sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2",
+      "extraction_report": "region-iron-islands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1090,
+        0,
+        1445,
+        510
+      ],
+      "source_regions_xyxy": [
+        [
+          1090,
+          0,
+          1445,
+          510
+        ]
+      ],
+      "source_anchor": [
+        1250,
+        503
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "iron_islands_soldier_longship_boarding_fighter",
+      "name": "The Iron Islands — Longship boarding fighter",
+      "group_key": "regional_iron_islands",
+      "kind": "regional_soldier",
+      "native_path": "iron_islands_soldier_longship_boarding_fighter.png",
+      "sha256": "665c248809e387805b5d82ee595eee5d6a9bc26de4f0737d886fe9fdeb284d04",
+      "decoded_rgba_sha256": "ae8f2189714407da5a5e754e364a07d137ec2ddc9f8bcdaab686ee8b234a1625",
+      "frame": {
+        "x": 576,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2610,
+        "visible_pixels": 1486,
+        "partial_alpha_pixels": 1486
+      },
+      "source_master": "../masters/region-iron-islands-v01.png",
+      "source_master_sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2",
+      "extraction_report": "region-iron-islands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        5,
+        510,
+        495,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          5,
+          510,
+          495,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        254,
+        1005
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "iron_islands_soldier_shipboard_bowman",
+      "name": "The Iron Islands — Shipboard bowman",
+      "group_key": "regional_iron_islands",
+      "kind": "regional_soldier",
+      "native_path": "iron_islands_soldier_shipboard_bowman.png",
+      "sha256": "64e409290efb032f3ecb3963a0fbf9a18e0cb0abf56120937878704659dc416e",
+      "decoded_rgba_sha256": "758b3f04a9af5af5fe9b25d97b3f3d9ef597039fb2eca9a7f780915786d1c2c0",
+      "frame": {
+        "x": 640,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2844,
+        "visible_pixels": 1252,
+        "partial_alpha_pixels": 1252
+      },
+      "source_master": "../masters/region-iron-islands-v01.png",
+      "source_master_sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2",
+      "extraction_report": "region-iron-islands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        585,
+        510,
+        955,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          510,
+          955,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        750,
+        1005
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "iron_islands_soldier_harbor_household_guard",
+      "name": "The Iron Islands — Harbor household guard",
+      "group_key": "regional_iron_islands",
+      "kind": "regional_soldier",
+      "native_path": "iron_islands_soldier_harbor_household_guard.png",
+      "sha256": "1d9cdd495f00866255085f1a7ca814c75959a5ec1a357daaad9998db50949163",
+      "decoded_rgba_sha256": "1343e931338ac8f9cf04c42fe52f708ca1c15be000edb1c2fb4e6d90d42c190e",
+      "frame": {
+        "x": 704,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2464,
+        "visible_pixels": 1632,
+        "partial_alpha_pixels": 1632
+      },
+      "source_master": "../masters/region-iron-islands-v01.png",
+      "source_master_sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2",
+      "extraction_report": "region-iron-islands-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1060,
+        510,
+        1470,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1060,
+          510,
+          1470,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1260,
+        1005
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "free_folk_civilian_hide_worker",
+      "name": "Free Folk · Beyond the Wall — Hide worker",
+      "group_key": "regional_free_folk",
+      "kind": "regional_civilian",
+      "native_path": "free_folk_civilian_hide_worker.png",
+      "sha256": "2e563c5c52d4aa0add86451a82bdef2371b6eb394b4d56c22700278a6dd678a4",
+      "decoded_rgba_sha256": "017c07801a892b6ef590809b612ff2220ab837f0c6ece0d53e433ac501a2a471",
+      "frame": {
+        "x": 0,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2618,
+        "visible_pixels": 1478,
+        "partial_alpha_pixels": 1478
+      },
+      "source_master": "../masters/region-free-folk-v01.png",
+      "source_master_sha256": "e1cf098598998005aa816d55593e3a8103ecb87f5e5b5cf16868e1b7a91aea1c",
+      "extraction_report": "region-free-folk-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        75,
+        0,
+        510,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          75,
+          0,
+          510,
+          500
+        ],
+        [
+          160,
+          500,
+          510,
+          520
+        ]
+      ],
+      "source_anchor": [
+        285,
+        512
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "free_folk_civilian_forest_trapper",
+      "name": "Free Folk · Beyond the Wall — Forest trapper",
+      "group_key": "regional_free_folk",
+      "kind": "regional_civilian",
+      "native_path": "free_folk_civilian_forest_trapper.png",
+      "sha256": "5193bbf7186f2a3041f2ccbcf8d88f0bd964258c75f0ce4b0942e33c24eef8ca",
+      "decoded_rgba_sha256": "cc7aab46cd468cfe7031aac8a0ff8ee5f3cbd46a4405d182af32c0b680cc6227",
+      "frame": {
+        "x": 64,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2558,
+        "visible_pixels": 1538,
+        "partial_alpha_pixels": 1538
+      },
+      "source_master": "../masters/region-free-folk-v01.png",
+      "source_master_sha256": "e1cf098598998005aa816d55593e3a8103ecb87f5e5b5cf16868e1b7a91aea1c",
+      "extraction_report": "region-free-folk-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        580,
+        0,
+        945,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          580,
+          0,
+          945,
+          520
+        ]
+      ],
+      "source_anchor": [
+        770,
+        515
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "free_folk_civilian_camp_provision_keeper",
+      "name": "Free Folk · Beyond the Wall — Camp provision keeper",
+      "group_key": "regional_free_folk",
+      "kind": "regional_civilian",
+      "native_path": "free_folk_civilian_camp_provision_keeper.png",
+      "sha256": "bc139591b688e9847af123e132b279aed10501eb6cafb3e65fae7f0d0008184b",
+      "decoded_rgba_sha256": "9e6a26e12a44b53f32c499142913c87cb1d4d71c7d38a91d6b202b2fb54da0c6",
+      "frame": {
+        "x": 128,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2353,
+        "visible_pixels": 1743,
+        "partial_alpha_pixels": 1743
+      },
+      "source_master": "../masters/region-free-folk-v01.png",
+      "source_master_sha256": "e1cf098598998005aa816d55593e3a8103ecb87f5e5b5cf16868e1b7a91aea1c",
+      "extraction_report": "region-free-folk-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1025,
+        0,
+        1470,
+        520
+      ],
+      "source_regions_xyxy": [
+        [
+          1025,
+          0,
+          1470,
+          520
+        ]
+      ],
+      "source_anchor": [
+        1250,
+        507
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "free_folk_soldier_spearwife",
+      "name": "Free Folk · Beyond the Wall — Spearwife",
+      "group_key": "regional_free_folk",
+      "kind": "regional_soldier",
+      "native_path": "free_folk_soldier_spearwife.png",
+      "sha256": "cc982e73dadc051e799cb0064315d371de41e9dc97881e0711a6984fccc020f3",
+      "decoded_rgba_sha256": "1de10e42e9e789c6a3b008cd85954880449894b08a49d3cf3ef46b0c9d4f08f6",
+      "frame": {
+        "x": 192,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2506,
+        "visible_pixels": 1590,
+        "partial_alpha_pixels": 1590
+      },
+      "source_master": "../masters/region-free-folk-v01.png",
+      "source_master_sha256": "e1cf098598998005aa816d55593e3a8103ecb87f5e5b5cf16868e1b7a91aea1c",
+      "extraction_report": "region-free-folk-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        90,
+        500,
+        500,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          100,
+          500,
+          160,
+          525
+        ],
+        [
+          90,
+          525,
+          500,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        278,
+        1010
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "free_folk_soldier_forest_bow_hunter_warrior",
+      "name": "Free Folk · Beyond the Wall — Forest bow hunter-warrior",
+      "group_key": "regional_free_folk",
+      "kind": "regional_soldier",
+      "native_path": "free_folk_soldier_forest_bow_hunter_warrior.png",
+      "sha256": "23b307a7c1bd7654528194322e5b371ed6713d56ea0220624e88983788a40d53",
+      "decoded_rgba_sha256": "0b9c0073505fb8c5495cd0d24165b8763f9779716691be18c24aa8f7142513b1",
+      "frame": {
+        "x": 256,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2683,
+        "visible_pixels": 1413,
+        "partial_alpha_pixels": 1413
+      },
+      "source_master": "../masters/region-free-folk-v01.png",
+      "source_master_sha256": "e1cf098598998005aa816d55593e3a8103ecb87f5e5b5cf16868e1b7a91aea1c",
+      "extraction_report": "region-free-folk-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        595,
+        520,
+        1010,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          595,
+          520,
+          1010,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        770,
+        1010
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "free_folk_soldier_independent_axe_fighter",
+      "name": "Free Folk · Beyond the Wall — Independent axe fighter",
+      "group_key": "regional_free_folk",
+      "kind": "regional_soldier",
+      "native_path": "free_folk_soldier_independent_axe_fighter.png",
+      "sha256": "9006ca97c038fa9ffc10da8bf64423228a852f01f3bbc74800f5f38a76f4295a",
+      "decoded_rgba_sha256": "54983fd38c3808040a2cc4dee10ac11dee877b9b91e4b35a09854a5001e66641",
+      "frame": {
+        "x": 320,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2489,
+        "visible_pixels": 1607,
+        "partial_alpha_pixels": 1607
+      },
+      "source_master": "../masters/region-free-folk-v01.png",
+      "source_master_sha256": "e1cf098598998005aa816d55593e3a8103ecb87f5e5b5cf16868e1b7a91aea1c",
+      "extraction_report": "region-free-folk-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        1050,
+        520,
+        1480,
+        1024
+      ],
+      "source_regions_xyxy": [
+        [
+          1050,
+          520,
+          1480,
+          1024
+        ]
+      ],
+      "source_anchor": [
+        1265,
+        1010
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "white_walker",
+      "name": "White Walker",
+      "group_key": "undead",
+      "kind": "white_walker",
+      "native_path": "white_walker.png",
+      "sha256": "4a8373ee26fe3b359ab65de92e2cc3d8659c1ec1fb1b7aee164253d21b34e521",
+      "decoded_rgba_sha256": "b10a8cbfd5b6c4f3649d8079ec1244831133da8edeed0a4e792400adf2751d2d",
+      "frame": {
+        "x": 384,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2933,
+        "visible_pixels": 1163,
+        "partial_alpha_pixels": 1161
+      },
+      "source_master": "../masters/threats-v01.png",
+      "source_master_sha256": "89b20b26cd0958cc819cebe40041d8fd6facfc0ff6f8c9320b6c89384179f192",
+      "extraction_report": "threats-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        175,
+        5,
+        550,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          175,
+          5,
+          550,
+          630
+        ]
+      ],
+      "source_anchor": [
+        365,
+        618
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 600,
+        "value": 0.08666666666666667
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/others-01-model-v02.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/others-02-details-v03.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "wight_ranger",
+      "name": "Former Watch ranger wight",
+      "group_key": "undead",
+      "kind": "wight",
+      "native_path": "wight_ranger.png",
+      "sha256": "2daa70b71049f3dd8767b31ff88a63c1c2191d3a2977795820f0931a41f6ad70",
+      "decoded_rgba_sha256": "8c1bf4b4bc1ac11aef46b41516e8cc38335fb18e856ae9773a88f6d70f42833d",
+      "frame": {
+        "x": 448,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2924,
+        "visible_pixels": 1172,
+        "partial_alpha_pixels": 1171
+      },
+      "source_master": "../masters/threats-v01.png",
+      "source_master_sha256": "89b20b26cd0958cc819cebe40041d8fd6facfc0ff6f8c9320b6c89384179f192",
+      "extraction_report": "threats-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        720,
+        15,
+        1125,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          720,
+          15,
+          1125,
+          630
+        ]
+      ],
+      "source_anchor": [
+        925,
+        620
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 600,
+        "value": 0.08666666666666667
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/wights-01-model-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/wights-02-details-v03.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "wight_traveler",
+      "name": "Former northern traveler wight",
+      "group_key": "undead",
+      "kind": "wight",
+      "native_path": "wight_traveler.png",
+      "sha256": "6a1a3236a22f1b946557eeb793d036996624257696ff6cee3ba324d646f7abf7",
+      "decoded_rgba_sha256": "9ef495389842553acf481b1371d4a4fa8291a525797f8d4bb74bd83367df6309",
+      "frame": {
+        "x": 512,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2822,
+        "visible_pixels": 1274,
+        "partial_alpha_pixels": 1271
+      },
+      "source_master": "../masters/threats-v01.png",
+      "source_master_sha256": "89b20b26cd0958cc819cebe40041d8fd6facfc0ff6f8c9320b6c89384179f192",
+      "extraction_report": "threats-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        140,
+        630,
+        565,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          140,
+          630,
+          565,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        351,
+        1242
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 600,
+        "value": 0.08666666666666667
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/wights-01-model-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/wights-02-details-v03.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    },
+    {
+      "id": "wight_hunter",
+      "name": "Former Free Folk hunter wight",
+      "group_key": "undead",
+      "kind": "wight",
+      "native_path": "wight_hunter.png",
+      "sha256": "efef66fbcb2e67ff6546c7f9bd487c6cc7b8523492baf22039d456b1d19efffa",
+      "decoded_rgba_sha256": "99c1067a41b67f23d7113daff3a3864c14b06067c243236a0a53856015df7e95",
+      "frame": {
+        "x": 576,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha": {
+        "transparent_pixels": 2856,
+        "visible_pixels": 1240,
+        "partial_alpha_pixels": 1239
+      },
+      "source_master": "../masters/threats-v01.png",
+      "source_master_sha256": "89b20b26cd0958cc819cebe40041d8fd6facfc0ff6f8c9320b6c89384179f192",
+      "extraction_report": "threats-v01-extraction-report.json",
+      "source_rect_xyxy": [
+        740,
+        630,
+        1125,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          740,
+          630,
+          1125,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        930,
+        1242
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 600,
+        "value": 0.08666666666666667
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "reference_model": "assets/got-book-one/world-design/sheets/wights-01-model-v01.png",
+      "reference_details": "assets/got-book-one/world-design/sheets/wights-02-details-v03.png",
+      "review_status": "pending_sprite_review",
+      "quality_notes": []
+    }
+  ]
+}

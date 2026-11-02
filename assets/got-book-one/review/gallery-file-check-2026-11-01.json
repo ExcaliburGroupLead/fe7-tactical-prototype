@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-01",
+  "status": "pass",
+  "current_sheets": 77,
+  "unique_image_hashes": 77,
+  "counts": {
+    "stark": 22,
+    "lannister": 21,
+    "baratheon": 10,
+    "world": 24
+  },
+  "checked": "All local image/navigation/reference links and HTML fragments; gallery/inventory identity; saved artifact/prompt hashes; prompt/provenance existence; pending approval flags",
+  "errors": []
+}

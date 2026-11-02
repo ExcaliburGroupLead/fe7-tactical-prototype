@@ -1,0 +1,50 @@
+{
+  "id": "region-westerlands-v01",
+  "region": "westerlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-westerlands-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-0d856e97-1e5b-4945-a848-c16fc5c37b93.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-westerlands-v01.png",
+  "ordered_ids": [
+    "westerlands_civilian_mine_laborer",
+    "westerlands_civilian_lannisport_metalworker",
+    "westerlands_civilian_prosperous_town_factor",
+    "westerlands_soldier_local_farm_levy",
+    "westerlands_soldier_household_armored_retainer",
+    "westerlands_soldier_town_crossbow_guard"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2102339,
+    "sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained, including female metalworker and older town factor.",
+      "Miner basket and lamp belong to his sprite; extractor notified.",
+      "Crossbow and red/gold household retainer remain distinguishable."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "366d0c6bbb2589a71b4ff3d1b9e9145261293a3ad5384faddb9c27458caf7d76"
+}

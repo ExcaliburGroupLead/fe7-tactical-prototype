@@ -1,0 +1,101 @@
+{
+  "schema": "sprite-pilot-selection.v1",
+  "selected_master": "masters/stark-children-v02.png",
+  "selection": "Parent agent explicitly chose v02 after correctly composited visual review; sprites remain pending user review.",
+  "previous_native_archive": "native-v01/",
+  "previous_master": "masters/stark-children-v01.png",
+  "unselected_cutout_experiment": "masters/stark-children-v03.png",
+  "selected_files": [
+    {
+      "name": "arya_stark.png",
+      "sha256": "6fd6942ee85ff37613140de0fe464062398f56facc03c8af9dcfea4bdd78417c"
+    },
+    {
+      "name": "bran_stark.png",
+      "sha256": "d6cbb2dda44bf46ea6227130160c4057740284c030dd5ada79398635a55f3aa1"
+    },
+    {
+      "name": "jon_snow.png",
+      "sha256": "1fe1a056e7da7ba763cb6737136fe4f01962426c475407fe28198b5547c72251"
+    },
+    {
+      "name": "rickon_stark.png",
+      "sha256": "97fb93e540d7f8b345c037501ba27636e7211beb19856fe8a0da552aa8baadf0"
+    },
+    {
+      "name": "robb_stark.png",
+      "sha256": "a0b6bbc384d4fe8988057b6ed6efb4ba55523912e995b1b75639a4c3a8b5d0cf"
+    },
+    {
+      "name": "sansa_stark.png",
+      "sha256": "0873e2c332b038f4f6a9ccbbe1c530f97b3b025c848c3c004f98a6d6fbed185c"
+    },
+    {
+      "name": "stark-children-v02-atlas.json",
+      "sha256": "995593b76eeb4dc4754dad29dfc49121802c0c59830ce98568dc614069b353f2"
+    },
+    {
+      "name": "stark-children-v02-atlas.png",
+      "sha256": "edd266d2e59b19ac28979424b43643fb6691a24d2d946428b68fd9a1978dd1f3"
+    },
+    {
+      "name": "stark-children-v02-extraction-report.json",
+      "sha256": "e5e2759099e5ff7dc960bde97f6a33ae4a9478be477d5d232cbed2daf28dddcb"
+    },
+    {
+      "name": "stark-children-v02-extraction.json",
+      "sha256": "77c4ef2b6d7527318668fdedced2afe3bfd878979f24fd3d56ac3539698bb035"
+    },
+    {
+      "name": "stark-children-v02-preview-4x.png",
+      "sha256": "b3abff3d28c88e0a2a24c2191672c6b7325ddd2bb6a098700d1e11ce2d526d40"
+    }
+  ],
+  "archived_files": [
+    {
+      "name": "arya_stark.png",
+      "sha256": "287f4642a43e425af6e356656a3fabf65e7702fee442040e361d076c837a6ca9"
+    },
+    {
+      "name": "bran_stark.png",
+      "sha256": "e86d573e1de054549fe787904dd3cb23b939236b20349a0c0ba62dc885ceafb7"
+    },
+    {
+      "name": "jon_snow.png",
+      "sha256": "b3a56e8c3ede56d8a3204b171a67f5b597cf24b6f7864deb7a6a1b17a431ae42"
+    },
+    {
+      "name": "rickon_stark.png",
+      "sha256": "4ddcd78576c29240029b77110466e3fffee265d395e6516ac26a5ef3aceedffb"
+    },
+    {
+      "name": "robb_stark.png",
+      "sha256": "73aa8a4d99643a003055fe18f2444c45fa2c9a3adbd8d9ccd5f77c99e300ae7c"
+    },
+    {
+      "name": "sansa_stark.png",
+      "sha256": "8ddcea345a4590e626ac1fa2b6203ca8b6cc2021787d16a10ee1fbe5efbdc68a"
+    },
+    {
+      "name": "stark-children-v01-atlas.json",
+      "sha256": "f6cfb898d3642d798bdaaef00ba8227585b9083f638e59febb4c4cb632d98bb9"
+    },
+    {
+      "name": "stark-children-v01-atlas.png",
+      "sha256": "ea70ccec657c4e6061eef1a1b4a7c5d4d2181cd459d87b5ae82c2c2e99a580d2"
+    },
+    {
+      "name": "stark-children-v01-extraction-report.json",
+      "sha256": "df705bb4f75a2e8567d7cc094c9602202801f8c68620ae9ca7b98df32de6b6d1"
+    },
+    {
+      "name": "stark-children-v01-extraction.json",
+      "sha256": "0f02c32a6a0f372f44b81f49125d18bfb85ca126f96510cb9cc96b478892ab7d"
+    },
+    {
+      "name": "stark-children-v01-preview-4x.png",
+      "sha256": "7c4427bc26b97b2a47709cbbddb0bdc475e4ce1f94e18f619a268bd683f7a755"
+    }
+  ],
+  "pixel_mutation": "None; exact byte copies of already verified outputs."
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/chapter-priority-v01.png",
+    "sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 886407,
+      "partial_alpha_pixels": 686457,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 129248
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "gared-bound-v01-extraction.json",
+    "config_sha256": "84b816e4b14fa87275c66b0197670b7785f08541192932260f980f030d860bfb",
+    "scale": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "gared-bound-v01-atlas.png",
+    "sha256": "c3545cc628e0e84f608ca6c5f0c25f5845876ca43ea902a9ee078ffbce2067f9",
+    "size": [
+      64,
+      64
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "gared-bound-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "gared_bound",
+      "file": "gared_bound.png",
+      "sha256": "c3545cc628e0e84f608ca6c5f0c25f5845876ca43ea902a9ee078ffbce2067f9",
+      "decoded_rgba_sha256": "55358961532618c89be022bfb793b6ac8cb9fa94e1ec9eed18eb2e5c085c3d95",
+      "source_rect_xyxy": [
+        10,
+        650,
+        340,
+        995
+      ],
+      "source_alpha_bbox_xyxy": [
+        10,
+        650,
+        340,
+        994
+      ],
+      "source_anchor": [
+        180,
+        971
+      ],
+      "source_regions_xyxy": [
+        [
+          10,
+          650,
+          340,
+          995
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 24,
+        "denominator": 307,
+        "value": 0.0781758957654723
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 36,
+      "source_visible_pixels": 66195,
+      "sampled_visible_source_pixels": 399,
+      "source_visible_pixels_not_sampled": 65796,
+      "native_alpha_bbox_xyxy": [
+        19,
+        35,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 399,
+      "alpha": {
+        "transparent_pixels": 3697,
+        "partial_alpha_pixels": 399,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 345
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-75da1d88-ded4-4591-b92e-7617cc20e22b.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/baratheon-v01.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/baratheon-v01.txt",
+  "references": [
+    "masters/stark-children-simple-v02.png",
+    "../masters/baratheon-v01.png",
+    "../masters/shireen-v02.png"
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "ordered_ids": [
+    "robert_baratheon",
+    "stannis_baratheon",
+    "renly_baratheon",
+    "selyse_baratheon",
+    "shireen_baratheon"
+  ],
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "sha256": "b1bc30896618fa46c1493a08fb3881ccf90577631dd995036a734bfeed613804",
+  "status": "selected_for_extraction_sprite_review_pending",
+  "visual_notes": [
+    "All five full silhouettes with distinct build/costume; sixth cell empty.",
+    "Robert heavy adult, Stannis bald/lean, Renly black-haired/green clothed; sword sheaths intact.",
+    "Shireen small child; scar visibly on viewer-right/anatomical-left cheek and neck, opposite cheek clear. Head remains slightly three-quarter despite frontal prompt."
+  ]
+}

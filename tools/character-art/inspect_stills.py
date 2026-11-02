@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only technical observations for still character approval boards.
+"""Read-only technical observations for still character boards or sprite PNGs.
 
 Uses the pinned Agent Sprite Forge loader, alpha geometry, file references,
 and no-clobber JSON writer. Never changes input images or approves their art.
@@ -65,12 +65,12 @@ def inspect(path: Path, args: argparse.Namespace, base: Path) -> dict:
             "binary": bool(np.all((alpha == 0) | (alpha == 255))),
             "geometry_threshold": forge_core.ALPHA_GEOMETRY_THRESHOLD,
             "geometry_bbox_xyxy": forge_core.subject_bbox(pixels),
-            "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas.",
+            "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping.",
         },
         "palette_observation": {
             "exact_visible_rgb_color_count": int(colors.size),
             "most_frequent_visible_rgb": top_colors,
-            "note": "Includes backgrounds and text; observations are not an approved character palette.",
+            "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette.",
         },
     }
 
@@ -116,7 +116,7 @@ def main() -> int:
                  "python": platform.python_version(), "numpy": np.__version__, "pillow": PIL.__version__},
         "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
         "not_proven": ["Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
-                       "These are concept boards, not runtime sprites or approved animation masters.",
+                       "Technical checks do not establish runtime readiness or approval as animation masters.",
                        "No animation, grid-cell, motion or game-size readability checks were run."],
         "files": records,
     }

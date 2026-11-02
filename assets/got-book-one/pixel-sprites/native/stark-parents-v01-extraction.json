@@ -1,0 +1,15 @@
+{
+  "schema":"generated-native-extraction.v1",
+  "id":"stark-parents-v01",
+  "master":"../masters/stark-parents-v01.png",
+  "master_sha256":"6c23a00d19c0696de5a5080554ff207487139863ecdfd147e0f51784fd9d0d79",
+  "output_dir":".",
+  "canvas":[64,64],
+  "anchor":[32,60],
+  "scale":{"numerator":52,"denominator":882},
+  "atlas_columns":2,
+  "entries":[
+    {"id":"eddard_stark","source_rect":[250,85,770,990]},
+    {"id":"catelyn_stark","source_rect":[780,100,1220,990]}
+  ]
+}

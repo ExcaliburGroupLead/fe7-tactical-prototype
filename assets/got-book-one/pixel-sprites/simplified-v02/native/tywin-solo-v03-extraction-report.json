@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/tywin-solo-v03.png",
+    "sha256": "2c9cf201122bd50303e15d34b3f0011c8237b8d689c26b1e03919cb9d50920e3",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha": {
+      "transparent_pixels": 1150791,
+      "partial_alpha_pixels": 419830,
+      "opaque_pixels": 1895,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 50667
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "tywin-solo-v03-extraction.json",
+    "config_sha256": "b0b47088bd11d902dea274a02fe658b0aa96fb434a4602f16bbe3b53fa54070a",
+    "scale": {
+      "numerator": 36,
+      "denominator": 1089,
+      "value": 0.03305785123966942
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "tywin-solo-v03-atlas.png",
+    "sha256": "2afdec1f3dc4541047c7d785b7bdee564e8e8550e42b6ab0c029257276e29cb1",
+    "size": [
+      64,
+      64
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "tywin-solo-v03-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "tywin_lannister",
+      "file": "tywin_lannister.png",
+      "sha256": "2afdec1f3dc4541047c7d785b7bdee564e8e8550e42b6ab0c029257276e29cb1",
+      "decoded_rgba_sha256": "4e4b6b00dd9bc97d625b92fb437c1b189c3c1fbe5d4b4bd5d4eff80a460b232a",
+      "source_rect_xyxy": [
+        320,
+        90,
+        935,
+        1230
+      ],
+      "source_alpha_bbox_xyxy": [
+        320,
+        112,
+        935,
+        1230
+      ],
+      "source_anchor": [
+        657,
+        1206
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          90,
+          935,
+          1230
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 1089,
+        "value": 0.03305785123966942
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 6,
+      "source_visible_pixels": 420399,
+      "sampled_visible_source_pixels": 463,
+      "source_visible_pixels_not_sampled": 419936,
+      "native_alpha_bbox_xyxy": [
+        21,
+        24,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 463,
+      "alpha": {
+        "transparent_pixels": 3633,
+        "partial_alpha_pixels": 462,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 395
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

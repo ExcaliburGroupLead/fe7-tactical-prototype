@@ -1,0 +1,72 @@
+{
+  "schema": "got-winterfell-secrets-browser-qa.v1",
+  "recorded_at": "2026-11-02T13:21:20.540518+00:00",
+  "url": "http://127.0.0.1:5173/winterfell-secrets.html",
+  "browser": "Existing user Chrome through browser-harness; isolated BU_NAME=got-secrets",
+  "target_id": "1ECED98F1D01A9ECFCBEE53C87A62346",
+  "acceptance_method": "Actual CDP keyboard and emulated touch controls; DOM reads of visible labels/meters only. No application state injection.",
+  "passed": [
+    "Chapter resource-ready state reached with all required backgrounds, cast and Bran frames.",
+    "23 narrative passages: advanced through arrival, crypt, marriage proposal, letter, tower, gated climb, secret, false rescue, push, later aftermath and ending.",
+    "Actual keyboard climb: ground to all five balconies using W, A/D and Space. Upper window aligned with final artwork.",
+    "Next disabled during unfinished climb/listening.",
+    "Intentional unsafe listening caused a safe retry while preserving the first heard exchange.",
+    "Menu paused listening progress and attention values; Escape resumed.",
+    "Emulated touch held the visible Listen button during wind cues to complete exchanges two and three.",
+    "All three exchanges unlocked Next.",
+    "Previous from the push restored the false-rescue passage; advancing replayed the fall and reached the surviving ending.",
+    "Desktop 1280x900 and emulated mobile 390x844 had no horizontal overflow.",
+    "Mobile tower controls measured at least 48.5px high; movement buttons about178px wide and action buttons about117px wide.",
+    "No captured JavaScript exceptions or image-loading failures during the monitored playthrough."
+  ],
+  "not_browser_verified": [
+    "Replay and Previous leaving/re-entering the playable climb: Chrome websocket closed before these checks. Pure model/controller tests cover reset and reconstruction.",
+    "Physical phone/touch hardware; the touch pass used CDP emulation.",
+    "Reduced-motion behavior, audible sound quality, and resource-failure recovery were not exercised in this browser pass.",
+    "Final covered-Bran/bed aftermath tableau: root integrated after this capture and owns the final screenshot.",
+    "Inline favicon patch was made after the observed favicon404; no post-patch reload performed because root requested a runtime-edit freeze."
+  ],
+  "observed_console": [
+    {
+      "kind": "network",
+      "url": "/favicon.ico",
+      "status": 404,
+      "action": "Added inline SVG favicon link in chapter HTML after QA; reload verification belongs to final integration."
+    }
+  ],
+  "test_evidence": {
+    "focused": "14 Secrets tests passed after window alignment correction",
+    "full_suite": "121 passed, 1 existing TODO, 15 files",
+    "typescript": "npx tsc --noEmit exited0",
+    "production_build": "npm run build exited0; known Phaser chunk-size warning",
+    "boundary": "These command results precede the final dedicated climbing-frame import and inline favicon edit. Root owns the final full run after the covered-Bran asset lands."
+  },
+  "screenshots": [
+    "title-desktop.png (capture actually shows arrival passage1, not title)",
+    "climb-start.png",
+    "checkpoint-one.png",
+    "checkpoint-two.png",
+    "checkpoint-three.png",
+    "checkpoint-four.png",
+    "window-desktop.png",
+    "listen-retry.png",
+    "pause.png",
+    "tower-mobile-390.png",
+    "listen-complete-mobile.png",
+    "secret-desktop.png",
+    "false-rescue.png",
+    "fall-cutaway.png",
+    "rewind-false-rescue.png",
+    "aftermath.png",
+    "ending-desktop.png",
+    "ending-mobile-390.png"
+  ],
+  "superseded_screenshots": [
+    "aftermath.png",
+    "coma.png",
+    "later-outcome.png",
+    "ending-desktop.png",
+    "ending-mobile-390.png"
+  ],
+  "superseded_reason": "Root added the covered-Bran bed tableau after these captures. Story/control results remain applicable; these images do not represent the final aftermath artwork."
+}

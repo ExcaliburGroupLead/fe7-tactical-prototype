@@ -1,0 +1,20 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-4c0d35b9-c96e-433e-9a97-366fa4d98b65.png",
+  "output": "assets/got-book-one/prologue/art/animation/masters/prologue-actions-v01.png",
+  "output_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+  "prompt": "assets/got-book-one/prologue/art/animation/prompts/prologue-actions-v01.txt",
+  "prompt_sha256": "1e9096662689cd001e96469392dba76163e83482477c6df79197f1fc02db9183",
+  "reference_images": [
+    "assets/got-book-one/prologue/art/patrol-simple-v01.png",
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/threats-simple-v03.png"
+  ],
+  "transparent_background": true,
+  "status": "selected_and_extracted_16_native_frames",
+  "source_dimensions_px": [
+    1254,
+    1254
+  ],
+  "extraction_config": "prologue-actions-v01-extraction.json",
+  "extraction_report": "prologue-actions-v01-extraction-report.json"
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/stark-parents-simple-v02.png",
+    "sha256": "2a6c5c65193da09747625d72b60b659159c639dbda91933a3ec68e8499ed6407",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 987433,
+      "partial_alpha_pixels": 585431,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 89463
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "stark-parents-simple-v02-extraction.json",
+    "config_sha256": "2c11179c0efe1ee89dc0848de9f12eed045d5fc6108f57e297ddef9ff274d3c8",
+    "scale": {
+      "numerator": 36,
+      "denominator": 500,
+      "value": 0.072
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "stark-parents-simple-v02-atlas.png",
+    "sha256": "aa55829002df1ce5aa4ba0bbe77de731c52e4971fd69c110657a382d0c7aeb3a",
+    "size": [
+      128,
+      64
+    ],
+    "frames": 2,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "stark-parents-simple-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "eddard_stark",
+      "file": "eddard_stark.png",
+      "sha256": "a565f7c1b0e0770cd669c21bd9d6280bc52b40eb957920ffb9bcb965749d5c6f",
+      "decoded_rgba_sha256": "916adbe1f3fa29e9d038fb5fdc036dd53dd89c749cd40e3829a1d21fd8dab3c6",
+      "source_rect_xyxy": [
+        210,
+        45,
+        820,
+        990
+      ],
+      "source_alpha_bbox_xyxy": [
+        210,
+        70,
+        820,
+        984
+      ],
+      "source_anchor": [
+        550,
+        953
+      ],
+      "source_regions_xyxy": [
+        [
+          210,
+          45,
+          820,
+          990
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 891,
+        "value": 0.04040404040404041
+      },
+      "scale_reason": "Simplified target36px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 13,
+      "source_visible_pixels": 340527,
+      "sampled_visible_source_pixels": 558,
+      "source_visible_pixels_not_sampled": 339969,
+      "native_alpha_bbox_xyxy": [
+        18,
+        24,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 558,
+      "alpha": {
+        "transparent_pixels": 3538,
+        "partial_alpha_pixels": 558,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 472
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "catelyn_stark",
+      "file": "catelyn_stark.png",
+      "sha256": "676f5fa76d3ffa7cbccf59870536427041a9ad7b2d0013c3fb331ba7d11119a6",
+      "decoded_rgba_sha256": "0b25cfac58fb261ce038895fd09c0e0154602c75cd759db0d31de5af49aad864",
+      "source_rect_xyxy": [
+        840,
+        95,
+        1320,
+        990
+      ],
+      "source_alpha_bbox_xyxy": [
+        840,
+        116,
+        1320,
+        969
+      ],
+      "source_anchor": [
+        1080,
+        963
+      ],
+      "source_regions_xyxy": [
+        [
+          840,
+          95,
+          1320,
+          990
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 844,
+        "value": 0.04265402843601896
+      },
+      "scale_reason": "Simplified target36px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 11,
+      "source_visible_pixels": 243879,
+      "sampled_visible_source_pixels": 444,
+      "source_visible_pixels_not_sampled": 243435,
+      "native_alpha_bbox_xyxy": [
+        22,
+        24,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 444,
+      "alpha": {
+        "transparent_pixels": 3652,
+        "partial_alpha_pixels": 444,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 385
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

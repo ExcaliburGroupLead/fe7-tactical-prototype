@@ -1,0 +1,1231 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/stark-walk-v02.png",
+    "sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha": {
+      "transparent_pixels": 792158,
+      "partial_alpha_pixels": 778300,
+      "opaque_pixels": 2058,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 155397
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "stark-walk-v02-extraction.json",
+    "config_sha256": "2a7f0bb45948503979629c6f5c57ba801720ec23a46820461a451d8d63b0426b",
+    "scale": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "stark-walk-v02-atlas.png",
+    "sha256": "9dd8ad08733f4af88e5ac3b87263261cd3b7f63e9f6bbac0129a584529b780dd",
+    "size": [
+      256,
+      256
+    ],
+    "frames": 16,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "stark-walk-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "walk_ned_0",
+      "file": "walk_ned_0.png",
+      "sha256": "4d3122267ebc04cd96be1ba83d26d2417374f09b9a73fb4b1d91a0977ffe62a2",
+      "decoded_rgba_sha256": "29840f961c963cc55aa1a31f51cb645065b25cdbd547ed7d74a33e86db8d0c93",
+      "source_rect_xyxy": [
+        0,
+        0,
+        320,
+        377
+      ],
+      "source_alpha_bbox_xyxy": [
+        26,
+        16,
+        320,
+        377
+      ],
+      "source_anchor": [
+        200,
+        373
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          0,
+          320,
+          377
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 39,
+      "source_visible_pixels": 67779,
+      "sampled_visible_source_pixels": 696,
+      "source_visible_pixels_not_sampled": 67083,
+      "native_alpha_bbox_xyxy": [
+        15,
+        24,
+        44,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 696,
+      "alpha": {
+        "transparent_pixels": 3400,
+        "partial_alpha_pixels": 692,
+        "opaque_pixels": 4,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 598
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_ned_1",
+      "file": "walk_ned_1.png",
+      "sha256": "1e7ca4b3e33e72eab9f15e05a979ecbdfc6f754f308b4fc1e61681f4c92a1b95",
+      "decoded_rgba_sha256": "222c7620430bd483586b4f4c173849f97e76f39711da83af61af9622f26ad6a3",
+      "source_rect_xyxy": [
+        320,
+        0,
+        630,
+        377
+      ],
+      "source_alpha_bbox_xyxy": [
+        320,
+        16,
+        629,
+        377
+      ],
+      "source_anchor": [
+        505,
+        373
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          0,
+          630,
+          377
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 28,
+      "source_visible_pixels": 62798,
+      "sampled_visible_source_pixels": 649,
+      "source_visible_pixels_not_sampled": 62149,
+      "native_alpha_bbox_xyxy": [
+        14,
+        24,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 649,
+      "alpha": {
+        "transparent_pixels": 3447,
+        "partial_alpha_pixels": 648,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 541
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_ned_2",
+      "file": "walk_ned_2.png",
+      "sha256": "23548f14b07dce7cce9d61ca507dc334de1978159ed8582adf427402417415d8",
+      "decoded_rgba_sha256": "3ed57b54b817b92095b0d274eb7a813556b5b4ae19771ebdc52a1d7c9ac9edda",
+      "source_rect_xyxy": [
+        630,
+        0,
+        950,
+        377
+      ],
+      "source_alpha_bbox_xyxy": [
+        630,
+        16,
+        933,
+        377
+      ],
+      "source_anchor": [
+        820,
+        373
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          0,
+          950,
+          377
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 45,
+      "source_visible_pixels": 65973,
+      "sampled_visible_source_pixels": 681,
+      "source_visible_pixels_not_sampled": 65292,
+      "native_alpha_bbox_xyxy": [
+        14,
+        24,
+        44,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 681,
+      "alpha": {
+        "transparent_pixels": 3415,
+        "partial_alpha_pixels": 679,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 585
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_ned_3",
+      "file": "walk_ned_3.png",
+      "sha256": "4312aa1f646f8d99f8d4eb56026d36dc2b49bf26a06829311c8b9a051173f0e3",
+      "decoded_rgba_sha256": "be5ddec21fd90bb6df658419c00452a0601071607e7438396aa0359d544392ba",
+      "source_rect_xyxy": [
+        950,
+        0,
+        1254,
+        377
+      ],
+      "source_alpha_bbox_xyxy": [
+        964,
+        16,
+        1228,
+        377
+      ],
+      "source_anchor": [
+        1135,
+        373
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          0,
+          1254,
+          377
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 30,
+      "source_visible_pixels": 60336,
+      "sampled_visible_source_pixels": 630,
+      "source_visible_pixels_not_sampled": 59706,
+      "native_alpha_bbox_xyxy": [
+        15,
+        24,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 630,
+      "alpha": {
+        "transparent_pixels": 3466,
+        "partial_alpha_pixels": 629,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 538
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_robb_0",
+      "file": "walk_robb_0.png",
+      "sha256": "6affba25c54f8795dddbc571808b8da1d9d9c0cbb2872f9e3594fea0f581a6d5",
+      "decoded_rgba_sha256": "86f2fbf68f3855f577b98b7f19555a73afb4324664bc2d52b815413fa9b3da37",
+      "source_rect_xyxy": [
+        0,
+        377,
+        320,
+        701
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        377,
+        320,
+        701
+      ],
+      "source_anchor": [
+        190,
+        698
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          377,
+          320,
+          701
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 156,
+      "source_visible_pixels": 55415,
+      "sampled_visible_source_pixels": 639,
+      "source_visible_pixels_not_sampled": 54776,
+      "native_alpha_bbox_xyxy": [
+        15,
+        26,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 639,
+      "alpha": {
+        "transparent_pixels": 3457,
+        "partial_alpha_pixels": 639,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 557
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_robb_1",
+      "file": "walk_robb_1.png",
+      "sha256": "f9b20b36097f7ac42b669133e5523ec9aa0c68896e0700c051dbd91368ad75a0",
+      "decoded_rgba_sha256": "898d00676c255761fa2890171a7bb069341f26cbf9a374a503b386218f23ef75",
+      "source_rect_xyxy": [
+        320,
+        377,
+        630,
+        701
+      ],
+      "source_alpha_bbox_xyxy": [
+        320,
+        377,
+        627,
+        701
+      ],
+      "source_anchor": [
+        500,
+        698
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          377,
+          630,
+          701
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 88,
+      "source_visible_pixels": 49834,
+      "sampled_visible_source_pixels": 566,
+      "source_visible_pixels_not_sampled": 49268,
+      "native_alpha_bbox_xyxy": [
+        13,
+        26,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 566,
+      "alpha": {
+        "transparent_pixels": 3530,
+        "partial_alpha_pixels": 563,
+        "opaque_pixels": 3,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 479
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_robb_2",
+      "file": "walk_robb_2.png",
+      "sha256": "fc8fee2a230d3604ee3d8c605be2b8b854f2b1a674d7a992ee2bf0ddfc4fb3cd",
+      "decoded_rgba_sha256": "ec5f77c62bd61984f9df9f44d264faee336f10ab5b303a137985024411d5fec0",
+      "source_rect_xyxy": [
+        630,
+        377,
+        950,
+        701
+      ],
+      "source_alpha_bbox_xyxy": [
+        630,
+        377,
+        945,
+        701
+      ],
+      "source_anchor": [
+        815,
+        698
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          377,
+          950,
+          701
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 210,
+      "source_visible_pixels": 54948,
+      "sampled_visible_source_pixels": 626,
+      "source_visible_pixels_not_sampled": 54322,
+      "native_alpha_bbox_xyxy": [
+        15,
+        26,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 626,
+      "alpha": {
+        "transparent_pixels": 3470,
+        "partial_alpha_pixels": 626,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 535
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_robb_3",
+      "file": "walk_robb_3.png",
+      "sha256": "3ad700e4c14455458b37350c210878fb535e6c48b7e574ea074355258a77bf43",
+      "decoded_rgba_sha256": "8b1510de6a408ba9213449ff53a6f5201767bf44938d08a5f1af5569683818b5",
+      "source_rect_xyxy": [
+        950,
+        377,
+        1254,
+        701
+      ],
+      "source_alpha_bbox_xyxy": [
+        991,
+        377,
+        1238,
+        701
+      ],
+      "source_anchor": [
+        1125,
+        698
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          377,
+          1254,
+          701
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 111,
+      "source_visible_pixels": 47771,
+      "sampled_visible_source_pixels": 540,
+      "source_visible_pixels_not_sampled": 47231,
+      "native_alpha_bbox_xyxy": [
+        18,
+        26,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 540,
+      "alpha": {
+        "transparent_pixels": 3556,
+        "partial_alpha_pixels": 539,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 470
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_jon_0",
+      "file": "walk_jon_0.png",
+      "sha256": "340f1536fa125ddce17b780ef7efd6c693abd94acb7d62be58594e0cc20e3867",
+      "decoded_rgba_sha256": "617359e5b554ef8fb67774212d6dde906be65a3865189cf569d713fe3f002cbf",
+      "source_rect_xyxy": [
+        0,
+        701,
+        320,
+        1017
+      ],
+      "source_alpha_bbox_xyxy": [
+        31,
+        701,
+        289,
+        1017
+      ],
+      "source_anchor": [
+        190,
+        1013
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          701,
+          320,
+          1017
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 139,
+      "source_visible_pixels": 53197,
+      "sampled_visible_source_pixels": 633,
+      "source_visible_pixels_not_sampled": 52564,
+      "native_alpha_bbox_xyxy": [
+        15,
+        26,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 633,
+      "alpha": {
+        "transparent_pixels": 3463,
+        "partial_alpha_pixels": 630,
+        "opaque_pixels": 3,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 513
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_jon_1",
+      "file": "walk_jon_1.png",
+      "sha256": "0face9fa4ca339ef1e76605fa1783e0a99978831d11ecd83939d328540eb505a",
+      "decoded_rgba_sha256": "c3e1573711e7dd4a9eab8a1b7cc492640ee9d9d0154e8f5c3bdaf099f063d9de",
+      "source_rect_xyxy": [
+        320,
+        701,
+        630,
+        1017
+      ],
+      "source_alpha_bbox_xyxy": [
+        330,
+        701,
+        615,
+        1017
+      ],
+      "source_anchor": [
+        500,
+        1013
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          701,
+          630,
+          1017
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 115,
+      "source_visible_pixels": 47880,
+      "sampled_visible_source_pixels": 568,
+      "source_visible_pixels_not_sampled": 47312,
+      "native_alpha_bbox_xyxy": [
+        13,
+        26,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 568,
+      "alpha": {
+        "transparent_pixels": 3528,
+        "partial_alpha_pixels": 568,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 458
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_jon_2",
+      "file": "walk_jon_2.png",
+      "sha256": "b41764e96ec50dbd0f1235a257c53494c76af5c5763b522049205762ee92c22c",
+      "decoded_rgba_sha256": "2532aabfb0dd0c970e1079aaedca514ff06a175a19c3df3d8535b69cfbb1b623",
+      "source_rect_xyxy": [
+        630,
+        701,
+        950,
+        1017
+      ],
+      "source_alpha_bbox_xyxy": [
+        642,
+        701,
+        927,
+        1017
+      ],
+      "source_anchor": [
+        815,
+        1013
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          701,
+          950,
+          1017
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 127,
+      "source_visible_pixels": 51495,
+      "sampled_visible_source_pixels": 619,
+      "source_visible_pixels_not_sampled": 50876,
+      "native_alpha_bbox_xyxy": [
+        16,
+        26,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 619,
+      "alpha": {
+        "transparent_pixels": 3477,
+        "partial_alpha_pixels": 615,
+        "opaque_pixels": 4,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 498
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_jon_3",
+      "file": "walk_jon_3.png",
+      "sha256": "6aebdce0d5170c5af61985345e6b37da8abee22919c050a9ba7ca37a4bcd7dd8",
+      "decoded_rgba_sha256": "590504c32786c3bd9ad3d8233a98d20f11087ee64d838e87fa016da107573156",
+      "source_rect_xyxy": [
+        950,
+        701,
+        1254,
+        1017
+      ],
+      "source_alpha_bbox_xyxy": [
+        951,
+        701,
+        1220,
+        1017
+      ],
+      "source_anchor": [
+        1125,
+        1013
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          701,
+          1254,
+          1017
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 127,
+      "source_visible_pixels": 46962,
+      "sampled_visible_source_pixels": 556,
+      "source_visible_pixels_not_sampled": 46406,
+      "native_alpha_bbox_xyxy": [
+        18,
+        26,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 556,
+      "alpha": {
+        "transparent_pixels": 3540,
+        "partial_alpha_pixels": 554,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 467
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_bran_0",
+      "file": "walk_bran_0.png",
+      "sha256": "ed4ec35a801b1c8a4a208b4fea79824987bf188b950efa1595fdde8b1948faaf",
+      "decoded_rgba_sha256": "5176ce6e7425d70c52438937b4fb23c1f3791c727af37b5f71627c806d8b71cd",
+      "source_rect_xyxy": [
+        0,
+        1017,
+        320,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        57,
+        1017,
+        246,
+        1254
+      ],
+      "source_anchor": [
+        170,
+        1243
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          1017,
+          320,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 128,
+      "source_visible_pixels": 30354,
+      "sampled_visible_source_pixels": 468,
+      "source_visible_pixels_not_sampled": 29886,
+      "native_alpha_bbox_xyxy": [
+        19,
+        32,
+        42,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 468,
+      "alpha": {
+        "transparent_pixels": 3628,
+        "partial_alpha_pixels": 468,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 402
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_bran_1",
+      "file": "walk_bran_1.png",
+      "sha256": "4db141d1f5fc6df394c3d7bdc49723a4777d6d8c18e789f40351bda81828a1e3",
+      "decoded_rgba_sha256": "1377500e5b973ec6ddd1c53a6d874179f4188c3e454d4394c68daf434a1859d8",
+      "source_rect_xyxy": [
+        320,
+        1017,
+        630,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        322,
+        1017,
+        625,
+        1254
+      ],
+      "source_anchor": [
+        480,
+        1243
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          1017,
+          630,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 107,
+      "source_visible_pixels": 28430,
+      "sampled_visible_source_pixels": 437,
+      "source_visible_pixels_not_sampled": 27993,
+      "native_alpha_bbox_xyxy": [
+        20,
+        32,
+        42,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 437,
+      "alpha": {
+        "transparent_pixels": 3659,
+        "partial_alpha_pixels": 436,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 380
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_bran_2",
+      "file": "walk_bran_2.png",
+      "sha256": "af59769aa4882fa06cf2cb2c8ad4de214fa5998d0156395b9aa634582b54ed94",
+      "decoded_rgba_sha256": "f0a3f9ac79793b97292c63632ca616885a7954bf16c4965cd6ae3bb42ab2c8b8",
+      "source_rect_xyxy": [
+        630,
+        1017,
+        950,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        690,
+        1017,
+        950,
+        1254
+      ],
+      "source_anchor": [
+        795,
+        1243
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          1017,
+          950,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 134,
+      "source_visible_pixels": 29602,
+      "sampled_visible_source_pixels": 458,
+      "source_visible_pixels_not_sampled": 29144,
+      "native_alpha_bbox_xyxy": [
+        19,
+        32,
+        41,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 458,
+      "alpha": {
+        "transparent_pixels": 3638,
+        "partial_alpha_pixels": 453,
+        "opaque_pixels": 5,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 406
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_bran_3",
+      "file": "walk_bran_3.png",
+      "sha256": "2d9f8f7df341951dacdb52df0e08cbb653a590690a1610bded9cfaef13f9d61a",
+      "decoded_rgba_sha256": "e4d0f9d6ba36a183337eb1ad0916cb57807de5c7e1a07feb27790068f6f9d6f1",
+      "source_rect_xyxy": [
+        950,
+        1017,
+        1254,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        950,
+        1017,
+        1224,
+        1254
+      ],
+      "source_anchor": [
+        1105,
+        1243
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          1017,
+          1254,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 99,
+      "source_visible_pixels": 27584,
+      "sampled_visible_source_pixels": 421,
+      "source_visible_pixels_not_sampled": 27163,
+      "native_alpha_bbox_xyxy": [
+        21,
+        32,
+        42,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 421,
+      "alpha": {
+        "transparent_pixels": 3675,
+        "partial_alpha_pixels": 421,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 362
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

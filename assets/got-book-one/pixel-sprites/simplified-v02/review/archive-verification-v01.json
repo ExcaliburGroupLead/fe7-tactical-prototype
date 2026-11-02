@@ -1,0 +1,12 @@
+{
+  "schema": "sprite-archive-verification.v1",
+  "status": "passed",
+  "archive": "simplified-v02-sprites.zip",
+  "sha256": "577e98b28595e1194f4216b60ab46454fe73ee42365729609d2c1938aec35322",
+  "bytes": 30534256,
+  "members": 199,
+  "canonical_sprites": 94,
+  "native_and_atlas_hashes_match": true,
+  "crc_test": "passed",
+  "selected_masters": 18
+}

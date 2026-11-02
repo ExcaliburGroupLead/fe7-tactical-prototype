@@ -1,0 +1,11 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-99ea611f-e93d-4807-869c-26513bab1607.png",
+  "output": "art/patrol-simple-v01.png",
+  "prompt": "prompts/patrol-simple-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png"
+  ],
+  "transparent_background": true,
+  "date": "2026-11-01"
+}

@@ -1,0 +1,7 @@
+{
+  "link_count": 319,
+  "local_link_count": 319,
+  "missing_targets": [],
+  "external_links": [],
+  "method": "Resolve browser-extracted absolute localhost hrefs to workspace files; fragments are excluded from this filesystem check."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "region-westerlands-v02",
+  "edition": "simplified-v02",
+  "region": "westerlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-westerlands-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-westerlands-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-cfb41ab2-d690-4683-b3f9-0181660dc233.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-westerlands-v02.png",
+  "ordered_ids": [
+    "westerlands_civilian_mine_laborer",
+    "westerlands_civilian_lannisport_metalworker",
+    "westerlands_civilian_prosperous_town_factor",
+    "westerlands_soldier_local_farm_levy",
+    "westerlands_soldier_household_armored_retainer",
+    "westerlands_soldier_town_crossbow_guard"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1696580,
+    "sha256": "d6e618c670533b1dea396b558bb2d130bb38b975d8c32cdd4c39769f3d8c3d74"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Six identities and red/gold retainer preserved; mine basket/lamp included in same slot.",
+      "Crossbow is compact and continuous."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "0b5cd2910fd0297d2a5909dee1e4037dd2a8cc846b5c57f77e0d67fe7ab013f3"
+}

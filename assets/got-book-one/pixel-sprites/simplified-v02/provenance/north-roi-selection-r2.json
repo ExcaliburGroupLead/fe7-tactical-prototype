@@ -1,0 +1,38 @@
+{
+  "schema": "native-extraction-selection.v1",
+  "reason": "Read-only boundary test found12 substantial-alpha pixels of the lower spear crossing the first rectangle split at529. Disjoint strips retain the complete spear and exclude it from the civilian selection. No art changed.",
+  "selected_report": "native/region-north-v02-roi-r2-extraction-report.json",
+  "archived_originals": "native-superseded-roi-v01",
+  "changes": [
+    {
+      "file": "north_civilian_upland_household_trader.png",
+      "before": "6e96160a34935a971a0a6d59e9d2f0186b70a156d4b2a538758b1562fec50faf",
+      "after": "6e96160a34935a971a0a6d59e9d2f0186b70a156d4b2a538758b1562fec50faf"
+    },
+    {
+      "file": "north_civilian_white_harbor_fish_seller.png",
+      "before": "2e3e945479964e7609e499daab982964f0a6acf20f4f31559d9b42f7ad8529b2",
+      "after": "2e3e945479964e7609e499daab982964f0a6acf20f4f31559d9b42f7ad8529b2"
+    },
+    {
+      "file": "north_civilian_winter_town_wool_worker.png",
+      "before": "7b434ee6f8edc3efb1bf391d85c5990e76e45607d3d6d162fdd0d90325b10e77",
+      "after": "b5eb81fa708b5864bdf55662a7db3637974ca448113dcaec15caa924c5c70dc2"
+    },
+    {
+      "file": "north_soldier_household_spear_retainer.png",
+      "before": "38adf00fe67b80ee920abc4a8f6548c2e46c08c27bc4de140484355f7904dab9",
+      "after": "9fe5690f508e7add0af880264c10f66fd83fde893dfc4b812ae17835a88c5c09"
+    },
+    {
+      "file": "north_soldier_upland_clan_fighter.png",
+      "before": "94f02e499c69bc49093a78d5e088739c5df063327ee55b1e077015018e36288a",
+      "after": "94f02e499c69bc49093a78d5e088739c5df063327ee55b1e077015018e36288a"
+    },
+    {
+      "file": "north_soldier_woodland_bow_levy.png",
+      "before": "535ab732d9c46d913c1345c45c2080765621908629c2ba6576494298f343a0a1",
+      "after": "535ab732d9c46d913c1345c45c2080765621908629c2ba6576494298f343a0a1"
+    }
+  ]
+}

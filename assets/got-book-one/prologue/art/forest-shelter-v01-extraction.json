@@ -1,0 +1,36 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "forest-shelter-v01",
+  "master": "forest-props-simple-v01.png",
+  "master_sha256": "07e2b0fb71b637db22ac422bd07b16ca54331a3a83573f286c50ed60cef40840",
+  "output_dir": ".",
+  "canvas": [
+    96,
+    64
+  ],
+  "anchor": [
+    48,
+    60
+  ],
+  "scale": {
+    "numerator": 50,
+    "denominator": 285
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "shelter",
+      "source_rect": [
+        795,
+        250,
+        1245,
+        580
+      ],
+      "source_anchor": [
+        1016,
+        561
+      ]
+    }
+  ],
+  "crop_note": "Explicit source rectangle tightened to fit declared output padding while retaining the complete substantial-alpha silhouette. No alpha threshold, cleanup, or pixel redraw; exact sampled RGBA retained inside the rectangle."
+}

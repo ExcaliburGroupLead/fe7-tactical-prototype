@@ -1,0 +1,60 @@
+{
+  "id": "region-crownlands-v02",
+  "edition": "simplified-v02",
+  "region": "crownlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-crownlands-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-crownlands-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-542c8468-b961-4633-a652-27557bdeeedd.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-crownlands-v02.png",
+  "ordered_ids": [
+    "crownlands_civilian_street_bread_seller",
+    "crownlands_civilian_dockside_rope_worker",
+    "crownlands_civilian_prosperous_city_clerk",
+    "crownlands_soldier_kings_landing_city_watch",
+    "crownlands_soldier_rural_local_levy",
+    "crownlands_soldier_crownlands_household_retainer"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1664281,
+    "sha256": "e34fbdb77865686efdd57f9989e25241d6a3a8ffdc3e2cdafdc824052ab930e9"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Gold City Watch cloak and blue household-retainer colors retained.",
+      "Six source identities retained; no added figures."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "0d5d5b6cd246c40fbe039399952563f35e905e54570e7335f2182622b4f362d7"
+}

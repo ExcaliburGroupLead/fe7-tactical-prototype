@@ -1,0 +1,1328 @@
+{
+  "schema": "native-independent-verification.v1",
+  "status": "passed",
+  "method": "Independent Pillow/NumPy decoding and inverse nearest-neighbor coordinate calculation; read-only image inspection.",
+  "manifest_sha256": "096f9233ed4019d06425513d5ee01353480a7aebc0c30a1fa0318bef54db3d08",
+  "sprites": 94,
+  "source_rgba_pixels_verified": 385024,
+  "atlas_rgba_pixels_verified": 385024,
+  "masters": 19,
+  "entries": [
+    {
+      "id": "robb_stark",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1193
+    },
+    {
+      "id": "jon_snow",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1126
+    },
+    {
+      "id": "sansa_stark",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 885
+    },
+    {
+      "id": "arya_stark",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 644
+    },
+    {
+      "id": "bran_stark",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 796
+    },
+    {
+      "id": "rickon_stark",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 463
+    },
+    {
+      "id": "eddard_stark",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1021
+    },
+    {
+      "id": "catelyn_stark",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 748
+    },
+    {
+      "id": "tywin_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1092
+    },
+    {
+      "id": "cersei_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 991
+    },
+    {
+      "id": "jaime_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1400
+    },
+    {
+      "id": "tyrion_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 585
+    },
+    {
+      "id": "kevan_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1469
+    },
+    {
+      "id": "lancel_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1037
+    },
+    {
+      "id": "tyrek_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 837
+    },
+    {
+      "id": "joffrey_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 930
+    },
+    {
+      "id": "myrcella_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 676
+    },
+    {
+      "id": "tommen_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 576
+    },
+    {
+      "id": "joanna_lannister",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1163
+    },
+    {
+      "id": "robert_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1744
+    },
+    {
+      "id": "stannis_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1224
+    },
+    {
+      "id": "renly_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1273
+    },
+    {
+      "id": "selyse_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1110
+    },
+    {
+      "id": "shireen_baratheon",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 454
+    },
+    {
+      "id": "grey_wind",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1348
+    },
+    {
+      "id": "ghost",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1340
+    },
+    {
+      "id": "lady",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1134
+    },
+    {
+      "id": "nymeria",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1419
+    },
+    {
+      "id": "summer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1450
+    },
+    {
+      "id": "shaggydog",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1371
+    },
+    {
+      "id": "north_civilian_winter_town_wool_worker",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1248
+    },
+    {
+      "id": "north_civilian_white_harbor_fish_seller",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1494
+    },
+    {
+      "id": "north_civilian_upland_household_trader",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1385
+    },
+    {
+      "id": "north_soldier_household_spear_retainer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1508
+    },
+    {
+      "id": "north_soldier_woodland_bow_levy",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1436
+    },
+    {
+      "id": "north_soldier_upland_clan_fighter",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1486
+    },
+    {
+      "id": "vale_civilian_valley_orchard_keeper",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1253
+    },
+    {
+      "id": "vale_civilian_pass_muleteer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1388
+    },
+    {
+      "id": "vale_civilian_gulltown_cloth_merchant",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1295
+    },
+    {
+      "id": "vale_soldier_household_knight",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1541
+    },
+    {
+      "id": "vale_soldier_pass_gate_guard",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1397
+    },
+    {
+      "id": "vale_soldier_valley_bow_levy",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1423
+    },
+    {
+      "id": "riverlands_civilian_ferry_keeper",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1367
+    },
+    {
+      "id": "riverlands_civilian_grain_mill_worker",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1348
+    },
+    {
+      "id": "riverlands_civilian_roadside_innkeeper",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1375
+    },
+    {
+      "id": "riverlands_soldier_river_ford_spear_levy",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1396
+    },
+    {
+      "id": "riverlands_soldier_river_lord_man_at_arms",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1413
+    },
+    {
+      "id": "riverlands_soldier_woodland_scout_archer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1414
+    },
+    {
+      "id": "westerlands_civilian_mine_laborer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1484
+    },
+    {
+      "id": "westerlands_civilian_lannisport_metalworker",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1213
+    },
+    {
+      "id": "westerlands_civilian_prosperous_town_factor",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1386
+    },
+    {
+      "id": "westerlands_soldier_local_farm_levy",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1324
+    },
+    {
+      "id": "westerlands_soldier_household_armored_retainer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1429
+    },
+    {
+      "id": "westerlands_soldier_town_crossbow_guard",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1105
+    },
+    {
+      "id": "reach_civilian_orchard_laborer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1447
+    },
+    {
+      "id": "reach_civilian_vineyard_cooper",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1362
+    },
+    {
+      "id": "reach_civilian_oldtown_bookseller",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1261
+    },
+    {
+      "id": "reach_soldier_landed_household_knight",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1610
+    },
+    {
+      "id": "reach_soldier_town_pike_or_spear_guard",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1274
+    },
+    {
+      "id": "reach_soldier_rural_bow_levy",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1342
+    },
+    {
+      "id": "stormlands_civilian_rainwood_forester",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1332
+    },
+    {
+      "id": "stormlands_civilian_coastal_net_maker",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1315
+    },
+    {
+      "id": "stormlands_civilian_market_household_steward",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1340
+    },
+    {
+      "id": "stormlands_soldier_castle_household_retainer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1614
+    },
+    {
+      "id": "stormlands_soldier_forest_archer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1358
+    },
+    {
+      "id": "stormlands_soldier_marcher_mounted_retainer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1564
+    },
+    {
+      "id": "dorne_civilian_river_produce_seller",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1345
+    },
+    {
+      "id": "dorne_civilian_desert_caravan_handler",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1374
+    },
+    {
+      "id": "dorne_civilian_mountain_town_craft_merchant",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1412
+    },
+    {
+      "id": "dorne_soldier_spear_and_round_shield_retainer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1436
+    },
+    {
+      "id": "dorne_soldier_desert_bow_scout",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1280
+    },
+    {
+      "id": "dorne_soldier_mountain_pass_man_at_arms",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1518
+    },
+    {
+      "id": "crownlands_civilian_street_bread_seller",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1214
+    },
+    {
+      "id": "crownlands_civilian_dockside_rope_worker",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1323
+    },
+    {
+      "id": "crownlands_civilian_prosperous_city_clerk",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1207
+    },
+    {
+      "id": "crownlands_soldier_kings_landing_city_watch",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1459
+    },
+    {
+      "id": "crownlands_soldier_rural_local_levy",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1238
+    },
+    {
+      "id": "crownlands_soldier_crownlands_household_retainer",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1254
+    },
+    {
+      "id": "iron_islands_civilian_coastal_fish_processor",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1398
+    },
+    {
+      "id": "iron_islands_civilian_lordsport_smith",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1417
+    },
+    {
+      "id": "iron_islands_civilian_ship_owning_trader",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1259
+    },
+    {
+      "id": "iron_islands_soldier_longship_boarding_fighter",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1486
+    },
+    {
+      "id": "iron_islands_soldier_shipboard_bowman",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1252
+    },
+    {
+      "id": "iron_islands_soldier_harbor_household_guard",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1632
+    },
+    {
+      "id": "free_folk_civilian_hide_worker",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1478
+    },
+    {
+      "id": "free_folk_civilian_forest_trapper",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1538
+    },
+    {
+      "id": "free_folk_civilian_camp_provision_keeper",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1743
+    },
+    {
+      "id": "free_folk_soldier_spearwife",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1590
+    },
+    {
+      "id": "free_folk_soldier_forest_bow_hunter_warrior",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1413
+    },
+    {
+      "id": "free_folk_soldier_independent_axe_fighter",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1607
+    },
+    {
+      "id": "white_walker",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1161
+    },
+    {
+      "id": "wight_ranger",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1171
+    },
+    {
+      "id": "wight_traveler",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1271
+    },
+    {
+      "id": "wight_hunter",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 1239
+    }
+  ]
+}

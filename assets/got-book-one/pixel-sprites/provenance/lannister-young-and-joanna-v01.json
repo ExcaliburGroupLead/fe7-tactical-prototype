@@ -1,0 +1,15 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-dc4bbe0a-7997-4467-a1f5-8ec62fd99f65.png",
+  "output": "masters/lannister-young-and-joanna-v01.png",
+  "prompt": "prompts/lannister-young-and-joanna-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/tyrek-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/joffrey-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/myrcella-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/joanna-01-historical-v01.png"
+  ],
+  "transparent_background": true,
+  "status": "generated; extraction pending"
+}

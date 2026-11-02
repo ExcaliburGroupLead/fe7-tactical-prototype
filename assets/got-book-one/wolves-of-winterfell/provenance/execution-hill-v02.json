@@ -1,0 +1,10 @@
+{
+  "art_source": "host_image",
+  "version": "v02",
+  "master": "art/environments/execution-hill-v02-master.png",
+  "runtime": "art/environments/execution-hill.png",
+  "reference": "art/environments/execution-hill-v01-master.png",
+  "prompt": "prompts/execution-hill-v02.txt",
+  "selection_reason": "Remove incorrect stone block so the canonical ironwood stump can be staged as a separate sprite. Original master preserved.",
+  "conversion": "Exact nearest-neighbor RGBA sampling via tools/character-art/resize_generated_environment.mjs"
+}

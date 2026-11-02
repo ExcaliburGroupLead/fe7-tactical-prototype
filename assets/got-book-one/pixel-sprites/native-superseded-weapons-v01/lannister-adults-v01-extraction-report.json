@@ -1,0 +1,383 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/lannister-adults-v01.png",
+    "sha256": "1215e429ec09100eb84b5de0d66ca35d2c703472c231bc50f4f203fe899c15b8",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 1019272,
+      "partial_alpha_pixels": 553592,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 323428
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "880e304776d006d5a7f94084cb3d406aedbed587be5e5a5cdabfce0131ff7f8d",
+    "config": "lannister-adults-v01-extraction.json",
+    "config_sha256": "7776c4653727b9c002ce5ff0647e282479f04583574d518e284f10295e214bcb",
+    "scale": {
+      "numerator": 52,
+      "denominator": 564,
+      "value": 0.09219858156028368
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "lannister-adults-v01-atlas.png",
+    "sha256": "33bfd6b85517197626f27949887885fe4f3aab63dfbe9e5b70d1404120cc85f8",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 5,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "lannister-adults-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "tywin_lannister",
+      "file": "tywin_lannister.png",
+      "sha256": "70d468a0510cec32f4155c36aa0d328f4ac1cdd5d8e1c55c5cd16fc49a931378",
+      "decoded_rgba_sha256": "749dc95f0a805c9118978d91e5d286554243d52529a1dc71f41bf1fefaac6c57",
+      "source_rect_xyxy": [
+        140,
+        0,
+        500,
+        600
+      ],
+      "source_alpha_bbox_xyxy": [
+        156,
+        12,
+        500,
+        594
+      ],
+      "source_anchor": [
+        318,
+        580
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 564,
+        "value": 0.09219858156028368
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 128015,
+      "sampled_visible_source_pixels": 1092,
+      "source_visible_pixels_not_sampled": 126923,
+      "native_alpha_bbox_xyxy": [
+        17,
+        8,
+        47,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1092,
+      "alpha": {
+        "transparent_pixels": 3004,
+        "partial_alpha_pixels": 1092,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1056
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "cersei_lannister",
+      "file": "cersei_lannister.png",
+      "sha256": "f4c894ff5b730f0a36babbec0153e826b409d4d24eb5dd0d9bab5b244244f5d9",
+      "decoded_rgba_sha256": "ebacac07cde10bf34995549f187e2a5f662097e199777318e0f8972b265c0e3e",
+      "source_rect_xyxy": [
+        540,
+        0,
+        970,
+        580
+      ],
+      "source_alpha_bbox_xyxy": [
+        540,
+        15,
+        962,
+        580
+      ],
+      "source_anchor": [
+        754,
+        576
+      ],
+      "sampling_scale": {
+        "numerator": 50,
+        "denominator": 553,
+        "value": 0.09041591320072333
+      },
+      "scale_reason": "Source layout normalization: adult Cersei target body height 50px; measured visible crown-to-hem span 553 source px.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 131,
+      "source_visible_pixels": 122099,
+      "sampled_visible_source_pixels": 991,
+      "source_visible_pixels_not_sampled": 121108,
+      "native_alpha_bbox_xyxy": [
+        13,
+        9,
+        50,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 991,
+      "alpha": {
+        "transparent_pixels": 3105,
+        "partial_alpha_pixels": 991,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 987
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "jaime_lannister",
+      "file": "jaime_lannister.png",
+      "sha256": "06c6822eb0c19d1dacdcffd36bbfe3a5bb8005bbd7380e6f16a1655fd9fbebf5",
+      "decoded_rgba_sha256": "caa1a8192a4355e3e46638d008dca7b6e11ebedd9e2dedd02b7c87aa881634dc",
+      "source_rect_xyxy": [
+        980,
+        0,
+        1380,
+        600
+      ],
+      "source_alpha_bbox_xyxy": [
+        981,
+        12,
+        1370,
+        600
+      ],
+      "source_anchor": [
+        1182,
+        584
+      ],
+      "sampling_scale": {
+        "numerator": 53,
+        "denominator": 568,
+        "value": 0.09330985915492958
+      },
+      "scale_reason": "Source layout normalization: tall adult Jaime target height 53px; measured head-to-foot span 568 source px.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 7,
+      "source_visible_pixels": 136710,
+      "sampled_visible_source_pixels": 1192,
+      "source_visible_pixels_not_sampled": 135518,
+      "native_alpha_bbox_xyxy": [
+        15,
+        7,
+        49,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1192,
+      "alpha": {
+        "transparent_pixels": 2904,
+        "partial_alpha_pixels": 1192,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1162
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "tyrion_lannister",
+      "file": "tyrion_lannister.png",
+      "sha256": "9cadd867e4d1af13dd0e6b7ccd1031b0f4bd03d1d3fb19b9fc69478bff3c05e3",
+      "decoded_rgba_sha256": "41d4c866e0c74686e0c45377c368e3f0e071b4a5c58f1a08cea75c49dc2b74f9",
+      "source_rect_xyxy": [
+        175,
+        650,
+        440,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        189,
+        668,
+        426,
+        1024
+      ],
+      "source_anchor": [
+        308,
+        1017
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 346,
+        "value": 0.09826589595375723
+      },
+      "scale_reason": "Preserve Tyrion's adult dwarf proportions: 34px target from 346px source body span, not the 52px adult human height.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 157,
+      "source_visible_pixels": 60363,
+      "sampled_visible_source_pixels": 585,
+      "source_visible_pixels_not_sampled": 59778,
+      "native_alpha_bbox_xyxy": [
+        21,
+        26,
+        43,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 585,
+      "alpha": {
+        "transparent_pixels": 3511,
+        "partial_alpha_pixels": 585,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 579
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "kevan_lannister",
+      "file": "kevan_lannister.png",
+      "sha256": "336062fb0b834c712cf27ef6ae79fd909f04025006f1d2a830d8815c0f68df9e",
+      "decoded_rgba_sha256": "feca9ff93d99230de139449f8311a7c4ec80a58b781aa92d42d23595713eb4ed",
+      "source_rect_xyxy": [
+        570,
+        580,
+        930,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        577,
+        580,
+        912,
+        1024
+      ],
+      "source_anchor": [
+        751,
+        1020
+      ],
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 437,
+        "value": 0.11899313501144165
+      },
+      "scale_reason": "The generated sheet incorrectly drew adult Kevan much smaller because of row layout; normalize his 437px source body span to 52px without redrawing any feature.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 270,
+      "source_visible_pixels": 105246,
+      "sampled_visible_source_pixels": 1469,
+      "source_visible_pixels_not_sampled": 103777,
+      "native_alpha_bbox_xyxy": [
+        13,
+        8,
+        51,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1469,
+      "alpha": {
+        "transparent_pixels": 2627,
+        "partial_alpha_pixels": 1469,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1411
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

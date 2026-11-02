@@ -1,0 +1,190 @@
+{
+  "schema": "prologue-animation-technical-qa.v1",
+  "status": "passed",
+  "frames": 32,
+  "clips": 8,
+  "exact_source_rgba_samples_verified": 131072,
+  "atlas_rgba_pixels_verified": 131072,
+  "forge_checks": 192,
+  "clear_outer_borders": true,
+  "substantial_alpha_source_boundary_cuts": 0,
+  "pose_difference_method": "Read-only frame RGBA and lower-region alpha comparison; numeric differences complement the visual pose inspection, not a substitute for motion review.",
+  "clips_review": [
+    {
+      "id": "walk_will",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 704,
+          "lower_limb_alpha_silhouette_pixels_changed": 117
+        },
+        {
+          "visible_rgba_pixels_changed": 712,
+          "lower_limb_alpha_silhouette_pixels_changed": 131
+        },
+        {
+          "visible_rgba_pixels_changed": 705,
+          "lower_limb_alpha_silhouette_pixels_changed": 138
+        },
+        {
+          "visible_rgba_pixels_changed": 687,
+          "lower_limb_alpha_silhouette_pixels_changed": 124
+        }
+      ]
+    },
+    {
+      "id": "walk_gared",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 710,
+          "lower_limb_alpha_silhouette_pixels_changed": 123
+        },
+        {
+          "visible_rgba_pixels_changed": 729,
+          "lower_limb_alpha_silhouette_pixels_changed": 150
+        },
+        {
+          "visible_rgba_pixels_changed": 726,
+          "lower_limb_alpha_silhouette_pixels_changed": 162
+        },
+        {
+          "visible_rgba_pixels_changed": 696,
+          "lower_limb_alpha_silhouette_pixels_changed": 133
+        }
+      ]
+    },
+    {
+      "id": "walk_waymar",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 728,
+          "lower_limb_alpha_silhouette_pixels_changed": 154
+        },
+        {
+          "visible_rgba_pixels_changed": 697,
+          "lower_limb_alpha_silhouette_pixels_changed": 133
+        },
+        {
+          "visible_rgba_pixels_changed": 715,
+          "lower_limb_alpha_silhouette_pixels_changed": 128
+        },
+        {
+          "visible_rgba_pixels_changed": 720,
+          "lower_limb_alpha_silhouette_pixels_changed": 163
+        }
+      ]
+    },
+    {
+      "id": "walk_other",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 727,
+          "lower_limb_alpha_silhouette_pixels_changed": 138
+        },
+        {
+          "visible_rgba_pixels_changed": 758,
+          "lower_limb_alpha_silhouette_pixels_changed": 149
+        },
+        {
+          "visible_rgba_pixels_changed": 757,
+          "lower_limb_alpha_silhouette_pixels_changed": 147
+        },
+        {
+          "visible_rgba_pixels_changed": 725,
+          "lower_limb_alpha_silhouette_pixels_changed": 132
+        }
+      ]
+    },
+    {
+      "id": "action_waymar",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 809,
+          "lower_limb_alpha_silhouette_pixels_changed": 58
+        },
+        {
+          "visible_rgba_pixels_changed": 864,
+          "lower_limb_alpha_silhouette_pixels_changed": 194
+        },
+        {
+          "visible_rgba_pixels_changed": 744,
+          "lower_limb_alpha_silhouette_pixels_changed": 177
+        },
+        {
+          "visible_rgba_pixels_changed": 770,
+          "lower_limb_alpha_silhouette_pixels_changed": 79
+        }
+      ]
+    },
+    {
+      "id": "action_other",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 779,
+          "lower_limb_alpha_silhouette_pixels_changed": 72
+        },
+        {
+          "visible_rgba_pixels_changed": 844,
+          "lower_limb_alpha_silhouette_pixels_changed": 182
+        },
+        {
+          "visible_rgba_pixels_changed": 797,
+          "lower_limb_alpha_silhouette_pixels_changed": 166
+        },
+        {
+          "visible_rgba_pixels_changed": 731,
+          "lower_limb_alpha_silhouette_pixels_changed": 64
+        }
+      ]
+    },
+    {
+      "id": "action_will_climb",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 696,
+          "lower_limb_alpha_silhouette_pixels_changed": 113
+        },
+        {
+          "visible_rgba_pixels_changed": 711,
+          "lower_limb_alpha_silhouette_pixels_changed": 140
+        },
+        {
+          "visible_rgba_pixels_changed": 689,
+          "lower_limb_alpha_silhouette_pixels_changed": 118
+        },
+        {
+          "visible_rgba_pixels_changed": 705,
+          "lower_limb_alpha_silhouette_pixels_changed": 111
+        }
+      ]
+    },
+    {
+      "id": "action_wight",
+      "distinct_frames": 4,
+      "adjacent_transitions_including_loop": [
+        {
+          "visible_rgba_pixels_changed": 748,
+          "lower_limb_alpha_silhouette_pixels_changed": 69
+        },
+        {
+          "visible_rgba_pixels_changed": 790,
+          "lower_limb_alpha_silhouette_pixels_changed": 70
+        },
+        {
+          "visible_rgba_pixels_changed": 830,
+          "lower_limb_alpha_silhouette_pixels_changed": 110
+        },
+        {
+          "visible_rgba_pixels_changed": 698,
+          "lower_limb_alpha_silhouette_pixels_changed": 57
+        }
+      ]
+    }
+  ]
+}

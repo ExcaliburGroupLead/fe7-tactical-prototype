@@ -1,0 +1,501 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-westerlands-v01.png",
+    "sha256": "2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 862362,
+      "partial_alpha_pixels": 710502,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 266009
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-westerlands-v01-extraction.json",
+    "config_sha256": "63a4af5ea78766b0c20285f6f0821d22046d173333f00864c651de194a6e419f",
+    "scale": {
+      "numerator": 52,
+      "denominator": 490,
+      "value": 0.10612244897959183
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-westerlands-v01-atlas.png",
+    "sha256": "69ec5c1273203d1479368dd2434c0c0dff6fdda319a00b43937dd24e929735a2",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-westerlands-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "westerlands_civilian_mine_laborer",
+      "file": "westerlands_civilian_mine_laborer.png",
+      "sha256": "5269f59b4a3cc5faf6bd424845c96f85d3de15069e0447a003fe335ce7cfd4c5",
+      "decoded_rgba_sha256": "75710e6efd5ad724cf70d85f0aee0b47133d9209bae12be4d25dee12d0761a09",
+      "source_rect_xyxy": [
+        115,
+        0,
+        545,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        127,
+        0,
+        544,
+        520
+      ],
+      "source_anchor": [
+        306,
+        512
+      ],
+      "source_regions_xyxy": [
+        [
+          115,
+          0,
+          545,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 15,
+      "source_visible_pixels": 132329,
+      "sampled_visible_source_pixels": 1484,
+      "source_visible_pixels_not_sampled": 130845,
+      "native_alpha_bbox_xyxy": [
+        13,
+        6,
+        56,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1484,
+      "alpha": {
+        "transparent_pixels": 2612,
+        "partial_alpha_pixels": 1484,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1412
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "westerlands_civilian_lannisport_metalworker",
+      "file": "westerlands_civilian_lannisport_metalworker.png",
+      "sha256": "f348c8cb589cd43b92599b13bf8e64754a86d36a07e5ce87c373509638cb7080",
+      "decoded_rgba_sha256": "e33582f10e33053700ca46e1c62debae5cdf13b4f905a4fe1e9fba472a231b17",
+      "source_rect_xyxy": [
+        605,
+        5,
+        965,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        605,
+        19,
+        964,
+        515
+      ],
+      "source_anchor": [
+        772,
+        512
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          5,
+          965,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 3,
+      "source_visible_pixels": 108284,
+      "sampled_visible_source_pixels": 1213,
+      "source_visible_pixels_not_sampled": 107071,
+      "native_alpha_bbox_xyxy": [
+        15,
+        8,
+        52,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1213,
+      "alpha": {
+        "transparent_pixels": 2883,
+        "partial_alpha_pixels": 1213,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1159
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "westerlands_civilian_prosperous_town_factor",
+      "file": "westerlands_civilian_prosperous_town_factor.png",
+      "sha256": "8a5ef351a17c1b74b02823a32f4baecab2b05ed35355fc7232778b01dcd41a94",
+      "decoded_rgba_sha256": "1568122a0e6569a8a604e7294c23f43a14b2c6cb5ca4e0263ae22ed250ad0790",
+      "source_rect_xyxy": [
+        1050,
+        0,
+        1430,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        1050,
+        9,
+        1430,
+        520
+      ],
+      "source_anchor": [
+        1242,
+        515
+      ],
+      "source_regions_xyxy": [
+        [
+          1050,
+          0,
+          1430,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 119,
+      "source_visible_pixels": 122254,
+      "sampled_visible_source_pixels": 1386,
+      "source_visible_pixels_not_sampled": 120868,
+      "native_alpha_bbox_xyxy": [
+        13,
+        7,
+        52,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1386,
+      "alpha": {
+        "transparent_pixels": 2710,
+        "partial_alpha_pixels": 1386,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1319
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "westerlands_soldier_local_farm_levy",
+      "file": "westerlands_soldier_local_farm_levy.png",
+      "sha256": "26d24a42e9af05d2ba51a6bca25b818d0b1c89356458feb484a45f07d3c0c9c8",
+      "decoded_rgba_sha256": "ddc396e2f75e5b50ce447fe39f27e714754be3073ebfbbd3c82e55671facf168",
+      "source_rect_xyxy": [
+        155,
+        520,
+        530,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        171,
+        520,
+        530,
+        1024
+      ],
+      "source_anchor": [
+        333,
+        1013
+      ],
+      "source_regions_xyxy": [
+        [
+          155,
+          520,
+          530,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 91,
+      "source_visible_pixels": 118133,
+      "sampled_visible_source_pixels": 1324,
+      "source_visible_pixels_not_sampled": 116809,
+      "native_alpha_bbox_xyxy": [
+        15,
+        8,
+        51,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1324,
+      "alpha": {
+        "transparent_pixels": 2772,
+        "partial_alpha_pixels": 1324,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1240
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "westerlands_soldier_household_armored_retainer",
+      "file": "westerlands_soldier_household_armored_retainer.png",
+      "sha256": "f3fc70112d3f4eff1bd8cc1001a65a2d96b09123ebe68bf3c63980559443eae4",
+      "decoded_rgba_sha256": "311464a305c371c7fad3199b1a8bb96c037ac232b310d53b1c20faf245935f6f",
+      "source_rect_xyxy": [
+        585,
+        520,
+        975,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        591,
+        527,
+        962,
+        1024
+      ],
+      "source_anchor": [
+        779,
+        1013
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          520,
+          975,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 63,
+      "source_visible_pixels": 127651,
+      "sampled_visible_source_pixels": 1429,
+      "source_visible_pixels_not_sampled": 126222,
+      "native_alpha_bbox_xyxy": [
+        13,
+        8,
+        51,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1429,
+      "alpha": {
+        "transparent_pixels": 2667,
+        "partial_alpha_pixels": 1429,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1356
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "westerlands_soldier_town_crossbow_guard",
+      "file": "westerlands_soldier_town_crossbow_guard.png",
+      "sha256": "7cf859083c3b0a47f1c5ef2ddc9575805c4d1539d933d21e017d984faef7e9e3",
+      "decoded_rgba_sha256": "b0a1149d629fe5595ccbc87b883aa15922edeb4cdd8ebf91ee67a9a6614f5352",
+      "source_rect_xyxy": [
+        1080,
+        520,
+        1435,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        1095,
+        520,
+        1434,
+        1024
+      ],
+      "source_anchor": [
+        1231,
+        1013
+      ],
+      "source_regions_xyxy": [
+        [
+          1080,
+          520,
+          1435,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 490,
+        "value": 0.10612244897959183
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 181,
+      "source_visible_pixels": 98293,
+      "sampled_visible_source_pixels": 1105,
+      "source_visible_pixels_not_sampled": 97188,
+      "native_alpha_bbox_xyxy": [
+        18,
+        8,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1105,
+      "alpha": {
+        "transparent_pixels": 2991,
+        "partial_alpha_pixels": 1105,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1045
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

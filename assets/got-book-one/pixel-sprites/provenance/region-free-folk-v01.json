@@ -1,0 +1,51 @@
+{
+  "id": "region-free-folk-v01",
+  "region": "free-folk",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-free-folk-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-04a45c76-510a-4e7b-9a2e-43de7ad46435.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-free-folk-v01.png",
+  "ordered_ids": [
+    "free_folk_civilian_hide_worker",
+    "free_folk_civilian_forest_trapper",
+    "free_folk_civilian_camp_provision_keeper",
+    "free_folk_soldier_spearwife",
+    "free_folk_soldier_forest_bow_hunter_warrior",
+    "free_folk_soldier_independent_axe_fighter"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2427481,
+    "sha256": "e1cf098598998005aa816d55593e3a8103ecb87f5e5b5cf16868e1b7a91aea1c"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained, including grey-haired hide worker and older axe fighter.",
+      "Fur, patched hide and layered clothing stay consistent with approved boards.",
+      "Spearwife tip crosses slightly above nominal row split; extractor notified.",
+      "All sprites are static idle adults; civilians carry work tools or provisions."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "13594d02c006b32ec89a88bc8b9e114057fee5aed9563fb09273552479c9feeb"
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "direwolves-simple-v02",
+  "master": "../masters/direwolves-simple-v02.png",
+  "master_sha256": "0683b9e7acd04efe1e4c1a553d203ccc91ccba73d262ac5561e0aed5325268ab",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 28,
+    "denominator": 420
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "grey_wind",
+      "source_rect": [
+        10,
+        60,
+        532,
+        520
+      ],
+      "source_anchor": [
+        290,
+        501
+      ]
+    },
+    {
+      "id": "ghost",
+      "source_rect": [
+        532,
+        65,
+        1028,
+        520
+      ],
+      "source_anchor": [
+        800,
+        501
+      ]
+    },
+    {
+      "id": "lady",
+      "source_rect": [
+        1028,
+        65,
+        1530,
+        520
+      ],
+      "source_anchor": [
+        1295,
+        501
+      ]
+    },
+    {
+      "id": "nymeria",
+      "source_rect": [
+        10,
+        535,
+        530,
+        1000
+      ],
+      "source_anchor": [
+        290,
+        975
+      ]
+    },
+    {
+      "id": "summer",
+      "source_rect": [
+        530,
+        535,
+        1024,
+        1000
+      ],
+      "source_anchor": [
+        790,
+        975
+      ]
+    },
+    {
+      "id": "shaggydog",
+      "source_rect": [
+        1024,
+        535,
+        1530,
+        1000
+      ],
+      "source_anchor": [
+        1290,
+        972
+      ]
+    }
+  ]
+}

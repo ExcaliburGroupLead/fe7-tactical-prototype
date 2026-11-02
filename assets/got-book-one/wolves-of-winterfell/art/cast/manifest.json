@@ -1,0 +1,1569 @@
+{
+  "schema": "got-chapter-art-manifest.v1",
+  "chapter": "Wolves of Winterfell",
+  "group": "cast",
+  "count": 27,
+  "status": "technical_and_agent_visual_checks_passed_user_review_pending",
+  "format": "PNG RGBA8888, individual native sprites and lossless unrotated atlas copies",
+  "processing_notice": "Generated artwork was reduced with inverse nearest-neighbor sampling. Each native artwork pixel is one exact source RGBA tuple. Reduction discards detail; no redraw, palette conversion, alpha threshold, or cleanup was performed. Partial alpha is preserved. Padding is transparent.",
+  "generator": "built-in image_gen",
+  "source_provenance_directory": "provenance/",
+  "entries": [
+    {
+      "id": "theon",
+      "file": "theon.png",
+      "sha256": "12e92e87992d060a36d57e848d21bd980a75f6ad29dfc16e2148b715e73ca4d3",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        18,
+        24,
+        44,
+        61
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        30,
+        15,
+        425,
+        555
+      ],
+      "source_regions_xyxy": [
+        [
+          30,
+          15,
+          425,
+          555
+        ]
+      ],
+      "source_anchor": [
+        230,
+        537
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 498,
+        "value": 0.07228915662650602
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "arya_home",
+      "file": "arya_home.png",
+      "sha256": "d7605c531496d1cc166c1205844c6e00bceac779f6493f84f79fa914e8a783af",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        24,
+        32,
+        38,
+        60
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        440,
+        90,
+        730,
+        555
+      ],
+      "source_regions_xyxy": [
+        [
+          440,
+          90,
+          730,
+          555
+        ]
+      ],
+      "source_anchor": [
+        595,
+        537
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 423,
+        "value": 0.06619385342789598
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "jon_ghost",
+      "file": "jon_ghost.png",
+      "sha256": "ca8baf67aade90e37a529d10aea58af373175ee86225b2fdd72fb2199ef1006d",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        20,
+        26,
+        43,
+        61
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        755,
+        20,
+        1120,
+        555
+      ],
+      "source_regions_xyxy": [
+        [
+          755,
+          20,
+          1120,
+          555
+        ]
+      ],
+      "source_anchor": [
+        950,
+        537
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 497,
+        "value": 0.06841046277665996
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "bran_pup",
+      "file": "bran_pup.png",
+      "sha256": "3277ff537c795076cab72edb3e113385dd4a253fe1e92a7302c7b88c34572b0c",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        23,
+        32,
+        41,
+        60
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        1160,
+        85,
+        1470,
+        555
+      ],
+      "source_regions_xyxy": [
+        [
+          1160,
+          85,
+          1470,
+          555
+        ]
+      ],
+      "source_anchor": [
+        1315,
+        537
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "action_bran_climb_0",
+      "file": "action_bran_climb_0.png",
+      "sha256": "a88fedfab51706bae2ec255bc25dc88dfd96031834e873527b26d720945fbbe2",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        22,
+        32,
+        41,
+        60
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        30,
+        565,
+        380,
+        1015
+      ],
+      "source_regions_xyxy": [
+        [
+          30,
+          565,
+          380,
+          1015
+        ]
+      ],
+      "source_anchor": [
+        210,
+        994
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "action_bran_climb_1",
+      "file": "action_bran_climb_1.png",
+      "sha256": "75490e51b09623c1163783bdeaa8d5d947a73de67c3a99db35009e753de1526a",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        22,
+        34,
+        42,
+        60
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        420,
+        565,
+        760,
+        1015
+      ],
+      "source_regions_xyxy": [
+        [
+          420,
+          565,
+          760,
+          1015
+        ]
+      ],
+      "source_anchor": [
+        590,
+        994
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "action_bran_climb_2",
+      "file": "action_bran_climb_2.png",
+      "sha256": "2e884d883a35f1cb8620b3e8428eee67e2359400eca4965fdea7a0a424ba4f0a",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        22,
+        33,
+        41,
+        60
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        800,
+        565,
+        1135,
+        1015
+      ],
+      "source_regions_xyxy": [
+        [
+          800,
+          565,
+          1135,
+          1015
+        ]
+      ],
+      "source_anchor": [
+        970,
+        994
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "action_bran_climb_3",
+      "file": "action_bran_climb_3.png",
+      "sha256": "5aacdd73e9b1d1df27d2b8b8116440b42eb549be33c0d1d7318ce07add77737e",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        23,
+        32,
+        42,
+        59
+      ],
+      "source_master": "masters/chapter-support-v02.png",
+      "source_master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+      "source_rect_xyxy": [
+        1190,
+        555,
+        1536,
+        1015
+      ],
+      "source_regions_xyxy": [
+        [
+          1190,
+          555,
+          1536,
+          1015
+        ]
+      ],
+      "source_anchor": [
+        1360,
+        994
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "atlas": "chapter-support-v02-atlas.png",
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "chapter-support-v02-extraction.json",
+      "extraction_report": "chapter-support-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "action_ned_0",
+      "file": "action_ned_0.png",
+      "sha256": "2eed9334ab2c4f5dbe0383c1d0bb7e48219d420625de790570b94bf1ce134fac",
+      "canvas": [
+        96,
+        80
+      ],
+      "anchor_px": [
+        48,
+        76
+      ],
+      "alpha_bbox_xyxy": [
+        29,
+        33,
+        60,
+        77
+      ],
+      "source_master": "../props/masters/chapter-priority-v01.png",
+      "source_master_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+      "source_rect_xyxy": [
+        30,
+        10,
+        480,
+        640
+      ],
+      "source_regions_xyxy": [
+        [
+          30,
+          10,
+          480,
+          640
+        ]
+      ],
+      "source_anchor": [
+        300,
+        613
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 490,
+        "value": 0.07346938775510205
+      },
+      "atlas": "ned-actions-v01-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 80
+      },
+      "extraction_config": "ned-actions-v01-extraction.json",
+      "extraction_report": "ned-actions-v01-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "action_ned_1",
+      "file": "action_ned_1.png",
+      "sha256": "be167b85f2f3c85f1ef526fbbd35d691e95605f9b047823e54ac168fb7f5be18",
+      "canvas": [
+        96,
+        80
+      ],
+      "anchor_px": [
+        48,
+        76
+      ],
+      "alpha_bbox_xyxy": [
+        26,
+        43,
+        67,
+        78
+      ],
+      "source_master": "../props/masters/chapter-priority-v01.png",
+      "source_master_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+      "source_rect_xyxy": [
+        510,
+        150,
+        1085,
+        640
+      ],
+      "source_regions_xyxy": [
+        [
+          510,
+          150,
+          1085,
+          640
+        ]
+      ],
+      "source_anchor": [
+        810,
+        613
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 490,
+        "value": 0.07346938775510205
+      },
+      "atlas": "ned-actions-v01-atlas.png",
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 96,
+        "h": 80
+      },
+      "extraction_config": "ned-actions-v01-extraction.json",
+      "extraction_report": "ned-actions-v01-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "action_ned_2",
+      "file": "action_ned_2.png",
+      "sha256": "6debc01e9c31363540015f078983a2c31a5fc033dca12c36199db96342413b08",
+      "canvas": [
+        96,
+        80
+      ],
+      "anchor_px": [
+        48,
+        76
+      ],
+      "alpha_bbox_xyxy": [
+        34,
+        39,
+        61,
+        77
+      ],
+      "source_master": "../props/masters/chapter-priority-v01.png",
+      "source_master_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+      "source_rect_xyxy": [
+        1090,
+        100,
+        1480,
+        640
+      ],
+      "source_regions_xyxy": [
+        [
+          1090,
+          100,
+          1480,
+          640
+        ]
+      ],
+      "source_anchor": [
+        1280,
+        613
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 490,
+        "value": 0.07346938775510205
+      },
+      "atlas": "ned-actions-v01-atlas.png",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 96,
+        "h": 80
+      },
+      "extraction_config": "ned-actions-v01-extraction.json",
+      "extraction_report": "ned-actions-v01-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_ned_0",
+      "file": "walk_ned_0.png",
+      "sha256": "4d3122267ebc04cd96be1ba83d26d2417374f09b9a73fb4b1d91a0977ffe62a2",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        15,
+        24,
+        44,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        0,
+        0,
+        320,
+        377
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          0,
+          320,
+          377
+        ]
+      ],
+      "source_anchor": [
+        200,
+        373
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_ned_1",
+      "file": "walk_ned_1.png",
+      "sha256": "1e7ca4b3e33e72eab9f15e05a979ecbdfc6f754f308b4fc1e61681f4c92a1b95",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        14,
+        24,
+        42,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        320,
+        0,
+        630,
+        377
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          0,
+          630,
+          377
+        ]
+      ],
+      "source_anchor": [
+        505,
+        373
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_ned_2",
+      "file": "walk_ned_2.png",
+      "sha256": "23548f14b07dce7cce9d61ca507dc334de1978159ed8582adf427402417415d8",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        14,
+        24,
+        44,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        630,
+        0,
+        950,
+        377
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          0,
+          950,
+          377
+        ]
+      ],
+      "source_anchor": [
+        820,
+        373
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_ned_3",
+      "file": "walk_ned_3.png",
+      "sha256": "4312aa1f646f8d99f8d4eb56026d36dc2b49bf26a06829311c8b9a051173f0e3",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        15,
+        24,
+        41,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        950,
+        0,
+        1254,
+        377
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          0,
+          1254,
+          377
+        ]
+      ],
+      "source_anchor": [
+        1135,
+        373
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 353,
+        "value": 0.10198300283286119
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_robb_0",
+      "file": "walk_robb_0.png",
+      "sha256": "6affba25c54f8795dddbc571808b8da1d9d9c0cbb2872f9e3594fea0f581a6d5",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        15,
+        26,
+        42,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        0,
+        377,
+        320,
+        701
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          377,
+          320,
+          701
+        ]
+      ],
+      "source_anchor": [
+        190,
+        698
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_robb_1",
+      "file": "walk_robb_1.png",
+      "sha256": "f9b20b36097f7ac42b669133e5523ec9aa0c68896e0700c051dbd91368ad75a0",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        13,
+        26,
+        42,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        320,
+        377,
+        630,
+        701
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          377,
+          630,
+          701
+        ]
+      ],
+      "source_anchor": [
+        500,
+        698
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_robb_2",
+      "file": "walk_robb_2.png",
+      "sha256": "fc8fee2a230d3604ee3d8c605be2b8b854f2b1a674d7a992ee2bf0ddfc4fb3cd",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        15,
+        26,
+        42,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        630,
+        377,
+        950,
+        701
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          377,
+          950,
+          701
+        ]
+      ],
+      "source_anchor": [
+        815,
+        698
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_robb_3",
+      "file": "walk_robb_3.png",
+      "sha256": "3ad700e4c14455458b37350c210878fb535e6c48b7e574ea074355258a77bf43",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        18,
+        26,
+        41,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        950,
+        377,
+        1254,
+        701
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          377,
+          1254,
+          701
+        ]
+      ],
+      "source_anchor": [
+        1125,
+        698
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 317,
+        "value": 0.10725552050473186
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_jon_0",
+      "file": "walk_jon_0.png",
+      "sha256": "340f1536fa125ddce17b780ef7efd6c693abd94acb7d62be58594e0cc20e3867",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        15,
+        26,
+        43,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        0,
+        701,
+        320,
+        1017
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          701,
+          320,
+          1017
+        ]
+      ],
+      "source_anchor": [
+        190,
+        1013
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_jon_1",
+      "file": "walk_jon_1.png",
+      "sha256": "0face9fa4ca339ef1e76605fa1783e0a99978831d11ecd83939d328540eb505a",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        13,
+        26,
+        42,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        320,
+        701,
+        630,
+        1017
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          701,
+          630,
+          1017
+        ]
+      ],
+      "source_anchor": [
+        500,
+        1013
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_jon_2",
+      "file": "walk_jon_2.png",
+      "sha256": "b41764e96ec50dbd0f1235a257c53494c76af5c5763b522049205762ee92c22c",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        16,
+        26,
+        43,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        630,
+        701,
+        950,
+        1017
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          701,
+          950,
+          1017
+        ]
+      ],
+      "source_anchor": [
+        815,
+        1013
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_jon_3",
+      "file": "walk_jon_3.png",
+      "sha256": "6aebdce0d5170c5af61985345e6b37da8abee22919c050a9ba7ca37a4bcd7dd8",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        18,
+        26,
+        42,
+        60
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        950,
+        701,
+        1254,
+        1017
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          701,
+          1254,
+          1017
+        ]
+      ],
+      "source_anchor": [
+        1125,
+        1013
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 309,
+        "value": 0.11003236245954692
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_bran_0",
+      "file": "walk_bran_0.png",
+      "sha256": "ed4ec35a801b1c8a4a208b4fea79824987bf188b950efa1595fdde8b1948faaf",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        19,
+        32,
+        42,
+        61
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        0,
+        1017,
+        320,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          1017,
+          320,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        170,
+        1243
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_bran_1",
+      "file": "walk_bran_1.png",
+      "sha256": "4db141d1f5fc6df394c3d7bdc49723a4777d6d8c18e789f40351bda81828a1e3",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        20,
+        32,
+        42,
+        61
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        320,
+        1017,
+        630,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          320,
+          1017,
+          630,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        480,
+        1243
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_bran_2",
+      "file": "walk_bran_2.png",
+      "sha256": "af59769aa4882fa06cf2cb2c8ad4de214fa5998d0156395b9aa634582b54ed94",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        19,
+        32,
+        41,
+        61
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        630,
+        1017,
+        950,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          630,
+          1017,
+          950,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        795,
+        1243
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "walk_bran_3",
+      "file": "walk_bran_3.png",
+      "sha256": "2d9f8f7df341951dacdb52df0e08cbb653a590690a1610bded9cfaef13f9d61a",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        21,
+        32,
+        42,
+        61
+      ],
+      "source_master": "masters/stark-walk-v02.png",
+      "source_master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+      "source_rect_xyxy": [
+        950,
+        1017,
+        1254,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          950,
+          1017,
+          1254,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        1105,
+        1243
+      ],
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 223,
+        "value": 0.12556053811659193
+      },
+      "atlas": "stark-walk-v02-atlas.png",
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "stark-walk-v02-extraction.json",
+      "extraction_report": "stark-walk-v02-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    }
+  ],
+  "atlases": [
+    {
+      "image": "chapter-support-v02-atlas.png",
+      "metadata": "chapter-support-v02-atlas.json",
+      "size": [
+        256,
+        128
+      ],
+      "sha256": "af56710b2968a7b9d961d5e7eebe239c444daf27068af05bc0417c385422911f"
+    },
+    {
+      "image": "ned-actions-v01-atlas.png",
+      "metadata": "ned-actions-v01-atlas.json",
+      "size": [
+        288,
+        80
+      ],
+      "sha256": "4fda5448c1e3e2bb91a53a0df13d6a3f3a34540a9b4673f12a88d289ba198b33"
+    },
+    {
+      "image": "stark-walk-v02-atlas.png",
+      "metadata": "stark-walk-v02-atlas.json",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "9dd8ad08733f4af88e5ac3b87263261cd3b7f63e9f6bbac0129a584529b780dd"
+    }
+  ],
+  "clips": {
+    "walk_ned": {
+      "frames": [
+        "walk_ned_0",
+        "walk_ned_1",
+        "walk_ned_2",
+        "walk_ned_3"
+      ],
+      "suggested_frame_ms": 140,
+      "loop": true
+    },
+    "walk_robb": {
+      "frames": [
+        "walk_robb_0",
+        "walk_robb_1",
+        "walk_robb_2",
+        "walk_robb_3"
+      ],
+      "suggested_frame_ms": 140,
+      "loop": true
+    },
+    "walk_jon": {
+      "frames": [
+        "walk_jon_0",
+        "walk_jon_1",
+        "walk_jon_2",
+        "walk_jon_3"
+      ],
+      "suggested_frame_ms": 140,
+      "loop": true
+    },
+    "walk_bran": {
+      "frames": [
+        "walk_bran_0",
+        "walk_bran_1",
+        "walk_bran_2",
+        "walk_bran_3"
+      ],
+      "suggested_frame_ms": 140,
+      "loop": true
+    },
+    "action_ned": {
+      "frames": [
+        "action_ned_0",
+        "action_ned_1",
+        "action_ned_2"
+      ],
+      "suggested_frame_ms": [
+        350,
+        150,
+        500
+      ],
+      "loop": false,
+      "notes": "Raised Ice, downward followthrough, resting blade. Scene code decides story timing."
+    },
+    "action_bran_climb": {
+      "frames": [
+        "action_bran_climb_0",
+        "action_bran_climb_1",
+        "action_bran_climb_2",
+        "action_bran_climb_3"
+      ],
+      "suggested_frame_ms": 180,
+      "loop": true,
+      "notes": "Healthy pre-fall Bran, reusable for tower climbing. Render on a scene trajectory; no tree is drawn into the character frames."
+    }
+  },
+  "verification": "review/independent-verification-v01.json",
+  "forge_verification": "review/forge-still-inspection-v01.json"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "mother-wolf-v01",
+  "master": "masters/chapter-priority-v01.png",
+  "master_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+  "output_dir": ".",
+  "canvas": [
+    96,
+    64
+  ],
+  "anchor": [
+    48.0,
+    60
+  ],
+  "scale": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "mother_wolf",
+      "source_rect": [
+        905,
+        685,
+        1536,
+        1000
+      ],
+      "source_anchor": [
+        1218,
+        980
+      ],
+      "scale": {
+        "numerator": 76,
+        "denominator": 610
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art."
+    }
+  ]
+}

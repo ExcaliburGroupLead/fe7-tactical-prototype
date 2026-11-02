@@ -1,0 +1,12 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-b7948aeb-c8ac-4a17-98cf-9c5a1e27d310.png",
+  "output": "masters/stark-parents-v01.png",
+  "prompt": "prompts/stark-parents-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/eddard-01-model-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/catelyn-01-model-v01.png"
+  ],
+  "transparent_background": true,
+  "status": "generated; extraction pending"
+}

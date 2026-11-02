@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-free-folk-v02",
+  "master": "../masters/region-free-folk-v02.png",
+  "master_sha256": "bd62d62c5f23a08bbb4f611f5c3fd6025ac1efa98de3592232aea63e5d019ae8",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 445
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "free_folk_civilian_hide_worker",
+      "source_rect": [
+        120,
+        25,
+        540,
+        505
+      ],
+      "source_anchor": [
+        315,
+        499
+      ],
+      "source_regions": [
+        [
+          120,
+          25,
+          540,
+          485
+        ],
+        [
+          195,
+          485,
+          540,
+          505
+        ]
+      ],
+      "region_reason": "Exclude lower spear tip beside upper shoes while keeping complete hide worker."
+    },
+    {
+      "id": "free_folk_civilian_forest_trapper",
+      "source_rect": [
+        590,
+        25,
+        955,
+        510
+      ],
+      "source_anchor": [
+        770,
+        498
+      ]
+    },
+    {
+      "id": "free_folk_civilian_camp_provision_keeper",
+      "source_rect": [
+        1015,
+        25,
+        1450,
+        510
+      ],
+      "source_anchor": [
+        1235,
+        498
+      ]
+    },
+    {
+      "id": "free_folk_soldier_spearwife",
+      "source_rect": [
+        100,
+        485,
+        550,
+        1000
+      ],
+      "source_anchor": [
+        330,
+        977
+      ],
+      "source_regions": [
+        [
+          110,
+          485,
+          195,
+          520
+        ],
+        [
+          100,
+          520,
+          550,
+          1000
+        ]
+      ],
+      "region_reason": "Preserve full spear above lower row without including upper hide worker shoes."
+    },
+    {
+      "id": "free_folk_soldier_forest_bow_hunter_warrior",
+      "source_rect": [
+        600,
+        515,
+        1030,
+        1000
+      ],
+      "source_anchor": [
+        780,
+        976
+      ]
+    },
+    {
+      "id": "free_folk_soldier_independent_axe_fighter",
+      "source_rect": [
+        1040,
+        515,
+        1485,
+        1000
+      ],
+      "source_anchor": [
+        1250,
+        976
+      ]
+    }
+  ]
+}

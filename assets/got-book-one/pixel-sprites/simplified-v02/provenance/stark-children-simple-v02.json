@@ -1,0 +1,12 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-7194232e-713c-4bec-a4fc-c70fbe49a71f.png",
+  "output": "masters/stark-children-simple-v02.png",
+  "prompt": "prompts/stark-children-simple-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "transparent_background": true,
+  "status": "generated; native conversion pending",
+  "date": "2026-11-01"
+}

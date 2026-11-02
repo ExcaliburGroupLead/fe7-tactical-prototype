@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "stark-children-simple-v02",
+  "master": "../masters/stark-children-simple-v02.png",
+  "master_sha256": "5bbbb831a6a55c5079ee3a779c23e0fe9c0560c28266de6c2ff0857f29fc62d6",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 34,
+    "denominator": 496
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "robb_stark",
+      "source_rect": [
+        175,
+        45,
+        550,
+        585
+      ],
+      "source_anchor": [
+        370,
+        563
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 495
+      },
+      "scale_reason": "Simplified edition target34px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes."
+    },
+    {
+      "id": "jon_snow",
+      "source_rect": [
+        605,
+        45,
+        960,
+        585
+      ],
+      "source_anchor": [
+        786,
+        563
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 487
+      },
+      "scale_reason": "Simplified edition target34px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes."
+    },
+    {
+      "id": "sansa_stark",
+      "source_rect": [
+        1025,
+        70,
+        1340,
+        585
+      ],
+      "source_anchor": [
+        1191,
+        573
+      ],
+      "scale": {
+        "numerator": 31,
+        "denominator": 475
+      },
+      "scale_reason": "Simplified edition target31px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes."
+    },
+    {
+      "id": "arya_stark",
+      "source_rect": [
+        205,
+        590,
+        555,
+        1015
+      ],
+      "source_anchor": [
+        362,
+        992
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 386
+      },
+      "scale_reason": "Simplified edition target28px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes."
+    },
+    {
+      "id": "bran_stark",
+      "source_rect": [
+        595,
+        590,
+        960,
+        1015
+      ],
+      "source_anchor": [
+        776,
+        992
+      ],
+      "scale": {
+        "numerator": 26,
+        "denominator": 397
+      },
+      "scale_reason": "Simplified edition target26px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes."
+    },
+    {
+      "id": "rickon_stark",
+      "source_rect": [
+        1055,
+        665,
+        1320,
+        1015
+      ],
+      "source_anchor": [
+        1190,
+        992
+      ],
+      "scale": {
+        "numerator": 20,
+        "denominator": 306
+      },
+      "scale_reason": "Simplified edition target20px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes."
+    }
+  ]
+}

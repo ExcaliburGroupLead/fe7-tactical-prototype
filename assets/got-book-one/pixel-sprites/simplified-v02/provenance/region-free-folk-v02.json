@@ -1,0 +1,60 @@
+{
+  "id": "region-free-folk-v02",
+  "edition": "simplified-v02",
+  "region": "free-folk",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-free-folk-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-free-folk-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-d7862c0d-59ef-48b5-a131-ec3d35961f0e.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-free-folk-v02.png",
+  "ordered_ids": [
+    "free_folk_civilian_hide_worker",
+    "free_folk_civilian_forest_trapper",
+    "free_folk_civilian_camp_provision_keeper",
+    "free_folk_soldier_spearwife",
+    "free_folk_soldier_forest_bow_hunter_warrior",
+    "free_folk_soldier_independent_axe_fighter"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1789414,
+    "sha256": "bd62d62c5f23a08bbb4f611f5c3fd6025ac1efa98de3592232aea63e5d019ae8"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Older hide worker and older axe fighter grey hair retained; all six role silhouettes present.",
+      "Fur/hide simplified into broad blocks; all weapons and feet complete."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "bedca5c5a77670e6619263e04544499eda8cf6254dc32dab9f2a11985d822688"
+}

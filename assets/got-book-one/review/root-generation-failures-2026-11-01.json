@@ -4,21 +4,29 @@
   "records": [
     {
       "file": "stark-family/sheets/arya-02-details-v02.png",
-      "failed_attempts": 3,
+      "failed_attempts": 4,
       "error": "image generation failed: network error: error sending request",
-      "next_attempt": "shortened exact prompt + model reference, active"
+      "next_attempt": "completed; see successful-generation record in manifest"
     },
     {
       "file": "world-design/sheets/stormlands-01-civilians-v01.png",
-      "failed_attempts": 1,
+      "failed_attempts": 2,
       "error": "image generation failed: network error: error sending request",
-      "next_attempt": "same prompt, active"
+      "next_attempt": "completed; see successful-generation record in manifest"
     },
     {
       "file": "baratheon-family/sheets/stannis-02-details-v01.png",
       "failed_attempts": 1,
       "error": "image generation failed: network error: error sending request",
-      "next_attempt": "agent handles retry"
+      "next_attempt": "completed; see successful-generation record in manifest"
+    },
+    {
+      "file": "stark-family/sheets/eddard-02-details-v02.png",
+      "failed_attempts": 1,
+      "scope": "Root only; agent failures recorded separately",
+      "error": "image generation failed: network error: error sending request",
+      "next_attempt": "shorter effective prompt succeeded"
     }
-  ]
+  ],
+  "status": "All target files subsequently completed; failure records retained for provenance."
 }

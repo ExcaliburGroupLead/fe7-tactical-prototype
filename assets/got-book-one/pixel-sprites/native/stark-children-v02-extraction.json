@@ -1,0 +1,19 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "stark-children-v02",
+  "master": "../masters/stark-children-v02.png",
+  "master_sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+  "output_dir": ".",
+  "canvas": [64, 64],
+  "anchor": [32, 60],
+  "scale": {"numerator": 49, "denominator": 560},
+  "atlas_columns": 3,
+  "entries": [
+    {"id":"robb_stark","source_rect":[120,0,565,580]},
+    {"id":"jon_snow","source_rect":[575,0,980,580]},
+    {"id":"sansa_stark","source_rect":[1020,30,1350,583]},
+    {"id":"arya_stark","source_rect":[165,583,570,1018]},
+    {"id":"bran_stark","source_rect":[590,583,975,1018]},
+    {"id":"rickon_stark","source_rect":[1050,650,1335,1018]}
+  ]
+}

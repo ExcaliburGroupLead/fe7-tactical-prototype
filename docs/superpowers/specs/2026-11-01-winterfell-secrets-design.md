@@ -1,0 +1,13 @@
+# Winterfell Secrets — Chapter II
+
+The user requested the next chapter after the direwolf discovery: Robert arrives after Jon Arryn's death, asks Ned to become Hand and proposes Joffrey/Sansa; Lysa's secret letter accuses the Lannisters; Bran climbs, overhears Jaime and Cersei, and is pushed. Bran survives, initially unconscious, with lasting loss of the use of his legs. Dialogue and narration are original, and Lysa's accusation remains an allegation.
+
+Use the established local TypeScript/Vite/Phaser presentation with Previous/Next for the narrative. A single tower passage becomes actual player-controlled side-view climbing: A/D or arrows move, Space jumps, W/Up climbs nearby handholds. Visible touch buttons offer the same controls. Broad ledges, generous grips and automatic balcony checkpoints make errors recoverable. Falling returns Bran to the last balcony, never a death screen. Next is locked until the climb and listening are complete; Previous can exit and reconstruct the preceding story state.
+
+The tower is 768×1152, viewed through a 768×512 camera. Six platforms run from ground y1080 to the upper window ledge y310, alternating broad balconies and iron grips. At the upper window, holding E/Listen during wind-covered quiet intervals reveals three brief exchanges. Approaching-footstep cues warn the player to release. Holding too long causes a safe retry of the current exchange, preserving earlier fragments. Pause freezes physics and listening timers. Restart clears the whole chapter. Reduced motion suppresses decorative motion while preserving controllable gameplay.
+
+All adults at the window remain fully clothed. The camera stays outside; private affection/dialogue implies the secret without nudity, sexual acts or sexual imagery involving Bran. Jaime's later push is a fixed, non-graphic story beat: a brief fall and fade. The ending clearly states survival and injury, not death. No combat system or FE7 rule change.
+
+Assets are local: new tower exterior, crypt and solar backgrounds; reused Winterfell courtyard, approved family sprites, and pre-fall standing Bran frames. Runtime stone ledges and grip markers overlay the tower artwork to make interaction readable. Original book facts/adaptation notes are supplied by the reference agent. All required files must load or show a visible reload error.
+
+Acceptance: deterministic physics/listening/model tests; jump/landing/grips/checkpoints/fall reset; pause/reset; three fragments and Next gate; reversible narrative outcomes; full existing tests/type check/build; root-owned real-browser desktop/mobile playthrough. Provide no automatic next chapter beyond this implemented one. Keep FE7 and prior chapters separate.

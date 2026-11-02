@@ -1,0 +1,513 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-crownlands-v01.png",
+    "sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 910451,
+      "partial_alpha_pixels": 662413,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 315186
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-crownlands-v01-extraction.json",
+    "config_sha256": "1fddcb19f26cb1c38fc5abc5b3c8a75e292a6b6e4d0567a16db77bf34cba691b",
+    "scale": {
+      "numerator": 52,
+      "denominator": 480,
+      "value": 0.10833333333333334
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-crownlands-v01-atlas.png",
+    "sha256": "a18c97ad6556bfe97d7e29101e55d35394d15e39057e9160d16490c73b53f4d8",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-crownlands-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "crownlands_civilian_street_bread_seller",
+      "file": "crownlands_civilian_street_bread_seller.png",
+      "sha256": "7d9d7db3c8f63f82c03b732df4c4aeea0c26798dff2cdd1eb0c2f0c630612231",
+      "decoded_rgba_sha256": "78d615eccefd0fe43ea0b3b527f866f8a585c7950173df110bb56e0310e13843",
+      "source_rect_xyxy": [
+        165,
+        0,
+        535,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        169,
+        9,
+        534,
+        520
+      ],
+      "source_anchor": [
+        344,
+        511
+      ],
+      "source_regions_xyxy": [
+        [
+          165,
+          0,
+          535,
+          500
+        ],
+        [
+          220,
+          500,
+          535,
+          520
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 335,
+      "source_visible_pixels": 103211,
+      "sampled_visible_source_pixels": 1214,
+      "source_visible_pixels_not_sampled": 101997,
+      "native_alpha_bbox_xyxy": [
+        14,
+        7,
+        53,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1214,
+      "alpha": {
+        "transparent_pixels": 2882,
+        "partial_alpha_pixels": 1214,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1180
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "crownlands_civilian_dockside_rope_worker",
+      "file": "crownlands_civilian_dockside_rope_worker.png",
+      "sha256": "889e830e0a229e1c29f3c0949aa24784b96c0331792c9f3ba905751ce039546a",
+      "decoded_rgba_sha256": "d801369554d63e33360f4f55ee63a09b5dbc7e9e6a3637cc1d76f57d1a121dc0",
+      "source_rect_xyxy": [
+        590,
+        0,
+        975,
+        518
+      ],
+      "source_alpha_bbox_xyxy": [
+        601,
+        0,
+        974,
+        518
+      ],
+      "source_anchor": [
+        765,
+        510
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          0,
+          975,
+          518
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 29,
+      "source_visible_pixels": 113516,
+      "sampled_visible_source_pixels": 1323,
+      "source_visible_pixels_not_sampled": 112193,
+      "native_alpha_bbox_xyxy": [
+        15,
+        5,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1323,
+      "alpha": {
+        "transparent_pixels": 2773,
+        "partial_alpha_pixels": 1323,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1253
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "crownlands_civilian_prosperous_city_clerk",
+      "file": "crownlands_civilian_prosperous_city_clerk.png",
+      "sha256": "0d75344232acf36b437ac14d79666f7bdd3a6a35eeb247cbb36f29fc7abcf24e",
+      "decoded_rgba_sha256": "a0c4ffae7f0244db1eefb9558218e3a031ef97627e4cca8a67487aaea31832ea",
+      "source_rect_xyxy": [
+        1040,
+        10,
+        1375,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        1040,
+        21,
+        1374,
+        514
+      ],
+      "source_anchor": [
+        1200,
+        510
+      ],
+      "source_regions_xyxy": [
+        [
+          1040,
+          10,
+          1375,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 2,
+      "source_visible_pixels": 103373,
+      "sampled_visible_source_pixels": 1207,
+      "source_visible_pixels_not_sampled": 102166,
+      "native_alpha_bbox_xyxy": [
+        15,
+        8,
+        49,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1207,
+      "alpha": {
+        "transparent_pixels": 2889,
+        "partial_alpha_pixels": 1207,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1152
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "crownlands_soldier_kings_landing_city_watch",
+      "file": "crownlands_soldier_kings_landing_city_watch.png",
+      "sha256": "4f57fe46e1ac31b55fb260c293090eae346bdf24857d083a35663f9cfec8bed0",
+      "decoded_rgba_sha256": "4346d882451cf6024101044c216ebc0d1590b0118ddc2105938425f925c75333",
+      "source_rect_xyxy": [
+        115,
+        500,
+        490,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        115,
+        500,
+        490,
+        1024
+      ],
+      "source_anchor": [
+        326,
+        1011
+      ],
+      "source_regions_xyxy": [
+        [
+          160,
+          500,
+          220,
+          525
+        ],
+        [
+          115,
+          525,
+          490,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 223,
+      "source_visible_pixels": 124226,
+      "sampled_visible_source_pixels": 1459,
+      "source_visible_pixels_not_sampled": 122767,
+      "native_alpha_bbox_xyxy": [
+        10,
+        5,
+        50,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1459,
+      "alpha": {
+        "transparent_pixels": 2637,
+        "partial_alpha_pixels": 1459,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1365
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "crownlands_soldier_rural_local_levy",
+      "file": "crownlands_soldier_rural_local_levy.png",
+      "sha256": "fdd8e0e8c40c12b9e1ae895a960914149dde6e725fa7dde930afaedfb3b9e095",
+      "decoded_rgba_sha256": "28d6b4935ee34039000a0ee2f89e9c585e852e33c4a3c17ac3de7b2d5937ee15",
+      "source_rect_xyxy": [
+        610,
+        518,
+        955,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        615,
+        518,
+        955,
+        1024
+      ],
+      "source_anchor": [
+        766,
+        1011
+      ],
+      "source_regions_xyxy": [
+        [
+          610,
+          518,
+          955,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 73,
+      "source_visible_pixels": 104969,
+      "sampled_visible_source_pixels": 1238,
+      "source_visible_pixels_not_sampled": 103731,
+      "native_alpha_bbox_xyxy": [
+        16,
+        7,
+        51,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1238,
+      "alpha": {
+        "transparent_pixels": 2858,
+        "partial_alpha_pixels": 1238,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1175
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "crownlands_soldier_crownlands_household_retainer",
+      "file": "crownlands_soldier_crownlands_household_retainer.png",
+      "sha256": "9c246e315e97a39a38971f8b72bae88d2477b5674184e2b47e51d7d979ca77c9",
+      "decoded_rgba_sha256": "c3521a1f9ccb9cf93943f7beb5dd9cb0bd2bb8f33fbce2ddc82543d2216c5f18",
+      "source_rect_xyxy": [
+        1020,
+        525,
+        1375,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        1025,
+        531,
+        1374,
+        1024
+      ],
+      "source_anchor": [
+        1180,
+        1011
+      ],
+      "source_regions_xyxy": [
+        [
+          1020,
+          525,
+          1375,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 480,
+        "value": 0.10833333333333334
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 24,
+      "source_visible_pixels": 108173,
+      "sampled_visible_source_pixels": 1254,
+      "source_visible_pixels_not_sampled": 106919,
+      "native_alpha_bbox_xyxy": [
+        15,
+        8,
+        52,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1254,
+      "alpha": {
+        "transparent_pixels": 2842,
+        "partial_alpha_pixels": 1254,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1192
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

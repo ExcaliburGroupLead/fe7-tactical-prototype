@@ -1,0 +1,28 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-61b8aacc-dc40-4738-b2a9-82e18c0128cf.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/cast/masters/stark-walk-v01.png",
+  "refs": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-parents-simple-v02.png"
+  ],
+  "prompt": "../prompts/stark-walk-v01.txt",
+  "transparent_background": true,
+  "status": "superseded_master_retained",
+  "output_sha256": "e1a5e3277c23a88650b6bd47784c8a0227f9762f5af4ca8941b4b74a2d3644e2",
+  "output_dimensions": [
+    1254,
+    1254
+  ],
+  "output_repository_path": "assets/got-book-one/wolves-of-winterfell/art/cast/masters/stark-walk-v01.png",
+  "prompt_sha256": "47cd35be60b3f248b14c7cfe88a05220d7c8d33fc91b52002f9ae9fadd95420d",
+  "generation_vs_processing": "Built-in imagegen generated artwork; local deterministic tools only select exact source RGBA tuples, pad and pack.",
+  "references_repository_paths": [
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-parents-simple-v02.png"
+  ],
+  "reference_sha256": {
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png": "5bbbb831a6a55c5079ee3a779c23e0fe9c0560c28266de6c2ff0857f29fc62d6",
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-parents-simple-v02.png": "2a6c5c65193da09747625d72b60b659159c639dbda91933a3ec68e8499ed6407"
+  }
+}

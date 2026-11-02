@@ -1,0 +1,166 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "chapter-support-v02",
+  "master": "masters/chapter-support-v02.png",
+  "master_sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "atlas_columns": 4,
+  "entries": [
+    {
+      "id": "theon",
+      "source_rect": [
+        30,
+        15,
+        425,
+        555
+      ],
+      "source_anchor": [
+        230,
+        537
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 498
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art."
+    },
+    {
+      "id": "arya_home",
+      "source_rect": [
+        440,
+        90,
+        730,
+        555
+      ],
+      "source_anchor": [
+        595,
+        537
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 423
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art."
+    },
+    {
+      "id": "jon_ghost",
+      "source_rect": [
+        755,
+        20,
+        1120,
+        555
+      ],
+      "source_anchor": [
+        950,
+        537
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 497
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art."
+    },
+    {
+      "id": "bran_pup",
+      "source_rect": [
+        1160,
+        85,
+        1470,
+        555
+      ],
+      "source_anchor": [
+        1315,
+        537
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 426
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art."
+    },
+    {
+      "id": "action_bran_climb_0",
+      "source_rect": [
+        30,
+        565,
+        380,
+        1015
+      ],
+      "source_anchor": [
+        210,
+        994
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 426
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity."
+    },
+    {
+      "id": "action_bran_climb_1",
+      "source_rect": [
+        420,
+        565,
+        760,
+        1015
+      ],
+      "source_anchor": [
+        590,
+        994
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 426
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity."
+    },
+    {
+      "id": "action_bran_climb_2",
+      "source_rect": [
+        800,
+        565,
+        1135,
+        1015
+      ],
+      "source_anchor": [
+        970,
+        994
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 426
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity."
+    },
+    {
+      "id": "action_bran_climb_3",
+      "source_rect": [
+        1190,
+        555,
+        1536,
+        1015
+      ],
+      "source_anchor": [
+        1360,
+        994
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 426
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity."
+    }
+  ]
+}

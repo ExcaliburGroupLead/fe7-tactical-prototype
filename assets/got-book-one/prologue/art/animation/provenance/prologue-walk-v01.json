@@ -1,0 +1,20 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-4e1ae582-85d3-4fc3-bdcc-53077d83dc9f.png",
+  "output": "assets/got-book-one/prologue/art/animation/masters/prologue-walk-v01.png",
+  "output_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+  "prompt": "assets/got-book-one/prologue/art/animation/prompts/prologue-walk-v01.txt",
+  "prompt_sha256": "6b27e72f993f79d476d033de3818d1dbdb420a2dcc6efee787bdf7ace008de58",
+  "reference_images": [
+    "assets/got-book-one/prologue/art/patrol-simple-v01.png",
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/threats-simple-v03.png"
+  ],
+  "transparent_background": true,
+  "status": "selected_and_extracted_16_native_frames",
+  "source_dimensions_px": [
+    1254,
+    1254
+  ],
+  "extraction_config": "prologue-walk-v01-extraction.json",
+  "extraction_report": "prologue-walk-v01-extraction-report.json"
+}

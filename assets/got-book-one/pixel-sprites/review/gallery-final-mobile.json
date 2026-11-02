@@ -1,0 +1,37 @@
+{
+  "four_times": {
+    "viewport": [
+      390,
+      844
+    ],
+    "pageWidth": 390,
+    "pageOverflow": false,
+    "ready": 94,
+    "enlarged": [
+      256,
+      256
+    ],
+    "native": [
+      64,
+      64
+    ],
+    "stageClient": 352,
+    "stageScroll": 352
+  },
+  "six_times": {
+    "viewport": [
+      390,
+      844
+    ],
+    "pageWidth": 390,
+    "pageOverflow": false,
+    "enlarged": [
+      384,
+      384
+    ],
+    "stageClient": 352,
+    "stageScroll": 400,
+    "stageOverflow": "auto"
+  },
+  "physical_device_test": false
+}

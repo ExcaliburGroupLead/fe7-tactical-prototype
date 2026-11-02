@@ -1,0 +1,353 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/weapon-readability-v02.png",
+    "sha256": "ca4435ec0ba6781eb54183c9b4315a79c4f76eebde092c5adc5b773a78bc111d",
+    "size": [
+      1268,
+      1241
+    ],
+    "alpha": {
+      "transparent_pixels": 895423,
+      "partial_alpha_pixels": 675043,
+      "opaque_pixels": 3122,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 210818
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "../native/weapon-readability-v02-extraction.json",
+    "config_sha256": "5c42069011d1fa86a7cd7410fed6a4b7502ccafe07812e8d82e64a11e6370de6",
+    "scale": {
+      "numerator": 52,
+      "denominator": 560,
+      "value": 0.09285714285714286
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "weapon-readability-v02-atlas.png",
+    "sha256": "00ed66e3afd440efe20da2f479ed00bf59a3cb8f213f13cb71bb265c126dd85b",
+    "size": [
+      128,
+      128
+    ],
+    "frames": 4,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "weapon-readability-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "north_soldier_woodland_bow_levy",
+      "file": "north_soldier_woodland_bow_levy.png",
+      "sha256": "6db0219a664c9ad5b518156f0492fedd083bb22edb26780844a5e2813e2f6fe4",
+      "decoded_rgba_sha256": "b5bc665b733d26512edd8e5fd6fa068ca76f2b5fda9491ee201a6f80690d474c",
+      "source_rect_xyxy": [
+        115,
+        25,
+        600,
+        620
+      ],
+      "source_alpha_bbox_xyxy": [
+        115,
+        27,
+        600,
+        620
+      ],
+      "source_anchor": [
+        357,
+        614
+      ],
+      "source_regions_xyxy": [
+        [
+          115,
+          25,
+          600,
+          620
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 568,
+        "value": 0.09154929577464789
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 21,
+      "source_visible_pixels": 173946,
+      "sampled_visible_source_pixels": 1444,
+      "source_visible_pixels_not_sampled": 172502,
+      "native_alpha_bbox_xyxy": [
+        11,
+        8,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1444,
+      "alpha": {
+        "transparent_pixels": 2652,
+        "partial_alpha_pixels": 1436,
+        "opaque_pixels": 8,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1168
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "vale_soldier_valley_bow_levy",
+      "file": "vale_soldier_valley_bow_levy.png",
+      "sha256": "ac0d148d6981630e0a961644702266f6c073ea1250cb17081b6272cd7447d06a",
+      "decoded_rgba_sha256": "45e594dda2f87dd03bff5dbfafa7b4f76143ce76f1213e512d9e9fc6318518ce",
+      "source_rect_xyxy": [
+        670,
+        40,
+        1130,
+        620
+      ],
+      "source_alpha_bbox_xyxy": [
+        670,
+        53,
+        1130,
+        620
+      ],
+      "source_anchor": [
+        900,
+        614
+      ],
+      "source_regions_xyxy": [
+        [
+          670,
+          40,
+          1130,
+          620
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 554,
+        "value": 0.09386281588447654
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 29,
+      "source_visible_pixels": 163247,
+      "sampled_visible_source_pixels": 1429,
+      "source_visible_pixels_not_sampled": 161818,
+      "native_alpha_bbox_xyxy": [
+        12,
+        8,
+        52,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1429,
+      "alpha": {
+        "transparent_pixels": 2667,
+        "partial_alpha_pixels": 1423,
+        "opaque_pixels": 6,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1187
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "riverlands_soldier_woodland_scout_archer",
+      "file": "riverlands_soldier_woodland_scout_archer.png",
+      "sha256": "9d27cb51b32d1cadfe29b4430efa61256b1c485f83e387b88e0654091b9527b1",
+      "decoded_rgba_sha256": "b5dcd0427d3dbb5792ed3d2eb5c3057ba5ce26fc93b87df721608c82f8f0fab7",
+      "source_rect_xyxy": [
+        140,
+        645,
+        590,
+        1230
+      ],
+      "source_alpha_bbox_xyxy": [
+        143,
+        650,
+        580,
+        1218
+      ],
+      "source_anchor": [
+        355,
+        1212
+      ],
+      "source_regions_xyxy": [
+        [
+          140,
+          645,
+          590,
+          1230
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 546,
+        "value": 0.09523809523809523
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 158151,
+      "sampled_visible_source_pixels": 1423,
+      "source_visible_pixels_not_sampled": 156728,
+      "native_alpha_bbox_xyxy": [
+        13,
+        8,
+        53,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1423,
+      "alpha": {
+        "transparent_pixels": 2673,
+        "partial_alpha_pixels": 1414,
+        "opaque_pixels": 9,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1186
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "jaime_lannister",
+      "file": "jaime_lannister.png",
+      "sha256": "14f2219ca0b226c8c127656305a1ec4cdc00339b28e503c861835cccb3294703",
+      "decoded_rgba_sha256": "d0af4ab1666086e6e421af0d61ba49d5c8efeb68afdd4bbb58e800d43ec9acef",
+      "source_rect_xyxy": [
+        650,
+        620,
+        1140,
+        1241
+      ],
+      "source_alpha_bbox_xyxy": [
+        653,
+        620,
+        1124,
+        1241
+      ],
+      "source_anchor": [
+        917,
+        1225
+      ],
+      "source_regions_xyxy": [
+        [
+          650,
+          620,
+          1140,
+          1241
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 53,
+        "denominator": 601,
+        "value": 0.08818635607321132
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 58,
+      "source_visible_pixels": 180151,
+      "sampled_visible_source_pixels": 1405,
+      "source_visible_pixels_not_sampled": 178746,
+      "native_alpha_bbox_xyxy": [
+        11,
+        7,
+        50,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1405,
+      "alpha": {
+        "transparent_pixels": 2691,
+        "partial_alpha_pixels": 1400,
+        "opaque_pixels": 5,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1205
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-iron-islands-v01",
+  "master": "../masters/region-iron-islands-v01.png",
+  "master_sha256": "ef5fe4ad354e82c87523986fc885810232fe8b53420bc6ba3f8d33842bbb04a2",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 52,
+    "denominator": 480
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "iron_islands_civilian_coastal_fish_processor",
+      "source_rect": [
+        55,
+        0,
+        490,
+        510
+      ],
+      "source_anchor": [
+        257,
+        504
+      ]
+    },
+    {
+      "id": "iron_islands_civilian_lordsport_smith",
+      "source_rect": [
+        530,
+        0,
+        995,
+        510
+      ],
+      "source_anchor": [
+        750,
+        504
+      ]
+    },
+    {
+      "id": "iron_islands_civilian_ship_owning_trader",
+      "source_rect": [
+        1090,
+        0,
+        1445,
+        510
+      ],
+      "source_anchor": [
+        1250,
+        503
+      ]
+    },
+    {
+      "id": "iron_islands_soldier_longship_boarding_fighter",
+      "source_rect": [
+        5,
+        510,
+        495,
+        1024
+      ],
+      "source_anchor": [
+        254,
+        1005
+      ]
+    },
+    {
+      "id": "iron_islands_soldier_shipboard_bowman",
+      "source_rect": [
+        585,
+        510,
+        955,
+        1024
+      ],
+      "source_anchor": [
+        750,
+        1005
+      ]
+    },
+    {
+      "id": "iron_islands_soldier_harbor_household_guard",
+      "source_rect": [
+        1060,
+        510,
+        1470,
+        1024
+      ],
+      "source_anchor": [
+        1260,
+        1005
+      ]
+    }
+  ]
+}

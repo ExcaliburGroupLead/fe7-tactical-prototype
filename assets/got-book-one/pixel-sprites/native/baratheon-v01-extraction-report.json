@@ -1,0 +1,373 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/baratheon-v01.png",
+    "sha256": "52b8d8d75c041c4a3b0d4f068507b8921cb30ffd6ea81a2ae16c1f566c7d267b",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 1007342,
+      "partial_alpha_pixels": 565522,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 203020
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "baratheon-v01-extraction.json",
+    "config_sha256": "a131a667b4323200d5d6426fe2a3e6e766048d06168c5ea2f3b8ec8728f6747e",
+    "scale": {
+      "numerator": 56,
+      "denominator": 550,
+      "value": 0.10181818181818182
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "baratheon-v01-atlas.png",
+    "sha256": "9434b1263090eb093e031ab81e148c2d4fde6aa88bf67710816df95ebacab7cc",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 4,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "baratheon-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "robert_baratheon",
+      "file": "robert_baratheon.png",
+      "sha256": "a70a28ebe4553bf1c6993529bbb7731a14568c7a1273d1fe0245c6d3ac46a06d",
+      "decoded_rgba_sha256": "4daa393aa959ed894502de6e37249c8b08c30d2efcb11640f95d023f65ead5b8",
+      "source_rect_xyxy": [
+        120,
+        0,
+        575,
+        570
+      ],
+      "source_alpha_bbox_xyxy": [
+        141,
+        13,
+        562,
+        570
+      ],
+      "source_anchor": [
+        370,
+        565
+      ],
+      "source_regions_xyxy": [
+        [
+          120,
+          0,
+          575,
+          555
+        ],
+        [
+          120,
+          555,
+          310,
+          570
+        ],
+        [
+          410,
+          555,
+          575,
+          570
+        ]
+      ],
+      "region_reason": "Separate complete Robert shoes from Selyse's hair, which projects into empty space between them in the generated two-row layout.",
+      "sampling_scale": {
+        "numerator": 56,
+        "denominator": 550,
+        "value": 0.10181818181818182
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 461,
+      "source_visible_pixels": 168193,
+      "sampled_visible_source_pixels": 1744,
+      "source_visible_pixels_not_sampled": 166449,
+      "native_alpha_bbox_xyxy": [
+        9,
+        4,
+        52,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1744,
+      "alpha": {
+        "transparent_pixels": 2352,
+        "partial_alpha_pixels": 1744,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1590
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "stannis_baratheon",
+      "file": "stannis_baratheon.png",
+      "sha256": "8c3a6fe07cc8d3f82ceab5127354fcb50b4d88e1c9486d94b3e44c3b5c4e53e9",
+      "decoded_rgba_sha256": "3013d54ed18090dd73f4c8d063029a4a00f468d5b2fa20ac2f67c7a216ea6132",
+      "source_rect_xyxy": [
+        595,
+        10,
+        975,
+        580
+      ],
+      "source_alpha_bbox_xyxy": [
+        595,
+        17,
+        966,
+        578
+      ],
+      "source_anchor": [
+        788,
+        565
+      ],
+      "source_regions_xyxy": [
+        [
+          595,
+          10,
+          975,
+          580
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 53,
+        "denominator": 533,
+        "value": 0.09943714821763602
+      },
+      "scale_reason": "Normalize tall adult Stannis to53px body height; retain lean build relative to broad56px Robert.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 5,
+      "source_visible_pixels": 123019,
+      "sampled_visible_source_pixels": 1224,
+      "source_visible_pixels_not_sampled": 121795,
+      "native_alpha_bbox_xyxy": [
+        14,
+        7,
+        49,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1224,
+      "alpha": {
+        "transparent_pixels": 2872,
+        "partial_alpha_pixels": 1224,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1053
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "renly_baratheon",
+      "file": "renly_baratheon.png",
+      "sha256": "a9ab2c2a21fb8d614f3cb9bdeb552995e1c83593abac6e81a1a60dc480f63f3c",
+      "decoded_rgba_sha256": "b8172d5d8ebc5e39231faaeaea3d53af2ef0a69bfde67345aef5d4d4b1556924",
+      "source_rect_xyxy": [
+        1030,
+        10,
+        1420,
+        580
+      ],
+      "source_alpha_bbox_xyxy": [
+        1030,
+        23,
+        1420,
+        574
+      ],
+      "source_anchor": [
+        1242,
+        565
+      ],
+      "source_regions_xyxy": [
+        [
+          1030,
+          10,
+          1420,
+          580
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 53,
+        "denominator": 539,
+        "value": 0.09833024118738404
+      },
+      "scale_reason": "Normalize tall adult Renly to53px after unequal source layout.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 2,
+      "source_visible_pixels": 131824,
+      "sampled_visible_source_pixels": 1273,
+      "source_visible_pixels_not_sampled": 130551,
+      "native_alpha_bbox_xyxy": [
+        11,
+        7,
+        48,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1273,
+      "alpha": {
+        "transparent_pixels": 2823,
+        "partial_alpha_pixels": 1273,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1157
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "selyse_baratheon",
+      "file": "selyse_baratheon.png",
+      "sha256": "c083151a1ce143d814a01fe7a90df9d55b066e831aafd1b925b5e528ffbd46e2",
+      "decoded_rgba_sha256": "0be598310b7bdebe4de72bf9993bce05d050709bf3703fb3a7b64539db32f6b7",
+      "source_rect_xyxy": [
+        185,
+        555,
+        530,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        185,
+        555,
+        512,
+        1024
+      ],
+      "source_anchor": [
+        357,
+        1014
+      ],
+      "source_regions_xyxy": [
+        [
+          310,
+          555,
+          410,
+          570
+        ],
+        [
+          185,
+          570,
+          530,
+          1024
+        ]
+      ],
+      "region_reason": "Retain Selyse's upper hair projection while excluding neighboring Robert shoes; all selected RGBA samples are preserved exactly.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 454,
+        "value": 0.1145374449339207
+      },
+      "scale_reason": "Normalize adult Selyse from the compressed lower row to52px, preserving her drawn proportions.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 376,
+      "source_visible_pixels": 84886,
+      "sampled_visible_source_pixels": 1110,
+      "source_visible_pixels_not_sampled": 83776,
+      "native_alpha_bbox_xyxy": [
+        12,
+        7,
+        50,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1110,
+      "alpha": {
+        "transparent_pixels": 2986,
+        "partial_alpha_pixels": 1110,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 950
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

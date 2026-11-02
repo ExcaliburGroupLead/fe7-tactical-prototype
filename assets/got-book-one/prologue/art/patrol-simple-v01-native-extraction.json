@@ -1,0 +1,94 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "patrol-simple-v01-native",
+  "master": "patrol-simple-v01.png",
+  "master_sha256": "0de93f651a13abd17c5563896d9c475851657691c035168e86a8db798fb3db10",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 460
+  },
+  "atlas_columns": 2,
+  "entries": [
+    {
+      "id": "waymar_royce",
+      "source_rect": [
+        275,
+        15,
+        655,
+        515
+      ],
+      "source_anchor": [
+        465,
+        504
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 466
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only."
+    },
+    {
+      "id": "will_ranger",
+      "source_rect": [
+        850,
+        35,
+        1225,
+        515
+      ],
+      "source_anchor": [
+        1040,
+        504
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 448
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only."
+    },
+    {
+      "id": "gared",
+      "source_rect": [
+        265,
+        520,
+        675,
+        1010
+      ],
+      "source_anchor": [
+        474,
+        989
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 451
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only."
+    },
+    {
+      "id": "waymar_wight",
+      "source_rect": [
+        840,
+        515,
+        1245,
+        1010
+      ],
+      "source_anchor": [
+        1042,
+        989
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 457
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only."
+    }
+  ]
+}

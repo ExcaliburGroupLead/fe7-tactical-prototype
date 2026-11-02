@@ -1,0 +1,16 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-6651b10a-0e9b-49ef-adf0-e29c4f13aa03.png",
+  "output": "masters/weapon-readability-v02.png",
+  "prompt": "prompts/weapon-readability-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-north-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-vale-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-riverlands-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/lannister-adults-v01.png"
+  ],
+  "transparent_background": true,
+  "status": "generated; extraction pending",
+  "prompt_storage_note": "Trailing line whitespace normalized for version control; prompt words unchanged."
+}

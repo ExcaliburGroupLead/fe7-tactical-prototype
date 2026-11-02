@@ -1,0 +1,291 @@
+{
+  "schema": "scene-assets-independent-verification.v1",
+  "status": "passed",
+  "runtime_assets": 16,
+  "source_rgba_samples_verified": 496640,
+  "method": "Read-only independent Pillow/NumPy decoding and inverse-coordinate recomputation; source RGB ground interpreted with opaque alpha. No image files written.",
+  "entries": [
+    {
+      "id": "broken_sword",
+      "file": "broken_sword.png",
+      "sha256": "3da4b8c5a173d6fda8af0a52aa31cff9808acc524ce258c815e9f9e224d6b993",
+      "canvas": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        28
+      ],
+      "source_rgba_samples_verified": 1536,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "waymar_fallen",
+      "file": "waymar_fallen.png",
+      "sha256": "ffbe713c3e88252aef65b14aab647ebf7696856a44dbd622ed95908736bc038c",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "will_fallen",
+      "file": "will_fallen.png",
+      "sha256": "7dd48d1e03384f581e29fca3b0c826c7ae772458eb38a09c63a78734a7037142",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "birch",
+      "file": "birch.png",
+      "sha256": "ebd1becc537721a28a60349fd59036bca12b76eb34805d172a6f14847a8461d1",
+      "canvas": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        92
+      ],
+      "source_rgba_samples_verified": 9216,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "firepit",
+      "file": "firepit.png",
+      "sha256": "e4645e4de345fb579b0f919c01bc8e0285923861fbb36b44f406133d2792fe10",
+      "canvas": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        28
+      ],
+      "source_rgba_samples_verified": 1536,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "horse_black",
+      "file": "horse_black.png",
+      "sha256": "3cd67633e7549c16d6e1dcaadcf403f6326875cd7e3e8fae653918a4ba269992",
+      "canvas": [
+        80,
+        64
+      ],
+      "anchor": [
+        40,
+        60
+      ],
+      "source_rgba_samples_verified": 5120,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "horse_brown",
+      "file": "horse_brown.png",
+      "sha256": "661f1296fa7c4cef30eb74808afd111d33ec6c3a07f1d7abe183776bcd9c3ba3",
+      "canvas": [
+        80,
+        64
+      ],
+      "anchor": [
+        40,
+        60
+      ],
+      "source_rgba_samples_verified": 5120,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "pine",
+      "file": "pine.png",
+      "sha256": "b0458913314f199e922e90c180dcacf264d5e21d00f848b963b11fede2d283d4",
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        124
+      ],
+      "source_rgba_samples_verified": 16384,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "rocks",
+      "file": "rocks.png",
+      "sha256": "590a2f59dc10add4062782dc4742553d01786f921d221b88da965cdd29f4a22d",
+      "canvas": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        44
+      ],
+      "source_rgba_samples_verified": 3072,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "sentinel",
+      "file": "sentinel.png",
+      "sha256": "89317839673fcfb3b458d95e5d9bf7fcdd0fdf903e83df42938c5a18dd1a3de0",
+      "canvas": [
+        192,
+        160
+      ],
+      "anchor": [
+        96,
+        156
+      ],
+      "source_rgba_samples_verified": 30720,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "shelter",
+      "file": "shelter.png",
+      "sha256": "1c94dc8f3583aa8485b109219adf49dbdad43c2f6807b5a936ec4a3f5993b574",
+      "canvas": [
+        96,
+        64
+      ],
+      "anchor": [
+        48,
+        60
+      ],
+      "source_rgba_samples_verified": 6144,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "waymar_royce",
+      "file": "waymar_royce.png",
+      "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "will_ranger",
+      "file": "will_ranger.png",
+      "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "gared",
+      "file": "gared.png",
+      "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "waymar_wight",
+      "file": "waymar_wight.png",
+      "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "border_clear": true,
+      "source_alpha127_boundary_crossings": 0
+    },
+    {
+      "id": "forest-ground",
+      "file": "forest-ground.png",
+      "sha256": "a7c25416faabc76c58874db3695ea5cc9c028f47b582742a1888252256fe0bcd",
+      "canvas": [
+        768,
+        512
+      ],
+      "source_rgba_samples_verified": 393216,
+      "exact_source_sampling": true,
+      "opaque": true
+    }
+  ]
+}

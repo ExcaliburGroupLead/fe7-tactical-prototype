@@ -1,0 +1,30 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-46fc1bd8-c46c-4c0e-81af-533b9389c847.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/threats-simple-v02.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/threats-simple-v02.txt",
+  "references": [
+    "masters/stark-children-simple-v02.png",
+    "../masters/threats-v01.png"
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "ordered_ids": [
+    "white_walker",
+    "wight_ranger",
+    "wight_traveler",
+    "wight_hunter"
+  ],
+  "dimensions": [
+    1312,
+    1199
+  ],
+  "sha256": "5b2c43a5d1883a4b5760c4bd151a5098099e6d0c3e83771e8653083d00502521",
+  "status": "superseded_pending_targeted_correction",
+  "visual_notes": [
+    "All four simplified silhouettes, full feet and Walker blade present.",
+    "Wight faces incorrectly peach; ranger gained a sword/scabbard. Correct before selection."
+  ]
+}

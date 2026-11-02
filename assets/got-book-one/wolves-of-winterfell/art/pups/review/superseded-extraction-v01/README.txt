@@ -1,0 +1,1 @@
+Superseded extraction, retained for traceability. Original output directory was pups/. Independent diagnostic found the lower-row x535 source separator intersects Shaggydog alpha. Current v02 extraction uses x520 in the actual gap. No generated master pixels changed. Historical relative report paths are resolved from the original pups/ output directory.

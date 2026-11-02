@@ -1,0 +1,12 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-fec71a94-8e8b-4434-828e-78eec1a09e44.png",
+  "output": "assets/got-book-one/wolves-of-winterfell/art/environments/winterfell-courtyard-v01-master.png",
+  "prompt": "assets/got-book-one/wolves-of-winterfell/prompts/winterfell-courtyard-v01.txt",
+  "reference_images": [
+    "assets/got-book-one/prologue/art/forest-ground.png"
+  ],
+  "transparent_background": false,
+  "date": "2026-11-01",
+  "adaptation": "New scene environment using approved simplified CraftPix-derived prologue environment as style reference."
+}

@@ -1,0 +1,690 @@
+{
+  "schema": "got-native-sprite-manifest.v1",
+  "status": "animation_frames_saved_pending_motion_review",
+  "counts": {
+    "expected": 16,
+    "saved": 16
+  },
+  "native_format": {
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA8",
+    "anchor_px": [
+      32,
+      60
+    ]
+  },
+  "atlas": {
+    "image": "prologue-actions-v01-atlas.png",
+    "json": "prologue-actions-v01-atlas.json",
+    "sha256": "b40a602a17a0bcf6310aecb5ac222766ef1112890da5aafcf5bda46a87f4cbb1",
+    "width": 256,
+    "height": 256
+  },
+  "entries": [
+    {
+      "id": "action_waymar_0",
+      "native_path": "action_waymar_0.png",
+      "sha256": "cd858192bd261a89ea756d5fe843a7915fa63cc709c8386c44fd8b37bfec74e0",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        0,
+        313,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          0,
+          313,
+          320
+        ]
+      ],
+      "source_anchor": [
+        145,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_waymar_1",
+      "native_path": "action_waymar_1.png",
+      "sha256": "b15ae81993563477ce5f174e6c41219f33cb11c46cf6b2704e3a3833372c5d9c",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        313,
+        0,
+        615,
+        314
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          0,
+          615,
+          314
+        ]
+      ],
+      "source_anchor": [
+        470,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_waymar_2",
+      "native_path": "action_waymar_2.png",
+      "sha256": "f71fed1600736cf1fff2be8f3cafae679124110556b53131ee8933cc1b50685d",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        620,
+        30,
+        1030,
+        318
+      ],
+      "source_regions_xyxy": [
+        [
+          620,
+          30,
+          970,
+          140
+        ],
+        [
+          620,
+          140,
+          1030,
+          180
+        ],
+        [
+          620,
+          180,
+          970,
+          318
+        ]
+      ],
+      "source_anchor": [
+        795,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_waymar_3",
+      "native_path": "action_waymar_3.png",
+      "sha256": "2a8c3b984cfebf5bc15230d2dd3d6ec0a4739388f027506df2491e69538c9c4a",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        970,
+        30,
+        1254,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          970,
+          30,
+          1254,
+          140
+        ],
+        [
+          1030,
+          140,
+          1254,
+          180
+        ],
+        [
+          970,
+          180,
+          1254,
+          320
+        ]
+      ],
+      "source_anchor": [
+        1116,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_other_0",
+      "native_path": "action_other_0.png",
+      "sha256": "c6fa9a8220d45d302a1d016940b53bab147997976dc7e2f11a538e712c45af9a",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        320,
+        313,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          320,
+          313,
+          630
+        ]
+      ],
+      "source_anchor": [
+        150,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_other_1",
+      "native_path": "action_other_1.png",
+      "sha256": "84e3b2e18c1138b499cf663c597e6faebfc7fc5fe81347edd6a9242300a550a0",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        313,
+        314,
+        615,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          314,
+          615,
+          630
+        ]
+      ],
+      "source_anchor": [
+        460,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_other_2",
+      "native_path": "action_other_2.png",
+      "sha256": "76369914aaf8e3eb0d3f68a3ef043b0ff0c0d06e6ce2510220509a4ed7d44028",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        615,
+        320,
+        980,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          615,
+          320,
+          980,
+          630
+        ]
+      ],
+      "source_anchor": [
+        800,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_other_3",
+      "native_path": "action_other_3.png",
+      "sha256": "a7bb731526ce974b6ba4a408ed85e0be03f78ec1baa01c0d5796e72efa1063b9",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        980,
+        320,
+        1254,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          980,
+          320,
+          1254,
+          630
+        ]
+      ],
+      "source_anchor": [
+        1118,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_will_climb_0",
+      "native_path": "action_will_climb_0.png",
+      "sha256": "b2278460682c71f546f883c580c83fca47c730b3b7246a5407450038bc184a83",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        630,
+        313,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          630,
+          313,
+          940
+        ]
+      ],
+      "source_anchor": [
+        150,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_will_climb_1",
+      "native_path": "action_will_climb_1.png",
+      "sha256": "ae9ae7f07740fc4df31dd934eadc92ff47bdaa5b0d166914ead1c171fa7412c5",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        313,
+        630,
+        615,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          630,
+          615,
+          940
+        ]
+      ],
+      "source_anchor": [
+        470,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_will_climb_2",
+      "native_path": "action_will_climb_2.png",
+      "sha256": "ea64a41e52ea83491ef7eec9e65be480cb8709bccee985737a186a6afd1cef8d",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        615,
+        630,
+        975,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          615,
+          630,
+          975,
+          940
+        ]
+      ],
+      "source_anchor": [
+        792,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_will_climb_3",
+      "native_path": "action_will_climb_3.png",
+      "sha256": "e669b2cc6e7746f22f8878485291685a23dcd7d7e2843a9ba5dd0fb32b13e95b",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        975,
+        630,
+        1254,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          975,
+          630,
+          1254,
+          940
+        ]
+      ],
+      "source_anchor": [
+        1122,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_wight_0",
+      "native_path": "action_wight_0.png",
+      "sha256": "194429fbb7963b5fd27f23486d925d22b6781291c9b9e712a710857c0e5d89c1",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        940,
+        300,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          940,
+          300,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        150,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_wight_1",
+      "native_path": "action_wight_1.png",
+      "sha256": "b1a7df754c8616a642ebf457913034ea7b332aeb139e33b752498c10864ee944",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        300,
+        940,
+        620,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          300,
+          940,
+          620,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        460,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_wight_2",
+      "native_path": "action_wight_2.png",
+      "sha256": "68cd6ee4d56ad5bb57f113d7361473ae4db001cc9a8d811953857d729b9d7849",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        620,
+        940,
+        975,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          620,
+          940,
+          975,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        784,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "action_wight_3",
+      "native_path": "action_wight_3.png",
+      "sha256": "defdf7ddf0a8d93adf514e6c604bc5e616685475f1340f36fffb62e2c079d2bc",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        975,
+        940,
+        1254,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          975,
+          940,
+          1254,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        1116,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    }
+  ]
+}

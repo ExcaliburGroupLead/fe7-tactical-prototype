@@ -1,0 +1,1301 @@
+{
+  "url": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/index.html",
+  "viewport": [
+    1728,
+    902
+  ],
+  "cards": 94,
+  "ready": 94,
+  "loadedImages": 188,
+  "pageOverflow": false,
+  "nativeSizes": [
+    "64x64"
+  ],
+  "enlargedSizes": [
+    "256x256"
+  ],
+  "rendering": [
+    "pixelated"
+  ],
+  "disabledDownloads": 0,
+  "duplicateIds": [],
+  "availability": "94 of 94 sprites available \u00b7 review pending",
+  "links": [
+    {
+      "text": "Skip to sprites",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/index.html#sprite-grid"
+    },
+    {
+      "text": "Character & world design",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/index.html"
+    },
+    {
+      "text": "Original sprites",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/robb_stark.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#robb_stark"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/robb-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/robb-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/jon_snow.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#jon_snow"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/jon-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/jon-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/sansa_stark.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#sansa_stark"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/sansa-01-model-v02.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/sansa-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/arya_stark.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#arya_stark"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/arya-01-model-v02.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/arya-02-details-v02.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/bran_stark.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#bran_stark"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/bran-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/bran-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/rickon_stark.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#rickon_stark"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/rickon-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/rickon-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/eddard_stark.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#eddard_stark"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/eddard-01-model-v02.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/catelyn_stark.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#catelyn_stark"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/catelyn-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/catelyn-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/tywin_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#tywin_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tywin-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tywin-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/cersei_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#cersei_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/cersei-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/cersei-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/jaime_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#jaime_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/jaime-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/jaime-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/tyrion_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#tyrion_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tyrion-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tyrion-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/kevan_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#kevan_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/kevan-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/kevan-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/lancel_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#lancel_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/lancel-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/lancel-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/tyrek_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#tyrek_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tyrek-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tyrek-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/joffrey_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#joffrey_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/joffrey-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/joffrey-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/myrcella_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#myrcella_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/myrcella-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/myrcella-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/tommen_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#tommen_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tommen-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/tommen-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/joanna_lannister.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#joanna_lannister"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/lannister-family/sheets/joanna-01-historical-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/robert_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#robert_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/robert-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/robert-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/stannis_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#stannis_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/stannis-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/stannis-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/renly_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#renly_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/renly-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/renly-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/selyse_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#selyse_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/selyse-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/selyse-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/shireen_baratheon.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#shireen_baratheon"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/shireen-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/baratheon-family/sheets/shireen-02-details-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/grey_wind.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#grey_wind"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/robb-03-grey-wind-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/ghost.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#ghost"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/jon-03-ghost-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/lady.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#lady"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/sansa-03-lady-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/nymeria.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#nymeria"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/arya-03-nymeria-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/summer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#summer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/bran-03-summer-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/shaggydog.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#shaggydog"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/stark-family/sheets/rickon-03-shaggydog-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/north_civilian_winter_town_wool_worker.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#north_civilian_winter_town_wool_worker"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/north-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/north_civilian_white_harbor_fish_seller.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#north_civilian_white_harbor_fish_seller"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/north-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/north_civilian_upland_household_trader.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#north_civilian_upland_household_trader"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/north-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/north_soldier_household_spear_retainer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#north_soldier_household_spear_retainer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/north_soldier_woodland_bow_levy.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#north_soldier_woodland_bow_levy"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/north_soldier_upland_clan_fighter.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#north_soldier_upland_clan_fighter"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/vale_civilian_valley_orchard_keeper.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#vale_civilian_valley_orchard_keeper"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/vale_civilian_pass_muleteer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#vale_civilian_pass_muleteer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/vale_civilian_gulltown_cloth_merchant.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#vale_civilian_gulltown_cloth_merchant"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/vale_soldier_household_knight.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#vale_soldier_household_knight"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/vale_soldier_pass_gate_guard.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#vale_soldier_pass_gate_guard"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/vale_soldier_valley_bow_levy.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#vale_soldier_valley_bow_levy"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/riverlands_civilian_ferry_keeper.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#riverlands_civilian_ferry_keeper"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/riverlands_civilian_grain_mill_worker.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#riverlands_civilian_grain_mill_worker"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/riverlands_civilian_roadside_innkeeper.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#riverlands_civilian_roadside_innkeeper"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/riverlands_soldier_river_ford_spear_levy.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#riverlands_soldier_river_ford_spear_levy"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/riverlands_soldier_river_lord_man_at_arms.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#riverlands_soldier_river_lord_man_at_arms"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/riverlands_soldier_woodland_scout_archer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#riverlands_soldier_woodland_scout_archer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/westerlands_civilian_mine_laborer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#westerlands_civilian_mine_laborer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/westerlands_civilian_lannisport_metalworker.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#westerlands_civilian_lannisport_metalworker"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/westerlands_civilian_prosperous_town_factor.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#westerlands_civilian_prosperous_town_factor"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/westerlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/westerlands_soldier_local_farm_levy.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#westerlands_soldier_local_farm_levy"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/westerlands_soldier_household_armored_retainer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#westerlands_soldier_household_armored_retainer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/westerlands_soldier_town_crossbow_guard.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#westerlands_soldier_town_crossbow_guard"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/westerlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/reach_civilian_orchard_laborer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#reach_civilian_orchard_laborer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/reach_civilian_vineyard_cooper.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#reach_civilian_vineyard_cooper"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/reach_civilian_oldtown_bookseller.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#reach_civilian_oldtown_bookseller"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/reach_soldier_landed_household_knight.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#reach_soldier_landed_household_knight"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/reach_soldier_town_pike_or_spear_guard.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#reach_soldier_town_pike_or_spear_guard"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/reach_soldier_rural_bow_levy.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#reach_soldier_rural_bow_levy"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/stormlands_civilian_rainwood_forester.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#stormlands_civilian_rainwood_forester"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/stormlands_civilian_coastal_net_maker.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#stormlands_civilian_coastal_net_maker"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/stormlands_civilian_market_household_steward.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#stormlands_civilian_market_household_steward"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/stormlands_soldier_castle_household_retainer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#stormlands_soldier_castle_household_retainer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/stormlands_soldier_forest_archer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#stormlands_soldier_forest_archer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/stormlands_soldier_marcher_mounted_retainer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#stormlands_soldier_marcher_mounted_retainer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/dorne_civilian_river_produce_seller.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#dorne_civilian_river_produce_seller"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/dorne_civilian_desert_caravan_handler.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#dorne_civilian_desert_caravan_handler"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/dorne_civilian_mountain_town_craft_merchant.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#dorne_civilian_mountain_town_craft_merchant"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/dorne-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/dorne_soldier_spear_and_round_shield_retainer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#dorne_soldier_spear_and_round_shield_retainer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/dorne_soldier_desert_bow_scout.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#dorne_soldier_desert_bow_scout"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/dorne_soldier_mountain_pass_man_at_arms.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#dorne_soldier_mountain_pass_man_at_arms"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/dorne-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/crownlands_civilian_street_bread_seller.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#crownlands_civilian_street_bread_seller"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/crownlands_civilian_dockside_rope_worker.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#crownlands_civilian_dockside_rope_worker"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/crownlands_civilian_prosperous_city_clerk.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#crownlands_civilian_prosperous_city_clerk"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/crownlands_soldier_kings_landing_city_watch.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#crownlands_soldier_kings_landing_city_watch"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/crownlands_soldier_rural_local_levy.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#crownlands_soldier_rural_local_levy"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/crownlands_soldier_crownlands_household_retainer.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#crownlands_soldier_crownlands_household_retainer"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/iron_islands_civilian_coastal_fish_processor.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#iron_islands_civilian_coastal_fish_processor"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/iron_islands_civilian_lordsport_smith.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#iron_islands_civilian_lordsport_smith"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/iron_islands_civilian_ship_owning_trader.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#iron_islands_civilian_ship_owning_trader"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/iron-islands-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/iron_islands_soldier_longship_boarding_fighter.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#iron_islands_soldier_longship_boarding_fighter"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/iron_islands_soldier_shipboard_bowman.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#iron_islands_soldier_shipboard_bowman"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/iron_islands_soldier_harbor_household_guard.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#iron_islands_soldier_harbor_household_guard"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/iron-islands-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/free_folk_civilian_hide_worker.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#free_folk_civilian_hide_worker"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/free_folk_civilian_forest_trapper.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#free_folk_civilian_forest_trapper"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/free_folk_civilian_camp_provision_keeper.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#free_folk_civilian_camp_provision_keeper"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/free-folk-01-civilians-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/free_folk_soldier_spearwife.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#free_folk_soldier_spearwife"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/free_folk_soldier_forest_bow_hunter_warrior.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#free_folk_soldier_forest_bow_hunter_warrior"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/free_folk_soldier_independent_axe_fighter.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#free_folk_soldier_independent_axe_fighter"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/free-folk-02-soldiers-v01.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/white_walker.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#white_walker"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/others-01-model-v02.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/others-02-details-v03.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/wight_ranger.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#wight_ranger"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/wights-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/wights-02-details-v03.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/wight_traveler.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#wight_traveler"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/wights-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/wights-02-details-v03.png"
+    },
+    {
+      "text": "Download PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/wight_hunter.png"
+    },
+    {
+      "text": "Previous sprite \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html#wight_hunter"
+    },
+    {
+      "text": "Source board \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/wights-01-model-v01.png"
+    },
+    {
+      "text": "Source details \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/world-design/sheets/wights-02-details-v03.png"
+    },
+    {
+      "text": "Download all 94 simplified sprites \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/simplified-v02-sprites.zip"
+    },
+    {
+      "text": "Download atlas PNG \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/atlas.png"
+    },
+    {
+      "text": "Download atlas JSON \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/atlas.json"
+    },
+    {
+      "text": "Export manifest \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/native/manifest.json"
+    },
+    {
+      "text": "Source roster \u2193",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/roster.json"
+    },
+    {
+      "text": "Previous edition \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/index.html"
+    },
+    {
+      "text": "Export guide \u2197",
+      "href": "http://127.0.0.1:5173/assets/got-book-one/pixel-sprites/simplified-v02/README.md"
+    }
+  ]
+}

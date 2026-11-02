@@ -1,0 +1,11 @@
+{
+ "schema":"generated-native-extraction.v1","id":"region-vale-v01","master":"../masters/region-vale-v01.png","master_sha256":"454ba8ea82fcb5a05acec9dd3658da24da57ec12f57e84d8da186b3040787d24","output_dir":".","canvas":[64,64],"anchor":[32,60],"scale":{"numerator":52,"denominator":480},"atlas_columns":3,
+ "entries":[
+  {"id":"vale_civilian_valley_orchard_keeper","source_rect":[100,0,485,515],"source_regions":[[100,0,485,470],[180,470,485,515]],"source_anchor":[285,509],"region_reason":"Exclude the lower knight's lance flag projecting into empty space beside the orchard keeper's complete shoes; no character pixels are redrawn."},
+  {"id":"vale_civilian_pass_muleteer","source_rect":[575,0,935,515],"source_anchor":[760,511]},
+  {"id":"vale_civilian_gulltown_cloth_merchant","source_rect":[1080,0,1410,520],"source_anchor":[1250,514]},
+  {"id":"vale_soldier_household_knight","source_rect":[100,470,490,1024],"source_regions":[[100,470,180,520],[100,520,490,1024]],"source_anchor":[287,1005],"region_reason":"Retain the entire long lance/flag in its own upper strip while excluding the upper-row worker's feet. Its roughly57px full height fits the64px canvas at the shared adult body scale."},
+  {"id":"vale_soldier_pass_gate_guard","source_rect":[590,515,965,1024],"source_anchor":[771,1006]},
+  {"id":"vale_soldier_valley_bow_levy","source_rect":[1080,520,1440,1024],"source_anchor":[1255,1007]}
+ ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "got-wolves-browser-qa.v1",
+  "date": "2026-11-02",
+  "browser": "Codex in-app browser",
+  "url": "http://127.0.0.1:5173/wolves-of-winterfell.html",
+  "method": "Actual story controls; no runtime state injection in gameplay pass.",
+  "passages": [
+    {
+      "passage": "1 / 25",
+      "stage": "judgment"
+    },
+    {
+      "passage": "2 / 25",
+      "stage": "judgment"
+    },
+    {
+      "passage": "3 / 25",
+      "stage": "judgment"
+    },
+    {
+      "passage": "4 / 25",
+      "stage": "sentence"
+    },
+    {
+      "passage": "5 / 25",
+      "stage": "sentence"
+    },
+    {
+      "passage": "6 / 25",
+      "stage": "lesson"
+    },
+    {
+      "passage": "7 / 25",
+      "stage": "lesson"
+    },
+    {
+      "passage": "8 / 25",
+      "stage": "road"
+    },
+    {
+      "passage": "9 / 25",
+      "stage": "discovery"
+    },
+    {
+      "passage": "10 / 25",
+      "stage": "discovery"
+    },
+    {
+      "passage": "11 / 25",
+      "stage": "antler"
+    },
+    {
+      "passage": "12 / 25",
+      "stage": "plea"
+    },
+    {
+      "passage": "13 / 25",
+      "stage": "plea"
+    },
+    {
+      "passage": "14 / 25",
+      "stage": "plea"
+    },
+    {
+      "passage": "15 / 25",
+      "stage": "promise"
+    },
+    {
+      "passage": "16 / 25",
+      "stage": "promise"
+    },
+    {
+      "passage": "17 / 25",
+      "stage": "ghost"
+    },
+    {
+      "passage": "18 / 25",
+      "stage": "ghost"
+    },
+    {
+      "passage": "19 / 25",
+      "stage": "home"
+    },
+    {
+      "passage": "20 / 25",
+      "stage": "home"
+    },
+    {
+      "passage": "21 / 25",
+      "stage": "home"
+    },
+    {
+      "passage": "22 / 25",
+      "stage": "home"
+    },
+    {
+      "passage": "23 / 25",
+      "stage": "home"
+    },
+    {
+      "passage": "24 / 25",
+      "stage": "home"
+    },
+    {
+      "passage": "25 / 25",
+      "stage": "home"
+    }
+  ],
+  "passed": [
+    "All 25 passages and ending reached with final artwork",
+    "Execution cutaway/covered body and Previous restore inspected in earlier pass",
+    "Five separate pups and carried overlay draw order confirmed with final labeled visual fixtures",
+    "Homecoming shows all six children and parents; Bran/Jon hold their pups",
+    "Ending Previous returns to passage25; replay resets to passage1 and one-entry journal",
+    "Pause/menu opens; restart returns to title",
+    "390x844 viewport no horizontal overflow; mobile ending and home screenshots saved",
+    "No captured warning/error console entries"
+  ],
+  "limits": [
+    "Physical phone and audible sound not tested",
+    "Reduced-motion setting not exercised in this pass",
+    "Visual fixtures inspect staging only, not progression"
+  ],
+  "screenshots": [
+    "sentence.jpg",
+    "ghost-final.jpg",
+    "home-final.jpg",
+    "ending-final.jpg",
+    "home-mobile-390.jpg",
+    "ending-mobile-390.jpg",
+    "litter-final-fixture.jpg",
+    "carried-pups-final-fixture.jpg"
+  ]
+}

@@ -1,0 +1,13 @@
+REDRAW the six Stark children from this reference as MUCH SIMPLER tiny 16-bit overworld game sprites. Preserve identities, clothing colors, equipment, age differences, seated Bran and their 3-column/2-row order. Change art style decisively.
+
+VISUAL TARGET: charming compact 3-head-tall sprites, big simple heads, little blocky bodies. Each teenager is only34 logical pixels tall; Sansa31, Arya28, seated Bran26, toddler Rickon20. Heads about10×10 logical pixels, face only5×5 pixels, eyes single dark grey/blue pixels. Use flat colors and at most one shadow tone per material. Broad pixel blocks and clear one-pixel dark silhouette. Every shape aligned to one coarse square grid. Looks like an actual very small sprite enlarged20× with nearest-neighbor. NOT a detailed illustration or textured miniature. Remove ALL embroidery, fabric texture, mail links, hair strands, tiny buckles, realistic facial features, noise and gradients. Fur becomes a simple three-point grey collar. Hair becomes one bold shape with one shadow patch. Hands simple peach blocks. Boots simple dark blocks.
+
+Exactly SIX whole-body idle sprites, 3columns×2rows, separated by wide transparent gutters:
+top Robb / Jon / Sansa; bottom Arya / Bran / Rickon.
+Robb: auburn hair blueeyes, brown jerkin over blue tunic, greyfur collar, charcoalcloak, brownboots, simple sheathedsword.
+Jon: darkbrown hair DARKGREYeyes, black outfit andcloak, darkgreyfurcollar, plain sheathedsword.
+Sansa: auburn hair with one braid band, blueeyes, plain highneck palebluegrey longdress with creamedge, emptyhands.
+Arya: tiedbrown hair GREYeyes, olivevest browntunic andtrousers, shortboots. Holds ONE clearly short dagger in anatomical LEFT hand (viewer'sRIGHT), second shortdagger sheathed atbelt. Thiefidle stance, childbody.
+Bran: auburn hair blueeyes, blue tunic andgreyfurcollar, SEATED in plain wooden chair no wheels, flatbrown lapblanket, bootsvisible.
+Rickon: tinytoddler, auburn curls as one bold roundedhairshape, russettunic, little greycloak, boots, emptyhands.
+Front/three-quarter facing slightlyright except the seated child mayfacefront. Fullfeet and props. No letters, numbers, labels, palettes, borders, ground, shadows, background or extra characters. True transparent PNG.

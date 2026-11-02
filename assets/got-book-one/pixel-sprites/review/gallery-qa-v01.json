@@ -1,0 +1,100 @@
+{
+  "status": "gallery_controls_pass_asset_generation_in_progress",
+  "date": "2026-11-01",
+  "method": "User Chrome through browser-harness, isolated got-sprites tab, file URL; physical search/zoom/background interactions and DOM-inspected select filters",
+  "roster_entries": 94,
+  "embedded_roster_matches_json": true,
+  "unique_source_boards": 77,
+  "all_source_boards_exist": true,
+  "static_local_links_valid": true,
+  "duplicate_ids": false,
+  "native_sprite_files_present": 6,
+  "browser_sample": {
+    "cards": 94,
+    "decoded_native_files": 6,
+    "awaiting_files": 88,
+    "all_sample_natural_dimensions": [
+      64,
+      64
+    ],
+    "native_css_dimensions": [
+      64,
+      64
+    ],
+    "four_times_css_dimensions": [
+      256,
+      256
+    ],
+    "six_times_css_dimensions": [
+      384,
+      384
+    ],
+    "computed_image_rendering": "pixelated"
+  },
+  "responsive_checks": {
+    "desktop_viewport": [
+      1728,
+      902
+    ],
+    "mobile_emulated_viewport": [
+      390,
+      844
+    ],
+    "document_overflow_at_desktop": false,
+    "document_overflow_at_mobile_4x": false,
+    "document_overflow_at_mobile_6x": false,
+    "mobile_6x_stage_scrolls_internally": true,
+    "physical_mobile_tested": false
+  },
+  "interaction_checks": {
+    "search_arya": 1,
+    "collection_stark": 8,
+    "region_dorne": 6,
+    "no_match_empty_state": true,
+    "clear_filters": 94,
+    "four_and_six_scale_buttons": true,
+    "dark_background_button": true
+  },
+  "screenshots": [
+    "gallery-desktop-header.png",
+    "gallery-mobile-header.png",
+    "gallery-mobile-4x.png",
+    "gallery-mobile-6x-dark.png"
+  ],
+  "limitations": [
+    "Final 94-file browser loading pass awaits remaining native images.",
+    "Final combined atlas downloads await exporter paths.",
+    "This checks gallery behavior, not visual approval or animation correctness."
+  ],
+  "promoted_stark_v02_composite_check": {
+    "method": "Actual Chrome screenshot, CSS background compositing",
+    "checked_designs": [
+      "robb_stark",
+      "jon_snow",
+      "sansa_stark",
+      "arya_stark",
+      "bran_stark",
+      "rickon_stark",
+      "eddard_stark",
+      "catelyn_stark"
+    ],
+    "backgrounds": [
+      "light",
+      "dark",
+      "checker"
+    ],
+    "display_scales": [
+      1,
+      4
+    ],
+    "verdict": "No visible rectangular brown/grey halo on any checked sprite. Normal subject edge pixels remain.",
+    "screenshots": [
+      "stark-v02-browser-light.png",
+      "stark-v02-browser-dark.png",
+      "stark-v02-browser-checker.png"
+    ],
+    "gallery_files_loaded_at_refresh": 43
+  },
+  "snapshot_note": "Historical in-progress snapshot. Final94 assets and atlas subsequently passed; see gallery-qa-final.json.",
+  "superseded_by": "gallery-qa-final.json"
+}

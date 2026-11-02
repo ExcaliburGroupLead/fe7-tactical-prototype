@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-north-v02-roi-r2",
+  "master": "../masters/region-north-v02.png",
+  "master_sha256": "e88f840d16d87cc5da4027cb34d65373774333dc775e080bccc8fe9c0054bd1e",
+  "output_dir": "../native-roi-r2",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 455
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "north_civilian_winter_town_wool_worker",
+      "source_rect": [
+        170,
+        50,
+        505,
+        529
+      ],
+      "source_anchor": [
+        336,
+        528
+      ],
+      "source_regions": [
+        [
+          170,
+          50,
+          505,
+          520
+        ],
+        [
+          235,
+          520,
+          505,
+          529
+        ]
+      ],
+      "region_reason": "Exclude the lower-row spear tip from the upper worker selection while retaining complete shoes."
+    },
+    {
+      "id": "north_civilian_white_harbor_fish_seller",
+      "source_rect": [
+        550,
+        60,
+        1015,
+        529
+      ],
+      "source_anchor": [
+        771,
+        528
+      ]
+    },
+    {
+      "id": "north_civilian_upland_household_trader",
+      "source_rect": [
+        1050,
+        55,
+        1430,
+        529
+      ],
+      "source_anchor": [
+        1237,
+        528
+      ]
+    },
+    {
+      "id": "north_soldier_household_spear_retainer",
+      "source_rect": [
+        115,
+        520,
+        510,
+        1015
+      ],
+      "source_anchor": [
+        320,
+        993
+      ],
+      "source_regions": [
+        [
+          170,
+          520,
+          235,
+          540
+        ],
+        [
+          115,
+          540,
+          510,
+          1015
+        ]
+      ],
+      "region_reason": "Retain the complete spear tip, whose first source row is528, beside the upper worker shoes; no drawing or cleanup."
+    },
+    {
+      "id": "north_soldier_woodland_bow_levy",
+      "source_rect": [
+        595,
+        529,
+        965,
+        1015
+      ],
+      "source_anchor": [
+        769,
+        993
+      ]
+    },
+    {
+      "id": "north_soldier_upland_clan_fighter",
+      "source_rect": [
+        1015,
+        529,
+        1465,
+        1015
+      ],
+      "source_anchor": [
+        1240,
+        993
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1583 @@
+{
+  "schema": "prologue-animation-manifest.v1",
+  "status": "32_frames_saved_technical_checks_passed_motion_review_pending",
+  "native_canvas_px": [
+    64,
+    64
+  ],
+  "origin_px": [
+    32,
+    60
+  ],
+  "total_frames": 32,
+  "clips": [
+    {
+      "id": "walk_will",
+      "frames": [
+        "walk_will_0.png",
+        "walk_will_1.png",
+        "walk_will_2.png",
+        "walk_will_3.png"
+      ],
+      "frame_ids": [
+        "walk_will_0",
+        "walk_will_1",
+        "walk_will_2",
+        "walk_will_3"
+      ],
+      "recommended_fps": 7,
+      "loop": true,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    },
+    {
+      "id": "walk_gared",
+      "frames": [
+        "walk_gared_0.png",
+        "walk_gared_1.png",
+        "walk_gared_2.png",
+        "walk_gared_3.png"
+      ],
+      "frame_ids": [
+        "walk_gared_0",
+        "walk_gared_1",
+        "walk_gared_2",
+        "walk_gared_3"
+      ],
+      "recommended_fps": 7,
+      "loop": true,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    },
+    {
+      "id": "walk_waymar",
+      "frames": [
+        "walk_waymar_0.png",
+        "walk_waymar_1.png",
+        "walk_waymar_2.png",
+        "walk_waymar_3.png"
+      ],
+      "frame_ids": [
+        "walk_waymar_0",
+        "walk_waymar_1",
+        "walk_waymar_2",
+        "walk_waymar_3"
+      ],
+      "recommended_fps": 7,
+      "loop": true,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    },
+    {
+      "id": "walk_other",
+      "frames": [
+        "walk_other_0.png",
+        "walk_other_1.png",
+        "walk_other_2.png",
+        "walk_other_3.png"
+      ],
+      "frame_ids": [
+        "walk_other_0",
+        "walk_other_1",
+        "walk_other_2",
+        "walk_other_3"
+      ],
+      "recommended_fps": 7,
+      "loop": true,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    },
+    {
+      "id": "action_waymar",
+      "frames": [
+        "action_waymar_0.png",
+        "action_waymar_1.png",
+        "action_waymar_2.png",
+        "action_waymar_3.png"
+      ],
+      "frame_ids": [
+        "action_waymar_0",
+        "action_waymar_1",
+        "action_waymar_2",
+        "action_waymar_3"
+      ],
+      "recommended_fps": 6,
+      "loop": false,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    },
+    {
+      "id": "action_other",
+      "frames": [
+        "action_other_0.png",
+        "action_other_1.png",
+        "action_other_2.png",
+        "action_other_3.png"
+      ],
+      "frame_ids": [
+        "action_other_0",
+        "action_other_1",
+        "action_other_2",
+        "action_other_3"
+      ],
+      "recommended_fps": 6,
+      "loop": false,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    },
+    {
+      "id": "action_will_climb",
+      "frames": [
+        "action_will_climb_0.png",
+        "action_will_climb_1.png",
+        "action_will_climb_2.png",
+        "action_will_climb_3.png"
+      ],
+      "frame_ids": [
+        "action_will_climb_0",
+        "action_will_climb_1",
+        "action_will_climb_2",
+        "action_will_climb_3"
+      ],
+      "recommended_fps": 6,
+      "loop": true,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    },
+    {
+      "id": "action_wight",
+      "frames": [
+        "action_wight_0.png",
+        "action_wight_1.png",
+        "action_wight_2.png",
+        "action_wight_3.png"
+      ],
+      "frame_ids": [
+        "action_wight_0",
+        "action_wight_1",
+        "action_wight_2",
+        "action_wight_3"
+      ],
+      "recommended_fps": 6,
+      "loop": false,
+      "facing": "right",
+      "origin_px": [
+        32,
+        60
+      ],
+      "note": "Visual timing suggestion only; scene narrative controls action playback and hold states."
+    }
+  ],
+  "entries": [
+    {
+      "id": "walk_will_0",
+      "native_path": "walk_will_0.png",
+      "sha256": "1422a4df39a78e8f40944f9c3bbb6473b6e4671f0e948ce70f7e050b9c4306d7",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        15,
+        313,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          15,
+          313,
+          320
+        ]
+      ],
+      "source_anchor": [
+        185,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_will_1",
+      "native_path": "walk_will_1.png",
+      "sha256": "1dc9d7fc59be91186bcefb642c1ffdcf1df2fc30c775f459d8bda17ba6a828a7",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        15,
+        627,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          15,
+          627,
+          320
+        ]
+      ],
+      "source_anchor": [
+        477,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_will_2",
+      "native_path": "walk_will_2.png",
+      "sha256": "987db6b5d0be5f38caad305519723034aa884ceebde2c074a10159471e886537",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        15,
+        940,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          15,
+          940,
+          320
+        ]
+      ],
+      "source_anchor": [
+        790,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_will_3",
+      "native_path": "walk_will_3.png",
+      "sha256": "d2b703a072f92d5d439ff2bd096395a7758cce7bb4fd1cc278aac3d985bc365a",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        15,
+        1254,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          15,
+          1254,
+          320
+        ]
+      ],
+      "source_anchor": [
+        1107,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_gared_0",
+      "native_path": "walk_gared_0.png",
+      "sha256": "3297092c8890b1cfdf81870935b4fc5f2b0aedee4502a4b4a86cd3f800ed5485",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        320,
+        313,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          320,
+          313,
+          622
+        ]
+      ],
+      "source_anchor": [
+        185,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_gared_1",
+      "native_path": "walk_gared_1.png",
+      "sha256": "bbc16c6f74a64f657f45331bb286ed9d56b1242c6d789ccd88c76a5eff28ca25",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        320,
+        627,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          320,
+          627,
+          622
+        ]
+      ],
+      "source_anchor": [
+        477,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_gared_2",
+      "native_path": "walk_gared_2.png",
+      "sha256": "5a74bf0057c54223ce53cd70534598c2347c38c3c381cc453a38d4c70957bf30",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        320,
+        940,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          320,
+          940,
+          622
+        ]
+      ],
+      "source_anchor": [
+        790,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_gared_3",
+      "native_path": "walk_gared_3.png",
+      "sha256": "674043c8c0f316960395644be341dbfecd717132297801bd3d106abf60047970",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        320,
+        1254,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          320,
+          1254,
+          622
+        ]
+      ],
+      "source_anchor": [
+        1107,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_waymar_0",
+      "native_path": "walk_waymar_0.png",
+      "sha256": "e8f50a64141229024e7fb2b48675ed6ec1eae91a69ad3b8256f400834499c97f",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        622,
+        313,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          622,
+          313,
+          924
+        ]
+      ],
+      "source_anchor": [
+        184,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_waymar_1",
+      "native_path": "walk_waymar_1.png",
+      "sha256": "aceeabe6781b371a3b69ad8e9e22d724074e644794635f5fcdd265f9504fedbd",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        622,
+        627,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          622,
+          627,
+          924
+        ]
+      ],
+      "source_anchor": [
+        476,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_waymar_2",
+      "native_path": "walk_waymar_2.png",
+      "sha256": "302f3e5b87f526a23f96ea773bec2dea8ffa69828b85293c7fbdb83f55a4dc74",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        622,
+        940,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          622,
+          940,
+          924
+        ]
+      ],
+      "source_anchor": [
+        789,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_waymar_3",
+      "native_path": "walk_waymar_3.png",
+      "sha256": "2188ff5cc2e678af89d45f823f0cca062a5f34004e478d31639562a25474c39c",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        622,
+        1254,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          622,
+          1254,
+          924
+        ]
+      ],
+      "source_anchor": [
+        1108,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_other_0",
+      "native_path": "walk_other_0.png",
+      "sha256": "cea32483552143c928b78e61e0420b9556b1e2f1bfff0cbec42d0f20009af2de",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        924,
+        313,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          924,
+          313,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        178,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_other_1",
+      "native_path": "walk_other_1.png",
+      "sha256": "b9be77f4878c4dec7c3fde02d3cf027d38ff2e50b4a186d4727426732cfa847c",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        924,
+        627,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          924,
+          627,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        477,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_other_2",
+      "native_path": "walk_other_2.png",
+      "sha256": "dbd39a6f705c4fe030412f674e79bdf4ea92130ce869590723e8db3e3af7c412",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        924,
+        940,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          924,
+          940,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        788,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "walk_other_3",
+      "native_path": "walk_other_3.png",
+      "sha256": "9cb601803d42e7422438484d9c9f91c725cb26b3b4d10b2751e3cc1d787f5e99",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        924,
+        1254,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          924,
+          1254,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        1108,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-walk-v01-atlas.png",
+      "extraction_report": "prologue-walk-v01-extraction-report.json"
+    },
+    {
+      "id": "action_waymar_0",
+      "native_path": "action_waymar_0.png",
+      "sha256": "cd858192bd261a89ea756d5fe843a7915fa63cc709c8386c44fd8b37bfec74e0",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        0,
+        313,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          0,
+          313,
+          320
+        ]
+      ],
+      "source_anchor": [
+        145,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_waymar_1",
+      "native_path": "action_waymar_1.png",
+      "sha256": "b15ae81993563477ce5f174e6c41219f33cb11c46cf6b2704e3a3833372c5d9c",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        313,
+        0,
+        615,
+        314
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          0,
+          615,
+          314
+        ]
+      ],
+      "source_anchor": [
+        470,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_waymar_2",
+      "native_path": "action_waymar_2.png",
+      "sha256": "f71fed1600736cf1fff2be8f3cafae679124110556b53131ee8933cc1b50685d",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        620,
+        30,
+        1030,
+        318
+      ],
+      "source_regions_xyxy": [
+        [
+          620,
+          30,
+          970,
+          140
+        ],
+        [
+          620,
+          140,
+          1030,
+          180
+        ],
+        [
+          620,
+          180,
+          970,
+          318
+        ]
+      ],
+      "source_anchor": [
+        795,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_waymar_3",
+      "native_path": "action_waymar_3.png",
+      "sha256": "2a8c3b984cfebf5bc15230d2dd3d6ec0a4739388f027506df2491e69538c9c4a",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        970,
+        30,
+        1254,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          970,
+          30,
+          1254,
+          140
+        ],
+        [
+          1030,
+          140,
+          1254,
+          180
+        ],
+        [
+          970,
+          180,
+          1254,
+          320
+        ]
+      ],
+      "source_anchor": [
+        1116,
+        310
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_other_0",
+      "native_path": "action_other_0.png",
+      "sha256": "c6fa9a8220d45d302a1d016940b53bab147997976dc7e2f11a538e712c45af9a",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        320,
+        313,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          320,
+          313,
+          630
+        ]
+      ],
+      "source_anchor": [
+        150,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_other_1",
+      "native_path": "action_other_1.png",
+      "sha256": "84e3b2e18c1138b499cf663c597e6faebfc7fc5fe81347edd6a9242300a550a0",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        313,
+        314,
+        615,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          314,
+          615,
+          630
+        ]
+      ],
+      "source_anchor": [
+        460,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_other_2",
+      "native_path": "action_other_2.png",
+      "sha256": "76369914aaf8e3eb0d3f68a3ef043b0ff0c0d06e6ce2510220509a4ed7d44028",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        615,
+        320,
+        980,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          615,
+          320,
+          980,
+          630
+        ]
+      ],
+      "source_anchor": [
+        800,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_other_3",
+      "native_path": "action_other_3.png",
+      "sha256": "a7bb731526ce974b6ba4a408ed85e0be03f78ec1baa01c0d5796e72efa1063b9",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        980,
+        320,
+        1254,
+        630
+      ],
+      "source_regions_xyxy": [
+        [
+          980,
+          320,
+          1254,
+          630
+        ]
+      ],
+      "source_anchor": [
+        1118,
+        626
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_will_climb_0",
+      "native_path": "action_will_climb_0.png",
+      "sha256": "b2278460682c71f546f883c580c83fca47c730b3b7246a5407450038bc184a83",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        630,
+        313,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          630,
+          313,
+          940
+        ]
+      ],
+      "source_anchor": [
+        150,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_will_climb_1",
+      "native_path": "action_will_climb_1.png",
+      "sha256": "ae9ae7f07740fc4df31dd934eadc92ff47bdaa5b0d166914ead1c171fa7412c5",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        313,
+        630,
+        615,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          630,
+          615,
+          940
+        ]
+      ],
+      "source_anchor": [
+        470,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_will_climb_2",
+      "native_path": "action_will_climb_2.png",
+      "sha256": "ea64a41e52ea83491ef7eec9e65be480cb8709bccee985737a186a6afd1cef8d",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        615,
+        630,
+        975,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          615,
+          630,
+          975,
+          940
+        ]
+      ],
+      "source_anchor": [
+        792,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_will_climb_3",
+      "native_path": "action_will_climb_3.png",
+      "sha256": "e669b2cc6e7746f22f8878485291685a23dcd7d7e2843a9ba5dd0fb32b13e95b",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        975,
+        630,
+        1254,
+        940
+      ],
+      "source_regions_xyxy": [
+        [
+          975,
+          630,
+          1254,
+          940
+        ]
+      ],
+      "source_anchor": [
+        1122,
+        936
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_wight_0",
+      "native_path": "action_wight_0.png",
+      "sha256": "194429fbb7963b5fd27f23486d925d22b6781291c9b9e712a710857c0e5d89c1",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        0,
+        940,
+        300,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          940,
+          300,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        150,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_wight_1",
+      "native_path": "action_wight_1.png",
+      "sha256": "b1a7df754c8616a642ebf457913034ea7b332aeb139e33b752498c10864ee944",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        300,
+        940,
+        620,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          300,
+          940,
+          620,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        460,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_wight_2",
+      "native_path": "action_wight_2.png",
+      "sha256": "68cd6ee4d56ad5bb57f113d7361473ae4db001cc9a8d811953857d729b9d7849",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        620,
+        940,
+        975,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          620,
+          940,
+          975,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        784,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    },
+    {
+      "id": "action_wight_3",
+      "native_path": "action_wight_3.png",
+      "sha256": "defdf7ddf0a8d93adf514e6c604bc5e616685475f1340f36fffb62e2c079d2bc",
+      "source_master": "masters/prologue-actions-v01.png",
+      "source_master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+      "source_rect_xyxy": [
+        975,
+        940,
+        1254,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          975,
+          940,
+          1254,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        1116,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "atlas": "prologue-actions-v01-atlas.png",
+      "extraction_report": "prologue-actions-v01-extraction-report.json"
+    }
+  ],
+  "artwork": "Fresh built-in imagegen poses derived from approved patrol and White Walker masters.",
+  "processing": "Fixed scale per actor row; exact nearest-neighbor RGBA sampling and transparent padding. No redraw, quantization, alpha threshold or cleanup.",
+  "limitations": [
+    "Right-facing side/three-quarter animation only; no separate north/south facing art.",
+    "Four compact keyframes per clip, not a high-frame-rate anatomical motion study.",
+    "Partial alpha retained; sampling is lossy and not palette-locked.",
+    "Narrative cues and gameplay timing are controlled separately from artwork."
+  ],
+  "verification": {
+    "summary": "review/technical-qa.json",
+    "walk": "review/walk-independent-verification.json",
+    "actions": "review/actions-independent-verification.json",
+    "forge": "review/forge-32frames-inspection.json"
+  }
+}

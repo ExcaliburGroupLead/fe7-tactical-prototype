@@ -1,0 +1,795 @@
+{
+  "schema": "character-art.still-inspection.v1",
+  "status": "pass",
+  "tool": {
+    "name": "inspect_stills",
+    "version": "1.0.0",
+    "forge_commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "forge_version": "0.4.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
+  "not_proven": [
+    "Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
+    "These are concept boards, not runtime sprites or approved animation masters.",
+    "No animation, grid-cell, motion or game-size readability checks were run."
+  ],
+  "files": [
+    {
+      "input": {
+        "path": "../native/robb_stark.png",
+        "sha256": "73aa8a4d99643a003055fe18f2444c45fa2c9a3adbd8d9ccd5f77c99e300ae7c",
+        "bytes": 5753
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1095,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3001,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "73aa8a4d99643a003055fe18f2444c45fa2c9a3adbd8d9ccd5f77c99e300ae7c",
+        "bytes": 5753,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3001,
+        "partial_pixels": 1095,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          11,
+          47,
+          59
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 1003,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 21
+          },
+          {
+            "hex": "#010101",
+            "pixels": 10
+          },
+          {
+            "hex": "#010000",
+            "pixels": 4
+          },
+          {
+            "hex": "#050303",
+            "pixels": 4
+          },
+          {
+            "hex": "#000001",
+            "pixels": 3
+          },
+          {
+            "hex": "#010001",
+            "pixels": 3
+          },
+          {
+            "hex": "#020000",
+            "pixels": 3
+          },
+          {
+            "hex": "#020101",
+            "pixels": 3
+          },
+          {
+            "hex": "#030305",
+            "pixels": 3
+          },
+          {
+            "hex": "#050404",
+            "pixels": 3
+          },
+          {
+            "hex": "#171518",
+            "pixels": 3
+          },
+          {
+            "hex": "#1B181B",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../native/jon_snow.png",
+        "sha256": "b3a56e8c3ede56d8a3204b171a67f5b597cf24b6f7864deb7a6a1b17a431ae42",
+        "bytes": 4988
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 1002,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3094,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "b3a56e8c3ede56d8a3204b171a67f5b597cf24b6f7864deb7a6a1b17a431ae42",
+        "bytes": 4988,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3094,
+        "partial_pixels": 1002,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          11,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 810,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 28
+          },
+          {
+            "hex": "#010000",
+            "pixels": 7
+          },
+          {
+            "hex": "#010101",
+            "pixels": 7
+          },
+          {
+            "hex": "#030203",
+            "pixels": 6
+          },
+          {
+            "hex": "#020101",
+            "pixels": 5
+          },
+          {
+            "hex": "#020102",
+            "pixels": 5
+          },
+          {
+            "hex": "#171516",
+            "pixels": 4
+          },
+          {
+            "hex": "#443C3D",
+            "pixels": 4
+          },
+          {
+            "hex": "#000001",
+            "pixels": 3
+          },
+          {
+            "hex": "#020000",
+            "pixels": 3
+          },
+          {
+            "hex": "#020202",
+            "pixels": 3
+          },
+          {
+            "hex": "#030202",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../native/sansa_stark.png",
+        "sha256": "8ddcea345a4590e626ac1fa2b6203ca8b6cc2021787d16a10ee1fbe5efbdc68a",
+        "bytes": 4198
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 729,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3367,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "8ddcea345a4590e626ac1fa2b6203ca8b6cc2021787d16a10ee1fbe5efbdc68a",
+        "bytes": 4198,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3367,
+        "partial_pixels": 729,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          22,
+          14,
+          43,
+          59
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 705,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 8
+          },
+          {
+            "hex": "#000001",
+            "pixels": 3
+          },
+          {
+            "hex": "#030404",
+            "pixels": 3
+          },
+          {
+            "hex": "#919EAF",
+            "pixels": 3
+          },
+          {
+            "hex": "#010100",
+            "pixels": 2
+          },
+          {
+            "hex": "#010102",
+            "pixels": 2
+          },
+          {
+            "hex": "#020000",
+            "pixels": 2
+          },
+          {
+            "hex": "#07090E",
+            "pixels": 2
+          },
+          {
+            "hex": "#290600",
+            "pixels": 2
+          },
+          {
+            "hex": "#627085",
+            "pixels": 2
+          },
+          {
+            "hex": "#717F92",
+            "pixels": 2
+          },
+          {
+            "hex": "#8190A3",
+            "pixels": 2
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../native/arya_stark.png",
+        "sha256": "287f4642a43e425af6e356656a3fabf65e7702fee442040e361d076c837a6ca9",
+        "bytes": 3798
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 542,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3554,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "287f4642a43e425af6e356656a3fabf65e7702fee442040e361d076c837a6ca9",
+        "bytes": 3798,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3554,
+        "partial_pixels": 542,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          24,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 501,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 12
+          },
+          {
+            "hex": "#010000",
+            "pixels": 11
+          },
+          {
+            "hex": "#010101",
+            "pixels": 4
+          },
+          {
+            "hex": "#020100",
+            "pixels": 3
+          },
+          {
+            "hex": "#040101",
+            "pixels": 3
+          },
+          {
+            "hex": "#010100",
+            "pixels": 2
+          },
+          {
+            "hex": "#020000",
+            "pixels": 2
+          },
+          {
+            "hex": "#020001",
+            "pixels": 2
+          },
+          {
+            "hex": "#030000",
+            "pixels": 2
+          },
+          {
+            "hex": "#040201",
+            "pixels": 2
+          },
+          {
+            "hex": "#040202",
+            "pixels": 2
+          },
+          {
+            "hex": "#050201",
+            "pixels": 2
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../native/bran_stark.png",
+        "sha256": "e86d573e1de054549fe787904dd3cb23b939236b20349a0c0ba62dc885ceafb7",
+        "bytes": 3915
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 723,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3373,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "e86d573e1de054549fe787904dd3cb23b939236b20349a0c0ba62dc885ceafb7",
+        "bytes": 3915,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3373,
+        "partial_pixels": 723,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          25,
+          47,
+          59
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 685,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 14
+          },
+          {
+            "hex": "#010000",
+            "pixels": 3
+          },
+          {
+            "hex": "#020101",
+            "pixels": 3
+          },
+          {
+            "hex": "#6D4029",
+            "pixels": 3
+          },
+          {
+            "hex": "#000001",
+            "pixels": 2
+          },
+          {
+            "hex": "#000101",
+            "pixels": 2
+          },
+          {
+            "hex": "#030303",
+            "pixels": 2
+          },
+          {
+            "hex": "#040203",
+            "pixels": 2
+          },
+          {
+            "hex": "#040303",
+            "pixels": 2
+          },
+          {
+            "hex": "#050201",
+            "pixels": 2
+          },
+          {
+            "hex": "#0B0A0D",
+            "pixels": 2
+          },
+          {
+            "hex": "#0D0402",
+            "pixels": 2
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../native/rickon_stark.png",
+        "sha256": "4ddcd78576c29240029b77110466e3fffee265d395e6516ac26a5ef3aceedffb",
+        "bytes": 2189
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 376,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3720,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "4ddcd78576c29240029b77110466e3fffee265d395e6516ac26a5ef3aceedffb",
+        "bytes": 2189,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3720,
+        "partial_pixels": 376,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          24,
+          32,
+          41,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 365,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 9
+          },
+          {
+            "hex": "#010102",
+            "pixels": 2
+          },
+          {
+            "hex": "#261812",
+            "pixels": 2
+          },
+          {
+            "hex": "#291B14",
+            "pixels": 2
+          },
+          {
+            "hex": "#000101",
+            "pixels": 1
+          },
+          {
+            "hex": "#010000",
+            "pixels": 1
+          },
+          {
+            "hex": "#020305",
+            "pixels": 1
+          },
+          {
+            "hex": "#02050F",
+            "pixels": 1
+          },
+          {
+            "hex": "#030000",
+            "pixels": 1
+          },
+          {
+            "hex": "#030100",
+            "pixels": 1
+          },
+          {
+            "hex": "#030101",
+            "pixels": 1
+          },
+          {
+            "hex": "#030201",
+            "pixels": 1
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    }
+  ]
+}

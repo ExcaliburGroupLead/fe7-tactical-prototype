@@ -84,11 +84,13 @@
         "Coastal net maker",
         "Market household steward"
       ],
-      "prompt": "prompts/stormlands-01-civilians-v01.txt",
+      "prompt": "prompts/stormlands-01-civilians-v01-effective.txt",
       "output": "sheets/stormlands-01-civilians-v01.png",
       "references": [],
       "source_brief": "references/regions.json",
-      "status": "generation_pending"
+      "status": "approval_pending",
+      "original_long_prompt": "prompts/stormlands-01-civilians-v01.txt",
+      "provenance": "provenance/stormlands-01-civilians-v01.json"
     },
     {
       "name": "dorne-01-civilians-v01",
@@ -112,11 +114,13 @@
         "Dockside rope worker",
         "Prosperous city clerk"
       ],
-      "prompt": "prompts/crownlands-01-civilians-v01.txt",
+      "prompt": "prompts/crownlands-01-civilians-v01-effective.txt",
       "output": "sheets/crownlands-01-civilians-v01.png",
       "references": [],
       "source_brief": "references/regions.json",
-      "status": "generation_pending"
+      "status": "approval_pending",
+      "original_long_prompt": "prompts/crownlands-01-civilians-v01.txt",
+      "provenance": "provenance/crownlands-01-civilians-v01.json"
     },
     {
       "name": "iron-islands-01-civilians-v01",

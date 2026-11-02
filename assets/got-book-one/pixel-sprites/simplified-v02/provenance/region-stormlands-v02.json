@@ -1,0 +1,60 @@
+{
+  "id": "region-stormlands-v02",
+  "edition": "simplified-v02",
+  "region": "stormlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-stormlands-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-stormlands-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-1575fcf6-8a6a-4923-a059-14c07da50460.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-stormlands-v02.png",
+  "ordered_ids": [
+    "stormlands_civilian_rainwood_forester",
+    "stormlands_civilian_coastal_net_maker",
+    "stormlands_civilian_market_household_steward",
+    "stormlands_soldier_castle_household_retainer",
+    "stormlands_soldier_forest_archer",
+    "stormlands_soldier_marcher_mounted_retainer"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1733251,
+    "sha256": "68b2efcac591fdbcdc68f174dc22e95f32467384319a8023a08d1e19d636898b"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Female forester, older net maker, household steward and three soldier roles retained.",
+      "Mounted role remains on foot. Net meshes remain somewhat detailed at master scale."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "fab46e8f8c8754f8e4d78b9c5b85646903ae74104ba49176bb506f1816f4a096"
+}

@@ -1,0 +1,10 @@
+{
+ "schema":"generated-native-extraction.v1","id":"baratheon-v01","master":"../masters/baratheon-v01.png","master_sha256":"52b8d8d75c041c4a3b0d4f068507b8921cb30ffd6ea81a2ae16c1f566c7d267b","output_dir":".","canvas":[64,64],"anchor":[32,60],"scale":{"numerator":56,"denominator":550},"atlas_columns":3,
+ "excluded_source_designs":[{"id":"shireen_baratheon","reason":"Wrong or unclear greyscale placement in this source; root is generating a corrected independent master."}],
+ "entries":[
+  {"id":"robert_baratheon","source_rect":[120,0,575,570],"source_regions":[[120,0,575,555],[120,555,310,570],[410,555,575,570]],"source_anchor":[370,565],"region_reason":"Separate complete Robert shoes from Selyse's hair, which projects into empty space between them in the generated two-row layout."},
+  {"id":"stannis_baratheon","source_rect":[595,10,975,580],"source_anchor":[788,565],"scale":{"numerator":53,"denominator":533},"scale_reason":"Normalize tall adult Stannis to53px body height; retain lean build relative to broad56px Robert."},
+  {"id":"renly_baratheon","source_rect":[1030,10,1420,580],"source_anchor":[1242,565],"scale":{"numerator":53,"denominator":539},"scale_reason":"Normalize tall adult Renly to53px after unequal source layout."},
+  {"id":"selyse_baratheon","source_rect":[185,555,530,1024],"source_regions":[[310,555,410,570],[185,570,530,1024]],"source_anchor":[357,1014],"scale":{"numerator":52,"denominator":454},"scale_reason":"Normalize adult Selyse from the compressed lower row to52px, preserving her drawn proportions.","region_reason":"Retain Selyse's upper hair projection while excluding neighboring Robert shoes; all selected RGBA samples are preserved exactly."}
+ ]
+}

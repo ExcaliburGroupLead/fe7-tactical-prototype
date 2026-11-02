@@ -1,0 +1,310 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "stark-walk-v02",
+  "master": "masters/stark-walk-v02.png",
+  "master_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "atlas_columns": 4,
+  "entries": [
+    {
+      "id": "walk_ned_0",
+      "source_rect": [
+        0,
+        0,
+        320,
+        377
+      ],
+      "source_anchor": [
+        200,
+        373
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 353
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_ned_1",
+      "source_rect": [
+        320,
+        0,
+        630,
+        377
+      ],
+      "source_anchor": [
+        505,
+        373
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 353
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_ned_2",
+      "source_rect": [
+        630,
+        0,
+        950,
+        377
+      ],
+      "source_anchor": [
+        820,
+        373
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 353
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_ned_3",
+      "source_rect": [
+        950,
+        0,
+        1254,
+        377
+      ],
+      "source_anchor": [
+        1135,
+        373
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 353
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_robb_0",
+      "source_rect": [
+        0,
+        377,
+        320,
+        701
+      ],
+      "source_anchor": [
+        190,
+        698
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 317
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_robb_1",
+      "source_rect": [
+        320,
+        377,
+        630,
+        701
+      ],
+      "source_anchor": [
+        500,
+        698
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 317
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_robb_2",
+      "source_rect": [
+        630,
+        377,
+        950,
+        701
+      ],
+      "source_anchor": [
+        815,
+        698
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 317
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_robb_3",
+      "source_rect": [
+        950,
+        377,
+        1254,
+        701
+      ],
+      "source_anchor": [
+        1125,
+        698
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 317
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_jon_0",
+      "source_rect": [
+        0,
+        701,
+        320,
+        1017
+      ],
+      "source_anchor": [
+        190,
+        1013
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 309
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_jon_1",
+      "source_rect": [
+        320,
+        701,
+        630,
+        1017
+      ],
+      "source_anchor": [
+        500,
+        1013
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 309
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_jon_2",
+      "source_rect": [
+        630,
+        701,
+        950,
+        1017
+      ],
+      "source_anchor": [
+        815,
+        1013
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 309
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_jon_3",
+      "source_rect": [
+        950,
+        701,
+        1254,
+        1017
+      ],
+      "source_anchor": [
+        1125,
+        1013
+      ],
+      "scale": {
+        "numerator": 34,
+        "denominator": 309
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_bran_0",
+      "source_rect": [
+        0,
+        1017,
+        320,
+        1254
+      ],
+      "source_anchor": [
+        170,
+        1243
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 223
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_bran_1",
+      "source_rect": [
+        320,
+        1017,
+        630,
+        1254
+      ],
+      "source_anchor": [
+        480,
+        1243
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 223
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_bran_2",
+      "source_rect": [
+        630,
+        1017,
+        950,
+        1254
+      ],
+      "source_anchor": [
+        795,
+        1243
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 223
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    },
+    {
+      "id": "walk_bran_3",
+      "source_rect": [
+        950,
+        1017,
+        1254,
+        1254
+      ],
+      "source_anchor": [
+        1105,
+        1243
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 223
+      },
+      "scale_reason": "Shared scale and ground baseline for all four frames of this actor. Uneven source rows are selected explicitly."
+    }
+  ]
+}

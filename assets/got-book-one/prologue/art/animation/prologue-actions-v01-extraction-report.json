@@ -1,0 +1,1255 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/prologue-actions-v01.png",
+    "sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha": {
+      "transparent_pixels": 753823,
+      "partial_alpha_pixels": 817911,
+      "opaque_pixels": 782,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 147154
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "prologue-actions-v01-extraction.json",
+    "config_sha256": "4dbaebad4f920e39205fc535ca4ae50098b98e124816dc0002a2e477e231f052",
+    "scale": {
+      "numerator": 36,
+      "denominator": 278,
+      "value": 0.12949640287769784
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "prologue-actions-v01-atlas.png",
+    "sha256": "b40a602a17a0bcf6310aecb5ac222766ef1112890da5aafcf5bda46a87f4cbb1",
+    "size": [
+      256,
+      256
+    ],
+    "frames": 16,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "prologue-actions-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "action_waymar_0",
+      "file": "action_waymar_0.png",
+      "sha256": "cd858192bd261a89ea756d5fe843a7915fa63cc709c8386c44fd8b37bfec74e0",
+      "decoded_rgba_sha256": "def0d3c981bb7dcb2084bbec9524718ef3e3f1abf98edbdc6e8b8cdeaf07f5ef",
+      "source_rect_xyxy": [
+        0,
+        0,
+        313,
+        320
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        21,
+        313,
+        320
+      ],
+      "source_anchor": [
+        145,
+        310
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          0,
+          313,
+          320
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 106,
+      "source_visible_pixels": 53127,
+      "sampled_visible_source_pixels": 901,
+      "source_visible_pixels_not_sampled": 52226,
+      "native_alpha_bbox_xyxy": [
+        13,
+        23,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 901,
+      "alpha": {
+        "transparent_pixels": 3195,
+        "partial_alpha_pixels": 900,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 695
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_waymar_1",
+      "file": "action_waymar_1.png",
+      "sha256": "b15ae81993563477ce5f174e6c41219f33cb11c46cf6b2704e3a3833372c5d9c",
+      "decoded_rgba_sha256": "592c37e309755da8f5f7bfe980b00c6509f183bff23084117e27627d173cd197",
+      "source_rect_xyxy": [
+        313,
+        0,
+        615,
+        314
+      ],
+      "source_alpha_bbox_xyxy": [
+        313,
+        0,
+        611,
+        314
+      ],
+      "source_anchor": [
+        470,
+        310
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          0,
+          615,
+          314
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 214,
+      "source_visible_pixels": 53759,
+      "sampled_visible_source_pixels": 909,
+      "source_visible_pixels_not_sampled": 52850,
+      "native_alpha_bbox_xyxy": [
+        12,
+        20,
+        46,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 909,
+      "alpha": {
+        "transparent_pixels": 3187,
+        "partial_alpha_pixels": 909,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 712
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_waymar_2",
+      "file": "action_waymar_2.png",
+      "sha256": "f71fed1600736cf1fff2be8f3cafae679124110556b53131ee8933cc1b50685d",
+      "decoded_rgba_sha256": "b0be6717ee033525ec4091b83bc36a1b157892c69ada43535ff82dcccb6fed83",
+      "source_rect_xyxy": [
+        620,
+        30,
+        1030,
+        318
+      ],
+      "source_alpha_bbox_xyxy": [
+        626,
+        51,
+        1030,
+        318
+      ],
+      "source_anchor": [
+        795,
+        310
+      ],
+      "source_regions_xyxy": [
+        [
+          620,
+          30,
+          970,
+          140
+        ],
+        [
+          620,
+          140,
+          1030,
+          180
+        ],
+        [
+          620,
+          180,
+          970,
+          318
+        ]
+      ],
+      "region_reason": "Retain complete thrust blade beyond nominal cell boundary; adjacent recovery actor begins further right at blade height.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 970,
+      "source_visible_pixels": 50313,
+      "sampled_visible_source_pixels": 840,
+      "source_visible_pixels_not_sampled": 49473,
+      "native_alpha_bbox_xyxy": [
+        10,
+        27,
+        62,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 840,
+      "alpha": {
+        "transparent_pixels": 3256,
+        "partial_alpha_pixels": 840,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 640
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_waymar_3",
+      "file": "action_waymar_3.png",
+      "sha256": "2a8c3b984cfebf5bc15230d2dd3d6ec0a4739388f027506df2491e69538c9c4a",
+      "decoded_rgba_sha256": "4fc72d7df4088594d88d0b192920a7416674a807171f0f66f844ec45355fc581",
+      "source_rect_xyxy": [
+        970,
+        30,
+        1254,
+        320
+      ],
+      "source_alpha_bbox_xyxy": [
+        970,
+        39,
+        1240,
+        320
+      ],
+      "source_anchor": [
+        1116,
+        310
+      ],
+      "source_regions_xyxy": [
+        [
+          970,
+          30,
+          1254,
+          140
+        ],
+        [
+          1030,
+          140,
+          1254,
+          180
+        ],
+        [
+          970,
+          180,
+          1254,
+          320
+        ]
+      ],
+      "region_reason": "Exclude neighboring thrust blade while preserving complete recovery pose.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 708,
+      "source_visible_pixels": 41949,
+      "sampled_visible_source_pixels": 704,
+      "source_visible_pixels_not_sampled": 41245,
+      "native_alpha_bbox_xyxy": [
+        13,
+        25,
+        46,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 704,
+      "alpha": {
+        "transparent_pixels": 3392,
+        "partial_alpha_pixels": 701,
+        "opaque_pixels": 3,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 583
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_other_0",
+      "file": "action_other_0.png",
+      "sha256": "c6fa9a8220d45d302a1d016940b53bab147997976dc7e2f11a538e712c45af9a",
+      "decoded_rgba_sha256": "cb6f3f08cb5f89a183bc3a115066f842b16b53ebc7b14dd7bc50f820da253c67",
+      "source_rect_xyxy": [
+        0,
+        320,
+        313,
+        630
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        320,
+        312,
+        629
+      ],
+      "source_anchor": [
+        150,
+        626
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          320,
+          313,
+          630
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 58,
+      "source_visible_pixels": 57129,
+      "sampled_visible_source_pixels": 831,
+      "source_visible_pixels_not_sampled": 56298,
+      "native_alpha_bbox_xyxy": [
+        15,
+        23,
+        51,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 831,
+      "alpha": {
+        "transparent_pixels": 3265,
+        "partial_alpha_pixels": 831,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 693
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_other_1",
+      "file": "action_other_1.png",
+      "sha256": "84e3b2e18c1138b499cf663c597e6faebfc7fc5fe81347edd6a9242300a550a0",
+      "decoded_rgba_sha256": "98fb469b529abe38a2cac9c2e32c063dbab3a03d264242866ccce281f1ac3b9c",
+      "source_rect_xyxy": [
+        313,
+        314,
+        615,
+        630
+      ],
+      "source_alpha_bbox_xyxy": [
+        314,
+        314,
+        615,
+        630
+      ],
+      "source_anchor": [
+        460,
+        626
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          314,
+          615,
+          630
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 216,
+      "source_visible_pixels": 59527,
+      "sampled_visible_source_pixels": 866,
+      "source_visible_pixels_not_sampled": 58661,
+      "native_alpha_bbox_xyxy": [
+        15,
+        22,
+        47,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 866,
+      "alpha": {
+        "transparent_pixels": 3230,
+        "partial_alpha_pixels": 866,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 725
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_other_2",
+      "file": "action_other_2.png",
+      "sha256": "76369914aaf8e3eb0d3f68a3ef043b0ff0c0d06e6ce2510220509a4ed7d44028",
+      "decoded_rgba_sha256": "17182b242f180e2d794c2a2811eff8ef47a3c2ba9a12271006d33b2286adf799",
+      "source_rect_xyxy": [
+        615,
+        320,
+        980,
+        630
+      ],
+      "source_alpha_bbox_xyxy": [
+        615,
+        320,
+        980,
+        630
+      ],
+      "source_anchor": [
+        800,
+        626
+      ],
+      "source_regions_xyxy": [
+        [
+          615,
+          320,
+          980,
+          630
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 144,
+      "source_visible_pixels": 57127,
+      "sampled_visible_source_pixels": 823,
+      "source_visible_pixels_not_sampled": 56304,
+      "native_alpha_bbox_xyxy": [
+        11,
+        24,
+        54,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 823,
+      "alpha": {
+        "transparent_pixels": 3273,
+        "partial_alpha_pixels": 823,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 708
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_other_3",
+      "file": "action_other_3.png",
+      "sha256": "a7bb731526ce974b6ba4a408ed85e0be03f78ec1baa01c0d5796e72efa1063b9",
+      "decoded_rgba_sha256": "853fb27dfd11fc53f584b5251583d88de52464ac41df4206a5dae8acdbade7d5",
+      "source_rect_xyxy": [
+        980,
+        320,
+        1254,
+        630
+      ],
+      "source_alpha_bbox_xyxy": [
+        980,
+        320,
+        1254,
+        630
+      ],
+      "source_anchor": [
+        1118,
+        626
+      ],
+      "source_regions_xyxy": [
+        [
+          980,
+          320,
+          1254,
+          630
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 298,
+        "value": 0.12080536912751678
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 132,
+      "source_visible_pixels": 54437,
+      "sampled_visible_source_pixels": 792,
+      "source_visible_pixels_not_sampled": 53645,
+      "native_alpha_bbox_xyxy": [
+        15,
+        23,
+        48,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 792,
+      "alpha": {
+        "transparent_pixels": 3304,
+        "partial_alpha_pixels": 792,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 668
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_will_climb_0",
+      "file": "action_will_climb_0.png",
+      "sha256": "b2278460682c71f546f883c580c83fca47c730b3b7246a5407450038bc184a83",
+      "decoded_rgba_sha256": "619c44bd5592f4f2de9fb9eb816068cf250ddec8bfc07bc4e0992464596dbe8b",
+      "source_rect_xyxy": [
+        0,
+        630,
+        313,
+        940
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        634,
+        313,
+        940
+      ],
+      "source_anchor": [
+        150,
+        936
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          630,
+          313,
+          940
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 77,
+      "source_visible_pixels": 45534,
+      "sampled_visible_source_pixels": 766,
+      "source_visible_pixels_not_sampled": 44768,
+      "native_alpha_bbox_xyxy": [
+        15,
+        21,
+        53,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 766,
+      "alpha": {
+        "transparent_pixels": 3330,
+        "partial_alpha_pixels": 766,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 593
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_will_climb_1",
+      "file": "action_will_climb_1.png",
+      "sha256": "ae9ae7f07740fc4df31dd934eadc92ff47bdaa5b0d166914ead1c171fa7412c5",
+      "decoded_rgba_sha256": "96ec4f9d07677b0f5e56f563e13db0f0c4480bb695aa253c6588127ea9dc4726",
+      "source_rect_xyxy": [
+        313,
+        630,
+        615,
+        940
+      ],
+      "source_alpha_bbox_xyxy": [
+        313,
+        630,
+        603,
+        940
+      ],
+      "source_anchor": [
+        470,
+        936
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          630,
+          615,
+          940
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 104,
+      "source_visible_pixels": 44060,
+      "sampled_visible_source_pixels": 739,
+      "source_visible_pixels_not_sampled": 43321,
+      "native_alpha_bbox_xyxy": [
+        12,
+        20,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 739,
+      "alpha": {
+        "transparent_pixels": 3357,
+        "partial_alpha_pixels": 738,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 558
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_will_climb_2",
+      "file": "action_will_climb_2.png",
+      "sha256": "ea64a41e52ea83491ef7eec9e65be480cb8709bccee985737a186a6afd1cef8d",
+      "decoded_rgba_sha256": "f27f0216da55883d3f59745521da364de04b08807c3aed64c6a00e587e9a31fd",
+      "source_rect_xyxy": [
+        615,
+        630,
+        975,
+        940
+      ],
+      "source_alpha_bbox_xyxy": [
+        618,
+        630,
+        975,
+        940
+      ],
+      "source_anchor": [
+        792,
+        936
+      ],
+      "source_regions_xyxy": [
+        [
+          615,
+          630,
+          975,
+          940
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 149,
+      "source_visible_pixels": 44749,
+      "sampled_visible_source_pixels": 758,
+      "source_visible_pixels_not_sampled": 43991,
+      "native_alpha_bbox_xyxy": [
+        15,
+        20,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 758,
+      "alpha": {
+        "transparent_pixels": 3338,
+        "partial_alpha_pixels": 757,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 557
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_will_climb_3",
+      "file": "action_will_climb_3.png",
+      "sha256": "e669b2cc6e7746f22f8878485291685a23dcd7d7e2843a9ba5dd0fb32b13e95b",
+      "decoded_rgba_sha256": "2893b6617c9ba075f9158fc0045a22174b026b0f3f3426f52db1a5a9a7fcdfac",
+      "source_rect_xyxy": [
+        975,
+        630,
+        1254,
+        940
+      ],
+      "source_alpha_bbox_xyxy": [
+        976,
+        630,
+        1208,
+        940
+      ],
+      "source_anchor": [
+        1122,
+        936
+      ],
+      "source_regions_xyxy": [
+        [
+          975,
+          630,
+          1254,
+          940
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 99,
+      "source_visible_pixels": 44237,
+      "sampled_visible_source_pixels": 745,
+      "source_visible_pixels_not_sampled": 43492,
+      "native_alpha_bbox_xyxy": [
+        15,
+        20,
+        43,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 745,
+      "alpha": {
+        "transparent_pixels": 3351,
+        "partial_alpha_pixels": 745,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 566
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_wight_0",
+      "file": "action_wight_0.png",
+      "sha256": "194429fbb7963b5fd27f23486d925d22b6781291c9b9e712a710857c0e5d89c1",
+      "decoded_rgba_sha256": "f4f464fc5816729c9588345e12c85fa874ab813e0b21d15ea42e71c62f40e14d",
+      "source_rect_xyxy": [
+        0,
+        940,
+        300,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        940,
+        300,
+        1254
+      ],
+      "source_anchor": [
+        150,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          940,
+          300,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 95,
+      "source_visible_pixels": 49302,
+      "sampled_visible_source_pixels": 807,
+      "source_visible_pixels_not_sampled": 48495,
+      "native_alpha_bbox_xyxy": [
+        13,
+        23,
+        44,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 807,
+      "alpha": {
+        "transparent_pixels": 3289,
+        "partial_alpha_pixels": 807,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 597
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_wight_1",
+      "file": "action_wight_1.png",
+      "sha256": "b1a7df754c8616a642ebf457913034ea7b332aeb139e33b752498c10864ee944",
+      "decoded_rgba_sha256": "ffad5fd8dcd0b66217ab2d4a309c3775272a47c476ee6cbd0073e261d262445e",
+      "source_rect_xyxy": [
+        300,
+        940,
+        620,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        300,
+        940,
+        620,
+        1240
+      ],
+      "source_anchor": [
+        460,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          300,
+          940,
+          620,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 100,
+      "source_visible_pixels": 54663,
+      "sampled_visible_source_pixels": 884,
+      "source_visible_pixels_not_sampled": 53779,
+      "native_alpha_bbox_xyxy": [
+        12,
+        23,
+        52,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 884,
+      "alpha": {
+        "transparent_pixels": 3212,
+        "partial_alpha_pixels": 884,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 651
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_wight_2",
+      "file": "action_wight_2.png",
+      "sha256": "68cd6ee4d56ad5bb57f113d7361473ae4db001cc9a8d811953857d729b9d7849",
+      "decoded_rgba_sha256": "369d00a090269fd8d87221767be79dcd2c2fb6fc54084e898ca6d4f2505f9af8",
+      "source_rect_xyxy": [
+        620,
+        940,
+        975,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        620,
+        940,
+        975,
+        1240
+      ],
+      "source_anchor": [
+        784,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          620,
+          940,
+          975,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 162,
+      "source_visible_pixels": 58520,
+      "sampled_visible_source_pixels": 947,
+      "source_visible_pixels_not_sampled": 57573,
+      "native_alpha_bbox_xyxy": [
+        11,
+        23,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 947,
+      "alpha": {
+        "transparent_pixels": 3149,
+        "partial_alpha_pixels": 947,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 714
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_wight_3",
+      "file": "action_wight_3.png",
+      "sha256": "defdf7ddf0a8d93adf514e6c604bc5e616685475f1340f36fffb62e2c079d2bc",
+      "decoded_rgba_sha256": "5f9ab7b3deb25180f1cbc72921571687b111dc0b3d7bec2c704aafa5a1dd6278",
+      "source_rect_xyxy": [
+        975,
+        940,
+        1254,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        976,
+        940,
+        1223,
+        1254
+      ],
+      "source_anchor": [
+        1116,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          975,
+          940,
+          1254,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 283,
+        "value": 0.127208480565371
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 69,
+      "source_visible_pixels": 50138,
+      "sampled_visible_source_pixels": 809,
+      "source_visible_pixels_not_sampled": 49329,
+      "native_alpha_bbox_xyxy": [
+        14,
+        23,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 809,
+      "alpha": {
+        "transparent_pixels": 3287,
+        "partial_alpha_pixels": 809,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 620
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-vale-v02",
+  "master": "../masters/region-vale-v02.png",
+  "master_sha256": "83e5fbbdc3d7e74f042f28ee9980e17bca434d1f895573955948e38321d4498b",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 435
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "vale_civilian_valley_orchard_keeper",
+      "source_rect": [
+        170,
+        70,
+        545,
+        528
+      ],
+      "source_anchor": [
+        352,
+        521
+      ],
+      "source_regions": [
+        [
+          170,
+          70,
+          545,
+          510
+        ],
+        [
+          255,
+          510,
+          545,
+          528
+        ]
+      ],
+      "region_reason": "Retain lower-row lance tip beside the upper civilian feet using disjoint source strips; no artwork changes."
+    },
+    {
+      "id": "vale_civilian_pass_muleteer",
+      "source_rect": [
+        590,
+        70,
+        950,
+        530
+      ],
+      "source_anchor": [
+        770,
+        521
+      ]
+    },
+    {
+      "id": "vale_civilian_gulltown_cloth_merchant",
+      "source_rect": [
+        1050,
+        70,
+        1360,
+        530
+      ],
+      "source_anchor": [
+        1215,
+        526
+      ]
+    },
+    {
+      "id": "vale_soldier_household_knight",
+      "source_rect": [
+        160,
+        510,
+        550,
+        1000
+      ],
+      "source_anchor": [
+        352,
+        974
+      ],
+      "source_regions": [
+        [
+          175,
+          510,
+          255,
+          535
+        ],
+        [
+          160,
+          535,
+          550,
+          1000
+        ]
+      ],
+      "region_reason": "Retain lower-row lance tip beside the upper civilian feet using disjoint source strips; no artwork changes."
+    },
+    {
+      "id": "vale_soldier_pass_gate_guard",
+      "source_rect": [
+        605,
+        530,
+        970,
+        1000
+      ],
+      "source_anchor": [
+        780,
+        974
+      ]
+    },
+    {
+      "id": "vale_soldier_valley_bow_levy",
+      "source_rect": [
+        1045,
+        530,
+        1395,
+        1000
+      ],
+      "source_anchor": [
+        1220,
+        974
+      ]
+    }
+  ]
+}

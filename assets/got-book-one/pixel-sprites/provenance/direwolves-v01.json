@@ -1,0 +1,37 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-03b27efb-0e0f-411e-aa57-41fb9df8d485.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/direwolves-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/prompts/direwolves-v01.txt",
+  "generator": "Codex built-in image_gen",
+  "referenced_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/robb-03-grey-wind-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/jon-03-ghost-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/bran-03-summer-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/rickon-03-shaggydog-v01.png"
+  ],
+  "transparent_background_requested": true,
+  "generated_on": "2026-11-01",
+  "approval": "sprite_review_pending",
+  "ordered_ids": [
+    "grey_wind",
+    "ghost",
+    "lady",
+    "nymeria",
+    "summer",
+    "shaggydog"
+  ],
+  "grid": {
+    "columns": 3,
+    "rows": 2
+  },
+  "logical_cell": [
+    64,
+    64
+  ],
+  "logical_foot_anchor": [
+    32,
+    60
+  ],
+  "note": "Lady and Nymeria described from approved roster; four wolf identity boards attached plus Stark v02 style reference."
+}

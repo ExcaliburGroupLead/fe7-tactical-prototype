@@ -1,0 +1,30 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-b6aa17b6-6565-4f22-8db3-9fef9acfd4af.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/lannister-adults-v02.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/lannister-adults-v02.txt",
+  "references": [
+    "masters/lannister-adults-v01.png"
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "ordered_ids": [
+    "tywin_lannister",
+    "cersei_lannister",
+    "jaime_lannister",
+    "tyrion_lannister",
+    "kevan_lannister"
+  ],
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "sha256": "7f485a58fb7c7dbbc0dda6b68221bb7c9b7b73b13bacddab4fedcba2672bcabf",
+  "status": "selected_except_tywin_pending_solo_repair",
+  "visual_notes": [
+    "Jaime eyes now green; sword remains sheathed; full feet and chunky flat style.",
+    "Tywin chin still reads as golden beard, so targeted solo regeneration required."
+  ]
+}

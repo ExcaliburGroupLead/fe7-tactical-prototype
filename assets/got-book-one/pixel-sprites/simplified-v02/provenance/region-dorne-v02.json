@@ -1,0 +1,60 @@
+{
+  "id": "region-dorne-v02",
+  "edition": "simplified-v02",
+  "region": "dorne",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-dorne-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-dorne-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-8764c296-c46e-419f-8edc-822fa493dc1c.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-dorne-v02.png",
+  "ordered_ids": [
+    "dorne_civilian_river_produce_seller",
+    "dorne_civilian_desert_caravan_handler",
+    "dorne_civilian_mountain_town_craft_merchant",
+    "dorne_soldier_spear_and_round_shield_retainer",
+    "dorne_soldier_desert_bow_scout",
+    "dorne_soldier_mountain_pass_man_at_arms"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1736716,
+    "sha256": "75761342af233ef4195d1ce6dac26780a1f44dd986fd19ace422f6255515b5d3"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Source skin-tone variation and blue/cream/terracotta palette retained.",
+      "Civilians and military preserve their individual headwraps and equipment."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "9abd5207fde9f02b8318538873131f7f2e60137b50a9f14f0c5b3efa1c2fc9b0"
+}

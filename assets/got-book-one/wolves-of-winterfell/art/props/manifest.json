@@ -1,0 +1,270 @@
+{
+  "schema": "got-chapter-art-manifest.v1",
+  "chapter": "Wolves of Winterfell",
+  "group": "props",
+  "count": 4,
+  "status": "technical_and_agent_visual_checks_passed_user_review_pending",
+  "format": "PNG RGBA8888, individual native sprites and lossless unrotated atlas copies",
+  "processing_notice": "Generated artwork was reduced with inverse nearest-neighbor sampling. Each native artwork pixel is one exact source RGBA tuple. Reduction discards detail; no redraw, palette conversion, alpha threshold, or cleanup was performed. Partial alpha is preserved. Padding is transparent.",
+  "generator": "built-in image_gen",
+  "source_provenance_directory": "provenance/",
+  "entries": [
+    {
+      "id": "execution_stump",
+      "file": "execution_stump.png",
+      "sha256": "377172408afa349daf54fcdd7775defb41c71dbb62271bffe5a901e258850800",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        15,
+        44,
+        49,
+        60
+      ],
+      "source_master": "masters/execution-stump-v01.png",
+      "source_master_sha256": "db795af499356a4839ec41d243227fb6243465ae5b0b677e1662018a290bed6e",
+      "source_rect_xyxy": [
+        0,
+        0,
+        1828,
+        860
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          0,
+          1828,
+          860
+        ]
+      ],
+      "source_anchor": [
+        926,
+        803
+      ],
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 1524,
+        "value": 0.02230971128608924
+      },
+      "atlas": "execution-stump-v01-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "execution-stump-v01-extraction.json",
+      "extraction_report": "execution-stump-v01-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "gared_bound",
+      "file": "gared_bound.png",
+      "sha256": "c3545cc628e0e84f608ca6c5f0c25f5845876ca43ea902a9ee078ffbce2067f9",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        19,
+        35,
+        45,
+        61
+      ],
+      "source_master": "masters/chapter-priority-v01.png",
+      "source_master_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+      "source_rect_xyxy": [
+        10,
+        650,
+        340,
+        995
+      ],
+      "source_regions_xyxy": [
+        [
+          10,
+          650,
+          340,
+          995
+        ]
+      ],
+      "source_anchor": [
+        180,
+        971
+      ],
+      "sampling_scale": {
+        "numerator": 24,
+        "denominator": 307,
+        "value": 0.0781758957654723
+      },
+      "atlas": "gared-bound-v01-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "gared-bound-v01-extraction.json",
+      "extraction_report": "gared-bound-v01-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "gared_covered",
+      "file": "gared_covered.png",
+      "sha256": "4b40255e38e55e4d8d22b860588aafd712057e96a92b582e45f1b596f07f3c7a",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        7,
+        43,
+        57,
+        62
+      ],
+      "source_master": "masters/chapter-priority-v01.png",
+      "source_master_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+      "source_rect_xyxy": [
+        340,
+        790,
+        905,
+        1008
+      ],
+      "source_regions_xyxy": [
+        [
+          340,
+          790,
+          905,
+          1008
+        ]
+      ],
+      "source_anchor": [
+        620,
+        987
+      ],
+      "sampling_scale": {
+        "numerator": 48,
+        "denominator": 542,
+        "value": 0.08856088560885608
+      },
+      "atlas": "gared-covered-v01-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "extraction_config": "gared-covered-v01-extraction.json",
+      "extraction_report": "gared-covered-v01-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    },
+    {
+      "id": "mother_wolf",
+      "file": "mother_wolf.png",
+      "sha256": "dee714d709b21ba1b1c8bf0b5a2c2f0d0fc8a5e10259a2ed2e3ab37458d0a058",
+      "canvas": [
+        96,
+        64
+      ],
+      "anchor_px": [
+        48,
+        60
+      ],
+      "alpha_bbox_xyxy": [
+        9,
+        23,
+        88,
+        62
+      ],
+      "source_master": "masters/chapter-priority-v01.png",
+      "source_master_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+      "source_rect_xyxy": [
+        905,
+        685,
+        1536,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          905,
+          685,
+          1536,
+          1000
+        ]
+      ],
+      "source_anchor": [
+        1218,
+        980
+      ],
+      "sampling_scale": {
+        "numerator": 76,
+        "denominator": 610,
+        "value": 0.12459016393442623
+      },
+      "atlas": "mother-wolf-v01-atlas.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 64
+      },
+      "extraction_config": "mother-wolf-v01-extraction.json",
+      "extraction_report": "mother-wolf-v01-extraction-report.json",
+      "status": "technical_and_agent_visual_checks_passed_user_review_pending"
+    }
+  ],
+  "atlases": [
+    {
+      "image": "execution-stump-v01-atlas.png",
+      "metadata": "execution-stump-v01-atlas.json",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "377172408afa349daf54fcdd7775defb41c71dbb62271bffe5a901e258850800"
+    },
+    {
+      "image": "gared-bound-v01-atlas.png",
+      "metadata": "gared-bound-v01-atlas.json",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "c3545cc628e0e84f608ca6c5f0c25f5845876ca43ea902a9ee078ffbce2067f9"
+    },
+    {
+      "image": "gared-covered-v01-atlas.png",
+      "metadata": "gared-covered-v01-atlas.json",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "4b40255e38e55e4d8d22b860588aafd712057e96a92b582e45f1b596f07f3c7a"
+    },
+    {
+      "image": "mother-wolf-v01-atlas.png",
+      "metadata": "mother-wolf-v01-atlas.json",
+      "size": [
+        96,
+        64
+      ],
+      "sha256": "dee714d709b21ba1b1c8bf0b5a2c2f0d0fc8a5e10259a2ed2e3ab37458d0a058"
+    }
+  ],
+  "clips": {},
+  "verification": "review/independent-verification-v01.json",
+  "forge_verification": "review/forge-still-inspection-v01.json"
+}
