@@ -63,13 +63,38 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     await expect(canvas).toHaveAttribute("data-tutorial-waymar", "414,242");
     expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(0);
     await select("Target the Other");
+    // Sample the real lunge as soon as it renders. Waymar returns to his
+    // starting pose later, so serial save/DOM assertions must not delay this
+    // observation until after the brief motion has already finished.
+    const attackMotion = canvas.evaluate(node => new Promise<{ passage: string | null; hold: string | null; pose: string }>((resolve, reject) => {
+      const observer = new MutationObserver(capture);
+      const timeout = window.setTimeout(() => {
+        observer.disconnect();
+        reject(new Error("Waymar's committed tutorial lunge was not rendered"));
+      }, 6000);
+      function capture() {
+        const passage = node.getAttribute("data-tutorial-passage");
+        const hold = node.getAttribute("data-tutorial-hold");
+        const pose = node.getAttribute("data-tutorial-waymar");
+        if (passage !== "duel:0" || hold !== "false" || !pose || pose === "414,242") return;
+        observer.disconnect(); window.clearTimeout(timeout); resolve({ passage, hold, pose });
+      }
+      observer.observe(node, { attributes: true, attributeFilter: ["data-tutorial-passage", "data-tutorial-hold", "data-tutorial-waymar"] });
+      capture();
+    }));
     await activate(story.locator("#tutorial-confirm-attack"));
     await expect(story.locator("#advance")).toBeDisabled();
     expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
     await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "true");
     await expect(story.locator("#tutorial-resolution")).toContainText(/parried/i);
     await expect(canvas).toHaveAttribute("data-tutorial-hold", "false");
-    await expect.poll(() => canvas.getAttribute("data-tutorial-waymar"), { timeout: 3000 }).not.toBe("414,242");
+    const motion = await attackMotion;
+    expect(motion.passage).toBe("duel:0");
+    expect(motion.hold).toBe("false");
+    expect(motion.pose).not.toBe("414,242");
+    const coordinates = motion.pose.split(",").map(Number);
+    expect(coordinates).toHaveLength(2);
+    expect(coordinates.every(Number.isFinite)).toBe(true);
     return false;
   }
 

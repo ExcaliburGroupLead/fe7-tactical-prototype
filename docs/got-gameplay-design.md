@@ -143,8 +143,10 @@ campaign implementation and save format are outside this first progression slice
 ## Boundaries and current state
 
 Keep the repository private and reference ROMs inaccessible to the browser and
-absent from game packages. No purchase, push, deployment, visibility change or
-publication is authorized by this mechanics/design request.
+absent from game packages. The owner subsequently authorized ordinary
+feature-branch commits and pushes with development notes and remote verification;
+cryptographic signing is not required. No purchase, merge, deployment,
+visibility change or public publication is authorized.
 
 The FE7 foundation's last verified state is 94 unit/controller tests passing
 with one Take TODO, a passing production build and 18 browser cases passing.
@@ -211,3 +213,90 @@ with explicit allowed starting roots for its three neutral roles. Before
 accepting authored recruits or adding a lab importer, add an
 explicit allowed-starting-class policy (including intentional promoted recruits)
 and validate the first history entry. Do not infer that policy from graph roots.
+
+## Next combat package: working v2 contract
+
+Priority after the three-encounter checkpoint: make equipment, retaliation and
+speed matter before adding more maps. The current GoT rules use deterministic
+single strikes, minimum one damage, innate ranges and no counters, accuracy,
+criticals or weapon inventory. Its animations, progression and turn structure
+do not establish FE7 combat parity. The following is an actionable prototype
+plan, not approved final balance or a new class/cast assignment.
+
+| Order | Deliverable | Explicit scope |
+| --- | --- | --- |
+| 1 | Equipped physical weapons, two-sided forecast, counter and speed follow-up | Ordinary sword/lance/axe/bow only; initiator → eligible counter → eligible faster unit's follow-up; death/break ends later eligible strikes. Show each side's damage, range, attack speed and count before commitment. |
+| 2 | Accuracy, misses, criticals and durability | Seeded 2RN displayed-hit behavior, separate critical roll, zero-damage hits, physical misses preserving uses. Render these actual committed outcomes. Rebalance the existing three encounters before extending the campaign. |
+| 3 | Normal equipment controls and AI | Inspect inventory/remaining uses, preview an eligible weapon, cancel without commitment, confirm once; AI evaluates the same forecast/counter risk. Rescue/Canto and broader inventory transfers remain a separate next package. |
+
+Use a separate `src/got-pov/combatV2.ts` adapter and GoT-owned catalogs; leave
+the FE7 reference implementation unchanged. Reusable generic helpers are
+`distance` in `src/rules/stats.ts` and the RNG primitives in
+`src/rules/random.ts`: `rollPercent`, `twoRnSuccessRate` and a generator operating
+on a **cloned** `{rngState}`. The generator is our deterministic PRNG, not FE7's
+exact stream. `forecastCombat` is coupled to FE7 `GameState`; `resolveCombat`
+mutates that state and consumes RNG. Neither is a drop-in pure GoT transition.
+Reimplement the selected equations against the GoT snapshot, using existing
+comparison cases rather than constructing a fake FE7 state/reference object.
+
+Verified reuse boundaries are recorded in the
+[FE7 evidence ledger](../src/content/evidenceLedger.ts) and
+[runtime findings](reference/fe7-runtime-observations-2026-11-01.md): ordinary
+range-based counters and physical-miss durability (`REF-COMBAT-01..08`),
+follow-up at AS difference four, lethal-first-strike stopping the counter
+(`EXT-COMBAT-01`), and critical damage after defense multiplied by three
+(`EXT-CRITICAL`). Ordinary triangle/effectiveness examples and their limits are
+recorded there too. Those observations support the sampled calculations, not
+all weapon/class eligibility, terrain tables or exact RNG consumption. Defer
+magic, staves, Brave/reavers, effectiveness tags and status timing from the
+first GoT v2 catalog even where particular FE7 probes exist.
+
+Proposed implementation decisions for that package:
+
+- New save `schemaVersion: 2`, `rulesetId: "got-pov-combat-v2"`,
+  `contentVersion: "neutral-campaign-v2"`, key `got-pov:save:v2`. Preserve v1
+  bytes and their existing engine; offer an explicit new v2 campaign instead
+  of inventing equipment/stats for a mid-battle v1 migration.
+- Add immutable weapon definitions `{id, category, might, hit, crit, weight,
+  range, maxUses}` and per-instance `{id, definitionId, uses}`; units hold
+  inventory instance IDs and an optional equipped ID. Class catalogs specify
+  permitted physical categories; ranks and inventory capacity stay explicit
+  prototype policies, not inferred from costume or FE7 metadata.
+- Derive combat strength/skill/speed/defense from the existing
+  power/precision/agility/guard growth fields. Remove the current hidden `+3`
+  power fixture when weapon might is introduced, avoiding double-counting.
+  Constitution comes from explicit neutral loadout data; luck can begin at
+  an explicitly displayed zero for these training units. Neither is a new
+  approved cast stat or growth policy. Keep care nonmagical and independent.
+- `previewExchange(snapshot, attackerId, targetId, weaponId)` returns both
+  sides' forecasts without changing HP, equipment, uses, event IDs or RNG.
+  `resolveExchange(snapshot, command)` returns a detached next snapshot plus
+  ordered facts; only final confirmation resolves it. Persist the resulting
+  RNG state atomically with HP, uses, rewards and phase, and include RNG and
+  equipment in each retry checkpoint.
+- Each strike fact carries exchange/sequence IDs, participants, weapon instance,
+  hit/critical, damage, HP before/after and uses before/after. Zero damage and
+  misses are valid facts. Extend presentation validation/poses accordingly:
+  the v1 positive-amount clip assumption cannot represent them. Skip, reduced
+  motion and reload observe the committed result without rerolling it.
+- Provisional rewards: credit each player at most one effective-combat award
+  per exchange, including a successful counter; each actual defeat awards once.
+  Aggregate strikes by exchange ID so follow-ups/critical animation cannot
+  multiply XP. Keep the current pending-until-victory policy and replay rollback
+  visible as GoT prototype choices, not FE7 XP behavior.
+
+Acceptance before making v2 the default: pure regressions for range/no-counter,
+AS gaps three/four, lethal first strike, zero damage, 0/100 hit and crit,
+miss/use conservation, last-use break, forecast RNG purity, duplicate commitment
+and save/retry RNG equality. Browser tests must use normal desktop clicks and
+mobile-emulated touch for equipment preview/Back, full forecast/confirmation,
+counter/follow-up playback, Skip, interrupted reload and progression through all
+three arenas. Validate sensible promoted and unpromoted routes; distinguish
+legal victory from every-unit-survives checks. Preserve the old v1 package and
+reference-route denials, then rerun the full suite/build and exact new package.
+
+Still open after prototyping: numeric equipment/constitution/accuracy tuning,
+whether luck needs real growth, final terrain defense/avoid, ranks/capacity,
+permanent-loss policy and cast bindings. Ordinary v2 implementation can proceed
+with named, visible neutral test data; these questions do not block engineering
+or turn the draft values into final game rules.

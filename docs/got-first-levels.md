@@ -32,14 +32,21 @@ scrolled the parent during a tap. A delayed-asset regression reproduced this
 on desktop and mobile (parent checkbox focus became iframe focus; scroll moved
 over 650px). Embedded startup no longer focuses the child automatically;
 standalone keyboard entry remains. Fresh units/TypeScript/GoT build pass after
-the narrow fix. Fixed-source and exact revised-package checks are in progress;
-the initial reports and old ZIP are preserved, not relabeled as passing.
+the narrow fix. All **eight revised-package workflows pass** (six main cases
+plus two startup regressions). The broader two-worker source run passed 67/68;
+its only failure was a late tutorial lunge observation after the actor returned
+to his origin. That assertion now captures the actual non-origin pose before
+later checks, with all commitment/parry/motion assertions retained. The final
+68-case gate uses the repository's single-worker configuration. The initial
+reports and old ZIP are preserved, not relabeled as passing.
 
 Fresh extracted launcher checks on the first package passed (81 HTTP checks,
 verified files, restart, occupied-port fallback and damaged-file refusal);
-the corrected archive receives its own checks. Physical Mac/devices remain
-untested. The package is a workspace artifact, not a public deployment or a
-confirmed Library upload.
+the corrected archive also passed all 81 checks. Final delivery notes changed
+only README and its manifest hash; all 62 runtime files and both launchers are
+identical to the browser-tested revision. The final ZIP passed its own fresh
+CLI/hash/HTTP smoke. Physical Mac/devices remain untested. The package is handed
+off as a private Git branch file, not a public deployment or Library upload.
 
 ## Scope and content boundary
 
@@ -143,13 +150,14 @@ That check reused the installed dependency cache, so it does not claim a fresh
 network dependency installation or a physical Mac test.
 
 The ROM-free workspace package is
-`/workspace/got-first-levels-demo-r2/GoT-First-Levels-Demo.zip` (SHA256
-`e1fc8299412e020b70bbb4ffcdb72181651cff88d5025c1c52c3c7a0c0dc6e4d`).
+`deliverables/got-first-levels/GoT-First-Levels-Demo.zip`, also retained at
+`/workspace/got-first-levels-demo-final/GoT-First-Levels-Demo.zip` (SHA256
+`32a4ba0675737248f7a4316206777ab2e4fbfb5e53d3c1588b4d8b57de8808b7`).
 Extract the whole archive; with Node 24 installed, open `Start-Demo.command` on
 Mac or run `node play-demo.mjs` from the extracted folder and open the printed
 URL. Physical Finder/Gatekeeper remains untested. The available tools provide
 no file/Library upload workflow; no persistent Library identifier is claimed.
-The pushed source branch is the confirmed cross-machine handoff.
+The private Git source branch and its ROM-free ZIP are the cross-machine handoff.
 
 ## Prioritized continuation
 

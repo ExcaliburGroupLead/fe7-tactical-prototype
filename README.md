@@ -18,8 +18,8 @@ work. See the [combat record](docs/got-combat-animation.md),
 [design roadmap](docs/got-gameplay-design.md). The separate class/advancement
 comparison tool remains at `/mechanics-lab.html`; final cast roles, balance and
 later chapters remain further development.
-The latest private build is
-`/workspace/got-first-levels-demo-r2/GoT-First-Levels-Demo.zip`. Extract it and open
+The latest private build is the [ROM-free playable ZIP](deliverables/got-first-levels/GoT-First-Levels-Demo.zip).
+Download that file from the private branch, extract it and open
 `Start-Demo.command` on a Mac with Node installed, or run `node play-demo.mjs`.
 Its launcher verifies and serves only the packaged game on loopback.
 Development is pushed on `codex/first-three-tactical-levels`; follow the restart
