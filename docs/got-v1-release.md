@@ -54,7 +54,7 @@ they are not FE7 evidence or final cast stats. Pending art stays separate.
 - [x] A reproducible ROM-free package contains the tested build, required
   notices and a local-only Node launcher. Fresh extraction, hash verification,
   protected paths, repeated launch/shutdown and developer restart are checked.
-- [ ] Tested source, package and concise acceptance/restart notes are committed
+- [x] Tested source, package and concise acceptance/restart notes are committed
   and pushed on the private feature branch, with remote identity verified.
 
 ## Deferred and external gates
@@ -73,8 +73,11 @@ service is authorized. Preserve existing reference-file serving protections.
 ## Current execution
 
 The finite local v1 is implemented and its automated acceptance is complete.
-Final artifact/notes publication to the private feature branch is the remaining
-handoff step. No additional gameplay feature is needed for this contract.
+The package and acceptance notes were pushed and the private branch/artifact
+were verified at commit `cc6276c44cbc71ee6c19a45af97353063ff99df4` (Git blob
+`68559e5833488b24016b83e08ae1ba8f64a7ceb4`). The broader game-development
+goal remains open for the owner’s character/story integration and platform
+checks; no additional gameplay feature is needed for this finite contract.
 
 | Gate | Result |
 | --- | --- |

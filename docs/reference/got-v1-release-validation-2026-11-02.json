@@ -2,7 +2,7 @@
   "record_date": "2026-11-02 America/Chicago",
   "contract": "docs/got-v1-release.md",
   "branch": "codex/got-v1-release",
-  "status": "Automated finite-v1 gates passed; final artifact branch push pending",
+  "status": "Automated finite-v1 gates passed; artifact pushed and remote identity verified",
   "tested_runtime_source_commit": "d5a3ef1d6445cb6c9fda6780e4bbfd451980b9c0",
   "source_handoff_correction": "d5a3ef1 includes got-game.html omitted from initial source checkpoint; fresh tracked-source verification confirms no missing input",
   "product_assumption": "Fixed neutral loadouts, deterministic range counters, attack-speed-gap-four follow-ups. Reversible product-manager default, not user-selected final rules or FE7 evidence.",
@@ -197,7 +197,9 @@
     "ZIP_members": 69,
     "entry": "got-game.html",
     "builder": "Node-only deterministic stored ZIP; fixed date, permissions, order and CRC32; independent Python ZIP verification passed",
-    "player_prerequisite": "Node24; extract whole ZIP; node play-demo.mjs; open printed URL"
+    "player_prerequisite": "Node24; extract whole ZIP; node play-demo.mjs; open printed URL",
+    "git_blob": "68559e5833488b24016b83e08ae1ba8f64a7ceb4",
+    "verified_remote_artifact_commit": "cc6276c44cbc71ee6c19a45af97353063ff99df4"
   },
   "clean_source": {
     "status": "passed",
@@ -228,7 +230,7 @@
     "evidence": "/workspace/got-v1-release-verification/clean-start.json"
   },
   "preservation": {
-    "repository": "PRIVATE; verify remote again at final branch handoff",
+    "repository": "PRIVATE; remote branch, artifact blob and size verified at cc6276c",
     "old_stable_ZIP_sha256": "32a4ba0675737248f7a4316206777ab2e4fbfb5e53d3c1588b4d8b57de8808b7",
     "old_stable_unchanged": true,
     "ROMs": "No new ROM/reference input; no ROMs/private source/raw art/saves/credentials packaged or served; Vite protections unchanged",
@@ -254,5 +256,5 @@
     "Credential creation",
     "Paid services"
   ],
-  "next_action": "Verify private GitHub artifact handoff. External owner Mac/device checks are platform gates, not a reason to invent more gameplay scope."
+  "next_action": "Owner may run the private ZIP on a physical Mac and record launch/save/reload; physical device checks and separate story/character integration remain open."
 }
