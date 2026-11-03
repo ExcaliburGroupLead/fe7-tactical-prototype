@@ -1,0 +1,18 @@
+{
+  "checked": "2026-11-01",
+  "author": "CraftPix / Free Game Assets (GUI, Sprite, Tilesets)",
+  "product": "Free Winter Nature Pixel Game Backgrounds",
+  "product_url": "https://craftpix.net/freebies/free-winter-nature-pixel-game-backgrounds/",
+  "official_mirror": "https://free-game-assets.itch.io/free-winter-nature-pixel-game-backgrounds",
+  "license_url": "https://craftpix.net/file-licenses/",
+  "acquisition": "Official itch.io no-payment download option. No account or payment used.",
+  "archive": ".local-reference/craftpix/free-winter-nature-pixel-game-backgrounds.zip",
+  "archive_bytes": 533732,
+  "archive_sha256": "d5239b8b1afef480af76937315246cd6e8a89a322cf3b8a905bd146541503a36",
+  "selected_images": [
+    "3/10.png",
+    "2/5.png"
+  ],
+  "use": "Generated simplified top-down map and props adapted from these source images; in-game use only. Source files are not offered as an asset download.",
+  "notes": "CraftPix freebie terms allow modification and inclusion in games. Original pack retained locally outside served game assets. Forest Objects pack researched but not downloaded/used."
+}

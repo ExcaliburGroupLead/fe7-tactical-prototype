@@ -1,5 +1,27 @@
 # FE7 Tactical Prototype
 
+The separate GoT-inspired slice at `/got-pov.html` now opens with an interactive
+White Walker tutorial, **The Others Return**. Four lessons teach selection,
+movement previews/Back/Wait, attack forecasting and commitment, ending the
+player phase, and Escape. The existing story outcomes and artwork are retained.
+The following neutral encounter now has animated melee, bow shots, care, hit
+reactions and defeat, plus real XP, promotion, save/resume and defeat/retry.
+Skip and reduced motion preserve the same resolved result. Combat figures are
+original prototype archetypes; finished character frames remain separate art
+work. See the [combat record](docs/got-combat-animation.md),
+[tutorial record](docs/got-prologue-tutorial.md),
+[delivery goal](docs/got-pov-delivery-goal.md) and
+[design roadmap](docs/got-gameplay-design.md). The separate class/advancement
+comparison tool remains at `/mechanics-lab.html`; final cast roles, balance and
+later chapters remain further development.
+The current private playable demo is
+`/workspace/got-combat-demo/GoT-Playable-Demo.zip`. Extract it and open
+`Start-Demo.command` on a Mac with Node installed, or run `node play-demo.mjs`.
+Its launcher verifies and serves only the packaged game on loopback.
+The FE7 reference encounter below remains separate. Build the lab and POV
+after the main game with `node scripts/build-gameplay-lab.mjs` then
+`node scripts/build-got-pov.mjs`.
+
 An original browser tactical RPG prototype modeled on observable mechanics and interaction flow from **Fire Emblem: The Blazing Blade, US release, Eliwood Normal mode**.
 
 The battle core and playable interaction loop are implemented. Runtime passes check 23 original plus 30 extended assertions against FE7 US in mGBA. This is selected mechanics coverage, not exhaustive validation. See the [latest findings](docs/reference/fe7-runtime-observations-2026-11-01.md), [extended manifest](docs/reference/fe7-us-extended-observations.json), and [evidence ledger](src/content/evidenceLedger.ts).
@@ -9,23 +31,68 @@ The original browser implementation does not reproduce FE7 source code, art, mus
 ## Run
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open `http://127.0.0.1:5173/`.
 
+This address works on the computer running Vite. A cloud environment's
+**Published** status saves its development snapshot; it does not host this
+game as a website, forward its ports to your Mac, or preserve running servers.
+Restart Vite after an environment restart. To play on your Mac, run this
+checkout locally or open the separately prepared standalone game HTML there.
+Its included README gives a local-server fallback if your browser restricts
+local HTML; direct file opening could not be tested under cloud browser policy.
+Do not expose the repository root or reference files to create a preview.
+
 Select a player unit, choose a reachable destination and a command. Attack opens weapon selection and a forecast before confirmation. Back cancels uncommitted steps. End Player Phase runs the documented prototype AI policy.
+
+Alder, the original cavalier at D7, can Trade with adjacent Nia or Rescue her.
+Support commands preview their target/exchange before confirmation. A confirmed
+Trade leaves commands available; Back preserves the exchange and enters Canto
+when movement remains. Rescue and Drop likewise retain only the movement still
+available. In Canto, choose a destination (or the current tile), then Wait; Back
+undoes only that destination. A dropped ally has ended its action for this phase.
+See the [completed milestone and playable walkthrough](docs/fe7-playable-milestone.md).
 
 ## Verify
 
 ```bash
 npm test
 npm run build
-npm run test:e2e -- tests/e2e/prototype.spec.ts
+node scripts/build-gameplay-lab.mjs
+node scripts/build-got-pov.mjs
+npm run test:e2e
 ```
 
-Browser tests attach to existing Chrome with remote debugging enabled. They do not launch or close the user's browser. `FE7_CDP_ENDPOINT` can select an existing endpoint and `FE7_URL` a running prototype. Playwright still closes its target before navigation. Direct desktop and 390 x 844 Chrome viewport checks passed; instrumented original-unit fixtures separately verified Canto and Brave forecasts. Full automated and physical-mobile/touch acceptance remains incomplete. See the [browser record](docs/reference/browser-validation-2026-11-01.json).
+Use Node 24. Browser tests launch a separate Chromium by default, with desktop
+and 390 x 844 mobile-touch projects. Linux system Chromium is detected;
+`FE7_CHROME_PATH` selects another executable. If neither is available, install
+the matching browser with `npx playwright install chromium`. `FE7_URL` selects
+an already running instance of this checkout; otherwise tests manage Vite.
+An explicit `FE7_CDP_ENDPOINT` opts into attaching to an existing browser
+WebSocket endpoint and disconnects after test artifacts finish, preserving the
+browser and its unrelated tabs.
+
+Current FE7 validation: **18 browser tests passed**, including real pointer clicks
+and emulated touch taps through the stock encounter, plus reference-route
+protections. Mobile emulation is not physical-device validation. The historical
+[browser record](docs/reference/browser-validation-2026-11-01.json) retains its
+original failed attempts and instrumented-fixture limits; the
+[milestone record](docs/fe7-playable-milestone.md) documents the current suite.
+The combined browser command also runs 16 separate mechanics-lab cases and
+ten POV cases, four prologue-control cases and eight combat-playback cases, for
+**56 passing cases** in total (28 desktop, 28 mobile touch). The source flows complete the actual 28-passage
+opening, including all four real tutorial lessons, before playing the mission.
+The latest lab design is recorded in the
+[class and advancement working draft](docs/got-classes-and-advancement.md).
+The current combat demo passed four exact packaged workflows: normal-motion
+combat and the complete tutorial-to-victory flow on desktop and mobile touch,
+through its actual Node launcher. All runtime bytes stayed unchanged; there
+were no external app requests or page errors. Earlier tutorial/POV ZIPs remain
+historical checkpoints. Physical devices, direct-file opening and Finder
+double-click behavior remain untested; the local HTTP launcher is verified.
 
 ## Implemented Scope
 
@@ -34,9 +101,14 @@ Browser tests attach to existing Chrome with remote debugging enabled. They do n
 - Legal movement, occupancy, activation budgets, ordinary targeting, forecasts, confirmation and cancellation.
 - Ordinary combat, seeded 2RN probabilities, durability, equipment normalization, Brave-pair break handling and double-reaver rules.
 - Phase control, Wait, healing staff/items, trade, rescue/drop, opt-in class Canto, defeat and original objectives.
-- Playable command/inventory UI and an explicitly non-vanilla enemy policy.
+- Playable Trade, Rescue, Drop, Canto and command/inventory UI, an original mounted-unit encounter, and an explicitly non-vanilla enemy policy.
 
-Not yet implemented: Take/Give, full progression, recruitment or scripted events. Trade/Back and the observed Canto rules are implemented in the rules/controller, but the stock encounter has no rider or Trade/Rescue/Drop menus yet. Carrier combat is disabled pending passenger-death validation. Unvalidated status timing and unsupported fog/weather fail explicitly. Exact FE7 RNG sequences remain deferred.
+Not yet implemented: Take/Give, full progression, recruitment or scripted events.
+The UI allows one Trade exchange per activation pending repeated/multi-partner
+observations; that is an explicit prototype limit, not an asserted FE7 rule.
+Carrier combat is disabled pending passenger-death validation. Unvalidated
+status timing and unsupported fog/weather fail explicitly. Exact FE7 RNG
+sequences remain deferred.
 
 ## Independent Audit
 
@@ -44,7 +116,7 @@ Not yet implemented: Take/Give, full progression, recruitment or scripted events
 node scripts/audit-reevaluation.mjs
 ```
 
-This diagnostic executes our rules only and reports source hashes; its recorded audit predates the second runtime pass. The latest unit suite has 85 passing tests and one explicit Take TODO. Passing checks do not establish fidelity for untested systems.
+This diagnostic executes our rules only and reports source hashes; its recorded audit predates the second runtime pass. The current combined unit suite has 350 passing tests and one explicit FE7 Take TODO, covering FE7, the class lab, prologue/tutorial, tactics, combat presentation and the launcher. Passing checks do not establish fidelity for untested systems.
 
 ## Reference Research
 

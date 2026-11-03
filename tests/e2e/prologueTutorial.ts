@@ -1,0 +1,111 @@
+import { expect, type Locator, type Page } from "@playwright/test";
+import { test } from "./localChrome";
+
+export const TUTORIAL_KEY = "got-prologue:save:v2";
+export const LEGACY_STORY_KEY = "got-prologue:save:v1";
+export const storyFrame = (page: Page) => page.frameLocator("#pov-prologue-frame");
+const activate = (locator: Locator) => test.info().project.use.hasTouch ? locator.tap() : locator.click();
+
+export async function tutorialCheckpoint(page: Page) {
+  return page.evaluate(key => JSON.parse(localStorage.getItem(key)!), TUTORIAL_KEY);
+}
+
+/** Actual player input only. Read-only canvas attributes describe rendered sprites. */
+export async function playTutorialGate(page: Page, passageIndex: number, capture = false): Promise<boolean> {
+  const story = storyFrame(page);
+  const panel = story.locator("#tutorial-panel");
+  const canvas = story.locator("#prologue-canvas canvas");
+  const select = (name: string) => activate(panel.getByRole("button", { name, exact: true }));
+  const map = (name: string) => activate(story.locator("#tutorial-map-controls").getByRole("button", { name, exact: true }));
+  if (![5, 16, 17, 27].includes(passageIndex)) return false;
+  await expect(panel).toBeVisible();
+  await expect(story.locator("#advance")).toBeDisabled();
+  await expect(canvas).toHaveAttribute("data-tutorial-hold", "true");
+  await expect(canvas).toHaveAttribute("data-tutorial-passage", ({ 5: "approach:0", 16: "duel:0", 17: "duel:1", 27: "escape:1" } as Record<number, string>)[passageIndex]);
+
+  if (passageIndex === 5) {
+    await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
+    await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "false");
+    await map("Will on the map");
+    await map("Preview ridge destination");
+    await expect(canvas).toHaveAttribute("data-tutorial-preview", "368,272");
+    await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
+    await expect(story.locator('#tutorial-map-controls [data-tutorial-target="destination"]')).not.toBeVisible();
+    await expect(story.locator("#tutorial-wait")).toBeDisabled();
+    if (capture) await story.locator(".scene-column").screenshot({ path: test.info().outputPath("tutorial-movement-preview.png") });
+    await activate(story.locator("#tutorial-back"));
+    await expect(canvas).not.toHaveAttribute("data-tutorial-preview", /.+/);
+    await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
+    expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(1);
+    await select("Preview ridge route");
+    await activate(story.locator("#tutorial-wait"));
+    await expect(story.locator("#advance")).toBeDisabled();
+    expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(2);
+    await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "true");
+    await expect(story.locator("#tutorial-movement-budget")).toContainText(/spent.*5.*remaining.*0/i);
+    await expect(canvas).toHaveAttribute("data-tutorial-hold", "false");
+    await expect(canvas).toHaveAttribute("data-tutorial-will", "368,272", { timeout: 15000 });
+    return false;
+  }
+
+  if (passageIndex === 16) {
+    await expect(canvas).toHaveAttribute("data-tutorial-waymar", "414,242");
+    await map("Waymar on the map");
+    await map("Other on the map");
+    await expect(story.locator("#tutorial-forecast")).toHaveAttribute("data-outcome", "parry");
+    await expect(story.locator("#tutorial-forecast")).toContainText("No damage");
+    await expect(story.locator('#tutorial-map-controls [data-tutorial-target="other"]')).not.toBeVisible();
+    await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "false");
+    expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(0);
+    if (capture) await panel.screenshot({ path: test.info().outputPath("tutorial-attack-forecast.png") });
+    await activate(story.locator("#tutorial-back"));
+    await expect(canvas).toHaveAttribute("data-tutorial-hold", "true");
+    await expect(canvas).toHaveAttribute("data-tutorial-waymar", "414,242");
+    expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(0);
+    await select("Target the Other");
+    await activate(story.locator("#tutorial-confirm-attack"));
+    await expect(story.locator("#advance")).toBeDisabled();
+    expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
+    await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "true");
+    await expect(story.locator("#tutorial-resolution")).toContainText(/parried/i);
+    await expect(canvas).toHaveAttribute("data-tutorial-hold", "false");
+    await expect.poll(() => canvas.getAttribute("data-tutorial-waymar"), { timeout: 3000 }).not.toBe("414,242");
+    return false;
+  }
+
+  if (passageIndex === 17) {
+    await activate(story.locator("#tutorial-end-turn"));
+    const dialog = story.locator("#tutorial-turn-dialog");
+    await expect(dialog).toBeVisible();
+    await activate(dialog.getByRole("button", { name: "Cancel", exact: true }));
+    await expect(story.locator("#passage-count")).toHaveText("18 / 28");
+    expect((await tutorialCheckpoint(page)).tutorialProgress.endTurn).toBe(0);
+    await expect(canvas).toHaveAttribute("data-tutorial-hold", "true");
+    await activate(story.locator("#tutorial-end-turn"));
+    await activate(dialog.getByRole("button", { name: "Confirm end phase", exact: true }));
+    await expect(story.locator("#passage-count")).toHaveText("19 / 28");
+    await expect(story.locator("body")).toHaveAttribute("data-stage", "shatter");
+    await expect(story.locator("#tutorial-phase")).toContainText("Enemy phase");
+    expect((await tutorialCheckpoint(page)).tutorialProgress.endTurn).toBe(1);
+    return true;
+  }
+
+  await expect(canvas).toHaveAttribute("data-tutorial-gared", "304,432");
+  await map("Gared on the map");
+  await map("Preview south exit");
+  await expect(canvas).toHaveAttribute("data-tutorial-preview", "208,496");
+  await expect(canvas).toHaveAttribute("data-tutorial-gared", "304,432");
+  await expect(story.locator('#tutorial-map-controls [data-tutorial-target="destination"]')).not.toBeVisible();
+  await activate(story.locator("#tutorial-back"));
+  expect((await tutorialCheckpoint(page)).tutorialProgress.escape).toBe(0);
+  await select("Preview south trail");
+  await activate(story.locator("#tutorial-escape"));
+  await expect(story.locator("#advance")).toBeDisabled();
+  expect((await tutorialCheckpoint(page)).tutorialProgress.escape).toBe(1);
+  await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "true");
+  await expect(story.locator("#tutorial-movement-budget")).toContainText(/spent.*5.*remaining.*0/i);
+  await expect(canvas).toHaveAttribute("data-tutorial-hold", "false");
+  await expect(canvas).toHaveAttribute("data-tutorial-gared", "185,540", { timeout: 15000 });
+  await expect(canvas).toHaveAttribute("data-tutorial-gared-visible", "false", { timeout: 15000 });
+  return false;
+}
