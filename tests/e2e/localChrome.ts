@@ -1,4 +1,25 @@
-import { chromium } from "@playwright/test";
+import { chromium, test as base } from "@playwright/test";
+
+// The browser lives for the worker, so tracing/artifact fixtures finish before
+// disconnecting an explicitly supplied CDP connection. Default runs launch an
+// isolated Playwright browser and never attach to the user's ordinary browser.
+export const test = base.extend({
+  browser: [async ({ playwright, browserName, launchOptions, headless, channel }, use) => {
+    const endpoint = process.env.FE7_CDP_ENDPOINT;
+    if (endpoint) {
+      if (browserName !== "chromium") throw new Error("FE7_CDP_ENDPOINT requires Chromium");
+      const connection = await connectIsolatedChrome(endpoint);
+      try { await use(connection.browser); }
+      finally { connection.disconnect(); }
+    } else {
+      // Keep inherited bindings out of serialized test configuration/reports.
+      const env = launchOptions.env ? { ...process.env, ...launchOptions.env } : undefined;
+      const browser = await playwright[browserName].launch({ ...launchOptions, env, headless, channel });
+      try { await use(browser); }
+      finally { await browser.close(); }
+    }
+  }, { scope: "worker" }]
+});
 
 interface Message {
   id?: number;

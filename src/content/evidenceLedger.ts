@@ -55,7 +55,7 @@ export const evidenceLedger: EvidenceEntry[] = [
     source: "FE7 US normal-input captures REF-FLOW-02/03/04 and EXT-TRADE-01/02 in docs/reference/fe7-us-extended-observations.json.",
     test_scenario: "Open Trade and exit without an exchange, then cancel movement. Repeat with a real exchange: commands remain available, but Back ends Eliwood's action and preserves the exchange.",
     decision: "Back after committed Trade ends a foot activation, or enters Canto for an opted-in rider with movement remaining. The exchange and pre-action movement remain committed.",
-    deviation: "Repeated and multi-partner Trade remain unvalidated. The stock browser encounter does not yet expose a Trade menu."
+    deviation: "Repeated and multi-partner Trade remain unvalidated. The normal browser UI exposes one confirmed exchange per activation; this prototype limit is recorded separately."
   },
   {
     rule: "mounted-rescue-canto",
@@ -63,7 +63,7 @@ export const evidenceLedger: EvidenceEntry[] = [
     source: "FE7 US REF-RESCUE-01/02, REF-COMBAT-03/06 and EXT-CANTO-01 through 09. Normal input, plus explicitly labeled terrain, MOV, HP, inventory and carrier fixtures.",
     test_scenario: "MOV 8 minus two spent leaves six; a controlled forest destination spends four and leaves four. Exhausted Rescue ends. Back restores only a Canto preview. Mounted Drop and healing-item use enter Canto; Attack and Wait end.",
     decision: "Implement movement-only Canto, a Wait-only menu, retained budget and committed anchor after Rescue, Drop, healing-item use and Back after Trade for classes explicitly opted in.",
-    deviation: "Take and other triggers remain separate. Flier/class-specific Canto mapping is not validated by these rider cases. The stock encounter has no rider or Rescue/Drop menus; browser Canto was tested with an instrumented original-unit fixture."
+    deviation: "Take and other triggers remain separate. Flier/class-specific Canto mapping is not validated by these rider cases. The original encounter now includes Alder, an opted-in cavalier, and ordinary Rescue/Drop/Canto menus; these UI choices are not additional FE7 reference observations."
   },
   {
     rule: "carrier-skill-speed-and-drop",
@@ -88,6 +88,14 @@ export const evidenceLedger: EvidenceEntry[] = [
     test_scenario: "Sword versus axe: neither reaver gives +1/+15; exactly one gives -2/-30; both give the ordinary +1/+15.",
     decision: "Apply the reversed doubled triangle only when exactly one weapon is a reaver. This is formula evidence, not complete item/menu eligibility validation.",
     deviation: null
+  },
+  {
+    rule: "browser-support-scope",
+    status: "intentional-deviation",
+    source: "Original browser interface design; FE7 REF-FLOW-02/03/04 and EXT-TRADE-01/02 verify single exchanges, not repeated or multi-partner Trade sequences.",
+    test_scenario: "Select an eligible ally, preview and cancel an exchange, confirm one exchange, retain ordinary commands, then use Back to finish or enter Canto. Confirm Rescue/Drop separately before commitment.",
+    decision: "Expose explicit confirmation previews and one Trade exchange per activation in the normal UI. Keep Attack, Items and eligible Rescue/Drop commands after that exchange, and identify the additional-Trade limit in the interface.",
+    deviation: "The extra confirmation previews and one-exchange UI limit are prototype choices, not claims about FE7 menu behavior. Carrier combat, Take/Give, repeated Trade and unverified Canto class mappings remain unavailable."
   },
   {
     rule: "take-action-flow",

@@ -44,6 +44,17 @@ export class TacticalScene extends Phaser.Scene {
       const { x, y } = state.units[id].position;
       grid.lineStyle(3, mode === "staff" ? 0xf9eaae : 0xffdfb0, 1).strokeRect(x * TILE + 3, y * TILE + 3, TILE - 6, TILE - 6);
     }
+    if (mode === "trade-target" || mode === "rescue-target" || mode === "rescue-confirm" || (mode.startsWith("trade-") && this.controller.targetId)) {
+      const ids = this.controller.targetId ? [this.controller.targetId] : this.controller.alliedTargets(mode === "rescue-target" ? "rescue" : "trade");
+      for (const id of ids) {
+        const { x, y } = state.units[id].position;
+        grid.lineStyle(3, 0xf9eaae, 1).strokeRect(x * TILE + 3, y * TILE + 3, TILE - 6, TILE - 6);
+      }
+    }
+    if (mode === "drop-target" || mode === "drop-confirm") {
+      const tiles = this.controller.dropPosition ? [this.controller.dropPosition] : this.controller.dropTargets();
+      for (const { x, y } of tiles) grid.lineStyle(3, 0xf9eaae, 1).strokeRect(x * TILE + 3, y * TILE + 3, TILE - 6, TILE - 6);
+    }
     for (const unit of Object.values(state.units)) {
       if (!isOnMap(unit) || unit.hidden) continue;
       const cx = (unit.position.x + 0.5) * TILE;
@@ -63,6 +74,9 @@ export class TacticalScene extends Phaser.Scene {
       if (unit.id === state.seizeUnitId || unit.id === "boss") {
         const mark = this.add.text(cx - 26, cy - 31, unit.id === "boss" ? "B" : "L", { fontFamily: "monospace", fontSize: "11px", color: "#ffffff", backgroundColor: unit.faction === "player" ? "#326dad" : "#ac3a43", padding: { x: 3, y: 1 } });
         this.layer.add(mark);
+      }
+      if (unit.rescuedUnitId) {
+        this.layer.add(this.add.text(cx + 15, cy - 31, "R", { fontFamily: "monospace", fontSize: "11px", color: "#253c30", backgroundColor: "#fff0b0", padding: { x: 3, y: 1 } }));
       }
     }
     document.querySelector("#map-shell")?.setAttribute("data-rendered", positionKey({ x: state.map.width, y: state.map.height }));
