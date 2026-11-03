@@ -1,10 +1,10 @@
 import type { GrowthMode } from "../gameplay-lab/growth";
 import { advanceClass } from "../gameplay-lab/progression";
 import { applyBattleAction, createBattle, resolveEnemyPhase } from "./battle";
-import { createBattleUnits, createParty, encounter, nextEncounterDefinition, playerIds, POV_CAMPAIGN_CONTENT, POV_CONTENT, POV_RULESET, povProgression } from "./catalog";
+import { createBattleUnits, createParty, encounter, nextEncounterDefinition, playerIds, POV_CAMPAIGN_CONTENT, POV_CONTENT, POV_RELEASE_CONTENT, POV_RULESET, povProgression } from "./catalog";
 import { validatePovState } from "./persistence";
 import { accrueRewards, applyMissionRewards, createRewardLedger } from "./rewards";
-import type { BattleAction, BattleEvent, BattleState, PlayerId, Point, PovState } from "./types";
+import type { BattleAction, BattleEvent, BattleState, CombatModel, PlayerId, Point, PovState } from "./types";
 
 export type ActivationCommand = Exclude<BattleAction, { type: "move" } | { type: "end-player-phase" }>;
 /** Ordered facts from this commit only; presentation queues are not part of the save. */
@@ -36,13 +36,13 @@ function commitBattle(state: PovState, battle: BattleState, events: BattleEvent[
   return { state: next, events: structuredClone(events) };
 }
 
-export function createPovState(growthMode: GrowthMode = "fixed"): PovState {
+export function createPovState(growthMode: GrowthMode = "fixed", combatModel?: CombatModel): PovState {
   const party = createParty();
   const rewards = createRewardLedger();
   const state: PovState = {
-    schemaVersion: 1, gameId: "got-pov", rulesetId: POV_RULESET, contentVersion: POV_CONTENT,
+    schemaVersion: 1, gameId: "got-pov", rulesetId: POV_RULESET, contentVersion: combatModel === "exchange" ? POV_RELEASE_CONTENT : POV_CONTENT,
     growthMode, screen: "briefing", party,
-    battle: createBattle(`${encounter.id}:1`, createBattleUnits(party, growthMode)),
+    battle: createBattle(`${encounter.id}:1`, createBattleUnits(party, growthMode, encounter.id, combatModel), encounter.id, combatModel),
     rewards, checkpoint: { party: structuredClone(party), rewards: structuredClone(rewards) }
   };
   validatePovState(state);
@@ -127,11 +127,11 @@ export function advanceEncounter(state: PovState): PovState {
   const definition = nextEncounterDefinition(state.battle.encounterId);
   requireRule(definition, "The three-encounter sequence is complete");
   const next = structuredClone(state);
-  next.contentVersion = POV_CAMPAIGN_CONTENT;
+  next.contentVersion = state.battle.combatModel === "exchange" ? POV_RELEASE_CONTENT : POV_CAMPAIGN_CONTENT;
   next.screen = "briefing";
   next.rewards = createRewardLedger();
   next.checkpoint = { party: structuredClone(next.party), rewards: createRewardLedger() };
-  next.battle = createBattle(`${definition.id}:1`, createBattleUnits(next.party, next.growthMode, definition.id), definition.id);
+  next.battle = createBattle(`${definition.id}:1`, createBattleUnits(next.party, next.growthMode, definition.id, state.battle.combatModel), definition.id, state.battle.combatModel);
   validatePovState(next);
   return next;
 }
@@ -143,7 +143,7 @@ export function retryEncounter(state: PovState): PovState {
   const next = structuredClone(state);
   next.party = structuredClone(state.checkpoint.party);
   next.rewards = structuredClone(state.checkpoint.rewards);
-  next.battle = createBattle(state.battle.instanceId, createBattleUnits(next.party, next.growthMode, state.battle.encounterId), state.battle.encounterId);
+  next.battle = createBattle(state.battle.instanceId, createBattleUnits(next.party, next.growthMode, state.battle.encounterId, state.battle.combatModel), state.battle.encounterId, state.battle.combatModel);
   next.screen = "battle";
   validatePovState(next);
   return next;

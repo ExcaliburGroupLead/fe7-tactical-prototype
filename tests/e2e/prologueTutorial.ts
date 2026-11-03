@@ -6,12 +6,12 @@ export const LEGACY_STORY_KEY = "got-prologue:save:v1";
 export const storyFrame = (page: Page) => page.frameLocator("#pov-prologue-frame");
 const activate = (locator: Locator) => test.info().project.use.hasTouch ? locator.tap() : locator.click();
 
-export async function tutorialCheckpoint(page: Page) {
-  return page.evaluate(key => JSON.parse(localStorage.getItem(key)!), TUTORIAL_KEY);
+export async function tutorialCheckpoint(page: Page, storageKey = TUTORIAL_KEY) {
+  return page.evaluate(key => JSON.parse(localStorage.getItem(key)!), storageKey);
 }
 
 /** Actual player input only. Read-only canvas attributes describe rendered sprites. */
-export async function playTutorialGate(page: Page, passageIndex: number, capture = false): Promise<boolean> {
+export async function playTutorialGate(page: Page, passageIndex: number, capture = false, storageKey = TUTORIAL_KEY): Promise<boolean> {
   const story = storyFrame(page);
   const panel = story.locator("#tutorial-panel");
   const canvas = story.locator("#prologue-canvas canvas");
@@ -36,11 +36,11 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     await activate(story.locator("#tutorial-back"));
     await expect(canvas).not.toHaveAttribute("data-tutorial-preview", /.+/);
     await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
-    expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(1);
+    expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.approach).toBe(1);
     await select("Preview ridge route");
     await activate(story.locator("#tutorial-wait"));
     await expect(story.locator("#advance")).toBeDisabled();
-    expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(2);
+    expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.approach).toBe(2);
     await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "true");
     await expect(story.locator("#tutorial-movement-budget")).toContainText(/spent.*5.*remaining.*0/i);
     await expect(canvas).toHaveAttribute("data-tutorial-hold", "false");
@@ -56,12 +56,12 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     await expect(story.locator("#tutorial-forecast")).toContainText("No damage");
     await expect(story.locator('#tutorial-map-controls [data-tutorial-target="other"]')).not.toBeVisible();
     await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "false");
-    expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(0);
+    expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.clash).toBe(0);
     if (capture) await panel.screenshot({ path: test.info().outputPath("tutorial-attack-forecast.png") });
     await activate(story.locator("#tutorial-back"));
     await expect(canvas).toHaveAttribute("data-tutorial-hold", "true");
     await expect(canvas).toHaveAttribute("data-tutorial-waymar", "414,242");
-    expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(0);
+    expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.clash).toBe(0);
     await select("Target the Other");
     // Sample the real lunge as soon as it renders. Waymar returns to his
     // starting pose later, so serial save/DOM assertions must not delay this
@@ -84,7 +84,7 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     }));
     await activate(story.locator("#tutorial-confirm-attack"));
     await expect(story.locator("#advance")).toBeDisabled();
-    expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
+    expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.clash).toBe(1);
     await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "true");
     await expect(story.locator("#tutorial-resolution")).toContainText(/parried/i);
     await expect(canvas).toHaveAttribute("data-tutorial-hold", "false");
@@ -104,14 +104,14 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     await expect(dialog).toBeVisible();
     await activate(dialog.getByRole("button", { name: "Cancel", exact: true }));
     await expect(story.locator("#passage-count")).toHaveText("18 / 28");
-    expect((await tutorialCheckpoint(page)).tutorialProgress.endTurn).toBe(0);
+    expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.endTurn).toBe(0);
     await expect(canvas).toHaveAttribute("data-tutorial-hold", "true");
     await activate(story.locator("#tutorial-end-turn"));
     await activate(dialog.getByRole("button", { name: "Confirm end phase", exact: true }));
     await expect(story.locator("#passage-count")).toHaveText("19 / 28");
     await expect(story.locator("body")).toHaveAttribute("data-stage", "shatter");
     await expect(story.locator("#tutorial-phase")).toContainText("Enemy phase");
-    expect((await tutorialCheckpoint(page)).tutorialProgress.endTurn).toBe(1);
+    expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.endTurn).toBe(1);
     return true;
   }
 
@@ -122,11 +122,11 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
   await expect(canvas).toHaveAttribute("data-tutorial-gared", "304,432");
   await expect(story.locator('#tutorial-map-controls [data-tutorial-target="destination"]')).not.toBeVisible();
   await activate(story.locator("#tutorial-back"));
-  expect((await tutorialCheckpoint(page)).tutorialProgress.escape).toBe(0);
+  expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.escape).toBe(0);
   await select("Preview south trail");
   await activate(story.locator("#tutorial-escape"));
   await expect(story.locator("#advance")).toBeDisabled();
-  expect((await tutorialCheckpoint(page)).tutorialProgress.escape).toBe(1);
+  expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.escape).toBe(1);
   await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "true");
   await expect(story.locator("#tutorial-movement-budget")).toContainText(/spent.*5.*remaining.*0/i);
   await expect(canvas).toHaveAttribute("data-tutorial-hold", "false");

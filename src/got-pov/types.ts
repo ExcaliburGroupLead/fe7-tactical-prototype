@@ -6,6 +6,16 @@ export interface Point { x: number; y: number }
 export type Team = "player" | "enemy";
 export type BattlePhase = "player" | "enemy";
 export type Outcome = "victory" | "defeat";
+/** Release assumption; omitted keeps the accepted single-strike demo. */
+export type CombatModel = "exchange";
+export type StrikeRole = "initial" | "counter" | "followup";
+export interface FixedLoadout {
+  id: string;
+  name: string;
+  might: number;
+  minRange: number;
+  maxRange: number;
+}
 export interface BattleUnit {
   id: string;
   name: string;
@@ -23,6 +33,8 @@ export interface BattleUnit {
   healingCharges: number;
   moved: boolean;
   acted: boolean;
+  attackSpeed?: number;
+  loadoutId?: string;
 }
 export type TerrainId = "plain" | "forest" | "wall";
 export interface EncounterDefinition {
@@ -43,6 +55,8 @@ export interface BattleEvent {
   targetId?: string;
   amount?: number;
   text: string;
+  exchangeId?: string;
+  strikeRole?: StrikeRole;
 }
 export interface BattleState {
   instanceId: string;
@@ -54,6 +68,7 @@ export interface BattleState {
   outcome?: Outcome;
   eventSequence: number;
   log: string[];
+  combatModel?: CombatModel;
 }
 export type BattleAction =
   | { type: "move"; unitId: string; to: Point }

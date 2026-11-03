@@ -6,7 +6,8 @@ import { createServer } from "node:http";
 import { dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const TOP_LEVEL_FILES = new Set(["got-pov.html", "the-others-return.html", "README.txt", "CREDITS.txt"]);
+const ENTRY_FILES = new Set(["got-pov.html", "got-game.html"]);
+const TOP_LEVEL_FILES = new Set([...ENTRY_FILES, "the-others-return.html", "README.txt", "CREDITS.txt"]);
 const FORBIDDEN_PARTS = new Set(["reference-roms", ".local-reference", ".git", "src", "tools", "node_modules", "verification", ".aws", ".codex", ".agents"]);
 const MIME = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -36,28 +37,34 @@ function runtimePath(value) {
 
 /** A manifest chooses only compiled game files, never arbitrary filesystem paths. */
 export function validateDemoManifest(value) {
-  requireDemo(plainObject(value) && Reflect.ownKeys(value).length === 2 && Object.hasOwn(value, "version") && Object.hasOwn(value, "files"), "Unsupported demo manifest fields.");
+  const keys = plainObject(value) ? Reflect.ownKeys(value) : [];
+  requireDemo(plainObject(value) && keys.length >= 2 && keys.length <= 3 &&
+    keys.every(key => ["version", "files", "entry"].includes(key)) &&
+    Object.hasOwn(value, "version") && Object.hasOwn(value, "files"), "Unsupported demo manifest fields.");
   requireDemo(value.version === 1 && plainObject(value.files), "Unsupported demo manifest format.");
+  const entry = Object.hasOwn(value, "entry") ? value.entry : "got-pov.html";
+  requireDemo(ENTRY_FILES.has(entry), "The demo manifest entry is unsupported.");
   const names = Reflect.ownKeys(value.files);
   requireDemo(names.length > 0 && names.length <= 512 && names.every(name => typeof name === "string"), "The demo manifest file list is invalid.");
-  requireDemo(Object.hasOwn(value.files, "got-pov.html"), "The demo manifest is missing got-pov.html.");
+  requireDemo(Object.hasOwn(value.files, entry), "The demo manifest is missing its selected game entry.");
   const files = Object.create(null);
   for (const name of names) {
     requireDemo(runtimePath(name), "The demo manifest contains a forbidden runtime path.");
     requireDemo(typeof value.files[name] === "string" && /^[a-f0-9]{64}$/.test(value.files[name]), "A demo file hash is invalid.");
     files[name] = value.files[name];
   }
-  return Object.freeze({ version: 1, files: Object.freeze(files) });
+  return Object.freeze({ version: 1, ...(Object.hasOwn(value, "entry") ? { entry } : {}), files: Object.freeze(files) });
 }
 
 /** Parse before URL normalization so traversal attempts are refused rather than collapsed. */
-export function normalizeRequestPath(rawUrl) {
+export function normalizeRequestPath(rawUrl, entry = "got-pov.html") {
+  if (!ENTRY_FILES.has(entry)) return null;
   if (typeof rawUrl !== "string" || rawUrl.length > 2048) return null;
   const encodedPath = rawUrl.split(/[?#]/, 1)[0];
   if (!encodedPath.startsWith("/") || encodedPath.startsWith("//") || /[\\\x00]|%2f|%5c|%00/i.test(encodedPath)) return null;
   let pathname;
   try { pathname = decodeURIComponent(encodedPath); } catch { return null; }
-  if (pathname === "/") return "got-pov.html";
+  if (pathname === "/") return entry;
   const name = pathname.slice(1);
   return runtimePath(name) ? name : null;
 }
@@ -96,7 +103,7 @@ export async function verifyDemoFiles(directory, value) {
   return files;
 }
 
-function serverForFiles(files) {
+function serverForFiles(files, entry = "got-pov.html") {
   return createServer((request, response) => {
     response.setHeader("Cache-Control", "no-store");
     response.setHeader("X-Content-Type-Options", "nosniff");
@@ -105,7 +112,7 @@ function serverForFiles(files) {
     const host = request.headers.host;
     const port = request.socket.localPort;
     const localHost = host === `127.0.0.1:${port}` || host === `localhost:${port}`;
-    const name = normalizeRequestPath(request.url);
+    const name = normalizeRequestPath(request.url, entry);
     const file = name && files.get(name);
     if (!localHost || !file) { response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" }); response.end("Forbidden\n"); return; }
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -117,7 +124,8 @@ function serverForFiles(files) {
 }
 
 export async function createDemoServer(directory, manifest) {
-  return serverForFiles(await verifyDemoFiles(directory, manifest));
+  const checked = validateDemoManifest(manifest);
+  return serverForFiles(await verifyDemoFiles(directory, checked), checked.entry ?? "got-pov.html");
 }
 
 export async function startDemoServer(directory, options = {}) {
@@ -130,7 +138,8 @@ export async function startDemoServer(directory, options = {}) {
   const ports = options.ports ?? Array.from({ length: 11 }, (_, index) => 5173 + index);
   requireDemo(Array.isArray(ports) && ports.length > 0 && ports.length <= 32 && ports.every(port => Number.isInteger(port) && port >= 0 && port <= 65535), "The local demo port list is invalid.");
   for (const port of ports) {
-    const server = serverForFiles(files);
+    const entry = manifest.entry ?? "got-pov.html";
+    const server = serverForFiles(files, entry);
     try {
       await new Promise((resolveListen, rejectListen) => {
         const onError = error => { server.off("listening", onListening); rejectListen(error); };
@@ -141,7 +150,7 @@ export async function startDemoServer(directory, options = {}) {
       const address = server.address();
       requireDemo(address && typeof address === "object" && address.address === "127.0.0.1", "The demo server did not bind to loopback.");
       return {
-        server, url: `http://127.0.0.1:${address.port}/got-pov.html`,
+        server, url: `http://127.0.0.1:${address.port}/${entry}`,
         close: () => new Promise((resolveClose, rejectClose) => server.close(error => error ? rejectClose(error) : resolveClose()))
       };
     } catch (error) {
@@ -156,7 +165,7 @@ export function browserCommand(url, platform = process.platform) {
   let parsed;
   try { parsed = new URL(url); } catch { throw new Error("The demo browser URL is invalid."); }
   requireDemo(parsed.protocol === "http:" && parsed.hostname === "127.0.0.1" && !parsed.username && !parsed.password &&
-    parsed.pathname === "/got-pov.html" && !parsed.search && !parsed.hash && /^[0-9]+$/.test(parsed.port), "Only the local demo URL can be opened.");
+    ENTRY_FILES.has(parsed.pathname.slice(1)) && !parsed.search && !parsed.hash && /^[0-9]+$/.test(parsed.port), "Only the local demo URL can be opened.");
   if (platform === "darwin") return { command: "open", args: [url] };
   if (platform === "linux") return { command: "xdg-open", args: [url] };
   if (platform === "win32") return { command: "rundll32.exe", args: ["url.dll,FileProtocolHandler", url] };

@@ -61,6 +61,15 @@ function validateEvent(event: BattleEvent): void {
   requireRule(event.actorId === undefined || nonempty(event.actorId), "Invalid reward actor ID");
   requireRule(event.targetId === undefined || nonempty(event.targetId), "Invalid reward target ID");
   requireRule(event.amount === undefined || (Number.isSafeInteger(event.amount) && event.amount >= 0), "Effective event amounts must be nonnegative safe integers");
+  const exchange = event.exchangeId !== undefined || event.strikeRole !== undefined;
+  if (exchange) {
+    requireRule((event.kind === "attack" || event.kind === "kill") && nonempty(event.exchangeId) && ["initial", "counter", "followup"].includes(event.strikeRole ?? ""), "Invalid exchange reward metadata");
+    const own = /^(.*):([1-9]\d*)$/.exec(event.id);
+    const group = /^(.*):([1-9]\d*)$/.exec(event.exchangeId!);
+    requireRule(own && group && own[1] === group[1] && Number.isSafeInteger(Number(own[2])) && Number.isSafeInteger(Number(group[2])) && Number(group[2]) <= Number(own[2]), "Exchange reward belongs to another event namespace");
+    if (event.kind === "attack" && event.strikeRole === "initial") requireRule(event.exchangeId === event.id, "Initial attack must open its exchange");
+    if (event.kind === "attack" && event.strikeRole === "counter") requireRule(Number(own[2]) === Number(group[2]) + 1, "A counter must immediately follow its opening attack");
+  }
 }
 
 export function accrueRewards(ledger: RewardLedger, events: BattleEvent[], policy: RewardPolicy = rewardPolicy): RewardLedger {
@@ -77,13 +86,16 @@ export function accrueRewards(ledger: RewardLedger, events: BattleEvent[], polic
   for (const event of events) {
     if (processed.has(event.id)) continue;
     requireRule(!next.applied && next.outcome === undefined, "Completed mission reward ledger is closed");
+    if (event.exchangeId && !(event.kind === "attack" && event.strikeRole === "initial")) requireRule(processed.has(event.exchangeId), "Exchange reward is missing its opening attack");
     processed.add(event.id);
     next.processedEventIds.push(event.id);
     if (event.kind === "victory" || event.kind === "defeat") {
       next.outcome = event.kind;
       if (event.kind === "victory") for (const id of playerIds) award(id, policy.victory);
     } else if (isPlayer(event.actorId)) {
-      if (event.kind === "attack" && isEnemyTarget(event.targetId) && (event.amount ?? 0) > 0) award(event.actorId, policy.attack);
+      // Initial/counter participants receive one participation award. A speed
+      // follow-up never multiplies attack XP; actual kills still award once.
+      if (event.kind === "attack" && event.strikeRole !== "followup" && isEnemyTarget(event.targetId) && (event.amount ?? 0) > 0) award(event.actorId, policy.attack);
       else if (event.kind === "kill" && isEnemyTarget(event.targetId)) award(event.actorId, policy.kill);
       else if (event.kind === "objective") award(event.actorId, policy.objective);
       else if (event.kind === "heal" && isPlayer(event.targetId) && (event.amount ?? 0) > 0) {

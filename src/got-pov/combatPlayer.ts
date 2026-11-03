@@ -1,4 +1,4 @@
-import { combatDuration, combatFrame, type CombatClip, type CombatFrame } from "./combatPresentation";
+import { combatDuration, combatFrame, combatQueueLabel, combatStrikeLabel, type CombatClip, type CombatFrame } from "./combatPresentation";
 import type { BattleUnit } from "./types";
 import "./combatPlayer.css";
 
@@ -27,7 +27,7 @@ function roleOf(unit: BattleUnit): FigureRole {
 }
 
 /** Original neutral prototype figures. No story-cast frames or house emblems are assigned here. */
-function figureMarkup(unit: BattleUnit): string {
+export function figureMarkup(unit: BattleUnit): string {
   const role = roleOf(unit);
   const cloth = unit.team === "player" ? "#527f9e" : "#a35d56";
   const trim = unit.team === "player" ? "#9ec0c5" : "#d0aa8e";
@@ -71,7 +71,7 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
   region.setAttribute("role", "region");
   region.setAttribute("aria-label", "Combat playback");
   region.innerHTML = `
-    <div class="combat-player-heading"><div><p class="combat-eyebrow">ENCOUNTER</p><h2>Combat</h2></div><button id="pov-combat-skip" type="button">Skip animation</button></div>
+    <div class="combat-player-heading"><div><p class="combat-eyebrow">ENCOUNTER</p><h2>Combat</h2><p id="pov-combat-strike" class="combat-strike" hidden></p></div><button id="pov-combat-skip" type="button">Skip animation</button></div>
     <div class="combat-hud">
       <div><strong id="pov-combat-actor-name"></strong><p id="pov-combat-actor-hp"></p><progress id="pov-combat-actor-bar" aria-label="Acting unit HP"></progress></div>
       <span class="combat-hud-versus" aria-hidden="true">×</span>
@@ -123,7 +123,15 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     node("#pov-combat-actor-name").textContent = clip.actor.name;
     node("#pov-combat-target-name").textContent = clip.target.name;
     setHP("#pov-combat-actor-hp", clip.actor.hp, clip.actor.maxHp);
-    node("#pov-combat-sequence").textContent = `Action ${current + 1} of ${queue.length}`;
+    node("#pov-combat-sequence").textContent = combatQueueLabel(queue, current);
+    const strike = node("#pov-combat-strike");
+    strike.hidden = !clip.strikeRole;
+    strike.textContent = clip.strikeRole ? combatStrikeLabel(clip) : "";
+    if (clip.strikeRole) {
+      region.dataset.strikeRole = clip.strikeRole; region.dataset.exchangeId = clip.exchangeId;
+    } else {
+      delete region.dataset.strikeRole; delete region.dataset.exchangeId;
+    }
     region.dataset.clipId = clip.id; region.dataset.kind = clip.type;
     region.dataset.ranged = String(clip.ranged); region.dataset.defeated = String(clip.defeated);
   }
@@ -174,11 +182,12 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     amount.style.transform = reduced ? "none" : `translateY(${-Math.min(18, Math.max(0, progress - .45) * 40)}px)`;
     if (announcedStage !== frame.stage) {
       announcedStage = frame.stage;
-      status.textContent = frame.stage === "complete"
+      const prefix = clip.strikeRole ? `${combatStrikeLabel(clip)}: ` : "";
+      status.textContent = prefix + (frame.stage === "complete"
         ? clip.type === "heal" ? `${clip.actor.name} restored ${clip.amount} HP to ${clip.target.name}.` : `${clip.actor.name} dealt ${clip.amount} damage to ${clip.target.name}.${clip.defeated ? ` ${clip.target.name} is down.` : ""}`
         : hit ? clip.type === "heal" ? `Care restores ${clip.amount} HP.` : `${clip.amount} damage.${clip.defeated ? " Target defeated." : ""}`
         : frame.stage === "prepare" ? `${clip.actor.name} prepares ${clip.type === "heal" ? "care" : clip.ranged ? "a bow shot" : "a strike"}.`
-        : `${clip.actor.name} ${clip.type === "heal" ? "applies care" : clip.ranged ? "releases the arrow" : "strikes"}.`;
+        : `${clip.actor.name} ${clip.type === "heal" ? "applies care" : clip.ranged ? "releases the arrow" : "strikes"}.`);
     }
   }
 

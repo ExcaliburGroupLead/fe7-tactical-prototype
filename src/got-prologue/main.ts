@@ -2,14 +2,18 @@ import { PrologueModel } from "./model";
 import { createPrologueGame } from "./scene";
 import { PrologueAudio } from "./audio";
 import { PIXELFX_LICENSE_URL, PIXELFX_NOTICE_URL } from "./assets";
-import { loadTutorialSave, saveTutorialGame, type TutorialLoadResult, type TutorialSaveResult } from "./tutorialPersistence";
+import { loadTutorialSave, saveTutorialGame, RELEASE_TUTORIAL_SAVE_KEY, TUTORIAL_SAVE_KEY, type TutorialLoadResult, type TutorialSaveResult } from "./tutorialPersistence";
 import { applyTutorialAction, createTutorialState, lessonForPassage, rewindTutorialProgress, TUTORIAL_CONTENT_ID, type TutorialAction } from "./tutorial";
 import { createTutorialUI } from "./tutorialUI";
 import type { Stage } from "./story";
 import "./styles.css";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
-const integrated = new URLSearchParams(location.search).get("integrated") === "1" && window.parent !== window;
+const entry = new URLSearchParams(location.search);
+const integrated = entry.get("integrated") === "1" && window.parent !== window;
+const releaseCampaign = entry.get("campaign") === "release" || document.querySelector<HTMLMetaElement>('meta[name="got-campaign"]')?.content === "release";
+const tutorialSaveKey = releaseCampaign ? RELEASE_TUTORIAL_SAVE_KEY : TUTORIAL_SAVE_KEY;
+const tacticalEntry = releaseCampaign ? "./got-game.html?encounter=1" : "./got-pov.html?encounter=1";
 app.innerHTML = `
   <a class="skip-link" href="#story-controls">Skip to story controls</a>
   <div class="prologue-shell">
@@ -40,7 +44,7 @@ app.innerHTML = `
             <h2 id="ending-heading">The cold<br><em>is coming.</em></h2>
             <p>Waymar and Will do not return.<br>Gared flees south, carrying a terror he cannot name.</p>
             <div class="fates"><span>WAYMAR<small>Fallen</small></span><span>WILL<small>Lost</small></span><span>GARED<small>Escaped</small></span></div>
-            <div class="ending-actions"><button class="primary" id="replay" type="button">Play again <span aria-hidden="true">↻</span></button><button class="quiet" id="ending-journal" type="button">Read the journal</button>${integrated ? '<button type="button" class="quiet" id="continue-tactical">Continue to tactical encounter <span aria-hidden="true">→</span></button>' : '<a class="quiet" id="continue-tactical" href="./got-pov.html?encounter=1">Continue to tactical encounter <span aria-hidden="true">→</span></a>'}</div>
+            <div class="ending-actions"><button class="primary" id="replay" type="button">Play again <span aria-hidden="true">↻</span></button><button class="quiet" id="ending-journal" type="button">Read the journal</button>${integrated ? '<button type="button" class="quiet" id="continue-tactical">Continue to tactical encounter <span aria-hidden="true">→</span></button>' : `<a class="quiet" id="continue-tactical" href="${tacticalEntry}">Continue to tactical encounter <span aria-hidden="true">→</span></a>`}</div>
           </section>
           <div class="resource-error" id="resource-error" role="alert" hidden><p>The forest could not be opened.</p><span id="resource-message"></span><button type="button" class="primary" id="retry">Reload scene</button></div>
         </section>
@@ -113,12 +117,12 @@ const tutorialUI = createTutorialUI({
 
 function checkpointSignature(): string { return JSON.stringify([model.index, tutorial.progress]); }
 function readCheckpoint(): TutorialLoadResult {
-  try { return loadTutorialSave(window.localStorage); }
+  try { return loadTutorialSave(window.localStorage, tutorialSaveKey); }
   catch { return { status: "unavailable", message: "Browser storage is unavailable; the prologue checkpoint could not be read." }; }
 }
 
 function writeCheckpoint(replaceInvalid = false): TutorialSaveResult {
-  try { return saveTutorialGame(window.localStorage, model.index, tutorial.progress, { replaceInvalid }); }
+  try { return saveTutorialGame(window.localStorage, model.index, tutorial.progress, { replaceInvalid, key: tutorialSaveKey }); }
   catch { return { ok: false, message: "Browser storage is unavailable; this passage was not saved." }; }
 }
 

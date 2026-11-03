@@ -2,6 +2,13 @@
 
 Status: active design and playable-slice work. Updated 2026-11-02.
 
+The finite [v1 release contract](got-v1-release.md) is now active. The coordinator
+selected the deterministic exchange trial (option 2/B) as a reversible
+product-manager default under the owner's finished-product goal. It is an
+assumption, not a user-selected rule. Implement that bounded contract without
+waiting on routine tuning; retain the stable demo, saves and deferred systems.
+The earlier scope-choice record below remains historical context.
+
 The [proof-of-value slice](got-pov-implementation.md) now connects the actual
 White Walker prologue, now a [four-lesson interactive tutorial](got-prologue-tutorial.md),
 to a neutral tactical encounter with earned XP,

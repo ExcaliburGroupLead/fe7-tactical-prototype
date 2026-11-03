@@ -9,6 +9,8 @@ export default defineConfig({
   testDir: "tests/e2e",
   // Keep the historical "prototype.spec 2.ts" outside the current UI suite.
   testMatch: "**/*.spec.ts",
+  // The finite release has its own cross-browser projects/configuration.
+  testIgnore: "**/release-*.spec.ts",
   timeout: 30_000,
   workers: 1,
   use: {

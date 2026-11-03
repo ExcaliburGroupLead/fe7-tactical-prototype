@@ -2,6 +2,11 @@
 
 Last updated: 2026-11-02.
 
+## Active finite v1 release
+
+- The owner now asks for a finished usable product, beyond the demo checkpoint. The coordinator authorizes option 2 as a reversible product-manager default, **not a user-selected rule**: fixed neutral loadouts, deterministic range counters and AS-gap-four follow-ups; no random hit/crit/durability or new cast/art spending. This supersedes the earlier wait-for-choice gate for this bounded v1 work. [Finite contract, must-haves/deferred work and release gates](docs/got-v1-release.md).
+- Starting from `53c15b0`, work continues on `codex/got-v1-release`; preserve the accepted demo branch/ZIP and all old saves. New source entry `/got-game.html` uses separate release save namespaces and a clear home/continue/end flow; `/got-pov.html` retains the original demo. The November 3 18:00 Chicago playable target remains, with final release gates distinct. Physical Mac/devices remain unverified; Linux WebKit is not Safari. Implement the ready bounded packages, keep periodic tested branch pushes, and do not invent a full campaign or new permissions.
+
 ## Development notes and GitHub handoff workflow
 
 - The owner now authorizes ordinary feature-branch commits and pushes so other machines can continue. Cryptographic signing is not required; do not create credentials or describe unsigned commits as signed. No merge, deployment, visibility change or force-push is authorized. Repository privacy was independently confirmed through GitHub before this handoff.

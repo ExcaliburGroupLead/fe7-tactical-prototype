@@ -1,6 +1,6 @@
 import { getClassBenefits, getLevel } from "../gameplay-lab/progression";
 import { validateBattle } from "./battle";
-import { createBattleUnits, encounter, playerIds, povProgression, POV_CAMPAIGN_CONTENT, POV_CONTENT, POV_RULESET, POV_SAVE_KEY, rewardPolicy } from "./catalog";
+import { createBattleUnits, encounter, playerIds, povProgression, POV_CAMPAIGN_CONTENT, POV_CONTENT, POV_RELEASE_CONTENT, POV_RELEASE_SAVE_KEY, POV_RULESET, POV_SAVE_KEY, rewardPolicy } from "./catalog";
 import { validateRewardLedger } from "./rewards";
 import type { BattleState, BattleUnit, Party, PartyMember, PovState, RewardLedger } from "./types";
 
@@ -73,7 +73,7 @@ function validateLedger(value: unknown): asserts value is RewardLedger {
 
 function validateUnitFields(unit: unknown): asserts unit is BattleUnit {
   const value = record(unit, "Battle unit");
-  fields(value, ["id", "name", "team", "classId", "position", "hp", "maxHp", "power", "guard", "movement", "minRange", "maxRange", "healingPower", "healingCharges", "moved", "acted"]);
+  fields(value, ["id", "name", "team", "classId", "position", "hp", "maxHp", "power", "guard", "movement", "minRange", "maxRange", "healingPower", "healingCharges", "moved", "acted"], ["attackSpeed", "loadoutId"]);
   requireSave(shortText(value.id) && shortText(value.name) && shortText(value.classId), "Battle unit identity is invalid.");
   fields(record(value.position, "Unit position"), ["x", "y"]);
 }
@@ -94,7 +94,7 @@ export function validatePovState(value: unknown): asserts value is PovState {
   const state = record(value, "Save");
   fields(state, ["schemaVersion", "gameId", "rulesetId", "contentVersion", "growthMode", "screen", "party", "battle", "rewards", "checkpoint"]);
   requireSave(state.schemaVersion === 1 && state.gameId === "got-pov", "This save format is not supported.");
-  requireSave(state.rulesetId === POV_RULESET && (state.contentVersion === POV_CONTENT || state.contentVersion === POV_CAMPAIGN_CONTENT), "This save belongs to a different ruleset or content version.");
+  requireSave(state.rulesetId === POV_RULESET && (state.contentVersion === POV_CONTENT || state.contentVersion === POV_CAMPAIGN_CONTENT || state.contentVersion === POV_RELEASE_CONTENT), "This save belongs to a different ruleset or content version.");
   requireSave(state.growthMode === "fixed" || state.growthMode === "seeded-random", "Saved growth policy is unknown.");
   requireSave(typeof state.screen === "string" && ["briefing", "battle", "results"].includes(state.screen), "Saved screen is unknown.");
   validateParty(state.party);
@@ -108,14 +108,15 @@ export function validatePovState(value: unknown): asserts value is PovState {
   requireSave(!checkpointLedger.applied && checkpointLedger.outcome === undefined && checkpointLedger.processedEventIds.length === 0 && Object.keys(checkpointLedger.careByTarget).length === 0 && playerIds.every(id => checkpointLedger.pendingXp[id] === 0), "Encounter checkpoint must contain a fresh reward ledger.");
 
   const battle = record(state.battle, "Battle");
-  fields(battle, ["instanceId", "encounterId", "turn", "phase", "units", "objectiveSecured", "eventSequence", "log"], ["outcome"]);
+  fields(battle, ["instanceId", "encounterId", "turn", "phase", "units", "objectiveSecured", "eventSequence", "log"], ["outcome", "combatModel"]);
   requireSave(shortText(battle.instanceId) && Array.isArray(battle.units), "Battle identity or units are invalid.");
   requireSave(Array.isArray(battle.log) && battle.log.length <= 100 && battle.log.every(line => typeof line === "string" && line.length <= 1000), "Battle log is invalid or too large.");
   for (const unit of battle.units) validateUnitFields(unit);
   validateBattle(battle as unknown as BattleState);
-  requireSave(saved.contentVersion === POV_CAMPAIGN_CONTENT || saved.battle.encounterId === encounter.id, "Legacy content supports only the first encounter.");
+  requireSave((saved.contentVersion === POV_RELEASE_CONTENT) === (saved.battle.combatModel === "exchange"), "Combat model does not match the saved content contract.");
+  requireSave(saved.contentVersion !== POV_CONTENT || saved.battle.encounterId === encounter.id, "Legacy content supports only the first encounter.");
   if (saved.battle.encounterId !== encounter.id) requireSave(saved.battle.instanceId === `${saved.battle.encounterId}:1`, "Campaign battle identity does not match its encounter.");
-  const templates = createBattleUnits(saved.checkpoint.party, saved.growthMode, saved.battle.encounterId);
+  const templates = createBattleUnits(saved.checkpoint.party, saved.growthMode, saved.battle.encounterId, saved.battle.combatModel);
   requireSave(saved.battle.units.length === templates.length, "Battle roster does not match this encounter.");
   for (const expected of templates) {
     const unit = saved.battle.units.find(entry => entry.id === expected.id);
@@ -124,6 +125,7 @@ export function validatePovState(value: unknown): asserts value is PovState {
       requireSave(unit[key] === expected[key], "Battle statistics do not match the encounter checkpoint.");
     }
     requireSave(unit.healingCharges <= expected.healingCharges, "Saved healing supplies exceed the encounter allocation.");
+    requireSave(unit.attackSpeed === expected.attackSpeed && unit.loadoutId === expected.loadoutId, "Saved speed or fixed equipment does not match the encounter checkpoint.");
   }
   const prefix = `${saved.battle.instanceId}:`;
   for (const id of saved.rewards.processedEventIds) {
@@ -164,15 +166,25 @@ export function validatePovState(value: unknown): asserts value is PovState {
 
 function byteSize(payload: string): number { return new TextEncoder().encode(payload).byteLength; }
 
-export function loadSave(storage: SaveStorage): LoadResult {
+function validateSaveKey(key: string): void {
+  requireSave(key === POV_SAVE_KEY || key === POV_RELEASE_SAVE_KEY, "Unsupported game save key.");
+}
+
+function validateStorageContract(key: string, state: PovState): void {
+  validateSaveKey(key);
+  requireSave((key === POV_RELEASE_SAVE_KEY) === (state.contentVersion === POV_RELEASE_CONTENT), "Save content does not match this game's storage namespace.");
+}
+
+export function loadSave(storage: SaveStorage, key = POV_SAVE_KEY): LoadResult {
   let payload: string | null;
-  try { payload = storage.getItem(POV_SAVE_KEY); }
+  try { validateSaveKey(key); payload = storage.getItem(key); }
   catch { return { status: "unavailable", message: "Browser storage is unavailable; the saved game could not be read." }; }
   if (payload === null) return { status: "missing" };
   try {
     requireSave(byteSize(payload) <= MAX_SAVE_BYTES, "Saved game exceeds the supported size.");
     const state: unknown = JSON.parse(payload);
     validatePovState(state);
+    validateStorageContract(key, state);
     return { status: "valid", state };
   } catch (error) {
     const detail = error instanceof Error ? error.message.slice(0, 200) : "Unsupported saved data.";
@@ -181,25 +193,27 @@ export function loadSave(storage: SaveStorage): LoadResult {
   }
 }
 
-export function saveGame(storage: SaveStorage, state: PovState): SaveResult {
+export function saveGame(storage: SaveStorage, state: PovState, key = POV_SAVE_KEY): SaveResult {
   let payload: string;
   try {
     validatePovState(state);
+    validateStorageContract(key, state);
     payload = JSON.stringify(state);
     requireSave(byteSize(payload) <= MAX_SAVE_BYTES, "Saved game exceeds the supported size.");
   } catch { return { ok: false, message: "This game state could not be saved safely." }; }
-  try { storage.setItem(POV_SAVE_KEY, payload); }
+  try { storage.setItem(key, payload); }
   catch { return { ok: false, message: "Browser storage did not accept the saved game." }; }
   try {
-    if (storage.getItem(POV_SAVE_KEY) !== payload) return { ok: false, message: "The saved game could not be verified in browser storage." };
+    if (storage.getItem(key) !== payload) return { ok: false, message: "The saved game could not be verified in browser storage." };
   } catch { return { ok: false, message: "The save write could not be verified because browser storage is unavailable." }; }
   return { ok: true };
 }
 
-export function deleteSave(storage: SaveStorage): SaveResult {
+export function deleteSave(storage: SaveStorage, key = POV_SAVE_KEY): SaveResult {
   try {
-    storage.removeItem(POV_SAVE_KEY);
-    if (storage.getItem(POV_SAVE_KEY) !== null) return { ok: false, message: "The saved game could not be cleared." };
+    validateSaveKey(key);
+    storage.removeItem(key);
+    if (storage.getItem(key) !== null) return { ok: false, message: "The saved game could not be cleared." };
     return { ok: true };
   } catch { return { ok: false, message: "Browser storage did not allow clearing the saved game." }; }
 }

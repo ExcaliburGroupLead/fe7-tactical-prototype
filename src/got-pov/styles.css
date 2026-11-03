@@ -68,3 +68,33 @@ body[data-pov-screen="battle"] .pov-header > p { display: none; }
 body[data-pov-screen="battle"] .pov-header h1 { font-size: 25px; }
 body[data-pov-screen="battle"] .pov-toolbar { margin: 12px 0; }
 @media(max-width:760px) { main { padding: 16px 8px; } .pov-battle-layout { grid-template-columns: minmax(0,1fr); gap: 0; } .pov-card { padding: 18px 14px; } .pov-map-card { padding: 8px; } #pov-party { grid-template-columns: minmax(0,1fr); } .pov-toolbar button { flex: 1 1 145px; } .pov-party-member { padding: 10px; } }
+
+body[data-pov-release="true"] { background: radial-gradient(ellipse at 50% 0, #34434a 0, #172025 65%); }
+body[data-pov-release="true"] .pov-header { border-bottom: 1px solid #7b897d; padding-bottom: 18px; }
+body[data-pov-release="true"] .pov-toolbar[hidden], body[data-pov-release="true"] .pov-content-note[hidden], body[data-pov-release="true"] .pov-save-status[hidden] { display: none; }
+body[data-pov-release="true"][data-pov-screen="home"] .pov-header { text-align: center; padding: 36px 12px 24px; }
+body[data-pov-release="true"][data-pov-screen="home"] .pov-motion { display: flex; justify-content: center; margin: 18px auto 0; }
+body[data-pov-release="true"] #pov-home-screen { max-width: 720px; margin: 28px auto; padding: clamp(22px,5vw,48px); border-color: #9aab9e; box-shadow: 0 18px 60px #07141b66; }
+#pov-home-screen h2 { color: #edddb0; font-size: 28px; }
+#pov-home-screen > button { width: 100%; margin: 8px 0; }
+#pov-continue { background: #e4d19b; font-weight: 700; }
+#pov-exchange-order { padding-left: 22px; }
+#pov-exchange-order li { margin: 10px 0; }
+.pov-loadout { color: #e4d19b; font-size: 13px; }
+#pov-help-dialog { width: min(640px,calc(100% - 28px)); max-height: calc(100dvh - 36px); overflow: auto; }
+#pov-help-dialog button { width: 100%; }
+body[data-pov-release="true"] #pov-forecast-damage::before { content: "Opening damage: "; }
+body[data-pov-release="true"] #pov-forecast-after::before { content: "Target HP after exchange: "; }
+body[data-pov-release="true"][data-pov-screen="battle"] .pov-header { padding-bottom: 8px; }
+body[data-pov-release="true"] #pov-help { min-height: 44px; }
+.pov-figure-token { width: 76%; height: 92%; border: 0; border-radius: 0; background: none !important; }
+.pov-figure-token svg { width: 100%; height: 100%; overflow: visible; }
+@media(max-width:760px) {
+  body[data-pov-release="true"] #pov-party { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  body[data-pov-release="true"] .pov-party-member { padding: 8px 4px; border-left-width: 1px; }
+  body[data-pov-release="true"] .pov-party-member h3 { font-size: 13px; }
+  body[data-pov-release="true"] .pov-party-member p { font-size: 11px; line-height: 1.4; }
+  body[data-pov-release="true"] .pov-metrics { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  body[data-pov-release="true"] .pov-metrics dd { font-size: 14px; }
+  body[data-pov-release="true"] .pov-party-member button { width: 100%; padding: 6px; font-size: 13px; }
+}

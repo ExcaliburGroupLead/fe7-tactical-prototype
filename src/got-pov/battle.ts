@@ -1,5 +1,5 @@
-import { encounter as firstEncounter, getEncounter, povProgression } from "./catalog";
-import type { BattleAction, BattleEvent, BattleEventKind, BattleState, BattleTransition, BattleUnit, Point } from "./types";
+import { encounter as firstEncounter, getEncounter, getLoadout, povProgression } from "./catalog";
+import type { BattleAction, BattleEvent, BattleEventKind, BattleState, BattleTransition, BattleUnit, CombatModel, Point, StrikeRole } from "./types";
 
 const MAX_EVENT_SEQUENCE = 10_000;
 const distance = (a: Point, b: Point) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
@@ -39,6 +39,7 @@ function occupant(state: BattleState, point: Point, exceptId?: string): BattleUn
 export function validateBattle(state: BattleState): void {
   requireRule(state && typeof state === "object", "A battle state is required");
   requireRule(text(state.instanceId), "A battle instance ID is required");
+  requireRule(state.combatModel === undefined || state.combatModel === "exchange", "Unknown combat model");
   const encounter = getEncounter(state.encounterId);
   requireRule(integer(state.turn, 1, encounter.maxTurns), "Battle turn is outside the encounter limit");
   requireRule(state.phase === "player" || state.phase === "enemy", "Unknown battle phase");
@@ -63,6 +64,11 @@ export function validateBattle(state: BattleState): void {
     requireRule(integer(unit.minRange, 1, encounter.width + encounter.height) && integer(unit.maxRange, unit.minRange, encounter.width + encounter.height), "Invalid weapon range");
     requireRule(integer(unit.healingCharges, 0, 20), "Invalid healing supplies");
     requireRule(typeof unit.moved === "boolean" && typeof unit.acted === "boolean", "Invalid activation flags");
+    if (state.combatModel === "exchange") {
+      requireRule(integer(unit.attackSpeed, 0, 200) && text(unit.loadoutId), "Exchange combat requires attack speed and a fixed loadout");
+      const loadout = getLoadout(unit.loadoutId!);
+      requireRule(unit.minRange === loadout.minRange && unit.maxRange === loadout.maxRange, "Weapon range does not match the fixed loadout");
+    } else requireRule(unit.attackSpeed === undefined && unit.loadoutId === undefined, "Legacy combat cannot contain release loadouts or speed");
     if (alive(unit)) {
       const position = key(unit.position);
       requireRule(!occupied.has(position), "Living units cannot share a tile");
@@ -80,12 +86,14 @@ export function validateBattle(state: BattleState): void {
   }
 }
 
-export function createBattle(instanceId: string, units: BattleUnit[], encounterId = firstEncounter.id): BattleState {
+export function createBattle(instanceId: string, units: BattleUnit[], encounterId = firstEncounter.id, combatModel?: CombatModel): BattleState {
+  requireRule(combatModel === undefined || combatModel === "exchange", "Unknown combat model");
   const encounter = getEncounter(encounterId);
   const state: BattleState = {
     instanceId, encounterId: encounter.id, turn: 1, phase: "player", units: structuredClone(units),
     objectiveSecured: false, eventSequence: 0,
-    log: ["Secure the signal after defeating the training opposition."]
+    log: ["Secure the signal after defeating the training opposition."],
+    ...(combatModel === "exchange" ? { combatModel } : {})
   };
   validateBattle(state);
   return state;
@@ -146,7 +154,65 @@ export function attackForecast(state: BattleState, unitId: string, targetId: str
   return forecast(state, unitId, targetId);
 }
 
-function emit(state: BattleState, events: BattleEvent[], kind: BattleEventKind, message: string, detail: Pick<BattleEvent, "actorId" | "targetId" | "amount"> = {}) {
+export interface ExchangeStrike {
+  actorId: string;
+  targetId: string;
+  role: StrikeRole;
+  damage: number;
+  targetHpAfter: number;
+}
+export interface ExchangeForecast {
+  strikes: ExchangeStrike[];
+  attackerHpAfter: number;
+  targetHpAfter: number;
+  attackerStrikes: number;
+  defenderStrikes: number;
+  counterAvailable: boolean;
+  attackerSpeed: number;
+  defenderSpeed: number;
+}
+
+/**
+ * Reversible release assumption: deterministic minimum-one damage, one eligible
+ * counter, then one follow-up at AS gap four. AS is explicit neutral data,
+ * without constitution, equipment weight, rolls or durability. Forecasts never
+ * consume actions, HP, event IDs or supplies.
+ */
+export function exchangeForecast(state: BattleState, unitId: string, targetId: string): ExchangeForecast {
+  validateBattle(state);
+  const opening = forecast(state, unitId, targetId);
+  const unit = state.units.find(candidate => candidate.id === unitId)!;
+  const target = state.units.find(candidate => candidate.id === targetId)!;
+  const attackerSpeed = unit.attackSpeed ?? 0;
+  const defenderSpeed = target.attackSpeed ?? 0;
+  let attackerHpAfter = unit.hp, targetHpAfter = target.hp;
+  const strikes: ExchangeStrike[] = [];
+  const strike = (actor: BattleUnit, victim: BattleUnit, role: StrikeRole) => {
+    if (attackerHpAfter <= 0 || targetHpAfter <= 0) return;
+    const targetHp = victim.id === unitId ? attackerHpAfter : targetHpAfter;
+    const damage = Math.min(targetHp, Math.max(1, actor.power - victim.guard));
+    const remaining = targetHp - damage;
+    if (victim.id === unitId) attackerHpAfter = remaining;
+    else targetHpAfter = remaining;
+    strikes.push({ actorId: actor.id, targetId: victim.id, role, damage, targetHpAfter: remaining });
+  };
+  // The ordinary forecast validates the opening action's complete eligibility.
+  strike(unit, target, "initial");
+  const range = distance(unit.position, target.position);
+  const counterAvailable = state.combatModel === "exchange" && targetHpAfter > 0 && range >= target.minRange && range <= target.maxRange;
+  if (counterAvailable) strike(target, unit, "counter");
+  if (state.combatModel === "exchange") {
+    if (attackerSpeed - defenderSpeed >= 4) strike(unit, target, "followup");
+    else if (counterAvailable && defenderSpeed - attackerSpeed >= 4) strike(target, unit, "followup");
+  }
+  requireRule(strikes[0]?.damage === opening.damage, "Opening forecast does not agree with the exchange");
+  return { strikes, attackerHpAfter, targetHpAfter,
+    attackerStrikes: strikes.filter(entry => entry.actorId === unitId).length,
+    defenderStrikes: strikes.filter(entry => entry.actorId === targetId).length,
+    counterAvailable, attackerSpeed, defenderSpeed };
+}
+
+function emit(state: BattleState, events: BattleEvent[], kind: BattleEventKind, message: string, detail: Pick<BattleEvent, "actorId" | "targetId" | "amount" | "exchangeId" | "strikeRole"> = {}) {
   requireRule(state.eventSequence < MAX_EVENT_SEQUENCE, "Encounter event limit reached");
   const event: BattleEvent = { id: `${state.instanceId}:${++state.eventSequence}`, kind, text: message, ...detail };
   events.push(event);
@@ -189,11 +255,27 @@ function move(state: BattleState, unit: BattleUnit, point: Point, events: Battle
 }
 
 function attack(state: BattleState, unit: BattleUnit, targetId: string, events: BattleEvent[]) {
-  const result = forecast(state, unit.id, targetId);
-  const target = state.units.find(candidate => candidate.id === targetId)!;
-  target.hp = result.targetHpAfter;
-  emit(state, events, "attack", `${unit.name} dealt ${result.damage} damage to ${target.name}.`, { actorId: unit.id, targetId, amount: result.damage });
-  if (!alive(target)) emit(state, events, "kill", `${target.name} is down.`, { actorId: unit.id, targetId });
+  if (state.combatModel === "exchange") {
+    const result = exchangeForecast(state, unit.id, targetId);
+    const exchangeId = `${state.instanceId}:${state.eventSequence + 1}`;
+    for (const strike of result.strikes) {
+      const actor = state.units.find(candidate => candidate.id === strike.actorId)!;
+      const target = state.units.find(candidate => candidate.id === strike.targetId)!;
+      target.hp = strike.targetHpAfter;
+      const label = strike.role === "counter" ? " countered for" : strike.role === "followup" ? " followed up for" : " dealt";
+      const detail = { actorId: actor.id, targetId: target.id, exchangeId, strikeRole: strike.role };
+      emit(state, events, "attack", `${actor.name}${label} ${strike.damage} damage to ${target.name}.`, { ...detail, amount: strike.damage });
+      if (!alive(target)) emit(state, events, "kill", `${target.name} is down.`, detail);
+    }
+  } else {
+    const result = forecast(state, unit.id, targetId);
+    const target = state.units.find(candidate => candidate.id === targetId)!;
+    target.hp = result.targetHpAfter;
+    emit(state, events, "attack", `${unit.name} dealt ${result.damage} damage to ${target.name}.`, { actorId: unit.id, targetId, amount: result.damage });
+    if (!alive(target)) emit(state, events, "kill", `${target.name} is down.`, { actorId: unit.id, targetId });
+  }
+  // A reaction does not spend the defender's activation, including when a
+  // counter/follow-up kills the initiating unit.
   finishActor(state, unit, events);
 }
 
@@ -280,6 +362,7 @@ export function resolveEnemyPhase(state: BattleState): BattleTransition {
   const encounter = getEncounter(state.encounterId);
   const events: BattleEvent[] = [];
   for (const unit of [...draft.units].filter(candidate => candidate.team === "enemy" && alive(candidate) && !candidate.acted).sort((a, b) => a.id.localeCompare(b.id))) {
+    if (!alive(unit) || unit.acted) continue;
     enemyTurn(draft, unit, events);
     if (draft.outcome) break;
   }

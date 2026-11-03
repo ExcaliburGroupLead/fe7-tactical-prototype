@@ -35,6 +35,30 @@ describe("private demo delivery launcher", () => {
       { version: 1, files: ["got-pov.html"] }]) expect(() => validateDemoManifest(value)).toThrow();
   });
 
+  it("selects the release entry explicitly while keeping legacy manifests unchanged", async () => {
+    const legacy = valid();
+    expect(validateDemoManifest(legacy)).not.toHaveProperty("entry");
+    const release = { version: 1, entry: "got-game.html", files: { "got-game.html": sha("<h1>Release</h1>") } };
+    expect(validateDemoManifest(release).entry).toBe("got-game.html");
+    expect(normalizeRequestPath("/", "got-game.html")).toBe("got-game.html");
+    expect(normalizeRequestPath("/?continue=1", "got-game.html")).toBe("got-game.html");
+    expect(normalizeRequestPath("/got-pov.html", "got-game.html")).toBe("got-pov.html");
+    const directory = await fixture();
+    await writeFile(join(directory, "got-game.html"), "<h1>Release</h1>");
+    expect([...(await verifyDemoFiles(directory, release)).keys()]).toEqual(["got-game.html"]);
+    const server = await createDemoServer(directory, release);
+    expect(server.listening).toBe(false); server.close();
+  });
+
+  it("rejects missing, private or arbitrary release entry targets", () => {
+    for (const entry of [undefined, null, "the-others-return.html", "assets/app.js", "reference-roms/fe7-us.gba", "https://example.com/", "../got-game.html"]) {
+      expect(() => validateDemoManifest({ ...valid(), entry }), String(entry)).toThrow();
+      expect(normalizeRequestPath("/", entry), String(entry)).toBe(entry === undefined ? "got-pov.html" : null);
+    }
+    expect(() => validateDemoManifest({ ...valid(), entry: "got-game.html" })).toThrow(/missing/i);
+    expect(() => validateDemoManifest({ version: 1, files: { "got-game.html": sha("release") } })).toThrow(/missing/i);
+  });
+
   it("refuses private, source, executable and unsafe paths even in a manifest", () => {
     for (const path of ["reference-roms/fe7-us.gba", ".env", ".git/config", "src/main.js", "tools/reference.js",
       "node_modules/a.js", "verification/report.json", "play-demo.mjs", "demo-files.json", "Start-Demo.command",
@@ -98,6 +122,7 @@ describe("private demo delivery launcher", () => {
   it("constructs platform browser calls as arguments and rejects nonlocal URLs", () => {
     expect(browserCommand("http://127.0.0.1:5173/got-pov.html", "darwin")).toEqual({ command: "open", args: ["http://127.0.0.1:5173/got-pov.html"] });
     expect(browserCommand("http://127.0.0.1:5183/got-pov.html", "linux").args).toEqual(["http://127.0.0.1:5183/got-pov.html"]);
+    expect(browserCommand("http://127.0.0.1:5174/got-game.html", "darwin")).toEqual({ command: "open", args: ["http://127.0.0.1:5174/got-game.html"] });
     for (const url of ["https://example.com/", "file:///etc/passwd", "http://0.0.0.0:5173/got-pov.html", "http://127.0.0.1:5173/got-pov.html?x=command"])
       expect(() => browserCommand(url, "darwin")).toThrow();
   });

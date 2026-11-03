@@ -1,5 +1,13 @@
 # FE7 Tactical Prototype
 
+The finite v1 release candidate is now at `/got-game.html` on branch
+`codex/got-v1-release`. It adds home/continue/ending flows and deterministic
+counter/follow-up combat with fixed loadouts. [Release contract and gates](docs/got-v1-release.md).
+Broad release acceptance is pending; the verified earlier demo below remains
+available unchanged as the fallback. Build with `npm run build:release`, test
+with `npm run test:release`, and package with `npm run package:release -- --out`
+followed by a new output-folder path; see [packaging prerequisites](docs/release/PACKAGING.md).
+
 The separate GoT-inspired slice at `/got-pov.html` now opens with an interactive
 White Walker tutorial, **The Others Return**. Four lessons teach selection,
 movement previews/Back/Wait, attack forecasting and commitment, ending the

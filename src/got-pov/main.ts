@@ -1,24 +1,31 @@
 import "./styles.css";
 import { availableAdvancements, getLevel } from "../gameplay-lab/progression";
-import { createBattleUnits, encounters, encounterIndex, getEncounter, nextEncounterDefinition, playerIds, povProgression } from "./catalog";
-import { applyBattleAction, attackForecast, reachableTiles } from "./battle";
+import { createBattleUnits, encounters, encounterIndex, getEncounter, getLoadout, nextEncounterDefinition, playerIds, povProgression, POV_RELEASE_SAVE_KEY, POV_SAVE_KEY } from "./catalog";
+import { applyBattleAction, attackForecast, exchangeForecast, reachableTiles } from "./battle";
 import { advanceEncounter, commitActivationWithEvents, createPovState, endPlayerPhaseWithEvents, promoteMember, retryEncounter, runEnemyTurnWithEvents, startEncounter, type ActivationCommand, type CampaignTransition } from "./campaign";
 import { attackRangeTiles, enemyThreatTiles } from "./tacticalInspection";
 import { buildCombatClips } from "./combatPresentation";
-import { createCombatPlayer } from "./combatPlayer";
+import { createCombatPlayer, figureMarkup } from "./combatPlayer";
 import { loadSave, saveGame, type SaveStorage } from "./persistence";
-import { saveTutorialGame } from "../got-prologue/tutorialPersistence";
+import { RELEASE_TUTORIAL_SAVE_KEY, loadTutorialSave, saveTutorialGame } from "../got-prologue/tutorialPersistence";
+import { TIMELINE } from "../got-prologue/model";
 import { initialTutorialProgress } from "../got-prologue/tutorial";
 import { readPrologueMessage } from "./prologueBridge";
 import type { BattleState, PlayerId, Point, PovState } from "./types";
 
 type Mode = "idle" | "move" | "command" | "attack-target" | "attack-confirm" | "heal-target" | "heal-confirm" | "interact-confirm";
+const isRelease = document.querySelector("#got-pov")?.getAttribute("data-release") === "true";
+const saveKey = isRelease ? POV_RELEASE_SAVE_KEY : POV_SAVE_KEY;
 const storage: SaveStorage = {
   getItem: key => window.localStorage.getItem(key),
   setItem: (key, value) => window.localStorage.setItem(key, value),
   removeItem: key => window.localStorage.removeItem(key)
 };
-let state = createPovState();
+let state = createPovState("fixed", isRelease ? "exchange" : undefined);
+let home = isRelease;
+let resumeAvailable = false;
+let keyboardInput = false;
+let lastTile: Point = { x: 1, y: 4 };
 let mode: Mode = "idle";
 let selectedId: PlayerId | undefined;
 let plannedTo: Point | undefined;
@@ -38,6 +45,7 @@ try { const saved = localStorage.getItem("got-pov:reduced-motion:v1"); if (saved
 // view as the visible toolbar control. It does not grant story/game rewards.
 const entryUrl = new URL(location.href);
 const encounterEntry = entryUrl.searchParams.get("encounter") === "1";
+if (isRelease && encounterEntry) { home = false; resumeAvailable = true; }
 if (encounterEntry) {
   entryUrl.searchParams.delete("encounter");
   history.replaceState(null, "", entryUrl);
@@ -45,28 +53,46 @@ if (encounterEntry) {
 let opening = !encounterEntry;
 let prologueFrame: HTMLIFrameElement | undefined;
 
-const loaded = loadSave(storage);
-if (loaded.status === "valid") { state = loaded.state; opening = state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry; saveStatus = "Loaded local save."; }
+const loaded = loadSave(storage, saveKey);
+if (loaded.status === "valid") { state = loaded.state; resumeAvailable = true; opening = state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry; saveStatus = "Loaded local save."; }
 else if (loaded.status === "invalid") { recovery = true; autosaveBlocked = true; saveError = `${loaded.message} The saved data has been preserved.`; }
 else if (loaded.status === "unavailable") { saveError = loaded.message; saveStatus = "Storage unavailable; progress is only in this session."; }
+if (isRelease) {
+  const tutorialSave = loadTutorialSave(storage, RELEASE_TUTORIAL_SAVE_KEY);
+  if (tutorialSave.status === "valid") {
+    resumeAvailable = true;
+    if (state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry) opening = tutorialSave.checkpoint.passageIndex !== TIMELINE.length;
+  } else if (tutorialSave.status === "invalid") resumeAvailable = true;
+}
 
 const root = document.querySelector<HTMLElement>("#got-pov")!;
+document.body.dataset.povRelease = String(isRelease);
 root.innerHTML = `
-  <header class="pov-header"><p class="pov-eyebrow">SEPARATE GAME · DEVELOPMENT SLICE</p><h1>GoT proof-of-value</h1><p>The Others Return · tactical gameplay slice</p>
-    <div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">New campaign</button><button id="pov-prologue">View prologue</button></div>
+  <header class="pov-header"><p class="pov-eyebrow">${isRelease ? "A TACTICAL CAMPAIGN" : "SEPARATE GAME · DEVELOPMENT SLICE"}</p><h1>${isRelease ? "The Others Return" : "GoT proof-of-value"}</h1><p>${isRelease ? "Company Trials · three encounters, one company" : "The Others Return · tactical gameplay slice"}</p>
+    <div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">${isRelease ? "New game" : "New campaign"}</button><button id="pov-prologue">View prologue</button>${isRelease ? '<button id="pov-home">Main menu</button>' : ""}</div>
+    ${isRelease ? '<button id="pov-help">How to play</button>' : ""}
     <label class="pov-motion"><input id="pov-reduced-motion" type="checkbox"> Reduced motion</label>
   </header>
-  <aside class="pov-content-note"><strong>Prologue: The Others Return</strong><p>Learn movement, previews, attacks, turns and escape in the White Walker prologue. Then lead a company through three connected tactical encounters. Squads and tuning are prototypes; story-cast assignments remain in development.</p></aside>
+  <aside class="pov-content-note"><strong>Prologue: The Others Return</strong><p>${isRelease ? "Learn the fundamentals beyond the Wall, then lead your company through three tactical trials." : "Learn movement, previews, attacks, turns and escape in the White Walker prologue. Then lead a company through three connected tactical encounters. Squads and tuning are prototypes; story-cast assignments remain in development."}</p></aside>
   <nav id="pov-campaign-progress" aria-label="Tactical campaign progress"></nav>
   <div class="pov-save-status"><p id="pov-status" role="status"></p><p id="pov-save-error" role="alert"></p></div>
   <p id="pov-error" role="alert"></p><p id="pov-animation-error" role="alert"></p><div id="pov-combat-host"></div><div id="pov-view"></div>
   <dialog id="pov-dialog"><h2 id="pov-dialog-title"></h2><p id="pov-dialog-description"></p><div class="pov-actions"><button id="pov-dialog-cancel">Cancel</button><button id="pov-dialog-confirm">Confirm</button></div></dialog>`;
+if (isRelease) root.insertAdjacentHTML("beforeend", `<dialog id="pov-help-dialog" aria-labelledby="pov-help-title"><h2 id="pov-help-title">How to play</h2><p>Select a blue unit, preview a destination, then choose a command. Back cancels a preview; a confirmed action or Wait spends the move and action.</p><p>Attacks always hit. Damage is Power minus Guard, at least one. A living defender counters if its weapon reaches the attacker. A unit with at least four more attack speed strikes again. Read the ordered forecast before confirming; a lethal hit stops later strikes.</p><p>Bows reach two to three tiles and cannot counter an adjacent attacker. Care restores an adjacent ally using a finite supply. Forest costs two movement; walls block movement.</p><p>Defeat the opposition and secure each beacon. Your XP and promotions carry between encounters. The whole company and care supplies recover at the next camp. Retry restores only this encounter's checkpoint.</p><p>Keyboard: Tab to controls, arrow keys across the map, Enter or Space to select, Escape to go Back or skip combat. On touch screens, tap units, destinations and commands. Reduced motion preserves every result.</p><p>Saves stay in this browser and local server address. Keep the same profile and port to Continue later.</p><button id="pov-help-close">Return to game</button></dialog>`);
 const view = root.querySelector<HTMLElement>("#pov-view")!;
 const dialog = root.querySelector<HTMLDialogElement>("#pov-dialog")!;
+const helpDialog = root.querySelector<HTMLDialogElement>("#pov-help-dialog");
+root.querySelector("#pov-help")?.addEventListener("click", () => helpDialog?.showModal());
+root.querySelector("#pov-help-close")?.addEventListener("click", () => helpDialog?.close());
 const motionControl = root.querySelector<HTMLInputElement>("#pov-reduced-motion")!;
 motionControl.checked = reducedMotion;
 const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-combat-host")!, {
-  onComplete: () => render()
+  onComplete: () => {
+    render();
+    if (isRelease && !home && !opening) requestAnimationFrame(() => {
+      (state.screen === "results" ? view : root.querySelector(".pov-battle-status"))?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
 });
 motionControl.addEventListener("change", () => {
   reducedMotion = motionControl.checked;
@@ -94,15 +120,15 @@ function clearAI() { if (aiTimer) clearTimeout(aiTimer); aiTimer = undefined; }
 
 function persist() {
   if (autosaveBlocked) { saveStatus = "Playing without saving; the invalid saved data is preserved."; return; }
-  const result = saveGame(storage, state);
+  const result = saveGame(storage, state, saveKey);
   if (result.ok) { saveStatus = "Saved locally."; saveError = ""; }
   else { saveStatus = "Progress is only in this session; save failed."; saveError = result.message; }
 }
 function cancelPlayback() { combatPlayer.cancel(); view.inert = false; view.classList.remove("pov-playback-locked"); }
-function commit(next: PovState) { clearAI(); cancelPlayback(); state = next; clearControl(); persist(); }
+function commit(next: PovState) { clearAI(); cancelPlayback(); state = next; resumeAvailable = true; clearControl(); persist(); }
 function commitTransition(transition: CampaignTransition) {
   const before = state.battle;
-  clearAI(); state = transition.state; clearControl(); persist();
+  clearAI(); state = transition.state; resumeAvailable = true; clearControl(); persist();
   root.querySelector("#pov-animation-error")!.textContent = "";
   try {
     const clips = buildCombatClips(before, state.battle, transition.events);
@@ -120,12 +146,26 @@ function commitTransition(transition: CampaignTransition) {
 function safely(action: () => void) {
   const previousMode = mode;
   const previousInspection = inspectedId;
+  const previousScreen = state.screen, previousHome = home, previousOpening = opening;
   try { action(); errorText = ""; }
   catch (error) { errorText = error instanceof Error ? error.message : String(error); }
   render();
+  if (isRelease && !combatPlayer.isPlaying() && (previousScreen !== state.screen || previousHome !== home || previousOpening !== opening)) {
+    requestAnimationFrame(() => { if (!dialog.open && !helpDialog?.open) view.scrollIntoView({ block: "start", behavior: "instant" }); });
+  }
+  if (isRelease && keyboardInput && !home && !opening && state.screen === "battle") {
+    requestAnimationFrame(() => {
+      if (home || opening || dialog.open || helpDialog?.open) return;
+      if (combatPlayer.isPlaying()) (root.querySelector("#pov-combat-skip") as HTMLElement | null)?.focus();
+      else {
+        const selector = mode === "move" || (mode === "idle" && !inspectedId) ? `.pov-tile[data-x="${lastTile.x}"][data-y="${lastTile.y}"]` : "#pov-panel button:not(:disabled)";
+        (root.querySelector(selector) as HTMLElement | null)?.focus({ preventScroll: true });
+      }
+    });
+  }
   // Keep the active map/menu reachable after a phone tap, especially when a
   // company button below the board selects a unit. This changes only the view.
-  if (matchMedia("(max-width: 760px)").matches && !opening && state.screen === "battle" && !combatPlayer.isPlaying() && (previousMode !== mode || previousInspection !== inspectedId)) {
+  if (matchMedia("(max-width: 760px)").matches && !home && !opening && state.screen === "battle" && !combatPlayer.isPlaying() && (previousMode !== mode || previousInspection !== inspectedId)) {
     requestAnimationFrame(() => {
       if (opening || state.screen !== "battle" || combatPlayer.isPlaying()) return;
       const active = mode === "move" || (mode === "idle" && !inspectedId) ? "#pov-board" : "#pov-panel";
@@ -146,20 +186,22 @@ root.querySelector("#pov-save")!.addEventListener("click", () => safely(() => {
 }));
 root.querySelector("#pov-load")!.addEventListener("click", () => safely(() => {
   clearAI(); cancelPlayback();
-  const result = loadSave(storage);
-  if (result.status === "valid") { clearAI(); clearControl(); state = result.state; opening = false; recovery = false; autosaveBlocked = false; saveError = ""; saveStatus = "Loaded local save."; }
+  const result = loadSave(storage, saveKey);
+  if (result.status === "valid") { clearAI(); clearControl(); state = result.state; resumeAvailable = true; home = false; opening = false; recovery = false; autosaveBlocked = false; saveError = ""; saveStatus = "Loaded local save."; }
   else if (result.status === "missing") { saveStatus = "No saved game found; the current run is unchanged."; }
   else { clearAI(); saveError = result.message; saveStatus = "The current run has not been replaced."; if (result.status === "invalid") { recovery = true; autosaveBlocked = true; } }
 }));
 function newCampaign() {
-  const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true });
-  if (!reset.ok) throw new Error(reset.message);
-  clearAI(); cancelPlayback(); clearControl(); state = createPovState(); opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
+  const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true, ...(isRelease ? { key: RELEASE_TUTORIAL_SAVE_KEY } : {}) });
+  if (!reset.ok && (!isRelease || resumeAvailable)) throw new Error(reset.message);
+  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "exchange" : undefined); resumeAvailable = true; home = false; opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
 }
 root.querySelector("#pov-new")!.addEventListener("click", () => confirm("Start a new campaign?", "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign));
 root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
+function returnHome() { clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollIntoView({ block: "start", behavior: "instant" })); }
+root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
 window.addEventListener("message", event => {
-  if (!opening || recovery || !prologueFrame?.isConnected) return;
+  if (home || !opening || recovery || !prologueFrame?.isConnected) return;
   const message = readPrologueMessage(event, prologueFrame.contentWindow, location.origin);
   if (message?.type === "height") { prologueFrame.style.height = `${message.height}px`; return; }
   if (message?.type === "complete") safely(() => { opening = false; clearControl(); saveStatus = "Prologue complete. The tactical encounter is ready; existing training progress is preserved."; });
@@ -190,13 +232,16 @@ function back() {
   else clearControl();
 }
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || dialog.open) return;
+  if (isRelease) keyboardInput = true;
+  if (event.key !== "Escape" || dialog.open || helpDialog?.open || home) return;
   event.preventDefault();
   if (combatPlayer.isPlaying()) combatPlayer.skip();
   else safely(back);
 });
+document.addEventListener("pointerdown", () => { keyboardInput = false; });
 
 function clickTile(to: Point) {
+  lastTile = { ...to };
   if (combatPlayer.isPlaying() || state.screen !== "battle" || state.battle.phase !== "player" || state.battle.outcome) return;
   const battle = previewBattle();
   const occupant = battle.units.find(unit => unit.hp > 0 && same(unit.position, to));
@@ -215,7 +260,7 @@ function clickTile(to: Point) {
 
 function renderParty(parent: HTMLElement) {
   const list = card(parent, "Company"); list.id = "pov-party";
-  const projected = state.screen === "results" && state.battle.outcome === "victory" ? createBattleUnits(state.party, state.growthMode, state.battle.encounterId) : [];
+  const projected = state.screen === "results" && state.battle.outcome === "victory" ? createBattleUnits(state.party, state.growthMode, state.battle.encounterId, state.battle.combatModel) : [];
   for (const id of playerIds) {
     const member = state.party[id];
     const unit = state.battle.units.find(entry => entry.id === id)!;
@@ -223,18 +268,22 @@ function renderParty(parent: HTMLElement) {
     heading(row, member.name, "h3");
     const className = povProgression.classDefinitions.find(entry => entry.id === member.progression.classId)!.name;
     paragraph(row, className);
+    if (isRelease && unit.loadoutId) paragraph(row, `${getLoadout(unit.loadoutId).name} · AS ${unit.attackSpeed}`, "pov-loadout");
     const stats = document.createElement("dl"); stats.className = "pov-metrics";
     for (const [label, key, value] of [
       ["HP", "hp", `${unit.hp}/${unit.maxHp}`], ["Level", "level", String(getLevel(member.progression, povProgression))],
-      ["Career XP", "xp", String(member.progression.xp)], [state.rewards.applied ? "Mission XP" : "Pending XP", "pending", String(state.rewards.pendingXp[id])]
+      [isRelease ? "XP" : "Career XP", "xp", String(member.progression.xp)], [state.rewards.applied ? "Mission XP" : "Pending XP", "pending", String(state.rewards.pendingXp[id])]
     ]) {
       const item = document.createElement("div"); const term = document.createElement("dt"); term.textContent = label;
       const amount = document.createElement("dd"); amount.textContent = value; amount.dataset.stat = key; item.append(term, amount); stats.append(item);
     }
     row.append(stats);
     const next = projected.find(entry => entry.id === id);
-    if (next) paragraph(row, `Derived progression stats: max HP ${next.maxHp}, power ${next.power}, guard ${next.guard}${next.healingPower ? `, care ${next.healingPower} HP per supply` : ""}. Completed battle HP above is unchanged.`, "pov-muted");
-    if (state.screen === "battle") button(row, `Select ${member.name}`, () => clickTile(unit.position), unit.hp <= 0 || unit.acted || state.battle.phase !== "player" || mode !== "idle");
+    if (next) paragraph(row, `${isRelease ? "Next encounter" : "Derived progression stats"}: max HP ${next.maxHp}, power ${next.power}, guard ${next.guard}${next.healingPower ? `, care ${next.healingPower} HP per supply` : ""}.${isRelease ? "" : " Completed battle HP above is unchanged."}`, "pov-muted");
+    if (state.screen === "battle") {
+      const select = button(row, isRelease ? "Select" : `Select ${member.name}`, () => clickTile(unit.position), unit.hp <= 0 || unit.acted || state.battle.phase !== "player" || mode !== "idle");
+      if (isRelease) select.setAttribute("aria-label", `Select ${member.name}`);
+    }
     list.append(row);
   }
 }
@@ -265,12 +314,20 @@ function renderBoard(parent: HTMLElement, battle: BattleState) {
     if (unit) {
       const token = document.createElement("span"); token.className = `pov-token team-${unit.team}${unit.acted ? " spent" : ""}`;
       token.textContent = unit.id === "medic" ? "+" : unit.id === "bow" || unit.classId === "archer" ? "A" : unit.id === "foe-leader" ? "C" : "S";
+      if (isRelease) { token.innerHTML = figureMarkup(unit); token.classList.add("pov-figure-token"); }
       tile.append(token); const hp = document.createElement("small"); hp.className = "pov-tile-hp"; hp.textContent = String(unit.hp); tile.append(hp);
     } else if (same(to, encounter.objective)) { const marker = document.createElement("span"); marker.textContent = state.battle.objectiveSecured ? "✓" : "◆"; tile.append(marker); }
     tile.addEventListener("click", () => safely(() => clickTile(to))); board.append(tile);
+    if (isRelease) tile.addEventListener("keydown", event => {
+      const directions: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
+      const step = directions[event.key]; if (!step) return;
+      event.preventDefault();
+      const next = { x: Math.max(0, Math.min(encounter.width - 1, x + step.x)), y: Math.max(0, Math.min(encounter.height - 1, y + step.y)) };
+      lastTile = next; board.querySelector<HTMLButtonElement>(`[data-x="${next.x}"][data-y="${next.y}"]`)?.focus();
+    });
   }
   mapCard.append(board);
-  paragraph(mapCard, "S: melee · A: archer · +: medic · C: captain · ◆: beacon. Blue units are yours; red units are enemies.", "pov-muted");
+  paragraph(mapCard, isRelease ? "Blue figures: your company · Red figures: opposition · ◆: beacon. Dimmed units have already acted." : "S: melee · A: archer · +: medic · C: captain · ◆: beacon. Blue units are yours; red units are enemies.", "pov-muted");
   const toggle = button(mapCard, showThreats ? "Hide enemy threat range" : "Show enemy threat range", () => { showThreats = !showThreats; });
   toggle.id = "pov-threat-toggle"; toggle.setAttribute("aria-pressed", String(showThreats));
   paragraph(mapCard, "Blue borders: movement preview · gold: weapon reach · red corners: enemy threat. Select a red unit to inspect it before committing an action.", "pov-muted");
@@ -290,11 +347,13 @@ function renderCommands(parent: HTMLElement, battle: BattleState) {
     const className = povProgression.classDefinitions.find(entry => entry.id === inspected.classId)?.name ?? inspected.classId;
     paragraph(details, `${inspected.team === "enemy" ? "Enemy" : "Ally"} · ${className} · ${inspected.hp}/${inspected.maxHp} HP`);
     paragraph(details, `Power ${inspected.power} · Guard ${inspected.guard} · Move ${inspected.movement} · Range ${inspected.minRange === inspected.maxRange ? inspected.minRange : `${inspected.minRange}–${inspected.maxRange}`}`);
+    if (isRelease && inspected.loadoutId) paragraph(details, `${getLoadout(inspected.loadoutId).name} · Attack speed ${inspected.attackSpeed}`);
     if (inspected.id === "foe-leader") paragraph(details, "This captain holds position and attacks only within weapon reach.", "pov-muted");
     if (inspected.healingPower > 0) paragraph(details, `Care ${inspected.healingPower} HP · Supplies ${inspected.healingCharges}`);
     button(details, "Close inspection", () => { inspectedId = undefined; }); panel.append(details);
   }
   if (unit) paragraph(panel, `${unit.name} · ${unit.hp}/${unit.maxHp} HP · power ${unit.power}, guard ${unit.guard}, movement ${unit.movement} · weapon range ${unit.minRange === unit.maxRange ? unit.minRange : `${unit.minRange}–${unit.maxRange}`}`);
+  if (isRelease && unit?.loadoutId) paragraph(panel, `${getLoadout(unit.loadoutId).name} · Attack speed ${unit.attackSpeed}`, "pov-loadout");
   if (mode !== "idle") { const backButton = button(panel, "Back", back); backButton.id = "pov-back"; }
   if (!unit) { paragraph(panel, battle.phase === "enemy" ? "The enemy phase is resolving." : "Select a ready company unit, then choose a blue destination or its current tile."); return; }
   if (mode === "move") paragraph(panel, "Movement is a preview until you confirm an action or Wait. Back deselects this unit.");
@@ -310,10 +369,25 @@ function renderCommands(parent: HTMLElement, battle: BattleState) {
   if (mode === "attack-confirm" && targetId) {
     const target = battle.units.find(entry => entry.id === targetId)!; const forecast = attackForecast(battle, unit.id, targetId);
     const forecastBox = document.createElement("div"); forecastBox.id = "pov-forecast";
-    paragraph(forecastBox, `${unit.name} → ${target.name}. Deterministic single strike; no retaliation in this ruleset.`);
+    paragraph(forecastBox, isRelease ? `${unit.name} → ${target.name}. Every strike below hits; a lethal hit stops the exchange.` : `${unit.name} → ${target.name}. Deterministic single strike; no retaliation in this ruleset.`);
     const damage = paragraph(forecastBox, String(forecast.damage)); damage.id = "pov-forecast-damage";
     const after = paragraph(forecastBox, String(forecast.targetHpAfter)); after.id = "pov-forecast-after";
     damage.setAttribute("aria-label", "Forecast damage"); after.setAttribute("aria-label", "Target HP after attack"); panel.append(forecastBox);
+    if (isRelease) {
+      const exchange = exchangeForecast(battle, unit.id, targetId);
+      after.textContent = String(exchange.targetHpAfter);
+      damage.setAttribute("aria-label", "Opening strike damage"); after.setAttribute("aria-label", "Target HP after exchange");
+      paragraph(forecastBox, `${unit.name}: AS ${exchange.attackerSpeed} · ${target.name}: AS ${exchange.defenderSpeed}`);
+      const order = document.createElement("ol"); order.id = "pov-exchange-order";
+      for (const strike of exchange.strikes) {
+        const actorName = battle.units.find(entry => entry.id === strike.actorId)!.name;
+        const targetName = battle.units.find(entry => entry.id === strike.targetId)!.name;
+        const line = document.createElement("li"); line.dataset.strikeRole = strike.role;
+        line.textContent = `${strike.role === "counter" ? "Counterattack" : strike.role === "followup" ? "Follow-up" : "Opening strike"}: ${actorName} → ${targetName}, ${strike.damage} damage (${strike.targetHpAfter} HP left).`; order.append(line);
+      }
+      forecastBox.append(order);
+      paragraph(forecastBox, `${exchange.counterAvailable ? "The defender can counter within weapon range." : "No counterattack: the defender cannot return a strike."} Final HP: ${unit.name} ${exchange.attackerHpAfter}/${unit.maxHp}; ${target.name} ${exchange.targetHpAfter}/${target.maxHp}.`);
+    }
     button(panel, "Confirm attack", () => finish({ type: "attack", unitId: unit.id, targetId: target.id }));
   }
   if (mode === "heal-confirm" && targetId) {
@@ -333,8 +407,8 @@ function renderBriefing() {
   const intro = card(view, `Mechanics encounter: ${encounter.name}`);
   paragraph(intro, encounter.briefing);
   paragraph(intro, `Encounter ${encounterIndex(encounter.id) + 1} of ${encounters.length}. Defeat the ${enemies} enemies and secure the beacon at ${coordinate(encounter.objective)} within ${encounter.maxTurns} turns. Each unit can move once, then attack, provide care, interact or Wait. Forest costs two movement; walls block movement.`);
-  paragraph(intro, "The soldier attacks adjacent targets. The archer attacks at range 2–3. The medic provides adjacent, nonmagical care with three supplies. Damage is deterministic, with no counterattacks or critical rolls in this provisional slice.");
-  paragraph(intro, "Mission XP stays pending until victory. Demo trainees start at career level 4 so one successful mission can demonstrate their fixed promotion path. These units and numbers are neutral test fixtures, not story-cast assignments.", "pov-muted");
+  paragraph(intro, isRelease ? "The soldier and medic strike adjacent targets; the bow reaches two to three tiles. A defender counters within weapon range, and four more attack speed grants a follow-up. Read both sides of the forecast before confirming. The medic's care restores adjacent allies with three supplies." : "The soldier attacks adjacent targets. The archer attacks at range 2–3. The medic provides adjacent, nonmagical care with three supplies. Damage is deterministic, with no counterattacks or critical rolls in this provisional slice.");
+  paragraph(intro, isRelease ? "Mission XP is awarded at victory. The company begins at career level four; level five opens each class's fixed promotion. Promotion preserves career experience." : "Mission XP stays pending until victory. Demo trainees start at career level 4 so one successful mission can demonstrate their fixed promotion path. These units and numbers are neutral test fixtures, not story-cast assignments.", "pov-muted");
   if (encounterIndex(encounter.id) > 0) paragraph(intro, "Your company keeps all earlier earned XP and promotions. At this checkpoint the company regroups: fallen trainees return, HP and care supplies are restored. This is an explicit demo rule; there is no permanent death in these training encounters.");
   button(intro, "Start training encounter", () => commit(startEncounter(state)));
   renderParty(view);
@@ -349,7 +423,7 @@ function renderPrologue() {
   prologueFrame = document.createElement("iframe");
   prologueFrame.id = "pov-prologue-frame";
   prologueFrame.title = "The Others Return prologue";
-  prologueFrame.src = "./the-others-return.html?integrated=1";
+  prologueFrame.src = `./the-others-return.html?integrated=1${isRelease ? "&campaign=release" : ""}`;
   prologueFrame.setAttribute("allow", "autoplay");
   panel.append(prologueFrame);
 }
@@ -373,7 +447,7 @@ function renderResults() {
   const encounter = getEncounter(state.battle.encounterId);
   const outcome = state.battle.outcome!; const result = card(view, outcome === "victory" ? "Victory" : "Defeat"); result.id = "pov-result";
   paragraph(result, outcome === "victory" ? "The training enemies are defeated and the beacon is secured. Real mission XP has been applied once." : "The training encounter ended in defeat. Pending rewards were not applied to the company.");
-  paragraph(result, `${encounter.name} · Encounter ${encounterIndex(encounter.id) + 1} of ${encounters.length}. The prologue's story outcomes and cast remain separate from these training rewards.`, "pov-muted");
+  paragraph(result, `${encounter.name} · Encounter ${encounterIndex(encounter.id) + 1} of ${encounters.length}.${isRelease ? "" : " The prologue's story outcomes and cast remain separate from these training rewards."}`, "pov-muted");
   renderParty(view);
   if (outcome === "victory") {
     const promotions = card(view, "Between-mission promotions"); promotions.id = "pov-promotions";
@@ -392,7 +466,8 @@ function renderResults() {
       const continueButton = button(onward, `Continue to ${next.name}`, () => { commit(advanceEncounter(state)); view.scrollIntoView({ block: "start", behavior: "instant" }); }); continueButton.id = "pov-next-encounter";
     } else {
       const complete = card(view, "Campaign complete"); complete.id = "pov-campaign-complete";
-      paragraph(complete, "You completed all three tactical encounters. Your final company progression is saved. You can revisit the tutorial or replay this encounter from its checkpoint.");
+      paragraph(complete, isRelease ? "All three beacons are secured. You brought the company through its trials. Your final progression is saved; Continue from the main menu returns to this ending." : "You completed all three tactical encounters. Your final company progression is saved. You can revisit the tutorial or replay this encounter from its checkpoint.");
+      if (isRelease) button(complete, "Return to main menu", returnHome);
     }
   }
   const replay = card(view, "Replay from the checkpoint");
@@ -406,8 +481,24 @@ function renderResults() {
 function renderRecovery() {
   const panel = card(view, "Saved game needs recovery");
   paragraph(panel, "The saved data was not accepted and has not been changed. You can retry loading, keep playing without saving, or explicitly replace it.");
-  button(panel, "Continue without saving", () => { recovery = false; clearControl(); saveStatus = "Playing without saving; invalid saved data preserved."; });
+  button(panel, "Continue without saving", () => { recovery = false; if (isRelease) { home = false; resumeAvailable = true; } clearControl(); saveStatus = "Playing without saving; invalid saved data preserved."; });
   button(panel, "Replace invalid save", () => confirm("Replace invalid save?", "Start a new campaign and replace the preserved invalid local save?", newCampaign));
+}
+
+function renderHome() {
+  const panel = card(view, "Company Trials"); panel.id = "pov-home-screen";
+  paragraph(panel, "Begin with a ranging beyond the Wall, then lead a soldier, archer and field medic through three tactical encounters. Train the company, earn promotions, and secure the final beacon.");
+  if (resumeAvailable) {
+    const encounter = getEncounter(state.battle.encounterId);
+    paragraph(panel, `Your company: ${encounter.name} · Encounter ${encounterIndex(encounter.id) + 1} of ${encounters.length}${state.battle.outcome ? ` · ${state.battle.outcome === "victory" ? "Victory" : "Defeat"}` : state.screen === "battle" ? ` · Turn ${state.battle.turn}` : " · Ready to begin"}.`);
+    const next = button(panel, "Continue", () => { home = false; clearControl(); }); next.id = "pov-continue";
+  }
+  const start = button(panel, "Start new game", () => {
+    if (resumeAvailable || autosaveBlocked) confirm("Start a new campaign?", "Replace this edition's current campaign and tutorial progress? Earlier demo saves remain unchanged.", newCampaign);
+    else newCampaign();
+  }); start.id = "pov-start-campaign";
+  paragraph(panel, "Progress saves automatically in this browser. Read the ordered attack forecast, use Back before committing, and choose Reduced motion whenever you prefer.", "pov-muted");
+  paragraph(panel, "A fixed-class tactical game with deterministic combat. Every decision counts; there are no random misses or critical hits.", "pov-muted");
 }
 
 function render() {
@@ -427,10 +518,16 @@ function render() {
   });
   progress.dataset.encounterId = state.battle.encounterId;
   progress.dataset.stage = String(current + 1);
-  progress.hidden = opening || recovery;
+  progress.hidden = home || opening || recovery;
+  if (isRelease) {
+    (root.querySelector(".pov-toolbar") as HTMLElement).hidden = home;
+    (root.querySelector(".pov-content-note") as HTMLElement).hidden = home;
+    root.querySelector<HTMLElement>(".pov-save-status")!.hidden = home && !saveError;
+    (root.querySelector("#pov-home") as HTMLButtonElement).disabled = recovery;
+  }
   (root.querySelector("#pov-save") as HTMLButtonElement).disabled = recovery || opening;
   (root.querySelector("#pov-prologue") as HTMLButtonElement).disabled = recovery;
-  root.querySelector("#pov-prologue")!.textContent = opening ? (state.screen === "briefing" ? "Open mechanics encounter" : "Return to encounter") : "View prologue";
+  root.querySelector("#pov-prologue")!.textContent = opening ? (isRelease ? "Go to trials" : state.screen === "briefing" ? "Open mechanics encounter" : "Return to encounter") : "View prologue";
   if (playing) {
     view.inert = true; view.classList.add("pov-playback-locked");
     view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
@@ -438,15 +535,16 @@ function render() {
     return;
   }
   view.inert = false; view.classList.remove("pov-playback-locked");
-  if (!opening || recovery) { view.replaceChildren(); prologueFrame = undefined; }
+  if (home || !opening || recovery) { view.replaceChildren(); prologueFrame = undefined; }
   document.body.dataset.povMode = mode;
-  document.body.dataset.povScreen = recovery ? "recovery" : opening ? "prologue" : state.screen;
+  document.body.dataset.povScreen = recovery ? "recovery" : home ? "home" : opening ? "prologue" : state.screen;
   if (recovery) renderRecovery();
+  else if (home) renderHome();
   else if (opening) renderPrologue();
   else if (state.screen === "briefing") renderBriefing();
   else if (state.screen === "battle") renderBattle();
   else renderResults();
-  if (!recovery && !opening && state.screen === "battle" && state.battle.phase === "enemy" && !aiTimer) {
+  if (!recovery && !home && !opening && state.screen === "battle" && state.battle.phase === "enemy" && !aiTimer) {
     aiTimer = setTimeout(() => { aiTimer = undefined; safely(() => commitTransition(runEnemyTurnWithEvents(state))); }, 500);
   }
 }
