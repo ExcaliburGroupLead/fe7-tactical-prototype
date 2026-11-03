@@ -4,8 +4,12 @@ The separate GoT-inspired slice at `/got-pov.html` now opens with an interactive
 White Walker tutorial, **The Others Return**. Four lessons teach selection,
 movement previews/Back/Wait, attack forecasting and commitment, ending the
 player phase, and Escape. The existing story outcomes and artwork are retained.
-The following neutral encounter now has animated melee, bow shots, care, hit
-reactions and defeat, plus real XP, promotion, save/resume and defeat/retry.
+Three connected neutral encounters—Signal Drill, Ridge Patrol and Beacon
+Road—now have animated melee, bow shots, care, hit reactions and defeat, plus
+earned XP, fixed promotions, cross-encounter saves and checkpoint retry.
+Enemy inspection, threat/weapon range and mobile map/menu navigation support
+decisions before committing an action. The [first-levels record](docs/got-first-levels.md)
+tracks the active checklist, actual validation, limits and next work.
 Skip and reduced motion preserve the same resolved result. Combat figures are
 original prototype archetypes; finished character frames remain separate art
 work. See the [combat record](docs/got-combat-animation.md),
@@ -14,10 +18,14 @@ work. See the [combat record](docs/got-combat-animation.md),
 [design roadmap](docs/got-gameplay-design.md). The separate class/advancement
 comparison tool remains at `/mechanics-lab.html`; final cast roles, balance and
 later chapters remain further development.
-The current private playable demo is
-`/workspace/got-combat-demo/GoT-Playable-Demo.zip`. Extract it and open
+The latest private build is
+`/workspace/got-first-levels-demo-r2/GoT-First-Levels-Demo.zip`. Extract it and open
 `Start-Demo.command` on a Mac with Node installed, or run `node play-demo.mjs`.
 Its launcher verifies and serves only the packaged game on loopback.
+Development is pushed on `codex/first-three-tactical-levels`; follow the restart
+steps in the first-levels record from a clean checkout, preserving unfinished
+artwork in other working trees. Ordinary branch commits/pushes with notes are
+authorized; merge, deployment and visibility changes require separate approval.
 The FE7 reference encounter below remains separate. Build the lab and POV
 after the main game with `node scripts/build-gameplay-lab.mjs` then
 `node scripts/build-got-pov.mjs`.

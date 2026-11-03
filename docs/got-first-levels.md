@@ -20,12 +20,24 @@ notices belong in this development checkpoint; source masters/review material
 remain separate.
 
 Checkpoint validation: **369 unit tests pass plus one existing FE7 Take TODO**,
-TypeScript and all three production builds pass. Focused input checks pass:
-8 inspection/navigation cases and 2 complete three-encounter workflows across
-desktop/mobile touch. The full 66-case source browser run and 6 exact-package
-workflows are in progress; do not infer their acceptance from focused checks.
-Fresh extracted launcher checks pass (81 HTTP checks, verified files, restart,
-occupied-port fallback and damaged-file refusal). Physical Mac/devices remain
+TypeScript and all three production builds pass. The full source browser run
+passed **66/66** (33 desktop/33 mobile touch). The first package run passed five
+of six workflows and exposed a late animation assertion that could read the
+next enemy clip. The test now captures the actual completed player frame with
+a read-only observer, retaining the defeat/HP/fall-angle assertions.
+
+The targeted package recheck then exposed a real startup touch race: the
+embedded prologue's asset-ready autofocus stole the host toolbar's focus and
+scrolled the parent during a tap. A delayed-asset regression reproduced this
+on desktop and mobile (parent checkbox focus became iframe focus; scroll moved
+over 650px). Embedded startup no longer focuses the child automatically;
+standalone keyboard entry remains. Fresh units/TypeScript/GoT build pass after
+the narrow fix. Fixed-source and exact revised-package checks are in progress;
+the initial reports and old ZIP are preserved, not relabeled as passing.
+
+Fresh extracted launcher checks on the first package passed (81 HTTP checks,
+verified files, restart, occupied-port fallback and damaged-file refusal);
+the corrected archive receives its own checks. Physical Mac/devices remain
 untested. The package is a workspace artifact, not a public deployment or a
 confirmed Library upload.
 
@@ -91,4 +103,71 @@ Pending implementation verification:
 Mobile browser checks are emulated touch, not physical device tests. Physical
 Mac Finder/Gatekeeper launch remains untested from this Linux environment.
 Cloud loopback is a development address, not an owner-accessible hosted URL.
-No push, publication, deployment or repository visibility change is authorized.
+Ordinary feature-branch commits/pushes are authorized. Merge, deployment,
+public publication and repository visibility changes require separate approval.
+
+## Restart and cross-machine handoff
+
+The first pushed checkpoint is `a0a30fc3382378051fafa68baf20394953985763` on
+`origin/codex/first-three-tactical-levels` (following FE7 checkpoint `8c9f977`).
+The remote branch/commit was verified after the push. GitHub reports PRIVATE.
+No signing credentials were configured or created; ordinary commits meet the
+owner's clarified workflow.
+
+Use a separate private checkout if an existing machine has unfinished artwork.
+Inspect its status first; do not reset it, blanket-stage it or force a branch
+switch over pending files. In a clean checkout:
+
+```sh
+git fetch origin
+git switch codex/first-three-tactical-levels
+npm ci
+npm run dev -- --port 5173 --strictPort
+```
+
+Use Node 24, then open `http://127.0.0.1:5173/got-pov.html` on that machine.
+The cloud's loopback address is not reachable from the owner's Mac. Build/check:
+
+```sh
+npm test
+npm run build
+node scripts/build-gameplay-lab.mjs
+node scripts/build-got-pov.mjs
+npm run test:e2e
+```
+
+Browser tests need Chromium; see README for browser installation or executable
+selection. A clean extraction of the pushed tracked source passed 369 units,
+TypeScript and all three builds; its 62 GoT outputs match the demo ZIP exactly.
+That check reused the installed dependency cache, so it does not claim a fresh
+network dependency installation or a physical Mac test.
+
+The ROM-free workspace package is
+`/workspace/got-first-levels-demo-r2/GoT-First-Levels-Demo.zip` (SHA256
+`e1fc8299412e020b70bbb4ffcdb72181651cff88d5025c1c52c3c7a0c0dc6e4d`).
+Extract the whole archive; with Node 24 installed, open `Start-Demo.command` on
+Mac or run `node play-demo.mjs` from the extracted folder and open the printed
+URL. Physical Finder/Gatekeeper remains untested. The available tools provide
+no file/Library upload workflow; no persistent Library identifier is claimed.
+The pushed source branch is the confirmed cross-machine handoff.
+
+## Prioritized continuation
+
+1. Finish current source/package browser acceptance, retain any initial failure
+   evidence, and push the final verification/handoff notes as a second checkpoint.
+2. Deepen regular tactical combat toward the verified FE7 baseline in a separate
+   versioned GoT rules adapter. Current single-strike/no-counter behavior must
+   remain explicit until the replacement, forecasts, animations and saves agree.
+   Use the existing gameplay design record for concrete next mechanics work.
+3. Integrate approved cast/classes/animation frames and authored story battles
+   with the other workstream. Later Wolves/Secrets scenes need checkpoint and
+   transition acceptance; do not count their passages as tactical encounters.
+4. Tune class growth, promotion benefits and encounter difficulty with player
+   feedback. Prototype trainee levels/rewards are not final campaign balance.
+5. Complete physical Mac/device acceptance when those devices are available.
+   Direct-file opening and public hosting are not substitutes for this tested
+   local-HTTP path; hosting still needs a separately authorized destination.
+
+The game remains an active development goal after this slice. At the next turn,
+read this checklist and MEMORY, inspect branch/status, and continue the highest
+safe unblocked package instead of repeating already-passing tests as busywork.

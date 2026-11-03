@@ -422,7 +422,9 @@ try {
     $("#resource-message").textContent = error ?? "";
     game?.setReducedMotion(reducedMotion.checked);
     render();
-    if (loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus();
+    // An embedded scene must not steal focus/scroll from the host toolbar as
+    // its assets finish loading. Standalone keyboard entry remains available.
+    if (!integrated && loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus({ preventScroll: true });
   }, tutorialTarget);
   game.setReducedMotion(reducedMotion.checked);
   tutorialUI.render();

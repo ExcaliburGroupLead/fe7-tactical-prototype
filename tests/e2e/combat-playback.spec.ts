@@ -5,6 +5,7 @@ const SAVE_KEY = "got-pov:save:v1";
 type Point = readonly [number, number];
 type Saved = { battle: { turn: number; phase: string; units: { id: string; hp: number; acted: boolean; healingCharges: number }[] }; rewards: { pendingXp: Record<string, number> } };
 type Frame = { hp: string; actorX: number; actorTransform: string; weaponTransform: string | null; targetAction: string | undefined; projectileHidden: boolean; projectileTransform: string; careHidden: boolean; clipId: string | undefined; mapLocked: boolean; endLocked: boolean; inViewport: boolean };
+type CompletedFrame = { hp: string; defeated: string | undefined; targetAction: string | undefined; clipId: string | undefined; fallAngle: number };
 
 const test = base.extend<{ game: Page }>({
   game: async ({ page }, use) => {
@@ -109,6 +110,34 @@ async function frameAt(page: Page, actor: string, stage: string): Promise<Frame>
   return result;
 }
 
+/** Capture completion before the next automatic enemy queue can replace it. */
+function completedFrameFor(page: Page, actorName: string): Promise<CompletedFrame> {
+  return page.evaluate(expectedActor => new Promise<CompletedFrame>((resolve, reject) => {
+    const region = document.querySelector<HTMLElement>("#pov-combat")!;
+    const observer = new MutationObserver(capture);
+    const timeout = window.setTimeout(() => {
+      observer.disconnect();
+      reject(new Error(`No completed combat frame was observed for ${expectedActor}`));
+    }, 6000);
+    function capture() {
+      if (region.hidden || region.dataset.busy !== "false" || region.dataset.stage !== "complete" ||
+          document.querySelector("#pov-combat-actor-name")?.textContent !== expectedActor) return;
+      const target = document.querySelector<HTMLElement>("#pov-combat-target")!;
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(target).transform);
+      const frame: CompletedFrame = {
+        hp: document.querySelector("#pov-combat-target-hp")!.textContent!.replace(/\s+HP$/, ""),
+        defeated: region.dataset.defeated,
+        targetAction: target.dataset.action,
+        clipId: region.dataset.clipId,
+        fallAngle: Math.abs(Math.atan2(matrix.b, matrix.a) * 180 / Math.PI)
+      };
+      observer.disconnect(); window.clearTimeout(timeout); resolve(frame);
+    }
+    observer.observe(region, { attributes: true, childList: true, characterData: true, subtree: true });
+    capture();
+  }), actorName);
+}
+
 test("normal playback visibly animates care, melee, a projectile and defeat with impact-synchronized HP", async ({ game: page }) => {
   test.setTimeout(90000);
   await expect(page.locator("#pov-reduced-motion")).not.toBeChecked();
@@ -152,6 +181,7 @@ test("normal playback visibly animates care, melee, a projectile and defeat with
   await attackForecast(page, [0, 5], [3, 5], [5, 4]);
   const rangedStrike = frameAt(page, "Bowhand", "strike");
   const rangedImpact = frameAt(page, "Bowhand", "impact");
+  const rangedComplete = completedFrameFor(page, "Bowhand");
   await activate(button(page, "Confirm attack"));
   const arrow = await rangedStrike;
   expect(arrow.hp).toBe("7/14");
@@ -160,14 +190,12 @@ test("normal playback visibly animates care, melee, a projectile and defeat with
   const defeated = await rangedImpact;
   expect(defeated.hp).toBe("0/14");
   expect(defeated.targetAction).toBe("defeat");
-  await idle(page);
-  await expect(scene(page)).toHaveAttribute("data-defeated", "true");
-  const fallAngle = await page.locator("#pov-combat-target").evaluate(element => {
-    const matrix = new DOMMatrixReadOnly(getComputedStyle(element).transform);
-    return Math.abs(Math.atan2(matrix.b, matrix.a) * 180 / Math.PI);
-  });
-  expect(fallAngle).toBeGreaterThan(60);
-  await scene(page).screenshot({ path: test.info().outputPath("ranged-defeat.png") });
+  const completed = await rangedComplete;
+  expect(completed.clipId).toBe(defeated.clipId);
+  expect(completed.hp).toBe("0/14");
+  expect(completed.defeated).toBe("true");
+  expect(completed.targetAction).toBe("defeat");
+  expect(completed.fallAngle).toBeGreaterThan(60);
   await turn(page, 2);
   expect(hp(await saved(page), "bow")).toBe(11);
   expect((await saved(page)).rewards.pendingXp).toEqual({ guard: 10, bow: 30, medic: 15 });
