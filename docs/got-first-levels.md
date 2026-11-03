@@ -173,10 +173,11 @@ The private Git source branch and its ROM-free ZIP are the cross-machine handoff
 
 ## Prioritized continuation
 
-1. Deepen regular tactical combat toward the verified FE7 baseline in a separate
-   versioned GoT rules adapter. Current single-strike/no-counter behavior must
-   remain explicit until the replacement, forecasts, animations and saves agree.
-   Use the existing gameplay design record for concrete next mechanics work.
+1. Resolve the one [ordinary-combat contract choice](got-gameplay-design.md#one-pending-product-decision-ordinary-combat-contract).
+   Equipment/counters/follow-ups are proposed GoT adoption, not selected rules.
+   The current deterministic demo stays unchanged. After a choice, specify
+   that trial's neutral fixtures, forecasts/events and regressions before code;
+   preserve v1 saves and defer default rollout or migration.
 2. Integrate approved cast/classes/animation frames and authored story battles
    with the other workstream. Later Wolves/Secrets scenes need checkpoint and
    transition acceptance; do not count their passages as tactical encounters.
@@ -189,3 +190,13 @@ The private Git source branch and its ROM-free ZIP are the cross-machine handoff
 The game remains an active development goal after this slice. At the next turn,
 read this checklist and MEMORY, inspect branch/status, and continue the highest
 safe unblocked package instead of repeating already-passing tests as busywork.
+
+Post-checkpoint scope/readiness pass started from `c639385`: reconciled owner
+requirements versus the agent's v2 proposal and corrected the README launch
+path (GoT `/got-pov.html`, separate FE7 `/`, lab `/mechanics-lab.html`). It also
+replaces stale standalone-HTML advice with the committed ZIP/Node instructions
+and identifies Chromium as the tested engine. The accepted game, ZIP and prior
+acceptance remain unchanged. Physical Mac, Safari/Firefox and physical devices
+remain unverified. Link/hash/route checks passed: all three HTML entries returned
+200 with matching titles, ROM HEAD remained 403, and the ZIP hash stayed
+unchanged. No unit/browser/build suites were rerun for this documentation-only pass.

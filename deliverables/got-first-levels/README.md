@@ -21,5 +21,9 @@ checks are recorded in [the active development handoff](../../docs/got-first-lev
 The final source-browser gate remains recorded there separately.
 
 Physical Mac Finder/Gatekeeper launch and physical devices remain untested.
+Automated browser coverage uses Chromium; Safari/Firefox and the Mac's default
+browser are unverified. For the closest tested path, open the printed URL in
+Chrome/Chromium. A physical Mac check should record Node/browser versions,
+the printed URL, opening the game, save/reload and clean Ctrl+C shutdown.
 Mobile touch means browser emulation. This file is a private Git branch handoff,
 not a public GitHub Release or deployment. Keep the repository private.

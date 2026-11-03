@@ -43,18 +43,29 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/`.
+Open the entry for the game you want to run:
+
+- GoT tutorial and three encounters: `http://127.0.0.1:5173/got-pov.html`.
+- Separate FE7 reference encounter: `http://127.0.0.1:5173/`.
+- Class/advancement comparison lab: `http://127.0.0.1:5173/mechanics-lab.html`.
+
+These examples assume port 5173. If Vite prints another port because that port
+is occupied, use its printed port with the same page path.
 
 This address works on the computer running Vite. A cloud environment's
 **Published** status saves its development snapshot; it does not host this
 game as a website, forward its ports to your Mac, or preserve running servers.
 Restart Vite after an environment restart. To play on your Mac, run this
-checkout locally or open the separately prepared standalone game HTML there.
-Its included README gives a local-server fallback if your browser restricts
-local HTML; direct file opening could not be tested under cloud browser policy.
+checkout locally and open the GoT entry above, or download the
+[private playable ZIP](deliverables/got-first-levels/GoT-First-Levels-Demo.zip).
+Extract the whole ZIP; with Node 24 installed, open `Start-Demo.command` or run
+`node play-demo.mjs` from its extracted folder and open the printed URL.
+Chromium is the tested browser engine. Safari/Firefox, physical Mac launch and
+direct file opening remain unverified; use Chrome/Chromium for the closest
+match to the automated checks.
 Do not expose the repository root or reference files to create a preview.
 
-Select a player unit, choose a reachable destination and a command. Attack opens weapon selection and a forecast before confirmation. Back cancels uncommitted steps. End Player Phase runs the documented prototype AI policy.
+In the separate FE7 reference encounter, select a player unit, choose a reachable destination and a command. Attack opens weapon selection and a forecast before confirmation. Back cancels uncommitted steps. End Player Phase runs the documented prototype AI policy.
 
 Alder, the original cavalier at D7, can Trade with adjacent Nia or Rescue her.
 Support commands preview their target/exchange before confirmation. A confirmed

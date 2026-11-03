@@ -214,10 +214,87 @@ accepting authored recruits or adding a lab importer, add an
 explicit allowed-starting-class policy (including intentional promoted recruits)
 and validate the first history entry. Do not infer that policy from graph roots.
 
-## Next combat package: working v2 contract
+## Scope reconciliation after the accepted demo
 
-Priority after the three-encounter checkpoint: make equipment, retaliation and
-speed matter before adding more maps. The current GoT rules use deterministic
+Development checkpoint, November 2, 2026. Starting branch/state:
+`codex/first-three-tactical-levels` at `c639385`; tracked work clean, imported
+art/review metadata preserved untracked. This pass reconciles the next combat
+proposal with owner requirements and fixes launch-documentation ambiguity.
+It does not change game rules, content, saves or the accepted ZIP.
+
+The owner statements in this task establish the following scope:
+
+| Owner statement | Established scope | Boundary |
+| --- | --- | --- |
+| “Start the separate GoT-inspired game” and use this chat to perfect gameplay/core functionality, then stitch in scenes | Mechanics/design/integration belong here | Ownership of a work area does not settle its rules |
+| Selected answer: “FE7-style: fixed classes with defined promotion paths” | Fixed classes and explicit promotion paths | This choice does not select FE7 combat, equipment, promotion levels or growth formulas |
+| Selected proof-of-value slice; “use the prolouge as a tutorial”; later “first few levels…similar enough to FE7” | Playable tutorial/encounters, earned progression, saves, animations and FE7 resemblance | The exact regular-combat contract was not selected |
+
+Repository references are pinned to the accepted checkpoint so later edits do
+not make the source references ambiguous:
+
+- [Accepted decisions and work-area limits at c639385](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c63938535bdc35cbfb99245029e6f58578538723/docs/got-gameplay-design.md#L39-L91).
+- [Equipment/rank/durability questions remain open](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c63938535bdc35cbfb99245029e6f58578538723/docs/got-gameplay-design.md#L109-L126);
+  [class equipment lists are proposals](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c63938535bdc35cbfb99245029e6f58578538723/docs/got-classes-and-advancement.md#L17-L40).
+- [Current GoT damage is deterministic, minimum one](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c63938535bdc35cbfb99245029e6f58578538723/src/got-pov/battle.ts#L134-L146).
+  The [accepted demo record](got-first-levels.md#fe7-relationship) explicitly
+  lists absent counters, hit/critical rolls, durability and inventory.
+- [Range counters and AS-gap-four are confirmed FE7 observations](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c63938535bdc35cbfb99245029e6f58578538723/src/content/evidenceLedger.ts#L37-L50).
+  They establish behavior for the separate FE7 baseline, not owner adoption for
+  GoT. [The v2 contract at c639385](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c63938535bdc35cbfb99245029e6f58578538723/docs/got-gameplay-design.md#L217-L302)
+  was an agent-authored proposal, not a new owner decision.
+
+### One pending product decision: ordinary-combat contract
+
+No option below is selected. The smallest decision is which bounded contract
+to prototype next; individual neutral tuning numbers and code organization
+can remain routine implementation choices after that selection.
+
+| Choice | Concrete scope | Deliberate limits |
+| --- | --- | --- |
+| A. Preserve the accepted model | Keep deterministic single strikes and innate class ranges | Equipment/counters/follow-ups remain proposals |
+| B. Deterministic exchange trial | Fixed neutral weapon loadouts, displayed provisional attack-speed values, two-sided forecasts, range-eligible counters and AS-gap-four follow-ups | Keep deterministic damage/minimum one; no hit/critical rolls, weapon uses/breakage, inventory management or weapon triangle. This is a custom GoT trial using FE7 exchange structure, not full FE7 combat |
+| C. Ordinary FE7 physical trial | Those exchanges plus equipment weight/AS, hit/critical resolution, durability and zero-damage hits | No magic/staves, Brave/reavers, effectiveness, final class ranks, cast bindings or exact FE7 RNG-stream claim; implement and rebalance in bounded steps |
+
+Preserve the accepted v1 demo and saves under every choice. A separate opt-in
+trial is the conservative engineering boundary; replacing the default or
+migrating existing runs is a later rollout decision. Choosing B or C would
+authorize visible provisional neutral loadouts/stat mappings, not final cast
+stats or class equipment permissions. Do not infer a choice from the deadline,
+the FE7 evidence ledger, a prior assistant recommendation or this draft.
+This immediate choice selects a combat experiment, not all downstream v2
+policies: counter XP, final equipment permissions, campaign integration and
+rollout remain proposals. Verify unsampled FE7 cases before claiming fidelity.
+
+### Independent readiness work
+
+The README Run section pointed at `/`, which launches the separate FE7 game,
+and retained unlinked legacy standalone-HTML advice. Correct it to identify
+`/got-pov.html`, `/`, and `/mechanics-lab.html` separately, and direct portable
+play to the committed ZIP/Node launcher. Browser acceptance used Chromium;
+Safari/Firefox/default-Mac-browser behavior and physical Mac launch remain
+unverified. This is a documentation-only package; retain all existing demo
+behavior, artifact hashes and passing test evidence without rerunning suites.
+
+Readiness validation: the three documented URLs returned HTTP 200 with titles
+matching their tracked HTML entry files; the ROM route still returned HEAD
+403. The committed ZIP remains SHA256
+`32a4ba0675737248f7a4316206777ab2e4fbfb5e53d3c1588b4d8b57de8808b7`
+and Git blob `70d050884291174dcb052100158846e331eea500`. No runtime, test,
+asset, build configuration or archive bytes changed from `c639385`; no suites
+were rerun. Markdown diff checks passed. The earlier 369-unit/68-browser/
+8-package/three-build acceptance is retained evidence, not a new execution.
+
+Next actionable checkpoint: resolve the single combat-contract choice above,
+then specify only that chosen trial's fixtures, forecasts/events and regression
+matrix before implementation. No new chapters, cast assignments or default
+combat changes are part of this pass.
+
+## Proposed combat-v2 contract
+
+Candidate work after a combat-contract choice: make equipment, retaliation and
+speed matter. This section describes the broader C proposal, not an approved
+implementation queue. The current GoT rules use deterministic
 single strikes, minimum one damage, innate ranges and no counters, accuracy,
 criticals or weapon inventory. Its animations, progression and turn structure
 do not establish FE7 combat parity. The following is an actionable prototype
@@ -225,7 +302,7 @@ plan, not approved final balance or a new class/cast assignment.
 
 | Order | Deliverable | Explicit scope |
 | --- | --- | --- |
-| 1 | Equipped physical weapons, two-sided forecast, counter and speed follow-up | Ordinary sword/lance/axe/bow only; initiator → eligible counter → eligible faster unit's follow-up; death/break ends later eligible strikes. Show each side's damage, range, attack speed and count before commitment. |
+| 1 | Equipped physical weapons, two-sided forecast, counter and speed follow-up | Ordinary sword/lance/axe/bow only; initiator → eligible counter → eligible faster unit's follow-up; death ends later strikes. Breakage applies only after the durability step below. Show each side's damage, range, attack speed and count before commitment. |
 | 2 | Accuracy, misses, criticals and durability | Seeded 2RN displayed-hit behavior, separate critical roll, zero-damage hits, physical misses preserving uses. Render these actual committed outcomes. Rebalance the existing three encounters before extending the campaign. |
 | 3 | Normal equipment controls and AI | Inspect inventory/remaining uses, preview an eligible weapon, cancel without commitment, confirm once; AI evaluates the same forecast/counter risk. Rescue/Canto and broader inventory transfers remain a separate next package. |
 
@@ -297,6 +374,7 @@ reference-route denials, then rerun the full suite/build and exact new package.
 
 Still open after prototyping: numeric equipment/constitution/accuracy tuning,
 whether luck needs real growth, final terrain defense/avoid, ranks/capacity,
-permanent-loss policy and cast bindings. Ordinary v2 implementation can proceed
-with named, visible neutral test data; these questions do not block engineering
-or turn the draft values into final game rules.
+permanent-loss policy and cast bindings. The combat-contract choice above is
+required before adopting these new rules. After it is resolved, named visible
+neutral test data can support the chosen trial without deciding final balance
+or turning the draft values into final game rules.

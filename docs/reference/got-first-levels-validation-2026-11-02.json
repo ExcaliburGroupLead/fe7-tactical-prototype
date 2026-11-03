@@ -77,7 +77,8 @@
   "untested": [
     "Physical Mac Finder/Gatekeeper launch",
     "Physical mobile devices",
-    "Direct file opening"
+    "Direct file opening",
+    "Safari/Firefox browser engines"
   ],
   "intentional_demo_rules": [
     "Neutral prototype squads/maps and procedural SVG fighters",
@@ -95,7 +96,7 @@
     "prologue_HEAD": 200,
     "reference_ROM_HEAD": 403
   },
-  "remaining_package": "Implement the versioned combat-v2 contract in docs/got-gameplay-design.md, then integrate approved cast/art/story content and tune balance.",
+  "remaining_package": "Resolve the ordinary-combat contract choice documented in docs/got-gameplay-design.md before adopting equipment/counters/follow-ups; preserve the accepted demo and saves. Final cast/story integration and physical Mac/device validation remain open.",
   "detailed_evidence": {
     "source": "/workspace/got-first-levels-demo-final/verification/source-playwright-report.json",
     "package_main": "/workspace/got-first-levels-demo-r2/verification/package-playwright-report.json",
@@ -103,5 +104,10 @@
     "launcher": "/workspace/got-first-levels-demo-final/verification/final-launcher-smoke.json",
     "clean_source": "/workspace/got-first-levels-demo-r2/verification/clean-source.json",
     "initial_failures": "Preserved under /workspace/got-first-levels-demo/verification and /workspace/got-first-levels-demo-r2/verification; not overwritten or counted as passing."
+  },
+  "scope_reconciliation": {
+    "after_checkpoint": "c63938535bdc35cbfb99245029e6f58578538723",
+    "combat_v2": "Agent proposal; no ordinary-combat contract selected for GoT.",
+    "runtime_and_artifact_unchanged": true
   }
 }
