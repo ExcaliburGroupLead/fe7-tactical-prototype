@@ -1,0 +1,258 @@
+{
+  "record_date": "2026-11-02 America/Chicago",
+  "contract": "docs/got-v1-release.md",
+  "branch": "codex/got-v1-release",
+  "status": "Automated finite-v1 gates passed; final artifact branch push pending",
+  "tested_runtime_source_commit": "d5a3ef1d6445cb6c9fda6780e4bbfd451980b9c0",
+  "source_handoff_correction": "d5a3ef1 includes got-game.html omitted from initial source checkpoint; fresh tracked-source verification confirms no missing input",
+  "product_assumption": "Fixed neutral loadouts, deterministic range counters, attack-speed-gap-four follow-ups. Reversible product-manager default, not user-selected final rules or FE7 evidence.",
+  "unit": {
+    "passed": 417,
+    "todo": 1,
+    "todo_scope": "Existing FE7 Take observation case in tests/rules/reference-observations.test.ts; outside this GoT release",
+    "full_suite_log": "/tmp/got-v1-release-unit-final.log"
+  },
+  "typescript": "passed",
+  "builds": {
+    "passed": 4,
+    "commands": [
+      "npm run build",
+      "node scripts/build-gameplay-lab.mjs",
+      "node scripts/build-got-pov.mjs",
+      "npm run build:release"
+    ]
+  },
+  "legacy_source_browser": {
+    "report": "/workspace/got-v1-release-verification/legacy-source-report.json",
+    "report_sha256": "a04941d643443cd1d3981cbecff69c1571fa91a1d9aec8e38904ab5ed095bc1f",
+    "stats": {
+      "startTime": "2026-11-03T02:11:58.287Z",
+      "duration": 879448.7189999999,
+      "expected": 68,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": [],
+    "projects": {
+      "desktop": {
+        "expected": 34
+      },
+      "mobile-touch": {
+        "expected": 34
+      }
+    },
+    "native_touch_observations": []
+  },
+  "release_source_initial": {
+    "report": "/workspace/got-v1-release-verification/source-release-report.json",
+    "report_sha256": "75ff80b6e10b05805b12780421fb0f7e8197bba889149502a047ba29b3b85477",
+    "stats": {
+      "startTime": "2026-11-03T02:11:50.984Z",
+      "duration": 757608.413,
+      "expected": 17,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0
+    },
+    "errors": [],
+    "projects": {
+      "chromium-desktop": {
+        "expected": 5
+      },
+      "chromium-touch": {
+        "expected": 4
+      },
+      "firefox-desktop": {
+        "expected": 4
+      },
+      "webkit-desktop": {
+        "expected": 4
+      },
+      "webkit-touch": {
+        "unexpected": 4
+      }
+    },
+    "native_touch_observations": []
+  },
+  "release_source_touch_recheck": {
+    "report": "/workspace/got-v1-release-verification/source-webkit-touch-recheck-report.json",
+    "report_sha256": "9aaa3e686aa46295d5a07215e54c9e65bb51ebddf0d20db63eecba13aaa5ccef",
+    "stats": {
+      "startTime": "2026-11-03T02:26:57.496Z",
+      "duration": 133081.933,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": [],
+    "projects": {
+      "webkit-touch": {
+        "expected": 4
+      }
+    },
+    "native_touch_observations": [
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      },
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      },
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      },
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      }
+    ]
+  },
+  "release_source_interpretation": "21 distinct cases pass as initial17 plus targeted4 after native-touch capability fixture correction. Initial4 failures preserved; do not claim a single clean21 run.",
+  "exact_package_browser": {
+    "report": "/workspace/got-v1-release-verification/package-release-report.json",
+    "report_sha256": "47defd7c18934a2d7b101c6758de0d9a33519eea55b312eb279c7b8cca1a9149",
+    "stats": {
+      "startTime": "2026-11-03T02:34:54.907Z",
+      "duration": 695603.582,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": [],
+    "projects": {
+      "chromium-desktop": {
+        "expected": 4
+      },
+      "chromium-touch": {
+        "expected": 4
+      },
+      "firefox-desktop": {
+        "expected": 4
+      },
+      "webkit-desktop": {
+        "expected": 4
+      },
+      "webkit-touch": {
+        "expected": 4
+      }
+    },
+    "native_touch_observations": [
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      },
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      },
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      },
+      {
+        "trusted": true,
+        "touches": 1,
+        "maxTouchPoints": 0
+      }
+    ]
+  },
+  "browser_platform": {
+    "os": "Debian13Linux",
+    "engines": {
+      "chromium": {
+        "version": "154.0.8037.57",
+        "status": "actual launch passed"
+      },
+      "firefox": {
+        "version": "157.0",
+        "status": "actual launch passed"
+      },
+      "webkit": {
+        "version": "27.2",
+        "status": "actual launch passed"
+      }
+    },
+    "touch": "Chromium/Linux WebKit 390x844 emulation, actual Playwright tap; WPE trusted touchstart touches1 while maxTouchPoints0",
+    "webkit_dependencies": "Ten hash-verified official Debian library packages in task-local browser cache, no system settings/packages changed",
+    "host_preflight": "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 only bypassed ldconfig preflight unable to see task-local libraries; actual launches and full game workflows passed"
+  },
+  "package": {
+    "path": "deliverables/got-v1-release/GoT-V1-Release.zip",
+    "sha256": "9c7834350144fae27a8fa0a3832d4d9654c3226d2fb131b14d20db8028970918",
+    "bytes": 3403201,
+    "production_files": 62,
+    "served_files": 66,
+    "ZIP_members": 69,
+    "entry": "got-game.html",
+    "builder": "Node-only deterministic stored ZIP; fixed date, permissions, order and CRC32; independent Python ZIP verification passed",
+    "player_prerequisite": "Node24; extract whole ZIP; node play-demo.mjs; open printed URL"
+  },
+  "clean_source": {
+    "status": "passed",
+    "source_commit": "d5a3ef1d6445cb6c9fda6780e4bbfd451980b9c0",
+    "remote_commit": "d5a3ef1d6445cb6c9fda6780e4bbfd451980b9c0",
+    "tracked_missing_inputs": [],
+    "unit_passed": 417,
+    "unit_todo": 1,
+    "builds_passed": 4,
+    "ZIP_sha256": "9c7834350144fae27a8fa0a3832d4d9654c3226d2fb131b14d20db8028970918",
+    "runtime": "v24.19.0",
+    "dependency_mode": "Reused existing installed dependency cache; fresh network install not tested",
+    "all_production_and_all_archive_members_byte_identical": true,
+    "evidence": "/workspace/got-v1-release-verification/clean-source.json"
+  },
+  "clean_start": {
+    "status": "passed",
+    "HTTP_checks": 85,
+    "independent_CRC": "passed",
+    "Unix_modes": "regular0644; Start-Demo.command0755",
+    "from_unrelated_directory_with_spaces": true,
+    "without_node_modules": true,
+    "loopback_only": true,
+    "port_fallback_5174": true,
+    "SIGINT_and_SIGTERM_exit0_restart_closed_port": true,
+    "damage_refused_before_listening": true,
+    "development_listener_unchanged": true,
+    "evidence": "/workspace/got-v1-release-verification/clean-start.json"
+  },
+  "preservation": {
+    "repository": "PRIVATE; verify remote again at final branch handoff",
+    "old_stable_ZIP_sha256": "32a4ba0675737248f7a4316206777ab2e4fbfb5e53d3c1588b4d8b57de8808b7",
+    "old_stable_unchanged": true,
+    "ROMs": "No new ROM/reference input; no ROMs/private source/raw art/saves/credentials packaged or served; Vite protections unchanged",
+    "pending_art": "Preserved, not approved or blanket-staged"
+  },
+  "resolved_failures": [
+    "Initial external Python packaging subprocess timed out; bounded Node-only ZIP writer replaced it; CRC/reproducibility/independent ZIP reading pass",
+    "Missing staged HTML entry corrected before clean tracked-source acceptance",
+    "WPE maxTouchPoints metadata assertion rejected real emulated touch; fixture now proves trusted native touch via actual tap, no property spoofing/event dispatch; targeted4 and full packaged20 pass"
+  ],
+  "remaining_automated_failures": [],
+  "untested": [
+    "Physical Mac Finder/Gatekeeper launch",
+    "Physical Mac Safari",
+    "Physical iOS/Android/touch hardware",
+    "Fresh network npm ci installation",
+    "Direct file opening (use local Node server)"
+  ],
+  "not_authorized_or_performed": [
+    "Merge",
+    "Deployment/public Release",
+    "Repository visibility change",
+    "Credential creation",
+    "Paid services"
+  ],
+  "next_action": "Verify private GitHub artifact handoff. External owner Mac/device checks are platform gates, not a reason to invent more gameplay scope."
+}

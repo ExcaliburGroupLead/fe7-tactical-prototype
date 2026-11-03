@@ -1,5 +1,10 @@
 # First playable tactical sequence
 
+This record preserves the accepted earlier demo. The current finite local v1
+and its completed automated acceptance are documented in the
+[release record](got-v1-release.md) on `codex/got-v1-release`; play that game at
+`/got-game.html`. The older `/got-pov.html` and ZIP remain unchanged fallbacks.
+
 The owner expanded the active goal on November 2, 2026: take the new game
 through its first few levels, with several areas developed in parallel, for
 **November 3 at 6:00 PM America/Chicago**. The existing one-encounter package

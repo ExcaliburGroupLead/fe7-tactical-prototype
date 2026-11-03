@@ -30,7 +30,31 @@ const test = base.extend<{ game: Page }>({
     await page.goto("/got-game.html");
     await screen(page, "home");
     await expect(page.getByRole("heading", { name: "The Others Return", exact: true })).toBeVisible();
-    if (test.info().project.use.hasTouch) expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
+    if (test.info().project.use.hasTouch) {
+      const points = await page.evaluate(() => navigator.maxTouchPoints);
+      if (points > 0) expect(points).toBeGreaterThan(0);
+      else {
+        // Linux WPE WebKit reports maxTouchPoints=0 even with real emulated
+        // touch enabled. Observe a trusted native input event instead of
+        // treating that hardware-reporting API as the capability itself.
+        const proof = page.evaluate(() => new Promise<{ trusted: boolean; touches: number; maxTouchPoints: number }>((resolve, reject) => {
+          const listener = (event: TouchEvent) => {
+            window.clearTimeout(timeout);
+            resolve({ trusted: event.isTrusted, touches: event.touches.length, maxTouchPoints: navigator.maxTouchPoints });
+          };
+          const timeout = window.setTimeout(() => {
+            document.removeEventListener("touchstart", listener, true);
+            reject(new Error("No actual touch input was observed"));
+          }, 5000);
+          document.addEventListener("touchstart", listener, { once: true, capture: true });
+        }));
+        await page.getByRole("heading", { name: "The Others Return", exact: true }).tap();
+        const observed = await proof;
+        expect(observed.trusted).toBe(true);
+        expect(observed.touches).toBeGreaterThan(0);
+        await test.info().attach("native-touch-observation", { body: JSON.stringify(observed), contentType: "application/json" });
+      }
+    }
     await noOverflow(page);
     await use(page);
     expect(errors).toEqual([]);

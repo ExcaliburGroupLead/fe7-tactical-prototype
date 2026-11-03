@@ -1,42 +1,39 @@
-# FE7 Tactical Prototype
+# FE7 Tactical Prototype and The Others Return
 
-The finite v1 release candidate is now at `/got-game.html` on branch
-`codex/got-v1-release`. It adds home/continue/ending flows and deterministic
-counter/follow-up combat with fixed loadouts. [Release contract and gates](docs/got-v1-release.md).
-Broad release acceptance is pending; the verified earlier demo below remains
-available unchanged as the fallback. Build with `npm run build:release`, test
-with `npm run test:release`, and package with `npm run package:release -- --out`
-followed by a new output-folder path; see [packaging prerequisites](docs/release/PACKAGING.md).
+The separate GoT-inspired **The Others Return — Company Trials v1** is playable
+at `/got-game.html` on `codex/got-v1-release`. Start with the White Walker
+four-lesson tutorial, then complete Signal Drill, Ridge Patrol and Beacon Road.
+The game includes fixed-class promotions, earned XP, saves/continue, encounter
+retry, a saved ending, help/keyboard controls and animated fights with fixed
+loadouts, counters and speed follow-ups. These deterministic rules are the
+[documented release-default assumption](docs/got-v1-release.md), with neutral
+company roles and prototype combat figures; final story-cast art stays separate.
 
-The separate GoT-inspired slice at `/got-pov.html` now opens with an interactive
-White Walker tutorial, **The Others Return**. Four lessons teach selection,
-movement previews/Back/Wait, attack forecasting and commitment, ending the
-player phase, and Escape. The existing story outcomes and artwork are retained.
-Three connected neutral encounters—Signal Drill, Ridge Patrol and Beacon
-Road—now have animated melee, bow shots, care, hit reactions and defeat, plus
-earned XP, fixed promotions, cross-encounter saves and checkpoint retry.
-Enemy inspection, threat/weapon range and mobile map/menu navigation support
-decisions before committing an action. The [first-levels record](docs/got-first-levels.md)
-tracks the active checklist, actual validation, limits and next work.
-Skip and reduced motion preserve the same resolved result. Combat figures are
-original prototype archetypes; finished character frames remain separate art
-work. See the [combat record](docs/got-combat-animation.md),
+**Play locally:** download the [private v1 ZIP](deliverables/got-v1-release/GoT-V1-Release.zip),
+extract the whole archive, and run `node play-demo.mjs` with **Node 24** installed.
+Open the printed URL and keep Terminal open. Mac users may use
+`Start-Demo.command`; physical Finder/Gatekeeper behavior is unverified.
+The launcher installs nothing and serves only hash-verified packaged files on
+loopback. The ZIP contains no ROMs, source masters, raw art packs or saves.
+
+Automated acceptance passes: **417 unit tests** plus one prior FE7 TODO,
+TypeScript/all four builds, **68 legacy source browser cases**, **21 distinct
+release source cases**, and **20 exact-package browser cases** across Chromium
+desktop/touch, Firefox desktop and Linux WebKit desktop/touch. Fresh tracked
+source reproduces the ZIP byte for byte; extraction, protected routes and
+repeated launch/shutdown pass. [Exact acceptance and limits](docs/got-v1-release.md).
+Touch is browser emulation; physical Mac/devices, Safari and fresh network
+dependency installation remain untested.
+
+The earlier `/got-pov.html` and [first-levels ZIP](deliverables/got-first-levels/GoT-First-Levels-Demo.zip)
+remain preserved fallbacks on `codex/first-three-tactical-levels`. The separate
+class/advancement lab is `/mechanics-lab.html`, and the FE7 reference encounter
+is `/`. Keep this repository private. Ordinary feature-branch commits/pushes
+are authorized; merge, deployment and visibility changes need separate approval.
+See the [design roadmap](docs/got-gameplay-design.md),
 [tutorial record](docs/got-prologue-tutorial.md),
-[delivery goal](docs/got-pov-delivery-goal.md) and
-[design roadmap](docs/got-gameplay-design.md). The separate class/advancement
-comparison tool remains at `/mechanics-lab.html`; final cast roles, balance and
-later chapters remain further development.
-The latest private build is the [ROM-free playable ZIP](deliverables/got-first-levels/GoT-First-Levels-Demo.zip).
-Download that file from the private branch, extract it and open
-`Start-Demo.command` on a Mac with Node installed, or run `node play-demo.mjs`.
-Its launcher verifies and serves only the packaged game on loopback.
-Development is pushed on `codex/first-three-tactical-levels`; follow the restart
-steps in the first-levels record from a clean checkout, preserving unfinished
-artwork in other working trees. Ordinary branch commits/pushes with notes are
-authorized; merge, deployment and visibility changes require separate approval.
-The FE7 reference encounter below remains separate. Build the lab and POV
-after the main game with `node scripts/build-gameplay-lab.mjs` then
-`node scripts/build-got-pov.mjs`.
+[combat/art handoff](docs/got-combat-art-handoff.md), and
+[packaging prerequisites](docs/release/PACKAGING.md).
 
 An original browser tactical RPG prototype modeled on observable mechanics and interaction flow from **Fire Emblem: The Blazing Blade, US release, Eliwood Normal mode**.
 
@@ -53,7 +50,8 @@ npm run dev
 
 Open the entry for the game you want to run:
 
-- GoT tutorial and three encounters: `http://127.0.0.1:5173/got-pov.html`.
+- The Others Return v1: `http://127.0.0.1:5173/got-game.html`.
+- Earlier GoT demo: `http://127.0.0.1:5173/got-pov.html`.
 - Separate FE7 reference encounter: `http://127.0.0.1:5173/`.
 - Class/advancement comparison lab: `http://127.0.0.1:5173/mechanics-lab.html`.
 
@@ -65,12 +63,12 @@ This address works on the computer running Vite. A cloud environment's
 game as a website, forward its ports to your Mac, or preserve running servers.
 Restart Vite after an environment restart. To play on your Mac, run this
 checkout locally and open the GoT entry above, or download the
-[private playable ZIP](deliverables/got-first-levels/GoT-First-Levels-Demo.zip).
+[private playable ZIP](deliverables/got-v1-release/GoT-V1-Release.zip).
 Extract the whole ZIP; with Node 24 installed, open `Start-Demo.command` or run
 `node play-demo.mjs` from its extracted folder and open the printed URL.
-Chromium is the tested browser engine. Safari/Firefox, physical Mac launch and
-direct file opening remain unverified; use Chrome/Chromium for the closest
-match to the automated checks.
+Chromium, Firefox and Linux WebKit passed the release browser checks. Mobile
+touch is emulation; Safari, physical Mac/Finder launch, physical devices and
+direct file opening remain unverified.
 Do not expose the repository root or reference files to create a preview.
 
 In the separate FE7 reference encounter, select a player unit, choose a reachable destination and a command. Attack opens weapon selection and a forecast before confirmation. Back cancels uncommitted steps. End Player Phase runs the documented prototype AI policy.

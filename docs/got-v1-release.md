@@ -33,25 +33,25 @@ they are not FE7 evidence or final cast stats. Pending art stays separate.
 
 ## Must-have backlog and acceptance
 
-- [ ] A clear title/home screen offers New game and valid Continue; starting,
+- [x] A clear title/home screen offers New game and valid Continue; starting,
   loading, canceling and returning home preserve the intended campaign.
-- [ ] The four-lesson prologue hands off to all three encounters; final victory
+- [x] The four-lesson prologue hands off to all three encounters; final victory
   produces an explicit ending, saved completion and replay/new-game options.
-- [ ] Fixed loadouts and speed are readable in inspection and forecasts.
+- [x] Fixed loadouts and speed are readable in inspection and forecasts.
   Counter/follow-up order, range restrictions and lethal interruption agree
   between forecasts, actual damage, animation, AI, XP and saves.
-- [ ] Existing fixed progression/promotions, support/objective XP and per-stage
+- [x] Existing fixed progression/promotions, support/objective XP and per-stage
   checkpoints remain reliable; follow-ups cannot multiply participation XP.
-- [ ] Back, confirmation, Skip, reduced motion, interrupted reload, Save/Load,
+- [x] Back, confirmation, Skip, reduced motion, interrupted reload, Save/Load,
   defeat/retry and repeated end/continue flows have focused regressions.
-- [ ] Controls, feedback, help, keyboard access and phone layouts are usable;
+- [x] Controls, feedback, help, keyboard access and phone layouts are usable;
   product screens explain player decisions rather than developer internals.
-- [ ] Unit suite, TypeScript and all existing builds plus the isolated release
+- [x] Unit suite, TypeScript and all existing builds plus the isolated release
   build pass. The stable demo's 68 browser cases remain intact.
-- [ ] Release browser tests use real desktop/touch input. Run meaningful
+- [x] Release browser tests use real desktop/touch input. Run meaningful
   Chromium, Firefox and Linux WebKit checks where supported; record exact
   unsupported engines/dependencies rather than substituting a title smoke.
-- [ ] A reproducible ROM-free package contains the tested build, required
+- [x] A reproducible ROM-free package contains the tested build, required
   notices and a local-only Node launcher. Fresh extraction, hash verification,
   protected paths, repeated launch/shutdown and developer restart are checked.
 - [ ] Tested source, package and concise acceptance/restart notes are committed
@@ -72,38 +72,85 @@ service is authorized. Preserve existing reference-file serving protections.
 
 ## Current execution
 
-Parallel packages: deterministic exchange backend; ordered battle presentation;
-release home/forecast/end UX; separate tutorial persistence; cross-browser
-normal-input journeys; safe launcher/reproducible packaging. Next concrete
-checkpoint is an integrated release campaign with passing focused unit/input
-checks before broad acceptance and a downloadable release candidate.
+The finite local v1 is implemented and its automated acceptance is complete.
+Final artifact/notes publication to the private feature branch is the remaining
+handoff step. No additional gameplay feature is needed for this contract.
 
-First implementation checkpoint: separate release home/continue/ending,
-loadout/speed inspection and ordered full-exchange forecasts, keyboard map
-controls/help, deterministic backend, ordered counter/follow-up animation,
-isolated tutorial/battle persistence and reproducible packaging are implemented.
-The integrated unit suite passes **417 tests plus one existing FE7 Take TODO**;
-TypeScript and all four build commands pass. Four focused Chromium desktop/touch
-cases pass (including interrupted exchanges and storage recovery); complete
-campaign and cross-browser acceptance remain pending. Chromium, Firefox and
-Linux WebKit actual engine launches now work; WebKit uses verified task-local
-Linux libraries, with no system or credential changes. This is not a physical
-Mac or Safari claim. Do not label the candidate a final release before the
-remaining gates pass.
+| Gate | Result |
+| --- | --- |
+| Full unit suite | 417 pass; one pre-existing FE7 Take TODO |
+| TypeScript and production builds | Pass; all four builds |
+| Stable demo source regressions | 68/68, no failures/skips/flaky results |
+| Release source interactions | 21 distinct cases pass: initial 17 plus corrected WebKit-touch 4-case recheck |
+| Exact extracted release package | 20/20, no failures/skips/flaky results |
+| Fresh tracked-source reproduction | Pass at `d5a3ef1`; dependencies reused the installed cache |
+| Clean extraction and launcher | Pass; 85 HTTP checks, restart/shutdown, corruption refusal |
+| ROM/private file protection | Pass; source and package protections preserved |
+| Physical Mac/Finder, Safari, physical mobile | Untested |
+| Fresh network dependency installation | Untested |
 
-Packaging found and fixed an actual failure: the external Python ZIP subprocess
-timed out before creating an archive. The packager now uses a bounded Node-only
-ZIP_STORED writer. Standard CRC values, deterministic ordering and unsafe-member
-guards pass; Python's independent ZIP reader then verified every member's CRC,
-bytes, fixed date and executable mode in the actual archive. Two independent
-package outputs are byte-identical. Candidate 02 is 3,403,201 bytes, SHA256
-`9c7834350144fae27a8fa0a3832d4d9654c3226d2fb131b14d20db8028970918`,
-with 62 production, 66 served and 69 packaged files. Candidate 01 and its failure
-are preserved. No candidate archive is committed before browser/package gates.
+The five packaged browser profiles each pass four actual-input workflows:
+Chromium desktop/touch, Firefox desktop, Linux WebKit desktop/touch. Each
+profile completes the real tutorial, all three encounters, promotions and
+ending, then checks help/Back, full exchange forecasts/playback, interrupted
+Home/Continue/Save/Load, storage failure/corruption and keyboard entry. Source
+coverage additionally verifies preservation of populated legacy saves. These
+are real mouse/keyboard/tap journeys; no DOM-dispatched gameplay or debugger
+state fixture substitutes for completion. Mobile coverage is emulation.
 
-Broad gates now running: the earlier 68-case source regressions and 21 release
-source cases across Chromium desktop/touch, Firefox desktop, and Linux WebKit
-desktop/touch. The release cases cover the actual tutorial/three-trial ending,
-counter/follow-up forecasts and playback, interruption/Save/Load, storage
-recovery, keyboard entry and legacy-save preservation. Individual completed
-screenshots are progress evidence, not a substitute for final passing reports.
+Linux WPE WebKit reports `navigator.maxTouchPoints` as zero despite enabled
+emulated touch. Its initial four source cases stopped at that fixture check,
+before gameplay. The corrected fixture observes an actual trusted native
+`touchstart` with at least one touch from Playwright's tap; it does not spoof
+the property or dispatch an event. The four-case source recheck and all twenty
+package cases pass. The initial failed report is retained, not represented as
+a clean 21-case first run. Task-local verified Linux libraries enabled actual
+WebKit launches; no operating-system settings or credentials changed. Linux
+WebKit coverage is not a Safari or physical-device claim.
+
+The final archive is 3,403,201 bytes, SHA256
+`9c7834350144fae27a8fa0a3832d4d9654c3226d2fb131b14d20db8028970918`:
+62 production files, 66 served files and 69 ZIP members. Fresh tracked source
+reproduces all outputs and the whole archive byte for byte. The Node-only ZIP
+writer fixes an actual external-Python subprocess timeout; independent Python
+ZIP reading verified CRCs, fixed dates, permissions and every member's bytes.
+Python is not required to build/package/play. The earlier failed candidate is
+preserved outside Git. A missing staged HTML entry was caught and corrected in
+`d5a3ef1` before the fresh tracked-source gate; no missing source input remains.
+
+The clean-start audit launches from a path with spaces and unrelated working
+directory, without `node_modules`, using port 5174 while development occupies
+5173. It verifies all served hashes, HEAD/GET behavior, private/ROM/traversal and
+Host denials, POST rejection, SIGINT/SIGTERM shutdown, same-port restart and
+refusal of a damaged extraction before listening. The stable demo ZIP remains
+unchanged. [Durable acceptance summary](reference/got-v1-release-validation-2026-11-02.json).
+
+## Play and restart
+
+Download the [private release ZIP](../deliverables/got-v1-release/GoT-V1-Release.zip)
+from `codex/got-v1-release`. Extract the whole archive, install Node 24 if
+needed, then run `node play-demo.mjs` in the extracted folder and open its
+printed URL. Mac users may try `Start-Demo.command`; physical Finder and
+Gatekeeper behavior remains unverified. Keep the Terminal open; Ctrl+C stops
+the launcher. Use the same browser/profile and printed origin to resume saves.
+
+For development, use a clean separate checkout of `codex/got-v1-release`;
+preserve other worktrees' pending artwork. Run `npm ci`, `npm run dev`, then
+open `http://127.0.0.1:5173/got-game.html` using Vite's actual printed port.
+The cloud-local address is not a hosted owner-accessible demo. A Published
+environment snapshot does not deploy the game.
+
+Validation commands: `npm test`, `npx tsc --noEmit`, `npm run build`,
+`node scripts/build-gameplay-lab.mjs`, `node scripts/build-got-pov.mjs`,
+`npm run build:release`, `npm run test:e2e`, and `npm run test:release`.
+See [packaging prerequisites](release/PACKAGING.md). The cloud browser cache
+used `PLAYWRIGHT_BROWSERS_PATH=/workspace/.cache/pw-release` and
+`PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` because system ldconfig could
+not see the verified task-local WebKit libraries. Actual engine execution
+remained mandatory; these machine-specific paths are not a player prerequisite.
+
+Next external check: on the owner's Mac, record Node/browser versions, launch
+from a full extraction, start/continue/save/reload and stop with Ctrl+C. Record
+physical touch separately if tested. No automated defect remains open in this
+finite contract; final character art, wider story and deferred systems require
+separate scope. No merge or deployment is part of this handoff.
