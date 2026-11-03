@@ -89,16 +89,20 @@ protections. Mobile emulation is not physical-device validation. The historical
 [browser record](docs/reference/browser-validation-2026-11-01.json) retains its
 original failed attempts and instrumented-fixture limits; the
 [milestone record](docs/fe7-playable-milestone.md) documents the current suite.
-The combined browser command also runs 16 separate mechanics-lab cases and
-ten POV cases, four prologue-control cases and eight combat-playback cases, for
-**56 passing cases** in total (28 desktop, 28 mobile touch). The source flows complete the actual 28-passage
+The combined browser command also runs 16 mechanics-lab cases, ten POV cases,
+four prologue-control cases, eight combat-playback cases, two campaign-sequence
+cases, eight inspection/navigation cases and two startup-focus cases, for
+**68 passing cases** in total (34 desktop, 34 mobile touch), with no skips or
+flaky retries in the final single-worker gate. The source flows complete the actual 28-passage
 opening, including all four real tutorial lessons, before playing the mission.
 The latest lab design is recorded in the
 [class and advancement working draft](docs/got-classes-and-advancement.md).
-The current combat demo passed four exact packaged workflows: normal-motion
-combat and the complete tutorial-to-victory flow on desktop and mobile touch,
-through its actual Node launcher. All runtime bytes stayed unchanged; there
-were no external app requests or page errors. Earlier tutorial/POV ZIPs remain
+The current demo passed eight packaged workflows: normal-motion combat, full
+tutorial-to-victory, all three encounters/progression/replay, and delayed-asset
+startup input on desktop and mobile touch through its actual Node launcher.
+All runtime bytes stayed unchanged. Final README/manifest delivery notes were
+then updated with an additional fresh launcher/hash/HTTP smoke; all 62 game
+files and both launchers remain identical. Earlier tutorial/POV ZIPs remain
 historical checkpoints. Physical devices, direct-file opening and Finder
 double-click behavior remain untested; the local HTTP launcher is verified.
 
@@ -124,7 +128,7 @@ sequences remain deferred.
 node scripts/audit-reevaluation.mjs
 ```
 
-This diagnostic executes our rules only and reports source hashes; its recorded audit predates the second runtime pass. The current combined unit suite has 350 passing tests and one explicit FE7 Take TODO, covering FE7, the class lab, prologue/tutorial, tactics, combat presentation and the launcher. Passing checks do not establish fidelity for untested systems.
+This diagnostic executes our rules only and reports source hashes; its recorded audit predates the second runtime pass. The current combined unit suite has 369 passing tests and one explicit FE7 Take TODO, covering FE7, the class lab, prologue/tutorial, tactics, combat presentation and the launcher. Passing checks do not establish fidelity for untested systems.
 
 ## Reference Research
 

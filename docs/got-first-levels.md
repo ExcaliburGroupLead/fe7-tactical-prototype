@@ -19,9 +19,11 @@ No existing artwork was overwritten. Only selected runtime prologue art and
 notices belong in this development checkpoint; source masters/review material
 remain separate.
 
-Checkpoint validation: **369 unit tests pass plus one existing FE7 Take TODO**,
-TypeScript and all three production builds pass. The full source browser run
-passed **66/66** (33 desktop/33 mobile touch). The first package run passed five
+Final checkpoint validation: **369 unit tests pass plus one existing FE7 Take
+TODO**, TypeScript and all three production builds pass. The final full browser
+gate passed **68/68** (34 desktop/34 mobile touch), with no skips, failures or
+flaky retries, using the repository's single worker. The earlier 66-case run
+also passed. The first package run passed five
 of six workflows and exposed a late animation assertion that could read the
 next enemy clip. The test now captures the actual completed player frame with
 a read-only observer, retaining the defeat/HP/fall-angle assertions.
@@ -37,7 +39,7 @@ plus two startup regressions). The broader two-worker source run passed 67/68;
 its only failure was a late tutorial lunge observation after the actor returned
 to his origin. That assertion now captures the actual non-origin pose before
 later checks, with all commitment/parry/motion assertions retained. The final
-68-case gate uses the repository's single-worker configuration. The initial
+68-case single-worker gate now passes. The initial
 reports and old ZIP are preserved, not relabeled as passing.
 
 Fresh extracted launcher checks on the first package passed (81 HTTP checks,
@@ -47,6 +49,9 @@ only README and its manifest hash; all 62 runtime files and both launchers are
 identical to the browser-tested revision. The final ZIP passed its own fresh
 CLI/hash/HTTP smoke. Physical Mac/devices remain untested. The package is handed
 off as a private Git branch file, not a public deployment or Library upload.
+The [durable validation record](reference/got-first-levels-validation-2026-11-02.json)
+records exact counts, artifact identity, limits and preserved failure evidence.
+No demo-blocking automated finding remains in this bounded completion pass.
 
 ## Scope and content boundary
 
@@ -97,15 +102,15 @@ further work.
 
 ## Expanded acceptance
 
-Pending implementation verification:
+Playable first-levels acceptance passed November 2, 2026:
 
-- [ ] Tutorial and all three encounters are playable through normal controls.
-- [ ] Progression/promotions carry across stages; retries cannot farm rewards.
-- [ ] Save/load works in later briefings, battles, enemy phases and final results.
-- [ ] Enemy inspection and threat previews consume no action or movement.
-- [ ] Desktop and mobile touch browser workflows complete the sequence.
-- [ ] Unit suite, TypeScript and all production builds pass.
-- [ ] A fresh extracted ROM-free package passes the tested local launcher path.
+- [x] Tutorial and all three encounters are playable through normal controls.
+- [x] Progression/promotions carry across stages; retries cannot farm rewards.
+- [x] Save/load works in later briefings, battles, enemy phases and final results.
+- [x] Enemy inspection and threat previews consume no action or movement.
+- [x] Desktop and mobile touch browser workflows complete the sequence.
+- [x] Unit suite, TypeScript and all production builds pass.
+- [x] A fresh extracted ROM-free package passes the tested local launcher path.
 
 Mobile browser checks are emulated touch, not physical device tests. Physical
 Mac Finder/Gatekeeper launch remains untested from this Linux environment.
@@ -120,6 +125,13 @@ The first pushed checkpoint is `a0a30fc3382378051fafa68baf20394953985763` on
 The remote branch/commit was verified after the push. GitHub reports PRIVATE.
 No signing credentials were configured or created; ordinary commits meet the
 owner's clarified workflow.
+
+Runtime fix `906d0dc` and artifact/test checkpoint `c4ec95d` were also pushed
+and verified. GitHub's contents API confirms the 2,092,473-byte ZIP has blob
+`70d050884291174dcb052100158846e331eea500`, matching the local Git object.
+The final notes commit follows these checkpoints; game and archive bytes remain
+unchanged. Only untracked imported art/masters/review metadata remain local;
+they were preserved and excluded from the development commits.
 
 Use a separate private checkout if an existing machine has unfinished artwork.
 Inspect its status first; do not reset it, blanket-stage it or force a branch
@@ -161,18 +173,16 @@ The private Git source branch and its ROM-free ZIP are the cross-machine handoff
 
 ## Prioritized continuation
 
-1. Finish current source/package browser acceptance, retain any initial failure
-   evidence, and push the final verification/handoff notes as a second checkpoint.
-2. Deepen regular tactical combat toward the verified FE7 baseline in a separate
+1. Deepen regular tactical combat toward the verified FE7 baseline in a separate
    versioned GoT rules adapter. Current single-strike/no-counter behavior must
    remain explicit until the replacement, forecasts, animations and saves agree.
    Use the existing gameplay design record for concrete next mechanics work.
-3. Integrate approved cast/classes/animation frames and authored story battles
+2. Integrate approved cast/classes/animation frames and authored story battles
    with the other workstream. Later Wolves/Secrets scenes need checkpoint and
    transition acceptance; do not count their passages as tactical encounters.
-4. Tune class growth, promotion benefits and encounter difficulty with player
+3. Tune class growth, promotion benefits and encounter difficulty with player
    feedback. Prototype trainee levels/rewards are not final campaign balance.
-5. Complete physical Mac/device acceptance when those devices are available.
+4. Complete physical Mac/device acceptance when those devices are available.
    Direct-file opening and public hosting are not substitutes for this tested
    local-HTTP path; hosting still needs a separately authorized destination.
 

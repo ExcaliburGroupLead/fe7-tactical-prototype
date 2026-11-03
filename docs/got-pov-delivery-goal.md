@@ -3,6 +3,8 @@
 Target confirmed by the owner: **Tuesday, November 3, 2026, 6:00 PM
 America/Chicago** (CST; November 4, 00:00 UTC).
 
+**Current first-levels acceptance:** tutorial + three connected encounters now pass 369 units (+1 pre-existing FE7 TODO), TypeScript/all three builds, 68 source browser cases and eight packaged workflows. The ROM-free ZIP is available on the private feature branch under `deliverables/got-first-levels/`; [acceptance, limitations and restart steps](got-first-levels.md). The full game, deeper FE7 combat, final cast/art/balance and physical-device checks remain active work.
+
 **Latest expansion and workflow:** the owner now asks for the first few levels,
 with parallel mechanics/design work. The active target is the tutorial plus
 three connected tactical encounters; [current checklist, decisions and handoff](got-first-levels.md).
@@ -18,7 +20,7 @@ continue into actual combat animation and delivery refinement rather than
 stopping after recommendations. [Combat playback implementation and acceptance](got-combat-animation.md).
 The animation milestone now passes real desktop/mobile interaction,
 save/skip/load/reduced-motion integrity, full regressions/builds and the exact
-private demo package. Latest demo-ready checkpoint: **350 unit tests plus one
+private demo package. Earlier combat demo-ready checkpoint: **350 unit tests plus one
 existing FE7 TODO, 56 source browser cases, four exact-package workflows and
 all three builds passed**. Download
 `/workspace/got-combat-demo/GoT-Playable-Demo.zip`; its local launcher opens
