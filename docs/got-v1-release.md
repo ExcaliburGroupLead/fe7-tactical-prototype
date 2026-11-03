@@ -72,6 +72,98 @@ service is authorized. Preserve existing reference-file serving protections.
 
 ## Current execution
 
+### Browser-accessible handoff investigation
+
+After the local ZIP handoff, the owner clarified that the game should open in
+a browser. The task is to prepare a narrowly scoped hosted option from the
+verified ROM-free production outputs, keeping the repository and reference
+files inaccessible. A cloud-local Vite address and a downloadable ZIP do not
+satisfy that request. Deployment, provider/account selection, audience, new
+credentials, terms acceptance and visibility changes remain unauthorized;
+do not create or publish a site while preparing the option.
+
+The current opening is explicitly recorded in `docs/release/CREDITS.txt` as an
+adaptation of *A Game of Thrones* with supplied story/dialogue/art. The record
+does not establish rights for unrestricted public distribution. Review rights
+and audience before publication. The bare `dist/got-release` output also omits
+the credits and dependency licenses included in the local ZIP, so a hosting
+artifact needs the applicable notices as well as only the approved runtime
+files. Investigate static routing, browser saves, access control, cost and
+provider prerequisites; verify the exact prepared artifact locally. Preserve the
+tested branch, pending artwork, original package and serving protections.
+
+Investigation: this private repository has no configured Pages site, and the
+read-only GitHub Pages API returned 403 for the current integration, so its
+actual entitlement and settings are unknown. No configured hosting account,
+provider CLI or deployment credentials were found. A candidate is Cloudflare
+Pages Direct Upload, which can receive only an audited static directory without
+connecting the private repository. Its `pages.dev` URL is provider-assigned;
+the exact address, account eligibility, price/limits and access controls depend
+on the account and chosen configuration. A normal public URL exposes all
+delivered HTML, JavaScript and art to its visitors. Do not assume a public URL
+is private or that an access policy was configured before the first upload.
+[Direct Upload documentation](https://developers.cloudflare.com/pages/get-started/direct-upload/),
+[Pages limits](https://developers.cloudflare.com/pages/platform/limits/),
+and [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+Cloudflare documents Free-plan static asset requests without Functions as free
+and unlimited, with 20,000 files/site and 25 MiB/file limits; account eligibility,
+terms and any access-control charges are unverified. Direct Upload cannot later
+be switched to Git integration. Its preview-only access policy does **not**
+protect production: the production domain requires separately configured
+access. An empty project before upload is documented, but protection of every
+production alias before the first nonempty upload has not been established for
+an available account. Do not upload the actual content until the selected
+audience, rights and access protection have been explicitly resolved. See
+[pricing](https://developers.cloudflare.com/pages/functions/pricing/),
+[preview access](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
+and [production access caveats](https://developers.cloudflare.com/pages/platform/known-issues/).
+
+Scoped audit of the existing 62-file release found no exact hash match to the
+three reference ROM files, source maps, reference-ROM paths or common credential
+patterns. All 53 PNGs contain only image-data chunks, without textual/EXIF
+metadata. This is a targeted scan, not proof that all secrets or rights issues
+are absent. The application uses browser localStorage; saves do not sync across
+devices and a new hosted origin will not inherit local-launcher saves.
+`docs/release/CREDITS.txt` documents the adapted story, while the two forest
+provenance records identify CraftPix image references used in generation.
+[CraftPix research](research/craftpix-assets-2026-11-01.md) records that its
+terms leave this inference use unresolved. Neither a violation nor clearance
+has been established; review rights/terms and intended audience before sharing.
+
+Prepared candidate: `/workspace/got-v1-host-preparation/site` contains 65 files:
+the 62 hash-verified production outputs, credits and two runtime dependency
+licenses. It excludes the launcher, manifest, source, ROMs and unrelated art.
+An independent extraction matches every byte; the largest file is 1,425,129
+bytes and total content is 3,370,031 bytes. The candidate is local and has not
+been deployed. To reproduce it from the private tracked ZIP on a development
+machine with Python 3:
+
+```sh
+python3 scripts/prepare-got-v1-static.py \
+  deliverables/got-v1-release/GoT-V1-Release.zip \
+  /path/to/new-static-directory \
+  --inventory /path/to/new-inventory.json
+```
+
+Both output paths must be new, and the inventory must be outside the served
+directory. The script verifies the accepted ZIP SHA256, manifest hashes,
+expected file counts and safe paths. Compare its inventory with
+[`got-v1-static-inventory-2026-11-02.json`](reference/got-v1-static-inventory-2026-11-02.json).
+Upload only the new static directory if a future deployment is authorized;
+never upload the checkout or `reference-roms/`. Open `/got-game.html` on the
+chosen HTTPS origin; there is no default `index.html`. Disable directory
+listings and keep the game and tutorial on the same origin. Browser saves are
+specific to that origin and profile.
+
+Local static validation passes: 4/4 existing Chromium desktop/touch actual-input
+cases, plus nested-path start/tutorial/reload/Continue on both profiles. All 65
+HTTP file hashes match; source, ROM, launcher, manifest and traversal probes
+return 404. The nested smoke initially asserted that an intentionally hidden
+status was visible; its corrected text assertion passed. A favicon request
+returns 404 without blocking play. These checks establish neither production
+provider configuration nor physical-device/Safari coverage. Full local reports
+are under `/workspace/got-v1-host-preparation/` while this environment lasts.
+
 The finite local v1 is implemented and its automated acceptance is complete.
 The package and acceptance notes were pushed and the private branch/artifact
 were verified at commit `cc6276c44cbc71ee6c19a45af97353063ff99df4` (Git blob
