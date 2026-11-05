@@ -32,6 +32,6 @@
 @media(max-width:600px){
  .combat-player{padding:12px}.combat-player-heading h2{font-size:23px}.combat-player .combat-eyebrow{font-size:8px;letter-spacing:.1em}
  .combat-hud{gap:6px;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr)}.combat-hud>div{padding:8px}.combat-hud strong{font-size:16px}.combat-unit-role{font-size:8px;letter-spacing:.04em}
- .combat-arena{height:220px}.combat-fighter{width:64px;height:80px;bottom:22px}.combat-native-sprite{width:64px;height:64px;top:12px}
+ .combat-arena{height:220px}.combat-fighter{width:64px;height:80px;bottom:22px}.combat-native-sprite{width:128px;height:128px;left:-32px;top:-48px}
  .combat-projectile{bottom:75px}.combat-impact{bottom:28px}.combat-amount{bottom:105px}
 }

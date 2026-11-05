@@ -38,3 +38,12 @@ test("normal motion samples PNG poses and skip ends the same clip", async ({ pag
   await expect(page.locator("#pov-combat")).toHaveAttribute("data-reduced-motion","true");
   await expect(page.locator("#pov-combat-actor .combat-native-sprite")).toHaveAttribute("src",/waymar_royce/);
 });
+
+test("missing PNG falls back to the neutral figure without locking playback", async ({page}) => {
+  await page.route("**/waymar_royce.png",route=>route.abort());
+  await page.goto("/got-visual.html");
+  await expect(page.locator("#pov-combat")).toHaveAttribute("data-busy","false");
+  await expect(page.locator("#pov-combat-actor")).toHaveAttribute("data-sprite","false");
+  await expect(page.locator("#pov-combat-actor .combat-pixel-figure")).toBeVisible();
+  await expect(page.locator("#pov-combat-target-hp")).toHaveText("16/24 HP");
+});

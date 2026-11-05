@@ -214,10 +214,17 @@ playback clock. Build an isolated review entry with existing cast sprites and
 neutral melee/bow/care coverage; do not bind cast to training roles.
 
 - [x] Inspect release renderer, native art and proposed 64×64 contract.
-- [ ] Implement responsive battle frame and optional sprite adapter.
-- [ ] Add visual workbench, offline Forge asset QA and browser coverage.
-- [ ] Verify build, timing/save regressions, desktop/touch screenshots; push.
+- [x] Implement responsive battle frame and optional sprite adapter.
+- [x] Add visual workbench, offline Forge asset QA and browser coverage.
+- [x] Verify build, timing/save regressions, desktop/touch screenshots; push.
 
 Constraints: missing bow/care/hurt animation sets; referenced browser-harness
 skill absent from this environment. Use existing Playwright tooling. No paid
 generation, external asset upload, merge or deployment.
+
+Visual checkpoint: 417 unit tests passed (one existing TODO), 14 desktop/touch
+playback/workshop tests passed; final sprite-size polish passed 6 targeted
+workshop tests. Both release and visual builds pass. Production review smoke
+passes. [Visual handoff, screenshots and remaining art work](visual-review/README.md).
+Next: owner visual review, complete missing poses, then explicit cast bindings
+in authored encounters. No merge/deployment or provider generation performed.
