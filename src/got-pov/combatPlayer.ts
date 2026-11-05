@@ -2,7 +2,19 @@ import { combatDuration, combatFrame, combatQueueLabel, combatStrikeLabel, type 
 import type { BattleUnit } from "./types";
 import "./combatPlayer.css";
 
+export interface CombatSprite {
+  /** Repository-owned, preloaded 64×64 PNGs, facing right, feet at (32,60). */
+  ready: string;
+  prepare?: string;
+  strike?: string;
+  recover?: string;
+  hurt?: string;
+  defeated?: string;
+}
+
 export interface CombatPlayerOptions {
+  /** Explicit content binding only; never infer identity from a class or costume. */
+  spriteFor?(unit: BattleUnit): CombatSprite | undefined;
   onComplete(): void;
   onBusyChange?(busy: boolean): void;
 }
@@ -71,14 +83,14 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
   region.setAttribute("role", "region");
   region.setAttribute("aria-label", "Combat playback");
   region.innerHTML = `
-    <div class="combat-player-heading"><div><p class="combat-eyebrow">ENCOUNTER</p><h2>Combat</h2><p id="pov-combat-strike" class="combat-strike" hidden></p></div><button id="pov-combat-skip" type="button">Skip animation</button></div>
+    <div class="combat-player-heading"><div><p class="combat-eyebrow">A CHRONICLE OF ICE & STEEL</p><h2>Combat</h2><p id="pov-combat-strike" class="combat-strike" hidden></p></div><button id="pov-combat-skip" type="button">Skip animation</button></div>
     <div class="combat-hud">
-      <div><strong id="pov-combat-actor-name"></strong><p id="pov-combat-actor-hp"></p><progress id="pov-combat-actor-bar" aria-label="Acting unit HP"></progress></div>
+      <div><span id="pov-combat-actor-role" class="combat-unit-role"></span><strong id="pov-combat-actor-name"></strong><p id="pov-combat-actor-hp"></p><progress id="pov-combat-actor-bar" aria-label="Acting unit HP"></progress></div>
       <span class="combat-hud-versus" aria-hidden="true">×</span>
-      <div><strong id="pov-combat-target-name"></strong><p id="pov-combat-target-hp"></p><progress id="pov-combat-target-bar" aria-label="Target HP"></progress></div>
+      <div><span id="pov-combat-target-role" class="combat-unit-role"></span><strong id="pov-combat-target-name"></strong><p id="pov-combat-target-hp"></p><progress id="pov-combat-target-bar" aria-label="Target HP"></progress></div>
     </div>
     <div class="combat-arena" aria-hidden="true">
-      <div class="combat-ground"></div><div class="combat-distant-hills"></div>
+      <div class="combat-moon"></div><div class="combat-treeline"></div><div class="combat-ground"></div><div class="combat-distant-hills"></div>
       <div id="pov-combat-actor" class="combat-fighter combat-fighter-actor"><div class="combat-facing"></div></div>
       <div id="pov-combat-target" class="combat-fighter combat-fighter-target"><div class="combat-facing"></div></div>
       <div id="pov-combat-projectile" class="combat-projectile" hidden><svg viewBox="0 0 52 14"><path d="M1 7 H47 M39 1 L49 7 L39 13 M8 3 L13 7 L8 11" fill="none" stroke="#e6dec0" stroke-width="3"/></svg></div>
@@ -114,10 +126,40 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     bar.max = maximum; bar.value = value;
   }
 
+  const boundSprites = new Map<HTMLElement, CombatSprite>();
+  function mountFigure(facing: HTMLElement, unit: BattleUnit) {
+    facing.innerHTML = figureMarkup(unit);
+    boundSprites.delete(facing);
+    const sprite = options.spriteFor?.(unit);
+    facing.parentElement!.dataset.sprite = String(Boolean(sprite));
+    if (!sprite) return;
+    boundSprites.set(facing, sprite);
+    const img = document.createElement("img");
+    img.className = "combat-native-sprite"; img.alt = ""; img.draggable = false;
+    img.addEventListener("error", () => {
+      boundSprites.delete(facing); img.remove();
+      facing.parentElement!.dataset.sprite = "false";
+    }, { once: true });
+    img.src = sprite.ready;
+    facing.append(img);
+  }
+  function pose(facing: HTMLElement, action: string) {
+    const sprite = boundSprites.get(facing);
+    if (!sprite) return;
+    const key = action === "defeat" ? "defeated" : action;
+    const url = sprite[key as keyof CombatSprite] ?? sprite.ready;
+    const img = facing.querySelector<HTMLImageElement>(".combat-native-sprite")!;
+    if (img.getAttribute("src") !== url) img.src = url;
+  }
+
   function mountClip(clip: CombatClip) {
     mountedClip = clip.id;
     announcedStage = "";
-    actorFacing.innerHTML = figureMarkup(clip.actor); targetFacing.innerHTML = figureMarkup(clip.target);
+    mountFigure(actorFacing, clip.actor); mountFigure(targetFacing, clip.target);
+    for (const [side, unit] of [["actor", clip.actor], ["target", clip.target]] as const) {
+      node(`#pov-combat-${side}-role`).textContent = `${unit.team === "player" ? "Ally" : "Opponent"} · ${roleOf(unit) === "medic" ? "Care" : roleOf(unit) === "bow" ? "Ranged" : "Melee"}`;
+      node(`#pov-combat-${side}-name`).parentElement!.dataset.team = unit.team;
+    }
     actorFigure.dataset.role = roleOf(clip.actor); targetFigure.dataset.role = roleOf(clip.target);
     actorFigure.dataset.team = clip.actor.team; targetFigure.dataset.team = clip.target.team;
     node("#pov-combat-actor-name").textContent = clip.actor.name;
@@ -142,6 +184,8 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     region.dataset.reducedMotion = String(reduced);
     actorFigure.dataset.action = frame.actorAction; targetFigure.dataset.action = frame.targetAction;
     setHP("#pov-combat-target-hp", frame.displayTargetHp, clip.target.maxHp);
+    pose(actorFacing, reduced ? "ready" : frame.actorAction);
+    pose(targetFacing, reduced ? "ready" : frame.targetAction);
     const hit = frame.stage === "impact" || frame.stage === "recover" || frame.stage === "complete";
     const progress = frame.progress;
     const width = arena.clientWidth;
@@ -151,7 +195,7 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     const contactDistance = Math.max(20, targetCenter - actorCenter - figureWidth * .7);
     const approach = !clip.ranged ? Math.sin(Math.PI * clamp((progress - (clip.type === "heal" ? .08 : .12)) / (clip.type === "heal" ? .72 : .76))) : 0;
     const recoil = frame.targetAction === "hurt" ? Math.sin(Math.PI * clamp((progress - .46) / .32)) * 13 : 0;
-    const falling = frame.targetAction === "defeat" ? clamp((progress - .48) / .38) : 0;
+    const falling = frame.targetAction === "defeat" && !boundSprites.get(targetFacing)?.defeated ? clamp((progress - .48) / .38) : 0;
     actorFigure.style.transform = reduced ? "none" : `translateX(${Math.max(0, approach) * contactDistance}px)`;
     targetFigure.style.transform = reduced ? "none" : `translateX(${recoil}px) translateY(${falling * 20}px) rotate(${-falling * 78}deg)`;
     targetFigure.style.opacity = clip.defeated && hit ? String(reduced ? .45 : lerp(1, .3, falling)) : "1";
