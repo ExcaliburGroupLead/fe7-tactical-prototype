@@ -15,7 +15,8 @@
     "reference:observe": "node tools/reference/observe-fe7.mjs",
     "reference:observe:extended": "node tools/reference/observe-fe7-extended.mjs",
     "test:watch": "vitest",
-    "build:visual": "tsc --noEmit && node scripts/build-got-visual.mjs"
+    "build:visual": "tsc --noEmit && node scripts/build-got-visual.mjs",
+    "prepare:visual-preview": "npm run build:visual && node scripts/prepare-got-visual-preview.mjs"
   },
   "dependencies": {
     "lucide": "^0.577.0",

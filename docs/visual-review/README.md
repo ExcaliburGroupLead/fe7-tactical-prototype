@@ -97,3 +97,48 @@ reload/load/new-campaign cancellation and no duplicate rewards.
 
 No external access or permission blocker. The referenced
 `~/src/browser-harness/SKILL.md` was absent; repository Playwright tests were used.
+
+## Browser review without a download — preparation, not publication
+
+Recommended next step: a new owner-private ChatGPT Site containing only the
+visual workshop. Sites' private deployment operation verifies that the current
+owner is the sole allowed viewer, with no groups. Private browser access uses
+sign-in. Do not fall back to public access if owner-only verification fails.
+This is still a production hosting deployment, not merely a local preview.
+
+`npm run prepare:visual-preview` builds and prepares
+`dist/got-visual-preview/index.html` plus its two hashed JS/CSS files; a sibling
+JSON receipt records source commit, file hashes and bytes. About 97 KB total.
+Selected sprite PNGs are embedded in the JS and therefore are part of any
+upload. No full repository, Git history, ROMs, saves, galleries or credentials
+belong in this upload. A noindex tag discourages indexing but is not security.
+This folder has no authentication itself; owner-only hosting must enforce it.
+The standalone wordmark links to the hosted root; source development retains
+its original workshop entry link.
+
+Nothing was registered, uploaded, published or exposed through a tunnel.
+The current local server is loopback-only. The environment advertises remote
+desktop support, but this tool session offers no usable viewer/port-forward
+handoff; no verified externally reachable private preview URL exists.
+
+Required authorization: create and publish a new owner-private Site, uploading
+only this workshop and its selected sprite bytes. No collaborators, public
+access, custom domain, API integrations or generation services are needed.
+Hosting billing/quotas were not exposed in the available tool documentation;
+no claim of free hosting is made. Suggested spending constraint: existing
+included capacity only; stop before any new charge or paid upgrade.
+
+After authorization, use the Sites registration/source/packaging workflow in
+an isolated sanitized project, retain its returned project ID, push only the
+prepared static source, and deploy through the owner-private operation. Do
+not point its source synchronization at this entire game repository. Preserve
+owner-only access and confirm a succeeded deployment before sharing its URL.
+
+PR #1 CI check on November 5: head `0084aa2`, no status checks, no workflow
+runs, and no `.github/workflows` directory. This is missing CI coverage, not a
+failing test. Local checks above are the current evidence. Repository visibility
+is private. Reading Actions enablement/permissions returned HTTP 403
+`Resource not accessible by integration`; account/admin access is needed to
+confirm that setting. No credential or permission changes were attempted.
+An actionable follow-up is a scoped PR workflow for unit tests, visual build
+and Chromium playback checks, after confirming Actions availability/quota.
