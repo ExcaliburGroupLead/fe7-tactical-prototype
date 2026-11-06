@@ -1,0 +1,19 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-466b222a-20f7-4f3b-9287-996b755b47ac.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/props/masters/execution-stump-v01.png",
+  "refs": [],
+  "prompt": "../prompts/execution-stump-v01.txt",
+  "transparent_background": true,
+  "status": "selected_master_exported_and_technically_verified",
+  "output_sha256": "db795af499356a4839ec41d243227fb6243465ae5b0b677e1662018a290bed6e",
+  "output_dimensions": [
+    1828,
+    860
+  ],
+  "output_repository_path": "assets/got-book-one/wolves-of-winterfell/art/props/masters/execution-stump-v01.png",
+  "prompt_sha256": "87d1c04545abad8b858643edc746dea21a87e256bccccdd460cd23d4e2bfcee0",
+  "generation_vs_processing": "Built-in imagegen generated artwork; local deterministic tools only select exact source RGBA tuples, pad and pack.",
+  "references_repository_paths": [],
+  "reference_sha256": {}
+}

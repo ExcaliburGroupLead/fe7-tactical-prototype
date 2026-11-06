@@ -1,1 +1,18 @@
-{"name":"arya-01-model-v02","source":"/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-90842d06-997a-4323-9eae-50c94be5b31b.png","out":"/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/arya-01-model-v02.png","prompt":"/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/arya-01-model-v02.txt","references":["/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/arya-01-model-v01.png"],"route":"built-in imagegen","request":"Add daggers like a thief; preserve Needle as alternate, book-one child identity and left handedness","status":"approval_pending"}
+{
+  "name": "arya-01-model-v02",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-90842d06-997a-4323-9eae-50c94be5b31b.png",
+  "out": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/arya-01-model-v02.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/prompts/arya-01-model-v02.txt",
+  "references": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/arya-01-model-v01.png"
+  ],
+  "route": "built-in imagegen",
+  "request": "Add daggers like a thief; preserve Needle as alternate, book-one child identity and left handedness",
+  "status": "approval_pending",
+  "visual_qa": {
+    "status": "usable approval draft",
+    "notes": [
+      "Four full-body views retain child proportions and practical clothes; two small sheathed daggers added."
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "forest-props-simple-v01.png",
+    "sha256": "07e2b0fb71b637db22ac422bd07b16ca54331a3a83573f286c50ed60cef40840",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 901169,
+      "partial_alpha_pixels": 671695,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 271030
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "forest-sentinel-v01-extraction.json",
+    "config_sha256": "ab012fb5200cd507cd5b08557a44c67fd0e19d8eb34a5ef821683739a6a40f92",
+    "scale": {
+      "numerator": 145,
+      "denominator": 570,
+      "value": 0.2543859649122807
+    },
+    "canvas": [
+      192,
+      160
+    ],
+    "anchor": [
+      96,
+      156
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "forest-sentinel-v01-atlas.png",
+    "sha256": "89317839673fcfb3b458d95e5d9bf7fcdd0fdf903e83df42938c5a18dd1a3de0",
+    "size": [
+      192,
+      160
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "forest-sentinel-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "sentinel",
+      "file": "sentinel.png",
+      "sha256": "89317839673fcfb3b458d95e5d9bf7fcdd0fdf903e83df42938c5a18dd1a3de0",
+      "decoded_rgba_sha256": "d4779abf83698e19978fc9a95f3a2fb73c47f94dbf5b46996a80bc75696987e8",
+      "source_rect_xyxy": [
+        350,
+        0,
+        795,
+        590
+      ],
+      "source_alpha_bbox_xyxy": [
+        350,
+        0,
+        795,
+        590
+      ],
+      "source_anchor": [
+        614,
+        581
+      ],
+      "source_regions_xyxy": [
+        [
+          350,
+          0,
+          795,
+          590
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 145,
+        "denominator": 570,
+        "value": 0.2543859649122807
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 102,
+      "source_visible_pixels": 141655,
+      "sampled_visible_source_pixels": 9183,
+      "source_visible_pixels_not_sampled": 132472,
+      "native_alpha_bbox_xyxy": [
+        29,
+        8,
+        142,
+        158
+      ],
+      "output_anchor": [
+        96,
+        156
+      ],
+      "output_visible_samples": 9183,
+      "alpha": {
+        "transparent_pixels": 21537,
+        "partial_alpha_pixels": 9183,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 7971
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

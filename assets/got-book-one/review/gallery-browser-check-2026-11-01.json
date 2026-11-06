@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-01",
+  "status": "final_browser_recheck_unavailable",
+  "earlier_successful_checks": [
+    {
+      "page": "stark-family/index.html",
+      "viewport_width": 1728,
+      "images": 22,
+      "parents_present": true,
+      "horizontal_overflow": false,
+      "phase": "during generation"
+    },
+    {
+      "page": "world-design/index.html",
+      "viewport_width": 390,
+      "images": 24,
+      "horizontal_overflow": false,
+      "phase": "during generation"
+    },
+    {
+      "page": "baratheon-family/index.html",
+      "viewport_width": 390,
+      "images": 10,
+      "horizontal_overflow": false,
+      "phase": "during generation"
+    }
+  ],
+  "final_attempts": [
+    "Five-page final sweep failed: no close frame received or sent.",
+    "Reset only task browser-harness daemon once; Chrome was not restarted.",
+    "Reconnect failed: CDP WS handshake timed out."
+  ],
+  "scope_limit": "Final TV revisions and complete77-sheet availability were verified on disk, not in a completed final browser sweep. Earlier layout observations remain valid for those snapshots only.",
+  "file_validation": "gallery-file-check-2026-11-01.json",
+  "technical_validation": "forge-inspection-2026-11-01.json"
+}

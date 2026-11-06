@@ -1,0 +1,173 @@
+{
+  "status": "pass_gallery_and_local_artifact_checks",
+  "date": "2026-11-01",
+  "method": "Actual existing user Chrome via browser-harness, file URL; final reload and desktop/mobile emulation screenshots plus read-only local path/PNG-header/atlas-frame verification.",
+  "sprite_approval_status": "pending_visual_review",
+  "final_desktop": {
+    "url": "file:///Users/parthbhateja/Documents/ChatGPT/fire%20emblem%20vibe%20coded%20game/assets/got-book-one/pixel-sprites/index.html",
+    "viewport": [
+      1728,
+      901
+    ],
+    "cards": 94,
+    "ready": 94,
+    "missing": 0,
+    "unexpectedSize": 0,
+    "loadedImageElements": 188,
+    "nativeCssSizes": [
+      "64x64"
+    ],
+    "enlargedCssSizes": [
+      "256x256"
+    ],
+    "imageRendering": [
+      "pixelated"
+    ],
+    "disabledDownloads": 0,
+    "duplicateIds": [],
+    "pageOverflow": false,
+    "availability": "94 of 94 sprites available \u00b7 review pending",
+    "downloads": [
+      {
+        "label": "Download atlas PNG \u2193",
+        "href": "native/atlas.png"
+      },
+      {
+        "label": "Download atlas JSON \u2193",
+        "href": "native/atlas.json"
+      },
+      {
+        "label": "Export manifest \u2193",
+        "href": "native/manifest.json"
+      },
+      {
+        "label": "Source roster \u2193",
+        "href": "roster.json"
+      }
+    ]
+  },
+  "final_mobile": {
+    "four_times": {
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "pageOverflow": false,
+      "ready": 94,
+      "enlarged": [
+        256,
+        256
+      ],
+      "native": [
+        64,
+        64
+      ],
+      "stageClient": 352,
+      "stageScroll": 352
+    },
+    "six_times": {
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "pageOverflow": false,
+      "enlarged": [
+        384,
+        384
+      ],
+      "stageClient": 352,
+      "stageScroll": 400,
+      "stageOverflow": "auto"
+    },
+    "physical_device_test": false
+  },
+  "final_files": {
+    "roster_count": 94,
+    "unique_ids": 94,
+    "embedded_roster_matches_file": true,
+    "native_files": 94,
+    "native_all_64x64_RGBA8": true,
+    "unique_source_boards": 77,
+    "static_page_references": 10,
+    "missing_local_references": [],
+    "atlas_frames": 94,
+    "atlas_ids_match_roster": true,
+    "atlas_files_exist": true,
+    "method": "PNG IHDR inspection plus local-path resolution; deeper decoding/source-pixel checks are in forge and independent verification reports.",
+    "status": "pass"
+  },
+  "browser_links_checked": 221,
+  "missing_browser_link_targets": [],
+  "interaction_checks": {
+    "search_arya": 1,
+    "collection_stark": 8,
+    "region_dorne": 6,
+    "no_match_empty_state": true,
+    "clear_filters": 94,
+    "four_and_six_scale_buttons": true,
+    "dark_background_button": true
+  },
+  "interaction_check_note": "Controls verified during the same gallery implementation before final asset completion; no control code changed afterward.",
+  "promoted_stark_v02_composite_check": {
+    "method": "Actual Chrome screenshot, CSS background compositing",
+    "checked_designs": [
+      "robb_stark",
+      "jon_snow",
+      "sansa_stark",
+      "arya_stark",
+      "bran_stark",
+      "rickon_stark",
+      "eddard_stark",
+      "catelyn_stark"
+    ],
+    "backgrounds": [
+      "light",
+      "dark",
+      "checker"
+    ],
+    "display_scales": [
+      1,
+      4
+    ],
+    "verdict": "No visible rectangular brown/grey halo on any checked sprite. Normal subject edge pixels remain.",
+    "screenshots": [
+      "stark-v02-browser-light.png",
+      "stark-v02-browser-dark.png",
+      "stark-v02-browser-checker.png"
+    ],
+    "gallery_files_loaded_at_refresh": 43
+  },
+  "wolves_and_threats_browser_check": "Six wolves and four threats were inspected on actual composited browser backgrounds; screenshots saved.",
+  "screenshots": [
+    "gallery-final-desktop.png",
+    "gallery-final-mobile-4x.png",
+    "gallery-final-mobile-6x.png",
+    "stark-v02-browser-light.png",
+    "stark-v02-browser-dark.png",
+    "stark-v02-browser-checker.png",
+    "gallery-direwolves-browser.png",
+    "gallery-threats-browser.png"
+  ],
+  "limitations": [
+    "Mobile was Chrome viewport emulation, not a physical phone/touch test.",
+    "Gallery correctness and asset loading do not constitute user visual approval.",
+    "One static idle frame per design; no animation or game integration."
+  ],
+  "earlier_snapshot": "gallery-qa-v01.json",
+  "local_link_targets_checked": 223,
+  "links_added_after_browser_check": [
+    {
+      "href": "book-one-pixel-sprites-v01.zip",
+      "exists": true,
+      "bytes": 1317308
+    },
+    {
+      "href": "README.md",
+      "exists": true,
+      "bytes": 3394
+    }
+  ],
+  "final_download_update_note": "ZIP and export guide added after the 221-link browser pass. All 223 current local link targets verified; unchanged layout/controls use the existing browser evidence."
+}

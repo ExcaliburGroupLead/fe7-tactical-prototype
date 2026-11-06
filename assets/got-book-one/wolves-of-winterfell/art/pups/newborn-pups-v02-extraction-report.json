@@ -1,0 +1,499 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/newborn-pups-v01.png",
+    "sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 787692,
+      "partial_alpha_pixels": 785172,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 85595
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "newborn-pups-v02-extraction.json",
+    "config_sha256": "33f35b929d7533aeb87bca4439cba2c1f9d174ee1a2848b0d3e21641d98b25e1",
+    "scale": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "newborn-pups-v02-atlas.png",
+    "sha256": "5fd3a27f830f739b67776546b69045466ca701cdb400822b4cd7d7894f31d242",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "newborn-pups-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "pup_grey_wind",
+      "file": "pup_grey_wind.png",
+      "sha256": "68188f682e4bf3cb960d31b1ff2c720696b3f8ec5a54d2c462c7cad98c24279d",
+      "decoded_rgba_sha256": "734a3348f02d4cee0f8b03f85f0d35862d2d10859417874c892800ea06aeefaf",
+      "source_rect_xyxy": [
+        0,
+        110,
+        535,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        110,
+        528,
+        512
+      ],
+      "source_anchor": [
+        269.5,
+        492
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          110,
+          535,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 43,
+      "source_visible_pixels": 134487,
+      "sampled_visible_source_pixels": 79,
+      "source_visible_pixels_not_sampled": 134408,
+      "native_alpha_bbox_xyxy": [
+        26,
+        51,
+        38,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 79,
+      "alpha": {
+        "transparent_pixels": 4017,
+        "partial_alpha_pixels": 79,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 75
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "pup_lady",
+      "file": "pup_lady.png",
+      "sha256": "07f8d835d6e64439b334788b3c2bab2f167c99b90f2ce40446da5e233fd7f791",
+      "decoded_rgba_sha256": "207dadb00f5299cf267652321b32350f6409d6ac70720940164318526d548a86",
+      "source_rect_xyxy": [
+        535,
+        110,
+        1035,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        537,
+        113,
+        1023,
+        506
+      ],
+      "source_anchor": [
+        786.5,
+        491
+      ],
+      "source_regions_xyxy": [
+        [
+          535,
+          110,
+          1035,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 123683,
+      "sampled_visible_source_pixels": 74,
+      "source_visible_pixels_not_sampled": 123609,
+      "native_alpha_bbox_xyxy": [
+        26,
+        52,
+        38,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 74,
+      "alpha": {
+        "transparent_pixels": 4022,
+        "partial_alpha_pixels": 74,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 68
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "pup_nymeria",
+      "file": "pup_nymeria.png",
+      "sha256": "77420c8bb5dc9fa2179a0a6ec6d3804ffc05330fe7de4933a8eae643ddc69fd1",
+      "decoded_rgba_sha256": "a699c5596bb9dc947f335d876aea3ad7b95c25228e39e3d04afe03303883d8f7",
+      "source_rect_xyxy": [
+        1035,
+        110,
+        1536,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        1038,
+        111,
+        1520,
+        520
+      ],
+      "source_anchor": [
+        1278,
+        491
+      ],
+      "source_regions_xyxy": [
+        [
+          1035,
+          110,
+          1536,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 120666,
+      "sampled_visible_source_pixels": 73,
+      "source_visible_pixels_not_sampled": 120593,
+      "native_alpha_bbox_xyxy": [
+        26,
+        52,
+        38,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 73,
+      "alpha": {
+        "transparent_pixels": 4023,
+        "partial_alpha_pixels": 73,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 71
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "pup_summer",
+      "file": "pup_summer.png",
+      "sha256": "bdae5fc79613d55ceb6bcf6d588dea364068f7252c29cb743f95bf0ff479bfb3",
+      "decoded_rgba_sha256": "e619422be667fe40d57a10c45fcaf9076d9efd6e0f896731d034541261fd4771",
+      "source_rect_xyxy": [
+        0,
+        570,
+        520,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        570,
+        520,
+        986
+      ],
+      "source_anchor": [
+        258.5,
+        946
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          570,
+          520,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 51,
+      "source_visible_pixels": 136348,
+      "sampled_visible_source_pixels": 86,
+      "source_visible_pixels_not_sampled": 136262,
+      "native_alpha_bbox_xyxy": [
+        26,
+        51,
+        38,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 86,
+      "alpha": {
+        "transparent_pixels": 4010,
+        "partial_alpha_pixels": 86,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 84
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "pup_shaggydog",
+      "file": "pup_shaggydog.png",
+      "sha256": "24c47dde374da00060aab6a9927c46e28dd1220f83c37de90127c08b9d19a64d",
+      "decoded_rgba_sha256": "0d52bbf6592b95495a081d3ccf9dd0e3097ac77b524f50675868a50eb5b577ed",
+      "source_rect_xyxy": [
+        520,
+        570,
+        1035,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        520,
+        570,
+        1034,
+        1000
+      ],
+      "source_anchor": [
+        774.5,
+        955
+      ],
+      "source_regions_xyxy": [
+        [
+          520,
+          570,
+          1035,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 31,
+      "source_visible_pixels": 138007,
+      "sampled_visible_source_pixels": 82,
+      "source_visible_pixels_not_sampled": 137925,
+      "native_alpha_bbox_xyxy": [
+        26,
+        51,
+        38,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 82,
+      "alpha": {
+        "transparent_pixels": 4014,
+        "partial_alpha_pixels": 82,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 74
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "pup_ghost",
+      "file": "pup_ghost.png",
+      "sha256": "f8384cc338d3664b084311a9a4f985a717a042d6825ef8c5d6beac2954f35d3c",
+      "decoded_rgba_sha256": "2c7d6fa468f1761bb2c4634215daa065720e0a69d3df2cc81d5ce488444b9f09",
+      "source_rect_xyxy": [
+        1035,
+        570,
+        1536,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        1035,
+        570,
+        1536,
+        977
+      ],
+      "source_anchor": [
+        1292.5,
+        970
+      ],
+      "source_regions_xyxy": [
+        [
+          1035,
+          570,
+          1536,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 12,
+        "denominator": 491,
+        "value": 0.024439918533604887
+      },
+      "scale_reason": "One shared newborn scale preserves their relative source proportions, approximately 12 by 9 native pixels.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 52,
+      "source_visible_pixels": 128753,
+      "sampled_visible_source_pixels": 76,
+      "source_visible_pixels_not_sampled": 128677,
+      "native_alpha_bbox_xyxy": [
+        26,
+        52,
+        38,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 76,
+      "alpha": {
+        "transparent_pixels": 4020,
+        "partial_alpha_pixels": 76,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 65
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

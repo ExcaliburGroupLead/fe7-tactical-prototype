@@ -1,0 +1,50 @@
+{
+  "id": "region-stormlands-v01",
+  "region": "stormlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-stormlands-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/stormlands-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/stormlands-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-11ddc33b-39cf-4acc-9800-437fda12d2ab.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-stormlands-v01.png",
+  "ordered_ids": [
+    "stormlands_civilian_rainwood_forester",
+    "stormlands_civilian_coastal_net_maker",
+    "stormlands_civilian_market_household_steward",
+    "stormlands_soldier_castle_household_retainer",
+    "stormlands_soldier_forest_archer",
+    "stormlands_soldier_marcher_mounted_retainer"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2237119,
+    "sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained; civilian woodcutter remains a woman, net maker an older man.",
+      "Mounted-retainer role is represented on foot, as requested.",
+      "Complete feet, shields, and shafts retained."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "bfeae7efe91833b5e6004710623e57f9dda1838e5016b72c96a60501db7b9e10"
+}

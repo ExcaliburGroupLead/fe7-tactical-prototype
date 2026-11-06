@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/bran-bed-v01.png",
+    "sha256": "b2ab836168a718d08140b0c60d09b9a64d097b98fc3b423edb691d472c012488",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 988100,
+      "partial_alpha_pixels": 584764,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 26825
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "bran-bed-v01-extraction.json",
+    "config_sha256": "17a48db2b3c963732067cad95ed96af3a5fa7a9406408874c21d57b611d12498",
+    "scale": {
+      "numerator": 92,
+      "denominator": 1188,
+      "value": 0.07744107744107744
+    },
+    "canvas": [
+      128,
+      96
+    ],
+    "anchor": [
+      64,
+      92
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "bran-bed-v01-atlas.png",
+    "sha256": "a63f2795fb7a9dda6f4250e7fdbafb2fe47c48f39119185af5ee04cc60ba1d49",
+    "size": [
+      128,
+      96
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "bran-bed-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "bran_bed",
+      "file": "bran_bed.png",
+      "sha256": "a63f2795fb7a9dda6f4250e7fdbafb2fe47c48f39119185af5ee04cc60ba1d49",
+      "decoded_rgba_sha256": "31a5f89f6174032b16a570f5de70a5d6c21dbb8410e52c3f95e566c42bad6d5a",
+      "source_rect_xyxy": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        87,
+        1476,
+        1008
+      ],
+      "source_anchor": [
+        763,
+        985
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          0,
+          1536,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 92,
+        "denominator": 1188,
+        "value": 0.07744107744107744
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 15,
+      "source_visible_pixels": 584764,
+      "sampled_visible_source_pixels": 3485,
+      "source_visible_pixels_not_sampled": 581279,
+      "native_alpha_bbox_xyxy": [
+        7,
+        25,
+        116,
+        92
+      ],
+      "output_anchor": [
+        64,
+        92
+      ],
+      "output_visible_samples": 3485,
+      "alpha": {
+        "transparent_pixels": 8803,
+        "partial_alpha_pixels": 3485,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1378
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "forest-props-simple-v01.png",
+    "sha256": "07e2b0fb71b637db22ac422bd07b16ca54331a3a83573f286c50ed60cef40840",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 901169,
+      "partial_alpha_pixels": 671695,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 271030
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "forest-firepit-v01-extraction.json",
+    "config_sha256": "0ed5388477c6fbee799f9a455b9ca001958ab35ca22a8fe6e34323cc0a084986",
+    "scale": {
+      "numerator": 16,
+      "denominator": 136,
+      "value": 0.11764705882352941
+    },
+    "canvas": [
+      48,
+      32
+    ],
+    "anchor": [
+      24,
+      28
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "forest-firepit-v01-atlas.png",
+    "sha256": "e4645e4de345fb579b0f919c01bc8e0285923861fbb36b44f406133d2792fe10",
+    "size": [
+      48,
+      32
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "forest-firepit-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "firepit",
+      "file": "firepit.png",
+      "sha256": "e4645e4de345fb579b0f919c01bc8e0285923861fbb36b44f406133d2792fe10",
+      "decoded_rgba_sha256": "607ab759f202548f7dbd4233207f08748f2300bc621906c9d6e343de9f32825e",
+      "source_rect_xyxy": [
+        1250,
+        410,
+        1536,
+        585
+      ],
+      "source_alpha_bbox_xyxy": [
+        1250,
+        410,
+        1522,
+        585
+      ],
+      "source_anchor": [
+        1390,
+        564
+      ],
+      "source_regions_xyxy": [
+        [
+          1250,
+          410,
+          1536,
+          585
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 16,
+        "denominator": 136,
+        "value": 0.11764705882352941
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 30,
+      "source_visible_pixels": 30076,
+      "sampled_visible_source_pixels": 415,
+      "source_visible_pixels_not_sampled": 29661,
+      "native_alpha_bbox_xyxy": [
+        9,
+        10,
+        39,
+        30
+      ],
+      "output_anchor": [
+        24,
+        28
+      ],
+      "output_visible_samples": 415,
+      "alpha": {
+        "transparent_pixels": 1121,
+        "partial_alpha_pixels": 415,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 414
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

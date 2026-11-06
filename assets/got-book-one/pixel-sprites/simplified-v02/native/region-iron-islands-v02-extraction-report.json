@@ -1,0 +1,501 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-iron-islands-v02.png",
+    "sha256": "6b49760fdaa83a4cc9e1c0cbfcf8b4067dfcac90ae14c74d077ae7d045bc3bf8",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 871597,
+      "partial_alpha_pixels": 701267,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 203620
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-iron-islands-v02-extraction.json",
+    "config_sha256": "f5a79e979c664d4859b527b7b7184b18d17ebf15381f9d771f366eb49a9c8ceb",
+    "scale": {
+      "numerator": 36,
+      "denominator": 450,
+      "value": 0.08
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-iron-islands-v02-atlas.png",
+    "sha256": "7a1af0a18126fb72f5733baf73996274a12ce0a1f2c1564e58a136d8beb3b6b5",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-iron-islands-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "iron_islands_civilian_coastal_fish_processor",
+      "file": "iron_islands_civilian_coastal_fish_processor.png",
+      "sha256": "f28254c8961da9872d0983e950308fa4bc4bedcea9f3eb6350bc347fe6e1a812",
+      "decoded_rgba_sha256": "36026d78beed358a9d4dc0e5d227324f8aa927c63cc952cad50903e18788a520",
+      "source_rect_xyxy": [
+        90,
+        25,
+        525,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        90,
+        25,
+        525,
+        520
+      ],
+      "source_anchor": [
+        300,
+        516
+      ],
+      "source_regions_xyxy": [
+        [
+          90,
+          25,
+          525,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 450,
+        "value": 0.08
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 137,
+      "source_visible_pixels": 115138,
+      "sampled_visible_source_pixels": 743,
+      "source_visible_pixels_not_sampled": 114395,
+      "native_alpha_bbox_xyxy": [
+        15,
+        22,
+        49,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 743,
+      "alpha": {
+        "transparent_pixels": 3353,
+        "partial_alpha_pixels": 743,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 702
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "iron_islands_civilian_lordsport_smith",
+      "file": "iron_islands_civilian_lordsport_smith.png",
+      "sha256": "6734435acd5518768ff6932ee447109ed745d6de413bd79a35f8d0980db5c502",
+      "decoded_rgba_sha256": "6c50038e5501ee2bcf5e9b283319b342ca24bb20cd4126e8e59ee0fa748cd8dc",
+      "source_rect_xyxy": [
+        550,
+        40,
+        1010,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        551,
+        40,
+        1010,
+        520
+      ],
+      "source_anchor": [
+        770,
+        516
+      ],
+      "source_regions_xyxy": [
+        [
+          550,
+          40,
+          1010,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 450,
+        "value": 0.08
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 122,
+      "source_visible_pixels": 112910,
+      "sampled_visible_source_pixels": 731,
+      "source_visible_pixels_not_sampled": 112179,
+      "native_alpha_bbox_xyxy": [
+        15,
+        23,
+        51,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 731,
+      "alpha": {
+        "transparent_pixels": 3365,
+        "partial_alpha_pixels": 731,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 690
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "iron_islands_civilian_ship_owning_trader",
+      "file": "iron_islands_civilian_ship_owning_trader.png",
+      "sha256": "d6dcdc73f8cec27a3bbb5db8ea76506f1f93084932ae571dbc9edd03e080403c",
+      "decoded_rgba_sha256": "3149b3f8f48c8c54339397e0406253ad3e7b309c04592413b241dbdc96b13892",
+      "source_rect_xyxy": [
+        1095,
+        35,
+        1470,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        1095,
+        49,
+        1470,
+        520
+      ],
+      "source_anchor": [
+        1260,
+        516
+      ],
+      "source_regions_xyxy": [
+        [
+          1095,
+          35,
+          1470,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 450,
+        "value": 0.08
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 102,
+      "source_visible_pixels": 104279,
+      "sampled_visible_source_pixels": 667,
+      "source_visible_pixels_not_sampled": 103612,
+      "native_alpha_bbox_xyxy": [
+        20,
+        23,
+        48,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 667,
+      "alpha": {
+        "transparent_pixels": 3429,
+        "partial_alpha_pixels": 667,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 634
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "iron_islands_soldier_longship_boarding_fighter",
+      "file": "iron_islands_soldier_longship_boarding_fighter.png",
+      "sha256": "f55b3775b0949a439e58bd32ac924650c16cd86d9ee09e1aa6237dec0ea89b57",
+      "decoded_rgba_sha256": "8c7ab9a019499a8131343cc60fd408d44510e71f0da7ac8a7fe21162d3b9ac9a",
+      "source_rect_xyxy": [
+        35,
+        520,
+        525,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        35,
+        520,
+        524,
+        994
+      ],
+      "source_anchor": [
+        280,
+        989
+      ],
+      "source_regions_xyxy": [
+        [
+          35,
+          520,
+          525,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 450,
+        "value": 0.08
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 91,
+      "source_visible_pixels": 121851,
+      "sampled_visible_source_pixels": 773,
+      "source_visible_pixels_not_sampled": 121078,
+      "native_alpha_bbox_xyxy": [
+        13,
+        22,
+        50,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 773,
+      "alpha": {
+        "transparent_pixels": 3323,
+        "partial_alpha_pixels": 773,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 756
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "iron_islands_soldier_shipboard_bowman",
+      "file": "iron_islands_soldier_shipboard_bowman.png",
+      "sha256": "61dd831eb015dcb87be568288583b9b0804140534d812a84a9be00f727d4b386",
+      "decoded_rgba_sha256": "05c6a002d25e6bf35e09a7f8060ced633180b08bf9347b5b54105bb0c5bd0f70",
+      "source_rect_xyxy": [
+        600,
+        520,
+        1000,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        611,
+        520,
+        1000,
+        1000
+      ],
+      "source_anchor": [
+        770,
+        989
+      ],
+      "source_regions_xyxy": [
+        [
+          600,
+          520,
+          1000,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 450,
+        "value": 0.08
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 109,
+      "source_visible_pixels": 111130,
+      "sampled_visible_source_pixels": 709,
+      "source_visible_pixels_not_sampled": 110421,
+      "native_alpha_bbox_xyxy": [
+        20,
+        22,
+        49,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 709,
+      "alpha": {
+        "transparent_pixels": 3387,
+        "partial_alpha_pixels": 709,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 687
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "iron_islands_soldier_harbor_household_guard",
+      "file": "iron_islands_soldier_harbor_household_guard.png",
+      "sha256": "53f4f2626f5b0ccb2d4e7acfb412062b1ea2ced886825307927bd1212791b85a",
+      "decoded_rgba_sha256": "6251490337f4cd7a4fa5df2d825e966f89a0bb1523b450522c668737f8cdaed9",
+      "source_rect_xyxy": [
+        1065,
+        520,
+        1490,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        1073,
+        520,
+        1490,
+        994
+      ],
+      "source_anchor": [
+        1260,
+        989
+      ],
+      "source_regions_xyxy": [
+        [
+          1065,
+          520,
+          1490,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 450,
+        "value": 0.08
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 90,
+      "source_visible_pixels": 131754,
+      "sampled_visible_source_pixels": 850,
+      "source_visible_pixels_not_sampled": 130904,
+      "native_alpha_bbox_xyxy": [
+        18,
+        22,
+        49,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 850,
+      "alpha": {
+        "transparent_pixels": 3246,
+        "partial_alpha_pixels": 850,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 818
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Create a usable transparent PIXEL SPRITE ATLAS of the SIX Stark children from these approved costume references. This is game production sprite art, not another concept board. Exactly 6 isolated full-body figures, 3 columns × 2 rows, each centered in its own equal square cell. Row-major order: Robb, Jon, Sansa / Arya, Bran seated, Rickon. All face slightly toward viewer's right in readable three-quarter front idle pose. No letters, names, borders, palette chips, ground, cast shadows, scenery, or extra figures. Empty background must be alpha transparent.
+
+Style: beautiful restrained 16-bit tactical RPG pixel art, hand-placed square pixel clusters, dark one-pixel outlines, flat 3-tone material shading, readable small faces, about 4 heads tall for teens. Design on a logical 192 × 128 pixel atlas: each cell 64 × 64 pixels, rendered enlarged with nearest-neighbor hard square edges. Use about 24 colors per character, NO smooth illustration, anti-aliasing, dithering noise, gradients or tiny painted detail. Logical full figure heights Robb 49px, Jon 49px, Sansa 44px, Arya 40px, seated Bran including chair 36px, Rickon 28px. Feet/chair bases on common baseline inside each row, generous transparent gutters. Show complete feet and all equipment.
+
+Reference images supply identity and costume ONLY; replace their layout and rendering with tiny practical pixel sprites.
+1 Robb14: auburn hair blue eyes, brown leather over muted blue wool, dark grey fur cloak, boots, plain sheathed sword. Broad youthful build.
+2 Jon14: dark brown hair grey eyes, slim long face, black wool recruit outfit, dark fur cloak, plain sheathed sword.
+3 Sansa11: long auburn braided hair blue eyes, high-neck blue-grey dress with simple pale trim; empty hands, gentle upright pose.
+4 Arya9: brown tied hair grey eyes, olive vest grey-brown tunic trousers and boots, alert thief stance. Holds short iron dagger forward in her anatomical LEFT hand (on viewer's right), second short dagger remains at belt; both short, no sword, child proportions.
+5 Bran7: auburn hair blue eyes, seated upright in simple wooden chair WITHOUT WHEELS, blue wool fur-trimmed grey cloak, brown lap blanket, boots visible; empty hands resting on lap. Chair included in sprite.
+6 Rickon3: very small toddler proportions, curly auburn hair blue eyes, russet tunic little grey cloak trousers boots, empty hands.
+Consistent visual family, charming but grounded, clothing and age differences obvious at real small sprite size.

@@ -1,0 +1,35 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "forest-firepit-v01",
+  "master": "forest-props-simple-v01.png",
+  "master_sha256": "07e2b0fb71b637db22ac422bd07b16ca54331a3a83573f286c50ed60cef40840",
+  "output_dir": ".",
+  "canvas": [
+    48,
+    32
+  ],
+  "anchor": [
+    24,
+    28
+  ],
+  "scale": {
+    "numerator": 16,
+    "denominator": 136
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "firepit",
+      "source_rect": [
+        1250,
+        410,
+        1536,
+        585
+      ],
+      "source_anchor": [
+        1390,
+        564
+      ]
+    }
+  ]
+}

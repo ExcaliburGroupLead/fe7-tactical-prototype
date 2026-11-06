@@ -1,0 +1,39 @@
+{
+  "frames": {
+    "sentinel": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.975
+      }
+    }
+  },
+  "meta": {
+    "app": "deterministic generated-art extraction",
+    "version": 1,
+    "image": "forest-sentinel-v01-atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 192,
+      "h": 160
+    },
+    "scale": "1"
+  }
+}

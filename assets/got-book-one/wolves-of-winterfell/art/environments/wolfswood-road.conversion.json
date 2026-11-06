@@ -1,0 +1,18 @@
+{
+  "schema": "exact-nearest-background-conversion.v1",
+  "source": "wolfswood-road-v01-master.png",
+  "source_sha256": "e45f4d29b636503507439be53ae6db968569fe6ef24c7efef2f1267c4921307f",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "output": "wolfswood-road.png",
+  "output_sha256": "8aa29499a6c506bb3e920a81c46a5d310b8a70570c071af54b4c31bedac71f37",
+  "output_size": [
+    768,
+    512
+  ],
+  "sampling": "floor((output pixel center) * source dimensions / output dimensions); copy exact source RGBA.",
+  "lossy": true,
+  "png_roundtrip": true
+}

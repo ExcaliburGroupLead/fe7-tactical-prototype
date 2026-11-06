@@ -1,0 +1,22 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-c9da5ce7-c577-469d-8f14-c46692460997.png",
+  "output": "art/waymar-kneeling-master-v01.png",
+  "sha256": "8b6525a9c4d9914b74f64273f253cd8c9d01a8de216d5d88a08f733bef35614c",
+  "prompt_summary": "One compact right-facing wounded kneeling Waymar. Brown hair, black rich cloak, armor and boots. One hand at his anatomical left eye, other hand empty. No intact weapon, no glowing eyes, no gore. Transparent background; match simplified approved patrol/action references. Summary retained; not an exact prompt transcript.",
+  "reference_images": [
+    "art/patrol-simple-v01.png",
+    "art/animation/masters/prologue-actions-v01.png"
+  ],
+  "transparent_background": true,
+  "date": "2026-11-01",
+  "conversion": "Nearest-neighbor RGBA sampling to 64×64, anchor (32,60), kneeling silhouette 28px tall to match 36px standing sprites.",
+  "visual_review": {
+    "status": "accepted_for_local_preview",
+    "checks": [
+      "Transparent native sprite is 64×64 with 28px kneeling silhouette and ground anchor (32,60).",
+      "Empty hands and absent intact sword remain clear in the running shatter beat.",
+      "Exact RGBA source sampling, clear native border and atlas pixel roundtrip passed."
+    ]
+  }
+}

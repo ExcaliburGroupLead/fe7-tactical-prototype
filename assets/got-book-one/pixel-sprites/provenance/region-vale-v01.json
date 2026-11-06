@@ -1,0 +1,49 @@
+{
+  "id": "region-vale-v01",
+  "region": "vale",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-vale-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/vale-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/vale-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-7ce10d4b-9304-47e1-bb34-3b778765febe.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-vale-v01.png",
+  "ordered_ids": [
+    "vale_civilian_valley_orchard_keeper",
+    "vale_civilian_pass_muleteer",
+    "vale_civilian_gulltown_cloth_merchant",
+    "vale_soldier_household_knight",
+    "vale_soldier_pass_gate_guard",
+    "vale_soldier_valley_bow_levy"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2031371,
+    "sha256": "454ba8ea82fcb5a05acec9dd3658da24da57ec12f57e84d8da186b3040787d24"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained, with older silver-haired cloth merchant and distinct civilian/military silhouettes.",
+      "Knight lance tip crosses slightly above the nominal row split; extractor was notified to preserve full bounds."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "7695dc52936c6784c27a4085017c4d312d144d68926817d76d9ae1c6c5693928"
+}

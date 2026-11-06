@@ -1,0 +1,15 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-ec09a667-b166-47d7-915e-3b2dc501b253.png",
+  "output": "masters/lannister-adults-v01.png",
+  "prompt": "prompts/lannister-adults-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/tywin-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/cersei-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/jaime-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/tyrion-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/lannister-family/sheets/kevan-01-model-v01.png"
+  ],
+  "transparent_background": true,
+  "status": "generated; extraction pending"
+}

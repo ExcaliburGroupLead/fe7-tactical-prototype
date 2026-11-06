@@ -1,0 +1,12 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-8cb96b25-8b2f-4965-97a3-7ea26b1a7463.png",
+  "output": "assets/got-book-one/winterfell-secrets/art/crypt-v01-master.png",
+  "prompt": "assets/got-book-one/winterfell-secrets/prompts/crypt-v01.txt",
+  "reference_images": [
+    "assets/got-book-one/prologue/art/forest-ground.png"
+  ],
+  "transparent_background": false,
+  "date": "2026-11-01",
+  "adaptation": "New scene environment using approved simplified CraftPix-derived prologue environment as style reference."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "region-reach-v01",
+  "region": "reach",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-reach-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/reach-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/reach-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-72272045-fbad-4171-8799-cf8513e2fe18.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-reach-v01.png",
+  "ordered_ids": [
+    "reach_civilian_orchard_laborer",
+    "reach_civilian_vineyard_cooper",
+    "reach_civilian_oldtown_bookseller",
+    "reach_soldier_landed_household_knight",
+    "reach_soldier_town_pike_or_spear_guard",
+    "reach_soldier_rural_bow_levy"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2007607,
+    "sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained; green/gold knight, pale padded spearman, and green-cloaked female archer are distinct.",
+      "Lance and spear tips cross slightly above nominal row split; extractor notified."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "ae67e2afee327c280899a43d87f7780d4e3de0abf0e23d9c5fe7ef878f0800dd"
+}

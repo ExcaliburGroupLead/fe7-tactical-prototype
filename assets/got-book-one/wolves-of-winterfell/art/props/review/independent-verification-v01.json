@@ -1,0 +1,86 @@
+{
+  "schema": "chapter-native-independent-verification.v1",
+  "status": "passed",
+  "method": "Read-only independent Pillow/NumPy source sampling and atlas comparison; alpha127 is diagnostic only.",
+  "sprite_count": 4,
+  "source_rgba_pixels_verified": 18432,
+  "atlas_rgba_pixels_verified": 18432,
+  "entries": [
+    {
+      "id": "execution_stump",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "source_alpha127_boundary_crossings": 0,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "nonempty": true,
+      "transparent_border": true,
+      "partial_alpha_pixels": 366
+    },
+    {
+      "id": "gared_bound",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "source_alpha127_boundary_crossings": 0,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "nonempty": true,
+      "transparent_border": true,
+      "partial_alpha_pixels": 399
+    },
+    {
+      "id": "gared_covered",
+      "canvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "source_alpha127_boundary_crossings": 0,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "nonempty": true,
+      "transparent_border": true,
+      "partial_alpha_pixels": 558
+    },
+    {
+      "id": "mother_wolf",
+      "canvas": [
+        96,
+        64
+      ],
+      "anchor": [
+        48,
+        60
+      ],
+      "source_rgba_samples_verified": 6144,
+      "atlas_rgba_pixels_verified": 6144,
+      "source_alpha127_boundary_crossings": 0,
+      "exact_source_sampling": true,
+      "atlas_roundtrip": true,
+      "nonempty": true,
+      "transparent_border": true,
+      "partial_alpha_pixels": 1951
+    }
+  ]
+}

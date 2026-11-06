@@ -1,0 +1,18 @@
+{
+  "schema": "exact-nearest-background-conversion.v1",
+  "source": "haunted-forest-ground-v01.png",
+  "source_sha256": "50f85e491a778f3ea734328e75263c171c3a67306a31e457b29f023b206e3b69",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "output": "forest-ground.png",
+  "output_sha256": "a7c25416faabc76c58874db3695ea5cc9c028f47b582742a1888252256fe0bcd",
+  "output_size": [
+    768,
+    512
+  ],
+  "sampling": "source pixel[2*x+1,2*y+1] RGBA copied exactly into output[x,y]; no interpolation, quantization, repaint or alpha change.",
+  "lossy": true,
+  "png_roundtrip": true
+}

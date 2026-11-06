@@ -1,0 +1,35 @@
+{
+  "source": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-08fc1528-45e8-46ee-9d77-f48360112f11.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/threats-v01.png",
+  "prompt": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/prompts/threats-v01.txt",
+  "generator": "Codex built-in image_gen",
+  "referenced_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/others-01-model-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/others-02-details-v03.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/wights-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/wights-02-details-v03.png"
+  ],
+  "transparent_background_requested": true,
+  "generated_on": "2026-11-01",
+  "approval": "sprite_review_pending",
+  "ordered_ids": [
+    "white_walker",
+    "wight_ranger",
+    "wight_traveler",
+    "wight_hunter"
+  ],
+  "grid": {
+    "columns": 2,
+    "rows": 2
+  },
+  "logical_cell": [
+    64,
+    64
+  ],
+  "logical_foot_anchor": [
+    32,
+    60
+  ],
+  "note": "TV-inspired White Walker appearance from current model v02 and details v03; three distinct former-human wight roles; Stark v02 used only for pixel style."
+}

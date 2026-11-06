@@ -1,0 +1,19 @@
+{
+  "schema": "got-chapter-prop-manifest.v1",
+  "id": "bran_bed",
+  "file": "bran_bed.png",
+  "canvas": [
+    128,
+    96
+  ],
+  "anchor_px": [
+    64,
+    92
+  ],
+  "sha256": "a63f2795fb7a9dda6f4250e7fdbafb2fe47c48f39119185af5ee04cc60ba1d49",
+  "source_master": "masters/bran-bed-v01.png",
+  "source_provenance": "provenance/bran-bed-v01.json",
+  "config": "bran-bed-v01-extraction.json",
+  "verification": "review/bran-bed-v01-verification.json",
+  "checker_preview": "review/bran-bed-v01-checker-4x.png"
+}

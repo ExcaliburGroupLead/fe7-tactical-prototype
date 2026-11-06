@@ -1,0 +1,409 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/stark-children-v02.png",
+    "sha256": "9f57d025aea51fa3dd4becad875d0fda3e6cab10a97fe0a42447f403b9a75cd0",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 900638,
+      "partial_alpha_pixels": 672226,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 217461
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "2c47fb07e34bb9c3c882f8b9e3afc7dcd7dd6e4d0956c832cc9acb209bb1216f",
+    "config": "stark-children-v02-extraction.json",
+    "config_sha256": "77c4ef2b6d7527318668fdedced2afe3bfd878979f24fd3d56ac3539698bb035",
+    "scale": {
+      "numerator": 49,
+      "denominator": 560,
+      "value": 0.0875
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "stark-children-v02-atlas.png",
+    "sha256": "edd266d2e59b19ac28979424b43643fb6691a24d2d946428b68fd9a1978dd1f3",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "stark-children-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "robb_stark",
+      "file": "robb_stark.png",
+      "sha256": "a0b6bbc384d4fe8988057b6ed6efb4ba55523912e995b1b75639a4c3a8b5d0cf",
+      "decoded_rgba_sha256": "180b9e285ac1e815a6b192fbe69eff603febd159ce7a5b2dd3df47baee3c6bdf",
+      "source_rect_xyxy": [
+        120,
+        0,
+        565,
+        580
+      ],
+      "source_alpha_bbox_xyxy": [
+        121,
+        0,
+        546,
+        574
+      ],
+      "source_anchor": [
+        333.5,
+        574
+      ],
+      "anchor_method": "alpha>0 bbox bottom-center; includes all faint alpha pixels inside rectangle",
+      "source_nonzero_alpha_on_rect_boundary": 14,
+      "source_visible_pixels": 155978,
+      "sampled_visible_source_pixels": 1193,
+      "source_visible_pixels_not_sampled": 154785,
+      "native_alpha_bbox_xyxy": [
+        14,
+        10,
+        50,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1193,
+      "alpha": {
+        "transparent_pixels": 2903,
+        "partial_alpha_pixels": 1193,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1049
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "jon_snow",
+      "file": "jon_snow.png",
+      "sha256": "1fe1a056e7da7ba763cb6737136fe4f01962426c475407fe28198b5547c72251",
+      "decoded_rgba_sha256": "81d5cc14119beaa7f0e59f7b651352fc0d3ef00cb416cec9b1356b9fbc950f82",
+      "source_rect_xyxy": [
+        575,
+        0,
+        980,
+        580
+      ],
+      "source_alpha_bbox_xyxy": [
+        575,
+        6,
+        976,
+        576
+      ],
+      "source_anchor": [
+        775.5,
+        576
+      ],
+      "anchor_method": "alpha>0 bbox bottom-center; includes all faint alpha pixels inside rectangle",
+      "source_nonzero_alpha_on_rect_boundary": 2,
+      "source_visible_pixels": 147123,
+      "sampled_visible_source_pixels": 1126,
+      "source_visible_pixels_not_sampled": 145997,
+      "native_alpha_bbox_xyxy": [
+        16,
+        10,
+        48,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1126,
+      "alpha": {
+        "transparent_pixels": 2970,
+        "partial_alpha_pixels": 1126,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 902
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "sansa_stark",
+      "file": "sansa_stark.png",
+      "sha256": "0873e2c332b038f4f6a9ccbbe1c530f97b3b025c848c3c004f98a6d6fbed185c",
+      "decoded_rgba_sha256": "e415273dda7c5dfa6a0a205a337ffa69388d0f89dc1433f4cb5d90d0091d1018",
+      "source_rect_xyxy": [
+        1020,
+        30,
+        1350,
+        583
+      ],
+      "source_alpha_bbox_xyxy": [
+        1037,
+        30,
+        1350,
+        580
+      ],
+      "source_anchor": [
+        1193.5,
+        580
+      ],
+      "anchor_method": "alpha>0 bbox bottom-center; includes all faint alpha pixels inside rectangle",
+      "source_nonzero_alpha_on_rect_boundary": 4,
+      "source_visible_pixels": 115403,
+      "sampled_visible_source_pixels": 885,
+      "source_visible_pixels_not_sampled": 114518,
+      "native_alpha_bbox_xyxy": [
+        18,
+        12,
+        46,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 885,
+      "alpha": {
+        "transparent_pixels": 3211,
+        "partial_alpha_pixels": 885,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 850
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "arya_stark",
+      "file": "arya_stark.png",
+      "sha256": "6fd6942ee85ff37613140de0fe464062398f56facc03c8af9dcfea4bdd78417c",
+      "decoded_rgba_sha256": "2812d6582641ef6f4e92e23ef80d64d2ecc56586b1d251e8be9dd44e19e24fc8",
+      "source_rect_xyxy": [
+        165,
+        583,
+        570,
+        1018
+      ],
+      "source_alpha_bbox_xyxy": [
+        165,
+        585,
+        570,
+        1008
+      ],
+      "source_anchor": [
+        367.5,
+        1008
+      ],
+      "anchor_method": "alpha>0 bbox bottom-center; includes all faint alpha pixels inside rectangle",
+      "source_nonzero_alpha_on_rect_boundary": 8,
+      "source_visible_pixels": 85102,
+      "sampled_visible_source_pixels": 644,
+      "source_visible_pixels_not_sampled": 84458,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        50,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 644,
+      "alpha": {
+        "transparent_pixels": 3452,
+        "partial_alpha_pixels": 644,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 614
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "bran_stark",
+      "file": "bran_stark.png",
+      "sha256": "d6cbb2dda44bf46ea6227130160c4057740284c030dd5ada79398635a55f3aa1",
+      "decoded_rgba_sha256": "fe3ef94c68f516cd024999bd6811fca73fc239b9bb45bfd469817c42e755bf77",
+      "source_rect_xyxy": [
+        590,
+        583,
+        975,
+        1018
+      ],
+      "source_alpha_bbox_xyxy": [
+        601,
+        583,
+        974,
+        1010
+      ],
+      "source_anchor": [
+        787.5,
+        1010
+      ],
+      "anchor_method": "alpha>0 bbox bottom-center; includes all faint alpha pixels inside rectangle",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 104080,
+      "sampled_visible_source_pixels": 796,
+      "source_visible_pixels_not_sampled": 103284,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        47,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 796,
+      "alpha": {
+        "transparent_pixels": 3300,
+        "partial_alpha_pixels": 796,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 727
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "rickon_stark",
+      "file": "rickon_stark.png",
+      "sha256": "97fb93e540d7f8b345c037501ba27636e7211beb19856fe8a0da552aa8baadf0",
+      "decoded_rgba_sha256": "4bf78be143a0a3de888b3a13036910c0fe88dd419cac0b83b779aa1d0a45ec98",
+      "source_rect_xyxy": [
+        1050,
+        650,
+        1335,
+        1018
+      ],
+      "source_alpha_bbox_xyxy": [
+        1051,
+        660,
+        1322,
+        1008
+      ],
+      "source_anchor": [
+        1186.5,
+        1008
+      ],
+      "anchor_method": "alpha>0 bbox bottom-center; includes all faint alpha pixels inside rectangle",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 60561,
+      "sampled_visible_source_pixels": 463,
+      "source_visible_pixels_not_sampled": 60098,
+      "native_alpha_bbox_xyxy": [
+        21,
+        30,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 463,
+      "alpha": {
+        "transparent_pixels": 3633,
+        "partial_alpha_pixels": 463,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 443
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

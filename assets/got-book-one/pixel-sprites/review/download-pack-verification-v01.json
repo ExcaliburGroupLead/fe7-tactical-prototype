@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "archive": "book-one-pixel-sprites-v01.zip",
+  "bytes": 1317308,
+  "sha256": "8ebc42c8f7f646a9976ea4d270f6ef928e4841ed8388fed23305e0fa3fb010fd",
+  "entries": 98,
+  "individual_sprites": 94,
+  "verified_sprite_hashes": 94
+}

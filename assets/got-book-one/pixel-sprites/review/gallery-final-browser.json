@@ -1,0 +1,43 @@
+{
+  "url": "file:///Users/parthbhateja/Documents/ChatGPT/fire%20emblem%20vibe%20coded%20game/assets/got-book-one/pixel-sprites/index.html",
+  "viewport": [
+    1728,
+    901
+  ],
+  "cards": 94,
+  "ready": 94,
+  "missing": 0,
+  "unexpectedSize": 0,
+  "loadedImageElements": 188,
+  "nativeCssSizes": [
+    "64x64"
+  ],
+  "enlargedCssSizes": [
+    "256x256"
+  ],
+  "imageRendering": [
+    "pixelated"
+  ],
+  "disabledDownloads": 0,
+  "duplicateIds": [],
+  "pageOverflow": false,
+  "availability": "94 of 94 sprites available \u00b7 review pending",
+  "downloads": [
+    {
+      "label": "Download atlas PNG \u2193",
+      "href": "native/atlas.png"
+    },
+    {
+      "label": "Download atlas JSON \u2193",
+      "href": "native/atlas.json"
+    },
+    {
+      "label": "Export manifest \u2193",
+      "href": "native/manifest.json"
+    },
+    {
+      "label": "Source roster \u2193",
+      "href": "roster.json"
+    }
+  ]
+}

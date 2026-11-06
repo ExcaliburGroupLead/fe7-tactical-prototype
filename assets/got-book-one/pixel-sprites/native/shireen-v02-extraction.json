@@ -1,0 +1,35 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "shireen-v02",
+  "master": "../masters/shireen-v02.png",
+  "master_sha256": "2c6a8a999ce327875d0c22c4e7854c0cc11ed2977fc255efe07cfd475b1c24db",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 40,
+    "denominator": 1364
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "shireen_baratheon",
+      "source_rect": [
+        230,
+        80,
+        800,
+        1495
+      ],
+      "source_anchor": [
+        548,
+        1472
+      ]
+    }
+  ]
+}

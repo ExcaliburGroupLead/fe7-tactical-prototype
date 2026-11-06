@@ -1,0 +1,53 @@
+{
+  "schema": "native-sprite-visual-notes.v1",
+  "scope": "Visual observations on correctly alpha-composited4x previews; source and sampled pixels unchanged. All94 source ROIs checked for cuts through substantial alpha.",
+  "entries": [
+    {
+      "ids": [
+        "joanna_lannister"
+      ],
+      "severity": "context",
+      "note": "Historical adult reconstruction, not a living book-one timeline character."
+    },
+    {
+      "ids": [
+        "jaime_lannister"
+      ],
+      "severity": "pose",
+      "note": "Idle pose keeps sword sheathed with a broad readable scabbard."
+    },
+    {
+      "ids": [
+        "tywin_lannister"
+      ],
+      "severity": "selection",
+      "note": "Selected clean-chinned solo v03 master; earlier group versions with a chin beard remain superseded."
+    },
+    {
+      "ids": [
+        "north_soldier_household_spear_retainer"
+      ],
+      "severity": "visual_observation",
+      "note": "Pale shaft can blend into a light checker. Native shaft is continuous: x22–23, y30–35 has alpha252–253 into the grip. ROI revision retains the whole spear tip."
+    },
+    {
+      "ids": [
+        "iron_islands_soldier_shipboard_bowman"
+      ],
+      "severity": "pose",
+      "note": "Lower bow limb passes behind the leg in the generated source; this occlusion is preserved."
+    },
+    {
+      "ids": [
+        "white_walker"
+      ],
+      "severity": "adaptation",
+      "note": "User-selected television-inspired long hair, ridged ice skin and dark armor; book lore and TV appearance are separate references."
+    }
+  ],
+  "limitations": [
+    "Static sprites only; no walking or combat animation is implied.",
+    "Nearest-neighbor sampling discards detail; exact sampled RGBA and partial alpha are preserved. No palette lock or binary-alpha claim.",
+    "Technical validation does not replace user visual approval."
+  ]
+}

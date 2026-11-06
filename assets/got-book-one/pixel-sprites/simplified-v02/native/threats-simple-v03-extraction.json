@@ -1,0 +1,94 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "threats-simple-v03",
+  "master": "../masters/threats-simple-v03.png",
+  "master_sha256": "887479fc17a5a9015065d8d1c3d72bdde0dc983438dde0d09a54c58dad8b7139",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 600
+  },
+  "atlas_columns": 2,
+  "entries": [
+    {
+      "id": "white_walker",
+      "source_rect": [
+        180,
+        0,
+        585,
+        640
+      ],
+      "source_anchor": [
+        411,
+        632
+      ],
+      "scale": {
+        "numerator": 38,
+        "denominator": 612
+      },
+      "scale_reason": "Simplified target38px, aspect ratio preserved; normalize uneven source row scale without changing art."
+    },
+    {
+      "id": "wight_ranger",
+      "source_rect": [
+        725,
+        20,
+        1180,
+        640
+      ],
+      "source_anchor": [
+        969,
+        632
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 592
+      },
+      "scale_reason": "Simplified target36px, aspect ratio preserved; normalize uneven source row scale without changing art."
+    },
+    {
+      "id": "wight_traveler",
+      "source_rect": [
+        145,
+        640,
+        585,
+        1199
+      ],
+      "source_anchor": [
+        398,
+        1196
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 550
+      },
+      "scale_reason": "Simplified target36px, aspect ratio preserved; normalize uneven source row scale without changing art."
+    },
+    {
+      "id": "wight_hunter",
+      "source_rect": [
+        745,
+        640,
+        1170,
+        1199
+      ],
+      "source_anchor": [
+        975,
+        1197
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 551
+      },
+      "scale_reason": "Simplified target36px, aspect ratio preserved; normalize uneven source row scale without changing art."
+    }
+  ]
+}

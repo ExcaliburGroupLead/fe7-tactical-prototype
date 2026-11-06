@@ -1,0 +1,58 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "stark-parents-simple-v02",
+  "master": "../masters/stark-parents-simple-v02.png",
+  "master_sha256": "2a6c5c65193da09747625d72b60b659159c639dbda91933a3ec68e8499ed6407",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 500
+  },
+  "atlas_columns": 2,
+  "entries": [
+    {
+      "id": "eddard_stark",
+      "source_rect": [
+        210,
+        45,
+        820,
+        990
+      ],
+      "source_anchor": [
+        550,
+        953
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 891
+      },
+      "scale_reason": "Simplified target36px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only."
+    },
+    {
+      "id": "catelyn_stark",
+      "source_rect": [
+        840,
+        95,
+        1320,
+        990
+      ],
+      "source_anchor": [
+        1080,
+        963
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 844
+      },
+      "scale_reason": "Simplified target36px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only."
+    }
+  ]
+}

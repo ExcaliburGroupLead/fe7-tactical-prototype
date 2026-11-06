@@ -1,0 +1,31 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-31a2978a-a934-497e-9d5a-4aa5f1121d7d.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/threats-simple-v03.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/threats-simple-v03.txt",
+  "references": [
+    "masters/threats-simple-v02.png"
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "ordered_ids": [
+    "white_walker",
+    "wight_ranger",
+    "wight_traveler",
+    "wight_hunter"
+  ],
+  "dimensions": [
+    1312,
+    1199
+  ],
+  "sha256": "887479fc17a5a9015065d8d1c3d72bdde0dc983438dde0d09a54c58dad8b7139",
+  "status": "selected_for_extraction_sprite_review_pending",
+  "visual_notes": [
+    "All3 wight faces now cold grey, with blue eyes and dark hands; no warm peach skin.",
+    "Ranger added sword removed, empty hands correct.",
+    "Walker has white hair/beard, angular face ridges, dark armor and full ice blade; no NightKing identity.",
+    "Complete feet/gear, four distinct silhouettes, simplified flat style."
+  ]
+}

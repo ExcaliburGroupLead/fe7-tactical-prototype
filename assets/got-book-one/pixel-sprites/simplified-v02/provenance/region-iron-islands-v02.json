@@ -1,0 +1,60 @@
+{
+  "id": "region-iron-islands-v02",
+  "edition": "simplified-v02",
+  "region": "iron-islands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-iron-islands-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-iron-islands-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-719d1e88-3d29-4f81-a363-b12fc7967606.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-iron-islands-v02.png",
+  "ordered_ids": [
+    "iron_islands_civilian_coastal_fish_processor",
+    "iron_islands_civilian_lordsport_smith",
+    "iron_islands_civilian_ship_owning_trader",
+    "iron_islands_soldier_longship_boarding_fighter",
+    "iron_islands_soldier_shipboard_bowman",
+    "iron_islands_soldier_harbor_household_guard"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1692151,
+    "sha256": "6b49760fdaa83a4cc9e1c0cbfcf8b4067dfcac90ae14c74d077ae7d045bc3bf8"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Older trader/guard and craft/warrior roles retained.",
+      "Bow lower limb remains occluded behind leg as in source; both exposed ends preserved."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "d4a01e6da8f135e8ffe0eda1b34cfe02d8eb185e22523c8a53200badb7e305f4"
+}

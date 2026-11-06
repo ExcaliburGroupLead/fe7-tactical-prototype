@@ -1,0 +1,112 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "baratheon-v01",
+  "master": "../masters/baratheon-v01.png",
+  "master_sha256": "b1bc30896618fa46c1493a08fb3881ccf90577631dd995036a734bfeed613804",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 500
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "robert_baratheon",
+      "source_rect": [
+        95,
+        0,
+        565,
+        552
+      ],
+      "source_anchor": [
+        350,
+        548
+      ],
+      "scale": {
+        "numerator": 38,
+        "denominator": 528
+      },
+      "scale_reason": "Simplified target38px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only."
+    },
+    {
+      "id": "stannis_baratheon",
+      "source_rect": [
+        580,
+        15,
+        955,
+        552
+      ],
+      "source_anchor": [
+        783,
+        548
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 511
+      },
+      "scale_reason": "Simplified target36px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only."
+    },
+    {
+      "id": "renly_baratheon",
+      "source_rect": [
+        1005,
+        10,
+        1390,
+        552
+      ],
+      "source_anchor": [
+        1215,
+        551
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 517
+      },
+      "scale_reason": "Simplified target36px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only."
+    },
+    {
+      "id": "selyse_baratheon",
+      "source_rect": [
+        175,
+        552,
+        515,
+        1024
+      ],
+      "source_anchor": [
+        345,
+        1016
+      ],
+      "scale": {
+        "numerator": 35,
+        "denominator": 461
+      },
+      "scale_reason": "Simplified target35px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only."
+    },
+    {
+      "id": "shireen_baratheon",
+      "source_rect": [
+        645,
+        610,
+        875,
+        1024
+      ],
+      "source_anchor": [
+        765,
+        1014
+      ],
+      "scale": {
+        "numerator": 28,
+        "denominator": 386
+      },
+      "scale_reason": "Simplified target28px preserves aspect ratio and age/build proportions while normalizing unequal source layout. Alpha measurement is read-only."
+    }
+  ]
+}

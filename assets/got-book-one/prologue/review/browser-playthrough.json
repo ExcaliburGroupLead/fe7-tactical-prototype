@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-01",
+  "url": "http://127.0.0.1:5173/the-others-return.html",
+  "browser": "Codex in-app browser",
+  "status": "superseded_by_directed_intro",
+  "checks": [
+    "All 17 runtime images loaded; title became ready without a resource error.",
+    "Completed the entire story through camp, both clues, sentinel, Others, shattered sword, Waymar's death, sword recovery, risen Waymar, Will's death, three escape waypoints and ending.",
+    "Objective buttons navigated and interacted successfully at every required location.",
+    "Enter and Space advanced dialogue through the native focused controls.",
+    "Paused during Gared's movement and resumed the pending route successfully.",
+    "Restart during an active approach route returned to the title and cleared progress.",
+    "Play again returned from the ending to the opening dialogue with empty evidence.",
+    "Reduced-motion control and sound on/off controls worked without runtime errors.",
+    "390 by 844 responsive title, exploration and encounter retained readable text and primary controls; document scrollWidth equaled viewport width.",
+    "After timing refinement, challenge, duel and risen beats initially disabled Continue and released it after the visual dwell.",
+    "Browser error/warning log was empty after the full desktop playthrough."
+  ],
+  "screenshots": [
+    "desktop-encounter.jpg",
+    "desktop-ending.jpg",
+    "mobile-title.jpg",
+    "mobile-encounter.jpg"
+  ],
+  "scope": "Real browser UI interactions and responsive viewport checks. No physical phone or assistive-technology audit. Character movement uses staged static poses rather than authored walk-frame animation.",
+  "historical_status": "passed",
+  "edition": "former_interactive_investigation",
+  "superseded_reason": "User replaced objective/ground navigation and inspection with Previous/Next plus automatic animated choreography. This report validates only the former edition.",
+  "directed_edition_verification": "pending; do not infer a current pass from this historical report"
+}

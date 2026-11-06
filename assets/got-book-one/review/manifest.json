@@ -1,17 +1,17 @@
 {
   "schema": "got-book-one.approval-sheets.v1",
   "created": "2026-10-31",
-  "status": "generation_in_progress_approval_pending",
-  "current_sheets": 64,
-  "stark_sheets": 20,
+  "status": "all_artifacts_saved_approval_pending",
+  "current_sheets": 77,
+  "stark_sheets": 22,
   "lannister_sheets": 21,
   "review_gallery": "index.html",
   "generator": "Codex built-in image_gen; model identifier not exposed by tool",
   "forge_usage": {
     "commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
     "purpose": "Read-only file integrity, alpha, dimensions and color observations",
-    "report": "review/forge-inspection-v01.json",
-    "coverage_note": "Previous 39-sheet inspection; expanded-set inspection pending"
+    "report": "review/forge-inspection-2026-11-01.json",
+    "coverage_note": "Current expanded collection"
   },
   "scope": {
     "stark_children": [
@@ -89,14 +89,19 @@
     "Joanna is a historical reconstruction, not active book-one cast.",
     "Arya daggers are a user-requested thief-style adaptation. Needle remains an alternate, and action grips remain left-handed.",
     "Others and wights are distinct; no invented canonical leader. Anonymous regional people, clothing, equipment and exact scale are proposed designs.",
-    "Some family appearances use later stable physical descriptions projected into the book-one timeline; chapter boundaries are documented."
+    "Some family appearances use later stable physical descriptions projected into the book-one timeline; chapter boundaries are documented.",
+    "The user rejected the smooth alien-like Walker and chose the television visual direction. Current Walker model/details and the wight comparison deliberately use long white hair, ancient ridged frost faces, dark armor and ice weapons."
   ],
   "legacy_and_superseded": [
     "sheets/01-eddard-stark-v01.png",
     "stark-family/sheets/sansa-01-model-v01.png",
     "stark-family/sheets/arya-01-model-v01.png",
     "stark-family/sheets/arya-02-details-v01.png",
-    "world-design/sheets/wights-02-details-v01.png"
+    "world-design/sheets/wights-02-details-v01.png",
+    "world-design/sheets/others-01-model-v01.png",
+    "world-design/sheets/others-02-details-v01.png",
+    "world-design/sheets/others-02-details-v02.png",
+    "world-design/sheets/wights-02-details-v02.png"
   ],
   "sources": [
     "stark-family/references/canon-and-art-direction.md",
@@ -259,6 +264,21 @@
       "approval": "pending"
     },
     {
+      "character": "ARYA STARK",
+      "kind": "details",
+      "file": "stark-family/sheets/arya-02-details-v02.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2380835,
+      "sha256": "7acc5cf20eae0c2787a8cf5224a83b7c93e5c11245abf29c506bde66d8059db7",
+      "prompt": "stark-family/prompts/arya-02-details-v02-effective.txt",
+      "prompt_sha256": "0cb6632b92f34bf52ac6b1c1f1327c84160607a2eebad6bcdb95e4899b2ca1d4",
+      "generation_record": "stark-family/provenance/arya-02-details-v02.json",
+      "approval": "pending"
+    },
+    {
       "character": "NYMERIA",
       "kind": "direwolf",
       "file": "stark-family/sheets/arya-03-nymeria-v01.png",
@@ -376,6 +396,21 @@
       "prompt": "stark-family/prompts/eddard-01-model-v02.txt",
       "prompt_sha256": "25777befb4b83d387f53f68c1615ac4e575de51b5abb3645146c27a848634e52",
       "generation_record": "stark-family/provenance/eddard-01-model-v02.json",
+      "approval": "pending"
+    },
+    {
+      "character": "EDDARD STARK",
+      "kind": "details",
+      "file": "stark-family/sheets/eddard-02-details-v02.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2876390,
+      "sha256": "5f42b945dabfa76d6891aef17f4d7c812329e9b2bdbdab8456ac077a75448ba0",
+      "prompt": "stark-family/prompts/eddard-02-details-v02-effective.txt",
+      "prompt_sha256": "929ecb7251880aaa01246d48349c2a4bbdb64813b3a1b3af05ba545c783df44d",
+      "generation_record": "stark-family/provenance/eddard-02-details-v02.json",
       "approval": "pending"
     },
     {
@@ -769,6 +804,21 @@
       "approval": "pending"
     },
     {
+      "character": "STANNIS BARATHEON",
+      "kind": "details",
+      "file": "baratheon-family/sheets/stannis-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2615898,
+      "sha256": "d4f2a93057afc644e2dba747c7c694035c1345c4352eb5a16314bcd0ebdad4af",
+      "prompt": "baratheon-family/prompts/stannis-02-details-v01-effective.txt",
+      "prompt_sha256": "df0f2c93e175ba87320d3cb53c54707e08fe5666122cfa2ec81f8bc52c8e6c5c",
+      "generation_record": "baratheon-family/provenance/stannis-02-details-v01.generation.json",
+      "approval": "pending"
+    },
+    {
       "character": "RENLY BARATHEON",
       "kind": "model",
       "file": "baratheon-family/sheets/renly-01-model-v01.png",
@@ -781,6 +831,21 @@
       "prompt": "baratheon-family/prompts/renly-01-model-v01.txt",
       "prompt_sha256": "3c61d2ebfc7420c2f93d2577e05dca4078b59c2eb0377636d175fad90f472f1f",
       "generation_record": "baratheon-family/provenance/renly-01-model-v01.generation.json",
+      "approval": "pending"
+    },
+    {
+      "character": "RENLY BARATHEON",
+      "kind": "details",
+      "file": "baratheon-family/sheets/renly-02-details-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2708135,
+      "sha256": "5667ba7758edd6795c8830c581e5c6c137285255e66818a40204147aa0d45f68",
+      "prompt": "baratheon-family/prompts/renly-02-details-v01.txt",
+      "prompt_sha256": "708af2fc24f77754a638450b529c3e3386480237da5b0b8bff30fa9e47cf6184",
+      "generation_record": "baratheon-family/provenance/renly-02-details-v01.json",
       "approval": "pending"
     },
     {
@@ -814,33 +879,63 @@
       "approval": "pending"
     },
     {
-      "character": "THE OTHERS",
+      "character": "SHIREEN BARATHEON",
       "kind": "model",
-      "file": "world-design/sheets/others-01-model-v01.png",
+      "file": "baratheon-family/sheets/shireen-01-model-v01.png",
       "dimensions_px": [
         1448,
         1086
       ],
-      "bytes": 3018780,
-      "sha256": "ec58f3bc49e3634ddc0a442e0bb9f84cf74e961b2918808b39f58b2844341759",
-      "prompt": "world-design/prompts/others-01-model-v01.txt",
-      "prompt_sha256": "c0e9fa810e9755fd4bec2654f7089c9cec0cdcd372c47e2efb9099a50d9d7e45",
-      "generation_record": "world-design/provenance/others-01-model-v01.json",
+      "bytes": 2714044,
+      "sha256": "5380e92fc2fda01769c49220e133be2a9c83ec055018bb6fafb7b0602929714b",
+      "prompt": "baratheon-family/prompts/shireen-01-model-v01.txt",
+      "prompt_sha256": "c09250eb71a071fa0e1c572c08e865e46484bafc92456c1ae6c9fe4cb87a6b87",
+      "generation_record": "baratheon-family/provenance/shireen-01-model-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "SHIREEN BARATHEON",
+      "kind": "details",
+      "file": "baratheon-family/sheets/shireen-02-details-v01.png",
+      "dimensions_px": [
+        1447,
+        1087
+      ],
+      "bytes": 2824372,
+      "sha256": "a8660460215766d86b529c86434ea1d22825e7c5416707f847f7e1d242f6a887",
+      "prompt": "baratheon-family/prompts/shireen-02-details-v01.txt",
+      "prompt_sha256": "2fc0e272f1abfd44625c5befbda93d3b028a0e988cb742ec489a8d51c2f46b6e",
+      "generation_record": "baratheon-family/provenance/shireen-02-details-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "THE OTHERS",
+      "kind": "model",
+      "file": "world-design/sheets/others-01-model-v02.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 3039434,
+      "sha256": "e14ade9d43df707b65492a959ef726452a696cc07acd4cceb819f7eaab40b8a6",
+      "prompt": "world-design/prompts/others-01-model-v02.txt",
+      "prompt_sha256": "a97268708633d97607af2025afed825cdebce45a9fb77915e02ee40a9ce0a606",
+      "generation_record": "world-design/provenance/others-01-model-v02.json",
       "approval": "pending"
     },
     {
       "character": "THE OTHERS",
       "kind": "details",
-      "file": "world-design/sheets/others-02-details-v01.png",
+      "file": "world-design/sheets/others-02-details-v03.png",
       "dimensions_px": [
         1448,
         1086
       ],
-      "bytes": 2862091,
-      "sha256": "7ddd3c519f87cc24664c33175a4056e93790e3c56cfef346ed077895568e970f",
-      "prompt": "world-design/prompts/others-02-details-v01.txt",
-      "prompt_sha256": "32eb946298d3cf8c5d19acff192f8a534a8ea0cf410e2c66bbfaa81cb6974203",
-      "generation_record": "world-design/provenance/others-02-details-v01.json",
+      "bytes": 2495832,
+      "sha256": "71e5e0acfd48f5ea3ef4baeac475dc6877fffda7b955a525fd1110c4ecb6ff75",
+      "prompt": "world-design/prompts/others-02-details-v03.txt",
+      "prompt_sha256": "e3b269898c63e568ec3a8b7ababdb906ae084c10d63ab98dc60887ca03707a38",
+      "generation_record": "world-design/provenance/others-02-details-v03.json",
       "approval": "pending"
     },
     {
@@ -861,16 +956,16 @@
     {
       "character": "WIGHTS",
       "kind": "details",
-      "file": "world-design/sheets/wights-02-details-v02.png",
+      "file": "world-design/sheets/wights-02-details-v03.png",
       "dimensions_px": [
         1448,
         1086
       ],
-      "bytes": 2689850,
-      "sha256": "005d63447b5eecba0e84f098ad32a5f06084fcaa606ed85c6a5db4bad2570e87",
-      "prompt": "world-design/prompts/wights-02-details-v02.txt",
-      "prompt_sha256": "dd02cef6ea0a032e443cfdcb9f542c42bbbcef80ab517b7f16edee6b3658b9f2",
-      "generation_record": "world-design/provenance/wights-02-details-v02.json",
+      "bytes": 2470039,
+      "sha256": "398943eb051e08844eff116f128ac97ca5687c00022620d707947242af8c072d",
+      "prompt": "world-design/prompts/wights-02-details-v03.txt",
+      "prompt_sha256": "62a4263b4039122b037d3ee664b1a1dade446f514bf222c3b8682f39f9d1b75c",
+      "generation_record": "world-design/provenance/wights-02-details-v03.json",
       "approval": "pending"
     },
     {
@@ -905,6 +1000,21 @@
     },
     {
       "character": "THE VALE",
+      "kind": "civilians",
+      "file": "world-design/sheets/vale-01-civilians-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2943175,
+      "sha256": "2feac795d67ff023c45382726d9eb9cc830e71dfcd33752a1f37df104186686e",
+      "prompt": "world-design/prompts/vale-01-civilians-v01.txt",
+      "prompt_sha256": "8a0d456cbee5b36a9548f19c875641a679f2b49b6ae44fc0c027a9f7e96fea16",
+      "generation_record": "world-design/provenance/vale-01-civilians-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "THE VALE",
       "kind": "soldiers",
       "file": "world-design/sheets/vale-02-soldiers-v01.png",
       "dimensions_px": [
@@ -916,6 +1026,21 @@
       "prompt": "world-design/prompts/vale-02-soldiers-v01.txt",
       "prompt_sha256": "0952e6f2961e835d1a580a691368e672d4a2c47209970cccf6c06cecc1aaca40",
       "generation_record": "world-design/provenance/vale-02-soldiers-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "THE RIVERLANDS",
+      "kind": "civilians",
+      "file": "world-design/sheets/riverlands-01-civilians-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2651938,
+      "sha256": "a81b2255a79fff40f2146cb8a64128c25df3211c3ceae7b801c5ebfb467c570b",
+      "prompt": "world-design/prompts/riverlands-01-civilians-v01.txt",
+      "prompt_sha256": "14224db9d4affdfa0c26a816c7d31cea9ab2f3d5f3e799b9feadf4e00ead380f",
+      "generation_record": "world-design/provenance/riverlands-01-civilians-v01.json",
       "approval": "pending"
     },
     {
@@ -995,6 +1120,21 @@
     },
     {
       "character": "THE STORMLANDS",
+      "kind": "civilians",
+      "file": "world-design/sheets/stormlands-01-civilians-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2876244,
+      "sha256": "c3f36c647627ab467a122f66563766e51f6e6516f88170f4c5e4496ed4361a29",
+      "prompt": "world-design/prompts/stormlands-01-civilians-v01-effective.txt",
+      "prompt_sha256": "351c00fe568846ac6c73379026d59ae343bd969012b4e059dfe37c14448587b5",
+      "generation_record": "world-design/provenance/stormlands-01-civilians-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "THE STORMLANDS",
       "kind": "soldiers",
       "file": "world-design/sheets/stormlands-02-soldiers-v01.png",
       "dimensions_px": [
@@ -1006,6 +1146,21 @@
       "prompt": "world-design/prompts/stormlands-02-soldiers-v01.txt",
       "prompt_sha256": "a97185b32bb0446fac49b040c283fe048de48a33a763ff270880184394e6c3c1",
       "generation_record": "world-design/provenance/stormlands-02-soldiers-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "DORNE",
+      "kind": "civilians",
+      "file": "world-design/sheets/dorne-01-civilians-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2914560,
+      "sha256": "4cb7f9a5bb033362a5e9ca211fa4d74d6c9d4e7902ac8463b520988a370080c7",
+      "prompt": "world-design/prompts/dorne-01-civilians-v01.txt",
+      "prompt_sha256": "eb1bb077f3d823950b4f7769dd76c652dbc49f61695c70c7019c101e6736acae",
+      "generation_record": "world-design/provenance/dorne-01-civilians-v01.json",
       "approval": "pending"
     },
     {
@@ -1025,6 +1180,21 @@
     },
     {
       "character": "THE CROWNLANDS",
+      "kind": "civilians",
+      "file": "world-design/sheets/crownlands-01-civilians-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2834816,
+      "sha256": "b8785c5d0254944e06550ec0b2ed62630eb736d123add40fbb4bad1fbcb51a80",
+      "prompt": "world-design/prompts/crownlands-01-civilians-v01-effective.txt",
+      "prompt_sha256": "39ca3596861789056ba5e62b3da91b61514315fbc38a258279882c8483bf9fa4",
+      "generation_record": "world-design/provenance/crownlands-01-civilians-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "THE CROWNLANDS",
       "kind": "soldiers",
       "file": "world-design/sheets/crownlands-02-soldiers-v01.png",
       "dimensions_px": [
@@ -1040,6 +1210,21 @@
     },
     {
       "character": "THE IRON ISLANDS",
+      "kind": "civilians",
+      "file": "world-design/sheets/iron-islands-01-civilians-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 2986112,
+      "sha256": "6695fd477f310830ac0e5cf5b687392748806a8d844c95cc69c623e19828aeba",
+      "prompt": "world-design/prompts/iron-islands-01-civilians-v01.txt",
+      "prompt_sha256": "ab95e5bb336900586d28134fafb6c5dafa09c931e003dd89a3767be220c572ba",
+      "generation_record": "world-design/provenance/iron-islands-01-civilians-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "THE IRON ISLANDS",
       "kind": "soldiers",
       "file": "world-design/sheets/iron-islands-02-soldiers-v01.png",
       "dimensions_px": [
@@ -1051,6 +1236,21 @@
       "prompt": "world-design/prompts/iron-islands-02-soldiers-v01.txt",
       "prompt_sha256": "fd6f6d15e4c394acf61a2415a7de310eb4a9ad96648e14b8ab3360b70ed0a5da",
       "generation_record": "world-design/provenance/iron-islands-02-soldiers-v01.json",
+      "approval": "pending"
+    },
+    {
+      "character": "FREE FOLK · BEYOND THE WALL",
+      "kind": "civilians",
+      "file": "world-design/sheets/free-folk-01-civilians-v01.png",
+      "dimensions_px": [
+        1448,
+        1086
+      ],
+      "bytes": 3027173,
+      "sha256": "9c135ceda3bba0ffd3a5f629345d8e0f81fa0b57b2146913e1c3cb183fd6c0be",
+      "prompt": "world-design/prompts/free-folk-01-civilians-v01.txt",
+      "prompt_sha256": "cc7c60a14ca0f3fbb033f0a2b1b17dcf393e0c182cc20bcb63fc8428ed7551f6",
+      "generation_record": "world-design/provenance/free-folk-01-civilians-v01.json",
       "approval": "pending"
     },
     {
@@ -1071,21 +1271,14 @@
   ],
   "updated": "2026-11-01",
   "expected_sheets": 77,
-  "baratheon_sheets": 6,
-  "world_sheets": 17,
-  "pending_files": [
-    "stark-family/sheets/arya-02-details-v02.png",
-    "stark-family/sheets/eddard-02-details-v02.png",
-    "baratheon-family/sheets/stannis-02-details-v01.png",
-    "baratheon-family/sheets/renly-02-details-v01.png",
-    "baratheon-family/sheets/shireen-01-model-v01.png",
-    "baratheon-family/sheets/shireen-02-details-v01.png",
-    "world-design/sheets/vale-01-civilians-v01.png",
-    "world-design/sheets/riverlands-01-civilians-v01.png",
-    "world-design/sheets/stormlands-01-civilians-v01.png",
-    "world-design/sheets/dorne-01-civilians-v01.png",
-    "world-design/sheets/crownlands-01-civilians-v01.png",
-    "world-design/sheets/iron-islands-01-civilians-v01.png",
-    "world-design/sheets/free-folk-01-civilians-v01.png"
-  ]
+  "baratheon_sheets": 10,
+  "world_sheets": 24,
+  "pending_files": [],
+  "validation": {
+    "technical_report": "review/forge-inspection-2026-11-01.json",
+    "files": 77,
+    "passed_checks": 231,
+    "file_and_link_report": "review/gallery-file-check-2026-11-01.json",
+    "browser_report": "review/gallery-browser-check-2026-11-01.json"
+  }
 }

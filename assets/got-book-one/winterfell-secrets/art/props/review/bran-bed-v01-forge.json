@@ -1,0 +1,150 @@
+{
+  "schema": "character-art.still-inspection.v1",
+  "status": "pass",
+  "tool": {
+    "name": "inspect_stills",
+    "version": "1.0.0",
+    "forge_commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "forge_version": "0.4.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
+  "not_proven": [
+    "Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
+    "Technical checks do not establish runtime readiness or approval as animation masters.",
+    "No animation, grid-cell, motion or game-size readability checks were run."
+  ],
+  "files": [
+    {
+      "input": {
+        "path": "../bran_bed.png",
+        "sha256": "a63f2795fb7a9dda6f4250e7fdbafb2fe47c48f39119185af5ee04cc60ba1d49",
+        "bytes": 20158
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 3485,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 128,
+          "expected": 128,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 96,
+          "expected": 96,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 8803,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "a63f2795fb7a9dda6f4250e7fdbafb2fe47c48f39119185af5ee04cc60ba1d49",
+        "bytes": 20158,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          128,
+          96
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 8803,
+        "partial_pixels": 3485,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          33,
+          110,
+          92
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 1066,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#5C3626",
+            "pixels": 100
+          },
+          {
+            "hex": "#090605",
+            "pixels": 77
+          },
+          {
+            "hex": "#090604",
+            "pixels": 59
+          },
+          {
+            "hex": "#5C3727",
+            "pixels": 54
+          },
+          {
+            "hex": "#5D3727",
+            "pixels": 54
+          },
+          {
+            "hex": "#5B3626",
+            "pixels": 49
+          },
+          {
+            "hex": "#3F465F",
+            "pixels": 48
+          },
+          {
+            "hex": "#58627F",
+            "pixels": 47
+          },
+          {
+            "hex": "#080604",
+            "pixels": 45
+          },
+          {
+            "hex": "#404760",
+            "pixels": 43
+          },
+          {
+            "hex": "#080504",
+            "pixels": 42
+          },
+          {
+            "hex": "#0A0705",
+            "pixels": 41
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    }
+  ]
+}

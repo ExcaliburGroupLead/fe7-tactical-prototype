@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/chapter-priority-v01.png",
+    "sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 886407,
+      "partial_alpha_pixels": 686457,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 129248
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "mother-wolf-v01-extraction.json",
+    "config_sha256": "3f9a2a7bcb609e7a7c08775db5e5db0a40c7123fd79945ea50480eb31bd10c8b",
+    "scale": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1
+    },
+    "canvas": [
+      96,
+      64
+    ],
+    "anchor": [
+      48,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "mother-wolf-v01-atlas.png",
+    "sha256": "dee714d709b21ba1b1c8bf0b5a2c2f0d0fc8a5e10259a2ed2e3ab37458d0a058",
+    "size": [
+      96,
+      64
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "mother-wolf-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "mother_wolf",
+      "file": "mother_wolf.png",
+      "sha256": "dee714d709b21ba1b1c8bf0b5a2c2f0d0fc8a5e10259a2ed2e3ab37458d0a058",
+      "decoded_rgba_sha256": "dc20f11287f78673a4a8beb924cc1e114b07df3bfe3b5831a542eda84686305a",
+      "source_rect_xyxy": [
+        905,
+        685,
+        1536,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        905,
+        685,
+        1536,
+        1000
+      ],
+      "source_anchor": [
+        1218,
+        980
+      ],
+      "source_regions_xyxy": [
+        [
+          905,
+          685,
+          1536,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 76,
+        "denominator": 610,
+        "value": 0.12459016393442623
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 20,
+      "source_visible_pixels": 124039,
+      "sampled_visible_source_pixels": 1951,
+      "source_visible_pixels_not_sampled": 122088,
+      "native_alpha_bbox_xyxy": [
+        9,
+        23,
+        88,
+        62
+      ],
+      "output_anchor": [
+        48,
+        60
+      ],
+      "output_visible_samples": 1951,
+      "alpha": {
+        "transparent_pixels": 4193,
+        "partial_alpha_pixels": 1951,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1630
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

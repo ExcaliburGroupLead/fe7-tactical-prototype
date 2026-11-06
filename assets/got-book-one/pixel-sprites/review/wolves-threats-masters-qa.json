@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-01",
+  "scope": "Two generated masters only; forge owns native extraction",
+  "files": [
+    {
+      "master": "assets/got-book-one/pixel-sprites/masters/direwolves-v01.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        254
+      ],
+      "transparent_pixels": 765952,
+      "partial_alpha_pixels": 806912,
+      "opaque_pixels": 0,
+      "sha256": "b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a",
+      "ordered_ids": [
+        "grey_wind",
+        "ghost",
+        "lady",
+        "nymeria",
+        "summer",
+        "shaggydog"
+      ],
+      "grid_columns_rows": [
+        3,
+        2
+      ],
+      "visual_status": "complete silhouettes and required identities reviewed; native export review remains pending",
+      "approval": "sprite_review_pending"
+    },
+    {
+      "master": "assets/got-book-one/pixel-sprites/masters/threats-v01.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "transparent_pixels": 921560,
+      "partial_alpha_pixels": 649990,
+      "opaque_pixels": 966,
+      "sha256": "89b20b26cd0958cc819cebe40041d8fd6facfc0ff6f8c9320b6c89384179f192",
+      "ordered_ids": [
+        "white_walker",
+        "wight_ranger",
+        "wight_traveler",
+        "wight_hunter"
+      ],
+      "grid_columns_rows": [
+        2,
+        2
+      ],
+      "visual_status": "complete silhouettes and required identities reviewed; native export review remains pending",
+      "approval": "sprite_review_pending"
+    }
+  ],
+  "alpha_note": "Do not infer visible halos from raw hidden RGB in transparent pixels; assess compositing in browser.",
+  "wolf_note": "Master wolf silhouettes are taller than requested logical 48\u00d730 bounding ratio. Preserve natural aspect ratio during extraction."
+}

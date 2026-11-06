@@ -1,0 +1,60 @@
+{
+  "id": "region-riverlands-v02",
+  "edition": "simplified-v02",
+  "region": "riverlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-riverlands-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-riverlands-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-7648ea8c-44d5-4935-9242-733a2d4b9b69.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-riverlands-v02.png",
+  "ordered_ids": [
+    "riverlands_civilian_ferry_keeper",
+    "riverlands_civilian_grain_mill_worker",
+    "riverlands_civilian_roadside_innkeeper",
+    "riverlands_soldier_river_ford_spear_levy",
+    "riverlands_soldier_river_lord_man_at_arms",
+    "riverlands_soldier_woodland_scout_archer"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1652998,
+    "sha256": "2f175dacecc6537a392d57ddcf23e23aec70627ece6feca6a08d5a3f47d32139"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Six original role silhouettes and tool sets retained.",
+      "Blue/green ferry keeper, stocky miller, older innkeeper and three military remain distinct."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "39ee05ff43859624ffe0f9752f87e8f2efeba8b8c1c48e6cea6406aa9d1a089a"
+}

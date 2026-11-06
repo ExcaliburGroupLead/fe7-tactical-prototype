@@ -1,0 +1,513 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-stormlands-v01.png",
+    "sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 830171,
+      "partial_alpha_pixels": 742693,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 294750
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-stormlands-v01-extraction.json",
+    "config_sha256": "a6888d398780ed7c01cf410d2d15ddf733b8ed2613a008a4ebd9081a483cecad",
+    "scale": {
+      "numerator": 52,
+      "denominator": 485,
+      "value": 0.10721649484536082
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-stormlands-v01-atlas.png",
+    "sha256": "b8f13de751e900a7463049f7a9e15ae5fa068ce5b83baf4568b00050c026cf19",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-stormlands-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "stormlands_civilian_rainwood_forester",
+      "file": "stormlands_civilian_rainwood_forester.png",
+      "sha256": "66411aa54e22e8e1768c4fc6cbd3eb8075cb7b4d3da35ec4e83e008c02472420",
+      "decoded_rgba_sha256": "a59e88835645bdcb4b2276f6bd73b57cadfaee7adc3c86b16bcbdcb9ff69cbb0",
+      "source_rect_xyxy": [
+        110,
+        0,
+        550,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        111,
+        13,
+        550,
+        515
+      ],
+      "source_anchor": [
+        307,
+        510
+      ],
+      "source_regions_xyxy": [
+        [
+          110,
+          0,
+          550,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 64,
+      "source_visible_pixels": 115787,
+      "sampled_visible_source_pixels": 1332,
+      "source_visible_pixels_not_sampled": 114455,
+      "native_alpha_bbox_xyxy": [
+        13,
+        7,
+        57,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1332,
+      "alpha": {
+        "transparent_pixels": 2764,
+        "partial_alpha_pixels": 1332,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1244
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "stormlands_civilian_coastal_net_maker",
+      "file": "stormlands_civilian_coastal_net_maker.png",
+      "sha256": "69771c7f7c2a1bfa4e012a0f2652d1015e9e02b3ff7a0866b69a8914b8822350",
+      "decoded_rgba_sha256": "5b03540b428515fa9b677d16bbf0cfc62de3a38fe4ef607598acb43b3de01a1f",
+      "source_rect_xyxy": [
+        585,
+        0,
+        980,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        585,
+        5,
+        980,
+        515
+      ],
+      "source_anchor": [
+        769,
+        511
+      ],
+      "source_regions_xyxy": [
+        [
+          585,
+          0,
+          980,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 39,
+      "source_visible_pixels": 115411,
+      "sampled_visible_source_pixels": 1315,
+      "source_visible_pixels_not_sampled": 114096,
+      "native_alpha_bbox_xyxy": [
+        14,
+        7,
+        53,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1315,
+      "alpha": {
+        "transparent_pixels": 2781,
+        "partial_alpha_pixels": 1315,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1251
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "stormlands_civilian_market_household_steward",
+      "file": "stormlands_civilian_market_household_steward.png",
+      "sha256": "dbed488357aefd3d7400a2d3f7e3a9bf8bd395d235b828d6145cbcc240b7f511",
+      "decoded_rgba_sha256": "a9af78b17338cb9ef40fd6fd1a7985f22437a7356a70cd0aaa9c02cf56bff474",
+      "source_rect_xyxy": [
+        1060,
+        0,
+        1450,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        1071,
+        12,
+        1444,
+        515
+      ],
+      "source_anchor": [
+        1240,
+        511
+      ],
+      "source_regions_xyxy": [
+        [
+          1060,
+          0,
+          1450,
+          495
+        ],
+        [
+          1135,
+          495,
+          1450,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 440,
+      "source_visible_pixels": 116623,
+      "sampled_visible_source_pixels": 1340,
+      "source_visible_pixels_not_sampled": 115283,
+      "native_alpha_bbox_xyxy": [
+        14,
+        6,
+        52,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1340,
+      "alpha": {
+        "transparent_pixels": 2756,
+        "partial_alpha_pixels": 1340,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1267
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "stormlands_soldier_castle_household_retainer",
+      "file": "stormlands_soldier_castle_household_retainer.png",
+      "sha256": "e2d9f7a78473530d986fa3c6dcc6796611f7f7d5ae25b6bc346cf1b63dcd0cdb",
+      "decoded_rgba_sha256": "80f6d9c7d665abf90726c54a10fe9029e6035b0138890c5d700ac3605342d7fe",
+      "source_rect_xyxy": [
+        100,
+        515,
+        510,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        114,
+        515,
+        508,
+        1024
+      ],
+      "source_anchor": [
+        309,
+        1011
+      ],
+      "source_regions_xyxy": [
+        [
+          100,
+          515,
+          510,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 177,
+      "source_visible_pixels": 139914,
+      "sampled_visible_source_pixels": 1614,
+      "source_visible_pixels_not_sampled": 138300,
+      "native_alpha_bbox_xyxy": [
+        11,
+        7,
+        52,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1614,
+      "alpha": {
+        "transparent_pixels": 2482,
+        "partial_alpha_pixels": 1614,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1489
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "stormlands_soldier_forest_archer",
+      "file": "stormlands_soldier_forest_archer.png",
+      "sha256": "347ac8777a8b75dd77d133950e3d3ea2d5a2162b44346672517709d2b6861b73",
+      "decoded_rgba_sha256": "644b277c8aff2d435cc00aab6093347a4a4abce27ab33e4d11d7db847e8e3d04",
+      "source_rect_xyxy": [
+        590,
+        515,
+        980,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        604,
+        515,
+        978,
+        1024
+      ],
+      "source_anchor": [
+        769,
+        1011
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          515,
+          980,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 88,
+      "source_visible_pixels": 117522,
+      "sampled_visible_source_pixels": 1358,
+      "source_visible_pixels_not_sampled": 116164,
+      "native_alpha_bbox_xyxy": [
+        14,
+        7,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1358,
+      "alpha": {
+        "transparent_pixels": 2738,
+        "partial_alpha_pixels": 1358,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1268
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "stormlands_soldier_marcher_mounted_retainer",
+      "file": "stormlands_soldier_marcher_mounted_retainer.png",
+      "sha256": "69ca99287f5b4875eb946ced10b5a4f66c72916c8c03cad58cf8161761d6e7fc",
+      "decoded_rgba_sha256": "bd4426f5f0814d301255facade3520f7f14d7dfef52b928b79b39c47c452731d",
+      "source_rect_xyxy": [
+        1080,
+        495,
+        1470,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        1089,
+        495,
+        1462,
+        1024
+      ],
+      "source_anchor": [
+        1255,
+        1011
+      ],
+      "source_regions_xyxy": [
+        [
+          1090,
+          495,
+          1135,
+          520
+        ],
+        [
+          1080,
+          520,
+          1470,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 485,
+        "value": 0.10721649484536082
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 150,
+      "source_visible_pixels": 136331,
+      "sampled_visible_source_pixels": 1564,
+      "source_visible_pixels_not_sampled": 134767,
+      "native_alpha_bbox_xyxy": [
+        14,
+        5,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1564,
+      "alpha": {
+        "transparent_pixels": 2532,
+        "partial_alpha_pixels": 1564,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1465
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

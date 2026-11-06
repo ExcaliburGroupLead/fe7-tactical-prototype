@@ -1,0 +1,1231 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/prologue-walk-v01.png",
+    "sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha": {
+      "transparent_pixels": 807450,
+      "partial_alpha_pixels": 763084,
+      "opaque_pixels": 1982,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 143859
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "prologue-walk-v01-extraction.json",
+    "config_sha256": "5ed78ec6d3569f1a7d5c423254ced11b6c258a90ebcf4a8611c76ac8ba8a3587",
+    "scale": {
+      "numerator": 36,
+      "denominator": 278,
+      "value": 0.12949640287769784
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "prologue-walk-v01-atlas.png",
+    "sha256": "36220bddec654cbc9c720b300797910df6177afe9a0f429f17568bf2710fd409",
+    "size": [
+      256,
+      256
+    ],
+    "frames": 16,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "prologue-walk-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "walk_will_0",
+      "file": "walk_will_0.png",
+      "sha256": "1422a4df39a78e8f40944f9c3bbb6473b6e4671f0e948ce70f7e050b9c4306d7",
+      "decoded_rgba_sha256": "9c0870e54904a868a305c80f3d8cda6c03b3561eb21391e273ffcd3b5a2cdd44",
+      "source_rect_xyxy": [
+        0,
+        15,
+        313,
+        320
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        24,
+        308,
+        320
+      ],
+      "source_anchor": [
+        185,
+        313
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          15,
+          313,
+          320
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 126,
+      "source_visible_pixels": 45661,
+      "sampled_visible_source_pixels": 762,
+      "source_visible_pixels_not_sampled": 44899,
+      "native_alpha_bbox_xyxy": [
+        14,
+        24,
+        46,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 762,
+      "alpha": {
+        "transparent_pixels": 3334,
+        "partial_alpha_pixels": 760,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 647
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_will_1",
+      "file": "walk_will_1.png",
+      "sha256": "1dc9d7fc59be91186bcefb642c1ffdcf1df2fc30c775f459d8bda17ba6a828a7",
+      "decoded_rgba_sha256": "58d1c59c3a872a8414e74abbacfa353955a7001bf79c9ed5a439dfb3aae3a930",
+      "source_rect_xyxy": [
+        313,
+        15,
+        627,
+        320
+      ],
+      "source_alpha_bbox_xyxy": [
+        326,
+        32,
+        623,
+        320
+      ],
+      "source_anchor": [
+        477,
+        313
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          15,
+          627,
+          320
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 45,
+      "source_visible_pixels": 42968,
+      "sampled_visible_source_pixels": 718,
+      "source_visible_pixels_not_sampled": 42250,
+      "native_alpha_bbox_xyxy": [
+        12,
+        24,
+        47,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 718,
+      "alpha": {
+        "transparent_pixels": 3378,
+        "partial_alpha_pixels": 715,
+        "opaque_pixels": 3,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 602
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_will_2",
+      "file": "walk_will_2.png",
+      "sha256": "987db6b5d0be5f38caad305519723034aa884ceebde2c074a10159471e886537",
+      "decoded_rgba_sha256": "bf968f178874d5acc975d57ac0c0766efdf51aa1ade6d721d0a550f1aeb95835",
+      "source_rect_xyxy": [
+        627,
+        15,
+        940,
+        320
+      ],
+      "source_alpha_bbox_xyxy": [
+        640,
+        32,
+        922,
+        320
+      ],
+      "source_anchor": [
+        790,
+        313
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          15,
+          940,
+          320
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 55,
+      "source_visible_pixels": 46074,
+      "sampled_visible_source_pixels": 767,
+      "source_visible_pixels_not_sampled": 45307,
+      "native_alpha_bbox_xyxy": [
+        13,
+        24,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 767,
+      "alpha": {
+        "transparent_pixels": 3329,
+        "partial_alpha_pixels": 766,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 629
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_will_3",
+      "file": "walk_will_3.png",
+      "sha256": "d2b703a072f92d5d439ff2bd096395a7758cce7bb4fd1cc278aac3d985bc365a",
+      "decoded_rgba_sha256": "efe909a481b3b61052680450978f9bbd1de576d7c21e90e49efb2bc4cc8bfc4e",
+      "source_rect_xyxy": [
+        940,
+        15,
+        1254,
+        320
+      ],
+      "source_alpha_bbox_xyxy": [
+        972,
+        31,
+        1193,
+        320
+      ],
+      "source_anchor": [
+        1107,
+        313
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          15,
+          1254,
+          320
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 63,
+      "source_visible_pixels": 40459,
+      "sampled_visible_source_pixels": 677,
+      "source_visible_pixels_not_sampled": 39782,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        43,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 677,
+      "alpha": {
+        "transparent_pixels": 3419,
+        "partial_alpha_pixels": 675,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 562
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_gared_0",
+      "file": "walk_gared_0.png",
+      "sha256": "3297092c8890b1cfdf81870935b4fc5f2b0aedee4502a4b4a86cd3f800ed5485",
+      "decoded_rgba_sha256": "690ca11f585e194d02db7614c16a9c3d5416ff634cf65c6e8a29a704d1310be8",
+      "source_rect_xyxy": [
+        0,
+        320,
+        313,
+        622
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        320,
+        302,
+        622
+      ],
+      "source_anchor": [
+        185,
+        615
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          320,
+          313,
+          622
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 125,
+      "source_visible_pixels": 49250,
+      "sampled_visible_source_pixels": 769,
+      "source_visible_pixels_not_sampled": 48481,
+      "native_alpha_bbox_xyxy": [
+        13,
+        23,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 769,
+      "alpha": {
+        "transparent_pixels": 3327,
+        "partial_alpha_pixels": 768,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 607
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_gared_1",
+      "file": "walk_gared_1.png",
+      "sha256": "bbc16c6f74a64f657f45331bb286ed9d56b1242c6d789ccd88c76a5eff28ca25",
+      "decoded_rgba_sha256": "1e9203e4e9c3085db4bd2edc9b97943b79d30564e61f8f3a9b3a5bb933faa414",
+      "source_rect_xyxy": [
+        313,
+        320,
+        627,
+        622
+      ],
+      "source_alpha_bbox_xyxy": [
+        330,
+        320,
+        595,
+        622
+      ],
+      "source_anchor": [
+        477,
+        615
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          320,
+          627,
+          622
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 61,
+      "source_visible_pixels": 44351,
+      "sampled_visible_source_pixels": 706,
+      "source_visible_pixels_not_sampled": 43645,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 706,
+      "alpha": {
+        "transparent_pixels": 3390,
+        "partial_alpha_pixels": 699,
+        "opaque_pixels": 7,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 561
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_gared_2",
+      "file": "walk_gared_2.png",
+      "sha256": "5a74bf0057c54223ce53cd70534598c2347c38c3c381cc453a38d4c70957bf30",
+      "decoded_rgba_sha256": "2f2612faac691834f669a7e162a58b19fa0bfb62d7aa5640553efb40977cb599",
+      "source_rect_xyxy": [
+        627,
+        320,
+        940,
+        622
+      ],
+      "source_alpha_bbox_xyxy": [
+        636,
+        320,
+        940,
+        622
+      ],
+      "source_anchor": [
+        790,
+        615
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          320,
+          940,
+          622
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 98,
+      "source_visible_pixels": 50588,
+      "sampled_visible_source_pixels": 805,
+      "source_visible_pixels_not_sampled": 49783,
+      "native_alpha_bbox_xyxy": [
+        13,
+        23,
+        50,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 805,
+      "alpha": {
+        "transparent_pixels": 3291,
+        "partial_alpha_pixels": 805,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 630
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_gared_3",
+      "file": "walk_gared_3.png",
+      "sha256": "674043c8c0f316960395644be341dbfecd717132297801bd3d106abf60047970",
+      "decoded_rgba_sha256": "3a3e008fd9bdf003a25697566a959d5febc011fb710ead3bdaf0af87fca8c8d6",
+      "source_rect_xyxy": [
+        940,
+        320,
+        1254,
+        622
+      ],
+      "source_alpha_bbox_xyxy": [
+        940,
+        320,
+        1205,
+        622
+      ],
+      "source_anchor": [
+        1107,
+        615
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          320,
+          1254,
+          622
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 79,
+      "source_visible_pixels": 43157,
+      "sampled_visible_source_pixels": 674,
+      "source_visible_pixels_not_sampled": 42483,
+      "native_alpha_bbox_xyxy": [
+        17,
+        23,
+        44,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 674,
+      "alpha": {
+        "transparent_pixels": 3422,
+        "partial_alpha_pixels": 673,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 545
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_waymar_0",
+      "file": "walk_waymar_0.png",
+      "sha256": "e8f50a64141229024e7fb2b48675ed6ec1eae91a69ad3b8256f400834499c97f",
+      "decoded_rgba_sha256": "cc8ce9ffd61a1a6a4a46731185bd2d22e8bccf93a377c2c6f82d29260a8c638c",
+      "source_rect_xyxy": [
+        0,
+        622,
+        313,
+        924
+      ],
+      "source_alpha_bbox_xyxy": [
+        0,
+        622,
+        304,
+        924
+      ],
+      "source_anchor": [
+        184,
+        917
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          622,
+          313,
+          924
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 91,
+      "source_visible_pixels": 50451,
+      "sampled_visible_source_pixels": 785,
+      "source_visible_pixels_not_sampled": 49666,
+      "native_alpha_bbox_xyxy": [
+        12,
+        23,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 785,
+      "alpha": {
+        "transparent_pixels": 3311,
+        "partial_alpha_pixels": 785,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 630
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_waymar_1",
+      "file": "walk_waymar_1.png",
+      "sha256": "aceeabe6781b371a3b69ad8e9e22d724074e644794635f5fcdd265f9504fedbd",
+      "decoded_rgba_sha256": "8f28aa956540d08cbae79d8cb962b7dc9ce34e56c2d98b7c2410956e09e56ff3",
+      "source_rect_xyxy": [
+        313,
+        622,
+        627,
+        924
+      ],
+      "source_alpha_bbox_xyxy": [
+        320,
+        622,
+        623,
+        924
+      ],
+      "source_anchor": [
+        476,
+        917
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          622,
+          627,
+          924
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 65,
+      "source_visible_pixels": 44380,
+      "sampled_visible_source_pixels": 690,
+      "source_visible_pixels_not_sampled": 43690,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 690,
+      "alpha": {
+        "transparent_pixels": 3406,
+        "partial_alpha_pixels": 689,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 568
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_waymar_2",
+      "file": "walk_waymar_2.png",
+      "sha256": "302f3e5b87f526a23f96ea773bec2dea8ffa69828b85293c7fbdb83f55a4dc74",
+      "decoded_rgba_sha256": "b2d42f58db5b08568b4244a9a97fdbf8097e4c9a2ba33bdda8eed2d5c19eeb63",
+      "source_rect_xyxy": [
+        627,
+        622,
+        940,
+        924
+      ],
+      "source_alpha_bbox_xyxy": [
+        652,
+        622,
+        940,
+        924
+      ],
+      "source_anchor": [
+        789,
+        917
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          622,
+          940,
+          924
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 92,
+      "source_visible_pixels": 50824,
+      "sampled_visible_source_pixels": 797,
+      "source_visible_pixels_not_sampled": 50027,
+      "native_alpha_bbox_xyxy": [
+        15,
+        23,
+        50,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 797,
+      "alpha": {
+        "transparent_pixels": 3299,
+        "partial_alpha_pixels": 797,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 632
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_waymar_3",
+      "file": "walk_waymar_3.png",
+      "sha256": "2188ff5cc2e678af89d45f823f0cca062a5f34004e478d31639562a25474c39c",
+      "decoded_rgba_sha256": "490f0abbdde3fed9278903db573f2d2960a6cb08742994c8f9c1bf111249fffa",
+      "source_rect_xyxy": [
+        940,
+        622,
+        1254,
+        924
+      ],
+      "source_alpha_bbox_xyxy": [
+        940,
+        622,
+        1224,
+        924
+      ],
+      "source_anchor": [
+        1108,
+        917
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          622,
+          1254,
+          924
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 20,
+      "source_visible_pixels": 44483,
+      "sampled_visible_source_pixels": 690,
+      "source_visible_pixels_not_sampled": 43793,
+      "native_alpha_bbox_xyxy": [
+        11,
+        23,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 690,
+      "alpha": {
+        "transparent_pixels": 3406,
+        "partial_alpha_pixels": 690,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 583
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_other_0",
+      "file": "walk_other_0.png",
+      "sha256": "cea32483552143c928b78e61e0420b9556b1e2f1bfff0cbec42d0f20009af2de",
+      "decoded_rgba_sha256": "713daff70010d181c818c18044327f54f4a987c3965dd2edd85b7a6d6cc1f271",
+      "source_rect_xyxy": [
+        0,
+        924,
+        313,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        27,
+        924,
+        304,
+        1238
+      ],
+      "source_anchor": [
+        178,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          924,
+          313,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 43,
+      "source_visible_pixels": 55550,
+      "sampled_visible_source_pixels": 800,
+      "source_visible_pixels_not_sampled": 54750,
+      "native_alpha_bbox_xyxy": [
+        14,
+        23,
+        44,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 800,
+      "alpha": {
+        "transparent_pixels": 3296,
+        "partial_alpha_pixels": 800,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 690
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_other_1",
+      "file": "walk_other_1.png",
+      "sha256": "b9be77f4878c4dec7c3fde02d3cf027d38ff2e50b4a186d4727426732cfa847c",
+      "decoded_rgba_sha256": "259f2c09a3ab58cde7ba4145617d405ee37f8b62739dded8b931a9c79aba79b8",
+      "source_rect_xyxy": [
+        313,
+        924,
+        627,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        314,
+        924,
+        623,
+        1254
+      ],
+      "source_anchor": [
+        477,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          924,
+          627,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 48,
+      "source_visible_pixels": 50405,
+      "sampled_visible_source_pixels": 725,
+      "source_visible_pixels_not_sampled": 49680,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        44,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 725,
+      "alpha": {
+        "transparent_pixels": 3371,
+        "partial_alpha_pixels": 719,
+        "opaque_pixels": 6,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 606
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_other_2",
+      "file": "walk_other_2.png",
+      "sha256": "dbd39a6f705c4fe030412f674e79bdf4ea92130ce869590723e8db3e3af7c412",
+      "decoded_rgba_sha256": "c7f63789b45ba905ba424a0718a6cd1f5be7b54eb79ee920532a99009f09f34f",
+      "source_rect_xyxy": [
+        627,
+        924,
+        940,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        641,
+        924,
+        940,
+        1240
+      ],
+      "source_anchor": [
+        788,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          924,
+          940,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 41,
+      "source_visible_pixels": 56851,
+      "sampled_visible_source_pixels": 820,
+      "source_visible_pixels_not_sampled": 56031,
+      "native_alpha_bbox_xyxy": [
+        14,
+        23,
+        48,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 820,
+      "alpha": {
+        "transparent_pixels": 3276,
+        "partial_alpha_pixels": 818,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 685
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "walk_other_3",
+      "file": "walk_other_3.png",
+      "sha256": "9cb601803d42e7422438484d9c9f91c725cb26b3b4d10b2751e3cc1d787f5e99",
+      "decoded_rgba_sha256": "48fe9ca42e943da69ee72c2d1b5642af415639a0bfb513c44e5fa56c84778b17",
+      "source_rect_xyxy": [
+        940,
+        924,
+        1254,
+        1254
+      ],
+      "source_alpha_bbox_xyxy": [
+        940,
+        924,
+        1224,
+        1238
+      ],
+      "source_anchor": [
+        1108,
+        1231
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          924,
+          1254,
+          1254
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 7,
+      "source_visible_pixels": 49614,
+      "sampled_visible_source_pixels": 708,
+      "source_visible_pixels_not_sampled": 48906,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        43,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 708,
+      "alpha": {
+        "transparent_pixels": 3388,
+        "partial_alpha_pixels": 706,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 605
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

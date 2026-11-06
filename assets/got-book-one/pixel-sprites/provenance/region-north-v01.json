@@ -1,0 +1,50 @@
+{
+  "id": "region-north-v01",
+  "region": "north",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-north-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/north-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/north-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "approved civilian identities left to right",
+    "approved military identities left to right",
+    "pixel rendering style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-f08cd3c3-aba7-4d4d-aae2-123b48c6cd72.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-north-v01.png",
+  "ordered_ids": [
+    "north_civilian_winter_town_wool_worker",
+    "north_civilian_white_harbor_fish_seller",
+    "north_civilian_upland_household_trader",
+    "north_soldier_household_spear_retainer",
+    "north_soldier_woodland_bow_levy",
+    "north_soldier_upland_clan_fighter"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2409221,
+    "sha256": "cc21d905790904c619bffcebaa28651ca965e015a83136f9ecc8a490e87f92d6"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained, three civilians above three military.",
+      "All feet and equipment are complete.",
+      "Source archer bow has thin segments; extraction pipeline flagged native readability for review."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "65413679dbcb8d3f70dcdf1ee7ad63d255ce00696b90a9d491b9821b9c22529a"
+}

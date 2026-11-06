@@ -1,0 +1,639 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "masters/chapter-support-v02.png",
+    "sha256": "6fa8c9bf1f3982d3384f773c57f5ba1899757612241ee80c3ab9736d2f1486f0",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 878951,
+      "partial_alpha_pixels": 693913,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 145967
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "chapter-support-v02-extraction.json",
+    "config_sha256": "5194e34d7103980205fedf86404b96e1904753d51c19a8701dd642228a4316ad",
+    "scale": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "chapter-support-v02-atlas.png",
+    "sha256": "af56710b2968a7b9d961d5e7eebe239c444daf27068af05bc0417c385422911f",
+    "size": [
+      256,
+      128
+    ],
+    "frames": 8,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "chapter-support-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "theon",
+      "file": "theon.png",
+      "sha256": "12e92e87992d060a36d57e848d21bd980a75f6ad29dfc16e2148b715e73ca4d3",
+      "decoded_rgba_sha256": "983355883454674705862df24d26ef4261ae2949afddf139f08b8f31a1fdb91c",
+      "source_rect_xyxy": [
+        30,
+        15,
+        425,
+        555
+      ],
+      "source_alpha_bbox_xyxy": [
+        31,
+        23,
+        424,
+        554
+      ],
+      "source_anchor": [
+        230,
+        537
+      ],
+      "source_regions_xyxy": [
+        [
+          30,
+          15,
+          425,
+          555
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 498,
+        "value": 0.07228915662650602
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 123467,
+      "sampled_visible_source_pixels": 641,
+      "source_visible_pixels_not_sampled": 122826,
+      "native_alpha_bbox_xyxy": [
+        18,
+        24,
+        44,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 641,
+      "alpha": {
+        "transparent_pixels": 3455,
+        "partial_alpha_pixels": 641,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 551
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "arya_home",
+      "file": "arya_home.png",
+      "sha256": "d7605c531496d1cc166c1205844c6e00bceac779f6493f84f79fa914e8a783af",
+      "decoded_rgba_sha256": "faf7c9bd1cac23c50aaf80219cdda81082cb58b4db4a13a33c7db190cfd83ca1",
+      "source_rect_xyxy": [
+        440,
+        90,
+        730,
+        555
+      ],
+      "source_alpha_bbox_xyxy": [
+        470,
+        103,
+        724,
+        544
+      ],
+      "source_anchor": [
+        595,
+        537
+      ],
+      "source_regions_xyxy": [
+        [
+          440,
+          90,
+          730,
+          555
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 423,
+        "value": 0.06619385342789598
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 70484,
+      "sampled_visible_source_pixels": 301,
+      "source_visible_pixels_not_sampled": 70183,
+      "native_alpha_bbox_xyxy": [
+        24,
+        32,
+        38,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 301,
+      "alpha": {
+        "transparent_pixels": 3795,
+        "partial_alpha_pixels": 301,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 267
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "jon_ghost",
+      "file": "jon_ghost.png",
+      "sha256": "ca8baf67aade90e37a529d10aea58af373175ee86225b2fdd72fb2199ef1006d",
+      "decoded_rgba_sha256": "1dc9aa834dc8c22aa1b083bfe26770cc98b51b79d26fba1f35543b822c272b99",
+      "source_rect_xyxy": [
+        755,
+        20,
+        1120,
+        555
+      ],
+      "source_alpha_bbox_xyxy": [
+        755,
+        36,
+        1120,
+        546
+      ],
+      "source_anchor": [
+        950,
+        537
+      ],
+      "source_regions_xyxy": [
+        [
+          755,
+          20,
+          1120,
+          555
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 497,
+        "value": 0.06841046277665996
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 8,
+      "source_visible_pixels": 114722,
+      "sampled_visible_source_pixels": 524,
+      "source_visible_pixels_not_sampled": 114198,
+      "native_alpha_bbox_xyxy": [
+        20,
+        26,
+        43,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 524,
+      "alpha": {
+        "transparent_pixels": 3572,
+        "partial_alpha_pixels": 524,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 436
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "bran_pup",
+      "file": "bran_pup.png",
+      "sha256": "3277ff537c795076cab72edb3e113385dd4a253fe1e92a7302c7b88c34572b0c",
+      "decoded_rgba_sha256": "0cf544fe5cf0bf056176d1bb81024f61f47a765ef6526930895b0eea1d3474be",
+      "source_rect_xyxy": [
+        1160,
+        85,
+        1470,
+        555
+      ],
+      "source_alpha_bbox_xyxy": [
+        1161,
+        105,
+        1468,
+        544
+      ],
+      "source_anchor": [
+        1315,
+        537
+      ],
+      "source_regions_xyxy": [
+        [
+          1160,
+          85,
+          1470,
+          555
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 83977,
+      "sampled_visible_source_pixels": 359,
+      "source_visible_pixels_not_sampled": 83618,
+      "native_alpha_bbox_xyxy": [
+        23,
+        32,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 359,
+      "alpha": {
+        "transparent_pixels": 3737,
+        "partial_alpha_pixels": 359,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 320
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_bran_climb_0",
+      "file": "action_bran_climb_0.png",
+      "sha256": "a88fedfab51706bae2ec255bc25dc88dfd96031834e873527b26d720945fbbe2",
+      "decoded_rgba_sha256": "c9404e36754ad83323da595e51c51ac35f23b59989a4c449d4739cbf0d8c3c05",
+      "source_rect_xyxy": [
+        30,
+        565,
+        380,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        49,
+        575,
+        380,
+        998
+      ],
+      "source_anchor": [
+        210,
+        994
+      ],
+      "source_regions_xyxy": [
+        [
+          30,
+          565,
+          380,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 6,
+      "source_visible_pixels": 76307,
+      "sampled_visible_source_pixels": 330,
+      "source_visible_pixels_not_sampled": 75977,
+      "native_alpha_bbox_xyxy": [
+        22,
+        32,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 330,
+      "alpha": {
+        "transparent_pixels": 3766,
+        "partial_alpha_pixels": 330,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 308
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_bran_climb_1",
+      "file": "action_bran_climb_1.png",
+      "sha256": "75490e51b09623c1163783bdeaa8d5d947a73de67c3a99db35009e753de1526a",
+      "decoded_rgba_sha256": "3c9157cd415c5b1e6b0c2f760ca2b01910f8f78f12a70ce75b26f0dcd0397cf1",
+      "source_rect_xyxy": [
+        420,
+        565,
+        760,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        431,
+        575,
+        760,
+        990
+      ],
+      "source_anchor": [
+        590,
+        994
+      ],
+      "source_regions_xyxy": [
+        [
+          420,
+          565,
+          760,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 2,
+      "source_visible_pixels": 71253,
+      "sampled_visible_source_pixels": 304,
+      "source_visible_pixels_not_sampled": 70949,
+      "native_alpha_bbox_xyxy": [
+        22,
+        34,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 304,
+      "alpha": {
+        "transparent_pixels": 3792,
+        "partial_alpha_pixels": 304,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 283
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_bran_climb_2",
+      "file": "action_bran_climb_2.png",
+      "sha256": "2e884d883a35f1cb8620b3e8428eee67e2359400eca4965fdea7a0a424ba4f0a",
+      "decoded_rgba_sha256": "94443b642d1f48305c036a54a71989d4a9b157980ceafc9bbaac82bd5193c34c",
+      "source_rect_xyxy": [
+        800,
+        565,
+        1135,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        801,
+        584,
+        1130,
+        998
+      ],
+      "source_anchor": [
+        970,
+        994
+      ],
+      "source_regions_xyxy": [
+        [
+          800,
+          565,
+          1135,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 77892,
+      "sampled_visible_source_pixels": 341,
+      "source_visible_pixels_not_sampled": 77551,
+      "native_alpha_bbox_xyxy": [
+        22,
+        33,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 341,
+      "alpha": {
+        "transparent_pixels": 3755,
+        "partial_alpha_pixels": 341,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 306
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_bran_climb_3",
+      "file": "action_bran_climb_3.png",
+      "sha256": "5aacdd73e9b1d1df27d2b8b8116440b42eb549be33c0d1d7318ce07add77737e",
+      "decoded_rgba_sha256": "157c6de02005c379b96c0c8f03515991799e32bba5658c3e4305d365382ca96b",
+      "source_rect_xyxy": [
+        1190,
+        555,
+        1536,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        1190,
+        570,
+        1530,
+        1000
+      ],
+      "source_anchor": [
+        1360,
+        994
+      ],
+      "source_regions_xyxy": [
+        [
+          1190,
+          555,
+          1536,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 426,
+        "value": 0.06572769953051644
+      },
+      "scale_reason": "One shared Bran scale and source baseline across four climbing poses; actual limb changes preserve pixel identity.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 74979,
+      "sampled_visible_source_pixels": 319,
+      "source_visible_pixels_not_sampled": 74660,
+      "native_alpha_bbox_xyxy": [
+        23,
+        32,
+        42,
+        59
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 319,
+      "alpha": {
+        "transparent_pixels": 3777,
+        "partial_alpha_pixels": 319,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 287
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

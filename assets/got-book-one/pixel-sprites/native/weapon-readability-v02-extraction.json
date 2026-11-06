@@ -1,0 +1,94 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "weapon-readability-v02",
+  "master": "../masters/weapon-readability-v02.png",
+  "master_sha256": "ca4435ec0ba6781eb54183c9b4315a79c4f76eebde092c5adc5b773a78bc111d",
+  "output_dir": "../native-weapon-v02",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 52,
+    "denominator": 560
+  },
+  "atlas_columns": 2,
+  "entries": [
+    {
+      "id": "north_soldier_woodland_bow_levy",
+      "source_rect": [
+        115,
+        25,
+        600,
+        620
+      ],
+      "source_anchor": [
+        357,
+        614
+      ],
+      "scale": {
+        "numerator": 52,
+        "denominator": 568
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio."
+    },
+    {
+      "id": "vale_soldier_valley_bow_levy",
+      "source_rect": [
+        670,
+        40,
+        1130,
+        620
+      ],
+      "source_anchor": [
+        900,
+        614
+      ],
+      "scale": {
+        "numerator": 52,
+        "denominator": 554
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio."
+    },
+    {
+      "id": "riverlands_soldier_woodland_scout_archer",
+      "source_rect": [
+        140,
+        645,
+        590,
+        1230
+      ],
+      "source_anchor": [
+        355,
+        1212
+      ],
+      "scale": {
+        "numerator": 52,
+        "denominator": 546
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio."
+    },
+    {
+      "id": "jaime_lannister",
+      "source_rect": [
+        650,
+        620,
+        1140,
+        1241
+      ],
+      "source_anchor": [
+        917,
+        1225
+      ],
+      "scale": {
+        "numerator": 53,
+        "denominator": 601
+      },
+      "scale_reason": "Normalize unequal source layout body heights to the approved adult52px target (Jaime53px); preserve each figure’s aspect ratio."
+    }
+  ]
+}

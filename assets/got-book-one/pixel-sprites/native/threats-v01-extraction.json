@@ -1,0 +1,74 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "threats-v01",
+  "master": "../masters/threats-v01.png",
+  "master_sha256": "89b20b26cd0958cc819cebe40041d8fd6facfc0ff6f8c9320b6c89384179f192",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 52,
+    "denominator": 600
+  },
+  "atlas_columns": 2,
+  "entries": [
+    {
+      "id": "white_walker",
+      "source_rect": [
+        175,
+        5,
+        550,
+        630
+      ],
+      "source_anchor": [
+        365,
+        618
+      ]
+    },
+    {
+      "id": "wight_ranger",
+      "source_rect": [
+        720,
+        15,
+        1125,
+        630
+      ],
+      "source_anchor": [
+        925,
+        620
+      ]
+    },
+    {
+      "id": "wight_traveler",
+      "source_rect": [
+        140,
+        630,
+        565,
+        1254
+      ],
+      "source_anchor": [
+        351,
+        1242
+      ]
+    },
+    {
+      "id": "wight_hunter",
+      "source_rect": [
+        740,
+        630,
+        1125,
+        1254
+      ],
+      "source_anchor": [
+        930,
+        1242
+      ]
+    }
+  ]
+}

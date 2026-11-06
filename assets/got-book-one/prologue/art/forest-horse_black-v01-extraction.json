@@ -1,0 +1,35 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "forest-horse_black-v01",
+  "master": "forest-props-simple-v01.png",
+  "master_sha256": "07e2b0fb71b637db22ac422bd07b16ca54331a3a83573f286c50ed60cef40840",
+  "output_dir": ".",
+  "canvas": [
+    80,
+    64
+  ],
+  "anchor": [
+    40,
+    60
+  ],
+  "scale": {
+    "numerator": 44,
+    "denominator": 353
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "horse_black",
+      "source_rect": [
+        665,
+        610,
+        1120,
+        1024
+      ],
+      "source_anchor": [
+        899,
+        991
+      ]
+    }
+  ]
+}

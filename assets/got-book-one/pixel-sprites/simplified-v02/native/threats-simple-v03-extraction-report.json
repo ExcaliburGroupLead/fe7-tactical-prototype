@@ -1,0 +1,355 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/threats-simple-v03.png",
+    "sha256": "887479fc17a5a9015065d8d1c3d72bdde0dc983438dde0d09a54c58dad8b7139",
+    "size": [
+      1312,
+      1199
+    ],
+    "alpha": {
+      "transparent_pixels": 918805,
+      "partial_alpha_pixels": 652649,
+      "opaque_pixels": 1634,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 112187
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "threats-simple-v03-extraction.json",
+    "config_sha256": "5e7c6925caca0bbc2b979ad8042b30eeda1f1d23b636390eaa5c42e0729efce8",
+    "scale": {
+      "numerator": 36,
+      "denominator": 600,
+      "value": 0.06
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "threats-simple-v03-atlas.png",
+    "sha256": "065cf8143336415321474115ca6c8a2029cf8877c1a005d7e4a018a434f71369",
+    "size": [
+      128,
+      128
+    ],
+    "frames": 4,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "threats-simple-v03-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "white_walker",
+      "file": "white_walker.png",
+      "sha256": "5ae3187bc5e0273ff81c701d870508386067815336c6afd9a93c8872574ad5f9",
+      "decoded_rgba_sha256": "804f6589fd4d9e29832f28d053681ea30e5329d1697822dcbe7596035ac7bdc4",
+      "source_rect_xyxy": [
+        180,
+        0,
+        585,
+        640
+      ],
+      "source_alpha_bbox_xyxy": [
+        185,
+        16,
+        567,
+        640
+      ],
+      "source_anchor": [
+        411,
+        632
+      ],
+      "source_regions_xyxy": [
+        [
+          180,
+          0,
+          585,
+          640
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 38,
+        "denominator": 612,
+        "value": 0.06209150326797386
+      },
+      "scale_reason": "Simplified target38px, aspect ratio preserved; normalize uneven source row scale without changing art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 172882,
+      "sampled_visible_source_pixels": 661,
+      "source_visible_pixels_not_sampled": 172221,
+      "native_alpha_bbox_xyxy": [
+        19,
+        22,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 661,
+      "alpha": {
+        "transparent_pixels": 3435,
+        "partial_alpha_pixels": 660,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 565
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "wight_ranger",
+      "file": "wight_ranger.png",
+      "sha256": "5d532a355d0836a76e57ca9653d11e17d303e35b459debc978490dc5dd0ba248",
+      "decoded_rgba_sha256": "eaef6f6cef3d6229329983a32642c3380f727432574553ff0a820ead7341b30e",
+      "source_rect_xyxy": [
+        725,
+        20,
+        1180,
+        640
+      ],
+      "source_alpha_bbox_xyxy": [
+        744,
+        37,
+        1180,
+        635
+      ],
+      "source_anchor": [
+        969,
+        632
+      ],
+      "source_regions_xyxy": [
+        [
+          725,
+          20,
+          1180,
+          640
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 592,
+        "value": 0.060810810810810814
+      },
+      "scale_reason": "Simplified target36px, aspect ratio preserved; normalize uneven source row scale without changing art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 167282,
+      "sampled_visible_source_pixels": 622,
+      "source_visible_pixels_not_sampled": 166660,
+      "native_alpha_bbox_xyxy": [
+        18,
+        24,
+        44,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 622,
+      "alpha": {
+        "transparent_pixels": 3474,
+        "partial_alpha_pixels": 622,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 487
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "wight_traveler",
+      "file": "wight_traveler.png",
+      "sha256": "8ece7aeaf9889a30563f3fd5ee0f05e39bcdf2f6209a73393dd49f170ba76164",
+      "decoded_rgba_sha256": "a4ac5fbc816bb39faaa510e5d0654d18fbc43585e7b8c91930b13b1a5a32c859",
+      "source_rect_xyxy": [
+        145,
+        640,
+        585,
+        1199
+      ],
+      "source_alpha_bbox_xyxy": [
+        145,
+        642,
+        584,
+        1199
+      ],
+      "source_anchor": [
+        398,
+        1196
+      ],
+      "source_regions_xyxy": [
+        [
+          145,
+          640,
+          585,
+          1199
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 550,
+        "value": 0.06545454545454546
+      },
+      "scale_reason": "Simplified target36px, aspect ratio preserved; normalize uneven source row scale without changing art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 185,
+      "source_visible_pixels": 154141,
+      "sampled_visible_source_pixels": 659,
+      "source_visible_pixels_not_sampled": 153482,
+      "native_alpha_bbox_xyxy": [
+        17,
+        24,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 659,
+      "alpha": {
+        "transparent_pixels": 3437,
+        "partial_alpha_pixels": 658,
+        "opaque_pixels": 1,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 560
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "wight_hunter",
+      "file": "wight_hunter.png",
+      "sha256": "5367abeb59ee5205a00ee61842e7f0aa7bbfdb818d36a567ad5c0ee6353c63eb",
+      "decoded_rgba_sha256": "4f8cdea63245f7338508610cb100accbc0c90b0444578daed1fde86dab05daf6",
+      "source_rect_xyxy": [
+        745,
+        640,
+        1170,
+        1199
+      ],
+      "source_alpha_bbox_xyxy": [
+        764,
+        644,
+        1170,
+        1199
+      ],
+      "source_anchor": [
+        975,
+        1197
+      ],
+      "source_regions_xyxy": [
+        [
+          745,
+          640,
+          1170,
+          1199
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 551,
+        "value": 0.06533575317604355
+      },
+      "scale_reason": "Simplified target36px, aspect ratio preserved; normalize uneven source row scale without changing art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 130,
+      "source_visible_pixels": 159238,
+      "sampled_visible_source_pixels": 679,
+      "source_visible_pixels_not_sampled": 158559,
+      "native_alpha_bbox_xyxy": [
+        18,
+        24,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 679,
+      "alpha": {
+        "transparent_pixels": 3417,
+        "partial_alpha_pixels": 677,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 600
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-vale-v02.png",
+    "sha256": "83e5fbbdc3d7e74f042f28ee9980e17bca434d1f895573955948e38321d4498b",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 956513,
+      "partial_alpha_pixels": 616351,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 201673
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-vale-v02-extraction.json",
+    "config_sha256": "a2c17aab7e889dbf8fa22e741f686ffc51a354d81c64417a37ec76af1fcd5c8b",
+    "scale": {
+      "numerator": 36,
+      "denominator": 435,
+      "value": 0.08275862068965517
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-vale-v02-atlas.png",
+    "sha256": "f463f14742678504314c776ddd3a81666756b27aacc73f7e33b6876586919b11",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-vale-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "vale_civilian_valley_orchard_keeper",
+      "file": "vale_civilian_valley_orchard_keeper.png",
+      "sha256": "21c6fc16ddb9c8aebca644c04d3f6025059c53e268993b8c9900b47daf12ff0d",
+      "decoded_rgba_sha256": "22a5406593d1ca786bccceafb25ffadae05afc7de96d282a34da3d1ce947a619",
+      "source_rect_xyxy": [
+        170,
+        70,
+        545,
+        528
+      ],
+      "source_alpha_bbox_xyxy": [
+        177,
+        84,
+        544,
+        528
+      ],
+      "source_anchor": [
+        352,
+        521
+      ],
+      "source_regions_xyxy": [
+        [
+          170,
+          70,
+          545,
+          510
+        ],
+        [
+          255,
+          510,
+          545,
+          528
+        ]
+      ],
+      "region_reason": "Retain lower-row lance tip beside the upper civilian feet using disjoint source strips; no artwork changes.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 435,
+        "value": 0.08275862068965517
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 360,
+      "source_visible_pixels": 95476,
+      "sampled_visible_source_pixels": 644,
+      "source_visible_pixels_not_sampled": 94832,
+      "native_alpha_bbox_xyxy": [
+        19,
+        24,
+        47,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 644,
+      "alpha": {
+        "transparent_pixels": 3452,
+        "partial_alpha_pixels": 644,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 590
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "vale_civilian_pass_muleteer",
+      "file": "vale_civilian_pass_muleteer.png",
+      "sha256": "ab71df07b0f69d8ec9cef0fc8ab737561e1ee1d59b259f98fe416a6ec2df4fb6",
+      "decoded_rgba_sha256": "fe2d1d74ae4fca639a067120f66914bf239bb568e7245c6372b8c160ced85fea",
+      "source_rect_xyxy": [
+        590,
+        70,
+        950,
+        530
+      ],
+      "source_alpha_bbox_xyxy": [
+        606,
+        71,
+        946,
+        529
+      ],
+      "source_anchor": [
+        770,
+        521
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          70,
+          950,
+          530
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 435,
+        "value": 0.08275862068965517
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 107719,
+      "sampled_visible_source_pixels": 739,
+      "source_visible_pixels_not_sampled": 106980,
+      "native_alpha_bbox_xyxy": [
+        18,
+        24,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 739,
+      "alpha": {
+        "transparent_pixels": 3357,
+        "partial_alpha_pixels": 739,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 665
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "vale_civilian_gulltown_cloth_merchant",
+      "file": "vale_civilian_gulltown_cloth_merchant.png",
+      "sha256": "eba337ffcc0f5c57283ad49ff21c16190176aee55e0b203559368b5efc14c740",
+      "decoded_rgba_sha256": "f138c63e473373fc3516b696105936bfe160e6931ec74492eac21602415b036e",
+      "source_rect_xyxy": [
+        1050,
+        70,
+        1360,
+        530
+      ],
+      "source_alpha_bbox_xyxy": [
+        1066,
+        79,
+        1350,
+        529
+      ],
+      "source_anchor": [
+        1215,
+        526
+      ],
+      "source_regions_xyxy": [
+        [
+          1050,
+          70,
+          1360,
+          530
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 435,
+        "value": 0.08275862068965517
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 92892,
+      "sampled_visible_source_pixels": 643,
+      "source_visible_pixels_not_sampled": 92249,
+      "native_alpha_bbox_xyxy": [
+        20,
+        23,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 643,
+      "alpha": {
+        "transparent_pixels": 3453,
+        "partial_alpha_pixels": 643,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 611
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "vale_soldier_household_knight",
+      "file": "vale_soldier_household_knight.png",
+      "sha256": "4558e8ca58680570f14913a6686897cd8921e53dce11414fd14879dcc704a612",
+      "decoded_rgba_sha256": "789debc8b29e7af25729661abf64465d6a8d91dcbe83143809c7c23b87149a98",
+      "source_rect_xyxy": [
+        160,
+        510,
+        550,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        177,
+        510,
+        550,
+        998
+      ],
+      "source_anchor": [
+        352,
+        974
+      ],
+      "source_regions_xyxy": [
+        [
+          175,
+          510,
+          255,
+          535
+        ],
+        [
+          160,
+          535,
+          550,
+          1000
+        ]
+      ],
+      "region_reason": "Retain lower-row lance tip beside the upper civilian feet using disjoint source strips; no artwork changes.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 435,
+        "value": 0.08275862068965517
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 147,
+      "source_visible_pixels": 117150,
+      "sampled_visible_source_pixels": 793,
+      "source_visible_pixels_not_sampled": 116357,
+      "native_alpha_bbox_xyxy": [
+        18,
+        22,
+        47,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 793,
+      "alpha": {
+        "transparent_pixels": 3303,
+        "partial_alpha_pixels": 793,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 712
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "vale_soldier_pass_gate_guard",
+      "file": "vale_soldier_pass_gate_guard.png",
+      "sha256": "cc2448bb1830b61938d31e48c1cf3e7acbdcff3b561ac19d019d984aa9db4469",
+      "decoded_rgba_sha256": "d6d8fc17f81f51d515a459c985125e2c4d93ab722b484a279d67d3c3570ba01c",
+      "source_rect_xyxy": [
+        605,
+        530,
+        970,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        624,
+        531,
+        964,
+        977
+      ],
+      "source_anchor": [
+        780,
+        974
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          530,
+          970,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 435,
+        "value": 0.08275862068965517
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 102946,
+      "sampled_visible_source_pixels": 704,
+      "source_visible_pixels_not_sampled": 102242,
+      "native_alpha_bbox_xyxy": [
+        19,
+        23,
+        47,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 704,
+      "alpha": {
+        "transparent_pixels": 3392,
+        "partial_alpha_pixels": 704,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 647
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "vale_soldier_valley_bow_levy",
+      "file": "vale_soldier_valley_bow_levy.png",
+      "sha256": "587554220cacdecd30dcb156ff3e046e8eb9546f6e8e00a72c178d4d4f5ab408",
+      "decoded_rgba_sha256": "0beb18608012e1bfc661023970e450cc095170a0c41adf570bcffc89bea046d5",
+      "source_rect_xyxy": [
+        1045,
+        530,
+        1395,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        1049,
+        545,
+        1377,
+        978
+      ],
+      "source_anchor": [
+        1220,
+        974
+      ],
+      "source_regions_xyxy": [
+        [
+          1045,
+          530,
+          1395,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 435,
+        "value": 0.08275862068965517
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 98979,
+      "sampled_visible_source_pixels": 677,
+      "source_visible_pixels_not_sampled": 98302,
+      "native_alpha_bbox_xyxy": [
+        19,
+        24,
+        45,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 677,
+      "alpha": {
+        "transparent_pixels": 3419,
+        "partial_alpha_pixels": 677,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 638
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

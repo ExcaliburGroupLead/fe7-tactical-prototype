@@ -7,5 +7,13 @@
   "approval": "pending",
   "reference_images": [
     "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/arya-02-details-v01.png"
-  ]
+  ],
+  "visual_qa": {
+    "status": "usable approval draft",
+    "notes": [
+      "Six expressions and three outfits retained; two short daggers with sheaths and slender Needle distinct.",
+      "Bottom three poses have weapons in anatomical left hand; right hand empty.",
+      "User-requested thief loadout marked game adaptation."
+    ]
+  }
 }

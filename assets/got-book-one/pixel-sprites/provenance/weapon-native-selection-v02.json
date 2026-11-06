@@ -1,0 +1,70 @@
+{
+  "schema": "native-sprite-selection.v1",
+  "decision": "Select built-in-generated thicker bow limbs and Jaime sheathed-sword idle, then deterministic exact-RGBA sampling.",
+  "selected_master": "masters/weapon-readability-v02.png",
+  "selected_master_sha256": "ca4435ec0ba6781eb54183c9b4315a79c4f76eebde092c5adc5b773a78bc111d",
+  "visual_review": "Correctly alpha-composited4x preview shows continuous wooden bow limbs and complete sheath; root authorized this repair and selection. User sprite approval remains pending.",
+  "selected_extraction": "native/weapon-readability-v02-extraction-report.json",
+  "prior_quality_notes": {
+    "schema": "native-sprite-visual-notes.v1",
+    "scope": "Specific visual limitations found on correctly alpha-composited 4x previews; source art and sampled output pixels are not altered by these notes.",
+    "entries": [
+      {
+        "ids": [
+          "north_soldier_woodland_bow_levy",
+          "vale_soldier_valley_bow_levy"
+        ],
+        "severity": "revision_candidate",
+        "note": "The thin source bow loses small segments under native64 nearest sampling. Entire source bounds are retained, but the generated weapon stroke needs a thicker low-resolution design for fully continuous output."
+      },
+      {
+        "ids": [
+          "jaime_lannister"
+        ],
+        "severity": "revision_candidate",
+        "note": "The thin sword contains sampling gaps at64px. This is detail loss from the source design, not canvas clipping; no replacement pixels were drawn."
+      },
+      {
+        "ids": [
+          "joanna_lannister"
+        ],
+        "severity": "context",
+        "note": "Historical adult reconstruction, not a living Book1 timeline character."
+      }
+    ]
+  },
+  "selections": [
+    {
+      "id": "north_soldier_woodland_bow_levy",
+      "selected_native_path": "native/north_soldier_woodland_bow_levy.png",
+      "selected_sha256": "6db0219a664c9ad5b518156f0492fedd083bb22edb26780844a5e2813e2f6fe4",
+      "superseded_native_path": "native-superseded-weapons-v01/north_soldier_woodland_bow_levy.png",
+      "superseded_sha256": "5637ccf311c8807c7d1b1437a7018035267464c25c63c803408156bf9383e8ec",
+      "superseded_extraction": "native/region-north-v01-extraction-report.json"
+    },
+    {
+      "id": "vale_soldier_valley_bow_levy",
+      "selected_native_path": "native/vale_soldier_valley_bow_levy.png",
+      "selected_sha256": "ac0d148d6981630e0a961644702266f6c073ea1250cb17081b6272cd7447d06a",
+      "superseded_native_path": "native-superseded-weapons-v01/vale_soldier_valley_bow_levy.png",
+      "superseded_sha256": "ce9ce6a8a6d717d66ca5813492ec4e7400e17db1358d9980cb9a33a5cb7c3331",
+      "superseded_extraction": "native/region-vale-v01-extraction-report.json"
+    },
+    {
+      "id": "riverlands_soldier_woodland_scout_archer",
+      "selected_native_path": "native/riverlands_soldier_woodland_scout_archer.png",
+      "selected_sha256": "9d27cb51b32d1cadfe29b4430efa61256b1c485f83e387b88e0654091b9527b1",
+      "superseded_native_path": "native-superseded-weapons-v01/riverlands_soldier_woodland_scout_archer.png",
+      "superseded_sha256": "3b571cdcc1670d25a05537d09c4ca578b36cee7eac33ca80d1351ade31d94064",
+      "superseded_extraction": "native/region-riverlands-v01-extraction-report.json"
+    },
+    {
+      "id": "jaime_lannister",
+      "selected_native_path": "native/jaime_lannister.png",
+      "selected_sha256": "14f2219ca0b226c8c127656305a1ec4cdc00339b28e503c861835cccb3294703",
+      "superseded_native_path": "native-superseded-weapons-v01/jaime_lannister.png",
+      "superseded_sha256": "06c6822eb0c19d1dacdcffd36bbfe3a5bb8005bbd7380e6f16a1655fd9fbebf5",
+      "superseded_extraction": "native/lannister-adults-v01-extraction-report.json"
+    }
+  ]
+}

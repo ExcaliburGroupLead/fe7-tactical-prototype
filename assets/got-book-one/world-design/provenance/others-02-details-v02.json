@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/prompts/others-02-details-v02-effective.txt",
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-e329f6b4-3353-4587-8b57-ce0586d5afff.png",
+  "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/others-02-details-v02.png",
+  "date": "2026-11-01",
+  "approval": "pending",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/others-02-details-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/others-01-model-v02.png"
+  ],
+  "user_direction": "TV-inspired White Walker visual revision explicitly requested."
+}

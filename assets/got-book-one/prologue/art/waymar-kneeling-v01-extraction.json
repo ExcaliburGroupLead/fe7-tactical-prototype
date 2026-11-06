@@ -1,0 +1,36 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "waymar-kneeling-v01",
+  "master": "waymar-kneeling-master-v01.png",
+  "master_sha256": "8b6525a9c4d9914b74f64273f253cd8c9d01a8de216d5d88a08f733bef35614c",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 28,
+    "denominator": 862
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "waymar_kneeling",
+      "source_rect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "source_anchor": [
+        609.5,
+        1104
+      ]
+    }
+  ],
+  "anchor_reason": "Use the substantial-alpha body bounds for alignment only; retain all sampled source alpha without thresholding."
+}

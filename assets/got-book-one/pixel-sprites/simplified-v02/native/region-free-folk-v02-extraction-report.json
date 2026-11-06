@@ -1,0 +1,513 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-free-folk-v02.png",
+    "sha256": "bd62d62c5f23a08bbb4f611f5c3fd6025ac1efa98de3592232aea63e5d019ae8",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 826565,
+      "partial_alpha_pixels": 746299,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 248963
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-free-folk-v02-extraction.json",
+    "config_sha256": "443894168793c722f0c6e2dadf66de8a315f93dd9f69bcd1e8201560f380ea19",
+    "scale": {
+      "numerator": 36,
+      "denominator": 445,
+      "value": 0.08089887640449438
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-free-folk-v02-atlas.png",
+    "sha256": "cba0c814aa9471730ce801b1b8183622e450b933230c59596cabf1f77ebf91ca",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-free-folk-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "free_folk_civilian_hide_worker",
+      "file": "free_folk_civilian_hide_worker.png",
+      "sha256": "ae3f630a223e10dd2ce67d4a48396cddffcf3dec8e3f3d7daa45226a33438785",
+      "decoded_rgba_sha256": "1df12314424993bc8d323a11334021d2aa43c425890d201ec9ab6d6f833b98f3",
+      "source_rect_xyxy": [
+        120,
+        25,
+        540,
+        505
+      ],
+      "source_alpha_bbox_xyxy": [
+        121,
+        37,
+        540,
+        505
+      ],
+      "source_anchor": [
+        315,
+        499
+      ],
+      "source_regions_xyxy": [
+        [
+          120,
+          25,
+          540,
+          485
+        ],
+        [
+          195,
+          485,
+          540,
+          505
+        ]
+      ],
+      "region_reason": "Exclude lower spear tip beside upper shoes while keeping complete hide worker.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 445,
+        "value": 0.08089887640449438
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 419,
+      "source_visible_pixels": 115790,
+      "sampled_visible_source_pixels": 758,
+      "source_visible_pixels_not_sampled": 115032,
+      "native_alpha_bbox_xyxy": [
+        18,
+        23,
+        49,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 758,
+      "alpha": {
+        "transparent_pixels": 3338,
+        "partial_alpha_pixels": 758,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 724
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "free_folk_civilian_forest_trapper",
+      "file": "free_folk_civilian_forest_trapper.png",
+      "sha256": "eff50de97754f54b5c8c241d5182d5117cda8938ea59f13a3d409ff165c04290",
+      "decoded_rgba_sha256": "d6564512673bd3aa97d93030f1df494eaf2cfe898969ada42235bfe89f0047f8",
+      "source_rect_xyxy": [
+        590,
+        25,
+        955,
+        510
+      ],
+      "source_alpha_bbox_xyxy": [
+        591,
+        25,
+        954,
+        510
+      ],
+      "source_anchor": [
+        770,
+        498
+      ],
+      "source_regions_xyxy": [
+        [
+          590,
+          25,
+          955,
+          510
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 445,
+        "value": 0.08089887640449438
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 2,
+      "source_visible_pixels": 116140,
+      "sampled_visible_source_pixels": 756,
+      "source_visible_pixels_not_sampled": 115384,
+      "native_alpha_bbox_xyxy": [
+        18,
+        23,
+        46,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 756,
+      "alpha": {
+        "transparent_pixels": 3340,
+        "partial_alpha_pixels": 756,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 730
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "free_folk_civilian_camp_provision_keeper",
+      "file": "free_folk_civilian_camp_provision_keeper.png",
+      "sha256": "62161ebd8bc4acfea08fb54530b2ad05845248709c39a361db88567506d51174",
+      "decoded_rgba_sha256": "86c8c61ae5872e2ea354f18d190f67b9a40a63524f8a612228bcce65a4cc8510",
+      "source_rect_xyxy": [
+        1015,
+        25,
+        1450,
+        510
+      ],
+      "source_alpha_bbox_xyxy": [
+        1029,
+        46,
+        1450,
+        510
+      ],
+      "source_anchor": [
+        1235,
+        498
+      ],
+      "source_regions_xyxy": [
+        [
+          1015,
+          25,
+          1450,
+          510
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 445,
+        "value": 0.08089887640449438
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 7,
+      "source_visible_pixels": 129826,
+      "sampled_visible_source_pixels": 848,
+      "source_visible_pixels_not_sampled": 128978,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        47,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 848,
+      "alpha": {
+        "transparent_pixels": 3248,
+        "partial_alpha_pixels": 848,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 829
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "free_folk_soldier_spearwife",
+      "file": "free_folk_soldier_spearwife.png",
+      "sha256": "6480b03437ff5297707ec776b30ea8c9427b27e37841226a662100b1bc39f7ae",
+      "decoded_rgba_sha256": "310943b56cd63c2c5d40913d925c71b54e6b16ddf3b47e7a9071bc08fbe5abc0",
+      "source_rect_xyxy": [
+        100,
+        485,
+        550,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        113,
+        488,
+        550,
+        982
+      ],
+      "source_anchor": [
+        330,
+        977
+      ],
+      "source_regions_xyxy": [
+        [
+          110,
+          485,
+          195,
+          520
+        ],
+        [
+          100,
+          520,
+          550,
+          1000
+        ]
+      ],
+      "region_reason": "Preserve full spear above lower row without including upper hide worker shoes.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 445,
+        "value": 0.08089887640449438
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 112,
+      "source_visible_pixels": 135549,
+      "sampled_visible_source_pixels": 882,
+      "source_visible_pixels_not_sampled": 134667,
+      "native_alpha_bbox_xyxy": [
+        14,
+        21,
+        49,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 882,
+      "alpha": {
+        "transparent_pixels": 3214,
+        "partial_alpha_pixels": 882,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 841
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "free_folk_soldier_forest_bow_hunter_warrior",
+      "file": "free_folk_soldier_forest_bow_hunter_warrior.png",
+      "sha256": "207821a948bb8bfb18df5d74deac4664d2b1e5d4c1d79b82646a15a630798faf",
+      "decoded_rgba_sha256": "c7b7cdd0515e8426c1b601a84147453cef614e729e0338f2a77e8fda714b94df",
+      "source_rect_xyxy": [
+        600,
+        515,
+        1030,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        607,
+        515,
+        1028,
+        997
+      ],
+      "source_anchor": [
+        780,
+        976
+      ],
+      "source_regions_xyxy": [
+        [
+          600,
+          515,
+          1030,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 445,
+        "value": 0.08089887640449438
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 117985,
+      "sampled_visible_source_pixels": 775,
+      "source_visible_pixels_not_sampled": 117210,
+      "native_alpha_bbox_xyxy": [
+        19,
+        23,
+        51,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 775,
+      "alpha": {
+        "transparent_pixels": 3321,
+        "partial_alpha_pixels": 775,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 748
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "free_folk_soldier_independent_axe_fighter",
+      "file": "free_folk_soldier_independent_axe_fighter.png",
+      "sha256": "907f0583235ccc5cb6538fb1a0ccb6e73324c087724e7447bb2d6a03a961fb3c",
+      "decoded_rgba_sha256": "e7efaf685411dc25ea3b0b445e6191f4ec77d08c3c01ecc08628c2c458b21d67",
+      "source_rect_xyxy": [
+        1040,
+        515,
+        1485,
+        1000
+      ],
+      "source_alpha_bbox_xyxy": [
+        1041,
+        522,
+        1482,
+        1000
+      ],
+      "source_anchor": [
+        1250,
+        976
+      ],
+      "source_regions_xyxy": [
+        [
+          1040,
+          515,
+          1485,
+          1000
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 445,
+        "value": 0.08089887640449438
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 1,
+      "source_visible_pixels": 130143,
+      "sampled_visible_source_pixels": 846,
+      "source_visible_pixels_not_sampled": 129297,
+      "native_alpha_bbox_xyxy": [
+        16,
+        23,
+        49,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 846,
+      "alpha": {
+        "transparent_pixels": 3250,
+        "partial_alpha_pixels": 846,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 814
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

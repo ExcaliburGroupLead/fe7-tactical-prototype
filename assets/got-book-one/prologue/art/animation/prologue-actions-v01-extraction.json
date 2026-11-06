@@ -1,0 +1,352 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "prologue-actions-v01",
+  "master": "masters/prologue-actions-v01.png",
+  "master_sha256": "2afa23f0f390d40aafa8d01dbac7edf931837f66577618e6c4a05f4e642a2621",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 278
+  },
+  "atlas_columns": 4,
+  "entries": [
+    {
+      "id": "action_waymar_0",
+      "source_rect": [
+        0,
+        0,
+        313,
+        320
+      ],
+      "source_anchor": [
+        145,
+        310
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_waymar_1",
+      "source_rect": [
+        313,
+        0,
+        615,
+        314
+      ],
+      "source_anchor": [
+        470,
+        310
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_waymar_2",
+      "source_rect": [
+        620,
+        30,
+        1030,
+        318
+      ],
+      "source_anchor": [
+        795,
+        310
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "source_regions": [
+        [
+          620,
+          30,
+          970,
+          140
+        ],
+        [
+          620,
+          140,
+          1030,
+          180
+        ],
+        [
+          620,
+          180,
+          970,
+          318
+        ]
+      ],
+      "region_reason": "Retain complete thrust blade beyond nominal cell boundary; adjacent recovery actor begins further right at blade height."
+    },
+    {
+      "id": "action_waymar_3",
+      "source_rect": [
+        970,
+        30,
+        1254,
+        320
+      ],
+      "source_anchor": [
+        1116,
+        310
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach.",
+      "source_regions": [
+        [
+          970,
+          30,
+          1254,
+          140
+        ],
+        [
+          1030,
+          140,
+          1254,
+          180
+        ],
+        [
+          970,
+          180,
+          1254,
+          320
+        ]
+      ],
+      "region_reason": "Exclude neighboring thrust blade while preserving complete recovery pose."
+    },
+    {
+      "id": "action_other_0",
+      "source_rect": [
+        0,
+        320,
+        313,
+        630
+      ],
+      "source_anchor": [
+        150,
+        626
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 298
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_other_1",
+      "source_rect": [
+        313,
+        314,
+        615,
+        630
+      ],
+      "source_anchor": [
+        460,
+        626
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 298
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_other_2",
+      "source_rect": [
+        615,
+        320,
+        980,
+        630
+      ],
+      "source_anchor": [
+        800,
+        626
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 298
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_other_3",
+      "source_rect": [
+        980,
+        320,
+        1254,
+        630
+      ],
+      "source_anchor": [
+        1118,
+        626
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 298
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_will_climb_0",
+      "source_rect": [
+        0,
+        630,
+        313,
+        940
+      ],
+      "source_anchor": [
+        150,
+        936
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_will_climb_1",
+      "source_rect": [
+        313,
+        630,
+        615,
+        940
+      ],
+      "source_anchor": [
+        470,
+        936
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_will_climb_2",
+      "source_rect": [
+        615,
+        630,
+        975,
+        940
+      ],
+      "source_anchor": [
+        792,
+        936
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_will_climb_3",
+      "source_rect": [
+        975,
+        630,
+        1254,
+        940
+      ],
+      "source_anchor": [
+        1122,
+        936
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_wight_0",
+      "source_rect": [
+        0,
+        940,
+        300,
+        1254
+      ],
+      "source_anchor": [
+        150,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 283
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_wight_1",
+      "source_rect": [
+        300,
+        940,
+        620,
+        1254
+      ],
+      "source_anchor": [
+        460,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 283
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_wight_2",
+      "source_rect": [
+        620,
+        940,
+        975,
+        1254
+      ],
+      "source_anchor": [
+        784,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 283
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    },
+    {
+      "id": "action_wight_3",
+      "source_rect": [
+        975,
+        940,
+        1254,
+        1254
+      ],
+      "source_anchor": [
+        1116,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 283
+      },
+      "scale_reason": "One fixed scale throughout this actor action row; reference standing body normalized near36px, extended limbs retain natural reach."
+    }
+  ]
+}

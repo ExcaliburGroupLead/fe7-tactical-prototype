@@ -1,0 +1,50 @@
+{
+  "id": "region-crownlands-v01",
+  "region": "crownlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-crownlands-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/crownlands-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/crownlands-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-36c8ea3d-591e-4569-b233-24298c76f3bd.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-crownlands-v01.png",
+  "ordered_ids": [
+    "crownlands_civilian_street_bread_seller",
+    "crownlands_civilian_dockside_rope_worker",
+    "crownlands_civilian_prosperous_city_clerk",
+    "crownlands_soldier_kings_landing_city_watch",
+    "crownlands_soldier_rural_local_levy",
+    "crownlands_soldier_crownlands_household_retainer"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2085525,
+    "sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained; City Watch gold cloak and blue-cloaked household retainer remain distinct.",
+      "Dock worker carries rope and a work tool; civilians remain in idle noncombat poses.",
+      "Female retainer's brown hair renders warmer/auburn than source; minor palette variation for sprite review."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "baabc6e8227ed47f2c2be96e9a491f4748827c9fd1907c76de78e065e4484c67"
+}

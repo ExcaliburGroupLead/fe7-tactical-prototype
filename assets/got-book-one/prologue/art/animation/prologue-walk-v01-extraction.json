@@ -1,0 +1,310 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "prologue-walk-v01",
+  "master": "masters/prologue-walk-v01.png",
+  "master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 278
+  },
+  "atlas_columns": 4,
+  "entries": [
+    {
+      "id": "walk_will_0",
+      "source_rect": [
+        0,
+        15,
+        313,
+        320
+      ],
+      "source_anchor": [
+        185,
+        313
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_will_1",
+      "source_rect": [
+        313,
+        15,
+        627,
+        320
+      ],
+      "source_anchor": [
+        477,
+        313
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_will_2",
+      "source_rect": [
+        627,
+        15,
+        940,
+        320
+      ],
+      "source_anchor": [
+        790,
+        313
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_will_3",
+      "source_rect": [
+        940,
+        15,
+        1254,
+        320
+      ],
+      "source_anchor": [
+        1107,
+        313
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 278
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_gared_0",
+      "source_rect": [
+        0,
+        320,
+        313,
+        622
+      ],
+      "source_anchor": [
+        185,
+        615
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 287
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_gared_1",
+      "source_rect": [
+        313,
+        320,
+        627,
+        622
+      ],
+      "source_anchor": [
+        477,
+        615
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 287
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_gared_2",
+      "source_rect": [
+        627,
+        320,
+        940,
+        622
+      ],
+      "source_anchor": [
+        790,
+        615
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 287
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_gared_3",
+      "source_rect": [
+        940,
+        320,
+        1254,
+        622
+      ],
+      "source_anchor": [
+        1107,
+        615
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 287
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_waymar_0",
+      "source_rect": [
+        0,
+        622,
+        313,
+        924
+      ],
+      "source_anchor": [
+        184,
+        917
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 288
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_waymar_1",
+      "source_rect": [
+        313,
+        622,
+        627,
+        924
+      ],
+      "source_anchor": [
+        476,
+        917
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 288
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_waymar_2",
+      "source_rect": [
+        627,
+        622,
+        940,
+        924
+      ],
+      "source_anchor": [
+        789,
+        917
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 288
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_waymar_3",
+      "source_rect": [
+        940,
+        622,
+        1254,
+        924
+      ],
+      "source_anchor": [
+        1108,
+        917
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 288
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_other_0",
+      "source_rect": [
+        0,
+        924,
+        313,
+        1254
+      ],
+      "source_anchor": [
+        178,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 301
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_other_1",
+      "source_rect": [
+        313,
+        924,
+        627,
+        1254
+      ],
+      "source_anchor": [
+        477,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 301
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_other_2",
+      "source_rect": [
+        627,
+        924,
+        940,
+        1254
+      ],
+      "source_anchor": [
+        788,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 301
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    },
+    {
+      "id": "walk_other_3",
+      "source_rect": [
+        940,
+        924,
+        1254,
+        1254
+      ],
+      "source_anchor": [
+        1108,
+        1231
+      ],
+      "scale": {
+        "numerator": 36,
+        "denominator": 301
+      },
+      "scale_reason": "One shared scale for every frame of this actor; normalize standing body to36px without fitting poses individually."
+    }
+  ]
+}

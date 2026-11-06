@@ -1,0 +1,100 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-reach-v02",
+  "master": "../masters/region-reach-v02.png",
+  "master_sha256": "1cecdeaaa4d6596bd77b8c59453616458af6b3bc7ceb96a5fc37097273afbc3e",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 450
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "reach_civilian_orchard_laborer",
+      "source_rect": [
+        105,
+        25,
+        535,
+        520
+      ],
+      "source_anchor": [
+        325,
+        511
+      ]
+    },
+    {
+      "id": "reach_civilian_vineyard_cooper",
+      "source_rect": [
+        580,
+        50,
+        980,
+        520
+      ],
+      "source_anchor": [
+        768,
+        512
+      ]
+    },
+    {
+      "id": "reach_civilian_oldtown_bookseller",
+      "source_rect": [
+        1080,
+        50,
+        1430,
+        520
+      ],
+      "source_anchor": [
+        1255,
+        514
+      ]
+    },
+    {
+      "id": "reach_soldier_landed_household_knight",
+      "source_rect": [
+        130,
+        520,
+        525,
+        1015
+      ],
+      "source_anchor": [
+        326,
+        996
+      ]
+    },
+    {
+      "id": "reach_soldier_town_pike_or_spear_guard",
+      "source_rect": [
+        590,
+        520,
+        935,
+        1015
+      ],
+      "source_anchor": [
+        768,
+        996
+      ]
+    },
+    {
+      "id": "reach_soldier_rural_bow_levy",
+      "source_rect": [
+        1070,
+        520,
+        1450,
+        1015
+      ],
+      "source_anchor": [
+        1245,
+        996
+      ]
+    }
+  ]
+}

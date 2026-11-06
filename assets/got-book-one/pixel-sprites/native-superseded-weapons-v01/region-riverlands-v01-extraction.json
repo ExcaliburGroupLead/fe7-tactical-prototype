@@ -1,0 +1,11 @@
+{
+ "schema":"generated-native-extraction.v1","id":"region-riverlands-v01","master":"../masters/region-riverlands-v01.png","master_sha256":"b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee","output_dir":".","canvas":[64,64],"anchor":[32,60],"scale":{"numerator":52,"denominator":469},"atlas_columns":3,
+ "entries":[
+  {"id":"riverlands_civilian_ferry_keeper","source_rect":[105,0,435,515],"source_anchor":[269,513]},
+  {"id":"riverlands_civilian_grain_mill_worker","source_rect":[585,25,975,515],"source_anchor":[774,513]},
+  {"id":"riverlands_civilian_roadside_innkeeper","source_rect":[1075,25,1415,515],"source_anchor":[1250,513]},
+  {"id":"riverlands_soldier_river_ford_spear_levy","source_rect":[105,515,470,1018],"source_anchor":[276,1000]},
+  {"id":"riverlands_soldier_river_lord_man_at_arms","source_rect":[585,515,965,1018],"source_anchor":[770,1000]},
+  {"id":"riverlands_soldier_woodland_scout_archer","source_rect":[1060,530,1430,1018],"source_anchor":[1245,1000]}
+ ]
+}

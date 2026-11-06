@@ -1,0 +1,499 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/stark-children-simple-v02.png",
+    "sha256": "5bbbb831a6a55c5079ee3a779c23e0fe9c0560c28266de6c2ff0857f29fc62d6",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 973398,
+      "partial_alpha_pixels": 599466,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 144088
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "stark-children-simple-v02-extraction.json",
+    "config_sha256": "116883051f22d00c926feb52be0144eed187d0782d6082101aac45173fa43415",
+    "scale": {
+      "numerator": 34,
+      "denominator": 496,
+      "value": 0.06854838709677419
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "stark-children-simple-v02-atlas.png",
+    "sha256": "8f4fe973904cf70e6e7768387cf0046b22cff39ed6a3f6c2568b3da2ba96e0d9",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "stark-children-simple-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "robb_stark",
+      "file": "robb_stark.png",
+      "sha256": "30f7ea869a32bff17b34b1fa8c7b63f95019188e2e50046cc88515c4cebfeb7e",
+      "decoded_rgba_sha256": "a94b0669fb3c1842b0f0271118f941105fcde1167a1b209def985a0ce64440e9",
+      "source_rect_xyxy": [
+        175,
+        45,
+        550,
+        585
+      ],
+      "source_alpha_bbox_xyxy": [
+        175,
+        45,
+        550,
+        584
+      ],
+      "source_anchor": [
+        370,
+        563
+      ],
+      "source_regions_xyxy": [
+        [
+          175,
+          45,
+          550,
+          585
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 495,
+        "value": 0.06868686868686869
+      },
+      "scale_reason": "Simplified edition target34px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 44,
+      "source_visible_pixels": 123710,
+      "sampled_visible_source_pixels": 586,
+      "source_visible_pixels_not_sampled": 123124,
+      "native_alpha_bbox_xyxy": [
+        20,
+        26,
+        44,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 586,
+      "alpha": {
+        "transparent_pixels": 3510,
+        "partial_alpha_pixels": 586,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 522
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "jon_snow",
+      "file": "jon_snow.png",
+      "sha256": "c5e7080843ccb2f9d39afcf38af6fe26532c828b618d2d1c74a01dc6d1c34829",
+      "decoded_rgba_sha256": "a07a3b81f7340a3098affd01300301e7a4be14cfd7a3fb95182a463acfe95ce0",
+      "source_rect_xyxy": [
+        605,
+        45,
+        960,
+        585
+      ],
+      "source_alpha_bbox_xyxy": [
+        605,
+        45,
+        960,
+        570
+      ],
+      "source_anchor": [
+        786,
+        563
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          45,
+          960,
+          585
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 34,
+        "denominator": 487,
+        "value": 0.06981519507186858
+      },
+      "scale_reason": "Simplified edition target34px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 137,
+      "source_visible_pixels": 119359,
+      "sampled_visible_source_pixels": 583,
+      "source_visible_pixels_not_sampled": 118776,
+      "native_alpha_bbox_xyxy": [
+        19,
+        24,
+        44,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 583,
+      "alpha": {
+        "transparent_pixels": 3513,
+        "partial_alpha_pixels": 583,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 458
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "sansa_stark",
+      "file": "sansa_stark.png",
+      "sha256": "95bcef687573fcb205e411b96e1d9daf717b914b351e2871568088fabc2ced40",
+      "decoded_rgba_sha256": "e97c2fbc242ae2390f7352cd9f9ad259196e536e7ec7d128d79b02f031fd593c",
+      "source_rect_xyxy": [
+        1025,
+        70,
+        1340,
+        585
+      ],
+      "source_alpha_bbox_xyxy": [
+        1025,
+        70,
+        1340,
+        585
+      ],
+      "source_anchor": [
+        1191,
+        573
+      ],
+      "source_regions_xyxy": [
+        [
+          1025,
+          70,
+          1340,
+          585
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 31,
+        "denominator": 475,
+        "value": 0.06526315789473684
+      },
+      "scale_reason": "Simplified edition target31px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 30,
+      "source_visible_pixels": 101582,
+      "sampled_visible_source_pixels": 434,
+      "source_visible_pixels_not_sampled": 101148,
+      "native_alpha_bbox_xyxy": [
+        22,
+        28,
+        41,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 434,
+      "alpha": {
+        "transparent_pixels": 3662,
+        "partial_alpha_pixels": 434,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 416
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "arya_stark",
+      "file": "arya_stark.png",
+      "sha256": "23cdeac27d029fa792d07a5067f20b6a47f01c607124d0c15ef465b6a1985153",
+      "decoded_rgba_sha256": "39ff3cd855851ec2996994561ddcb1477303ebae1f335608e7cb8fea8d261a73",
+      "source_rect_xyxy": [
+        205,
+        590,
+        555,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        209,
+        591,
+        554,
+        1006
+      ],
+      "source_anchor": [
+        362,
+        992
+      ],
+      "source_regions_xyxy": [
+        [
+          205,
+          590,
+          555,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 28,
+        "denominator": 386,
+        "value": 0.07253886010362694
+      },
+      "scale_reason": "Simplified edition target28px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 81589,
+      "sampled_visible_source_pixels": 425,
+      "source_visible_pixels_not_sampled": 81164,
+      "native_alpha_bbox_xyxy": [
+        21,
+        31,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 425,
+      "alpha": {
+        "transparent_pixels": 3671,
+        "partial_alpha_pixels": 425,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 405
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "bran_stark",
+      "file": "bran_stark.png",
+      "sha256": "b9b1b3a306392cfb9dd3c3f6287b88145ea34ceccdb2c99c0e5b8065be4677a1",
+      "decoded_rgba_sha256": "2609eaa06413bd803a7fd222dcbad611fc01da2aaa1445d7a1f7813431c29a58",
+      "source_rect_xyxy": [
+        595,
+        590,
+        960,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        595,
+        591,
+        960,
+        1002
+      ],
+      "source_anchor": [
+        776,
+        992
+      ],
+      "source_regions_xyxy": [
+        [
+          595,
+          590,
+          960,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 26,
+        "denominator": 397,
+        "value": 0.0654911838790932
+      },
+      "scale_reason": "Simplified edition target26px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 27,
+      "source_visible_pixels": 102343,
+      "sampled_visible_source_pixels": 439,
+      "source_visible_pixels_not_sampled": 101904,
+      "native_alpha_bbox_xyxy": [
+        21,
+        34,
+        44,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 439,
+      "alpha": {
+        "transparent_pixels": 3657,
+        "partial_alpha_pixels": 439,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 406
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "rickon_stark",
+      "file": "rickon_stark.png",
+      "sha256": "7accbae739315f83ff2fae3c3015ffb0ec85edef1288fb13b552e56411b2315a",
+      "decoded_rgba_sha256": "3f3a3eae76711d791256d098d874b601751b597d73d7d7dfc362c00c73f22cd0",
+      "source_rect_xyxy": [
+        1055,
+        665,
+        1320,
+        1015
+      ],
+      "source_alpha_bbox_xyxy": [
+        1055,
+        666,
+        1320,
+        995
+      ],
+      "source_anchor": [
+        1190,
+        992
+      ],
+      "source_regions_xyxy": [
+        [
+          1055,
+          665,
+          1320,
+          1015
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 20,
+        "denominator": 306,
+        "value": 0.06535947712418301
+      },
+      "scale_reason": "Simplified edition target20px, preserves aspect ratio and relative age/seated proportions while normalizing unequal source layout; diagnostic alpha>127 measures body height only, no alpha changes.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 2,
+      "source_visible_pixels": 54040,
+      "sampled_visible_source_pixels": 228,
+      "source_visible_pixels_not_sampled": 53812,
+      "native_alpha_bbox_xyxy": [
+        24,
+        40,
+        39,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 228,
+      "alpha": {
+        "transparent_pixels": 3868,
+        "partial_alpha_pixels": 228,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 222
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-01",
+  "edition": "directed_animated_intro",
+  "url": "http://127.0.0.1:5173/the-others-return.html",
+  "browser": "Codex in-app browser",
+  "status": "passed",
+  "checks": [
+    "Completed all 28 passages to Gared’s escape and ending using Previous/Next only. No ground clicks, clue controls or inspect actions.",
+    "Observed patrol walk, automatic camp observations, sentinel approach/climb/descent, Other arrival, sword exchanges, shatter/kneeling, surrounding Others/retreat, sword recovery, rising Waymar, Will’s death and Gared leaving with the horse.",
+    "Previous returned the first passage to title, interrupted movement, restored living Waymar from after death, and returned ending to the final escape passage.",
+    "Rewinding to passage 18 restored exactly 18 journal entries. Replay returned to passage 1 with exactly one opening journal entry.",
+    "Next disabled during scripted actions; Previous stayed available. Pause disabled navigation and resume continued the action.",
+    "Restart during the approach returned to title. Reduced-motion control applied and was restored to normal afterward. Sound toggled on and off successfully.",
+    "Keyboard Right Arrow advanced passages; Enter activated the focused Begin control.",
+    "Phone viewport 390×844: Previous and Next, narration and title remain visible and readable; document width equals viewport width.",
+    "Built output contains the local MIT license and notice including Hollow Crown and Hugo Duprez attribution.",
+    "Phone encounter at passage 17/28 also had document width 390 equal to viewport width 390.",
+    "Fresh final tab loaded all artwork: Enter the forest enabled, resource error hidden, and console error/warning list empty."
+  ],
+  "verification": {
+    "unit": "97 passing, 1 existing FE7 Take TODO, 11 test files",
+    "build": "npm run build passed TypeScript and production build; existing large Phaser chunk warning",
+    "regression": "Sword-after-shatter test first failed, then passed after the kneeling-pose fix.",
+    "console": "No post-reload runtime errors during the directed playthrough. The same tab retained one earlier HMR image-load error from 23:10:50Z while the kneeling asset was being regenerated; the subsequent full reload loaded it and the shatter pose was visually verified."
+  },
+  "screenshots": [
+    "directed-duel.jpg",
+    "directed-shatter.jpg",
+    "directed-ending.jpg",
+    "directed-mobile.jpg",
+    "directed-mobile-duel.jpg",
+    "directed-preview.jpg"
+  ],
+  "limitations": [
+    "Responsive checks use browser viewport emulation, not a physical phone.",
+    "Synthesized sound control was tested; audio quality was not independently listened to."
+  ],
+  "review_fixes": [
+    "Replace armed idle pose after shattering with generated empty-handed kneeling Waymar.",
+    "Use a continuous ambient snow clock so passage changes do not reset snow."
+  ]
+}

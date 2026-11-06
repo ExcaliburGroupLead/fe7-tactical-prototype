@@ -1,0 +1,497 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/lannister-young-and-joanna-v01.png",
+    "sha256": "16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 1005562,
+      "partial_alpha_pixels": 567302,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 256960
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "lannister-young-and-joanna-v01-extraction.json",
+    "config_sha256": "059e07fed11c952e2b258ed2bd586fc8ed48b2fc294a951f4ff217d674996027",
+    "scale": {
+      "numerator": 49,
+      "denominator": 494,
+      "value": 0.09919028340080972
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "lannister-young-and-joanna-v01-atlas.png",
+    "sha256": "07872a9d298144df53265001a5cc942be4efacbca0068ed8ba80b16b4b5a1aef",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "lannister-young-and-joanna-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "lancel_lannister",
+      "file": "lancel_lannister.png",
+      "sha256": "1304c9da62c7cefd2203dbea7b0d7de1a7116ce28b990822bae411dce8615f35",
+      "decoded_rgba_sha256": "615b6126bad0b57fc6509bf710b704d00ddb53ad6eb9753bfadb01c0f6ffdf2b",
+      "source_rect_xyxy": [
+        230,
+        0,
+        560,
+        525
+      ],
+      "source_alpha_bbox_xyxy": [
+        235,
+        15,
+        548,
+        516
+      ],
+      "source_anchor": [
+        396,
+        513
+      ],
+      "source_regions_xyxy": [
+        [
+          230,
+          0,
+          560,
+          525
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 49,
+        "denominator": 494,
+        "value": 0.09919028340080972
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 105840,
+      "sampled_visible_source_pixels": 1037,
+      "source_visible_pixels_not_sampled": 104803,
+      "native_alpha_bbox_xyxy": [
+        16,
+        11,
+        47,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1037,
+      "alpha": {
+        "transparent_pixels": 3059,
+        "partial_alpha_pixels": 1037,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 955
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "tyrek_lannister",
+      "file": "tyrek_lannister.png",
+      "sha256": "4036548feddc2946eafa2e3d6a117456e4c096c0c0d816e350ef34753206eacf",
+      "decoded_rgba_sha256": "2cd6ec4e97a38e391337f94b2ce8f2e9d29245a3b574d09e59422b50fc227b15",
+      "source_rect_xyxy": [
+        610,
+        30,
+        925,
+        525
+      ],
+      "source_alpha_bbox_xyxy": [
+        611,
+        46,
+        915,
+        520
+      ],
+      "source_anchor": [
+        766,
+        513
+      ],
+      "source_regions_xyxy": [
+        [
+          610,
+          30,
+          925,
+          525
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 44,
+        "denominator": 464,
+        "value": 0.09482758620689655
+      },
+      "scale_reason": "Normalize the separately laid-out teen Tyrek to a proposed44px height, preserving his younger age relative to Lancel.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 92975,
+      "sampled_visible_source_pixels": 837,
+      "source_visible_pixels_not_sampled": 92138,
+      "native_alpha_bbox_xyxy": [
+        18,
+        16,
+        46,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 837,
+      "alpha": {
+        "transparent_pixels": 3259,
+        "partial_alpha_pixels": 837,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 792
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "joffrey_baratheon",
+      "file": "joffrey_baratheon.png",
+      "sha256": "4cfa73d28ed3d515ee7002b51a4e943735d03e4c63e4ca32776aa41d2cc6bc90",
+      "decoded_rgba_sha256": "354ca7082f5c376b470c0cb0b03e34120ba93692a796efd071920b83566ac4a1",
+      "source_rect_xyxy": [
+        970,
+        15,
+        1310,
+        510
+      ],
+      "source_alpha_bbox_xyxy": [
+        983,
+        29,
+        1304,
+        510
+      ],
+      "source_anchor": [
+        1138,
+        509
+      ],
+      "source_regions_xyxy": [
+        [
+          970,
+          15,
+          1310,
+          510
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 46,
+        "denominator": 477,
+        "value": 0.09643605870020965
+      },
+      "scale_reason": "Normalize Joffrey to proposed46px including crown, preserving preteen/teen scale relative to the adult set.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 203,
+      "source_visible_pixels": 100435,
+      "sampled_visible_source_pixels": 930,
+      "source_visible_pixels_not_sampled": 99505,
+      "native_alpha_bbox_xyxy": [
+        17,
+        14,
+        47,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 930,
+      "alpha": {
+        "transparent_pixels": 3166,
+        "partial_alpha_pixels": 930,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 875
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "myrcella_baratheon",
+      "file": "myrcella_baratheon.png",
+      "sha256": "0da56d0d958e31a9e02cbb07994cbd6f6c28a7e64189a791fb0e62599b9c5891",
+      "decoded_rgba_sha256": "367e9d6a76ffc5ac0f8b2236528486a78219b6404ffb4413009643cf43831818",
+      "source_rect_xyxy": [
+        265,
+        570,
+        540,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        271,
+        582,
+        540,
+        1024
+      ],
+      "source_anchor": [
+        400,
+        1008
+      ],
+      "source_regions_xyxy": [
+        [
+          265,
+          570,
+          540,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 38,
+        "denominator": 419,
+        "value": 0.09069212410501193
+      },
+      "scale_reason": "Normalize the separately laid-out younger child to38px; do not enlarge to adult height.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 11,
+      "source_visible_pixels": 81909,
+      "sampled_visible_source_pixels": 676,
+      "source_visible_pixels_not_sampled": 81233,
+      "native_alpha_bbox_xyxy": [
+        20,
+        21,
+        44,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 676,
+      "alpha": {
+        "transparent_pixels": 3420,
+        "partial_alpha_pixels": 676,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 663
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "tommen_baratheon",
+      "file": "tommen_baratheon.png",
+      "sha256": "aa66ee6d808d79843e0e8c91e9fd2c96a30815727e04e652b7e543075d19d7ce",
+      "decoded_rgba_sha256": "99e6ec3ea7b4a7338b4d94b6a7639f112f0843bb13fe8d90b31afb96bd479845",
+      "source_rect_xyxy": [
+        640,
+        595,
+        900,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        653,
+        599,
+        900,
+        1008
+      ],
+      "source_anchor": [
+        768,
+        1005
+      ],
+      "source_regions_xyxy": [
+        [
+          640,
+          595,
+          900,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 393,
+        "value": 0.0916030534351145
+      },
+      "scale_reason": "Normalize younger child Tommen to36px while retaining generated plump proportions.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 4,
+      "source_visible_pixels": 69777,
+      "sampled_visible_source_pixels": 576,
+      "source_visible_pixels_not_sampled": 69201,
+      "native_alpha_bbox_xyxy": [
+        22,
+        24,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 576,
+      "alpha": {
+        "transparent_pixels": 3520,
+        "partial_alpha_pixels": 576,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 566
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "joanna_lannister",
+      "file": "joanna_lannister.png",
+      "sha256": "fcfd5be5810e0e47824218ef2d694d4bc88d33342b96b68efa69a103cb5bad93",
+      "decoded_rgba_sha256": "953fa5abc17dde3131d12c744f6fe374a951446e5ea18572b3f8f9c27c0dec42",
+      "source_rect_xyxy": [
+        940,
+        510,
+        1355,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        945,
+        510,
+        1344,
+        1024
+      ],
+      "source_anchor": [
+        1146,
+        1009
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          510,
+          1355,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 50,
+        "denominator": 498,
+        "value": 0.10040160642570281
+      },
+      "scale_reason": "Historical adult Joanna reference: normalize separate row layout to50px adult height.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 204,
+      "source_visible_pixels": 115315,
+      "sampled_visible_source_pixels": 1163,
+      "source_visible_pixels_not_sampled": 114152,
+      "native_alpha_bbox_xyxy": [
+        12,
+        10,
+        52,
+        62
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1163,
+      "alpha": {
+        "transparent_pixels": 2933,
+        "partial_alpha_pixels": 1163,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1122
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

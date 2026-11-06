@@ -1,0 +1,15 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19397-efc3-7d13-b599-7044a37dce76/exec-df9e64d0-bb63-4223-8765-c3000794a434.png",
+  "output": "masters/baratheon-v01.png",
+  "prompt": "prompts/baratheon-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/sheets/robert-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/sheets/stannis-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/sheets/renly-01-model-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/baratheon-family/sheets/shireen-01-model-v01.png"
+  ],
+  "transparent_background": true,
+  "status": "generated; extraction pending"
+}

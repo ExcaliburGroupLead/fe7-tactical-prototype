@@ -1,0 +1,136 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "aftermath-simple-v01.png",
+    "sha256": "f44a4078ac84335d49fcbf59bea8816e2c18174daede283b73c39318722dc5ee",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha": {
+      "transparent_pixels": 1251611,
+      "partial_alpha_pixels": 318910,
+      "opaque_pixels": 2007,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 41660
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "aftermath-waymar_fallen-v01-extraction.json",
+    "config_sha256": "cbf39be71daeebb9bea06264152513dcce358a185940baa37f4639ea81d7031d",
+    "scale": {
+      "numerator": 50,
+      "denominator": 785,
+      "value": 0.06369426751592357
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "aftermath-waymar_fallen-v01-atlas.png",
+    "sha256": "ffbe713c3e88252aef65b14aab647ebf7696856a44dbd622ed95908736bc038c",
+    "size": [
+      64,
+      64
+    ],
+    "frames": 1,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "aftermath-waymar_fallen-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "waymar_fallen",
+      "file": "waymar_fallen.png",
+      "sha256": "ffbe713c3e88252aef65b14aab647ebf7696856a44dbd622ed95908736bc038c",
+      "decoded_rgba_sha256": "801a24a060be2b4f517d6d20756da73407a754c9724e7c190adc96c03859f160",
+      "source_rect_xyxy": [
+        40,
+        235,
+        855,
+        540
+      ],
+      "source_alpha_bbox_xyxy": [
+        49,
+        235,
+        855,
+        540
+      ],
+      "source_anchor": [
+        451.5,
+        517
+      ],
+      "source_regions_xyxy": [
+        [
+          40,
+          235,
+          855,
+          540
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 50,
+        "denominator": 785,
+        "value": 0.06369426751592357
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 21,
+      "source_visible_pixels": 146826,
+      "sampled_visible_source_pixels": 586,
+      "source_visible_pixels_not_sampled": 146240,
+      "native_alpha_bbox_xyxy": [
+        7,
+        43,
+        58,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 586,
+      "alpha": {
+        "transparent_pixels": 3510,
+        "partial_alpha_pixels": 584,
+        "opaque_pixels": 2,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 462
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

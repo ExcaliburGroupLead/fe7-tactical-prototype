@@ -1,0 +1,60 @@
+{
+  "id": "region-north-v02",
+  "edition": "simplified-v02",
+  "region": "north",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-north-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-north-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-4cd93e33-d93b-4a85-b7b2-92d4589e6641.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-north-v02.png",
+  "ordered_ids": [
+    "north_civilian_winter_town_wool_worker",
+    "north_civilian_white_harbor_fish_seller",
+    "north_civilian_upland_household_trader",
+    "north_soldier_household_spear_retainer",
+    "north_soldier_woodland_bow_levy",
+    "north_soldier_upland_clan_fighter"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1712043,
+    "sha256": "e88f840d16d87cc5da4027cb34d65373774333dc775e080bccc8fe9c0054bd1e"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Grey hair, grey beard, worker spindle, fish basket, staff/ledger and six source costumes retained.",
+      "Bow is now a bold continuous simplified limb."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "09e150cfb53cbb31daa6958775bd4cbdbc7e7ab16cf9ef2c848d2aef92a6a11f"
+}

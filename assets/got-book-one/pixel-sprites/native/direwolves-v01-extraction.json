@@ -1,0 +1,11 @@
+{
+ "schema":"generated-native-extraction.v1","id":"direwolves-v01","master":"../masters/direwolves-v01.png","master_sha256":"b54641789bc5e914e75b15f310146cdc0b73633b056189cdcbd7ca452987726a","output_dir":".","canvas":[64,64],"anchor":[32,60],"scale":{"numerator":48,"denominator":480},"atlas_columns":3,
+ "entries":[
+  {"id":"grey_wind","source_rect":[10,60,525,515],"source_anchor":[276,498]},
+  {"id":"ghost","source_rect":[525,65,1040,515],"source_anchor":[789,498]},
+  {"id":"lady","source_rect":[1040,85,1525,515],"source_anchor":[1290,496]},
+  {"id":"nymeria","source_rect":[5,520,525,990],"source_anchor":[285,967]},
+  {"id":"summer","source_rect":[525,515,1035,990],"source_anchor":[792,967]},
+  {"id":"shaggydog","source_rect":[1035,520,1530,995],"source_anchor":[1295,973]}
+ ]
+}

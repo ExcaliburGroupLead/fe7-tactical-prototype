@@ -1,0 +1,11 @@
+{
+ "schema":"generated-native-extraction.v1","id":"lannister-young-and-joanna-v01","master":"../masters/lannister-young-and-joanna-v01.png","master_sha256":"16d9dc448a07f1c531e6f1bc6807d0c0c06b1d3c05a8d8d6aba78ee2469a7a1c","output_dir":".","canvas":[64,64],"anchor":[32,60],"scale":{"numerator":49,"denominator":494},"atlas_columns":3,
+ "entries":[
+  {"id":"lancel_lannister","source_rect":[230,0,560,525],"source_anchor":[396,513]},
+  {"id":"tyrek_lannister","source_rect":[610,30,925,525],"source_anchor":[766,513],"scale":{"numerator":44,"denominator":464},"scale_reason":"Normalize the separately laid-out teen Tyrek to a proposed44px height, preserving his younger age relative to Lancel."},
+  {"id":"joffrey_baratheon","source_rect":[970,15,1310,510],"source_anchor":[1138,509],"scale":{"numerator":46,"denominator":477},"scale_reason":"Normalize Joffrey to proposed46px including crown, preserving preteen/teen scale relative to the adult set."},
+  {"id":"myrcella_baratheon","source_rect":[265,570,540,1024],"source_anchor":[400,1008],"scale":{"numerator":38,"denominator":419},"scale_reason":"Normalize the separately laid-out younger child to38px; do not enlarge to adult height."},
+  {"id":"tommen_baratheon","source_rect":[640,595,900,1024],"source_anchor":[768,1005],"scale":{"numerator":36,"denominator":393},"scale_reason":"Normalize younger child Tommen to36px while retaining generated plump proportions."},
+  {"id":"joanna_lannister","source_rect":[940,510,1355,1024],"source_anchor":[1146,1009],"scale":{"numerator":50,"denominator":498},"scale_reason":"Historical adult Joanna reference: normalize separate row layout to50px adult height."}
+ ]
+}

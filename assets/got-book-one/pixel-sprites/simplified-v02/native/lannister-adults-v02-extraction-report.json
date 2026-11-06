@@ -1,0 +1,351 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/lannister-adults-v02.png",
+    "sha256": "7f485a58fb7c7dbbc0dda6b68221bb7c9b7b73b13bacddab4fedcba2672bcabf",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 1034979,
+      "partial_alpha_pixels": 537885,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 164296
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "lannister-adults-v02-extraction.json",
+    "config_sha256": "7608c5fec301da3d76a5973a92c081f41985d77895d8f9cdbfb1940202ec17f3",
+    "scale": {
+      "numerator": 36,
+      "denominator": 500,
+      "value": 0.072
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "lannister-adults-v02-atlas.png",
+    "sha256": "a236cf9249132ce67091e8b7eca1d046cb5278b8edcaa737add39f8c747f30a6",
+    "size": [
+      128,
+      128
+    ],
+    "frames": 4,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "lannister-adults-v02-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "cersei_lannister",
+      "file": "cersei_lannister.png",
+      "sha256": "9740b0dd3de380341e0b229e545dbc36ae6b15b762c81f8320320e736d084e39",
+      "decoded_rgba_sha256": "f506e1618d69919eae7a1c7954871b2dfe7d6443d8c945f685a98662665f5c65",
+      "source_rect_xyxy": [
+        570,
+        10,
+        960,
+        550
+      ],
+      "source_alpha_bbox_xyxy": [
+        575,
+        24,
+        960,
+        550
+      ],
+      "source_anchor": [
+        760,
+        542
+      ],
+      "source_regions_xyxy": [
+        [
+          570,
+          10,
+          960,
+          550
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 35,
+        "denominator": 502,
+        "value": 0.0697211155378486
+      },
+      "scale_reason": "Simplified adult/dwarf target35px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 7,
+      "source_visible_pixels": 116883,
+      "sampled_visible_source_pixels": 566,
+      "source_visible_pixels_not_sampled": 116317,
+      "native_alpha_bbox_xyxy": [
+        20,
+        25,
+        45,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 566,
+      "alpha": {
+        "transparent_pixels": 3530,
+        "partial_alpha_pixels": 566,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 511
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "jaime_lannister",
+      "file": "jaime_lannister.png",
+      "sha256": "b10aac0b8df312d16700ea5361b05d297efc1ba9952e5774ec3cbfc592369c4f",
+      "decoded_rgba_sha256": "8fc7dda2e37735bf42f7584e95a27dc993ae27d11888ca512bcf5c2c22656ca5",
+      "source_rect_xyxy": [
+        1025,
+        10,
+        1400,
+        550
+      ],
+      "source_alpha_bbox_xyxy": [
+        1041,
+        29,
+        1392,
+        548
+      ],
+      "source_anchor": [
+        1240,
+        544
+      ],
+      "source_regions_xyxy": [
+        [
+          1025,
+          10,
+          1400,
+          550
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 37,
+        "denominator": 513,
+        "value": 0.07212475633528265
+      },
+      "scale_reason": "Simplified adult/dwarf target37px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 122773,
+      "sampled_visible_source_pixels": 636,
+      "source_visible_pixels_not_sampled": 122137,
+      "native_alpha_bbox_xyxy": [
+        18,
+        23,
+        42,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 636,
+      "alpha": {
+        "transparent_pixels": 3460,
+        "partial_alpha_pixels": 636,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 571
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "tyrion_lannister",
+      "file": "tyrion_lannister.png",
+      "sha256": "a8008861578c00660a47088b9ea0467218bef8421ca9abf7addf54fd8b9fa728",
+      "decoded_rgba_sha256": "d41b767ec24493c0281240a636ae7995aae271a3bd80d5b32adc1e6e377905e8",
+      "source_rect_xyxy": [
+        155,
+        610,
+        450,
+        1020
+      ],
+      "source_alpha_bbox_xyxy": [
+        173,
+        623,
+        448,
+        1001
+      ],
+      "source_anchor": [
+        320,
+        994
+      ],
+      "source_regions_xyxy": [
+        [
+          155,
+          610,
+          450,
+          1020
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 26,
+        "denominator": 360,
+        "value": 0.07222222222222222
+      },
+      "scale_reason": "Simplified adult/dwarf target26px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 67090,
+      "sampled_visible_source_pixels": 349,
+      "source_visible_pixels_not_sampled": 66741,
+      "native_alpha_bbox_xyxy": [
+        22,
+        33,
+        40,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 349,
+      "alpha": {
+        "transparent_pixels": 3747,
+        "partial_alpha_pixels": 349,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 326
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "kevan_lannister",
+      "file": "kevan_lannister.png",
+      "sha256": "3477ba7e9572c9cf11f12a2e71ca56d0a2138a3e52f0566007c972d92305421b",
+      "decoded_rgba_sha256": "878ca9b0f6b8e190bad06b379373cd866efb57efd4f1f64aab708df4df7d8cbd",
+      "source_rect_xyxy": [
+        580,
+        550,
+        940,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        583,
+        550,
+        926,
+        1007
+      ],
+      "source_anchor": [
+        785,
+        1004
+      ],
+      "source_regions_xyxy": [
+        [
+          580,
+          550,
+          940,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 450,
+        "value": 0.08
+      },
+      "scale_reason": "Simplified adult/dwarf target36px preserves aspect ratio while normalizing unequal source layout; alpha>127 measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 22,
+      "source_visible_pixels": 104518,
+      "sampled_visible_source_pixels": 668,
+      "source_visible_pixels_not_sampled": 103850,
+      "native_alpha_bbox_xyxy": [
+        17,
+        24,
+        43,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 668,
+      "alpha": {
+        "transparent_pixels": 3428,
+        "partial_alpha_pixels": 668,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 586
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

@@ -17,6 +17,17 @@ Open `http://127.0.0.1:5173/`.
 
 Select a player unit, choose a reachable destination and a command. Attack opens weapon selection and a forecast before confirmation. Back cancels uncommitted steps. End Player Phase runs the documented prototype AI policy.
 
+## Game of Thrones story prototype
+
+The separate GoT prototype uses the reviewed simplified pixel sprites and original scene narration. Run the same dev server, then open:
+
+- [The Others Return](http://127.0.0.1:5173/the-others-return.html): directed prologue with animated patrol, encounter and escape.
+- [The Wolves of Winterfell](http://127.0.0.1:5173/wolves-of-winterfell.html): Ned’s judgment, the direwolf discovery and six Stark pairings.
+- [Winterfell Secrets](http://127.0.0.1:5173/winterfell-secrets.html): Robert’s visit, Lysa’s letter and playable Bran climbing/listening.
+- [Character and world artwork](assets/got-book-one/index.html), including all 94 [simplified sprites](assets/got-book-one/pixel-sprites/simplified-v02/index.html).
+
+**[Continue on another device](docs/continue-on-another-device.md)** for clone, branch and setup instructions. Generated masters, prompts, provenance, native sprites, animation frames, environments and conversion tools are stored in this repository. Running the game needs no image-generation account or API key. The GoT chapters have separate rules and do not change the FE7 baseline.
+
 ## Verify
 
 ```bash
@@ -44,7 +55,7 @@ Not yet implemented: Take/Give, full progression, recruitment or scripted events
 node scripts/audit-reevaluation.mjs
 ```
 
-This diagnostic executes our rules only and reports source hashes; its recorded audit predates the second runtime pass. The latest unit suite has 85 passing tests and one explicit Take TODO. Passing checks do not establish fidelity for untested systems.
+This diagnostic executes our rules only and reports source hashes; its recorded audit predates the second runtime pass. The historical FE7-only suite had 85 passing tests and one explicit Take TODO; run `npm test` for the current combined suite. Passing checks do not establish fidelity for untested systems.
 
 ## Reference Research
 

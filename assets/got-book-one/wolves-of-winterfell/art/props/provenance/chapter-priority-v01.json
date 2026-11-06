@@ -1,0 +1,31 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-d119549d-f255-433e-9a8c-6d6b40065d86.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/props/masters/chapter-priority-v01.png",
+  "refs": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-parents-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/prologue/art/patrol-simple-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/direwolves-simple-v02.png"
+  ],
+  "prompt": "../prompts/chapter-priority-v01.txt",
+  "transparent_background": true,
+  "status": "selected_master_exported_and_technically_verified",
+  "output_sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+  "output_dimensions": [
+    1536,
+    1024
+  ],
+  "output_repository_path": "assets/got-book-one/wolves-of-winterfell/art/props/masters/chapter-priority-v01.png",
+  "prompt_sha256": "b39f375f6e824e9974a2a2b957682551cd75d945f6eac9434cf55b35562e196b",
+  "generation_vs_processing": "Built-in imagegen generated artwork; local deterministic tools only select exact source RGBA tuples, pad and pack.",
+  "references_repository_paths": [
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-parents-simple-v02.png",
+    "assets/got-book-one/prologue/art/patrol-simple-v01.png",
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/direwolves-simple-v02.png"
+  ],
+  "reference_sha256": {
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-parents-simple-v02.png": "2a6c5c65193da09747625d72b60b659159c639dbda91933a3ec68e8499ed6407",
+    "assets/got-book-one/prologue/art/patrol-simple-v01.png": "0de93f651a13abd17c5563896d9c475851657691c035168e86a8db798fb3db10",
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/direwolves-simple-v02.png": "0683b9e7acd04efe1e4c1a553d203ccc91ccba73d262ac5561e0aed5325268ab"
+  }
+}

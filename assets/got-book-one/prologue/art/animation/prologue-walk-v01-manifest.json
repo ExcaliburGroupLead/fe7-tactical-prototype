@@ -1,0 +1,666 @@
+{
+  "schema": "got-native-sprite-manifest.v1",
+  "status": "animation_frames_saved_pending_motion_review",
+  "counts": {
+    "expected": 16,
+    "saved": 16
+  },
+  "native_format": {
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA8",
+    "anchor_px": [
+      32,
+      60
+    ]
+  },
+  "atlas": {
+    "image": "prologue-walk-v01-atlas.png",
+    "json": "prologue-walk-v01-atlas.json",
+    "sha256": "36220bddec654cbc9c720b300797910df6177afe9a0f429f17568bf2710fd409",
+    "width": 256,
+    "height": 256
+  },
+  "entries": [
+    {
+      "id": "walk_will_0",
+      "native_path": "walk_will_0.png",
+      "sha256": "1422a4df39a78e8f40944f9c3bbb6473b6e4671f0e948ce70f7e050b9c4306d7",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        15,
+        313,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          15,
+          313,
+          320
+        ]
+      ],
+      "source_anchor": [
+        185,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_will_1",
+      "native_path": "walk_will_1.png",
+      "sha256": "1dc9d7fc59be91186bcefb642c1ffdcf1df2fc30c775f459d8bda17ba6a828a7",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        15,
+        627,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          15,
+          627,
+          320
+        ]
+      ],
+      "source_anchor": [
+        477,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_will_2",
+      "native_path": "walk_will_2.png",
+      "sha256": "987db6b5d0be5f38caad305519723034aa884ceebde2c074a10159471e886537",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        15,
+        940,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          15,
+          940,
+          320
+        ]
+      ],
+      "source_anchor": [
+        790,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_will_3",
+      "native_path": "walk_will_3.png",
+      "sha256": "d2b703a072f92d5d439ff2bd096395a7758cce7bb4fd1cc278aac3d985bc365a",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        15,
+        1254,
+        320
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          15,
+          1254,
+          320
+        ]
+      ],
+      "source_anchor": [
+        1107,
+        313
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 278,
+        "value": 0.12949640287769784
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_gared_0",
+      "native_path": "walk_gared_0.png",
+      "sha256": "3297092c8890b1cfdf81870935b4fc5f2b0aedee4502a4b4a86cd3f800ed5485",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        320,
+        313,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          320,
+          313,
+          622
+        ]
+      ],
+      "source_anchor": [
+        185,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_gared_1",
+      "native_path": "walk_gared_1.png",
+      "sha256": "bbc16c6f74a64f657f45331bb286ed9d56b1242c6d789ccd88c76a5eff28ca25",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        320,
+        627,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          320,
+          627,
+          622
+        ]
+      ],
+      "source_anchor": [
+        477,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_gared_2",
+      "native_path": "walk_gared_2.png",
+      "sha256": "5a74bf0057c54223ce53cd70534598c2347c38c3c381cc453a38d4c70957bf30",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        320,
+        940,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          320,
+          940,
+          622
+        ]
+      ],
+      "source_anchor": [
+        790,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_gared_3",
+      "native_path": "walk_gared_3.png",
+      "sha256": "674043c8c0f316960395644be341dbfecd717132297801bd3d106abf60047970",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        320,
+        1254,
+        622
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          320,
+          1254,
+          622
+        ]
+      ],
+      "source_anchor": [
+        1107,
+        615
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 287,
+        "value": 0.1254355400696864
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_waymar_0",
+      "native_path": "walk_waymar_0.png",
+      "sha256": "e8f50a64141229024e7fb2b48675ed6ec1eae91a69ad3b8256f400834499c97f",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        622,
+        313,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          622,
+          313,
+          924
+        ]
+      ],
+      "source_anchor": [
+        184,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_waymar_1",
+      "native_path": "walk_waymar_1.png",
+      "sha256": "aceeabe6781b371a3b69ad8e9e22d724074e644794635f5fcdd265f9504fedbd",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        622,
+        627,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          622,
+          627,
+          924
+        ]
+      ],
+      "source_anchor": [
+        476,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_waymar_2",
+      "native_path": "walk_waymar_2.png",
+      "sha256": "302f3e5b87f526a23f96ea773bec2dea8ffa69828b85293c7fbdb83f55a4dc74",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        622,
+        940,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          622,
+          940,
+          924
+        ]
+      ],
+      "source_anchor": [
+        789,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_waymar_3",
+      "native_path": "walk_waymar_3.png",
+      "sha256": "2188ff5cc2e678af89d45f823f0cca062a5f34004e478d31639562a25474c39c",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        622,
+        1254,
+        924
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          622,
+          1254,
+          924
+        ]
+      ],
+      "source_anchor": [
+        1108,
+        917
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 288,
+        "value": 0.125
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_other_0",
+      "native_path": "walk_other_0.png",
+      "sha256": "cea32483552143c928b78e61e0420b9556b1e2f1bfff0cbec42d0f20009af2de",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        0,
+        924,
+        313,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          0,
+          924,
+          313,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        178,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_other_1",
+      "native_path": "walk_other_1.png",
+      "sha256": "b9be77f4878c4dec7c3fde02d3cf027d38ff2e50b4a186d4727426732cfa847c",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        313,
+        924,
+        627,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          313,
+          924,
+          627,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        477,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_other_2",
+      "native_path": "walk_other_2.png",
+      "sha256": "dbd39a6f705c4fe030412f674e79bdf4ea92130ce869590723e8db3e3af7c412",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        627,
+        924,
+        940,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          627,
+          924,
+          940,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        788,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "id": "walk_other_3",
+      "native_path": "walk_other_3.png",
+      "sha256": "9cb601803d42e7422438484d9c9f91c725cb26b3b4d10b2751e3cc1d787f5e99",
+      "source_master": "masters/prologue-walk-v01.png",
+      "source_master_sha256": "0936162a35e661ca1fd91d2349ddb366eade81e8f5db6bc1dc885937a97bda94",
+      "source_rect_xyxy": [
+        940,
+        924,
+        1254,
+        1254
+      ],
+      "source_regions_xyxy": [
+        [
+          940,
+          924,
+          1254,
+          1254
+        ]
+      ],
+      "source_anchor": [
+        1108,
+        1231
+      ],
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 301,
+        "value": 0.11960132890365449
+      },
+      "anchor_px": [
+        32,
+        60
+      ],
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    }
+  ]
+}

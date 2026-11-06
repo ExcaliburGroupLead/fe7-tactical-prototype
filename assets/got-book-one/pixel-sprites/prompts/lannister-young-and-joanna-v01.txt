@@ -1,0 +1,9 @@
+A transparent pixel sprite atlas with exactly SIX characters. Image1 is the desired chunky LOW-RES sprite STYLE only; images2–5 are Tyrek,Joffrey,Myrcella,Joanna costume/identity references. Draw 3 columns × 2 rows: Lancel/Tyrek/Joffrey above, Myrcella/Tommen/Joanna below. One fullbody 3/4front idle facing slightly right each. Keep isolated figures, whole feet, generous transparent gutters. No text, props panels, shadow, floor or background.
+Copy image1's simplified bold pixel clusters and compact sprite proportions. Logical64x64cells, drawn as onlyabout40–52pixels of height with6x8pixel faces, then nearest-neighbor enlarged. Simple 3-tone cloth and hair, darkpixeloutline, no tiny embroidery texture, no smooth painting.
+Lancel15: sandy blond tousled hair green eyes, adolescent49px tall, fitted crimson squire tunic, brown short cloak, gold round clasp, brown belt, dark trousers and boots; holds small serving goblet at waist, noarmor.
+Tyrek12: golden curls, grey-greeneyes, slender boy44px tall, mutedred tunic with goldedge, shortbrowncloak, darkleggings boots; emptyhands.
+Joffrey12: curlygoldenhair, greeneyes, imperious youthfulface, boy46px tall, darkNAVYblue doublet and cloak, double rowgoldbuttons, narrowgold/sapphirecoronet, brownboots; plain small sheathed sword, no crossbow.
+Myrcella8: small child38px tall, goldencurls redribbon, greeneyes, modestPALEGOLD dress with tinyredtrim, softshoes; handsfolded no weapon.
+Tommen7: smallPLUMPboy36px tall, goldenlongcurls greeneyes roundcheeks, ochregoldtunic rededge,browntrouserssoftboots, happyemptyhandgesture; nocrownandnometalweapon.
+Joanna: adultwoman50pxtall historicalportraitsprite, longgoldenbraidedhair greeneyes, warmcomposedexpression, longcrimsonopen gown withivorycenter and sleeves,goldtrimbelt, handsfolded. Distinctadultphysiqueversuschildren.
+Actual transparent PNG, no haze outside crisp silhouettes. Do not duplicate the Stark people from style reference.

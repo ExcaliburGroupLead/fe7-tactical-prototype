@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-stormlands-v01",
+  "master": "../masters/region-stormlands-v01.png",
+  "master_sha256": "dddcbf038facecb60c597330e54ca73bfe989203d202147eb19fbf20014254e8",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 52,
+    "denominator": 485
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "stormlands_civilian_rainwood_forester",
+      "source_rect": [
+        110,
+        0,
+        550,
+        515
+      ],
+      "source_anchor": [
+        307,
+        510
+      ]
+    },
+    {
+      "id": "stormlands_civilian_coastal_net_maker",
+      "source_rect": [
+        585,
+        0,
+        980,
+        515
+      ],
+      "source_anchor": [
+        769,
+        511
+      ]
+    },
+    {
+      "id": "stormlands_civilian_market_household_steward",
+      "source_rect": [
+        1060,
+        0,
+        1450,
+        515
+      ],
+      "source_anchor": [
+        1240,
+        511
+      ],
+      "source_regions": [
+        [
+          1060,
+          0,
+          1450,
+          495
+        ],
+        [
+          1135,
+          495,
+          1450,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    },
+    {
+      "id": "stormlands_soldier_castle_household_retainer",
+      "source_rect": [
+        100,
+        515,
+        510,
+        1024
+      ],
+      "source_anchor": [
+        309,
+        1011
+      ]
+    },
+    {
+      "id": "stormlands_soldier_forest_archer",
+      "source_rect": [
+        590,
+        515,
+        980,
+        1024
+      ],
+      "source_anchor": [
+        769,
+        1011
+      ]
+    },
+    {
+      "id": "stormlands_soldier_marcher_mounted_retainer",
+      "source_rect": [
+        1080,
+        495,
+        1470,
+        1024
+      ],
+      "source_anchor": [
+        1255,
+        1011
+      ],
+      "source_regions": [
+        [
+          1090,
+          495,
+          1135,
+          520
+        ],
+        [
+          1080,
+          520,
+          1470,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    }
+  ]
+}

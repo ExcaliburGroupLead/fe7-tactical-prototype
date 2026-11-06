@@ -1,0 +1,32 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-0177dfb0-d580-4ea0-8015-d5f8241e2ec9.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/lannister-young-and-joanna-v01.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/lannister-young-and-joanna-v01.txt",
+  "references": [
+    "masters/stark-children-simple-v02.png",
+    "../masters/lannister-young-and-joanna-v01.png"
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "ordered_ids": [
+    "lancel_lannister",
+    "tyrek_lannister",
+    "joffrey_baratheon",
+    "myrcella_baratheon",
+    "tommen_baratheon",
+    "joanna_lannister"
+  ],
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "sha256": "109e9d731b8ba338fcc6787eea0845719e57efe16e82fa0a4332c422e3d9f4db",
+  "status": "selected_for_extraction_sprite_review_pending",
+  "visual_notes": [
+    "All six identities, age-size differences, full feet and equipment present.",
+    "Broad flat materials with simpler hair/clothing and no embroidery."
+  ]
+}

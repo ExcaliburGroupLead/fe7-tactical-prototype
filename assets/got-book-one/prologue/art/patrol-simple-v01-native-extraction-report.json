@@ -1,0 +1,353 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "patrol-simple-v01.png",
+    "sha256": "0de93f651a13abd17c5563896d9c475851657691c035168e86a8db798fb3db10",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 1120612,
+      "partial_alpha_pixels": 452252,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 55638
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "patrol-simple-v01-native-extraction.json",
+    "config_sha256": "bb520f250bdef9d05f640e0ddf319edf5a37e62c027ead537ddc3b828b25705f",
+    "scale": {
+      "numerator": 36,
+      "denominator": 460,
+      "value": 0.0782608695652174
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "patrol-simple-v01-native-atlas.png",
+    "sha256": "060f1a12fa51c41d3162c9473b8b3d7a90bce94582084a3a654f2902bd074c6b",
+    "size": [
+      128,
+      128
+    ],
+    "frames": 4,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "patrol-simple-v01-native-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "waymar_royce",
+      "file": "waymar_royce.png",
+      "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+      "decoded_rgba_sha256": "e9c443431277bafb9e6fe49216de97362d618b8039d118980b3afda7bbe5196e",
+      "source_rect_xyxy": [
+        275,
+        15,
+        655,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        289,
+        35,
+        654,
+        512
+      ],
+      "source_anchor": [
+        465,
+        504
+      ],
+      "source_regions_xyxy": [
+        [
+          275,
+          15,
+          655,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 466,
+        "value": 0.07725321888412018
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 113053,
+      "sampled_visible_source_pixels": 673,
+      "source_visible_pixels_not_sampled": 112380,
+      "native_alpha_bbox_xyxy": [
+        19,
+        24,
+        45,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 673,
+      "alpha": {
+        "transparent_pixels": 3423,
+        "partial_alpha_pixels": 673,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 515
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "will_ranger",
+      "file": "will_ranger.png",
+      "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+      "decoded_rgba_sha256": "a56a140cef3a9d050943f67efd649fd0ce4342fa8bd7327ffe5fd8e7bf3e6ccd",
+      "source_rect_xyxy": [
+        850,
+        35,
+        1225,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        855,
+        53,
+        1225,
+        512
+      ],
+      "source_anchor": [
+        1040,
+        504
+      ],
+      "source_regions_xyxy": [
+        [
+          850,
+          35,
+          1225,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 448,
+        "value": 0.08035714285714286
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 7,
+      "source_visible_pixels": 104161,
+      "sampled_visible_source_pixels": 665,
+      "source_visible_pixels_not_sampled": 103496,
+      "native_alpha_bbox_xyxy": [
+        18,
+        24,
+        47,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 665,
+      "alpha": {
+        "transparent_pixels": 3431,
+        "partial_alpha_pixels": 665,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 585
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "gared",
+      "file": "gared.png",
+      "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+      "decoded_rgba_sha256": "faa48a80f87aacfef4f70a26e226da0d85ab38af07415fad3ff5f1eac52395d1",
+      "source_rect_xyxy": [
+        265,
+        520,
+        675,
+        1010
+      ],
+      "source_alpha_bbox_xyxy": [
+        265,
+        533,
+        674,
+        992
+      ],
+      "source_anchor": [
+        474,
+        989
+      ],
+      "source_regions_xyxy": [
+        [
+          265,
+          520,
+          675,
+          1010
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 451,
+        "value": 0.07982261640798226
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 5,
+      "source_visible_pixels": 119455,
+      "sampled_visible_source_pixels": 758,
+      "source_visible_pixels_not_sampled": 118697,
+      "native_alpha_bbox_xyxy": [
+        15,
+        24,
+        46,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 758,
+      "alpha": {
+        "transparent_pixels": 3338,
+        "partial_alpha_pixels": 758,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 529
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "waymar_wight",
+      "file": "waymar_wight.png",
+      "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+      "decoded_rgba_sha256": "02a3102cd18957bd6707c3c9ee238fa83c933983c78cf422736f760f9257a5b2",
+      "source_rect_xyxy": [
+        840,
+        515,
+        1245,
+        1010
+      ],
+      "source_alpha_bbox_xyxy": [
+        849,
+        515,
+        1242,
+        1000
+      ],
+      "source_anchor": [
+        1042,
+        989
+      ],
+      "source_regions_xyxy": [
+        [
+          840,
+          515,
+          1245,
+          1010
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 457,
+        "value": 0.0787746170678337
+      },
+      "scale_reason": "Normalize all four patrol bodies to36px while preserving aspect ratio; source-alpha measurement is diagnostic only.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 2,
+      "source_visible_pixels": 113707,
+      "sampled_visible_source_pixels": 702,
+      "source_visible_pixels_not_sampled": 113005,
+      "native_alpha_bbox_xyxy": [
+        17,
+        24,
+        46,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 702,
+      "alpha": {
+        "transparent_pixels": 3394,
+        "partial_alpha_pixels": 702,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 529
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

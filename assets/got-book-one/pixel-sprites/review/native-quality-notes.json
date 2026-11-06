@@ -1,0 +1,30 @@
+{
+  "schema": "native-sprite-visual-notes.v1",
+  "scope": "Visual observations on correctly alpha-composited4x previews; source and sampled pixels unchanged.",
+  "entries": [
+    {
+      "ids": [
+        "joanna_lannister"
+      ],
+      "severity": "context",
+      "note": "Historical adult reconstruction, not a living Book1 timeline character."
+    },
+    {
+      "ids": [
+        "jaime_lannister"
+      ],
+      "severity": "pose",
+      "note": "Idle pose keeps sword sheathed; this selected source repair replaces the earlier thin drawn blade."
+    }
+  ],
+  "resolved_revision_candidates": {
+    "ids": [
+      "north_soldier_woodland_bow_levy",
+      "vale_soldier_valley_bow_levy",
+      "riverlands_soldier_woodland_scout_archer",
+      "jaime_lannister"
+    ],
+    "selection_record": "../provenance/weapon-native-selection-v02.json",
+    "note": "Selected thicker generated weapon silhouettes after visual inspection; archived earlier native PNGs unchanged."
+  }
+}

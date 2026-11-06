@@ -1,0 +1,32 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-63825fdb-3efa-4349-b014-c576be1380c6.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/lannister-adults-v01.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/lannister-adults-v01.txt",
+  "references": [
+    "masters/stark-children-simple-v02.png",
+    "../masters/lannister-adults-v01.png",
+    "../masters/weapon-readability-v02.png"
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "ordered_ids": [
+    "tywin_lannister",
+    "cersei_lannister",
+    "jaime_lannister",
+    "tyrion_lannister",
+    "kevan_lannister"
+  ],
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "sha256": "e4ed0797a4e6c6d03feef4f0d53c3c53efcb2e78ca159a66e3e344a363214e38",
+  "status": "superseded_pending_targeted_identity_fix",
+  "visual_notes": [
+    "Simplification and row order correct; full feet and sheathed Jaime sword.",
+    "Tywin chin beard and Jaime blue eyes need correcting before selection."
+  ]
+}

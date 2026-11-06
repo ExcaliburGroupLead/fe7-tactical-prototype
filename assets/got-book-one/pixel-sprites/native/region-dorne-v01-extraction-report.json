@@ -1,0 +1,521 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-dorne-v01.png",
+    "sha256": "4616497b8611ed06de53bb573a701af6e21db697b604dc8c166b4016d4ea684c",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 875211,
+      "partial_alpha_pixels": 697653,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 394289
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-dorne-v01-extraction.json",
+    "config_sha256": "c1974295c822ce6c03861213fbf8628c231341a6698a98cd68a7f54b3412234b",
+    "scale": {
+      "numerator": 52,
+      "denominator": 475,
+      "value": 0.10947368421052632
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-dorne-v01-atlas.png",
+    "sha256": "28dd017130c92b398e9c036354b9621b19bb0c08bb292a85b7787c25851b987a",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-dorne-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "dorne_civilian_river_produce_seller",
+      "file": "dorne_civilian_river_produce_seller.png",
+      "sha256": "e517cba71a7a9364f318034086a4c31d8d67214523a3292f1126389f86e627f7",
+      "decoded_rgba_sha256": "68879de4dfcba7df43e558552812974de8a59d4df7d6707294736a77023e889b",
+      "source_rect_xyxy": [
+        110,
+        0,
+        510,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        129,
+        30,
+        510,
+        514
+      ],
+      "source_anchor": [
+        308,
+        509
+      ],
+      "source_regions_xyxy": [
+        [
+          110,
+          0,
+          510,
+          505
+        ],
+        [
+          195,
+          505,
+          510,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 310,
+      "source_visible_pixels": 112061,
+      "sampled_visible_source_pixels": 1345,
+      "source_visible_pixels_not_sampled": 110716,
+      "native_alpha_bbox_xyxy": [
+        12,
+        8,
+        53,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1345,
+      "alpha": {
+        "transparent_pixels": 2751,
+        "partial_alpha_pixels": 1345,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1313
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "dorne_civilian_desert_caravan_handler",
+      "file": "dorne_civilian_desert_caravan_handler.png",
+      "sha256": "5b8b8375f688b256a51ef67755daea5aa0eae837f9bd7848e624cd784c81559b",
+      "decoded_rgba_sha256": "1d7f21e98d94bafd910c5f9bb3dde57f42434853043a40e8e94ed919346368a3",
+      "source_rect_xyxy": [
+        580,
+        0,
+        930,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        585,
+        11,
+        928,
+        514
+      ],
+      "source_anchor": [
+        768,
+        509
+      ],
+      "source_regions_xyxy": [
+        [
+          580,
+          0,
+          930,
+          515
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 114723,
+      "sampled_visible_source_pixels": 1374,
+      "source_visible_pixels_not_sampled": 113349,
+      "native_alpha_bbox_xyxy": [
+        12,
+        5,
+        48,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1374,
+      "alpha": {
+        "transparent_pixels": 2722,
+        "partial_alpha_pixels": 1374,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1339
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "dorne_civilian_mountain_town_craft_merchant",
+      "file": "dorne_civilian_mountain_town_craft_merchant.png",
+      "sha256": "3267d27aa4f5c1ea89c15852e4a82de63d2775969962f25c6e143ec7d729e2da",
+      "decoded_rgba_sha256": "ef68fcf1499e2d1500d9c12fab39044b32a26f207ef9f7b3d527f1e44b867604",
+      "source_rect_xyxy": [
+        1045,
+        10,
+        1430,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        1059,
+        30,
+        1424,
+        514
+      ],
+      "source_anchor": [
+        1255,
+        509
+      ],
+      "source_regions_xyxy": [
+        [
+          1045,
+          10,
+          1430,
+          508
+        ],
+        [
+          1145,
+          508,
+          1430,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 333,
+      "source_visible_pixels": 118036,
+      "sampled_visible_source_pixels": 1412,
+      "source_visible_pixels_not_sampled": 116624,
+      "native_alpha_bbox_xyxy": [
+        11,
+        8,
+        49,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1412,
+      "alpha": {
+        "transparent_pixels": 2684,
+        "partial_alpha_pixels": 1412,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1386
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "dorne_soldier_spear_and_round_shield_retainer",
+      "file": "dorne_soldier_spear_and_round_shield_retainer.png",
+      "sha256": "a56ba76ce9f02f8d4adbce371db22bdf9a78092f59e95854a1456881a7f4c63f",
+      "decoded_rgba_sha256": "19956f0d82b2b4bcda086ee013c8ce43553c602aa2663ccc9a72ba3e4aec9f45",
+      "source_rect_xyxy": [
+        130,
+        505,
+        495,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        143,
+        505,
+        484,
+        1010
+      ],
+      "source_anchor": [
+        307,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          140,
+          505,
+          195,
+          520
+        ],
+        [
+          130,
+          520,
+          495,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 47,
+      "source_visible_pixels": 119432,
+      "sampled_visible_source_pixels": 1436,
+      "source_visible_pixels_not_sampled": 117996,
+      "native_alpha_bbox_xyxy": [
+        14,
+        6,
+        51,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1436,
+      "alpha": {
+        "transparent_pixels": 2660,
+        "partial_alpha_pixels": 1436,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1395
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "dorne_soldier_desert_bow_scout",
+      "file": "dorne_soldier_desert_bow_scout.png",
+      "sha256": "11548fa5809f2edbccce411e9900b009341dded40a7dc40de5d827f2035b4662",
+      "decoded_rgba_sha256": "60f46c0f5d1a40f472b0efd332a1bec9add196f842e2ee53918edadcd62fdd1a",
+      "source_rect_xyxy": [
+        605,
+        520,
+        980,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        621,
+        528,
+        976,
+        1010
+      ],
+      "source_anchor": [
+        770,
+        1001
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          520,
+          980,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 0,
+      "source_visible_pixels": 106283,
+      "sampled_visible_source_pixels": 1280,
+      "source_visible_pixels_not_sampled": 105003,
+      "native_alpha_bbox_xyxy": [
+        16,
+        8,
+        53,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1280,
+      "alpha": {
+        "transparent_pixels": 2816,
+        "partial_alpha_pixels": 1280,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1258
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "dorne_soldier_mountain_pass_man_at_arms",
+      "file": "dorne_soldier_mountain_pass_man_at_arms.png",
+      "sha256": "b7f975a1bf39b3ec86897ee1710783bac0ea2c3fbc9ab657357735136795e5ea",
+      "decoded_rgba_sha256": "92c6c3984b3791deabf685ce45f90c2148149a845f38fd01f3a6e44c4fb5e6c8",
+      "source_rect_xyxy": [
+        1065,
+        508,
+        1445,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        1081,
+        508,
+        1445,
+        1010
+      ],
+      "source_anchor": [
+        1260,
+        1000
+      ],
+      "source_regions_xyxy": [
+        [
+          1100,
+          508,
+          1145,
+          525
+        ],
+        [
+          1065,
+          525,
+          1445,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 52,
+      "source_visible_pixels": 126169,
+      "sampled_visible_source_pixels": 1518,
+      "source_visible_pixels_not_sampled": 124651,
+      "native_alpha_bbox_xyxy": [
+        12,
+        6,
+        51,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1518,
+      "alpha": {
+        "transparent_pixels": 2578,
+        "partial_alpha_pixels": 1518,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1461
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

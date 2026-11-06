@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-stormlands-v02",
+  "master": "../masters/region-stormlands-v02.png",
+  "master_sha256": "68b2efcac591fdbcdc68f174dc22e95f32467384319a8023a08d1e19d636898b",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 455
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "stormlands_civilian_rainwood_forester",
+      "source_rect": [
+        105,
+        25,
+        565,
+        515
+      ],
+      "source_anchor": [
+        305,
+        508
+      ]
+    },
+    {
+      "id": "stormlands_civilian_coastal_net_maker",
+      "source_rect": [
+        580,
+        25,
+        995,
+        520
+      ],
+      "source_anchor": [
+        775,
+        513
+      ]
+    },
+    {
+      "id": "stormlands_civilian_market_household_steward",
+      "source_rect": [
+        1055,
+        25,
+        1455,
+        515
+      ],
+      "source_regions": [
+        [
+          1055,
+          25,
+          1455,
+          500
+        ],
+        [
+          1155,
+          500,
+          1455,
+          515
+        ]
+      ],
+      "source_anchor": [
+        1255,
+        513
+      ],
+      "region_reason": "Exclude lower lance tip beside upper steward shoes; preserve full figure."
+    },
+    {
+      "id": "stormlands_soldier_castle_household_retainer",
+      "source_rect": [
+        90,
+        515,
+        500,
+        1015
+      ],
+      "source_anchor": [
+        295,
+        991
+      ]
+    },
+    {
+      "id": "stormlands_soldier_forest_archer",
+      "source_rect": [
+        575,
+        520,
+        980,
+        1015
+      ],
+      "source_anchor": [
+        770,
+        991
+      ]
+    },
+    {
+      "id": "stormlands_soldier_marcher_mounted_retainer",
+      "source_rect": [
+        1060,
+        500,
+        1480,
+        1015
+      ],
+      "source_regions": [
+        [
+          1090,
+          500,
+          1155,
+          525
+        ],
+        [
+          1060,
+          525,
+          1480,
+          1015
+        ]
+      ],
+      "source_anchor": [
+        1258,
+        991
+      ],
+      "region_reason": "Retain full lance tip in separate strip beside upper steward feet."
+    }
+  ]
+}

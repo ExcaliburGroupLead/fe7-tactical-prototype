@@ -1,0 +1,10 @@
+Use case: identity-preserve. Make a true four-frame walking animation sheet matching the supplied simple pixel character identities. Image1 is the Stark children: top-left Robb, top-middle Jon, lower-middle Bran. Image2 is Ned at left; ignore Catelyn. Preserve faces, hair, colors, chunky proportions, flat two-tone shading and dark outlines. This is book-one BEFORE Bran's fall: Bran is a healthy standing boy with two ordinary legs, never a chair, crutches, blanket or disability pose.
+
+Square transparent4×4 sheet, exactly16 full-body sprites. No text, grid, scenery, floor, shadows or glow. Four rows, each one character, four columns of genuine successive walk poses. All face RIGHT in side/three-quarter view. Every equal cell has generous clear margins; fixed head scale, torso proportions and hip position within a row. Design for64×64logical canvases with feet at y60. Broad pixel clusters, no tiny textures.
+
+ROW1 NED: mature brown shoulder-length hair and trimmed beard, grey eyes, blue-grey tunic, dark cloak with pale grey fur shoulders, brown gloves and boots. Standing body36logicalpixels. Ice is SHEATHED in a long dark plain scabbard, plain hilt; NO drawn blade and no wolf-head pommel.
+ROW2 ROBB: auburn hair, blue eyes, youthful broad14-year-old, brown leather tunic over blue trousers, dark grey fur cloak, boots. Body34pixels. Plain short sword stays sheathed.
+ROW3 JON: dark brown hair, dark grey eyes, youthful long face, lean14-year-old, charcoal tunic and cloak, brown belt. Body34pixels. Ordinary plain sheathed sword only, NO Longclaw, no wolf pommel.
+ROW4 BRAN: small7-year-old auburn-haired blue-eyed boy, blue tunic, brown belt/boots and short fur-shouldered dark cloak. Standing body28pixels. Empty hands, no weapon, chair or crutches.
+
+Each row columns1–4: right-foot-forward contact with opposing arm swing; passing pose with left knee lifted; left-foot-forward contact with reverse arm swing; passing pose with right knee lifted. Clear alternating knees and boot positions, small cloak motion, consistent equipment. No horizontal translation across cells. Full feet and scabbards inside cells; four different poses forming a loop.

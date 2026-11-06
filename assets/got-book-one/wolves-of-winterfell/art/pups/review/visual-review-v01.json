@@ -1,0 +1,13 @@
+{
+  "schema": "chapter-art-visual-review.v1",
+  "status": "agent_visual_review_passed_user_review_pending",
+  "count": 6,
+  "inspection": "Proper straight-alpha checker composites at exact 4\u00d7 nearest-neighbor enlargement, plus selected generated masters.",
+  "findings": [
+    "All six remain tiny curled newborns, approximately 12\u00d78\u20139 native pixels.",
+    "Grey Wind/Nymeria gray, Lady pale gray, future Summer brown-gray, Shaggydog black, Ghost white.",
+    "Ghost red eye survives native sampling; other pups closed-eyed.",
+    "Lower-row ROI separator was corrected to the transparent gap before final verification."
+  ],
+  "approval": "This records agent inspection, not user approval or final in-scene timing acceptance."
+}

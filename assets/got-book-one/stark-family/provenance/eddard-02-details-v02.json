@@ -5,5 +5,13 @@
   "output_path": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png",
   "date": "2026-11-01",
   "approval": "pending",
-  "reference_images": []
+  "reference_images": [],
+  "visual_qa": {
+    "status": "usable approval draft",
+    "notes": [
+      "Six expressions, three outfits, equipment and three gesture studies present.",
+      "Ice has broad dark patterned blade, two-hand grip and plain disk pommel, distinct from cloak direwolf clasp.",
+      "Cloak clasp design varies from the circular model-sheet pin; costume continuity remains for user review."
+    ]
+  }
 }

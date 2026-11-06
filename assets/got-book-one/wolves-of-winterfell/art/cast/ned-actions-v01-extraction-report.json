@@ -1,0 +1,282 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../props/masters/chapter-priority-v01.png",
+    "sha256": "c0a272d492ef3cfce5ca25fa7ed2b499a5d60e1e816a24baba5fe1054a74f4f6",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 886407,
+      "partial_alpha_pixels": 686457,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 129248
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "ned-actions-v01-extraction.json",
+    "config_sha256": "7436f065559ec84baa7cb0b1bb0a8466bc234b356f4459bf2d990847d566ba94",
+    "scale": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1
+    },
+    "canvas": [
+      96,
+      80
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "ned-actions-v01-atlas.png",
+    "sha256": "4fda5448c1e3e2bb91a53a0df13d6a3f3a34540a9b4673f12a88d289ba198b33",
+    "size": [
+      288,
+      80
+    ],
+    "frames": 3,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "ned-actions-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "action_ned_0",
+      "file": "action_ned_0.png",
+      "sha256": "2eed9334ab2c4f5dbe0383c1d0bb7e48219d420625de790570b94bf1ce134fac",
+      "decoded_rgba_sha256": "28d9e1a87a027af7a5b6af5c3eb73d00898ebb86c765f13873c0fde765f8fb71",
+      "source_rect_xyxy": [
+        30,
+        10,
+        480,
+        640
+      ],
+      "source_alpha_bbox_xyxy": [
+        31,
+        10,
+        480,
+        640
+      ],
+      "source_anchor": [
+        300,
+        613
+      ],
+      "source_regions_xyxy": [
+        [
+          30,
+          10,
+          480,
+          640
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 490,
+        "value": 0.07346938775510205
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 34,
+      "source_visible_pixels": 145038,
+      "sampled_visible_source_pixels": 792,
+      "source_visible_pixels_not_sampled": 144246,
+      "native_alpha_bbox_xyxy": [
+        29,
+        33,
+        60,
+        77
+      ],
+      "output_anchor": [
+        48,
+        76
+      ],
+      "output_visible_samples": 792,
+      "alpha": {
+        "transparent_pixels": 6888,
+        "partial_alpha_pixels": 792,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 714
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_ned_1",
+      "file": "action_ned_1.png",
+      "sha256": "be167b85f2f3c85f1ef526fbbd35d691e95605f9b047823e54ac168fb7f5be18",
+      "decoded_rgba_sha256": "7af275b313b601c7499772035fdca7b5babc355f71f83f481361f46a91883b8a",
+      "source_rect_xyxy": [
+        510,
+        150,
+        1085,
+        640
+      ],
+      "source_alpha_bbox_xyxy": [
+        510,
+        150,
+        1084,
+        640
+      ],
+      "source_anchor": [
+        810,
+        613
+      ],
+      "source_regions_xyxy": [
+        [
+          510,
+          150,
+          1085,
+          640
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 490,
+        "value": 0.07346938775510205
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 33,
+      "source_visible_pixels": 136828,
+      "sampled_visible_source_pixels": 727,
+      "source_visible_pixels_not_sampled": 136101,
+      "native_alpha_bbox_xyxy": [
+        26,
+        43,
+        67,
+        78
+      ],
+      "output_anchor": [
+        48,
+        76
+      ],
+      "output_visible_samples": 727,
+      "alpha": {
+        "transparent_pixels": 6953,
+        "partial_alpha_pixels": 727,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 648
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "action_ned_2",
+      "file": "action_ned_2.png",
+      "sha256": "6debc01e9c31363540015f078983a2c31a5fc033dca12c36199db96342413b08",
+      "decoded_rgba_sha256": "b047861af98f594430ff3122ec9b1a12e7d7166779d6e6af873e974dbb6f71a4",
+      "source_rect_xyxy": [
+        1090,
+        100,
+        1480,
+        640
+      ],
+      "source_alpha_bbox_xyxy": [
+        1090,
+        101,
+        1480,
+        636
+      ],
+      "source_anchor": [
+        1280,
+        613
+      ],
+      "source_regions_xyxy": [
+        [
+          1090,
+          100,
+          1480,
+          640
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 36,
+        "denominator": 490,
+        "value": 0.07346938775510205
+      },
+      "scale_reason": "Explicit body-height normalization from the selected generated master; exact nearest-neighbor RGBA samples, no altered art.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 40,
+      "source_visible_pixels": 128082,
+      "sampled_visible_source_pixels": 692,
+      "source_visible_pixels_not_sampled": 127390,
+      "native_alpha_bbox_xyxy": [
+        34,
+        39,
+        61,
+        77
+      ],
+      "output_anchor": [
+        48,
+        76
+      ],
+      "output_visible_samples": 692,
+      "alpha": {
+        "transparent_pixels": 6988,
+        "partial_alpha_pixels": 692,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 615
+      },
+      "checks": {
+        "canvas_64": false,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

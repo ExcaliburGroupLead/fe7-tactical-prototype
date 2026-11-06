@@ -1,0 +1,100 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-crownlands-v02",
+  "master": "../masters/region-crownlands-v02.png",
+  "master_sha256": "e34fbdb77865686efdd57f9989e25241d6a3a8ffdc3e2cdafdc824052ab930e9",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 455
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "crownlands_civilian_street_bread_seller",
+      "source_rect": [
+        200,
+        30,
+        545,
+        524
+      ],
+      "source_anchor": [
+        355,
+        516
+      ]
+    },
+    {
+      "id": "crownlands_civilian_dockside_rope_worker",
+      "source_rect": [
+        600,
+        30,
+        975,
+        524
+      ],
+      "source_anchor": [
+        765,
+        518
+      ]
+    },
+    {
+      "id": "crownlands_civilian_prosperous_city_clerk",
+      "source_rect": [
+        1055,
+        40,
+        1410,
+        530
+      ],
+      "source_anchor": [
+        1230,
+        523
+      ]
+    },
+    {
+      "id": "crownlands_soldier_kings_landing_city_watch",
+      "source_rect": [
+        145,
+        524,
+        535,
+        1015
+      ],
+      "source_anchor": [
+        350,
+        996
+      ]
+    },
+    {
+      "id": "crownlands_soldier_rural_local_levy",
+      "source_rect": [
+        600,
+        530,
+        980,
+        1015
+      ],
+      "source_anchor": [
+        780,
+        996
+      ]
+    },
+    {
+      "id": "crownlands_soldier_crownlands_household_retainer",
+      "source_rect": [
+        1035,
+        535,
+        1415,
+        1015
+      ],
+      "source_anchor": [
+        1230,
+        996
+      ]
+    }
+  ]
+}

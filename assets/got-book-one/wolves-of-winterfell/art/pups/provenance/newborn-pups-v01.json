@@ -1,0 +1,25 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-0bb8eb1b-ddd9-4281-90dc-b4d27f919804.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/pups/masters/newborn-pups-v01.png",
+  "refs": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/direwolves-simple-v02.png"
+  ],
+  "prompt": "../prompts/newborn-pups-v01.txt",
+  "transparent_background": true,
+  "status": "selected_master_exported_and_technically_verified",
+  "output_sha256": "ee1ec27eda6d15671d0d8012b6b252b547eedf37113d100ae18f9c78e1292373",
+  "output_dimensions": [
+    1536,
+    1024
+  ],
+  "output_repository_path": "assets/got-book-one/wolves-of-winterfell/art/pups/masters/newborn-pups-v01.png",
+  "prompt_sha256": "7e6a01ec16f50475a17127dfae921a1d575dffe5e47e28bd44afc35eabe70ca1",
+  "generation_vs_processing": "Built-in imagegen generated artwork; local deterministic tools only select exact source RGBA tuples, pad and pack.",
+  "references_repository_paths": [
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/direwolves-simple-v02.png"
+  ],
+  "reference_sha256": {
+    "assets/got-book-one/pixel-sprites/simplified-v02/masters/direwolves-simple-v02.png": "0683b9e7acd04efe1e4c1a553d203ccc91ccba73d262ac5561e0aed5325268ab"
+  }
+}

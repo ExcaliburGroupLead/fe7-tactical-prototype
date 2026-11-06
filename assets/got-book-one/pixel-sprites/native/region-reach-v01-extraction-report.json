@@ -1,0 +1,525 @@
+{
+  "schema": "generated-native-extraction-report.v1",
+  "status": "technical_checks_passed_visual_review_pending",
+  "scope": "Deterministic crop, nearest-neighbor sampling, transparent padding and unrotated atlas packing only. No redraw, palette conversion, alpha threshold, component cleanup, or invented character pixels.",
+  "lossy_notice": "Reduction discards source detail. This is not lossless recovery of a native pixel grid; partial alpha values are preserved at selected source pixels.",
+  "source": {
+    "path": "../masters/region-reach-v01.png",
+    "sha256": "2e4c9874498f93153107f12444ad6b379383f40fa542ee01b38ff01b93a99560",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": {
+      "transparent_pixels": 864138,
+      "partial_alpha_pixels": 708726,
+      "opaque_pixels": 0,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "binary_alpha": false,
+      "visible_rgba_color_count": 336382
+    }
+  },
+  "processing": {
+    "runtime": "v22.22.3",
+    "decoder": "/Users/parthbhateja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs/lib/png.js",
+    "decoder_version": "7.0.0",
+    "script_sha256": "03862f23e6a6da2de2872dd36b3287599fc0a2021988d404748ebc392ccdc4e2",
+    "config": "region-reach-v01-extraction.json",
+    "config_sha256": "e304ac43179ea4a3918dce32f3c440e606896e19230b73b74c4305e380aab3d3",
+    "scale": {
+      "numerator": 52,
+      "denominator": 475,
+      "value": 0.10947368421052632
+    },
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      60
+    ],
+    "sampling": "floor(source_anchor + (output_pixel_index + 0.5 - output_anchor) / scale)",
+    "alpha": "preserve exact RGBA source tuple; transparent padding is [0,0,0,0]"
+  },
+  "atlas": {
+    "file": "region-reach-v01-atlas.png",
+    "sha256": "085cc9e51bfde375b578f72ce9291cb318a204f75d69077acbd78bf998a4a0be",
+    "size": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "roundtrip": "all decoded frame RGBA arrays exactly equal individual native PNGs"
+  },
+  "preview": {
+    "file": "region-reach-v01-preview-4x.png",
+    "scale": 4,
+    "method": "exact integer pixel repetition"
+  },
+  "sprites": [
+    {
+      "id": "reach_civilian_orchard_laborer",
+      "file": "reach_civilian_orchard_laborer.png",
+      "sha256": "87ba7f02f0b25444f5783078b295e401ffbdf84f4e367d87c4ee7df020bda356",
+      "decoded_rgba_sha256": "f3159aa9809f08993fef72b0c0facc1b8c3bd2729880386fd9b2b84847205be8",
+      "source_rect_xyxy": [
+        95,
+        0,
+        505,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        95,
+        16,
+        504,
+        515
+      ],
+      "source_anchor": [
+        308,
+        509
+      ],
+      "source_regions_xyxy": [
+        [
+          95,
+          0,
+          505,
+          485
+        ],
+        [
+          185,
+          485,
+          505,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 561,
+      "source_visible_pixels": 120706,
+      "sampled_visible_source_pixels": 1447,
+      "source_visible_pixels_not_sampled": 119259,
+      "native_alpha_bbox_xyxy": [
+        9,
+        6,
+        53,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1447,
+      "alpha": {
+        "transparent_pixels": 2649,
+        "partial_alpha_pixels": 1447,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1409
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "reach_civilian_vineyard_cooper",
+      "file": "reach_civilian_vineyard_cooper.png",
+      "sha256": "7d468002352bfff49200852162d4eb3ff467ce86b711b84499003ee66a85641f",
+      "decoded_rgba_sha256": "a276c34a733db2a193a49210463ec46d4d3e8df6b27af2b5d52c8d5ab06ea10f",
+      "source_rect_xyxy": [
+        570,
+        20,
+        970,
+        515
+      ],
+      "source_alpha_bbox_xyxy": [
+        571,
+        20,
+        970,
+        515
+      ],
+      "source_anchor": [
+        766,
+        509
+      ],
+      "source_regions_xyxy": [
+        [
+          570,
+          20,
+          970,
+          485
+        ],
+        [
+          653,
+          485,
+          970,
+          515
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 456,
+      "source_visible_pixels": 115065,
+      "sampled_visible_source_pixels": 1362,
+      "source_visible_pixels_not_sampled": 113703,
+      "native_alpha_bbox_xyxy": [
+        11,
+        6,
+        54,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1362,
+      "alpha": {
+        "transparent_pixels": 2734,
+        "partial_alpha_pixels": 1362,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1308
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "reach_civilian_oldtown_bookseller",
+      "file": "reach_civilian_oldtown_bookseller.png",
+      "sha256": "0cd27992fd0abd40049998bdcc6b8a235548b01a7f6b3211f2ed5c4cf3192222",
+      "decoded_rgba_sha256": "9af17569fa83d291a65ba572b8114e0fd37e8affdcf7c45179339c53d8029bdd",
+      "source_rect_xyxy": [
+        1090,
+        20,
+        1435,
+        520
+      ],
+      "source_alpha_bbox_xyxy": [
+        1090,
+        39,
+        1422,
+        517
+      ],
+      "source_anchor": [
+        1255,
+        509
+      ],
+      "source_regions_xyxy": [
+        [
+          1090,
+          20,
+          1435,
+          520
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 14,
+      "source_visible_pixels": 105435,
+      "sampled_visible_source_pixels": 1261,
+      "source_visible_pixels_not_sampled": 104174,
+      "native_alpha_bbox_xyxy": [
+        14,
+        9,
+        50,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1261,
+      "alpha": {
+        "transparent_pixels": 2835,
+        "partial_alpha_pixels": 1261,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1216
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "reach_soldier_landed_household_knight",
+      "file": "reach_soldier_landed_household_knight.png",
+      "sha256": "a5f043ce6474f178b32ec933290c30002ef75a442718b797c9ba30050d49f677",
+      "decoded_rgba_sha256": "b56a831d0564d81aa31982affd2d5a7a3afd700c3b46d9d703aafb391747bdf9",
+      "source_rect_xyxy": [
+        120,
+        485,
+        490,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        128,
+        485,
+        485,
+        1010
+      ],
+      "source_anchor": [
+        305,
+        1006
+      ],
+      "source_regions_xyxy": [
+        [
+          130,
+          485,
+          185,
+          520
+        ],
+        [
+          120,
+          520,
+          490,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 141,
+      "source_visible_pixels": 134302,
+      "sampled_visible_source_pixels": 1610,
+      "source_visible_pixels_not_sampled": 132692,
+      "native_alpha_bbox_xyxy": [
+        13,
+        3,
+        52,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1610,
+      "alpha": {
+        "transparent_pixels": 2486,
+        "partial_alpha_pixels": 1610,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1533
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "reach_soldier_town_pike_or_spear_guard",
+      "file": "reach_soldier_town_pike_or_spear_guard.png",
+      "sha256": "a12b6268d8f1981b772fe4ea250e91517382ec494f85697cbf719cfe5caeba1a",
+      "decoded_rgba_sha256": "8e8a63535474f77dabc2d28c82ca10b3752d178c9abb11e895ade0e094fc6b81",
+      "source_rect_xyxy": [
+        600,
+        485,
+        920,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        601,
+        485,
+        914,
+        1024
+      ],
+      "source_anchor": [
+        776,
+        1006
+      ],
+      "source_regions_xyxy": [
+        [
+          605,
+          485,
+          653,
+          520
+        ],
+        [
+          600,
+          520,
+          920,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 141,
+      "source_visible_pixels": 107413,
+      "sampled_visible_source_pixels": 1274,
+      "source_visible_pixels_not_sampled": 106139,
+      "native_alpha_bbox_xyxy": [
+        13,
+        3,
+        46,
+        61
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1274,
+      "alpha": {
+        "transparent_pixels": 2822,
+        "partial_alpha_pixels": 1274,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1201
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    },
+    {
+      "id": "reach_soldier_rural_bow_levy",
+      "file": "reach_soldier_rural_bow_levy.png",
+      "sha256": "d33c9715575709c03be182a3b7e573d400e8dcf0d652830f9e53ee549fada8e9",
+      "decoded_rgba_sha256": "4c9678a7ac237f33dd3a468209a1a19d83316836d03b1e3cee080a11b0bf1d3c",
+      "source_rect_xyxy": [
+        1070,
+        530,
+        1465,
+        1024
+      ],
+      "source_alpha_bbox_xyxy": [
+        1070,
+        532,
+        1465,
+        1024
+      ],
+      "source_anchor": [
+        1240,
+        1006
+      ],
+      "source_regions_xyxy": [
+        [
+          1070,
+          530,
+          1465,
+          1024
+        ]
+      ],
+      "region_reason": "One explicit source rectangle.",
+      "sampling_scale": {
+        "numerator": 52,
+        "denominator": 475,
+        "value": 0.10947368421052632
+      },
+      "scale_reason": "Shared master scale preserves source-relative character heights.",
+      "anchor_method": "explicit source anchor",
+      "source_nonzero_alpha_on_rect_boundary": 3,
+      "source_visible_pixels": 112048,
+      "sampled_visible_source_pixels": 1342,
+      "source_visible_pixels_not_sampled": 110706,
+      "native_alpha_bbox_xyxy": [
+        13,
+        9,
+        57,
+        60
+      ],
+      "output_anchor": [
+        32,
+        60
+      ],
+      "output_visible_samples": 1342,
+      "alpha": {
+        "transparent_pixels": 2754,
+        "partial_alpha_pixels": 1342,
+        "opaque_pixels": 0,
+        "alpha_min": 0,
+        "alpha_max": 253,
+        "binary_alpha": false,
+        "visible_rgba_color_count": 1268
+      },
+      "checks": {
+        "canvas_64": true,
+        "nonempty": true,
+        "border_clear": true,
+        "exact_source_rgba_sampling": true,
+        "png_roundtrip": true
+      },
+      "warnings": [
+        "Source rectangle boundary intersects nonzero alpha; preserve ROI and review possible faint fringe cutoff."
+      ],
+      "status": "sprite_visual_review_pending"
+    }
+  ]
+}

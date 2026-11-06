@@ -1,0 +1,12 @@
+Use case: style-transfer. Adapt winter environment forms from CraftPix images1and2 into a transparent RPG environment sprite sheet matching the simplified chunky pixel style of image3. No characters from image3. Eight isolated objects in a4columns x2rows sheet. Every object has generous transparent padding, no overlap, no scenery, no labels, no grid lines. Three-quarter-overhead view matching handheld tactical RPG maps, crisp flat square pixel clusters, 2–3tones per material, no granular textures. Sparse light snow on dark teal leaves and slate-grey rocks; tan-brown wood, muted palette.
+TOP ROW LEFT TO RIGHT:
+1. Snow-covered evergreen PINE with broad stacked triangular branches, full brown trunk and roots. It should look like a simplified version of image1's trees. About100logicalpixels tall.
+2. Huge old SENTINEL TREE suitable for a scout to climb: thick bare dark trunk, broad visible branching arms, sparse dark evergreen canopy high up, small snow clumps. Strong readable climbable trunk with a large branch on its LEFT side halfway up where a small sprite could stand. About145logicalpixels tall, whole crown visible.
+3. An abandoned wildling LEAN-TO of rough brown poles and animal skins leaned against a large grey BOULDER, lightly snow-covered; dark opening, no person, no burning light. About70wide x50logicalpixels tall.
+4. A COLD FIREPIT, small ring of grey stones surrounding black ash and2charred sticks, no flame or glowing ember. About30x16logicalpixels.
+BOTTOM ROW LEFT TO RIGHT:
+5. Bare silver-grey BIRCH TREE with crooked branches and small snow clumps,70logicalpixels high.
+6. Three grouped angular SNOWY ROCKS, flat slate and pale blue snow, about42x28logicalpixels.
+7. A large BLACK HORSE with plain dark medieval saddle and brown travel blanket, standing calmly in a three-quarter SIDE view, all four legs/tail/ears intact, no rider, no armor. About55x44logicalpixels.
+8. A smaller shaggy BROWN GARRON (pony) with plain dark medieval saddle and a travel pack, standing facing right, all legs/tail/ears visible, no rider. About50x40logicalpixels.
+Transparent background; no floor or cast ground shadows. Objects must be distinct simple chunky forms, not high-detail miniatures.

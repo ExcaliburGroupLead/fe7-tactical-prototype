@@ -1,0 +1,11 @@
+{
+ "schema":"generated-native-extraction.v1","id":"region-westerlands-v01","master":"../masters/region-westerlands-v01.png","master_sha256":"2f89a0d40b6d3f0057008fdc0f20fbaff8e4f770cdfefd98fd742282e15f80e5","output_dir":".","canvas":[64,64],"anchor":[32,60],"scale":{"numerator":52,"denominator":490},"atlas_columns":3,
+ "entries":[
+  {"id":"westerlands_civilian_mine_laborer","source_rect":[115,0,545,520],"source_anchor":[306,512]},
+  {"id":"westerlands_civilian_lannisport_metalworker","source_rect":[605,5,965,520],"source_anchor":[772,512]},
+  {"id":"westerlands_civilian_prosperous_town_factor","source_rect":[1050,0,1430,520],"source_anchor":[1242,515]},
+  {"id":"westerlands_soldier_local_farm_levy","source_rect":[155,520,530,1024],"source_anchor":[333,1013]},
+  {"id":"westerlands_soldier_household_armored_retainer","source_rect":[585,520,975,1024],"source_anchor":[779,1013]},
+  {"id":"westerlands_soldier_town_crossbow_guard","source_rect":[1080,520,1435,1024],"source_anchor":[1231,1013]}
+ ]
+}

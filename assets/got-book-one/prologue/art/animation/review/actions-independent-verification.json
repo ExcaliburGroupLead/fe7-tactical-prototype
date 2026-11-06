@@ -1,0 +1,236 @@
+{
+  "schema": "native-independent-verification.v1",
+  "status": "passed",
+  "method": "Independent Pillow/NumPy decoding and inverse nearest-neighbor coordinate calculation; read-only image inspection.",
+  "manifest_sha256": "9c1cec660eafdf6052348c2b89ab8272a56c1410bfa3c7e05f5432a2bbe3db5a",
+  "sprites": 16,
+  "source_rgba_pixels_verified": 65536,
+  "atlas_rgba_pixels_verified": 65536,
+  "masters": 1,
+  "entries": [
+    {
+      "id": "action_waymar_0",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 900
+    },
+    {
+      "id": "action_waymar_1",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 909
+    },
+    {
+      "id": "action_waymar_2",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 840
+    },
+    {
+      "id": "action_waymar_3",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 701
+    },
+    {
+      "id": "action_other_0",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 831
+    },
+    {
+      "id": "action_other_1",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 866
+    },
+    {
+      "id": "action_other_2",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 823
+    },
+    {
+      "id": "action_other_3",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 792
+    },
+    {
+      "id": "action_will_climb_0",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 766
+    },
+    {
+      "id": "action_will_climb_1",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 738
+    },
+    {
+      "id": "action_will_climb_2",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 757
+    },
+    {
+      "id": "action_will_climb_3",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 745
+    },
+    {
+      "id": "action_wight_0",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 807
+    },
+    {
+      "id": "action_wight_1",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 884
+    },
+    {
+      "id": "action_wight_2",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 947
+    },
+    {
+      "id": "action_wight_3",
+      "source_rgba_samples_verified": 4096,
+      "atlas_rgba_pixels_verified": 4096,
+      "canvas": [
+        64,
+        64
+      ],
+      "border_clear": true,
+      "exact_source_sampling": true,
+      "source_alpha127_boundary_crossings": 0,
+      "atlas_roundtrip": true,
+      "partial_alpha_pixels": 809
+    }
+  ]
+}

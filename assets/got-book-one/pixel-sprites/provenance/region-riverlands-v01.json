@@ -1,0 +1,49 @@
+{
+  "id": "region-riverlands-v01",
+  "region": "riverlands",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/prompts/region-riverlands-v01.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/riverlands-01-civilians-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/world-design/sheets/riverlands-02-soldiers-v01.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/stark-children-v02.png"
+  ],
+  "reference_roles": [
+    "civilian identities",
+    "military identities",
+    "pixel style only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-ff2f2b66-b974-4c51-99a8-b822a3393e70.png",
+  "output_path": "assets/got-book-one/pixel-sprites/masters/region-riverlands-v01.png",
+  "ordered_ids": [
+    "riverlands_civilian_ferry_keeper",
+    "riverlands_civilian_grain_mill_worker",
+    "riverlands_civilian_roadside_innkeeper",
+    "riverlands_soldier_river_ford_spear_levy",
+    "riverlands_soldier_river_lord_man_at_arms",
+    "riverlands_soldier_woodland_scout_archer"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2104295,
+    "sha256": "b571f9b8c3a1616c18e78652b6e8f9f472ad5a6468c8b7487c2f4fff924b7aee"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master visually reviewed; native extraction reviewed separately",
+    "notes": [
+      "Six source identities retained, including blue-clad ferry keeper, stocky miller, older innkeeper, and female woodland archer.",
+      "Thick continuous weapon silhouettes requested; full figures and carried props present."
+    ],
+    "actual_alpha_note": "Preview tool displays hidden RGB beneath zero alpha. Transparency correctness is evaluated by the extraction pipeline on composited images."
+  },
+  "prompt_sha256": "0f0e4487fded825d051d64e2e0ee31f7533b91d32ea6b630476e56f61760e7b4"
+}

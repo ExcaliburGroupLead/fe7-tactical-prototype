@@ -1,0 +1,60 @@
+{
+  "id": "region-reach-v02",
+  "edition": "simplified-v02",
+  "region": "reach",
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-01",
+  "prompt_path": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/region-reach-v02.txt",
+  "reference_images": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/simplified-v02/masters/stark-children-simple-v02.png",
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/pixel-sprites/masters/region-reach-v01.png"
+  ],
+  "reference_roles": [
+    "simplified pixel style and compact proportions",
+    "six identities, costumes and role equipment only"
+  ],
+  "source_path": "/Users/parthbhateja/.codex/generated_images/01a19399-a61d-7b82-9708-a18a632cdfcf/exec-3247957e-118a-44df-8351-6ab69495ed92.png",
+  "output_path": "assets/got-book-one/pixel-sprites/simplified-v02/masters/region-reach-v02.png",
+  "ordered_ids": [
+    "reach_civilian_orchard_laborer",
+    "reach_civilian_vineyard_cooper",
+    "reach_civilian_oldtown_bookseller",
+    "reach_soldier_landed_household_knight",
+    "reach_soldier_town_pike_or_spear_guard",
+    "reach_soldier_rural_bow_levy"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "order": "row-major; civilians top, military bottom"
+  },
+  "intended_sprite_format": {
+    "canvas": [
+      64,
+      64
+    ],
+    "adult_body_height": 36,
+    "ground_anchor": [
+      32,
+      60
+    ]
+  },
+  "requested_transparency": true,
+  "file_verification": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1625243,
+    "sha256": "1cecdeaaa4d6596bd77b8c59453616458af6b3bc7ceb96a5fc37097273afbc3e"
+  },
+  "approval": "sprite_review_pending",
+  "visual_qa": {
+    "status": "master inspected; native-size extraction and compositing reviewed by Forge",
+    "simplification": "Visibly fewer details, compact proportions and large flat pixel shapes compared with v01. Generated masters are not claimed as exact integer pixel grids or strictly palette-locked.",
+    "notes": [
+      "Green/gold knight badge reduced to a simple gold patch, preserving employer palette.",
+      "Bow, lance, spear and civilian tools are complete."
+    ],
+    "alpha_note": "Hidden RGB in transparent areas may appear as haze in raw preview; judge actual alpha on composited render."
+  },
+  "prompt_sha256": "7ce221a208f3dbfe5e852050bfb8288d80aa2ddd0576f4c92f7540ac44516f44"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "pass_local_artifacts",
+  "roster_count": 94,
+  "embedded_roster_matches": true,
+  "native_count": 94,
+  "all_native_64x64_rgba8": true,
+  "source_boards": 77,
+  "previous_sprites_linked": 94,
+  "static_references": 12,
+  "missing_references": [],
+  "atlas_frames": 94,
+  "atlas_ids_match": true,
+  "zip_bytes": 30534256,
+  "zip_entries": 199,
+  "zip_crc_failure": null,
+  "zip_individual_pngs": 94,
+  "browser_status": "pass_desktop_chrome_94_of_94"
+}

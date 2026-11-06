@@ -1,0 +1,25 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/parthbhateja/.codex/generated_images/01a19399-9111-74c0-9cfc-342a6a3360c7/exec-98326a46-6f6b-4009-a2fb-a4c218091828.png",
+  "output": "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/cast/masters/stark-walk-v02.png",
+  "refs": [
+    "/Users/parthbhateja/Documents/ChatGPT/fire emblem vibe coded game/assets/got-book-one/wolves-of-winterfell/art/cast/masters/stark-walk-v01.png"
+  ],
+  "prompt": "../prompts/stark-walk-v02.txt",
+  "transparent_background": true,
+  "status": "selected_master_exported_and_technically_verified",
+  "output_sha256": "6e2f87280f329d9b72e0add2180ecf63f115145c1385bdba269418579705f8a1",
+  "output_dimensions": [
+    1254,
+    1254
+  ],
+  "output_repository_path": "assets/got-book-one/wolves-of-winterfell/art/cast/masters/stark-walk-v02.png",
+  "prompt_sha256": "c5820a0e23a17039bbea025c302d891a4704216e3f60ed1b051e4dc51ef4bd86",
+  "generation_vs_processing": "Built-in imagegen generated artwork; local deterministic tools only select exact source RGBA tuples, pad and pack.",
+  "references_repository_paths": [
+    "assets/got-book-one/wolves-of-winterfell/art/cast/masters/stark-walk-v01.png"
+  ],
+  "reference_sha256": {
+    "assets/got-book-one/wolves-of-winterfell/art/cast/masters/stark-walk-v01.png": "e1a5e3277c23a88650b6bd47784c8a0227f9762f5af4ca8941b4b74a2d3644e2"
+  }
+}

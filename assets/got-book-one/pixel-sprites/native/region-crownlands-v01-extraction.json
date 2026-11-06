@@ -1,0 +1,130 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "region-crownlands-v01",
+  "master": "../masters/region-crownlands-v01.png",
+  "master_sha256": "b52a899cd6e449e83894298ab24b877113852b64393241ae77bea9dc3718cb68",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 52,
+    "denominator": 480
+  },
+  "atlas_columns": 3,
+  "entries": [
+    {
+      "id": "crownlands_civilian_street_bread_seller",
+      "source_rect": [
+        165,
+        0,
+        535,
+        520
+      ],
+      "source_anchor": [
+        344,
+        511
+      ],
+      "source_regions": [
+        [
+          165,
+          0,
+          535,
+          500
+        ],
+        [
+          220,
+          500,
+          535,
+          520
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    },
+    {
+      "id": "crownlands_civilian_dockside_rope_worker",
+      "source_rect": [
+        590,
+        0,
+        975,
+        518
+      ],
+      "source_anchor": [
+        765,
+        510
+      ]
+    },
+    {
+      "id": "crownlands_civilian_prosperous_city_clerk",
+      "source_rect": [
+        1040,
+        10,
+        1375,
+        520
+      ],
+      "source_anchor": [
+        1200,
+        510
+      ]
+    },
+    {
+      "id": "crownlands_soldier_kings_landing_city_watch",
+      "source_rect": [
+        115,
+        500,
+        490,
+        1024
+      ],
+      "source_anchor": [
+        326,
+        1011
+      ],
+      "source_regions": [
+        [
+          160,
+          500,
+          220,
+          525
+        ],
+        [
+          115,
+          525,
+          490,
+          1024
+        ]
+      ],
+      "region_reason": "Disjoint source strips retain the complete lower-row spear while excluding the separate upper-row figure. No pixel cleanup or redraw."
+    },
+    {
+      "id": "crownlands_soldier_rural_local_levy",
+      "source_rect": [
+        610,
+        518,
+        955,
+        1024
+      ],
+      "source_anchor": [
+        766,
+        1011
+      ]
+    },
+    {
+      "id": "crownlands_soldier_crownlands_household_retainer",
+      "source_rect": [
+        1020,
+        525,
+        1375,
+        1024
+      ],
+      "source_anchor": [
+        1180,
+        1011
+      ]
+    }
+  ]
+}

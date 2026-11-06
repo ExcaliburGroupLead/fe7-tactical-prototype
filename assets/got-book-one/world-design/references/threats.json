@@ -2,14 +2,14 @@
   "schema": "got-world-threat-art-briefs.v1",
   "researched_on": "2026-11-01",
   "status": "proposal_awaiting_user_visual_approval",
-  "baseline": "Book 1 visual threat concepts; no selected battles or mechanics.",
+  "baseline": "Book-one project; White Walker appearance deliberately adapted from the television series at the user’s request on 2026-11-01.",
   "global_rules": [
     "The Others/white walkers and wights are distinct categories.",
     "No television Night King, spiked crown, invented canonical leader, army ranks or commander hierarchy.",
     "The legendary book Night’s King is a separate figure, not a verified present-day Other leader.",
-    "No borrowed adaptation or fan-art silhouette; interpret the book evidence with original faces and construction.",
     "Keep the boards non-graphic: intact clothed figures, frost, worn fabric and restrained discoloration.",
-    "All exact measurements, palette values, armor segmentation, facial identity and animation poses are proposals."
+    "All exact measurements, palette values, armor segmentation, facial identity and animation poses are proposals.",
+    "White Walker visual language follows the user-requested television adaptation. Book descriptions remain background evidence, not a claim this chosen appearance is book-only."
   ],
   "threats": [
     {
@@ -45,17 +45,13 @@
         }
       ],
       "model_proposal": {
-        "body": "Tall and narrow, restrained elongated proportions, quiet precise posture, smooth pale face with uncanny symmetrical structure; avoid exaggerated monster muscles.",
-        "armor": "Thin overlapping reflective surfaces with subtle environmental color shifts; show the same armor in three light conditions. Exact seams and underlying material are unestablished design choices.",
-        "palette": [
-          "milk white",
-          "pale silver",
-          "near-black reflected forest tones",
-          "icy blue eyes",
-          "very faint blue sword glow"
-        ],
-        "weapon": "A single thin crystal-like straight sword. Do not import television throwing ice spears.",
-        "identity_consistency": "One unnamed specimen across the two sheets; any alternative silhouette is labeled an art exploration, not a rank or sex taxonomy."
+        "direction": "TV-inspired White Walker warrior, explicitly requested by user",
+        "face": "Ancient deeply furrowed ridged icy skin, deep blue luminous eyes, gaunt severe human-like features",
+        "hair": "Long straggling white hair, swept back, sparse white facial hair",
+        "body": "Tall gaunt sinewy frost being",
+        "armor": "Dark weathered segmented charcoal armor and worn split tabard",
+        "weapon": "One narrow jagged translucent pale blue ice sword",
+        "identity": "One unnamed White Walker; no new plot, rank or gameplay rule defined"
       },
       "pages": [
         {
@@ -84,7 +80,20 @@
         "inferred official ranks or named leader",
         "later-book origin explanation",
         "unverified combat weaknesses or gameplay rules"
-      ]
+      ],
+      "superseded_book_proposal": {
+        "body": "Tall and narrow, restrained elongated proportions, quiet precise posture, smooth pale face with uncanny symmetrical structure; avoid exaggerated monster muscles.",
+        "armor": "Thin overlapping reflective surfaces with subtle environmental color shifts; show the same armor in three light conditions. Exact seams and underlying material are unestablished design choices.",
+        "palette": [
+          "milk white",
+          "pale silver",
+          "near-black reflected forest tones",
+          "icy blue eyes",
+          "very faint blue sword glow"
+        ],
+        "weapon": "A single thin crystal-like straight sword. Do not import television throwing ice spears.",
+        "identity_consistency": "One unnamed specimen across the two sheets; any alternative silhouette is labeled an art exploration, not a rank or sex taxonomy."
+      }
     },
     {
       "id": "wights",
@@ -178,5 +187,12 @@
       "use": "Publisher excerpt was inspected but did not contain the Prologue threat appearance passage. No claim is attributed to this page."
     }
   ],
-  "evidence_limit": "The physical anchors are paraphrased from chapter-cited secondary evidence. A primary author/publisher source was sought; the retrieved publisher excerpt did not verify the supernatural description. No direct book quotations or third-party artwork are reproduced."
+  "evidence_limit": "The physical anchors are paraphrased from chapter-cited secondary evidence. A primary author/publisher source was sought; the retrieved publisher excerpt did not verify the supernatural description. No direct book quotations or third-party artwork are reproduced.",
+  "user_direction_history": [
+    {
+      "date": "2026-11-01",
+      "request": "the white walker loks like a humanoid alien, make them look like the show",
+      "effect": "Supersede smooth pale elegant v01 with aged ridged ice skin, long white hair, luminous blue eyes and dark segmented TV-inspired armor; update model, details and comparison."
+    }
+  ]
 }

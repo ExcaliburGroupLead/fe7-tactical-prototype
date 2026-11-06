@@ -1,0 +1,30 @@
+{
+  "schema": "chapter-prop-verification.v1",
+  "status": "passed",
+  "file": "bran_bed.png",
+  "sha256": "a63f2795fb7a9dda6f4250e7fdbafb2fe47c48f39119185af5ee04cc60ba1d49",
+  "canvas": [
+    128,
+    96
+  ],
+  "anchor": [
+    64,
+    92
+  ],
+  "source_rgba_samples_verified": 12288,
+  "atlas_rgba_pixels_verified": 12288,
+  "transparent_border": true,
+  "substantial_alpha_bbox_xyxy": [
+    18,
+    33,
+    110,
+    92
+  ],
+  "substantial_alpha_size": [
+    92,
+    59
+  ],
+  "visual_review": "Proper-alpha4x preview: full wooden bed, clearly readable auburn-haired child head on cream pillow, closed eyes, slate-blue wool blanket up to shoulders, no injury detail. Full silhouette fits.",
+  "size_note": "Approximately92x59px substantial silhouette; preserves original aspect ratio instead of nonuniformly squeezing to92x50. All-alpha bbox includes faint source fringe.",
+  "limitations": "Nearest-neighbor reduction discards detail; exact partial alpha is retained. Agent visual review is not user approval."
+}

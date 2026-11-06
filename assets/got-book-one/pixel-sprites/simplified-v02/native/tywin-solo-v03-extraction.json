@@ -1,0 +1,35 @@
+{
+  "schema": "generated-native-extraction.v1",
+  "id": "tywin-solo-v03",
+  "master": "../masters/tywin-solo-v03.png",
+  "master_sha256": "2c9cf201122bd50303e15d34b3f0011c8237b8d689c26b1e03919cb9d50920e3",
+  "output_dir": ".",
+  "canvas": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "scale": {
+    "numerator": 36,
+    "denominator": 1089
+  },
+  "atlas_columns": 1,
+  "entries": [
+    {
+      "id": "tywin_lannister",
+      "source_rect": [
+        320,
+        90,
+        935,
+        1230
+      ],
+      "source_anchor": [
+        657,
+        1206
+      ]
+    }
+  ]
+}

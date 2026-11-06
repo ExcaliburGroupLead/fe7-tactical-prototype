@@ -1,0 +1,15 @@
+{
+  "schema": "chapter-art-visual-review.v1",
+  "status": "agent_visual_review_passed_user_review_pending",
+  "count": 27,
+  "inspection": "Proper straight-alpha checker composites at exact 4\u00d7 nearest-neighbor enlargement, plus selected generated masters.",
+  "findings": [
+    "Ned, Robb, Jon and healthy pre-fall Bran have four visible walk phases; sheathed ordinary weapons, no wolf pommel.",
+    "Jon v02 keeps charcoal clothing across the cycle.",
+    "Ned action3 retains the plain-hilt blade with no clipping.",
+    "Theon is brown-haired and gray-cloaked with plain bow; Arya relaxed and unarmed.",
+    "Jon holds white red-eyed Ghost; Bran holds gray closed-eyed pup.",
+    "Four Bran climb poses have changing reaching arms and stepping legs."
+  ],
+  "approval": "This records agent inspection, not user approval or final in-scene timing acceptance."
+}

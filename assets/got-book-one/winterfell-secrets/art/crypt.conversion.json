@@ -1,0 +1,18 @@
+{
+  "schema": "exact-nearest-background-conversion.v1",
+  "source": "crypt-v01-master.png",
+  "source_sha256": "efb4ffa54468094d4f39bbe0fd193de2d60053bd45566dbb47e9e1efce3efd36",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "output": "crypt.png",
+  "output_sha256": "1dfd96674227d6f018d8286a962b1595b38a00697602b33ec575efe1e15a9203",
+  "output_size": [
+    768,
+    512
+  ],
+  "sampling": "floor((output pixel center) * source dimensions / output dimensions); copy exact source RGBA.",
+  "lossy": true,
+  "png_roundtrip": true
+}

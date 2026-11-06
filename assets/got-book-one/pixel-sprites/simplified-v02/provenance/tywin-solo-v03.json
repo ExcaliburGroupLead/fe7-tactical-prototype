@@ -1,0 +1,27 @@
+{
+  "tool": "built-in imagegen",
+  "source_original": "/Users/parthbhateja/.codex/generated_images/01a193b4-87da-7d01-8b52-0b6b7174d642/exec-e15440bb-b6b1-4750-ba58-434977b8ac12.png",
+  "output": "assets/got-book-one/pixel-sprites/simplified-v02/masters/tywin-solo-v03.png",
+  "prompt": "assets/got-book-one/pixel-sprites/simplified-v02/prompts/tywin-solo-v03.txt",
+  "references": [
+    "masters/stark-children-simple-v02.png",
+    "../../lannister-family/sheets/tywin-01-model-v01.png"
+  ],
+  "grid": [
+    1,
+    1
+  ],
+  "ordered_ids": [
+    "tywin_lannister"
+  ],
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "sha256": "2c9cf201122bd50303e15d34b3f0011c8237b8d689c26b1e03919cb9d50920e3",
+  "status": "selected_for_extraction_sprite_review_pending",
+  "visual_notes": [
+    "Clean peach chin and upper lip; gold cheek sidewhiskers remain; mature bald identity.",
+    "Full hands/feet and plain crimson costume; somewhat longer adult proportions than group version. Normalize to36px height."
+  ]
+}

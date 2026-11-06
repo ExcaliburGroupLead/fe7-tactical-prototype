@@ -1,0 +1,723 @@
+{
+  "schema": "character-art.still-inspection.v1",
+  "status": "pass",
+  "tool": {
+    "name": "inspect_stills",
+    "version": "1.0.0",
+    "forge_commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "forge_version": "0.4.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
+  "not_proven": [
+    "Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
+    "Technical checks do not establish runtime readiness or approval as animation masters.",
+    "No animation, grid-cell, motion or game-size readability checks were run."
+  ],
+  "files": [
+    {
+      "input": {
+        "path": "../pup_grey_wind.png",
+        "sha256": "68188f682e4bf3cb960d31b1ff2c720696b3f8ec5a54d2c462c7cad98c24279d",
+        "bytes": 585
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 79,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 4017,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "68188f682e4bf3cb960d31b1ff2c720696b3f8ec5a54d2c462c7cad98c24279d",
+        "bytes": 585,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 4017,
+        "partial_pixels": 79,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          26,
+          51,
+          38,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 73,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 2
+          },
+          {
+            "hex": "#010009",
+            "pixels": 2
+          },
+          {
+            "hex": "#030307",
+            "pixels": 2
+          },
+          {
+            "hex": "#756E76",
+            "pixels": 2
+          },
+          {
+            "hex": "#79737A",
+            "pixels": 2
+          },
+          {
+            "hex": "#FBDFC3",
+            "pixels": 2
+          },
+          {
+            "hex": "#000002",
+            "pixels": 1
+          },
+          {
+            "hex": "#000005",
+            "pixels": 1
+          },
+          {
+            "hex": "#000007",
+            "pixels": 1
+          },
+          {
+            "hex": "#010107",
+            "pixels": 1
+          },
+          {
+            "hex": "#020203",
+            "pixels": 1
+          },
+          {
+            "hex": "#020207",
+            "pixels": 1
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../pup_lady.png",
+        "sha256": "07f8d835d6e64439b334788b3c2bab2f167c99b90f2ce40446da5e233fd7f791",
+        "bytes": 542
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 74,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 4022,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "07f8d835d6e64439b334788b3c2bab2f167c99b90f2ce40446da5e233fd7f791",
+        "bytes": 542,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 4022,
+        "partial_pixels": 74,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          26,
+          52,
+          38,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 68,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#FDEDDA",
+            "pixels": 3
+          },
+          {
+            "hex": "#DACDC7",
+            "pixels": 2
+          },
+          {
+            "hex": "#FDEAD4",
+            "pixels": 2
+          },
+          {
+            "hex": "#FDEDD8",
+            "pixels": 2
+          },
+          {
+            "hex": "#FEEEDA",
+            "pixels": 2
+          },
+          {
+            "hex": "#000000",
+            "pixels": 1
+          },
+          {
+            "hex": "#000001",
+            "pixels": 1
+          },
+          {
+            "hex": "#000002",
+            "pixels": 1
+          },
+          {
+            "hex": "#00000A",
+            "pixels": 1
+          },
+          {
+            "hex": "#010004",
+            "pixels": 1
+          },
+          {
+            "hex": "#010009",
+            "pixels": 1
+          },
+          {
+            "hex": "#010107",
+            "pixels": 1
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../pup_nymeria.png",
+        "sha256": "77420c8bb5dc9fa2179a0a6ec6d3804ffc05330fe7de4933a8eae643ddc69fd1",
+        "bytes": 558
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 73,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 4023,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "77420c8bb5dc9fa2179a0a6ec6d3804ffc05330fe7de4933a8eae643ddc69fd1",
+        "bytes": 558,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 4023,
+        "partial_pixels": 73,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          26,
+          52,
+          38,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 71,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000003",
+            "pixels": 2
+          },
+          {
+            "hex": "#000006",
+            "pixels": 2
+          },
+          {
+            "hex": "#000001",
+            "pixels": 1
+          },
+          {
+            "hex": "#01000A",
+            "pixels": 1
+          },
+          {
+            "hex": "#010100",
+            "pixels": 1
+          },
+          {
+            "hex": "#01010E",
+            "pixels": 1
+          },
+          {
+            "hex": "#020106",
+            "pixels": 1
+          },
+          {
+            "hex": "#020201",
+            "pixels": 1
+          },
+          {
+            "hex": "#030208",
+            "pixels": 1
+          },
+          {
+            "hex": "#030302",
+            "pixels": 1
+          },
+          {
+            "hex": "#040305",
+            "pixels": 1
+          },
+          {
+            "hex": "#060607",
+            "pixels": 1
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../pup_summer.png",
+        "sha256": "bdae5fc79613d55ceb6bcf6d588dea364068f7252c29cb743f95bf0ff479bfb3",
+        "bytes": 579
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 86,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 4010,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "bdae5fc79613d55ceb6bcf6d588dea364068f7252c29cb743f95bf0ff479bfb3",
+        "bytes": 579,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 4010,
+        "partial_pixels": 86,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          26,
+          52,
+          38,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 82,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#010006",
+            "pixels": 2
+          },
+          {
+            "hex": "#010109",
+            "pixels": 2
+          },
+          {
+            "hex": "#907666",
+            "pixels": 2
+          },
+          {
+            "hex": "#F9DBBF",
+            "pixels": 2
+          },
+          {
+            "hex": "#000002",
+            "pixels": 1
+          },
+          {
+            "hex": "#000003",
+            "pixels": 1
+          },
+          {
+            "hex": "#000004",
+            "pixels": 1
+          },
+          {
+            "hex": "#000006",
+            "pixels": 1
+          },
+          {
+            "hex": "#000009",
+            "pixels": 1
+          },
+          {
+            "hex": "#00000E",
+            "pixels": 1
+          },
+          {
+            "hex": "#010009",
+            "pixels": 1
+          },
+          {
+            "hex": "#020108",
+            "pixels": 1
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../pup_shaggydog.png",
+        "sha256": "24c47dde374da00060aab6a9927c46e28dd1220f83c37de90127c08b9d19a64d",
+        "bytes": 514
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 82,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 4014,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "24c47dde374da00060aab6a9927c46e28dd1220f83c37de90127c08b9d19a64d",
+        "bytes": 514,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 4014,
+        "partial_pixels": 82,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          26,
+          51,
+          38,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 71,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000004",
+            "pixels": 4
+          },
+          {
+            "hex": "#1B1821",
+            "pixels": 4
+          },
+          {
+            "hex": "#2E2A34",
+            "pixels": 3
+          },
+          {
+            "hex": "#2D2933",
+            "pixels": 2
+          },
+          {
+            "hex": "#302C36",
+            "pixels": 2
+          },
+          {
+            "hex": "#847E81",
+            "pixels": 2
+          },
+          {
+            "hex": "#000000",
+            "pixels": 1
+          },
+          {
+            "hex": "#000001",
+            "pixels": 1
+          },
+          {
+            "hex": "#000002",
+            "pixels": 1
+          },
+          {
+            "hex": "#000005",
+            "pixels": 1
+          },
+          {
+            "hex": "#000007",
+            "pixels": 1
+          },
+          {
+            "hex": "#010003",
+            "pixels": 1
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../pup_ghost.png",
+        "sha256": "f8384cc338d3664b084311a9a4f985a717a042d6825ef8c5d6beac2954f35d3c",
+        "bytes": 578
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 76,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 4020,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "f8384cc338d3664b084311a9a4f985a717a042d6825ef8c5d6beac2954f35d3c",
+        "bytes": 578,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 4020,
+        "partial_pixels": 76,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          26,
+          52,
+          38,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; this does not identify body parts, weapons, or clipping."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 58,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#FDF0E0",
+            "pixels": 5
+          },
+          {
+            "hex": "#FDF1E1",
+            "pixels": 5
+          },
+          {
+            "hex": "#FEF1E0",
+            "pixels": 4
+          },
+          {
+            "hex": "#000004",
+            "pixels": 3
+          },
+          {
+            "hex": "#000000",
+            "pixels": 2
+          },
+          {
+            "hex": "#FDF1E0",
+            "pixels": 2
+          },
+          {
+            "hex": "#FDF1E2",
+            "pixels": 2
+          },
+          {
+            "hex": "#FEF0DF",
+            "pixels": 2
+          },
+          {
+            "hex": "#FEF2E3",
+            "pixels": 2
+          },
+          {
+            "hex": "#000001",
+            "pixels": 1
+          },
+          {
+            "hex": "#010009",
+            "pixels": 1
+          },
+          {
+            "hex": "#010207",
+            "pixels": 1
+          }
+        ],
+        "note": "Counts all visible RGB values, including any background/text; observations are not an approved palette."
+      }
+    }
+  ]
+}
