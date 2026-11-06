@@ -48,3 +48,16 @@ acceptance, remaining work and the next actionable package at handoff.
 - This handoff correction changes documentation only. Earlier runtime checks are
   historical evidence and were not rerun for this update. A commit, push or PR
   update does not authorize a merge or deployment.
+
+## Current visual-branch handoff (2026-11-06)
+
+- Continue `codex/got-visual-overhaul` in draft PR #1, targeting
+  `codex/got-v1-release`; do not redirect visual work to the preserved demo.
+- Current visual status, validation limits, browser-preview preparation and
+  restart commands are in `docs/visual-review/README.md`. Update that record
+  with every visual development update. The next gates are owner visual review,
+  approved missing art/cast bindings and physical mobile/Safari acceptance.
+  Browser hosting still needs its documented destination/access authorization.
+- This handoff correction changes documentation only. Prior runtime checks are
+  historical evidence, not tests rerun by this update. No merge or deployment
+  is authorized by committing, pushing or keeping the PR current.
