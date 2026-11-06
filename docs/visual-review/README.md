@@ -142,3 +142,17 @@ is private. Reading Actions enablement/permissions returned HTTP 403
 confirm that setting. No credential or permission changes were attempted.
 An actionable follow-up is a scoped PR workflow for unit tests, visual build
 and Chromium playback checks, after confirming Actions availability/quota.
+
+## Searchable game reference directory (2026-11-06)
+
+[Game reference directory](../game-references/README.md) now indexes 24 repository
+entries (including the existing owner fork) and 4 related references, with a
+machine-readable JSON catalog, source links, license caveats and maintenance
+instructions. Earlier pinned toolbox research is preserved and linked. Willowmere
+and the Hugo Duprez post have no verified repositories; PixelFX's source-post
+mapping remains tentative. No new dependency, code or art was imported.
+
+Validation: JSON parse, required fields, unique ids/repository URLs and README
+coverage passed for 28 entries. Documentation only; game suites were not rerun.
+Next: resolve the recorded reference gaps and add future owner-shared links here.
+Existing visual acceptance, hosting and merge/deployment gates remain unchanged.
