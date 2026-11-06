@@ -12,18 +12,39 @@ At session start, inspect branch/status and update the existing active goal or
 implementation record with the goal, intended changes and blockers. Maintain
 the completion checklist, decisions, actual validation, prioritized remaining
 work and restart steps during development; avoid redundant session logs.
-The current GoT checklist is `docs/got-first-levels.md`; MEMORY links the
-separate FE7 milestone and the wider design records.
+The current finite release checklist is `docs/got-v1-release.md`;
+`docs/got-first-levels.md` preserves the earlier playable milestone. Keep the
+active release record current with every update.
 
 The owner authorizes ordinary development commits and feature-branch pushes
-for cross-machine continuation. Cryptographic signing is not required. Push
-coherent scoped checkpoints periodically with truthful pending/untested notes,
-then verify the remote branch and commit. Keep the repository private; do not
-merge, force-push, deploy, change visibility or create credentials without
-separate authorization. Exclude secrets, personal data, new ROM/reference
-inputs and unrelated/pending artwork from new changes and game packages.
+for cross-machine continuation. Cryptographic signing is not required. Every
+project development update must be recorded, committed and pushed to the active
+feature branch: code, documentation, plans, decisions, status, validation results,
+blockers and next steps. Notes-only updates also require a commit and push; do
+not wait for a milestone, test completion or session end. Keep each commit
+scoped and mark pending, failed and untested work truthfully. Verify the remote
+branch and commit after each push before reporting availability on another
+device. Keep the existing review PR current with status and next steps. This
+every-update requirement supersedes older periodic/coherent-checkpoint wording.
+
+This requirement does not override security, privacy or confirmation requirements.
+Keep the repository private; do not merge, force-push, deploy, change visibility
+or create credentials without separate authorization. Exclude secrets, personal
+data, new ROM/reference inputs and unrelated/pending artwork from new changes
+and game packages. If a push is blocked, preserve local work, report the exact
+blocker and do not claim remote availability.
 
 A playable slice is a checkpoint in the persistent game-development goal.
 Continue the next safe unblocked item within scope, and state completed
 acceptance, remaining work and the next actionable package at handoff.
 
+## Current release handoff (2026-11-06)
+
+- Continue on `codex/got-v1-release`; draft PR #2 targets `main`. The separate
+  visual workshop remains in PR #1, based on this release branch.
+- Release status, evidence and restart commands are in `docs/got-v1-release.md`.
+  Physical Mac/Safari and mobile acceptance, hosting/access decisions and separate
+  launch authorization remain outstanding.
+- This handoff correction changes documentation only. Earlier runtime checks are
+  historical evidence and were not rerun for this update. A commit, push or PR
+  update does not authorize a merge or deployment.
