@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-02",
+  "timezone": "America/Chicago",
+  "project": "Separate GoT-inspired tactical game",
+  "scope": "Interactive White Walker tutorial plus three connected original prototype encounters; not the full campaign or FE7 mechanical parity.",
+  "source_checkpoint": "c4ec95d3b5020a04212bbafdfcf25ac331b780c2",
+  "runtime_fix_commit": "906d0dc01d10cb14cf07b77b6a945f1689674bb6",
+  "branch": "codex/first-three-tactical-levels",
+  "unit_suite": {
+    "passed": 369,
+    "todo": 1,
+    "todo_case": "EXT-TAKE-01/02: implement Take with retained commands and mounted Back-to-Canto",
+    "todo_file": "tests/rules/reference-observations.test.ts"
+  },
+  "typescript": "passed",
+  "production_builds": {
+    "FE7": "passed",
+    "class_lab": "passed",
+    "GoT": "passed"
+  },
+  "source_browser": {
+    "passed": 68,
+    "desktop": 34,
+    "mobile_touch": 34,
+    "skipped": 0,
+    "failed": 0,
+    "flaky": 0,
+    "workers": 1,
+    "duration_ms": 708646.393
+  },
+  "packaged_browser": {
+    "passed": 8,
+    "desktop": 4,
+    "mobile_touch": 4,
+    "main_workflows": 6,
+    "startup_regressions": 2,
+    "skipped": 0,
+    "failed": 0,
+    "flaky": 0,
+    "actual_player_input": true,
+    "DOM_dispatched_gameplay": false
+  },
+  "archive": {
+    "path": "deliverables/got-first-levels/GoT-First-Levels-Demo.zip",
+    "bytes": 2092473,
+    "sha256": "32a4ba0675737248f7a4316206777ab2e4fbfb5e53d3c1588b4d8b57de8808b7",
+    "git_blob": "70d050884291174dcb052100158846e331eea500",
+    "github_api_identity_verified": true,
+    "entries": 69,
+    "production_files": 62,
+    "served_files": 66,
+    "ROMs_sources_masters_player_saves_excluded": true
+  },
+  "archive_finalization": {
+    "browser_tested_archive_sha256": "e1fc8299412e020b70bbb4ffcdb72181651cff88d5025c1c52c3c7a0c0dc6e4d",
+    "changed_files_only": [
+      "README.txt",
+      "demo-files.json"
+    ],
+    "all_62_game_files_and_both_launchers_identical": true,
+    "final_extracted_CLI_smoke": "passed",
+    "final_smoke_HTTP_checks": 11,
+    "prior_r2_clean_start_HTTP_checks": 81
+  },
+  "reproducibility": {
+    "fresh_tracked_source": "passed",
+    "all_62_production_outputs_match": "passed",
+    "dependency_cache_reused": true,
+    "fresh_network_dependency_install": "not tested",
+    "verified_runtime": "Node v24.19.0, Linux"
+  },
+  "resolved_findings": [
+    "Embedded asset-ready focus stole host focus/scroll during toolbar touch; regression failed old build on both projects and passes with integrated autofocus guard.",
+    "Combat completion assertion could inspect the following enemy clip; now captures the actual terminal player frame before the next queue.",
+    "Tutorial lunge assertion could inspect the returned origin after motion; now records actual movement before later checks."
+  ],
+  "untested": [
+    "Physical Mac Finder/Gatekeeper launch",
+    "Physical mobile devices",
+    "Direct file opening",
+    "Safari/Firefox browser engines"
+  ],
+  "intentional_demo_rules": [
+    "Neutral prototype squads/maps and procedural SVG fighters",
+    "Deterministic single strikes; no counters, accuracy/critical rolls, durability or line of sight",
+    "Provisional level-four starters, growth, XP and promotion thresholds",
+    "Full company and care-supply recovery between encounters; no permanent death",
+    "No GoT inventory/trade/rescue"
+  ],
+  "repository_privacy": "PRIVATE; no visibility change, merge, public Release or deployment",
+  "delivery": "Confirmed private GitHub branch file; no Library upload tool or Library identifier available",
+  "development_server": {
+    "url": "http://127.0.0.1:5173/got-pov.html",
+    "scope": "cloud-local only",
+    "game_HEAD": 200,
+    "prologue_HEAD": 200,
+    "reference_ROM_HEAD": 403
+  },
+  "remaining_package": "Resolve the ordinary-combat contract choice documented in docs/got-gameplay-design.md before adopting equipment/counters/follow-ups; preserve the accepted demo and saves. Final cast/story integration and physical Mac/device validation remain open.",
+  "detailed_evidence": {
+    "source": "/workspace/got-first-levels-demo-final/verification/source-playwright-report.json",
+    "package_main": "/workspace/got-first-levels-demo-r2/verification/package-playwright-report.json",
+    "package_startup": "/workspace/got-first-levels-demo-r2/verification/startup-package/playwright-report.json",
+    "launcher": "/workspace/got-first-levels-demo-final/verification/final-launcher-smoke.json",
+    "clean_source": "/workspace/got-first-levels-demo-r2/verification/clean-source.json",
+    "initial_failures": "Preserved under /workspace/got-first-levels-demo/verification and /workspace/got-first-levels-demo-r2/verification; not overwritten or counted as passing."
+  },
+  "scope_reconciliation": {
+    "after_checkpoint": "c63938535bdc35cbfb99245029e6f58578538723",
+    "combat_v2": "Agent proposal; no ordinary-combat contract selected for GoT.",
+    "runtime_and_artifact_unchanged": true
+  }
+}

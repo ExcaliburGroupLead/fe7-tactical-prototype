@@ -1,5 +1,12 @@
 # Implementation progress: battle core and playable encounter
 
+Current status (2026-11-01): the [mounted support milestone](fe7-playable-milestone.md)
+adds normal Trade/Rescue/Drop/Canto input and an original cavalier encounter.
+Validation is now 94 unit tests passed plus one Take TODO, a passing production
+build, and 18 passing desktop/mobile-touch browser tests. The history below
+describes earlier gates and failed browser attempts; it is not the current
+acceptance record.
+
 Plan: `docs/fe7-reevaluation.md`, gates 1 and 2. Authorized by the user's 2026-10-14 instruction to move forward with the recommendation.
 
 - Task 1: repair rules invariants and combat; promote audit probes into regression tests.

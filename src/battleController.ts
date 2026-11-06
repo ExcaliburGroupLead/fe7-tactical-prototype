@@ -5,7 +5,8 @@ import { evaluateObjective } from "./rules/objectives";
 import { advancePhase, availableUnits, runAiUnit } from "./rules/phases";
 import { canControl, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, unitAt } from "./rules/stats";
 
-export type InteractionMode = "idle" | "move" | "command" | "weapons" | "target" | "forecast" | "items" | "staff" | "canto" | "canto-command";
+export type InteractionMode = "idle" | "move" | "command" | "weapons" | "target" | "forecast" | "items" | "staff" | "canto" | "canto-command"
+  | "trade-target" | "trade-own" | "trade-other" | "trade-confirm" | "rescue-target" | "rescue-confirm" | "drop-target" | "drop-confirm";
 
 export class BattleController {
   state: GameState;
@@ -14,6 +15,9 @@ export class BattleController {
   inspectedId?: string;
   weaponId?: string;
   targetId?: string;
+  tradeUnitSlot?: number;
+  tradeTargetSlot?: number;
+  dropPosition?: Position;
 
   constructor(private factory: () => GameState) { this.state = factory(); }
 
@@ -36,7 +40,89 @@ export class BattleController {
       this.mode = "forecast";
     } else if (this.mode === "staff" && unit && this.targets().includes(unit.id)) {
       this.execute({ type: "staff", unitId: this.selectedId!, targetId: unit.id, itemInstanceId: this.weaponId! });
+    } else if (this.mode === "trade-target" || this.mode === "rescue-target") {
+      const kind = this.mode === "trade-target" ? "trade" : "rescue";
+      if (!unit || !this.alliedTargets(kind).includes(unit.id)) throw new Error("Choose an eligible adjacent ally");
+      this.targetId = unit.id;
+      this.mode = kind === "trade" ? "trade-own" : "rescue-confirm";
+    } else if (this.mode === "drop-target") {
+      if (!this.dropTargets().some((target) => distance(target, position) === 0)) throw new Error("Choose a valid adjacent drop tile");
+      this.dropPosition = { ...position };
+      this.mode = "drop-confirm";
     }
+  }
+
+  beginSupport(kind: "trade" | "rescue" | "drop"): void {
+    if (this.mode !== "command" || !this.selectedId) throw new Error("No active command menu");
+    const choices = kind === "drop" ? this.dropTargets() : this.alliedTargets(kind);
+    if (!choices.length) throw new Error(`No eligible ${kind} targets`);
+    this.clearSupportSelection();
+    this.weaponId = this.targetId = undefined;
+    this.mode = kind === "trade" ? "trade-target" : kind === "rescue" ? "rescue-target" : "drop-target";
+  }
+
+  alliedTargets(kind: "trade" | "rescue"): string[] {
+    if (!this.selectedId) return [];
+    const unitId = this.selectedId;
+    const actor = this.state.units[unitId];
+    if (!actor) return [];
+    // One exchange per activation is the observed browser prototype scope.
+    // Repeated and multi-partner Trade need their own reference observations.
+    if (kind === "trade" && this.state.activation?.committed) return [];
+    return Object.values(this.state.units).filter((unit) => {
+      if (!isOnMap(unit) || unit.hidden || unit.id === unitId || isEnemy(actor, unit) || unit.faction === "neutral" || distance(actor.position, unit.position) !== 1) return false;
+      if (kind === "rescue") return !actionError(this.state, { type: "rescue", unitId, targetId: unit.id });
+      return this.inventorySlots(unitId).some((unitSlot) => this.inventorySlots(unit.id).some((targetSlot) =>
+        !actionError(this.state, { type: "trade", unitId, targetId: unit.id, unitSlot, targetSlot })));
+    }).map((unit) => unit.id);
+  }
+
+  dropTargets(): Position[] {
+    if (!this.selectedId) return [];
+    const unitId = this.selectedId;
+    const unit = this.state.units[unitId];
+    if (!unit) return [];
+    return [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }]
+      .map((step) => ({ x: unit.position.x + step.x, y: unit.position.y + step.y }))
+      .filter((to) => !actionError(this.state, { type: "drop", unitId, to }));
+  }
+
+  inventorySlots(unitId: string): number[] {
+    const unit = this.state.units[unitId];
+    return unit ? Array.from({ length: Math.min(unit.inventory.length + 1, 5) }, (_, slot) => slot) : [];
+  }
+
+  chooseTradeSlot(slot: number): void {
+    if (!this.selectedId || !this.targetId || (this.mode !== "trade-own" && this.mode !== "trade-other")) throw new Error("No active Trade inventory");
+    if (!this.alliedTargets("trade").includes(this.targetId)) throw new Error("Trade partner is no longer eligible");
+    const unitId = this.selectedId;
+    const targetId = this.targetId;
+    if (this.mode === "trade-own") {
+      if (!this.inventorySlots(unitId).includes(slot) || !this.inventorySlots(targetId).some((targetSlot) =>
+        !actionError(this.state, { type: "trade", unitId, targetId, unitSlot: slot, targetSlot }))) throw new Error("Choose a valid inventory slot");
+      this.tradeUnitSlot = slot;
+      this.mode = "trade-other";
+    } else {
+      if (this.tradeUnitSlot === undefined || !this.inventorySlots(targetId).includes(slot)) throw new Error("Choose a valid inventory slot");
+      const error = actionError(this.state, { type: "trade", unitId, targetId, unitSlot: this.tradeUnitSlot, targetSlot: slot });
+      if (error) throw new Error(error);
+      this.tradeTargetSlot = slot;
+      this.mode = "trade-confirm";
+    }
+  }
+
+  confirmSupport(): void {
+    if (!this.selectedId) throw new Error("No active support command");
+    const unitId = this.selectedId;
+    if (this.mode === "trade-confirm" && this.targetId && this.tradeUnitSlot !== undefined && this.tradeTargetSlot !== undefined) {
+      if (!this.alliedTargets("trade").includes(this.targetId)) throw new Error("Trade partner is no longer eligible");
+      this.execute({ type: "trade", unitId, targetId: this.targetId, unitSlot: this.tradeUnitSlot, targetSlot: this.tradeTargetSlot });
+    } else if (this.mode === "rescue-confirm" && this.targetId) {
+      if (!this.alliedTargets("rescue").includes(this.targetId)) throw new Error("Rescue target is no longer eligible");
+      this.execute({ type: "rescue", unitId, targetId: this.targetId });
+    } else if (this.mode === "drop-confirm" && this.dropPosition) {
+      this.execute({ type: "drop", unitId, to: this.dropPosition });
+    } else throw new Error("No support command to confirm");
   }
 
   chooseWeapon(id: string): void {
@@ -84,17 +170,32 @@ export class BattleController {
 
   execute(action: GameAction): void {
     performAction(this.state, action);
+    this.clearSupportSelection();
     if (this.state.activation?.canto) {
       this.selectedId = this.state.activation.unitId;
       this.weaponId = this.targetId = undefined;
       this.mode = "canto";
-    } else if (action.type !== "equip" && action.type !== "trade") this.finishAction();
+    } else if (action.type === "trade") {
+      this.selectedId = action.unitId;
+      this.weaponId = this.targetId = undefined;
+      this.mode = "command";
+    } else if (action.type !== "equip") this.finishAction();
   }
 
   cancel(): void {
     if (this.state.phase !== "player" || this.finished) return;
     if (this.mode === "forecast") { this.mode = "target"; this.targetId = undefined; }
     else if (["target", "staff", "weapons", "items"].includes(this.mode)) { this.mode = "command"; this.weaponId = undefined; }
+    else if (this.mode === "trade-confirm") { this.mode = "trade-other"; this.tradeTargetSlot = undefined; }
+    else if (this.mode === "trade-other") { this.mode = "trade-own"; this.tradeUnitSlot = this.tradeTargetSlot = undefined; }
+    else if (this.mode === "trade-own") { this.mode = "trade-target"; this.targetId = undefined; this.clearSupportSelection(); }
+    else if (this.mode === "rescue-confirm") { this.mode = "rescue-target"; this.targetId = undefined; }
+    else if (this.mode === "drop-confirm") { this.mode = "drop-target"; this.dropPosition = undefined; }
+    else if (["trade-target", "rescue-target", "drop-target"].includes(this.mode)) {
+      this.mode = "command";
+      this.targetId = undefined;
+      this.clearSupportSelection();
+    }
     else if (this.mode === "canto-command" && this.selectedId) {
       performAction(this.state, { type: "cancel", unitId: this.selectedId });
       this.mode = "canto";
@@ -126,6 +227,12 @@ export class BattleController {
   private clearSelection(): void {
     this.mode = "idle";
     this.selectedId = this.weaponId = this.targetId = undefined;
+    this.clearSupportSelection();
+  }
+
+  private clearSupportSelection(): void {
+    this.tradeUnitSlot = this.tradeTargetSlot = undefined;
+    this.dropPosition = undefined;
   }
 
   private finishAction(): void {

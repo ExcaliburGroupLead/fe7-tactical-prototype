@@ -1,0 +1,266 @@
+{
+  "source_zip_sha256": "9c7834350144fae27a8fa0a3832d4d9654c3226d2fb131b14d20db8028970918",
+  "count": 65,
+  "files": {
+    "CREDITS.txt": {
+      "sha256": "f0094d7ffee55f5709919b7dc4283c56165fa55977b925d69fd53a88469974e8",
+      "bytes": 4484
+    },
+    "assets/LICENSE-oZpAnw57.txt": {
+      "sha256": "0a77565a50c3462831244452f129c38d2adc4fd07897cbeba8adc943f958604e",
+      "bytes": 1093
+    },
+    "assets/NOTICE-BZYI3Dgp.md": {
+      "sha256": "d12932473f98b1a3f0b5820ae23d568b52e39294ba7c2d60c0649a93a808af3b",
+      "bytes": 620
+    },
+    "assets/action_other_0-BMdmoYpN.png": {
+      "sha256": "c6fa9a8220d45d302a1d016940b53bab147997976dc7e2f11a538e712c45af9a",
+      "bytes": 3041
+    },
+    "assets/action_other_1-DCWbGUOQ.png": {
+      "sha256": "84e3b2e18c1138b499cf663c597e6faebfc7fc5fe81347edd6a9242300a550a0",
+      "bytes": 3134
+    },
+    "assets/action_other_2-DRp55_c9.png": {
+      "sha256": "76369914aaf8e3eb0d3f68a3ef043b0ff0c0d06e6ce2510220509a4ed7d44028",
+      "bytes": 3032
+    },
+    "assets/action_other_3-BLJmeI8Y.png": {
+      "sha256": "a7bb731526ce974b6ba4a408ed85e0be03f78ec1baa01c0d5796e72efa1063b9",
+      "bytes": 2933
+    },
+    "assets/action_waymar_0-Be_val8o.png": {
+      "sha256": "cd858192bd261a89ea756d5fe843a7915fa63cc709c8386c44fd8b37bfec74e0",
+      "bytes": 3014
+    },
+    "assets/action_waymar_1-BMZvCtg6.png": {
+      "sha256": "b15ae81993563477ce5f174e6c41219f33cb11c46cf6b2704e3a3833372c5d9c",
+      "bytes": 3038
+    },
+    "assets/action_waymar_2-r3L7iv0I.png": {
+      "sha256": "f71fed1600736cf1fff2be8f3cafae679124110556b53131ee8933cc1b50685d",
+      "bytes": 2738
+    },
+    "assets/action_waymar_3-CeolAHDx.png": {
+      "sha256": "2a8c3b984cfebf5bc15230d2dd3d6ec0a4739388f027506df2491e69538c9c4a",
+      "bytes": 2421
+    },
+    "assets/action_wight_0-iqc67nUT.png": {
+      "sha256": "194429fbb7963b5fd27f23486d925d22b6781291c9b9e712a710857c0e5d89c1",
+      "bytes": 2581
+    },
+    "assets/action_wight_1-DCCvCtj4.png": {
+      "sha256": "b1a7df754c8616a642ebf457913034ea7b332aeb139e33b752498c10864ee944",
+      "bytes": 2851
+    },
+    "assets/action_wight_2-CF6BUBcf.png": {
+      "sha256": "68cd6ee4d56ad5bb57f113d7361473ae4db001cc9a8d811953857d729b9d7849",
+      "bytes": 3076
+    },
+    "assets/action_wight_3-BMmaO9ru.png": {
+      "sha256": "defdf7ddf0a8d93adf514e6c604bc5e616685475f1340f36fffb62e2c079d2bc",
+      "bytes": 2642
+    },
+    "assets/action_will_climb_0-DOG6K3dd.png": {
+      "sha256": "b2278460682c71f546f883c580c83fca47c730b3b7246a5407450038bc184a83",
+      "bytes": 2514
+    },
+    "assets/action_will_climb_1-DH_74PSk.png": {
+      "sha256": "ae9ae7f07740fc4df31dd934eadc92ff47bdaa5b0d166914ead1c171fa7412c5",
+      "bytes": 2404
+    },
+    "assets/action_will_climb_2-CVKXX5cv.png": {
+      "sha256": "ea64a41e52ea83491ef7eec9e65be480cb8709bccee985737a186a6afd1cef8d",
+      "bytes": 2461
+    },
+    "assets/action_will_climb_3-CHs3VZAh.png": {
+      "sha256": "e669b2cc6e7746f22f8878485291685a23dcd7d7e2843a9ba5dd0fb32b13e95b",
+      "bytes": 2400
+    },
+    "assets/birch-DPnhqoyd.png": {
+      "sha256": "ebd1becc537721a28a60349fd59036bca12b76eb34805d172a6f14847a8461d1",
+      "bytes": 15357
+    },
+    "assets/broken_sword-gwHyZUzu.png": {
+      "sha256": "3da4b8c5a173d6fda8af0a52aa31cff9808acc524ce258c815e9f9e224d6b993",
+      "bytes": 584
+    },
+    "assets/firepit-C2l_oHr2.png": {
+      "sha256": "e4645e4de345fb579b0f919c01bc8e0285923861fbb36b44f406133d2792fe10",
+      "bytes": 2540
+    },
+    "assets/forest-ground-HR-nMiPb.png": {
+      "sha256": "a7c25416faabc76c58874db3695ea5cc9c028f47b582742a1888252256fe0bcd",
+      "bytes": 1185138
+    },
+    "assets/game-Dm6a8ohC.js": {
+      "sha256": "79586f398ac24efda1dcd9008b17dc8f67a2287643b53ceb976c53fc72c39848",
+      "bytes": 86709
+    },
+    "assets/game-GUuRekfG.css": {
+      "sha256": "12e9e41a4acb81d7cca02346007a13868a8dbb125bcfb2e41ee254a623a3613a",
+      "bytes": 12044
+    },
+    "assets/gared-DG7z2dAP.png": {
+      "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+      "bytes": 3756
+    },
+    "assets/horse_black-oZRy2UxK.png": {
+      "sha256": "3cd67633e7549c16d6e1dcaadcf403f6326875cd7e3e8fae653918a4ba269992",
+      "bytes": 8909
+    },
+    "assets/horse_brown-BoxCcnK7.png": {
+      "sha256": "661f1296fa7c4cef30eb74808afd111d33ec6c3a07f1d7abe183776bcd9c3ba3",
+      "bytes": 8468
+    },
+    "assets/ice-shatter-CxbRjpIE.png": {
+      "sha256": "e42364b90b729e51dddb95708cfc1377cc910d3f8ff3380238cb83ff468e7c62",
+      "bytes": 248675
+    },
+    "assets/parry-Acvoz2VA.png": {
+      "sha256": "3da7084e6cd5062dd6613f402ddc67b8482a86d698391e1c2a9e686f883f2a85",
+      "bytes": 68201
+    },
+    "assets/pine-Cyoj_fag.png": {
+      "sha256": "b0458913314f199e922e90c180dcacf264d5e21d00f848b963b11fede2d283d4",
+      "bytes": 29930
+    },
+    "assets/prologue-DsNKxakh.css": {
+      "sha256": "34b105cb9ff502c31d7486f9b7e6bd1b37c20d59e7d8791797391ba430b689e5",
+      "bytes": 17909
+    },
+    "assets/prologue-_P3X4V6y.js": {
+      "sha256": "905bb906acdb2698f05bf67074e7f7566c5fa6573683a69719d24c671a000cd5",
+      "bytes": 1425129
+    },
+    "assets/rocks-DmAG5clt.png": {
+      "sha256": "590a2f59dc10add4062782dc4742553d01786f921d221b88da965cdd29f4a22d",
+      "bytes": 6062
+    },
+    "assets/sentinel-Q3IjbJIg.png": {
+      "sha256": "89317839673fcfb3b458d95e5d9bf7fcdd0fdf903e83df42938c5a18dd1a3de0",
+      "bytes": 56385
+    },
+    "assets/shelter-C0Y86WIr.png": {
+      "sha256": "1c94dc8f3583aa8485b109219adf49dbdad43c2f6807b5a936ec4a3f5993b574",
+      "bytes": 16567
+    },
+    "assets/sword-slash-CLaKEITo.png": {
+      "sha256": "75fef06ca919039dd060b86ef07dbe63915ecbb4b59cbe824109706fa1a123af",
+      "bytes": 48487
+    },
+    "assets/tutorialPersistence-nfMehnHj.js": {
+      "sha256": "306f4b6133ca75448e02e0b68ac37b1a69cf83a4e6fdb47f4e580c15a483a258",
+      "bytes": 16204
+    },
+    "assets/walk_gared_0-C37jBc8u.png": {
+      "sha256": "3297092c8890b1cfdf81870935b4fc5f2b0aedee4502a4b4a86cd3f800ed5485",
+      "bytes": 2564
+    },
+    "assets/walk_gared_1-DBMrrGaI.png": {
+      "sha256": "bbc16c6f74a64f657f45331bb286ed9d56b1242c6d789ccd88c76a5eff28ca25",
+      "bytes": 2335
+    },
+    "assets/walk_gared_2-D9yjNJ9h.png": {
+      "sha256": "5a74bf0057c54223ce53cd70534598c2347c38c3c381cc453a38d4c70957bf30",
+      "bytes": 2612
+    },
+    "assets/walk_gared_3-DMkxug-2.png": {
+      "sha256": "674043c8c0f316960395644be341dbfecd717132297801bd3d106abf60047970",
+      "bytes": 2236
+    },
+    "assets/walk_other_0-Do-AwvFr.png": {
+      "sha256": "cea32483552143c928b78e61e0420b9556b1e2f1bfff0cbec42d0f20009af2de",
+      "bytes": 2886
+    },
+    "assets/walk_other_1-BNATS3qh.png": {
+      "sha256": "b9be77f4878c4dec7c3fde02d3cf027d38ff2e50b4a186d4727426732cfa847c",
+      "bytes": 2602
+    },
+    "assets/walk_other_2-Bmm15YV-.png": {
+      "sha256": "dbd39a6f705c4fe030412f674e79bdf4ea92130ce869590723e8db3e3af7c412",
+      "bytes": 2944
+    },
+    "assets/walk_other_3-BmR4-yM1.png": {
+      "sha256": "9cb601803d42e7422438484d9c9f91c725cb26b3b4d10b2751e3cc1d787f5e99",
+      "bytes": 2556
+    },
+    "assets/walk_waymar_0-CCK-pVNQ.png": {
+      "sha256": "e8f50a64141229024e7fb2b48675ed6ec1eae91a69ad3b8256f400834499c97f",
+      "bytes": 2588
+    },
+    "assets/walk_waymar_1-D-kCfPCT.png": {
+      "sha256": "aceeabe6781b371a3b69ad8e9e22d724074e644794635f5fcdd265f9504fedbd",
+      "bytes": 2313
+    },
+    "assets/walk_waymar_2-PGoR9tRG.png": {
+      "sha256": "302f3e5b87f526a23f96ea773bec2dea8ffa69828b85293c7fbdb83f55a4dc74",
+      "bytes": 2635
+    },
+    "assets/walk_waymar_3-nE-JkDuJ.png": {
+      "sha256": "2188ff5cc2e678af89d45f823f0cca062a5f34004e478d31639562a25474c39c",
+      "bytes": 2347
+    },
+    "assets/walk_will_0-DWTmRary.png": {
+      "sha256": "1422a4df39a78e8f40944f9c3bbb6473b6e4671f0e948ce70f7e050b9c4306d7",
+      "bytes": 2544
+    },
+    "assets/walk_will_1-DHnS6PqP.png": {
+      "sha256": "1dc9d7fc59be91186bcefb642c1ffdcf1df2fc30c775f459d8bda17ba6a828a7",
+      "bytes": 2360
+    },
+    "assets/walk_will_2-H_8h33m1.png": {
+      "sha256": "987db6b5d0be5f38caad305519723034aa884ceebde2c074a10159471e886537",
+      "bytes": 2544
+    },
+    "assets/walk_will_3-D_XqwGwB.png": {
+      "sha256": "d2b703a072f92d5d439ff2bd096395a7758cce7bb4fd1cc278aac3d985bc365a",
+      "bytes": 2278
+    },
+    "assets/waymar_fallen-BBbaOrqh.png": {
+      "sha256": "ffbe713c3e88252aef65b14aab647ebf7696856a44dbd622ed95908736bc038c",
+      "bytes": 1984
+    },
+    "assets/waymar_kneeling-bE1eYnx4.png": {
+      "sha256": "cde79c7fd6a644a57edbb3db833820a76d4ff0be8e68453f514edd42a402cc1d",
+      "bytes": 1669
+    },
+    "assets/waymar_royce-CXYDNLaZ.png": {
+      "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+      "bytes": 3480
+    },
+    "assets/waymar_wight-DeJmCMSW.png": {
+      "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+      "bytes": 3701
+    },
+    "assets/white_walker-gSHVFYez.png": {
+      "sha256": "5ae3187bc5e0273ff81c701d870508386067815336c6afd9a93c8872574ad5f9",
+      "bytes": 2374
+    },
+    "assets/will_fallen-Dc4up909.png": {
+      "sha256": "7dd48d1e03384f581e29fca3b0c826c7ae772458eb38a09c63a78734a7037142",
+      "bytes": 1749
+    },
+    "assets/will_ranger-C0agSPyM.png": {
+      "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+      "bytes": 3510
+    },
+    "got-game.html": {
+      "sha256": "cf2d03da3e6c32ffc2a67f00e8678c514e8621982ce714b558f00e172cb025ad",
+      "bytes": 586
+    },
+    "licenses/EventEmitter3-LICENSE.txt": {
+      "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf",
+      "bytes": 1082
+    },
+    "licenses/Phaser-LICENSE.txt": {
+      "sha256": "d59c20a9deb5dc240614b428dce5246ae561d15efeeebea0e069d73f0a78fbff",
+      "bytes": 1120
+    },
+    "the-others-return.html": {
+      "sha256": "d01e95f1994ce58221704762ba3c245ab74a0f7ab03949021a7d3e17197b590a",
+      "bytes": 901
+    }
+  }
+}
