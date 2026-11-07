@@ -30,6 +30,21 @@ export interface CombatStrike {
   targetHpAfter: number;
 }
 
+/** Exact strike metadata captured before durability/equipment mutation. */
+export interface CombatStrikeFact extends CombatStrike {
+  weaponInstanceId: string;
+  weaponDefinitionId: string;
+  weaponCategory: WeaponCategory;
+  targetHpBefore: number;
+  effectiveDamage: number;
+  usesBefore: number;
+  usesAfter: number;
+}
+
+export interface DetailedCombatResult extends CombatResult {
+  strikeFacts: CombatStrikeFact[];
+}
+
 export interface CombatResult {
   forecast: CombatForecast;
   rounds: CombatStrike[];
@@ -198,11 +213,12 @@ function applyStrike(
   };
 }
 
-export function resolveCombat(
+function resolveCombatInternal(
   state: GameState,
   attackerId: string,
   defenderId: string,
-  random: RandomSource = battleRandom(state)
+  random: RandomSource,
+  strikeFacts?: CombatStrikeFact[]
 ): CombatResult {
   const forecast = forecastCombat(state, attackerId, defenderId);
   const rounds: CombatStrike[] = [];
@@ -211,11 +227,18 @@ export function resolveCombat(
   const strike = (actorId: string, targetId: string, side: StrikeForecast) => {
     const weapon = getEquippedWeapon(state, actorId);
     if (!side.canCounter || !weapon) return;
+    const weaponInstanceId = state.units[actorId].equippedItemId!;
     const count = weapon.brave ? 2 : 1;
     // FE7 completes the current Brave pair even if its first strike breaks the weapon.
     for (let i = 0; i < count; i += 1) {
       if (!isOnMap(state.units[actorId]) || !isOnMap(state.units[targetId])) break;
-      rounds.push(applyStrike(state, actorId, targetId, side, weapon, random));
+      const targetHpBefore = state.units[targetId].stats.hp;
+      const usesBefore = state.itemInstances[weaponInstanceId].uses;
+      const round = applyStrike(state, actorId, targetId, side, weapon, random);
+      rounds.push(round);
+      strikeFacts?.push({ ...round, weaponInstanceId, weaponDefinitionId: weapon.id, weaponCategory: weapon.weaponType,
+        targetHpBefore, effectiveDamage: targetHpBefore - round.targetHpAfter,
+        usesBefore, usesAfter: state.itemInstances[weaponInstanceId].uses });
     }
   };
   strike(attackerId, defenderId, forecast.attacker);
@@ -228,4 +251,16 @@ export function resolveCombat(
   }
 
   return { forecast, rounds };
+}
+
+
+/** Legacy result shape and exactly the original resolution/RNG semantics. */
+export function resolveCombat(state: GameState, attackerId: string, defenderId: string, random: RandomSource = battleRandom(state)): CombatResult {
+  return resolveCombatInternal(state, attackerId, defenderId, random);
+}
+
+/** Additive observation API. This resolves once; it never replays an exchange. */
+export function resolveCombatDetailed(state: GameState, attackerId: string, defenderId: string, random: RandomSource = battleRandom(state)): DetailedCombatResult {
+  const strikeFacts: CombatStrikeFact[] = [];
+  return { ...resolveCombatInternal(state, attackerId, defenderId, random, strikeFacts), strikeFacts };
 }

@@ -1,5 +1,6 @@
 import type { GameState, Position } from "./types";
-import { forecastCombat, resolveCombat } from "./combat";
+import { captureActionFacts, type ActionEffectFact, type ActionFactsV1 } from "./actionFacts";
+import { forecastCombat, resolveCombat, resolveCombatDetailed } from "./combat";
 import { makeFixedRandom } from "./random";
 import { movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
@@ -50,7 +51,7 @@ function spendItemUse(state: GameState, id: string, itemId: string): void {
   }
 }
 
-function applyAction(state: GameState, action: GameAction): ActionResult {
+function applyAction(state: GameState, action: GameAction, effects?: ActionEffectFact[]): ActionResult {
   const id = action.type === "attack" ? action.attackerId : action.unitId;
   const unit = state.units[id];
   requireRule(!Object.keys(evaluateObjective(state)).length, "The battle is finished");
@@ -102,7 +103,13 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       requireRule(target && isOnMap(target) && isEnemy(unit, target) && !target.hidden, "Invalid enemy target");
       requireRule(forecastCombat(state, id, target.id).attacker.canCounter, "Target is outside weapon range");
       requireRule(!unit.rescuedUnitId && !target.rescuedUnitId, "Carrier combat awaits passenger-death validation");
-      const result = resolveCombat(state, id, target.id, action.randomNumbers ? makeFixedRandom(action.randomNumbers) : undefined);
+      const random = action.randomNumbers ? makeFixedRandom(action.randomNumbers) : undefined;
+      let result: ReturnType<typeof resolveCombat>;
+      if (effects) {
+        const detailed = resolveCombatDetailed(state, id, target.id, random);
+        effects.push(...detailed.strikeFacts.map(strike => ({ kind: "combat-strike" as const, strike })));
+        result = detailed;
+      } else result = resolveCombat(state, id, target.id, random);
       for (const strike of result.rounds) state.log.push(`${state.units[strike.actorId].name}: ${strike.hit ? `${strike.critical ? "critical, " : ""}${strike.damage} damage` : "miss"} to ${state.units[strike.targetId].name}.`);
       endTurn(state, id);
       return { kind: "combat", rounds: result.rounds };
@@ -163,9 +170,13 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       const definition = getItemDefinition(state, action.itemInstanceId);
       requireRule(canUseItem(state, id, action.itemInstanceId) && definition.itemType === "staff" && definition.effect === "heal", "Unsupported or unusable staff");
       requireRule(definition.range.includes(distance(unit.position, target.position)) && target.stats.hp < target.stats.maxHp, "No eligible staff target");
+      const hpBefore = target.stats.hp, usesBefore = state.itemInstances[action.itemInstanceId].uses;
       const healed = Math.min(target.stats.maxHp - target.stats.hp, 80, (definition.power ?? 0) + unit.stats.mag);
       target.stats.hp += healed;
       spendItemUse(state, id, action.itemInstanceId);
+      effects?.push({ kind: "staff", actorId: id, targetId: target.id, itemInstanceId: action.itemInstanceId,
+        itemDefinitionId: definition.id, effect: "heal", hpBefore, hpAfter: target.stats.hp,
+        effectiveHealing: target.stats.hp - hpBefore, usesBefore, usesAfter: state.itemInstances[action.itemInstanceId].uses });
       state.log.push(`${unit.name} healed ${target.name} for ${healed} HP.`);
       endTurn(state, id);
       break;
@@ -174,8 +185,12 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       const definition = getItemDefinition(state, action.itemInstanceId);
       requireRule(canUseItem(state, id, action.itemInstanceId) && definition.itemType === "item" && definition.effect === "heal", "Unsupported or unusable item");
       requireRule(unit.stats.hp < unit.stats.maxHp, "HP is already full");
+      const hpBefore = unit.stats.hp, usesBefore = state.itemInstances[action.itemInstanceId].uses;
       unit.stats.hp = Math.min(unit.stats.maxHp, unit.stats.hp + (definition.power ?? 0));
       spendItemUse(state, id, action.itemInstanceId);
+      effects?.push({ kind: "item", actorId: id, targetId: id, itemInstanceId: action.itemInstanceId,
+        itemDefinitionId: definition.id, effect: "heal", hpBefore, hpAfter: unit.stats.hp,
+        effectiveHealing: unit.stats.hp - hpBefore, usesBefore, usesAfter: state.itemInstances[action.itemInstanceId].uses });
       state.log.push(`${unit.name} used ${definition.name}.`);
       finishNoncombatAction(state, id);
       break;
@@ -195,6 +210,17 @@ export function performAction(state: GameState, action: GameAction): ActionResul
   const result = applyAction(draft, action);
   Object.assign(state, draft);
   return result;
+}
+
+/** Additive successful-transaction facts. The result, draft and RNG commit once;
+ * legacy performAction and query APIs retain their public shapes and semantics. */
+export function performActionDetailed(state: GameState, action: GameAction): { result: ActionResult; facts: ActionFactsV1 } {
+  const draft = structuredClone(state);
+  const effects: ActionEffectFact[] = [];
+  const result = applyAction(draft, action, effects);
+  const facts = captureActionFacts(state, draft, action, effects);
+  Object.assign(state, draft);
+  return { result, facts };
 }
 
 export function actionError(state: GameState, action: GameAction): string | undefined {

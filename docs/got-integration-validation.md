@@ -129,3 +129,17 @@ This pass predates bounded Take, canonical tower shell and save-read-failure
 hardening. Those changes, the complete shared-mechanics inventory, exact-package
 acceptance and physical Mac/Safari/mobile remain open. A prior-head pass is not a
 claim that all current code or the whole requested game is finished.
+
+Screenshot review after the28/28 tactical pass found a usability gap that the
+initial bounds tests missed: mobile and short-landscape forecasts kept buttons
+visible but placed DMG/HIT/CRIT below the scroll. Essential HP/DMG/HIT/CRIT must be
+visible together without scrolling; only secondary details may scroll. Layout
+and assertions are being tightened before accepting the forecast visually.
+The same3abcf15 run's story job passed12/28;16 stale-save-key failures are already
+repaired in later commits. The mobile prologue tap repair passed in that run.
+
+Canonical tower shell/default routing and explicit legacy access are now
+implemented. New tower input/reload/ending acceptance is being prepared. Local
+coordinated action-facts checkpoint905ec30 passed694 units, TypeScript and the
+142-file guarded release build. These are local checks, not browser acceptance
+of the new tower or complete shared progression.

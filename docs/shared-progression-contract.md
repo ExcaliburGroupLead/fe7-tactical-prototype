@@ -375,3 +375,38 @@ Fresh `vitest run tests/gameplay-lab tests/got-pov/rewards.test.ts` passes **39
 tests across four files**. Document diff and cited local source-path checks pass.
 Those isolated lab/reward tests establish only their present behavior, not
 acceptance of this proposed shared progression contract.
+
+## 10. Implemented action-facts foundation
+
+The additive `performActionDetailed(state, action)` in `src/rules/actions.ts`
+returns `{ result, facts }` from one successful original draft transaction.
+`performAction` still returns the exact legacy `ActionResult`; current controllers,
+renderers and save state receive no new fields. There is no persisted operation
+counter, reward award, subscription callback or second combat resolution.
+
+`ActionFactsV1` in `src/rules/actionFacts.ts` contains detached action/actor,
+turn/phase, related unit before/after records, activation/RNG before/after,
+objective outcomes and actual effects. Movement previews/rollback and equipment
+changes are labeled separately from ordinary actions. These observations are
+not permission to award EXP, stable cross-load event IDs or a claim that every
+record ends an activation. Explicit fixed-value test RNG is distinguished from
+the saved battle stream and nonrandom actions.
+
+`resolveCombatDetailed` exposes exact per-strike weapon instance/definition/type,
+uses before/after, HP before/after and effective damage alongside the original
+round facts. Identity is retained inside a Brave pair even when its first strike
+breaks the equipped weapon. The old resolver returns only `{ forecast, rounds }`.
+Staff/item facts preserve actual healing and exhausted item identity without
+parsing text or inferring effects from final inventory. Failed/stale commands
+throw before commit; query/forecast functions emit no facts and consume no RNG.
+Returned action, unit, effect and activation data are detached from live state
+and from the legacy result.
+
+Fresh tests: **14 focused action-facts tests** cover miss durability (physical and
+magical), zero damage, overkill/critical, counters/follow-ups, last-use Brave,
+staff/item exhaustion, Take links, reversible movement, actor/phase metadata,
+mutation isolation and exact RNG/result/state parity. The integrated working tree
+passes **694 unit tests**, TypeScript and guarded release build (**142 files**),
+plus diff checks. No browser or fresh progression ROM check was performed.
+Opt-in progression profile/session infrastructure is the next implementation
+step; these facts alone do not implement EXP/WEXP/growth/promotion policies.
