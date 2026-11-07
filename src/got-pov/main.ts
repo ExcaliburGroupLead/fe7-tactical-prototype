@@ -191,7 +191,7 @@ function commitTransition(transition: CampaignTransition) {
     if (clips.length) {
       combatPlayer.play(clips, reducedMotion);
       requestAnimationFrame(() => {
-        if (combatPlayer.isPlaying()) root.querySelector("#pov-combat")?.scrollIntoView({ block: "center", behavior: "instant" });
+        if (!isRelease && combatPlayer.isPlaying()) root.querySelector("#pov-combat")?.scrollIntoView({ block: "center", behavior: "instant" });
       });
     }
   } catch {
@@ -200,6 +200,7 @@ function commitTransition(transition: CampaignTransition) {
   }
 }
 function safely(action: () => void) {
+  const previousMode = mode, previousInspection = inspectedId;
   const previousScreen = state.screen, previousHome = home, previousOpening = opening, previousStoryChapter = storyChapter;
   try { action(); errorText = ""; }
   catch (error) { errorText = error instanceof Error ? error.message : String(error); }
@@ -217,7 +218,15 @@ function safely(action: () => void) {
       }
     });
   }
-
+  // Preserve the older demo's scrolling workflow; only the release uses the
+  // fixed playfield. Its historical actual-input acceptance remains meaningful.
+  if (!isRelease && matchMedia("(max-width: 760px)").matches && !home && !opening && state.screen === "battle" && !combatPlayer.isPlaying() && (previousMode !== mode || previousInspection !== inspectedId)) {
+    requestAnimationFrame(() => {
+      if (opening || state.screen !== "battle" || combatPlayer.isPlaying()) return;
+      const active = mode === "move" || (mode === "idle" && !inspectedId) ? "#pov-board" : "#pov-panel";
+      root.querySelector(active)?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
 }
 function confirm(title: string, description: string, action: () => void) {
   root.querySelector("#pov-dialog-title")!.textContent = title;

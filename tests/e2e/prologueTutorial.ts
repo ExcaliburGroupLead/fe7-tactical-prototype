@@ -15,7 +15,6 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
   const story = storyFrame(page);
   const panel = story.locator("#tutorial-panel");
   const canvas = story.locator("#prologue-canvas canvas");
-  const select = (name: string) => activate(panel.getByRole("button", { name, exact: true }));
   const map = (name: string) => activate(story.locator("#tutorial-map-controls").getByRole("button", { name, exact: true }));
   if (![5, 16, 17, 27].includes(passageIndex)) return false;
   await expect(panel).toBeVisible();
@@ -27,17 +26,18 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
     await expect(story.locator("#tutorial-action-state")).toHaveAttribute("data-spent", "false");
     await map("Will on the map");
-    await map("Preview ridge destination");
+    await map("Move Will to the blue square");
     await expect(canvas).toHaveAttribute("data-tutorial-preview", "368,272");
-    await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
+    await expect(canvas).toHaveAttribute("data-tutorial-will", "368,272");
     await expect(story.locator('#tutorial-map-controls [data-tutorial-target="destination"]')).not.toBeVisible();
-    await expect(story.locator("#tutorial-wait")).toBeDisabled();
+    await expect(story.locator("#tutorial-wait")).toBeEnabled();
     if (capture) await story.locator(".scene-column").screenshot({ path: test.info().outputPath("tutorial-movement-preview.png") });
     await activate(story.locator("#tutorial-back"));
     await expect(canvas).not.toHaveAttribute("data-tutorial-preview", /.+/);
     await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
     expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.approach).toBe(1);
-    await select("Preview ridge route");
+    await map("Move Will to the blue square");
+    await expect(story.locator("#tutorial-wait")).toBeEnabled();
     await activate(story.locator("#tutorial-wait"));
     await expect(story.locator("#advance")).toBeDisabled();
     expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.approach).toBe(2);
@@ -62,7 +62,7 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     await expect(canvas).toHaveAttribute("data-tutorial-hold", "true");
     await expect(canvas).toHaveAttribute("data-tutorial-waymar", "414,242");
     expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.clash).toBe(0);
-    await select("Target the Other");
+    await map("Other on the map");
     // Sample the real lunge as soon as it renders. Waymar returns to his
     // starting pose later, so serial save/DOM assertions must not delay this
     // observation until after the brief motion has already finished.
@@ -107,23 +107,24 @@ export async function playTutorialGate(page: Page, passageIndex: number, capture
     expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.endTurn).toBe(0);
     await expect(canvas).toHaveAttribute("data-tutorial-hold", "true");
     await activate(story.locator("#tutorial-end-turn"));
-    await activate(dialog.getByRole("button", { name: "Confirm end phase", exact: true }));
+    await activate(dialog.getByRole("button", { name: "End Turn", exact: true }));
     await expect(story.locator("#passage-count")).toHaveText("19 / 28");
     await expect(story.locator("body")).toHaveAttribute("data-stage", "shatter");
-    await expect(story.locator("#tutorial-phase")).toContainText("Enemy phase");
+    await expect(story.locator("#tutorial-phase")).toContainText("Enemy Turn");
     expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.endTurn).toBe(1);
     return true;
   }
 
   await expect(canvas).toHaveAttribute("data-tutorial-gared", "304,432");
   await map("Gared on the map");
-  await map("Preview south exit");
+  await map("Move Gared to the escape square");
   await expect(canvas).toHaveAttribute("data-tutorial-preview", "208,496");
-  await expect(canvas).toHaveAttribute("data-tutorial-gared", "304,432");
+  await expect(canvas).toHaveAttribute("data-tutorial-gared", "208,496");
   await expect(story.locator('#tutorial-map-controls [data-tutorial-target="destination"]')).not.toBeVisible();
   await activate(story.locator("#tutorial-back"));
   expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.escape).toBe(0);
-  await select("Preview south trail");
+  await map("Move Gared to the escape square");
+  await expect(story.locator("#tutorial-escape")).toBeEnabled();
   await activate(story.locator("#tutorial-escape"));
   await expect(story.locator("#advance")).toBeDisabled();
   expect((await tutorialCheckpoint(page, storageKey)).tutorialProgress.escape).toBe(1);

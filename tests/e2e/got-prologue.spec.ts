@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { test as base } from "./localChrome";
-import { LEGACY_STORY_KEY, playTutorialGate, TUTORIAL_KEY, tutorialCheckpoint } from "./prologueTutorial";
+import { LEGACY_STORY_KEY, TUTORIAL_KEY, tutorialCheckpoint } from "./prologueTutorial";
 
 const PROLOGUE_KEY = TUTORIAL_KEY;
 const TACTICAL_KEY = "got-pov:save:v1";
@@ -36,78 +36,95 @@ async function next(page: Page) {
   await activate(story(page).locator("#advance"));
 }
 
-test("the real opening restores passages and committed lessons while cancelling previews, Previous and restart", async ({ opening: page }) => {
+test("the opening is viewport-sized and forward-only, saves committed actions and restores uncommitted movement", async ({ opening: page }) => {
   test.setTimeout(120000);
   await expect(button(page, "Save game")).toBeDisabled();
   await activate(story(page).locator("#begin"));
   await expect(story(page).locator("#passage-count")).toHaveText("1 / 28");
-  await next(page);
+  await expect(story(page).locator("#previous")).toHaveCount(0);
+  await expect(story(page).locator("#story-controls")).toHaveAttribute("data-dialogue-kind", "speech");
+  await expect(story(page).locator("#speaker-name")).toHaveText("Gared");
+  await expect(story(page).locator("#dialogue-portrait")).toBeVisible();
+  await expect(story(page).locator("#advance")).toBeEnabled();
+  // A real tap on dialogue advances exactly once, with no Previous control.
+  await activate(story(page).locator("#dialogue-text"));
   await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
   const dialogue = await story(page).locator("#dialogue-text").textContent();
   const saved = await raw(page, PROLOGUE_KEY);
-  expect(JSON.parse(saved!).passageIndex).toBe(1);
-  await page.reload();
-  await ready(page);
+  await page.reload(); await ready(page);
   await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
   await expect(story(page).locator("#dialogue-text")).toHaveText(dialogue!);
   expect(await raw(page, PROLOGUE_KEY)).toBe(saved);
-  await activate(story(page).locator("#previous"));
-  await expect(story(page).locator("#passage-count")).toHaveText("1 / 28");
-  await expect(story(page).locator("#dialogue-text")).toContainText("Night is closing in");
-  await expect(story(page).locator("#advance")).toBeEnabled({ timeout: 15000 });
-  await activate(story(page).locator("#pause-open"));
+  await activate(story(page).locator("#journal-open"));
   await expect(story(page).locator("#menu-dialog")).toBeVisible();
+  await expect(story(page).locator("#journal-lines li")).toHaveCount(2);
   await expect(story(page).locator("#advance")).toBeDisabled();
-  await expect(story(page).locator("#previous")).toBeDisabled();
-  await activate(story(page).locator('[data-panel="journal"]'));
-  await expect(story(page).locator("#journal-lines li")).toHaveCount(1);
   await activate(story(page).locator("#menu-close"));
-  await expect(story(page).locator("#menu-dialog")).not.toBeVisible();
-  await expect(story(page).locator("#advance")).toBeEnabled();
-  await activate(story(page).locator("#pause-open"));
-  await activate(story(page).locator('[data-panel="pause"]'));
-  await activate(story(page).locator("#restart"));
-  await expect(story(page).locator("#title-overlay")).toBeVisible();
-  expect(JSON.parse((await raw(page, PROLOGUE_KEY))!).passageIndex).toBe(-1);
-  await page.reload();
-  await ready(page);
-  await expect(story(page).locator("#title-overlay")).toBeVisible();
-  await activate(story(page).locator("#begin"));
-  await activate(story(page).locator("#previous"));
-  await expect(story(page).locator("#title-overlay")).toBeVisible();
-  await activate(story(page).locator("#begin"));
-  for (let index = 0; index < 5; index++) await next(page);
+  await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
+  for (let index = 1; index < 5; index++) await next(page);
   await expect(story(page).locator("#passage-count")).toHaveText("6 / 28");
+  await expect(story(page).locator("#story-controls")).toHaveAttribute("data-dialogue-kind", "narration");
+  await expect(story(page).locator("#speaker-name")).toHaveText("Narrator");
+  await expect(story(page).locator("#dialogue-portrait")).not.toBeVisible();
   await expect(story(page).locator("#advance")).toBeDisabled();
-  await activate(story(page).locator("#tutorial-select"));
-  await activate(story(page).locator("#tutorial-preview-move"));
   const canvas = story(page).locator("#prologue-canvas canvas");
-  await expect(canvas).toHaveAttribute("data-tutorial-preview", "368,272");
-  await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
+  await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
+  await expect.poll(() => story(page).locator("body").evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true);
+  for (const selector of ["#tutorial-panel", "#story-controls", "#pause-open"]) {
+    expect(await story(page).locator(selector).evaluate(node => { const r=node.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth; })).toBe(true);
+  }
+  await activate(story(page).getByRole("button", {name:"Will on the map", exact:true}));
+  await activate(story(page).getByRole("button", {name:"Move Will to the blue square", exact:true}));
+  await expect(canvas).toHaveAttribute("data-tutorial-will", "368,272");
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
   expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(0);
-  await page.reload();
-  await ready(page);
-  await expect(story(page).locator("#passage-count")).toHaveText("6 / 28");
+  await page.reload(); await ready(page);
   await expect(canvas).not.toHaveAttribute("data-tutorial-preview", /.+/);
-  await expect(story(page).locator("#tutorial-preview-move")).toBeDisabled();
-  expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(0);
-  await playTutorialGate(page, 5);
-  await page.reload();
-  await ready(page);
+  await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
+  await expect(story(page).locator("#tutorial-wait")).toHaveCount(0);
+  // No mandatory Back detour: the first destination can commit immediately.
+  await activate(story(page).getByRole("button", {name:"Will on the map", exact:true}));
+  await activate(story(page).getByRole("button", {name:"Move Will to the blue square", exact:true}));
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await activate(story(page).locator("#tutorial-wait"));
+  await page.reload(); await ready(page);
   expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(2);
   await expect(story(page).locator("body")).toHaveAttribute("data-tutorial-complete", "true");
   await expect(canvas).toHaveAttribute("data-tutorial-will", "368,272", { timeout: 15000 });
-  await activate(story(page).locator("#previous"));
-  await expect(story(page).locator("#passage-count")).toHaveText("5 / 28");
-  expect((await tutorialCheckpoint(page)).tutorialProgress).toEqual({ approach: 0, clash: 0, endTurn: 0, escape: 0 });
-  await next(page);
-  await expect(story(page).locator("#advance")).toBeDisabled();
-  await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
-  await activate(story(page).locator("#pause-open"));
+  await activate(story(page).locator("#journal-open"));
+  await expect(story(page).locator("#journal-lines")).toContainText("Will moved to the ridge and waited.");
   await activate(story(page).locator('[data-panel="pause"]'));
   await activate(story(page).locator("#restart"));
   await expect(story(page).locator("#title-overlay")).toBeVisible();
   expect(await tutorialCheckpoint(page)).toMatchObject({ passageIndex: -1, tutorialProgress: { approach: 0, clash: 0, endTurn: 0, escape: 0 } });
+});
+
+test("movement visibly walks before commitment and Back restores the turn-start square", async ({ opening: page }) => {
+  test.setTimeout(60000);
+  await activate(story(page).locator("#begin"));
+  for (let index=0;index<5;index++) await next(page);
+  await activate(story(page).locator("#pause-open"));
+  await story(page).locator("#reduced-motion").uncheck();
+  await activate(story(page).locator("#menu-close"));
+  const canvas=story(page).locator("#prologue-canvas canvas");
+  await activate(story(page).getByRole("button",{name:"Will on the map",exact:true}));
+  const movement=canvas.evaluate(node=>new Promise<string>((resolve,reject)=>{
+    const observer=new MutationObserver(capture);const timeout=setTimeout(()=>{observer.disconnect();reject(new Error("No intermediate Will movement frame rendered"));},3000);
+    function capture(){const pose=node.getAttribute("data-tutorial-will");if(pose&&pose!=="368,432"&&pose!=="368,272"){observer.disconnect();clearTimeout(timeout);resolve(pose);}}
+    observer.observe(node,{attributes:true,attributeFilter:["data-tutorial-will"]});
+  }));
+  await activate(story(page).getByRole("button",{name:"Move Will to the blue square",exact:true}));
+  expect(await movement).toMatch(/^368,/);
+  await expect(canvas).toHaveAttribute("data-tutorial-will","368,272");
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await activate(story(page).locator("#tutorial-back"));
+  await expect(canvas).toHaveAttribute("data-tutorial-will","368,432");
+  await activate(story(page).getByRole("button",{name:"Move Will to the blue square",exact:true}));
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await activate(story(page).locator("#tutorial-wait"));
+  await expect(canvas).toHaveAttribute("data-tutorial-will","368,272");
+  await expect(story(page).locator("#tutorial-back")).toHaveCount(0);
+  expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(2);
 });
 
 test("legacy and corrupt tutorial checkpoints preserve their raw data and the existing tactical save", async ({ opening: page }) => {

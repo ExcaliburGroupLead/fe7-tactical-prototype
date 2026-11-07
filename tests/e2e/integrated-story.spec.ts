@@ -208,6 +208,7 @@ test("full Wolves playthrough reloads the ending, replays, then hands off to Sec
     body: await frame.locator("#scene-region").screenshot(), contentType: "image/png"
   });
   await noOverflow(page, frame);
+  await fittedChapter(frame);
   const completedSave = await raw(page, STORY_SAVE_KEYS.wolves);
   await page.reload();
   await screen(page, "home");
@@ -308,7 +309,14 @@ test("Secrets earns a balcony through held input but reload and reentry never in
   await expect(frame.locator("body")).toHaveAttribute("data-stage", "climb");
   await expect(frame.locator("#advance")).toBeDisabled();
   await expect(frame.locator("#heard-lines li")).toHaveCount(0);
+  await activate(frame.locator("#dialogue-text"));
+  expect((await checkpoint(page, "secrets")).passageIndex).toBe(CLIMB_INDEX);
+  await fittedChapter(frame);
   await holdClimbToFirstBalcony(page, frame);
+  await activate(frame.locator("#journal-open"));
+  await expect(frame.locator("#journal-lines")).toContainText("Reached safe balcony 1 of 5.");
+  await fittedChapter(frame);
+  await activate(frame.locator("#menu-close"));
   const save = await raw(page, STORY_SAVE_KEYS.secrets);
   expect((await checkpoint(page, "secrets")).passageIndex).toBe(CLIMB_INDEX);
   await activate(frame.locator("#pause-open"));
@@ -408,6 +416,10 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
       await expect(frame.locator("#heard-lines li")).toHaveCount(1, { timeout: 15000 });
     });
     await expect(frame.locator("#advance")).toBeDisabled();
+    await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "speech");
+    await expect(frame.locator("#speaker-name")).toHaveText("Cersei");
+    await expect(frame.locator("#portrait-image")).toHaveAttribute("alt", /^Cersei,/);
+    await fittedChapter(frame);
     expect((await checkpoint(page, "secrets")).passageIndex).toBe(CLIMB_INDEX);
 
     // Deliberately keep listening during danger; only the current exchange retries.
@@ -448,12 +460,14 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
   await expect(frame.locator("#ending-overlay")).toContainText("Alive");
   expect((await checkpoint(page, "secrets")).passageIndex).toBe(PASSAGES.length);
   await noOverflow(page, frame);
+  await fittedChapter(frame);
   await test.info().attach(`secrets-ending-${test.info().project.name}`, {
     body: await frame.locator("#scene-region").screenshot(), contentType: "image/png"
   });
   await activate(frame.locator("#pause-open"));
   await expect(frame.locator("#menu-dialog")).toBeVisible();
   await expect(frame.locator("#menu-dialog")).toBeInViewport();
+  await fittedChapter(frame);
   if (test.info().project.use.hasTouch) await test.info().attach("secrets-mobile-chapter-menu", {
     body: await page.screenshot(), contentType: "image/png"
   });

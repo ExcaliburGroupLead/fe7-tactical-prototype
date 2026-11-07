@@ -39,3 +39,21 @@ describe("directed prologue narrative",()=>{
     while(model.line){const state=structuredClone(model.state);model.previous();if(model.state.stage==="title")model.start();else model.advance();expect(model.state).toEqual(state);model.advance();}
   });
 });
+
+
+describe("speech and narration classification",()=>{
+  it("identifies actual dialogue speakers and never assigns a face to prose",()=>{
+    const spoken=TIMELINE.filter(beat=>beat.line.kind==="speech");
+    expect(new Set(spoken.map(beat=>beat.line.speaker))).toEqual(new Set(["Will","Gared","Waymar Royce"]));
+    for(const beat of TIMELINE.filter(beat=>["approach","watch","shatter","fallen","descent","risen","killed"].includes(beat.stage)))
+      expect(beat.line.kind).toBe("narration");
+  });
+  it("separates mixed character speech and descriptive prose without adding passages",()=>{
+    expect(TIMELINE).toHaveLength(28);
+    const exit=TIMELINE.find(beat=>beat.stage==="escape"&&beat.lineIndex===1)!.line;
+    expect(exit).toMatchObject({speaker:"Gared",kind:"speech",text:"South. Keep going south."});
+    expect(exit.narration).toContain("Gared hurries");
+    const climb=TIMELINE.find(beat=>beat.stage==="climb"&&beat.lineIndex===0)!.line;
+    expect(climb.kind).toBe("speech");expect(climb.narration).toContain("Will crosses");
+  });
+});

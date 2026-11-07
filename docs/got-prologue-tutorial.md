@@ -20,7 +20,7 @@ focused tests, and this record; the integration coordinator owns shared release 
 
 - [x] Implement map selection, fast visible provisional movement, optional Back and immediate Wait.
 - [x] Overlay game controls, add turn announcements and remove backward dialogue navigation.
-- [ ] Verify unit/type/build checks and update actual-input desktop/touch tests.
+- [x] Verify unit/type/build checks and update actual-input desktop/touch tests.
 - [ ] Verify remote publication and private CI through the coordinator.
 
 ### Runtime checkpoint
@@ -44,10 +44,16 @@ Actual detailed Will/Waymar/Gared face sheets were not found; the sprite-face
 fallback is not a claim that detailed sheet portraits have been imported.
 No runtime asset or package allowlist addition was needed.
 
-Focused prologue validation: **148 tests passed**. TypeScript reached only pending
-other-worker model/test mismatches; no prologue error was reported. Actual-input
-browser tests are being updated for the new flow and remain unexecuted locally
-because of the previously established Chromium socket restriction.
+Latest validation after the browser-test update: the shared tree passed the full
+unit suite (476 + 1 existing TODO before two added narration checks), TypeScript,
+the base build, and guarded `build:release` with 133 production files and existing
+runtime art verification. Six desktop/touch prologue regression cases are discovered,
+covering viewport bounds, forward-only taps, speech/narration portraits, journal,
+checkpoint restore, immediate Wait, intermediate movement and Back rollback. The
+shared full-tutorial helper now uses square map targets and the new End Turn flow.
+Browser execution remains unverified locally because of the previously established
+Chromium socket restriction. Private CI must execute these cases, not just discover
+them. Physical mobile/Safari acceptance is still outstanding.
 
 # The Others Return tutorial
 

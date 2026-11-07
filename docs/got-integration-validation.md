@@ -31,3 +31,21 @@ Physical Mac/Safari and physical mobile remain untested. A successful Linux Chro
 - Added 10 integrated desktop/touch cases using actual input for menus, chapter checkpoints, Wolves completion/replay/next, bridge rejection and Secrets climb reentry. TypeScript and test discovery pass.
 - Both normal and approved escalated local Chromium attempts failed before page interaction because this executor rejects Chromium local socket creation. The existing CUA browser could not reach the shell loopback server either. These are not game-test failures or passes. Private CI runs browser acceptance with real assets.
 - Full Secrets tower/listening-to-ending browser acceptance remains outstanding beyond checkpoint/reentry coverage.
+
+## November 7 viewport revision in progress
+
+The owner requested on-screen dialogue/actions, direct selection/movement,
+forward-only dialogue and Journal, visible grid/team colors and working turns.
+Tutorial, chapter and tactical implementation checkpoints are committed.
+The mandatory tutorial Back-before-Wait gate was removed; Back now restores
+the uncommitted movement when requested. Character speech/narration is explicit.
+Detailed existing-sheet face crops are being prepared; the prologue currently
+has only correctly identified map-sprite face fallbacks.
+
+After the coordinated runtime edits: full unit suite **476 passed, 1 existing
+TODO** and TypeScript pass. The guarded production build remains 133 files
+before portrait outputs. Added actual-input desktop/touch viewport, animation,
+rollback, turn, dialogue and Journal tests. Their browser execution and screen
+inspection remain pending private CI; discovery is not an acceptance pass.
+The CI job now includes the complete prologue suite, and cancels stale runs
+from this concurrency group when a newer update arrives.
