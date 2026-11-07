@@ -196,3 +196,14 @@ new tests pass: legacy/trial isolation, uncommitted rollback without live-state
 mutation, committed route reload, Seize and each exchange reload, gate rejection,
 invalid/oversized/content-tampered preservation and read/write/verification failure.
 TypeScript passes. Shell/view and actual-input acceptance remain pending.
+
+### View adapter checkpoint
+
+`tacticalTowerView.ts/.css` mounts the existing canonical renderer with
+presentation-only labels and hidden unavailable commands, then replaces it with
+forward-only exchanges and the exact existing-sheet faces. The shared renderer
+now supports optional scenario labels/profile notes/Journal delegation without
+altering command legality. Unarmed figures no longer paint a nonexistent sword.
+One tap recognizer survives exchange rerenders, so the compatibility click cannot
+skip a second line. These modules typecheck and the 22 related model/persistence/
+command tests pass; they are not yet routed from the chapter shell or pixel-tested.

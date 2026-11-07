@@ -62,6 +62,8 @@ if (encounterEntry) {
 }
 let opening = !encounterEntry;
 let prologueFrame: HTMLIFrameElement | undefined;
+const legacyTowerEntry = new URLSearchParams(location.search).get("tower") === "legacy";
+let storyTowerLegacy = legacyTowerEntry;
 let storyChapter: StoryChapter | "workshop" | undefined;
 let storyFrame: HTMLIFrameElement | undefined;
 let lastStoryChapter: StoryChapter | undefined;
@@ -70,7 +72,8 @@ try {
   if (saved === "wolves" || saved === "secrets") lastStoryChapter = saved;
 } catch { /* Chapter navigation still works without storage. */ }
 function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
-function openStory(chapter: StoryChapter | "workshop") {
+function openStory(chapter: StoryChapter | "workshop", legacyTower = legacyTowerEntry) {
+  storyTowerLegacy = chapter === "secrets" && legacyTower;
   originalHost?.leave();
   clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
   storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
@@ -545,7 +548,7 @@ function renderPrologue() {
 function renderStory() {
   if (storyFrame?.isConnected) return;
   view.replaceChildren();
-  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? "Winterfell Secrets" : "Combat visual workshop";
+  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerLegacy ? " · legacy climb" : ""}` : "Combat visual workshop";
   const panel = card(view, title); panel.classList.add("pov-prologue-card");
   paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
   const navigation = document.createElement("nav"); navigation.className = "pov-story-toolbar"; panel.append(navigation);
@@ -554,7 +557,8 @@ function renderStory() {
   storyFrame = document.createElement("iframe"); storyFrame.id = "pov-story-frame";
   storyFrame.title = title;
   const page = storyChapter === "wolves" ? "wolves-of-winterfell.html" : storyChapter === "secrets" ? "winterfell-secrets.html" : "got-visual.html";
-  storyFrame.src = `./${page}?integrated=1`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
+  if (storyTowerLegacy) paragraph(panel, "Legacy physics prototype. This separate edition keeps its original climb and saves; it does not use the restored tactical movement rules.", "pov-muted");
+  storyFrame.src = `./${page}?integrated=1${storyTowerLegacy ? "&tower=legacy" : ""}`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
 }
 
 function renderBattle() {
@@ -695,6 +699,7 @@ function renderHome() {
   button(chapters, "The Others Return · tutorial", () => { leaveStory(); home = false; opening = true; prologueFrame = undefined; });
   button(chapters, "Wolves of Winterfell", () => openStory("wolves"));
   button(chapters, "Winterfell Secrets", () => openStory("secrets"));
+  button(chapters, "Winterfell Secrets · legacy climb", () => openStory("secrets", true));
   button(chapters, "Combat visual workshop", () => openStory("workshop"));
   paragraph(chapters, "Each story chapter resumes its own saved passage. New game resets only the tactical campaign and tutorial; chapter replay/reset controls are inside each chapter. Saves stay in this browser and address.", "pov-muted");
 }

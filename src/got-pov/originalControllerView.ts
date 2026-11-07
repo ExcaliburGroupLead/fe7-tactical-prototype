@@ -20,6 +20,14 @@ export interface OriginalBattleViewOptions {
   presentAction?(before: GameState, after: GameState, results: readonly ActionResult[], done: () => void): boolean;
   cancelPresentation?(): void;
   onPresentationComplete?(): void;
+  /** Scenario presentation only; legality and invocation remain canonical. */
+  hideUnavailableCommands?: boolean;
+  commandLabels?: Readonly<Record<string, string>>;
+  objectiveLabel?: string;
+  profileNote?: string;
+  showJournal?(): void;
+  handleEscape?: boolean;
+  onActionRecorded?(entry: string): void;
 }
 export interface OriginalBattleView {
   destroy(): void;
@@ -79,11 +87,13 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       const row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
       dt.textContent = label; dd.textContent = value; row.append(dt, dd); stats.append(row);
     }
-    details.append(stats); parent.append(details);
+    details.append(stats); if (options.profileNote) text(details, options.profileNote); parent.append(details);
   }
   function openJournal() {
     if (destroyed) return;
-    stopTimer(); journal.replaceChildren();
+    stopTimer();
+    if (options.showJournal) { options.showJournal(); return; }
+    journal.replaceChildren();
     const header = document.createElement("header"); header.className = "original-dialog-heading";
     const title = document.createElement("h2"); title.textContent = "Journal"; header.append(title);
     button(header, "Close journal", () => journal.close(), "original-journal-close"); journal.append(header);
@@ -123,7 +133,8 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       if (changed) {
         pendingWalk = originalMovementAnimation(before, control.state, walk);
         if (pendingWalk) lastWalk = pendingWalk;
-        sessionHistory.push(`${actor ? `${actor}: ` : ""}${label}`);
+        const recorded = `${actor ? `${actor}: ` : ""}${label}`;
+        sessionHistory.push(recorded); options.onActionRecorded?.(recorded);
         if (sessionHistory.length > 100) sessionHistory.shift();
         const hasCombat = results.some(result => result.kind === "combat" && result.rounds.length > 0);
         // State is committed before animation; callbacks never replay it.
@@ -199,7 +210,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     // Original geometric placeholder, never a named GoT cast assignment.
     const weapon = getEquippedWeapon(control.state, unit.id);
     const hasStaff = unit.inventory.some(id => getItemDefinition(control.state, id).itemType === "staff");
-    const equipment = weapon?.weaponType === "bow" ? '<path d="M30 13 Q43 26 30 42 M30 13 V42" fill="none" stroke="#e7cb8c" stroke-width="2"/>' : hasStaff && !weapon ? '<path d="M33 16 V45" stroke="#dcc59d" stroke-width="3"/><circle cx="33" cy="13" r="4" fill="#d8dfc1"/>' : '<path d="M29 25 L35 8 L38 9 L32 28 Z" fill="#e1e4d3"/>';
+    const equipment = weapon?.weaponType === "bow" ? '<path d="M30 13 Q43 26 30 42 M30 13 V42" fill="none" stroke="#e7cb8c" stroke-width="2"/>' : hasStaff && !weapon ? '<path d="M33 16 V45" stroke="#dcc59d" stroke-width="3"/><circle cx="33" cy="13" r="4" fill="#d8dfc1"/>' : weapon ? '<path d="M29 25 L35 8 L38 9 L32 28 Z" fill="#e1e4d3"/>' : "";
     token.innerHTML = '<svg viewBox="0 0 40 52" focusable="false"><ellipse cx="20" cy="48" rx="15" ry="3" fill="#07172280"/><path class="original-cloth" d="M12 20 L7 41 H33 L28 20 Z"/><path d="M13 37 H19 V48 H10 V44 H13 Z M22 37 H28 V44 H32 V48 H22 Z" fill="#263540"/><path d="M13 7 H27 V22 H13 Z" fill="#c3ac8b"/><path d="M11 7 H29 V13 H11 Z M14 3 H26 V8 H14 Z" fill="#a7bbc7"/><path d="M9 23 L16 21 L18 35 L11 41 L6 34 Z" fill="#d0dce0"/>' + equipment + '</svg>';
     const mark = document.createElement("small"); mark.className = "original-token-mark";
     mark.textContent = unit.rescuedUnitId ? "R" : unit.id === control.state.seizeUnitId ? "L" : control.state.objective.type === "defeat-boss" && unit.id === control.state.objective.bossId ? "B" : control.state.classes[unit.classId].name.slice(0, 1);
@@ -247,7 +258,8 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     field.append(board); playWalk(board);
   }
   function paintCommand(parent: HTMLElement, command: OriginalViewCommand) {
-    const b = button(parent, command.label, () => command.id === "back" ? back() : dispatch(command.invoke, command.label), command.id === "back" ? "pov-back" : `original-${command.id}`, Boolean(command.disabled) || busy);
+    const label = options.commandLabels?.[command.id] ?? command.label;
+    const b = button(parent, label, () => command.id === "back" ? back() : dispatch(command.invoke, label), command.id === "back" ? "pov-back" : `original-${command.id}`, Boolean(command.disabled) || busy);
     b.dataset.command = command.id;
     if (command.itemId) b.dataset.itemId = command.itemId;
     if (command.unitId) b.dataset.unitId = command.unitId;
@@ -266,7 +278,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       if (unit) unitSummary(panel, unit);
       const note = originalCommandNote(control); if (note) text(panel, note, "original-command-note");
       const list = document.createElement("div"); list.className = "original-command-list";
-      for (const command of originalCommands(control)) paintCommand(list, command);
+      for (const command of originalCommands(control)) if (!options.hideUnavailableCommands || !command.disabled) paintCommand(list, command);
       panel.append(list);
       if (["target", "staff"].includes(control.mode) && !control.targets().length) text(panel, "No eligible targets in range.");
     }
@@ -279,7 +291,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     document.body.dataset.povMode = control.mode;
     document.body.dataset.povPlayback = busy ? "playing" : "idle";
     phase.textContent = `${phaseName(control.state.phase)} Phase · Turn ${control.state.turn}`;
-    objective.textContent = originalObjectiveText(control.state);
+    objective.textContent = options.objectiveLabel ?? originalObjectiveText(control.state);
     field.replaceChildren(); renderBoard(); renderPanel();
     const footer = document.createElement("footer"); footer.className = "original-field-controls";
     const terrain = text(footer, `${originalReadyCount(control.state)} ready · Blue: move · Red: attack`); terrain.id = "original-terrain";
@@ -304,7 +316,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   }
   document.addEventListener("keydown", event => {
     keyboard = true;
-    if (event.defaultPrevented || event.key !== "Escape" || destroyed || journal.open || confirmDialog.open || busy) return;
+    if (options.handleEscape === false || event.defaultPrevented || event.key !== "Escape" || destroyed || journal.open || confirmDialog.open || busy) return;
     if (control.state.phase === "player") { event.preventDefault(); back(); }
   }, { signal: listeners.signal });
   document.addEventListener("pointerdown", () => { keyboard = false; }, { signal: listeners.signal });

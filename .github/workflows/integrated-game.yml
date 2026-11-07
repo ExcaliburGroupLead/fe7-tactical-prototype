@@ -135,3 +135,46 @@ jobs:
           path: test-results/**/*.png
           retention-days: 3
           if-no-files-found: ignore
+  packaged-browser:
+    name: Immutable package browser acceptance (${{ matrix.suite }})
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [story, tactics]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:release
+      - name: Build immutable runtime-only verification package
+        run: node scripts/package-got-release.mjs --out "$RUNNER_TEMP/got-package"
+      - name: Verify exact HTTP bytes and browser flows
+        env:
+          ACCEPTANCE_SUITE: ${{ matrix.suite }}
+        run: node scripts/verify-got-package.mjs "$RUNNER_TEMP/got-package" "$ACCEPTANCE_SUITE"
+      - name: Preserve package browser evidence and hashes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-packaged-${{ matrix.suite }}-evidence
+          path: |
+            test-results/
+            ${{ runner.temp }}/got-package/verification/*.json
+          retention-days: 3
+      - name: Preserve small package visual review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-packaged-${{ matrix.suite }}-screenshots
+          path: test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore

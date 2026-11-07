@@ -103,3 +103,15 @@ layout are present. This is limited screenshot review of the old tutorial, not
 canonical tutorial acceptance, complete mobile usability or physical-device QA.
 The separate small screenshot artifact is usable; no raw reference material is
 included. New strict snapshot-controller packaging allowance passed13 tests.
+
+## Immutable artifact acceptance gate
+
+The integrated workflow now has independent story/tactics package jobs after
+units/types/build. Each builds and freezes its own allowlisted production output,
+serves it with the shipped loopback-only launcher, checks every served file's
+HTTP SHA-256 and refuses private/source/ROM/master paths, then runs the actual
+input desktop/touch cases against that origin instead of Vite. Browser completion
+rechecks file hashes and the immutable archive. Only evidence/hash reports are
+retained; this is internal verification, not a user ZIP delivery or deployment.
+The runner's argument regression and Node syntax checks pass. Actual package
+browser execution remains pending CI; source passes do not substitute for it.

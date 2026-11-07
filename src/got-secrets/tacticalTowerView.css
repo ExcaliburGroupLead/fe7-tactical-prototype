@@ -1,0 +1,24 @@
+#canonical-tower { position:absolute; inset:70px 8px 8px; z-index:6; min-height:0; overflow:hidden; background:#142a30; border:1px solid #93aaa2; }
+#canonical-tower[hidden] { display:none; }
+.tactical-tower { height:100%; display:flex; flex-direction:column; min-height:0; color:#edf0e8; font:14px/1.45 system-ui,sans-serif; }
+.tactical-tower * { box-sizing:border-box; }
+.tactical-tower-content { flex:1 1 0; min-height:0; position:relative; overflow:hidden; }
+.tactical-tower button { min-height:44px; border:1px solid #9ab5ae; border-radius:5px; padding:8px 12px; font:inherit; color:#172824; background:#c6d8ca; cursor:pointer; }
+.tactical-tower button:focus-visible { outline:3px solid #f5cc74; outline-offset:2px; }
+.tactical-tower .pov-tile { display:grid; place-items:center; color:#f1f7e5; min-height:0; padding:0; border-radius:0; }
+.tactical-tower .pov-tile-hp { position:absolute; right:2px; bottom:1px; padding:0 2px; color:white; background:#152a28c9; font-size:9px; }
+.tactical-tower .pov-coordinate { position:absolute; top:1px; left:2px; }
+#canonical-tower-save { flex:0 0 auto; max-height:60px; overflow:auto; margin:0; padding:5px 8px; font-size:10px; background:#0d1d23; border-top:1px solid #8b9c91; }
+#canonical-tower-save[data-failed=true] { color:#ffd3b2; background:#4b2631; }
+#canonical-tower-dialogue { position:absolute; inset:12px; width:min(640px,calc(100% - 24px)); height:fit-content; max-height:calc(100% - 24px); overflow:auto; margin:auto; padding:20px; border:2px solid #d5c69d; border-radius:8px; color:#172b37; background:#eee7d5; box-shadow:0 8px 25px #0008; }
+#canonical-tower-dialogue h2 { margin:0 0 6px; color:#273b4c; font:700 24px/1.2 Georgia,serif; }
+#canonical-tower-dialogue p { margin:8px 0; color:inherit; }
+#canonical-tower-speech { font:20px/1.5 Georgia,serif; }
+.canonical-tower-portrait { float:left; width:88px; height:110px; margin:0 15px 8px 0; object-fit:contain; image-rendering:pixelated; background:#253747; border:1px solid #9a8a69; }
+#canonical-tower-dialogue button { min-width:100px; margin:10px 10px 0 0; }
+#canonical-tower-journal { width:min(680px,calc(100% - 24px)); max-height:calc(100dvh - 90px); overflow:auto; padding:18px; background:#142932; color:#e6eee5; border:1px solid #b4c2b0; }
+#canonical-tower-journal h2 { color:inherit; margin:0; }
+#canonical-tower-journal li { margin:8px 0; font-size:13px; }
+body[data-canonical-tower-active=true] .scene-heading, body[data-canonical-tower-active=true] .story-checkpoint { display:none; }
+@media(max-width:760px) { #canonical-tower { inset:66px 4px 4px; } #canonical-tower-dialogue { padding:14px; } #canonical-tower-speech { font-size:17px; } .canonical-tower-portrait { width:68px; height:88px; margin-right:10px; } }
+@media(max-height:570px) { #canonical-tower { top:52px; } #canonical-tower-save { max-height:38px; } }

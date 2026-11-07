@@ -1,0 +1,377 @@
+# Shared progression contract and evidence inventory
+
+Status: **design proposal and source inventory, not an implemented or approved
+numeric progression ruleset**. Prepared November 7, 2026 against integration
+checkpoint `526960f`. Scope is reusable EXP, weapon EXP/ranks, level growth,
+stat caps and promotion through the original shared engine. This document alone
+does not authorize editing central rules, changing an existing save or assigning
+classes/growths to named story characters.
+
+The owner requires GoT to be presentation/content over shared mechanics and asks
+for unfinished reusable mechanics to be completed. The older choice of fixed
+classes with defined promotion paths remains useful direction. It does not
+approve the lab's numbers, career-level policy, character bindings or random
+stream. See `MEMORY.md:76–81`, `docs/got-classes-and-advancement.md` and Package C
+in `docs/shared-mechanics-packages.md`.
+
+## 1. Findings that determine the implementation
+
+1. The original engine has **no progression state or resolver**. `Unit` has no
+   level, EXP, WEXP, growth profile or promotion history. `ClassDefinition` has
+   static weapon letter ranks, and `canUseItem` compares those letters. This is
+   functional item eligibility, not earned weapon ranks.
+2. The checked-in FE7 observation manifests contain **no progression assertions**.
+   The original report explicitly lists EXP, WEXP, growth, promotion and caps as
+   remaining questions. Controlled weapon-rank setup for a Brave test is not a
+   weapon-experience observation.
+3. The separate lab is useful tested engineering precedent, not FE7 authority.
+   Reusing its provisional career EXP/no-reset promotion or independent per-stat
+   RNG as the new shared default would silently introduce another mechanic.
+4. Shared combat results alone are insufficient reward input. They omit weapon
+   identity and pre-hit HP; staff returns `kind: "none"`. Committed event facts,
+   level/eligibility snapshots and atomic application must be designed first.
+5. Strict current canonical saves fix base stats/classes. Dynamic progression
+   needs a new opt-in schema/content profile. Do not relax the existing fixed
+   snapshot validator or silently start advancing old saves.
+
+No numeric FE7 EXP formula, WEXP threshold, growth guarantee, promotion reset or
+cap is asserted here without evidence. Those are an executable specification
+backlog, not reasons to defer the reusable feature indefinitely.
+
+## 2. Evidence and reusable-code inventory
+
+| Area | Existing source and exact role | What is established | What is not established |
+| --- | --- | --- | --- |
+| Original state | `src/rules/types.ts`: `Stats`, `ClassDefinition`, `Unit`, `GameState` | Current canonical data contracts, including separate `str` and `mag`, `rngState`, inventory and carrying | Level, EXP, WEXP, growth/caps/promotion state do not exist |
+| Weapon eligibility | `src/rules/stats.ts`: `canUseItem`, `normalizeEquipment`; `src/content/referenceScenario.ts`: class definitions/rank fixtures | Static class rank lookup and weapon/staff eligibility | Numeric thresholds, personal progress, rank gains, class ceilings or S-rank exclusivity |
+| Combat application | `src/rules/combat.ts`: `CombatStrike`, `applyStrike`, `resolveCombat`; `src/rules/actions.ts`: `attack` | Ordered actual hit/crit/damage and HP-after, durable resolved combat, counter/follow-up/Brave behavior | EXP/WEXP timing, level/rank changes during an exchange, weapon-use reward identity |
+| Staff/items | `src/rules/actions.ts`: `staff`, `useItem`, `spendItemUse` | Actual healing, finite uses, inventory/equipment changes and action completion | Staff EXP/WEXP; full-HP, failure and non-healing staff reward rules |
+| RNG | `src/rules/random.ts`; evidence ledger `exact-rng-sequence` | Persisted deterministic prototype battle generator; 2RN combat checks | Exact FE7 stream, level-up roll order/consumption, blank-level retries or other special growth handling |
+| Fixed-class lab | `src/gameplay-lab/progression.ts`: `validateClassCatalog`, `grantExperience`, `availableAdvancements`, `advanceClass` | Pure cloned transitions, strict safe-integer validation, acyclic configured paths, threshold events, rejected illegal paths | FE7 formulas, promotion items, level reset, stat gains, WEXP or integration with original `GameState` |
+| Growth lab | `src/gameplay-lab/growth.ts`: `simulateGrowth`, `statStream` | Cumulative fixed-floor experiment; independent keyed per-stat streams; caps; 0–100 integer rates; replay from origin | FE7 RNG or growth order, above-100 rates, changing profiles, real mid-battle growth or HP treatment |
+| Authored lab content | `src/gameplay-lab/example.ts`, `roster.ts`; `docs/got-classes-and-advancement.md` | Six neutral draft paths and test data | Approved named cast, final balance or FE7 class tables |
+| Legacy mission rewards | `src/got-pov/rewards.ts`: `accrueRewards`, `applyMissionRewards`; `catalog.ts`: `rewardPolicy` | Idempotent event IDs, validated pending rewards, capped useful care, once-only victory application, retry protection | Shared or FE7 reward schedule. Attack 10/kill 20/heal 15/objective 25/victory 100, mission caps and victory-only application are legacy prototype policy |
+| Persistence | `src/rules/battleSnapshot.ts`: `validateBattleSnapshot`, `committedBattleSnapshot`; `src/got-pov/originalCampaign.ts` | Trusted fixed-content snapshots, inventory/carry/RNG validation, uncommitted movement normalization | Dynamic stats/classes, WEXP, recruitment or persistent cross-chapter progression |
+| Existing tests | `tests/gameplay-lab/{progression,growth,roster}.test.ts`, `tests/got-pov/{rewards,persistence,campaign,sequence}.test.ts` | Useful boundary/atomicity/replay patterns in their own models | New shared progression acceptance or reference equivalence |
+
+The lab's level thresholds `[0, 100, ..., 900]`, level-5 promotions, level-10 cap,
+fixed career XP after promotion and replacement class modifiers are explicit test
+choices. Its axes are vitality/power/precision/agility/guard/care, not the original
+Stats. Keep existing lab and legacy saves unchanged; reuse patterns and test
+ideas, not these numbers or a second progression reducer in the GoT host.
+
+### FE7 reference provenance and acquisition status
+
+Available locally now (the earlier support inventory's missing-harness statement
+is historical):
+
+- `docs/reference/fe7-us-observations.json`, 23 named prior checks;
+  `fe7-us-extended-observations.json`, 30 named prior checks. Neither contains
+  progression expected/observed records.
+- `docs/reference/fe7-runtime-observations-2026-10-31.md`, Remaining Questions;
+  `fe7-runtime-observations-2026-11-01.md`, Next Work;
+  `next-pass-plan-2026-11-01.md`. These explicitly retain progression as unfinished.
+- `tools/reference/{README.md,build.mjs,mgba-driver.c,session.mjs,observe-fe7.mjs,observe-fe7-extended.mjs}`
+  have been recovered. The session supports normal input, RAM reads/controlled
+  setup, save/load, screenshots and isolated ROM function calls. The observer's
+  `unit` reader currently extracts `pow`, stats, items, flags and rescue links,
+  but not a complete level/EXP/WEXP/progression record.
+- Pinned source locator:
+  [StanHash FE7 US at 5c8b3c5](https://github.com/StanHash/fe7_us/tree/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b).
+  Known cited files are `include/unit.h`, `include/bm.h`, `asm/code.s`. Their
+  relevant progression definitions/routines/tables have **not** been recovered
+  or inspected in this pass. Retrieve this exact tree to locate actual paths and
+  symbols; do not invent routine addresses or substitute FE8 rules.
+- FE7 US ROM identity is SHA-1 `c735fdbb9e8abe19e0c6a44708df19acc962e204`,
+  Eliwood Normal. mGBA 0.10.5 source is pinned to
+  `26b7884bc25a5933960f3cdcd98bac1ae14d42e2`.
+
+At this read-only inventory, neither `.local-reference/` nor `reference-roms/`
+is present in this workspace. Node, `cc` and Git are on PATH; `cmake` is not.
+This does not establish whether an authorized reference runner elsewhere has
+those inputs or a built driver. No emulator/build command or ROM acquisition was
+attempted. The recovered README defaults to `.local-reference/fe7-us/reference.gba`
+and accepts an explicit authorized ROM path. It requires the first observer's
+baseline before the extended observer; do not assume recorded hashes mean the
+baseline bytes are available.
+
+**Minimal recovery/request:** materialize the pinned reference definitions and
+relevant table/routine locations; use the existing authorized ROM and built
+runner, or follow the recovered build guide on an approved environment. Add a
+separate `observe-fe7-progression.mjs` and separate result manifest after its
+scope is approved. Preserve both old manifests. Raw ROM/code/assets/save states
+stay out of browser output and publication. Extract factual tables with provenance
+and licenses reviewed; do not copy original routines into our runtime.
+
+## 3. Specification matrix: what must be settled
+
+| Mechanism | Missing reference/specification | Minimal acceptance families |
+| --- | --- | --- |
+| Combat EXP | Participant eligibility; initiator/counter; miss versus connected zero damage; nonlethal versus lethal; effective-level/class/route modifiers; special enemy/boss bonus; rounding/clamps; dead actor; reward timing | Same pair with miss, zero damage, positive damage, lethal first strike, lethal counter, follow-up and Brave; equal/lower/higher levels; promoted/unpromoted pairs; boss/nonboss; capped level; action crossing victory/defeat |
+| Staff and other EXP | Per-staff award versus useful healing; misses/failure; promoted/class modifiers; full-HP invalid attempt; Dance/Play/Steal/other future action kinds | Heal at 1 and large missing HP; invalid full-HP/no-use attempt; finite staff exhaustion; later supported status/utility staff. Unsupported action kinds must be explicit, not silently mapped to attack XP |
+| Numeric WEXP | Per-weapon/staff values; per action/strike/hit; miss/zero damage; lethal multiplier if any; critical/Brave effects; last-use break; threshold/cap restrictions; who receives | Same weapon across miss/zero/nonlethal/lethal/counter/follow-up/Brave; different weapon values; staff; one use; exact threshold ±1; multiple rank crossings; unpromoted/promoted ceilings; potential S exclusivity |
+| Level growth | EXP-to-level conversion and overflow; maximum-level EXP representation; stat order; each draw condition; zero/100/above100 rates; blank-level behavior; boosts/special flags; current-HP change | Threshold −1/exact/+1; multiple gains if legal; 0/100/mixed rates; no-gain roll; one/all stats capped; next combat after level-up; wound before HP growth; every relevant class/profile |
+| Caps | Class/unit stat caps; HP/luck exceptions; growth versus promotion ordering; cap reached/exceeded before promotion; applicable modifiers | Cap −1/exact; attempted multiple-point gain; already-above-cap input; new class with different cap; HP/current HP bounds; reject unknown fields |
+| Promotion | Fixed path; minimum level; eligible items/events; inventory consumption; class/level/EXP reset; stat/HP/CON/MOV bonuses; WEXP bases/additions/preservation; action cost/Canto; availability while carrying or disabled | Wrong class/item/level; legal item and event route; cancel; item last use; injured/near cap; retained ranks/new weapon type; duplicate confirmation; promoted unit; carrying/active command; exact save/reload |
+
+Do not fill this table with familiar numbers from memory. A source-derived
+candidate formula plus fixtures must identify integer division/truncation order,
+reference region/mode and exceptions. Controlled function probes establish a
+calculation, not menu eligibility or full action timing; pair them with normal
+input whenever the acceptance is about action behavior.
+
+### Stat-axis constraint
+
+Original `Stats` has both `str` and `mag`; the recovered FE7 observer's unit
+record exposes one `pow` (`observe-fe7.mjs`, `unit` helper). The FE7 profile must
+explicitly specify the primary offensive axis and its growth/promotion mapping.
+Never give a FE7 profile independent STR and MAG growth rolls simply because the
+prototype has both fields. Neutral authored profiles may deliberately support
+both, but that is content/ruleset configuration, not proof of FE7 parity.
+CON and MOV must not accidentally join ordinary growth. Any promotion or item
+change to them needs explicit profile data and capacity/movement validation.
+
+## 4. Proposed modular architecture
+
+This is a proposed API boundary, not code to enable immediately. One designated
+core integrator owns `types.ts`, `actions.ts`, `combat.ts`, `stats.ts`, phase and
+controller hooks. Other packages can implement pure modules/tests independently.
+
+### Shared modules
+
+- `src/rules/progression/types.ts`: typed facts, versioned profile references,
+  unit progress, progression events and prepared transitions.
+- `src/rules/progression/profile.ts`: strict profile/catalog validation and
+  registered policy selection. Configuration is data and recognized policy IDs,
+  not executable code loaded from a save.
+- `src/rules/progression/experience.ts`: pure award calculations from committed
+  action facts and pre-action level/class metadata.
+- `src/rules/progression/weaponExperience.ts`: numeric thresholds, gains and
+  `getWeaponRank` projection. `canUseItem` consumes this one shared projection.
+- `src/rules/progression/growth.ts`: capped stat changes from explicit random
+  source and declared roll policy; no DOM, global RNG or hidden reseeding.
+- `src/rules/progression/promotion.ts`: eligibility preview and atomic legal
+  promotion plan, including item/cost/rank/stat effects.
+- `src/rules/progression/index.ts`: orchestration of the above **inside the shared
+  action transaction**, not a second host reducer or asynchronous reward consumer.
+- `src/content/progression/`: separate observed reference profile and explicitly
+  authored neutral test catalog. Version profile data and source evidence. Do not
+  infer named cast classes/growths from sprites, dialogue or the old lab roster.
+
+### Public/internal API proposal
+
+- `validateProgressionProfile(profile)` rejects missing, contradictory or
+  unsupported policy inputs. Exact FE7 profile activation requires its filled
+  evidence manifest; synthetic test profiles are labeled as such.
+- `getWeaponRank(state, unitId, category)` and
+  `promotionOptions(state, unitId, context)` are pure, detached queries. Original
+  fixed-state mode continues using its current static ranks. A progression-enabled
+  state with missing personal data fails validation rather than falling back.
+- `calculateExperience(facts, profile)` and
+  `calculateWeaponExperience(facts, profile)` return reasoned award records,
+  including zero awards, without mutation or RNG.
+- `resolveProgression(draft, committedActionFacts, profile, random)` is internal
+  to the shared transaction. It mutates only the transaction draft and emits
+  actual EXP/WEXP/rank/level events. It is not callable from animation completion.
+- `previewPromotion(state, unitId, optionId)` returns legal requirements and
+  deterministic effect preview without consuming an item/RNG. New original
+  `GameAction` promotion intent invokes the same validator then commits once.
+- `validateProgressionSnapshot(value, trustedCatalog)` validates a new dynamic
+  profile. Old `validateBattleSnapshot` fixed-content behavior remains intact.
+
+Do not expose a UI `grantXp(amount)` mutation. Test helpers can exercise pure
+award functions; gameplay eligibility must derive from canonical action facts.
+Story events can grant an explicitly configured award only through the shared
+event/action contract with authorized scenario data.
+
+## 5. Proposed state and serialization contract
+
+Introduce an explicit new outer save/schema/content ID for progression-enabled
+campaigns. Keep current `got-original:save:v1`, the canonical tutorial versions
+and all legacy GoT bytes unchanged. Starting the new mode requires newly authored
+profile data; loading a v1 fixed roster must not silently create level 1/0 EXP.
+Any future conversion needs a separate named, validated migration and user-visible
+edition choice, not permissive validation.
+
+Proposed optional shared `GameState.progression` (absent preserves fixed mode):
+
+- `schemaVersion`, `profileId`, `profileVersion`, `contentId`, `contentVersion`.
+- `units: Record<UnitId, UnitProgress>` for exactly the configured eligible units,
+  with explicit treatment of enemies/NPCs rather than accidental missing data.
+- Each `UnitProgress`: current level, residual EXP under the chosen policy,
+  numeric WEXP by the known weapon categories including staff, stable growth
+  profile reference and promotion records with from/to class and operation ID.
+  If the chosen policy needs lifetime levels or fixed-growth accumulators, make
+  those explicit versioned fields; do not invent them for the FE7 profile.
+- The shared action/event package owns a persisted encounter identity and monotonic
+  commit sequence. Progression commits in that same operation; a last-applied
+  sequence is useful only if the protocol validates missing/duplicate/out-of-order
+  operations. Do not add an unbounded second reward ledger by default.
+- RNG algorithm/version and stream ownership belong to the new ruleset contract.
+  Prefer one saved gameplay stream unless the accepted profile explicitly calls
+  for another. Do not silently inherit the lab's per-stat seeded streams.
+
+`Unit.classId` and `Unit.stats` remain the authoritative current battle class and
+stats; progression metadata must not hold a competing mutable copy. Rank letters
+are derived from numeric WEXP and class/profile permission rules, not saved twice.
+A trusted content registry supplies class definitions, growth tables, starting
+records, item WEXP and promotion definitions. Save JSON cannot supply a new
+reward formula, class graph or random policy.
+
+Dynamic validation must check known identities/paths, bounded safe integers,
+rank/category limits, legal class transitions, stat/HP caps, inventory ownership,
+item cost consumption and consistent operation/profile versions. It checks legal
+shape/content, not cryptographic proof that the user earned a local save. Changes
+from promotion must also preserve valid carrying, terrain occupancy and movement
+anchors; do not let a changed MOV renew movement or a changed Aid corrupt links.
+
+Checkpoint/retry restores the whole canonical battle, progression and RNG to the
+chosen chapter checkpoint. Whether casualties/rewards survive chapters is campaign
+content policy, not a universal victory-only XP rule. At first ship two neutral
+campaign fixtures with the same progression implementation and different content
+profiles to prove reuse.
+
+## 6. Committed action/event and RNG contract
+
+The action/event package must supply facts from the successful resolver, not
+presentation text. Required facts include:
+
+- Stable operation/encounter identity, action sequence, phase, actor/target IDs,
+  their pre-action class/level/faction/eligibility and post-action survival.
+- Per actual strike: weapon instance and definition/category, hit/crit,
+  theoretical damage and effective HP loss, HP before/after, use before/after,
+  actor/target and strike order. A miss or last-use break still retains identity.
+- Staff/item: exact instance/definition, success/failure, effect amount and
+  target pre/post state. Full-HP rejected staff input commits nothing.
+- Objective/event context where the selected profile actually uses it. Boss
+  metadata is not inferred from the objective's current target ID alone.
+
+EXP/WEXP may be calculated from a whole exchange or its constituent facts, but
+never accidentally award once per animation frame/Brave visual. The profile must
+settle the real internal timing: rank growth or level changes must not change
+later strikes unless the reference actually applies them then. Atomic outward
+commit is compatible with a specified internal sequence; it does not justify
+inventing that sequence.
+
+Use a staged transaction: validate intent, clone canonical state, resolve action
+and collect facts, apply progression at its specified internal boundary, validate
+result, then commit the state/RNG/events together. If calculation, promotion cost
+or validation fails, commit no combat, EXP, items or RNG. Preserve compatibility
+for existing `ActionResult.rounds`; add events rather than rerunning combat.
+
+Growth must use an injected counted random source with an explicit ordered stat
+list. Observe whether 0%, 100%, capped stats and failed/blank level attempts consume
+draws. `rollPercent` currently skips draws at 0/100; reusing it without this decision
+would silently determine later combat outcomes. Synthetic tests should use a
+finite recorded stream that throws on exhaustion, not rely on the cycling behavior
+of `makeFixedRandom`. Deterministic replay with the prototype generator is a valid
+engineering property, but does not establish the exact ROM RNG algorithm.
+
+Forecasts, promotion options, level-up previews, cancel, help/Journal, render,
+Skip and repeated loading consume zero gameplay RNG. A level-up presentation
+shows already-committed gains. It never rerolls them. Do not display predicted
+random final stats as a guaranteed promotion/level outcome.
+
+## 7. Acceptance fixture plan
+
+### New source/reference tests
+
+Add separate `tests/rules/progression/` files matching the pure modules and
+`tests/rules/progression-reference.test.ts` only after recorded reference outputs
+exist. Every reference fixture includes before/after snapshots, input method,
+source/version, expected/observed result, level/EXP/WEXP and RNG snapshot/count
+where measurable. Each matrix row in section 3 needs at least one positive and
+boundary/rejection fixture, not just a happy-path reward.
+
+Reference observation batches, in dependency order:
+
+1. **PREF-EXP:** nonlethal/miss/zero/lethal/counter, level/class/boss modifiers and
+   exact rounding; staff at small/large effective heal; threshold and cap.
+2. **PREF-WEXP:** same action matrix with numeric rank deltas and weapon values;
+   threshold edges, restrictions, staff and breaking/Brave weapons.
+3. **PREF-GROWTH:** controlled EXP just below a level, full before/after stats and
+   RNG state, zero/full/mixed/capped/blank-growth cases, HP effects and next combat.
+4. **PREF-PROMOTE:** real eligible item/action with before/after class, level, EXP,
+   HP/stats, WEXP, inventory and action flags; rejection/cancel; event promotions
+   separately. No normal-input claim for isolated table or function probes.
+
+These are proposed IDs, not observations already made. Existing harness unit
+readers need verified field decoding first; read the pinned definitions before
+writing RAM setup. Start with smallest formula probes and pair with normal input
+rather than attempting an entire campaign to establish every boundary.
+
+### Engine/controller/persistence acceptance
+
+- Pure previews and invalid actions preserve byte-equivalent canonical state and
+  RNG. Original fixed profiles still pass all existing tests with no new fields.
+- Zero EXP, threshold −1/exact/+1, legal multiple threshold crossings and level
+  cap/overflow; nonfinite/fractional/negative/unknown profile values reject.
+- All growth boundary cases and exact recorded draw count/order. Capped stats
+  obey the specified RNG behavior. HP gain changes current HP exactly as specified.
+- Two units of the same class can have different WEXP. Rank crossing changes
+  future `canUseItem` and forecast through the shared helper; unsupported S bonuses
+  are not quietly implied by a letter. Existing no-rank behavior stays compatible.
+- Promotion has one atomic effect: item removed/decremented once, class/stat/rank
+  state updated once, equipped item normalized, correct action/Canto result.
+  Wrong path/item/level, stale preview, duplicate confirmation and missing costs
+  reject without partial changes. Near caps and carrying/movement anchors tested.
+- Actual action versus controller sequence agrees for both player and enemy-phase
+  participation. Last-enemy victory and required-unit defeat do not bypass or
+  duplicate progression; precedence must be specified, then tested.
+- Save/load immediately after earned EXP, level-up, rank-up and promotion; reload
+  during their presentation; skip/reduced motion/home/return. Final state and next
+  combat RNG equal an uninterrupted run. Retry restores the intended checkpoint.
+- Two unrelated neutral scenario/catalog fixtures use the same modules, with
+  distinct starting classes/items/progression data. No named GoT class assignment
+  is required to accept the reusable mechanism.
+- Reject wrong schema/profile/content version, impossible rank/class/path, illegal
+  stats/caps, duplicate items/events or stale operation sequence. Never delete or
+  rewrite the original invalid/older raw save on failed load.
+- Actual-input desktop/touch checks consume committed facts; production allowlist
+  excludes ROMs, raw reference sources/captures and synthetic test controls.
+
+## 8. Implementation packages, ownership and effort
+
+**P0, evidence/profile contract:** recover pinned progression tables/layouts and
+run the four minimal observation batches. Produce a versioned profile and explicit
+unresolved matrix. Estimate 1–2 focused engineering days after a working runner
+and required state/input are available, with low confidence: finding exceptional
+rank/growth/promotion behavior can expand the work. Input recovery is a dependency,
+not an ETA promise or an authorization to download a new ROM.
+
+**P1, transaction/types/profile skeleton:** new pure modules, synthetic profiles,
+strict validators and deterministic tests; no live default behavior. Coordinate
+Package B event facts and new-save namespace before central edits. Approximately
+4–8 engineering hours after the contracts are agreed. This can proceed in parallel
+with observations, but must not call synthetic values FE7-verified.
+
+**P2, EXP/WEXP/growth:** implement evidenced policies and fixtures, then one core
+integration boundary including rank-aware item eligibility. Approximately 8–16
+engineering hours after profile/evidence and event API are ready.
+
+**P3, promotion and persistence:** atomic item/class/stat/WEXP transitions, dynamic
+snapshot profile, explicit campaign checkpoint carry and two-fixture reuse.
+Approximately 8–16 engineering hours after the promotion policy is settled.
+
+**P4, presentation and acceptance:** thin progression/promotion view consuming
+committed events, source/controller parity, malformed saves and browser interruption
+cases. Approximately 4–8 engineering hours, plus external CI/device scheduling.
+These overlapping rough effort ranges are not a deadline; re-estimate from the
+first observation batch. Completing the shared layer includes P0–P4, not merely
+adding profile interfaces while leaving every intended behavior disabled.
+
+Next decisions for the coordinator: approve the module/schema boundary, assign
+reference observation ownership, reserve the shared event/core integration owner,
+and choose whether a provisional neutral profile should be playable before the
+FE7 numeric profile is evidenced. The latter must be explicitly labeled and must
+not replace old canonical saves or be presented as restored FE7 progression.
+
+## 9. Actual validation for this document
+
+Read-only inventory of the cited sources, recovered observer tools and current
+snapshot validator; no runtime, content profile, save or harness edits. No new
+emulator/ROM/browser execution, dependency installation, push, merge or deployment.
+Fresh `vitest run tests/gameplay-lab tests/got-pov/rewards.test.ts` passes **39
+tests across four files**. Document diff and cited local source-path checks pass.
+Those isolated lab/reward tests establish only their present behavior, not
+acceptance of this proposed shared progression contract.

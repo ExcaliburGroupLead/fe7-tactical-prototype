@@ -251,3 +251,29 @@ storage. It also records the currently guarded Trade-after-Take limitation.
 The same legal sequence has passed the canonical persistence unit fixtures.
 TypeScript passes and five configured desktop/touch browser cases are discovered;
 execution/screenshots remain pending private CI. Local Chromium was not retried.
+
+### Cross-entry command parity gate
+
+`tests/got-pov/original-entry-parity.test.ts` drives the actual GoT command-binding
+module beside an independent original `BattleController` across all three legal
+trial plans. It compares full state, mode, targeting, movement costs/reachable
+squares, staff/combat return values, precombat values and every AI step, including
+RNG continuity across scenes. More than 150 input checkpoints separately compare
+saved preview normalization against the original Cancel action, not the helper
+under test. UI inspection is repeatedly checked for state/RNG mutation.
+
+The parity gate passes. Fresh working-tree aggregate validation passes 672 tests
+across 61 files and TypeScript; concurrent authored scene work may add further
+checks. This verifies controller bindings, not browser rendering or ROM execution.
+Actual-input source/package CI and the unfinished shared-engine inventory remain
+separate gates. The progression writer is preparing the evidence/profile/event
+contract next; no legacy level-five or career-XP rules have been adopted.
+
+### Explicit tower edition routing
+
+The integrated shell forwards `?tower=legacy` only to Secrets and exposes a
+separate “Winterfell Secrets · legacy climb” menu choice. Its frame and caption
+label the preserved physics prototype and separate saves. The ordinary Secrets
+route remains the canonical tower integration target. This is a routing seam,
+not completed tower acceptance. TypeScript and diff checks pass; tower runtime
+and actual-input coverage are owned by the separate scene integration package.
