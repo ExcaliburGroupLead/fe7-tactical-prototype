@@ -17,6 +17,7 @@ body[data-pov-release="true"] .original-battle #pov-board {
 .original-battle .terrain-wall, .original-battle .terrain-wall:disabled { background: repeating-linear-gradient(0deg,#67706c 0 9px,#a4afa0 9px 10px); }
 .original-battle .pov-tile.reachable, .original-battle .pov-tile.reachable:hover { background: #2869ae; box-shadow: inset 0 0 0 1px #9ccafa; }
 .original-battle .pov-tile.attack-area, .original-battle .pov-tile.attack-area:hover { background: #a84240; box-shadow: inset 0 0 0 1px #f0ad91; }
+.original-battle .pov-tile.objective { border: 2px solid #f5dc89; box-shadow: inset 0 0 0 2px #77572c; }
 .original-battle .pov-tile.targetable { outline: 3px solid #ffe4a4; outline-offset: -4px; }
 .original-battle .pov-tile.selected { outline: 3px solid #ffedb4; outline-offset: -4px; z-index: 2; }
 .original-battle .pov-tile:has([data-walking]) { z-index: 8; }

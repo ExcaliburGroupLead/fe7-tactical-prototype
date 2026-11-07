@@ -36,7 +36,7 @@ jobs:
         run: node tools/reference/observe-fe7-take.mjs reference-roms/fe7-us.gba
       - name: Validate and copy only the sanitized derived-fact report
         id: sanitize
-        if: always()
+        if: always() && hashFiles('.local-reference/fe7-us/take-observations.json') != ''
         run: node tools/reference/take-report.mjs .local-reference/fe7-us/take-observations.json reference-report/fe7-take-observations.json
       - name: Preserve only sanitized observations, never raw emulator artifacts
         if: always() && steps.sanitize.outcome == 'success'

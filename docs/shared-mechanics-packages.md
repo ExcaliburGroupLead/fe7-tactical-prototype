@@ -277,3 +277,26 @@ label the preserved physics prototype and separate saves. The ordinary Secrets
 route remains the canonical tower integration target. This is a routing seam,
 not completed tower acceptance. TypeScript and diff checks pass; tower runtime
 and actual-input coverage are owned by the separate scene integration package.
+
+### Unavailable-save write protection
+
+The canonical host previously blocked invalid-save overwrites but not initial
+storage read failures. A backend that rejected reads while accepting writes
+could therefore overwrite unreadable prior progress. The host now enters the
+same protected recovery state for invalid and unavailable loads. Autosave remains
+blocked until a valid reload or explicit new/replace action; existing in-memory
+combat results remain untouched. Recovery copy distinguishes failed reads from
+invalid content without claiming the original bytes were inspected.
+
+Six new host lifecycle tests pass for unavailable reads with working writes,
+later read failure, failed/recovered writes, forecast Home rollback, repeated
+post-combat resume without RNG/use duplication, and explicit replacement while
+legacy bytes remain unchanged. TypeScript passes. Browser storage-failure
+acceptance still requires private CI; no local browser was started.
+
+The companion `release-save-protection.spec.ts` now exercises that recovery
+through normal trial/menu inputs while only faulting the isolated browser's
+storage read API. It checks write protection, continued session play, successful
+reload and unchanged prior bytes. TypeScript passes; five browser configurations
+discover the case. Execution remains pending CI, distinct from the six passing
+host lifecycle unit tests.

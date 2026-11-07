@@ -102,3 +102,20 @@ emulator build, ROM read, reference gameplay or CI run happened locally. The
 local absence of CMake/mGBA/ROM remains the exact execution blocker, not a
 failed reference-mechanics assertion. The coordinator owns publication and CI
 review.
+
+## First actual private CI build result
+
+Run `42426056694` at feature head `6974bfa` verified the private ROM SHA-1,
+passed all five sanitizer tests and built the pinned mGBA static library on
+Ubuntu 24.04. Driver compilation then failed in `mgba/core/directories.h`:
+`PATH_MAX` was unavailable under strict C11/glibc feature selection. This is a
+Linux driver portability failure, not evidence about Take. The baseline and
+Take observation steps never ran; the artifact step was skipped.
+
+The narrow repair defines `_POSIX_C_SOURCE=200809L` for Linux driver compilation
+only. A Linux C11 compiler regression checks the required path-limit declaration;
+all six local Node tests pass and the build script passes syntax checking.
+The sanitizer now skips cleanly when an earlier stage produced no report, while
+still refusing invalid existing reports and retaining partial valid facts. The
+next actual CI run must validate the complete driver build and baseline before
+any reference conclusions are made. No ROM was fetched or copied locally.

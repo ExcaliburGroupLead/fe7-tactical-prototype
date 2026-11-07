@@ -235,6 +235,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       const tile = document.createElement("button"); tile.type = "button";
       tile.className = `pov-tile terrain-${terrain.id}`; tile.dataset.x = String(x); tile.dataset.y = String(y);
       tile.tabIndex = same(to, cursor) ? 0 : -1;
+      if (state.objective.type === "seize" && same(to, state.objective.tile)) { tile.classList.add("objective"); tile.dataset.objective = "true"; }
       if (reach.has(key)) tile.classList.add("reachable");
       else if (attackArea.has(key)) tile.classList.add("attack-area");
       if (unit?.id === control.selectedId) tile.classList.add("selected");

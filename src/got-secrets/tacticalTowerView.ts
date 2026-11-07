@@ -10,6 +10,7 @@ import "./tacticalTowerView.css";
 export interface TacticalTowerViewOptions {
   battle: GameState;
   events: TacticalTowerEvents;
+  initialSaveWarning?: string;
   reducedMotion(): boolean;
   paused(): boolean;
   commit(battle: GameState, events: TacticalTowerEvents): StorySaveResult;
@@ -97,17 +98,25 @@ export function mountTacticalTower(host: HTMLElement, options: TacticalTowerView
       const index = events.heard, exchange = EXCHANGES[index];
       const image = document.createElement("img"); image.src = PORTRAITS[exchange.speaker]; image.alt = `${exchange.speaker}, portrait from the existing character sheet`; image.className = "canonical-tower-portrait";
       heading.textContent = exchange.speaker; panel.append(image, heading);
+      panel.tabIndex = -1;
+      panel.addEventListener("keydown", event => {
+        if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !["Enter", " ", "ArrowRight"].includes(event.key)) return;
+        if (["Enter", " "].includes(event.key) && (event.target as Element)?.closest("button,a")) return;
+        event.preventDefault(); event.stopPropagation(); acknowledge(index);
+      });
       line(panel, `Overheard exchange ${index + 1} / ${EXCHANGES.length}`);
       const speech = document.createElement("p"); speech.id = "canonical-tower-speech"; speech.textContent = exchange.text; panel.append(speech);
       button(panel, "Next", "canonical-tower-next", () => acknowledge(index));
     }
     button(panel, "Journal", "canonical-tower-journal-open", openJournal); content.append(panel);
+    if (mode === "listening") panel.focus({preventScroll: true});
   }
   // Keep one recognizer across dialogue renders so its compatibility-click
   // suppression survives the passage change caused by the pointer release.
   removeTap = installStoryTap(content, {canAdvance: () => !disposed && !options.paused() && !journal.open && tacticalTowerMode(controller.state, events) === "listening",
     revision: () => String(events.heard), advance: () => acknowledge(events.heard)});
-  save.textContent = "Original grid movement · provisional character profile · committed route and heard exchanges resume after reload.";
+  save.textContent = options.initialSaveWarning ?? "Original grid movement · provisional character profile · committed route and heard exchanges resume after reload.";
+  save.dataset.failed = String(Boolean(options.initialSaveWarning));
   renderMode();
   return {
     refresh: renderMode,

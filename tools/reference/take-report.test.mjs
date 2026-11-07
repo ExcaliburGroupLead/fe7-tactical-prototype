@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, readdir, readFile, symlink, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -54,4 +55,13 @@ test("workflow uploads the exact sanitized report only, guarded to private same-
   assert.match(workflow, /path: reference-report\/fe7-take-observations\.json\n/);
   assert.match(workflow, /steps\.sanitize\.outcome == 'success'/);
   assert.doesNotMatch(workflow, /pull_request_target|secrets\.|include-hidden-files: true/);
+});
+
+test("Linux strict-C11 driver build exposes the POSIX path limit", { skip: process.platform !== "linux" }, async () => {
+  const build = await readFile("tools/reference/build.mjs", "utf8");
+  assert.match(build, /-D_POSIX_C_SOURCE=200809L/);
+  const result = spawnSync("cc", ["-std=c11", "-Werror", "-D_POSIX_C_SOURCE=200809L", "-x", "c", "-fsyntax-only", "-"], {
+    input: "#include <limits.h>\nint path_boundary[PATH_MAX];\n", encoding: "utf8"
+  });
+  assert.equal(result.error, undefined); assert.equal(result.status, 0, result.stderr);
 });

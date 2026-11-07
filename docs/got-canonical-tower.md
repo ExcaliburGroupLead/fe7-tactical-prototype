@@ -207,3 +207,20 @@ altering command legality. Unarmed figures no longer paint a nonexistent sword.
 One tap recognizer survives exchange rerenders, so the compatibility click cannot
 skip a second line. These modules typecheck and the 22 related model/persistence/
 command tests pass; they are not yet routed from the chapter shell or pixel-tested.
+
+### Shell integration checkpoint
+
+The default Secrets entry now uses the canonical gate and new namespace.
+`?tower=legacy` preserves the old platforming version and original save. The
+shared story adapter has an optional persistence injection; Wolves/legacy defaults
+are unchanged. The canonical shell destroys the old Phaser scene at the tower
+and recreates it afterward, without editing legacy physics/scene logic. The
+existing integrated-story suite now explicitly requests the legacy route; its
+tower input helper and earned tactical save sentinel are unchanged.
+
+The gate, Journal, pause, keyboard handling, provisional-profile explanation and
+legacy help link are wired. An initially unreadable or invalid save remains a
+latched write barrier even if later reads succeed; only reload or explicit restart
+resolves it. Eight persistence cases and TypeScript pass. The guarded production
+build passes with 142 runtime files. Dedicated actual-input canonical acceptance
+and real pixel inspection remain pending; no browser pass is claimed.

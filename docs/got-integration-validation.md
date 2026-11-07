@@ -115,3 +115,17 @@ rechecks file hashes and the immutable archive. Only evidence/hash reports are
 retained; this is internal verification, not a user ZIP delivery or deployment.
 The runner's argument regression and Node syntax checks pass. Actual package
 browser execution remains pending CI; source passes do not substitute for it.
+
+## Canonical tactical browser pass
+
+The tactical job in [run42425207837](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42425207837)
+at immutable `3abcf15` passed **28/28** Chromium desktop/touch cases in7.3minutes.
+This closes the earlier forecast/Wait clipping failures and checks the three-trial
+completion, forecast confirmation/cancellation, short-landscape controls,
+reversible movement, phase flow, committed playback interruption and original
+support/save behavior covered by that suite. The same run's story job is distinct.
+
+This pass predates bounded Take, canonical tower shell and save-read-failure
+hardening. Those changes, the complete shared-mechanics inventory, exact-package
+acceptance and physical Mac/Safari/mobile remain open. A prior-head pass is not a
+claim that all current code or the whole requested game is finished.

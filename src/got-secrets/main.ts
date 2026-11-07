@@ -1,3 +1,7 @@
+import { createStoryCheckpoint } from "../got-story/persistence";
+import { createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower } from "./tacticalTowerPersistence";
+import { mountTacticalTower, type TacticalTowerView } from "./tacticalTowerView";
+import { tacticalTowerMode, tacticalTowerHistory } from "./tacticalTower";
 import { installStoryTap } from "../got-story/storyTap";
 import { installStoryAdapter } from "../got-story/adapter";
 import { SecretsModel } from "./model";
@@ -10,6 +14,15 @@ import "./styles.css";
 import "../got-story/styles.css";
 
 document.body.classList.add("secrets-chapter", "story-screen");
+const canonicalTower = new URLSearchParams(location.search).get("tower") !== "legacy";
+document.body.dataset.towerEdition = canonicalTower ? "canonical" : "legacy";
+const canonicalStorage = { getItem: (key: string) => localStorage.getItem(key), setItem: (key: string, value: string) => localStorage.setItem(key, value), removeItem: (key: string) => localStorage.removeItem(key) };
+const firstCanonicalLoad = canonicalTower ? loadCanonicalSecrets(canonicalStorage) : {status: "missing" as const};
+const canonicalWriter = createCanonicalSecretsWriter(canonicalStorage, firstCanonicalLoad);
+let canonicalState = firstCanonicalLoad.status === "valid" ? firstCanonicalLoad.state : createCanonicalSecrets();
+let towerView: TacticalTowerView | null = null;
+let sceneStarting = false, disposed = false;
+
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 app.innerHTML = `
@@ -101,7 +114,29 @@ $("#story-navigation").prepend($("#passage-count"));
 $("#story-controls").append($("#control-hint"));
 $("#panel-pause").append($("#help-open"), $("#credits-open"));
 playfield.append($("#tower-controls"));
-const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: () => restart(false) });
+const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: () => restart(false),
+  persistence: canonicalTower ? {
+    load() {
+      const loaded = loadCanonicalSecrets(canonicalStorage);
+      return loaded.status === "valid" ? {status: "valid", checkpoint: createStoryCheckpoint("secrets", loaded.state.passageIndex)} : loaded;
+    },
+    save(index, options) {
+      try { canonicalState = updateCanonicalSecretsPassage(canonicalState, index); return canonicalWriter.save(canonicalState, options); }
+      catch { return {ok: false, message: "The canonical chapter could not be saved safely. Existing saves are untouched."}; }
+    },
+    reset() { towerView?.destroy(); towerView = null; canonicalWriter.authorizeRestart(); canonicalState = createCanonicalSecrets(); },
+    climbResumeMessage: "Resumed the committed tower route and heard exchanges. Any uncommitted movement returns to its starting square.",
+    climbSaveMessage: "Canonical tower saved. Committed movement and heard exchanges resume after reload; the legacy prototype is untouched."
+  } : undefined
+});
+const towerHost = document.createElement("section"); towerHost.id = "canonical-tower"; towerHost.hidden = true; playfield.append(towerHost);
+if (canonicalTower) {
+  $(".title-footnote").textContent = "Original grid movement and turns · Keyboard and touch";
+  $("#panel-help").innerHTML = '<h3>Move. Wait. Listen.</h3><p>The tower uses the original grid controller. Select Bran, select a blue square, then Wait to commit. Back restores an uncommitted move. Reach G1 and choose Listen at window to commit the existing Seize objective. Read the three exchanges forward, then continue the unchanged story.</p><p>Bran uses a provisional borrowed foot-unit profile, not an approved class or final stats. There is no combat or reflex platforming in this version. Committed movement and acknowledged exchanges resume after reload. The Journal keeps earlier dialogue and actions.</p><p>Use arrow keys to focus grid tiles and Enter or Space to select. Menu pauses input. No previous-dialogue action is needed: use Journal.</p>';
+  const legacy = document.createElement("a"); const url = new URL(location.href); url.searchParams.set("tower", "legacy");
+  legacy.id = "legacy-tower-link"; legacy.href = url.pathname + url.search; legacy.textContent = "Open preserved platforming prototype"; $("#panel-help").append(legacy);
+}
+
 playfield.append($(".story-checkpoint"));
 
 
@@ -151,7 +186,7 @@ function audioStage(stage: Stage): "warning" | "approach" | "discovery" | "endin
 let lastFragments = -1;
 function setText(selector:string,text:string):void {const element=$(selector);if(element.textContent!==text)element.textContent=text;}
 function renderTower():void {
-  const active=model.state.stage==="climb";
+  const active=model.state.stage==="climb" && !canonicalTower;
   $("#tower-controls").hidden=!active;
   if(!active||!game)return;
   const view=game.tower(),state=view.state;
@@ -169,6 +204,8 @@ function renderTower():void {
 }
 
 function render(): void {
+  if (disposed) return;
+  ensurePresentation();
   const { stage, actor, paused } = model.state;
   const title = stage === "title";
   const ending = stage === "ending";
@@ -197,9 +234,9 @@ function render(): void {
     $("#dialogue-text").textContent = line?.text ?? (title ? "The royal visit brings promises, warnings and secrets to Winterfell." : ending ? "Bran lives. The secret at the window remains hidden, and the family waits for him to wake." : model.beat.title + ".");
   }
   $("#story-navigation").hidden = title || ending;
-  $("#story-controls").hidden = title || ending;
-  $<HTMLButtonElement>("#advance").disabled = !ready || paused || !game?.canAdvance();
-  $("#control-hint").textContent = stage === "climb" && !model.state.climbComplete ? "Reach the window and hear three exchanges. Journal keeps your history." : title ? "Enter Winterfell to begin." : ending ? "The chapter is complete. Read the journal, continue or replay." : game?.canAdvance() ? "Tap the scene to continue · Journal keeps your history." : "Watch the scene unfold…";
+  $("#story-controls").hidden = title || ending || (canonicalTower && stage === "climb");
+  $<HTMLButtonElement>("#advance").disabled = !ready || paused || !canAdvanceStory();
+  $("#control-hint").textContent = stage === "climb" && !model.state.climbComplete ? "Reach the window and hear three exchanges. Journal keeps your history." : title ? "Enter Winterfell to begin." : ending ? "The chapter is complete. Read the journal, continue or replay." : canAdvanceStory() ? "Tap the scene to continue · Journal keeps your history." : "Watch the scene unfold…";
   $("#passage-count").hidden = title;
   $("#passage-count").textContent = `${Math.min(model.index + 1, model.total)} / ${model.total}`;
   audio.setPaused(paused);
@@ -211,12 +248,12 @@ function render(): void {
 
 function renderJournal(): void {
   const actions: Line[] = [];
-  if (model.state.stage === "climb" && game) {
+  if (model.state.stage === "climb" && game && !canonicalTower) {
     const tower = game.tower().state;
     for (let balcony = 1; balcony <= tower.checkpoint; balcony++) actions.push({kind:"action", speaker:"Bran", text:`Reached safe balcony ${balcony} of 5.`});
     if (tower.retries) actions.push({kind:"action", speaker:"Bran", text:`Retried the current exchange ${tower.retries} time${tower.retries === 1 ? "" : "s"}; earlier heard exchanges were kept.`});
   }
-  const lines=[...model.state.journal,...actions,...(model.state.stage==="climb"?EXCHANGES.slice(0,model.state.heard):[])];
+  const lines=[...model.state.journal,...actions,...(model.state.stage==="climb"?(canonicalTower ? tacticalTowerHistory(canonicalState.events) : EXCHANGES.slice(0,model.state.heard)):[])];
   const journalKey = JSON.stringify(lines);
   if (lastJournal === journalKey) return;
   lastJournal = journalKey;
@@ -269,13 +306,21 @@ function restart(startImmediately: boolean): void {
   game?.reset(); render();
   $(startImmediately ? "#story-controls" : "#begin").focus();
 }
-function advance(): void { if (ready && !menu.open && !model.state.paused && game?.canAdvance()) { audio.advance(); game.advance(); } }
+function canAdvanceStory(): boolean {
+  return canonicalTower && model.state.stage === "climb" ? tacticalTowerMode(canonicalState.battle, canonicalState.events) === "complete" : !!game?.canAdvance();
+}
+function advance(): void {
+  if (!ready || menu.open || model.state.paused || !canAdvanceStory()) return;
+  audio.advance();
+  if (canonicalTower && model.state.stage === "climb") { model.completeClimb(); model.advance(); render(); }
+  else game?.advance();
+}
 
 
 // Canvas touch input can suppress a compatibility click. The shared handler
 // advances once on a deliberate release and keeps controls and gates separate.
 installStoryTap(playfield, {
-  canAdvance: () => ready && !menu.open && !model.state.paused && !["title", "ending"].includes(model.state.stage) && !!game?.canAdvance(),
+  canAdvance: () => ready && !menu.open && !model.state.paused && !["title", "ending"].includes(model.state.stage) && canAdvanceStory(),
   revision: () => `${model.state.stage}:${model.state.lineIndex}`,
   advance
 });
@@ -288,7 +333,7 @@ $("#resume").addEventListener("click", closeMenu);
 $("#menu-close").addEventListener("click", closeMenu);
 $("#pause-open").addEventListener("click", () => openMenu());
 $("#help-open").addEventListener("click", () => openMenu("help"));
-$("#journal-open").addEventListener("click", () => openMenu("journal"));
+$("#journal-open").addEventListener("click", () => towerView ? towerView.openJournal() : openMenu("journal"));
 $("#ending-journal").addEventListener("click", () => openMenu("journal"));
 $("#credits-open").addEventListener("click", () => openMenu("credits"));
 $("#brand").addEventListener("click", (event) => { event.preventDefault(); openMenu(); });
@@ -296,7 +341,7 @@ $("#retry").addEventListener("click", () => location.reload());
 menu.addEventListener("cancel", (event) => { event.preventDefault(); closeMenu(); });
 document.querySelectorAll<HTMLButtonElement>("[data-panel]").forEach((button) => button.addEventListener("click", () => setPanel(button.dataset.panel!)));
 reducedMotion.addEventListener("change", () => {
-  game?.setReducedMotion(reducedMotion.checked);
+  game?.setReducedMotion(reducedMotion.checked); towerView?.refresh();
   document.body.classList.toggle("reduce-motion", reducedMotion.checked);
   try { localStorage.setItem("others-return-reduced-motion", String(reducedMotion.checked)); } catch { /* Preference is still applied for this play. */ }
 });
@@ -330,6 +375,7 @@ window.addEventListener("keydown",event=>{
   if(event.altKey||event.ctrlKey||event.metaKey)return;
   if(event.key==="Escape"){if(!menu.open){event.preventDefault();openMenu();}return;}
   if(menu.open)return;
+  if(canonicalTower && model.state.stage === "climb") return;
   const target=event.target instanceof Element?event.target:null;
   if(target?.closest("input,select,textarea,[contenteditable=true]"))return;
   if(model.state.stage==="climb"){
@@ -347,29 +393,53 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open) openMenu();
 });
 document.body.classList.toggle("reduce-motion", reducedMotion.checked);
-render();
-try {
-  game = createSecretsGame("secrets-canvas", model, render, (loaded: boolean, error?: string) => {
-    ready = loaded;
-    $<HTMLButtonElement>("#begin").disabled = !loaded;
-    $("#asset-state").textContent = error ? "The scene needs a reload." : loaded ? "The chapter is ready." : "Preparing Winterfell…";
-    $("#resource-error").hidden = !error;
-    $("#resource-message").textContent = error ?? "";
-    game?.setReducedMotion(reducedMotion.checked);
-    render();
-    if (!storyAdapter.integrated && loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus();
-  });
-  game.setReducedMotion(reducedMotion.checked);
-} catch (error) {
-  $("#resource-error").hidden = false;
-  $("#resource-message").textContent = error instanceof Error ? error.message : "Please reload to try again.";
-  $("#asset-state").textContent = "The scene needs a reload.";
+function ensurePresentation(): void {
+  const active = canonicalTower && model.state.stage === "climb";
+  document.body.dataset.canonicalTowerActive = String(active);
+  towerHost.hidden = !active;
+  if (active) {
+    document.body.dataset.povRelease = "true";
+    if (!towerView) {
+      game?.destroy(); game = null; ready = true;
+      model.setHeard(canonicalState.events.heard);
+      if (canonicalState.events.heard === 3) model.completeClimb();
+      towerView = mountTacticalTower(towerHost, {
+        battle: canonicalState.battle, events: canonicalState.events, initialSaveWarning: canonicalWriter.warning,
+        reducedMotion: () => reducedMotion.checked, paused: () => model.state.paused,
+        commit(battle, events) {
+          try { canonicalState = updateCanonicalTower(canonicalState, battle, events); return canonicalWriter.save(canonicalState); }
+          catch { return {ok: false, message: "The tower state could not be saved safely. Existing saves are untouched."}; }
+        },
+        progress(events) { model.setHeard(events.heard); if (events.heard === 3) model.completeClimb(); render(); },
+        continueStory: advance
+      });
+    }
+    towerView.refresh(); return;
+  }
+  if (towerView) { towerView.destroy(); towerView = null; }
+  if (game || sceneStarting || disposed) return;
+  sceneStarting = true; ready = false;
+  try {
+    game = createSecretsGame("secrets-canvas", model, render, (loaded: boolean, error?: string) => {
+      ready = loaded;
+      $<HTMLButtonElement>("#begin").disabled = !loaded;
+      $("#asset-state").textContent = error ? "The scene needs a reload." : loaded ? "The chapter is ready." : "Preparing Winterfell…";
+      $("#resource-error").hidden = !error; $("#resource-message").textContent = error ?? "";
+      game?.setReducedMotion(reducedMotion.checked); render();
+      if (!storyAdapter.integrated && loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus();
+    });
+    game.setReducedMotion(reducedMotion.checked);
+  } catch (error) {
+    $("#resource-error").hidden = false;
+    $("#resource-message").textContent = error instanceof Error ? error.message : "Please reload to try again.";
+    $("#asset-state").textContent = "The scene needs a reload.";
+  } finally { sceneStarting = false; }
 }
-let disposed = false;
+render();
 function cleanup(): void {
   if (disposed) return;
   disposed = true;
-  storyAdapter.destroy(); audio.destroy(); game?.destroy();
+  storyAdapter.destroy(); audio.destroy(); towerView?.destroy(); game?.destroy();
 }
 window.addEventListener("beforeunload", cleanup, { once: true });
 window.addEventListener("pagehide", cleanup, { once: true });

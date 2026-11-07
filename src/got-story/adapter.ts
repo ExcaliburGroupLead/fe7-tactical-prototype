@@ -1,5 +1,5 @@
 import { STORY_BACK, STORY_CONTENT, STORY_NEXT, type StoryChapter } from "./bridge";
-import { loadStorySave, saveStoryGame, type StorySaveStorage } from "./persistence";
+import { loadStorySave, saveStoryGame, type StorySaveStorage, type StoryLoadResult, type StorySaveResult } from "./persistence";
 import { CLIMB_INDEX } from "../got-secrets/story";
 import "./adapter.css";
 
@@ -9,7 +9,14 @@ interface ChapterModel {
   readonly state: { paused: boolean };
   restore(index: number): void;
 }
-interface AdapterOptions { chapter: StoryChapter; model: ChapterModel; restart(): void }
+export interface StoryAdapterPersistence {
+  load(): StoryLoadResult;
+  save(passageIndex: number, options: { replaceInvalid?: boolean }): StorySaveResult;
+  reset?(): void;
+  climbResumeMessage?: string;
+  climbSaveMessage?: string;
+}
+interface AdapterOptions { chapter: StoryChapter; model: ChapterModel; restart(): void; persistence?: StoryAdapterPersistence }
 export interface StoryAdapter {
   readonly integrated: boolean;
   update(ready: boolean): void;
@@ -19,7 +26,7 @@ export interface StoryAdapter {
   destroy(): void;
 }
 
-export function installStoryAdapter({ chapter, model, restart }: AdapterOptions): StoryAdapter {
+export function installStoryAdapter({ chapter, model, restart, persistence }: AdapterOptions): StoryAdapter {
   let integrated = false;
   try { integrated = new URLSearchParams(location.search).get("integrated") === "1" &&
     window.parent !== window && location.origin !== "null" && window.parent.location.origin === location.origin; }
@@ -41,7 +48,8 @@ export function installStoryAdapter({ chapter, model, restart }: AdapterOptions)
   replace.type = "button"; replace.textContent = "Replace saved chapter and restart"; replace.hidden = true;
   banner.append(status, retry, replace);
   document.querySelector(".masthead")!.after(banner);
-  const loaded = loadStorySave(storage, chapter);
+  const load = () => persistence ? persistence.load() : loadStorySave(storage, chapter);
+  const loaded = load();
   let unread = loaded.status === "unavailable";
   let blocked = loaded.status === "invalid" || unread;
   let replaceInvalid = false;
@@ -54,7 +62,7 @@ export function installStoryAdapter({ chapter, model, restart }: AdapterOptions)
     model.restore(loaded.checkpoint.passageIndex);
     status.textContent = model.index === -1 ? "Chapter ready. Progress saves in this browser." :
       chapter === "secrets" && model.index === CLIMB_INDEX ?
-        "Resumed at the tower. Climbing and listening restart from the ground after reload; no partial exchanges are saved." :
+        (persistence?.climbResumeMessage ?? "Resumed at the tower. Climbing and listening restart from the ground after reload; no partial exchanges are saved.") :
         "Resumed your saved chapter passage. Progress saves in this browser.";
   } else if (loaded.status === "missing") status.textContent = "Chapter progress saves in this browser. Other campaign saves are kept separate.";
   else status.textContent = loaded.message;
@@ -90,16 +98,16 @@ export function installStoryAdapter({ chapter, model, restart }: AdapterOptions)
   }
   function persist(): void {
     if (blocked) return;
-    const result = saveStoryGame(storage, chapter, model.index, { replaceInvalid });
+    const result = persistence ? persistence.save(model.index, { replaceInvalid }) : saveStoryGame(storage, chapter, model.index, { replaceInvalid });
     if (result.ok) {
       replaceInvalid = false;
       status.textContent = chapter === "secrets" && model.index === CLIMB_INDEX ?
-        "Tower passage saved. Balconies and heard exchanges last for this visit; reload restarts this climb and conversation." :
+        (persistence?.climbSaveMessage ?? "Tower passage saved. Balconies and heard exchanges last for this visit; reload restarts this climb and conversation.") :
         "Chapter passage saved in this browser. Tactical progress is unchanged.";
       retry.hidden = true; replace.hidden = true;
     } else {
       status.textContent = result.message;
-      blocked = loadStorySave(storage, chapter).status === "invalid" && !replaceInvalid;
+      blocked = load().status === "invalid" && !replaceInvalid;
       retry.hidden = blocked; replace.hidden = !blocked;
     }
     scheduleHeight();
@@ -144,6 +152,7 @@ export function installStoryAdapter({ chapter, model, restart }: AdapterOptions)
     reset() {
       if (blocked && !window.confirm("Replace this chapter's saved place and restart? Other chapter and tactical saves will not change.")) return false;
       if (blocked) { blocked = false; unread = false; replaceInvalid = true; retry.textContent = "Retry saving"; }
+      persistence?.reset?.();
       completionSent = false;
       lastIndex = Number.NaN; // Explicit replay/reset also records title when already there.
       return true;

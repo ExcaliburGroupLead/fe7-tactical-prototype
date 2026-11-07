@@ -8,6 +8,8 @@ import { TOWER_CLIMB_ROUTE, towerRouteReached, type TowerControl } from "../help
 import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 
 type Chapter = "wolves" | "secrets";
+// This suite preserves the authored platforming prototype. Canonical tower
+// acceptance lives in canonical-tower.spec.ts and uses its separate save key.
 const LEGACY_KEYS = ["got-pov:save:v1", "got-pov:release:v1", "got-pov:fe7:v1"] as const;
 const activate = (control: Locator) => test.info().project.use.hasTouch ? control.tap() : control.click();
 const story = (page: Page) => page.frameLocator("#pov-story-frame");
@@ -36,7 +38,7 @@ const test = base.extend<{ game: Page }>({
       if (response.status() >= 400 && /\.(?:html|ts|js|css|png|webp|jpe?g)(?:\?|$)/i.test(response.url()))
         assets.push(`${response.status()} ${response.url()}`);
     });
-    await page.goto("/got-game.html");
+    await page.goto("/got-game.html?tower=legacy");
     await screen(page, "home");
     await expect(page.locator("#pov-story-menu-panel")).toBeVisible();
     if (test.info().project.use.hasTouch) expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
@@ -52,7 +54,7 @@ const test = base.extend<{ game: Page }>({
 
 /** A real saved battle, produced through the shipped route and Start button, not fabricated save data. */
 async function tacticalSentinel(page: Page) {
-  await page.goto("/got-game.html?encounter=1");
+  await page.goto("/got-game.html?encounter=1&tower=legacy");
   await screen(page, "briefing");
   await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
   await screen(page, "battle");
@@ -109,7 +111,7 @@ async function completeWolves(page: Page) {
 
 test("integrated menu opens tutorial, both chapters, workshop and trials without rewriting a real tactical save", async ({ game: page }) => {
   test.setTimeout(120000);
-  await page.goto("/got-game.html?encounter=1");
+  await page.goto("/got-game.html?encounter=1&tower=legacy");
   await screen(page, "briefing");
   await activate(page.getByRole("button", { name: "Continue story: Wolves of Winterfell", exact: true }));
   await readyChapter(page, "wolves");
@@ -533,7 +535,7 @@ test("standalone chapter Back and Forward restore a live scene and validated sav
     await noOverflow(page);
     await unchanged();
   }
-  await page.goto("/got-game.html");
+  await page.goto("/got-game.html?tower=legacy");
   await screen(page, "home");
 });
 

@@ -22,7 +22,9 @@ const cmakePrefix = cmakePresent ? [] : ["tool", "run", "--from", "cmake==4.4.4"
 run(cmakeCommand, [...cmakePrefix, "-S", source, "-B", build, "-DLIBMGBA_ONLY=ON", "-DM_CORE_GB=OFF",
   "-DENABLE_SCRIPTING=OFF", "-DUSE_DEBUGGERS=OFF", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]);
 run(cmakeCommand, [...cmakePrefix, "--build", build, "-j", "8"]);
-run("cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-I", `${source}/include`, "-I", `${build}/include`,
+run("cc", ["-std=c11", "-Wall", "-Wextra", "-Werror",
+  // glibc hides PATH_MAX under strict ISO C unless POSIX interfaces are enabled.
+  ...(process.platform === "linux" ? ["-D_POSIX_C_SOURCE=200809L"] : []), "-I", `${source}/include`, "-I", `${build}/include`,
   "tools/reference/mgba-driver.c", `${build}/libmgba.a`, "-o", ".local-reference/mgba-driver", "-lpthread", "-lm",
   ...(process.platform === "darwin" ? ["-framework", "CoreFoundation"] : process.platform === "linux" ? ["-ldl"] : [])]);
 console.log("Built the pinned mGBA research driver in .local-reference/mgba-driver");

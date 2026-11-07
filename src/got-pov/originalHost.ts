@@ -45,8 +45,9 @@ export class OriginalTacticsHost {
     this.hasResume = loaded.status === "valid";
     if (loaded.status === "invalid" || loaded.status === "unavailable") {
       this.loadError = loaded.message;
-      this.recovery = loaded.status === "invalid";
-      this.savingBlocked = this.recovery;
+      // A failed read may hide an existing save even when writes still work.
+      // Only a successful load or explicit replacement may resume writes.
+      this.recovery = this.savingBlocked = true;
     }
   }
   get screen() { return this.recovery ? "recovery" : this.campaign.screen; }
@@ -73,7 +74,7 @@ export class OriginalTacticsHost {
     } else if (loaded.status === "missing") this.options.onStatus("No original-mechanics save found; the current run is unchanged.");
     else {
       this.loadError = loaded.message;
-      if (loaded.status === "invalid") { this.recovery = true; this.savingBlocked = true; this.destroyView(); }
+      this.recovery = this.savingBlocked = true; this.destroyView();
       this.options.onStatus("The current run has not been replaced.", loaded.message);
     }
   }
@@ -141,7 +142,7 @@ export class OriginalTacticsHost {
     const panel = document.createElement("section"); panel.className = "pov-card pov-original-overview"; host.append(panel);
     if (this.recovery) {
       this.text(panel, "Original-rules save needs recovery", "h2");
-      this.text(panel, "The saved data was not accepted and has not been changed. Older editions also remain untouched.");
+      this.text(panel, "The saved data could not be read or validated and has not been changed. Older editions also remain untouched.");
       this.button(panel, "Retry loading", () => this.load());
       this.button(panel, "Continue without saving", () => { this.recovery = false; this.options.onStatus("Playing without saving; unreadable data preserved."); });
       this.button(panel, "Replace invalid save", () => this.options.confirm("Replace invalid save?", "Replace only the unreadable original-mechanics campaign with a new one? Older edition saves stay unchanged.", () => { this.reset(); this.options.onScreenChange(); }));

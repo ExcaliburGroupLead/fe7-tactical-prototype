@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { restoreBattleController } from "../../src/battleSnapshotController";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
 import { acknowledgeTacticalTowerExchange, createTacticalTowerScenario } from "../../src/got-secrets/tacticalTower";
-import { CANONICAL_SECRETS_SAVE_KEY, createCanonicalSecrets, loadCanonicalSecrets, saveCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, validateCanonicalSecrets } from "../../src/got-secrets/tacticalTowerPersistence";
+import { CANONICAL_SECRETS_SAVE_KEY, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, saveCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, validateCanonicalSecrets } from "../../src/got-secrets/tacticalTowerPersistence";
 function storage() {
   const data = new Map<string, string>([["got-story:secrets:save:v1", "legacy-sentinel"], ["got-original:save:v1", "trial-sentinel"]]);
   return {data, getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => { data.set(key, value); }, removeItem: (key: string) => { data.delete(key); }};
@@ -70,6 +70,17 @@ describe("atomic canonical Secrets saves", () => {
     const forged = atClimb(); forged.battle.units.bran.stats.mov = 99;
     expect(() => validateCanonicalSecrets(forged)).toThrow();
     expect(saveCanonicalSecrets(store, createCanonicalSecrets(), {replaceInvalid: true}).ok).toBe(true);
+  });
+  it("keeps an initial unreadable-save barrier even when later reads and writes work", () => {
+    const store = storage(), old = atWindow(); saveCanonicalSecrets(store, old);
+    const raw = store.data.get(CANONICAL_SECRETS_SAVE_KEY);
+    const initial = loadCanonicalSecrets({...store, getItem: () => { throw new Error("Temporary read denial"); }});
+    const writer = createCanonicalSecretsWriter(store, initial);
+    expect(writer.save(createCanonicalSecrets()).ok).toBe(false);
+    expect(store.data.get(CANONICAL_SECRETS_SAVE_KEY)).toBe(raw);
+    writer.authorizeRestart();
+    expect(writer.save(createCanonicalSecrets()).ok).toBe(true);
+    expect(loadCanonicalSecrets(store)).toEqual({status: "valid", state: createCanonicalSecrets()});
   });
   it("reports blocked reads/writes and failed verification without claiming durable progress", () => {
     const store = storage();

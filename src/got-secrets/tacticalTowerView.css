@@ -19,6 +19,7 @@
 #canonical-tower-journal { width:min(680px,calc(100% - 24px)); max-height:calc(100dvh - 90px); overflow:auto; padding:18px; background:#142932; color:#e6eee5; border:1px solid #b4c2b0; }
 #canonical-tower-journal h2 { color:inherit; margin:0; }
 #canonical-tower-journal li { margin:8px 0; font-size:13px; }
-body[data-canonical-tower-active=true] .scene-heading, body[data-canonical-tower-active=true] .story-checkpoint { display:none; }
+body[data-canonical-tower-active=true] .scene-heading, body[data-canonical-tower-active=true] .story-checkpoint:not(:has(button:not([hidden]))) { display:none; }
+body[data-canonical-tower-active=true] .story-checkpoint:has(button:not([hidden])) { z-index:9; }
 @media(max-width:760px) { #canonical-tower { inset:66px 4px 4px; } #canonical-tower-dialogue { padding:14px; } #canonical-tower-speech { font-size:17px; } .canonical-tower-portrait { width:68px; height:88px; margin-right:10px; } }
 @media(max-height:570px) { #canonical-tower { top:52px; } #canonical-tower-save { max-height:38px; } }

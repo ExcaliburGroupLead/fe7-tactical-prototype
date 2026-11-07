@@ -64,3 +64,19 @@ export function saveCanonicalSecrets(storage: StorySaveStorage, state: Canonical
     return {ok: true};
   } catch { return {ok: false, message: "The canonical chapter save could not be written or verified. Progress is kept only in this open page."}; }
 }
+
+/** A failed initial read remains a write barrier for this session, even if a
+ * later storage read succeeds. Only a fresh reload or explicit restart resolves
+ * the unknown checkpoint; autosave must not replace it with a default state. */
+export function createCanonicalSecretsWriter(storage: StorySaveStorage, initial: CanonicalSecretsLoad) {
+  let blocked = initial.status === "invalid" || initial.status === "unavailable";
+  const warning = initial.status === "invalid" || initial.status === "unavailable" ? initial.message : undefined;
+  return {
+    get warning() { return blocked ? warning : undefined; },
+    authorizeRestart() { blocked = false; },
+    save(state: CanonicalSecretsState, options: {replaceInvalid?: boolean} = {}): StorySaveResult {
+      if (blocked) return {ok: false, message: warning!};
+      return saveCanonicalSecrets(storage, state, options);
+    }
+  };
+}
