@@ -1,0 +1,303 @@
+# Shared support and action-economy completion plan
+
+## Finding and recommended first package
+
+The first missing support feature with positive, checked-in FE7 runtime evidence
+is **Take**. Two observations prove a carrier transfer, retained commands and
+mounted Back-to-Canto. They do not establish the full Take eligibility and
+continuation contract. Give, repeated/multi-partner Trade, carrier combat/death
+and additional class Canto mappings have no complete checked-in observation set.
+Do not remove their guards or mark them complete because the existing tests pass.
+
+Recommended first isolated package: **Take transfer and committed continuation**,
+after the coordinator approves ownership of the shared files. Reuse the original
+activation, carrying and Canto machinery. Close the eligibility/continuation
+fixtures below before enabling the command in both original and GoT interfaces.
+No production rule, controller or renderer was edited during this inventory.
+
+## Evidence boundary and provenance
+
+Read against local checkpoint `8afa020` on `codex/got-integrated-build`, November 7.
+The authoritative baseline is `src/rules/*`, `src/battleController.ts`, its original
+content and the shared controller renderer. GoT must not introduce a second
+support reducer. The broader completion contract is
+[shared-engine-completion.md](shared-engine-completion.md), and the implemented
+baseline comparison is [got-original-mechanics-parity.md](got-original-mechanics-parity.md).
+
+Available primary project records:
+
+- [First runtime manifest](reference/fe7-us-observations.json): captured November 1,
+  FE7 US Eliwood Normal, mGBA 0.10.5. Each check identifies normal input versus
+  RAM setup/isolated ROM probing. Source reference is `StanHash/fe7_us` at
+  `5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b`.
+- [Extended runtime manifest](reference/fe7-us-extended-observations.json): same
+  reference, with per-check methods and explicit scope limitations.
+- `src/content/evidenceLedger.ts`: `trade-commit-and-back`,
+  `mounted-rescue-canto`, `carrier-skill-speed-and-drop`,
+  `browser-support-scope`, `take-action-flow`.
+- `MEMORY.md` lines 88–96 and 121–123 summarize the later supported-action
+  milestone and explicitly retain the Take/Give/death/class-mapping gaps.
+
+The linked narrative file `docs/reference/fe7-runtime-observations-2026-11-01.md`
+and `tools/reference/` are absent from this synthetic local snapshot. Both JSON
+manifests and their comparison tests are present. No ROM, capture or emulator
+check was rerun in this inventory. Replaying new reference cases first requires
+materializing the existing private observation harness and authorized reference
+inputs on an appropriate executor; absence here is not a permission denial.
+
+## Classification by feature
+
+### Implemented, with bounded evidence
+
+- **Rescue eligibility and carrying:** `src/rules/stats.ts:80–107` supplies Aid,
+  living/on-map/allied checks, no nested carrying and Aid ≥ passenger CON.
+  `REF-RESCUE-03-aid-14/15` establishes inclusive equality with an isolated
+  CanUnitCarry probe, not every menu prerequisite. `REF-RESCUE-01-carried-is-alive`
+  establishes that the passenger remains alive/off-map. The action is in
+  `src/rules/actions.ts:128–134`.
+- **Carrier effective stats:** `getEffectiveStats` in `stats.ts:65–77` floors SKL
+  and SPD halves. `REF-RESCUE-04-carrier-stat-floor` proves 15→7 and 11→5.
+  This is not evidence that carrier battle/death is already supported.
+- **Drop:** `actions.ts:136–146` checks adjacent empty terrain using the
+  passenger's movement type, clears both links and ends the passenger only for
+  its own phase. `REF-RESCUE-05-drop-phase-0/128` records the own/other-phase
+  flags through an isolated function probe. `EXT-CANTO-09-drop` additionally
+  observes the rider's action remaining unended and Canto starting.
+- **Single Trade exchange:** `actions.ts:109–126` swaps/transfers dense slots,
+  normalizes equipment and commits movement while retaining commands.
+  `REF-FLOW-02-abandoned-trade` proves abandoned exchange rollback;
+  `REF-FLOW-03-trade-retains-command` and `REF-FLOW-04-back-after-trade-ends-action`
+  establish foot continuation/Back; `EXT-TRADE-01-command` and
+  `EXT-TRADE-02-back-canto` establish rider continuation/Back.
+- **Observed Canto action economy:** `finishNoncombatAction` in
+  `actions.ts:36–43` and `movement.ts:50–51` preserve spent movement and use the
+  explicit class Canto capability. `EXT-CANTO-01` through `09` cover committed
+  Back, exact/over budget, anchor cancellation, forest cost, exhausted Rescue,
+  healing-item use and Drop. `EXT-RESCUE-01-foot-ends` records foot Rescue
+  ending immediately. Attack and Wait use the ordinary end-turn path.
+
+These assertions are bounded by the manifest methods and scenarios. They do not
+establish every class, status, faction or action combination.
+
+### Unfinished, with sufficient evidence for a narrow positive comparison
+
+**Take:** `EXT-TAKE-01-retains-command` and `EXT-TAKE-02-back-canto`, at extended
+manifest lines 314–343, are marked passed. Method is
+`RAM-carrier-setup-then-normal-input`, not an unmodified campaign capture.
+
+The first expected record is exactly:
+
+- Receiver ended = false; receiver Canto = false.
+- Receiver passenger = 1; old carrier passenger = 0; passenger carrier = 3.
+
+The second expected record is receiver ended = false; Canto = true after Back.
+The ledger identifies this as Lowen taking Eliwood from Marcus. It explicitly
+says Give and repeated transfers remain unresolved. The records do not report
+all donor/passenger flags, inventory, coordinates or remaining movement values.
+
+`tests/rules/reference-observations.test.ts:225` still contains the Take TODO.
+`GameAction`, `InteractionMode`, `beginSupport`, `alliedTargets` and
+`confirmSupport` have no Take branch. Existing data already represents the
+required three-unit relationship, so a new parallel carrying model is unnecessary.
+
+### Unresolved; obtain observations/specification before enabling
+
+- **Take prerequisites and chains:** recipient Aid boundary; recipient already
+  carrying/carried; donor/passenger faction, hidden/status/acted state; foot and
+  exhausted-MOV receivers; Take→Drop, Take→Trade, Take→item, Take→another transfer;
+  cancellation before/after confirmation; donor and passenger ended flags.
+  The positive two-check sample cannot settle these combinations.
+- **Give:** no Give check or GameAction exists. Do not assume Give is Take with
+  actor/target reversed: the actor spends the action, Canto belongs to that
+  actor, and donor/receiver/passenger phase flags need their own evidence.
+- **Repeated/multi-partner Trade:** no record establishes multiple exchanges in
+  one open trade menu, reopening the same partner, switching partners, equipment
+  ordering between exchanges or final Back/Canto. The current controller cap is
+  a deliberate prototype restriction, not a confirmed FE7 rule.
+- **Carrier combat/death:** `actions.ts:103` rejects a carrying attacker or
+  defender. Removing that guard alone is unsafe. `combat.ts:185–187` only marks
+  a defeated unit; it neither releases a passenger nor clears reciprocal links.
+  Needed: nonlethal carrier combat, lethal attacker/counter, passenger location,
+  HP/status/acted flags, visibility, required-lord outcome and occupied or
+  passenger-impassable carrier tiles. A flying carrier over terrain the passenger
+  cannot occupy is a separate essential edge case.
+- **Class/trigger Canto map:** only the cavalier reference definition opts in.
+  Pegasus is mounted but not Canto-enabled (`referenceScenario.ts`, class table).
+  Mounted status controls Aid, not Canto. No current record justifies enabling
+  every flier/mounted/promoted class or changing staff/other trigger completion.
+  Record each supported class and action trigger rather than deriving this from
+  sprite type, `mounted`, or a generic understanding of later Fire Emblem games.
+
+### Explicit baseline deviations, not evidence gaps to hide
+
+- The UI permits one confirmed Trade exchange per activation and adds explicit
+  support confirmation screens. The ledger marks these as prototype choices.
+- The one-Trade restriction is currently implemented only by
+  `BattleController.alliedTargets` (`battleController.ts:69–71`). The shared
+  `actions.trade` reducer itself permits another legal exchange. Completion must
+  settle one authoritative rule rather than silently preserving this split.
+- Simple named AI profiles and the seeded 2RN source are not exact FE7 AI/RNG
+  identity. Support work must not claim that completing Take resolves them.
+
+## First package specification and ownership proposal
+
+### S1: Take transfer and committed continuation
+
+Reserve these files to one shared-engine owner before edits:
+
+1. `src/rules/stats.ts`: shared transfer eligibility query, or a new narrowly
+   scoped `src/rules/support.ts` if this keeps existing stat helpers unchanged.
+2. `src/rules/actions.ts`: `take` command and atomic three-unit transfer using
+   existing `activation.committed`, followed by retained commands.
+3. `src/battleController.ts`: Take target/confirm modes and retained-command
+   handling; Back continues to use existing `finish-command`/Canto behavior.
+4. `tests/rules/take.test.ts` (new), `tests/rules/reference-observations.test.ts`
+   (replace the TODO only when its promised comparison is implemented), and
+   `tests/rules/support-interface.test.ts`/`canto.test.ts` for continuation.
+5. `src/content/evidenceLedger.ts` and the reference manifest only for actual
+   new observations/results, never invented captures or expected outcomes.
+
+Keep the original and GoT UI files with their active UI owners. Once the shared
+command is stable, they wire it in `src/main.ts`,
+`src/got-pov/originalViewModel.ts` and `originalControllerView.ts` and add ordinary
+pointer/touch acceptance. Do not place eligibility in either renderer.
+
+The known successful transfer changes only the reciprocal carrying relationship,
+commits the activation and retains its command state. Reuse existing common
+phase/controllability checks. Aid, alliances and no-nested-carrying are existing
+shared safety constraints, but extending them to every Take eligibility case
+must be labeled a proposed inherited contract until the matching reference case
+or an explicit shared-rule specification settles it.
+
+Do not ship a broad Take command from two positive observations and call it
+complete. The isolated implementation/test work can proceed after ownership is
+approved, while missing reference checks run in parallel; public enablement in
+both entry points waits for the acceptance matrix below.
+
+### Acceptance matrix to close before declaring S1 complete
+
+- Reproduce both exact EXT-TAKE records with explicit abstract unit-ID mapping.
+- Receiver Aid equal to passenger CON versus one lower; empty donor, nonadjacent
+  donor, receiver already carrying/carried, missing or inconsistent links.
+- Confirm no mutation, RNG consumption or inventory change on failed queries,
+  rejected commands or unconfirmed selection. Test stale confirmation too.
+- Verify source and passenger HP, positions and acted flags, not only link IDs.
+- Mounted Take retains commands, Back starts movement-only Canto, saved budget
+  is retained, Canto Back preserves the transfer, Wait finishes exactly once.
+- Foot Take and exhausted rider Take command/Back behavior, with no guessed
+  timing from Rescue (Take demonstrably differs by retaining commands).
+- Take→Drop, Take→Trade and Take→another transfer; record exactly which commands
+  remain, which party acts, and when an action becomes committed/ended.
+- Save/reload before confirmation, after Take while commands remain, during
+  Canto preview and after Drop; repeated loads and callbacks cannot duplicate
+  passengers or renew movement.
+- Identical command streams against the shared controller in two content
+  fixtures; original UI and GoT UI must reach identical final gameplay state.
+
+S2 then closes Give and transfer chains with the same relationship invariants.
+S3 resolves repeated Trade and removes/retains the prototype limit explicitly.
+S4 validates passenger resolution on carrier death before lifting carrier combat
+restrictions. S5 closes the class-by-trigger Canto table. These can research in
+parallel; their shared reducer/controller writes need serialized ownership.
+
+## Cross-cutting constraints for the broader completion effort
+
+- **Committed is not traded.** `activation.committed` presently doubles as the
+  UI's one-Trade flag, and committed help text says “Trade is committed.” After
+  Take this would wrongly block an unperformed Trade and mislabel the action.
+  Settle the shared action-economy contract before introducing history fields;
+  any new field needs versioned persistence and truthful reload reconstruction.
+- **Persistence is currently scenario-specific.**
+  `originalCampaign.ts:69–130` validates exact original trial maps, stats,
+  classes, item IDs, AI and empty statuses. That is correct for the current
+  three-trial save, not a reusable validator for advancement, recruitment,
+  newly spawned items, fog or changed factions. Add content/schema contracts for
+  new campaigns; do not broadly relax old saves or silently reinterpret them.
+- **Allied factions:** shared rescue uses `!isEnemy`, permitting player/NPC
+  allies, but current fixed-roster save validation requires carrier/passenger
+  faction equality. There are no NPCs in these current trials. A generic campaign
+  validator must use its actual supported alliance rules, not copy this narrower
+  stock-fixture assumption.
+- **Passenger terrain:** a carried unit retains a stored position while off-map.
+  Carrier-death ejection cannot simply set its tile without validating the
+  defined terrain/occupancy rule. Save normalization and objective evaluation
+  must use the same committed outcome, especially for a carried required lord.
+- **Conditions and visibility:** current phase status, fog and weather guards
+  remain. Support visibility, carrying a status-affected ally and restoration
+  of hidden passengers need the eventual shared condition contract; UI filtering
+  alone is not authorization to interact through fog.
+- **Observation and presentation:** retained action results and animation remain
+  observational. Transfer support actions currently return `kind: "none"`; add
+  explicit committed support facts only if needed, never rerun the action to
+  animate it. Forecast/queries/cancel/Journal must not advance RNG.
+
+## Actual validation and next action
+
+Fresh read-only baseline check: `vitest run` for `canto`, `support-interface`,
+`reference-observations` and `original-campaign` passed **82 tests**, with the one
+existing Take TODO. These are source regression/comparison tests, not fresh ROM
+observations, browser tests or proof of the missing features.
+
+Next coordinator decision: reserve S1 shared source/test ownership, recover the
+existing private observation harness, and assign the missing Take matrix. This
+planning update changes documentation only. No original rule was edited, no
+browser restriction was retried and no merge/deployment occurred.
+
+
+## Minimal harness recovery and reference pass
+
+Recover these existing files from the private repository, preserving their
+committed content and following their own guide rather than reconstructing a
+replacement emulator from memory:
+
+- `tools/reference/README.md` and `tools/reference/build.mjs`.
+- `tools/reference/observe-fe7.mjs` and
+  `tools/reference/observe-fe7-extended.mjs`, plus their actual imported driver,
+  configuration and helper files discovered from that tree.
+- `docs/reference/fe7-runtime-observations-2026-11-01.md` for precise prior setup
+  and interpretation; both already-present JSON manifests for comparison.
+- The existing owner-authorized private `reference-roms/fe7-us.gba`, only on the
+  reference runner and only if required by the recovered guide. Manifest SHA-1:
+  `c735fdbb9e8abe19e0c6a44708df19acc962e204`. Verify the exact input rather than
+  substituting FE6/FE8 or another FE7 region/revision. Never place it in browser
+  assets, screenshots for distribution or a deployable package.
+- Existing ignored local save-state/baseline inputs if the guide requires them;
+  otherwise reproduce its documented baseline initialization. The manifests name
+  JSONL logs and screenshot hashes, but those are references, not evidence that
+  their bytes are present in this snapshot.
+
+The repository's verified command names are `reference:build`,
+`reference:observe` and `reference:observe:extended`; README examples supply
+`reference-roms/fe7-us.gba`. The manifests identify pinned mGBA 0.10.5 source
+`26b7884bc25a5933960f3cdcd98bac1ae14d42e2`. This inventory did not run those missing
+commands, acquire dependencies or claim an executable environment exists.
+
+For the **first Take package**, the smallest useful new reference pass answers
+these six families before branching into Give/death/class expansion:
+
+1. **Who can receive?** Adjacent empty receiver with Aid exactly passenger CON,
+   then one below; already-carrying receiver; donor without a passenger; diagonal
+   or distant donor. Record menu eligibility and rejected/accepted final state.
+2. **What commits?** Capture receiver/donor/passenger position, HP, acted flag,
+   reciprocal rescue IDs, inventories, active-unit identity and movement spent
+   immediately before selection, after cancel, and after confirmed Take.
+3. **What ends?** Repeat confirmed Take and Back with a foot receiver and with an
+   observed rider at zero, partial and fully spent movement. Record whether
+   commands remain, whether Canto starts and exactly when the receiver ends.
+4. **What budget remains?** After rider Take→Back, test one exact-budget
+   destination, one over-budget destination, destination Back and final Wait.
+   Verify the transfer survives Back and no movement is replenished.
+5. **Which follow-up commands remain?** Independently test Take→Drop,
+   Take→Trade and Take→another transfer from the same baseline. Record actual
+   menu choices and all three participants' flags; do not infer these from
+   the first successful Take or from Rescue's different completion path.
+6. **Whose ended flags change?** Repeat with an already-ended donor and an
+   already-ended passenger, then compare against unended controls. Player/NPC
+   alliance, status and fog variants remain explicit later shared-condition
+   cases unless this initial evidence shows they are necessary to the selected
+   supported contract.
+
+Use normal command input after clearly labeled controlled setup, with before/
+after snapshots and explicit expected records. Add comparison tests only from
+observed results. These questions are exact enough to unblock S1 without asking
+an observer to investigate all of Fire Emblem at once.

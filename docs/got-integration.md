@@ -124,3 +124,7 @@ finite staff/items, inventory/support/Canto, defeat-boss/protect objectives and
 rollback boundaries. Removed obsolete care-charge/beacon/XP instructions from
 new-game help; those experiments remain confined to labeled legacy editions.
 TypeScript and diff checks passed after this copy correction.
+
+Secrets full-climb failure diagnosis and repair evidence is tracked in
+[Secrets climb verification](got-secrets-climb-verification.md). The first
+viewport CI failure remains open pending a legitimate-input repair and rerun.

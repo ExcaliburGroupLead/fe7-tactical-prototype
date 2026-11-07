@@ -1,3 +1,4 @@
+import { installStoryTap } from "../got-story/storyTap";
 import { installStoryAdapter } from "../got-story/adapter";
 import { SecretsModel } from "./model";
 import { createSecretsGame } from "./scene";
@@ -271,15 +272,12 @@ function restart(startImmediately: boolean): void {
 function advance(): void { if (ready && !menu.open && !model.state.paused && game?.canAdvance()) { audio.advance(); game.advance(); } }
 
 
-// Native clicks/taps on scenery or dialogue advance exactly once. Interactive UI,
-// text selection, menus, title/ending screens and unfinished actions never do.
-playfield.addEventListener("click", (event) => {
-  const target = event.target instanceof Element ? event.target : null;
-  if (event.defaultPrevented || event.button !== 0 || !target || menu.open ||
-    ["title", "ending"].includes(model.state.stage) ||
-    target.closest("button, a, input, select, textarea, summary, dialog, [role=button], [contenteditable], .story-checkpoint, #tower-controls") ||
-    window.getSelection()?.toString()) return;
-  advance();
+// Canvas touch input can suppress a compatibility click. The shared handler
+// advances once on a deliberate release and keeps controls and gates separate.
+installStoryTap(playfield, {
+  canAdvance: () => ready && !menu.open && !model.state.paused && !["title", "ending"].includes(model.state.stage) && !!game?.canAdvance(),
+  revision: () => `${model.state.stage}:${model.state.lineIndex}`,
+  advance
 });
 
 $("#begin").addEventListener("click", begin);

@@ -1,3 +1,4 @@
+import { installStoryTap } from "../got-story/storyTap";
 import { PrologueModel } from "./model";
 import { createPrologueGame } from "./scene";
 import { PrologueAudio } from "./audio";
@@ -431,12 +432,13 @@ window.addEventListener("keydown", (event) => {
   if (model.state.stage === "title") begin();
   else advance();
 });
-// Background and dialogue taps advance once. Buttons, open menus and lesson
-// inputs retain their own meanings, so a commit cannot also skip the next line.
-document.addEventListener("click", event => {
-  const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest("button, a, input, dialog, #tutorial-panel, #checkpoint-recovery") || menu.open || replacement.open || turnDialog.open || ["title", "ending"].includes(model.state.stage)) return;
-  advance();
+// A touch release works even when Phaser suppresses its synthetic click.
+// Eligibility is captured before lesson input, so a commit never skips a line.
+installStoryTap(field, {
+  canAdvance: () => ready && checkpointMode !== "blocked" && !menu.open && !replacement.open && !turnDialog.open &&
+    !model.state.paused && !["title", "ending"].includes(model.state.stage) && !!game?.canAdvance(),
+  revision: () => `${model.state.stage}:${model.state.lineIndex}`,
+  advance
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open && !replacement.open && !turnDialog.open) openMenu();
