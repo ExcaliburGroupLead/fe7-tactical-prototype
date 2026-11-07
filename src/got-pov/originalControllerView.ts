@@ -5,6 +5,7 @@ import { attackableTilesFromReach, reachableTiles } from "../rules/movement";
 import { evaluateObjective } from "../rules/objectives";
 import { getEquippedWeapon, getItemDefinition, isOnMap, positionKey, terrainAt, unitAt } from "../rules/stats";
 import type { GameState, Position, Unit } from "../rules/types";
+import { originalMovementAnimation, type OriginalWalk } from "./originalMovementPresentation";
 import { originalCommands, originalCommandNote, originalCoordinate, originalModeTitles, originalObjectiveText, originalReadyCount, originalUnitDetails, type OriginalViewCommand } from "./originalViewModel";
 
 export interface OriginalBattleViewOptions {
@@ -28,7 +29,7 @@ export interface OriginalBattleView {
 }
 
 type ControllerResult = ActionResult | ActionResult[] | void;
-type Walk = { unitId: string; path: Position[] };
+type Walk = OriginalWalk;
 const same = (a: Position, b: Position) => a.x === b.x && a.y === b.y;
 const phaseName = (phase: GameState["phase"]) => phase === "player" ? "Player" : phase === "enemy" ? "Enemy" : "NPC";
 
@@ -107,14 +108,6 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   journal.addEventListener("close", () => { if (!destroyed) render(); });
   confirmDialog.addEventListener("close", () => { if (!destroyed) render(); });
 
-  function inferredWalk(before: GameState): Walk | undefined {
-    for (const unit of Object.values(control.state.units)) {
-      const origin = before.units[unit.id];
-      if (!origin || same(origin.position, unit.position)) continue;
-      const route = reachableTiles(before, unit.id).get(positionKey(unit.position));
-      if (route) return { unitId: unit.id, path: [{ ...origin.position }, ...route.path.map(point => ({ ...point }))] };
-    }
-  }
   function dispatch(action: () => ControllerResult, label: string, walk?: Walk) {
     if (destroyed || busy) return;
     stopTimer();
@@ -128,7 +121,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       const results = result ? Array.isArray(result) ? result : [result] : [];
       const changed = beforeRaw !== JSON.stringify(control.state);
       if (changed) {
-        pendingWalk = walk ?? inferredWalk(before);
+        pendingWalk = originalMovementAnimation(before, control.state, walk);
         if (pendingWalk) lastWalk = pendingWalk;
         sessionHistory.push(`${actor ? `${actor}: ` : ""}${label}`);
         if (sessionHistory.length > 100) sessionHistory.shift();
@@ -300,7 +293,10 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       text(result, outcome.victory ? "Victory" : "Defeat");
       button(result, "Continue", options.onExit, "original-result-continue", busy); field.append(result);
     }
-    showPhase();
+    // A phase can change in the committed result before playback ends. Show
+    // its banner afterward instead of letting it expire behind the exchange.
+    if (busy) { phaseAnimation?.cancel(); announcement.hidden = true; }
+    else showPhase();
     if (!busy && !control.finished && control.state.phase !== "player" && !journal.open && !confirmDialog.open) {
       aiTimer = setTimeout(() => { aiTimer = undefined; dispatch(() => control.enemyStep(), `${phaseName(control.state.phase)} action`); }, reduced() ? 200 : 550);
     }

@@ -103,6 +103,10 @@ class SecretsScene extends Phaser.Scene {
       if(stage==='climb'){
         const state=this.towerController.state;x=state.x;y=state.y;
         this.show('bran',x,y,{flip:state.facing<0,texture:Math.abs(state.vx)>1||state.gripping?this.branFrame(state.gripping):'bran'});
+        // Read-only coordinates of the painted sprite, for viewport inspection.
+        // Input/tests never write the controller or substitute its clock.
+        this.game.canvas.dataset.branX=String(this.cast.bran.x);
+        this.game.canvas.dataset.branY=String(this.cast.bran.y);
         this.windowBorder.setStrokeStyle(2,state.completed?0xb8d1b3:0xcab77b,.9);
       }else if(stage==='secret'||stage==='push'){
         x=405;y=310;

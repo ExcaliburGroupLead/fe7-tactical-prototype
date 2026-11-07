@@ -4,6 +4,7 @@ import { STORY_CONTENT } from "../../src/got-story/bridge";
 import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
 import { TIMELINE } from "../../src/got-wolves/model";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
+import { TOWER_CLIMB_ROUTE, towerRouteReached, type TowerControl } from "../helpers/towerRoute";
 
 type Chapter = "wolves" | "secrets";
 const TACTICAL_KEY = "got-pov:release:v1";
@@ -349,13 +350,12 @@ test("Secrets earns a balcony through held input but reload and reentry never in
   await home(page);
 });
 
-type TowerControl = "left" | "right" | "jump" | "climb" | "listen";
-/** Hold shipped controls without altering game state or its clock. Durations are the verified jump/grip route. */
+/** Hold shipped controls without altering game state or its clock. */
 async function towerControls(page: Page, frame: FrameLocator) {
   const touch = !!test.info().project.use.hasTouch;
   const client = touch ? await page.context().newCDPSession(page) : undefined;
   const keys: Record<TowerControl, string> = { left: "a", right: "d", jump: "Space", climb: "w", listen: "e" };
-  async function hold(controls: TowerControl[], until: number | (() => Promise<void>)) {
+  async function hold(controls: TowerControl[], until: () => Promise<void>) {
     await frame.locator(".touch-controls").scrollIntoViewIfNeeded();
     if (touch) {
       const points = [];
@@ -373,8 +373,7 @@ async function towerControls(page: Page, frame: FrameLocator) {
       for (const control of controls) await page.keyboard.down(keys[control]);
     }
     try {
-      if (typeof until === "number") await page.waitForTimeout(until);
-      else await until();
+      await until();
     } finally {
       if (touch) await client!.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       else for (const control of [...controls].reverse()) await page.keyboard.up(keys[control]);
@@ -391,20 +390,19 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
   for (let index = 0; index < CLIMB_INDEX; index++) await advance(frame);
   await expect(frame.locator("body")).toHaveAttribute("data-stage", "climb");
   const input = await towerControls(page, frame);
-  const balcony = (number: number) => async () => {
-    await expect(frame.locator("#checkpoint-note")).toContainText(`Safe balcony ${number} / 5`, { timeout: 10000 });
-  };
   try {
-    await input.hold(["climb"], balcony(1));
-    await input.hold(["right"], 550);
-    await input.hold(["right", "jump"], 400);
-    await input.hold(["climb"], balcony(2));
-    await input.hold(["left"], 200);
-    await input.hold(["climb"], balcony(3));
-    await input.hold(["right", "jump"], 400);
-    await input.hold(["climb"], balcony(4));
-    await input.hold(["right"], 340);
-    await input.hold(["climb"], balcony(5));
+    for (const step of TOWER_CLIMB_ROUTE) {
+      await input.hold(step.controls, async () => {
+        await expect.poll(async () => {
+          const paintedX = await frame.locator("#secrets-canvas canvas").getAttribute("data-bran-x");
+          if (paintedX === null) return false;
+          const x = Number(paintedX);
+          const note = await frame.locator("#checkpoint-note").innerText();
+          const checkpoint = Number(note.match(/Safe balcony (\d)/)?.[1] ?? 0);
+          return towerRouteReached(step.goal, { x, checkpoint });
+        }, { intervals: [16], timeout: 10000, message: `Real tower input reaches ${JSON.stringify(step.goal)}` }).toBe(true);
+      });
+    }
     await expect(frame.locator("#tower-objective")).toHaveText("Listen in the wind");
     await expect(frame.locator("#advance")).toBeDisabled();
     await expect(frame.locator("#heard-lines li")).toHaveCount(0);

@@ -179,3 +179,32 @@ The earlier 3–7-day shared-layer estimate remains low-confidence until these
 specification/evidence gates close. The longest unknown is reference acquisition
 and verification, not drawing another forecast panel. No replacement deadline or
 promise of unattended execution is introduced by this plan.
+
+## Canonical tutorial migration package
+
+The latest direction also moves interactive tutorial movement and combat onto
+this shared engine. The current `got-prologue/tutorial.ts` milestone reducer is
+not sufficient: fixed pixel routes and authored parry/death must not masquerade
+as ordinary movement, HIT or combat resolution.
+
+A dedicated tutorial worker can own new tutorial scenario/runtime/save files and
+the `src/got-prologue` integration after the Take core interface stabilizes. It
+must consume the same controller, reach queries, action legality, paired forecast
+and committed events. The shared-core owner reviews any missing API; the tutorial
+must not add an alternative reducer. Scenario values and named-cast bindings must
+be labeled provisional, never represented as approved character classes.
+
+A story decision is still required. Either provide a clearly identified canonical
+training encounter alongside noncombat narrative staging, or allow the actual
+Waymar/Other fight to have engine-determined branches, defeat/retry or other
+explicitly specified outcomes. Do not force RNG, hit or death flags to preserve
+a fixed scene and then call it normal combat. Story gating can pause for narration
+but cannot rewrite the committed battle result.
+
+Use a separate versioned canonical tutorial save. Preserve old cinematic/milestone
+bytes and offer an explicit legacy-story continuation or new canonical tutorial.
+An old completed lesson is not proof that a canonical action was performed. New
+acceptance covers normal movement/cancel/action/forecast/phase mechanics,
+checkpoint reload during each lesson, interrupted narration or animation,
+unchanged RNG while previewing, and two campaign skins using the same lesson
+runtime. The original prologue's approved artwork remains presentation data.

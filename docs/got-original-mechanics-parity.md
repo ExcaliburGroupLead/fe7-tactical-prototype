@@ -226,3 +226,22 @@ Read this file with `docs/got-integration.md` and the evidence ledger. The
 coordinator owns publication and the canonical runtime integration plan. Update
 rows only after the corresponding implementation and acceptance evidence exist;
 a new combat panel or a passing old deterministic trial is not full parity.
+
+## Viewport follow-up
+
+The canonical renderer now leaves combat confirmation layout to the shared
+forecast panel, so its comparison scrolls internally while Cancel/Confirm stay
+on screen. The mobile command grid reserves space for the original roster's
+actions, including Wait. Phase banners wait until committed combat presentation
+finishes instead of expiring behind it. These are presentation-only changes.
+TypeScript, focused command/forecast tests and the guarded build are rerun for
+this checkpoint; actual desktop/touch and short-landscape bounds remain private
+CI gates, not a claimed local pixel pass.
+
+Movement presentation additionally verifies an actual canonical position change
+before playing a stored route. Back after committed Trade can end commands
+without moving the unit; it must not animate a false return to the pre-trade
+square. Five focused regressions cover original routes, this committed case,
+ordinary rollback, Canto rollback and mismatched proposed endpoints. They pass.
+Full TypeScript/build rerun waits for the concurrent Take interface additions;
+that pending integration is not a failure of the tested movement helper.

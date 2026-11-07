@@ -32,12 +32,13 @@ body[data-pov-release="true"] .original-battle #pov-board {
 @keyframes original-walk { 50% { transform: translateY(-3px); } }
 .original-battle .pov-coordinate { z-index: 3; color: #f5ffe1; font-size: 9px; text-shadow: 0 1px 2px #152a14; }
 .original-battle .pov-tile-hp { z-index: 3; }
-body[data-pov-release="true"] .original-battle .original-panel,
-body[data-pov-release="true"] .original-battle #pov-panel {
+body[data-pov-release="true"] .original-battle .original-panel:not([data-mode="attack-confirm"]) {
   position: absolute; z-index: 5; top: 12px; right: 12px; left: auto; bottom: auto; width: 250px; max-height: calc(100% - 78px);
   overflow: auto; overscroll-behavior: contain; padding: 10px; margin: 0; border: 2px solid #bacce4; border-radius: 7px;
   background: linear-gradient(135deg,#163964f5,#10253ef5); box-shadow: 0 4px 0 #0c1929,0 8px 20px #0008; display: block;
 }
+/* Forecast layout comes from the shared paired-forecast panel: keep its flex
+   column and fixed action row rather than scrolling the entire confirmation. */
 .original-panel h2 { font-size: 17px; color: #ffe8b5; margin: 0 0 6px; }
 .original-panel p { margin: 5px 0; font-size: 12px; line-height: 1.35; }
 .original-command-list { display: grid; gap: 5px; margin-top: 6px; }
@@ -75,16 +76,14 @@ body[data-pov-release="true"] .original-battle #pov-panel {
 .original-outcome p { font: bold 30px Georgia,serif; color: #ffe6ac; }
 @media(max-width:760px) {
   .original-status { min-height: 43px; padding: 5px 7px; }.original-status h2 { font-size: 14px; }.original-status p { font-size: 10px; }
-  body[data-pov-release="true"] .original-battle #pov-board { top: 6px; left: 50%; transform: translateX(-50%); width: min(calc(100% - 12px),calc((100cqh - 274px) * var(--map-ratio))); }
-  body[data-pov-release="true"] .original-battle .original-panel,
-  body[data-pov-release="true"] .original-battle #pov-panel { top: auto; bottom: 67px; left: 6px; right: 6px; width: auto; max-height: 197px; padding: 7px; display: block; }
+  body[data-pov-release="true"] .original-battle #pov-board { top: 6px; left: 50%; transform: translateX(-50%); width: min(calc(100% - 12px),calc((100cqh - 302px) * var(--map-ratio))); }
+  body[data-pov-release="true"] .original-battle .original-panel:not([data-mode="attack-confirm"]) { top: auto; bottom: 67px; left: 6px; right: 6px; width: auto; max-height: 225px; padding: 7px; display: block; }
   .original-panel h2 { font-size: 15px; margin: 0 0 3px; }.original-panel p { font-size: 11px; margin: 3px 0; }
   .original-command-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; margin-top: 4px; }
   .original-battle .original-command-list button { font-size: 12px; padding: 5px 8px; }
   .original-unit-details { margin: 2px 0; padding: 2px 0; }.original-unit-details summary { min-height: 25px; font-size: 11px; }
   .original-field-controls { gap: 4px; padding: 6px; }.original-field-controls p { font-size: 10px; }.original-field-controls button { font-size: 11px; padding: 6px 10px; }
-  body[data-pov-release="true"] .original-battle #pov-panel { max-height: calc(100% - 80px); width: calc(100% - 12px); }
-  body[data-pov-release="true"] .original-battle #pov-panel #pov-forecast { max-height: none; }
+  .original-panel[data-mode="command"] .original-command-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .original-token-mark { font-size: 8px; min-width: 11px; }.original-battle .pov-coordinate { font-size: 8px; }
 }
 @media(prefers-reduced-motion:reduce) { .original-token[data-walking] svg { animation: none; } }
