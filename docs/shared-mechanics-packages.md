@@ -1,0 +1,181 @@
+# Shared mechanics implementation packages
+
+Updated November 7, 2026. This breaks the [completion inventory](shared-engine-completion.md)
+into work that can be verified independently. It is a plan, not evidence that the
+unfinished features are implemented. The withdrawn deadline does not reduce any gate.
+
+## Foundation already in the integration branch
+
+The canonical GoT entry now consumes the original `GameState`, `BattleController`,
+actions, movement, combat and phase/AI modules. The first scenario is the exact
+original playable company. Two more maps consume the same rules and equipment.
+Forecasts call the original calculation without consuming RNG; animation receives
+only already-resolved `ActionResult.rounds`. Three-trial controller plans, strict
+save/rollback cases and cross-entry presentation tests exist. Private browser CI
+and screenshot review are still required for the final integrated head.
+
+This is the implemented baseline, not the complete shared product. Existing
+unsupported guards remain truthful. In particular, neither the old GoT XP system
+nor trial-wide roster restoration is automatically a shared campaign rule.
+
+## Ownership and dependency boundaries
+
+- **Support specification:** the original-rules worker is inspecting Take/Give,
+  Trade chains, carrier outcomes and Canto evidence. This stage is read-only.
+  A narrowly approved implementation package may subsequently own
+  `src/rules/actions.ts`, `src/battleController.ts` and support fixtures.
+- **Presentation/host:** the controller-view worker owns `originalControllerView`
+  and its command view model. The host/forecast worker owns `originalHost`,
+  `originalCombatPresentation`, forecast and main-shell routing. They consume
+  shared APIs and do not add rules in DOM callbacks.
+- **Shared type/action/event integration:** one designated worker must serialize
+  edits to `src/rules/types.ts`, `actions.ts`, `phases.ts` and `battleController.ts`.
+  Other packages can build independent pure modules and tests in parallel, but
+  should not concurrently patch these central files.
+- **Verification/publication:** the trial verifier owns legal player-input plans
+  and full release flows. The integration coordinator owns final exact-head CI,
+  screenshot review, asset boundary and private-branch publication.
+- **Progression, conditions and campaign events:** implementation owners are not
+  yet assigned. Agree their contracts and evidence first; do not silently reuse
+  the former independent GoT reducers as authoritative mechanics.
+
+## Package A: support and committed action economy
+
+Read `src/content/evidenceLedger.ts`, the checked-in FE7 manifests and current
+support/Canto tests together. `EXT-TAKE-01/02` positively establishes carrier
+transfer, retained commands and the observed rider's Back-to-Canto sequence.
+It does not establish every Take prerequisite, foot/exhausted movement variant,
+Take-to-Drop chain or Give action. Repeated/multi-partner Trade, carrier death and
+flier Canto mappings remain unobserved. The existing one-Trade cap is a documented
+controller restriction, not a demonstrated FE7 limit.
+
+First deliverable: a case-by-case evidence matrix and legal/illegal fixture plan.
+Then implement only the verified Take slice through one action/controller path,
+with exact ownership, reciprocal carry links, atomic rejection, action budget,
+cancellation, persistence and two-scenario input acceptance. Broader transfers
+need new observations rather than deleting the current safety guards.
+
+Evidence constraint: this synthetic source snapshot contains observation JSON
+and tests, but not `tools/reference`, the recorded narrative observation reports,
+or a local reference runtime. Existing manifests are prior evidence, not a fresh
+emulator replay. Recover the original authorized harness/evidence through a
+supported source before claiming new reference observations.
+
+## Package B: committed event contract
+
+The original action result currently exposes combat rounds, objective completion
+or `none`; its return path now reaches the GoT renderer unchanged. This is enough
+for exact combat playback, but not an EXP/event system that needs precise staff,
+item, support, recruitment and progression facts.
+
+Add an additive, typed committed-event record in the shared layer, with stable
+identity and explicit action/phase provenance. Emit once while the canonical
+operation succeeds atomically. The renderer, XP and campaign subscribers consume
+those facts; none may run the action again or infer RNG outcomes from a visual.
+Keep existing `ActionResult.rounds` consumers compatible. Verify invalid actions
+emit nothing, repeated presentation/loads do not duplicate events and phase-start
+facts remain ordered around combat and objective evaluation.
+
+This package is infrastructure, not permission to invent reward formulas or
+status order. It can be built before those policy modules are selected.
+
+## Package C: progression, equipment experience and promotion
+
+Original `Unit`/`GameState` has no level, EXP, growth or promotion record. The
+independent `gameplay-lab` uses provisional cumulative career XP, fixed or seeded
+growth and level-five class paths; that is not verified FE7 progression.
+
+Specify and evidence: combat/staff/kill/zero-damage EXP, weapon EXP, level caps,
+growth timing and RNG consumption, stat caps, promotion eligibility/items/class
+bonuses and any level-reset policy. Preserve the owner's fixed-class direction;
+do not infer named-cast stats or turn the old prototype numbers into approval.
+Implement one shared pure progression module consuming Package B facts, then
+integrate its effects at the specified canonical action boundary.
+
+Acceptance includes exact threshold crossings, caps, misses and zero damage,
+kill/assist attribution, no repeated rewards, inventory/promotion atomicity,
+forecast changes after real stat gains and save/reload across two distinct
+scenario catalogs. The current trial save validator deliberately fixes roster
+stats/classes, so progression requires a new content/schema contract rather than
+loosening that validator without an explicit migration boundary.
+
+## Package D: statuses, items, weather and fog
+
+Separate four independent specifications rather than one large permissive mode:
+
+1. Status damage/order/countdown/expiry, especially poison plus fort healing;
+   sleep/silence/berserk control and targeting; cure/Restore effects. Current
+   phase code rejects status timing. Partial sleep/silence eligibility checks
+   are not complete effects.
+2. Non-healing staff/items: exact effect, range/rank, durability and expiry.
+   Existing type alternatives are not executable implementations.
+3. Weather: verified per-terrain/per-movement-type tables and timing. The
+   present lookup intentionally rejects absent tables; no generic multiplier.
+4. Fog: visibility/reveal state, hidden collision commitment, remaining actions,
+   target/AI visibility and persistence. The isolated path-stop helper does not
+   authorize a playable fog action.
+
+Each package needs shared reducer/unit cases and normal-input acceptance with
+visibility and condition changes. Persist only canonical conditions, not visual
+annotations. Two campaigns must use the same implemented policies. Keep missing
+specifications visible rather than catching errors and pretending the action
+succeeded.
+
+## Package E: campaign persistence, events and recruitment
+
+The current canonical three-trial wrapper deliberately creates the original
+roster per stage and carries RNG. This verifies baseline reuse, not a persistent
+campaign economy or casualty policy. The current strict validator is specific
+to those three content fixtures.
+
+Define a content-keyed shared campaign contract for persistent units, inventory,
+progression, death/recovery, checkpoints, victory/defeat and objective transitions.
+Add a deterministic, versioned event system with once-only processed IDs and
+explicit trigger ordering. Story/UI receives presentation requests; it cannot
+mutate battle state independently. Recruitment needs actual eligibility,
+conversation/action-cost and faction-change rules or explicit scenario policy.
+Do not infer a universal Talk/recruit rule from the existence of story dialogue.
+
+Acceptance: two unrelated campaign fixtures reuse the same event and save
+modules; interrupted/reloaded events do not double-recruit, replay rewards or
+reapply stat changes; required-unit loss takes the specified precedence;
+invalid content or edition is rejected without deleting raw saves. Continue the
+existing source/art/ROM output boundary. The scripted prologue stays explicitly
+authored staging until it consumes this canonical event contract.
+
+## Package F: objective and AI fidelity boundaries
+
+Defeat-boss, rout, exact-tile Seize and turn-count defense currently execute.
+The optional defense tile has no loss implementation. Define or observe that
+loss rule before exposing a location-defense scenario. Test simultaneous
+required-unit loss and victory with explicit precedence.
+
+Current stationary/attack-in-range/aggressive AI are named simple profiles.
+Recovery is rejected, and exact FE7 per-chapter priorities/tie-breaks are not
+validated. Implement recovery only from an evidenced or explicitly selected
+profile. Do not label these policies exact FE7 AI without corresponding evidence.
+
+The seeded generator and two-roll displayed-hit behavior support deterministic
+save replay. Exact ROM RNG stream/consumption is an explicitly unresolved fidelity
+boundary, not a reason to replace the current generator silently. Keep that claim
+separate from whether the game has functioning combat RNG.
+
+## Ordered completion gates
+
+1. Finish the current canonical entry's exact-artifact desktop/touch flows,
+   visual review, cancellation/interruption, support and save compatibility.
+2. Close Package A evidence and approve its narrow implementation ownership;
+   prepare Package B's additive contract in parallel.
+3. Assign independent progression, condition and campaign-event workers only
+   after policy inputs and central integration ownership are clear.
+4. Re-run the complete suite, two-campaign parity, malformed-save tests and
+   actual-input artifact checks after each integrated package. Earlier passing
+   tests do not accept a later head.
+5. Only call the reusable layer complete once all intended features are either
+   implemented and accepted or explicitly resolved out of the intended contract.
+   Unknown reference behavior is an open dependency, not a completed feature.
+
+The earlier 3–7-day shared-layer estimate remains low-confidence until these
+specification/evidence gates close. The longest unknown is reference acquisition
+and verification, not drawing another forecast panel. No replacement deadline or
+promise of unattended execution is introduced by this plan.
