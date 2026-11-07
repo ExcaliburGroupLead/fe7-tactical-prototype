@@ -1,0 +1,18 @@
+{
+  "schema": "exact-nearest-background-conversion.v1",
+  "source": "execution-hill-v02-master.png",
+  "source_sha256": "3a9edc1f3cc56469228dccd978bd402519dcb8f5246fdca3c53bdd14f198a2c6",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "output": "execution-hill.png",
+  "output_sha256": "740d45ddf549c8c1930cb7079241d0fcb1b51094155c4335be3ddb6dcf54ab67",
+  "output_size": [
+    768,
+    512
+  ],
+  "sampling": "floor((output pixel center) * source dimensions / output dimensions); copy exact source RGBA.",
+  "lossy": true,
+  "png_roundtrip": true
+}
