@@ -49,8 +49,8 @@ jobs:
       - run: npx playwright test tests/e2e/integrated-story.spec.ts tests/e2e/visual-workshop.spec.ts
       - run: npx playwright test --config=playwright.release.config.ts --project=chromium-desktop --project=chromium-touch
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
-          name: integrated-test-failures
+          name: integrated-browser-evidence
           path: test-results/
           retention-days: 3

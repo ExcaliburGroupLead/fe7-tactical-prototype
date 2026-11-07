@@ -24,3 +24,10 @@ A proposed `Integrated browser game` workflow checks the private checkout with r
 Independent review also identified and fixed chapter-transition scrolling and nested workshop navigation. The standalone visual-only build retains its no-game-link production behavior. The workshop now stays in its frame when embedded; standalone links target the explicit game page. Browser regressions are being added.
 
 Physical Mac/Safari and physical mobile remain untested. A successful Linux Chromium run will not establish those gates.
+
+## Browser and package checkpoint
+
+- Full immutable package generation passed: 133 production files, 137 served files, 140 packaged files. Browser play remains the primary delivery; the package is a verification fallback.
+- Added 10 integrated desktop/touch cases using actual input for menus, chapter checkpoints, Wolves completion/replay/next, bridge rejection and Secrets climb reentry. TypeScript and test discovery pass.
+- Both normal and approved escalated local Chromium attempts failed before page interaction because this executor rejects Chromium local socket creation. The existing CUA browser could not reach the shell loopback server either. These are not game-test failures or passes. Private CI runs browser acceptance with real assets.
+- Full Secrets tower/listening-to-ending browser acceptance remains outstanding beyond checkpoint/reentry coverage.
