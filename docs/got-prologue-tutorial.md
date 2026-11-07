@@ -18,10 +18,36 @@ browser regression authoring remain available. Browser execution must be verifie
 in private CI, not described as passed locally. Scope is `src/got-prologue`, its
 focused tests, and this record; the integration coordinator owns shared release docs.
 
-- [ ] Implement coherent map movement, rollback and turn gates.
-- [ ] Overlay all game controls and remove backward dialogue navigation.
+- [x] Implement map selection, fast visible provisional movement, optional Back and immediate Wait.
+- [x] Overlay game controls, add turn announcements and remove backward dialogue navigation.
 - [ ] Verify unit/type/build checks and update actual-input desktop/touch tests.
 - [ ] Verify remote publication and private CI through the coordinator.
+
+### Runtime checkpoint
+
+The first lesson is now select Will → tap the blue square → Wait. Back is optional
+and restores the uncommitted unit to its turn-start position. The actual sprite
+walks the five-point authored lane in 320 ms, rather than leaving a ghost. The
+lesson offers one legal destination, not a newly invented full terrain map. The
+selected route is shown as blue square cells over a visible 32-pixel grid.
+Actions and save milestones remain atomic; reload discards uncommitted movement.
+Attack and End Turn remain the authored parry and enemy response, with visible
+Player Turn/Enemy Turn banners. Story playback runs four times faster while
+preserving original event timing/outcomes in the model.
+
+All controls live within a viewport-sized scene. Dialogue taps move forward only;
+read-only journal entries retain dialogue and committed actions. Narrative prose
+is explicitly labeled Narration without a face; spoken text carries the speaker's
+name and a crop from that character's existing runtime sprite. Mixed speech and
+prose are visually separate within the same passage, preserving passage indices.
+Actual detailed Will/Waymar/Gared face sheets were not found; the sprite-face
+fallback is not a claim that detailed sheet portraits have been imported.
+No runtime asset or package allowlist addition was needed.
+
+Focused prologue validation: **148 tests passed**. TypeScript reached only pending
+other-worker model/test mismatches; no prologue error was reported. Actual-input
+browser tests are being updated for the new flow and remain unexecuted locally
+because of the previously established Chromium socket restriction.
 
 # The Others Return tutorial
 
@@ -35,6 +61,11 @@ Waymar still encounters the Other, falls, rises and kills Will. Gared still
 escapes south. The tutorial does not offer an alternate victory over the
 Other, assign final classes or HP to the cast, or change FE7 rules. The
 subsequent Signal Drill remains a separate neutral mechanics encounter.
+
+## Earlier acceptance record (superseded interaction details)
+
+The following November 2 record is historical. Its mandatory Back, ghost-only
+preview, Previous controls and old labels are no longer the active UI contract.
 
 ## Four lessons
 

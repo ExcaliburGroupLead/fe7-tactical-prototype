@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beatDuration, stageAt } from "../../src/got-prologue/choreography";
-import { copyTutorialView, tutorialStaging, tutorialTargetAt, type TutorialView } from "../../src/got-prologue/tutorialPresentation";
+import { copyTutorialView, provisionalPosition, TUTORIAL_MOVE_MS, tutorialStaging, tutorialTargetAt, type TutorialView } from "../../src/got-prologue/tutorialPresentation";
 
 describe("tutorial scene presentation", () => {
   it("holds movement at its actual origin even after time passes, then resumes the authored route", () => {
@@ -12,7 +12,7 @@ describe("tutorial scene presentation", () => {
     expect(tutorialStaging("approach",0,3400,false,{hold:false}).cast.will.y).toBe(272);
   });
 
-  it("keeps the real actor at its origin when previewing and cancelling a destination", () => {
+  it("keeps the immutable base staging at its origin for reversible presentation movement", () => {
     const preview:TutorialView={hold:true,selected:"will",preview:{actor:"will",x:368,y:272},route:[[368,432],[368,272]]};
     const staged=tutorialStaging("approach",0,0,false,preview);
     expect([staged.cast.will.x,staged.cast.will.y]).toEqual([368,432]);
@@ -52,5 +52,21 @@ describe("tutorial scene presentation", () => {
     expect(tutorialTargetAt({x:390,y:300},actors,[{id:"destination",x:368,y:300}])).toBe("destination");
     expect(tutorialTargetAt({x:391,y:300},actors,[{id:"destination",x:368,y:300}])).toBeNull();
     expect(tutorialTargetAt({x:0,y:0},actors,[])).toBeNull();
+  });
+});
+
+describe("fast provisional unit movement", () => {
+  const view: TutorialView = {hold:true, selected:"will", preview:{actor:"will",x:368,y:272},route:[[368,432],[368,400],[368,368],[368,336],[368,304],[368,272]]};
+  it("visibly interpolates along the route and reaches the destination in 320ms", () => {
+    expect(TUTORIAL_MOVE_MS).toBeLessThanOrEqual(400);
+    expect(provisionalPosition(view,0)).toEqual({x:368,y:432});
+    expect(provisionalPosition(view,160)).toEqual({x:368,y:352});
+    expect(provisionalPosition(view,320)).toEqual({x:368,y:272});
+    expect(provisionalPosition(view,500)).toEqual({x:368,y:272});
+  });
+  it("Back removes the provisional position; reduced motion reaches the same endpoint", () => {
+    expect(provisionalPosition({hold:true,selected:"will"},160)).toBeNull();
+    expect(provisionalPosition(view,0,true)).toEqual({x:368,y:272});
+    expect(view.preview).toEqual({actor:"will",x:368,y:272});
   });
 });

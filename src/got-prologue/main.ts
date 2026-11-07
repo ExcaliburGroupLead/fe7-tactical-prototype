@@ -1,9 +1,9 @@
 import { PrologueModel } from "./model";
 import { createPrologueGame } from "./scene";
 import { PrologueAudio } from "./audio";
-import { PIXELFX_LICENSE_URL, PIXELFX_NOTICE_URL } from "./assets";
+import { ART, PIXELFX_LICENSE_URL, PIXELFX_NOTICE_URL } from "./assets";
 import { loadTutorialSave, saveTutorialGame, RELEASE_TUTORIAL_SAVE_KEY, TUTORIAL_SAVE_KEY, type TutorialLoadResult, type TutorialSaveResult } from "./tutorialPersistence";
-import { applyTutorialAction, createTutorialState, lessonForPassage, rewindTutorialProgress, TUTORIAL_CONTENT_ID, type TutorialAction } from "./tutorial";
+import { applyTutorialAction, createTutorialState, lessonForPassage, TUTORIAL_CONTENT_ID, type TutorialAction } from "./tutorial";
 import { createTutorialUI } from "./tutorialUI";
 import type { Stage } from "./story";
 import "./styles.css";
@@ -27,7 +27,7 @@ app.innerHTML = `
       <div class="scene-column">
         <div class="scene-heading"><span id="chapter-label">PROLOGUE</span><span class="location"><span aria-hidden="true">◇</span> BEYOND THE WALL</span></div>
         <section class="playfield" aria-label="The haunted forest">
-          <div id="prologue-canvas" aria-label="The haunted forest. Characters move with the story; use Previous and Next to follow the scene."></div>
+          <div id="prologue-canvas" aria-label="The haunted forest. Characters move with the story; tap to continue dialogue or select a highlighted character."></div>
           <div class="scene-vignette" aria-hidden="true"></div>
           <div class="scene-caption" id="scene-caption" aria-hidden="true">THE HAUNTED FOREST</div>
           <div id="tutorial-map-controls" aria-label="Tutorial map controls"></div>
@@ -52,11 +52,10 @@ app.innerHTML = `
         <section id="tutorial-panel" class="tutorial-panel" aria-label="Current tutorial lesson" hidden></section>
         <p id="tutorial-error" role="alert"></p>
         <section class="dialogue-ribbon" id="story-controls" aria-label="Current dialogue" tabindex="-1">
-          <div class="speaker-block"><span class="eyebrow" id="dialogue-kind">YOUR STORY</span><h2 id="speaker-name">Beyond the Wall</h2><span class="speaker-line" aria-hidden="true"></span></div>
-          <p class="dialogue-text" id="dialogue-text" aria-live="polite" aria-atomic="true">A patrol of the Night's Watch ventures into the haunted forest.</p>
+          <div class="speaker-block"><span class="dialogue-portrait" id="dialogue-portrait" role="img" hidden></span><span class="eyebrow" id="dialogue-kind">YOUR STORY</span><h2 id="speaker-name">Beyond the Wall</h2><span class="speaker-line" aria-hidden="true"></span></div>
+          <div class="dialogue-copy"><p class="dialogue-text" id="dialogue-text" aria-live="polite" aria-atomic="true">A patrol of the Night's Watch ventures into the haunted forest.</p><p id="dialogue-narration" class="dialogue-narration" hidden></p></div>
           <div class="story-navigation" id="story-navigation" role="group" aria-label="Story navigation" hidden>
-            <button type="button" class="advance-button previous-button" id="previous" disabled><span aria-hidden="true">←</span> Previous<small>LEFT ARROW</small></button>
-            <button type="button" class="advance-button" id="advance">Next <span aria-hidden="true">→</span><small>ENTER / RIGHT ARROW</small></button>
+            <button type="button" class="advance-button" id="advance">Next <span aria-hidden="true">→</span><small>TAP ANYWHERE</small></button>
           </div>
         </section>
       </div>
@@ -74,12 +73,22 @@ app.innerHTML = `
     <div class="menu-heading"><div><p class="eyebrow">THE OTHERS RETURN</p><h2 id="menu-title">The watch can wait.</h2></div><button type="button" class="close-menu" id="menu-close" aria-label="Close menu and resume">×</button></div>
     <nav class="menu-tabs" aria-label="Menu sections"><button type="button" data-panel="pause">Pause</button><button type="button" data-panel="help">Controls</button><button type="button" data-panel="journal">Journal</button><button type="button" data-panel="credits">About</button></nav>
     <div id="panel-pause" class="menu-panel"><p>Your place in the forest is kept.</p><button class="primary" type="button" id="resume">Return to the story <span aria-hidden="true">→</span></button><label class="motion-setting"><input type="checkbox" id="reduced-motion"> Reduce motion and flashes</label><button class="text-control restart-control" type="button" id="restart">Restart from the beginning</button></div>
-    <div id="panel-help" class="menu-panel" hidden><h3>Learn through the ranging.</h3><p>Read the story and follow its four guided lessons. Select the highlighted character, preview a route or target, then commit the command. Back cancels a preview. Next becomes available after the required action finishes.</p><dl class="control-list"><div><dt>Select / target</dt><dd>Click, tap or use the lesson buttons</dd></div><div><dt>Next passage</dt><dd>Right arrow, Enter or Space</dd></div><div><dt>Previous passage</dt><dd>Left arrow; repeats the reached lesson</dd></div><div><dt>Pause / resume</dt><dd>Escape</dd></div></dl><p>Wait commits movement and ends a unit's action. Confirm attack spends Waymar's action; End player phase lets the enemy respond. Escape commits Gared's move and the exit objective.</p><p class="small-note">The prologue's story outcomes are fixed. The opening clash teaches forecasting and commitment; ordinary combat numbers, care and progression continue in the tactical encounter. Sound is optional, with reduced motion in the menu.</p></div>
+    <div id="panel-help" class="menu-panel" hidden><h3>Learn through the ranging.</h3><p>Read the story and follow its four guided lessons. Select the highlighted character, tap a blue square to move or a red enemy to attack. Back returns an uncommitted move to the starting square. Next becomes available after the required action finishes.</p><dl class="control-list"><div><dt>Select / target</dt><dd>Click, tap or use the lesson buttons</dd></div><div><dt>Next passage</dt><dd>Right arrow, Enter or Space</dd></div><div><dt>Earlier dialogue</dt><dd>Read the Journal; dialogue only moves forward</dd></div><div><dt>Pause / resume</dt><dd>Escape</dd></div></dl><p>Wait commits movement and ends a unit's action. Confirm attack spends Waymar's action; End Turn lets the enemy respond. Escape commits Gared's move and the exit objective.</p><p class="small-note">The prologue's story outcomes are fixed. The opening clash teaches forecasting and commitment; ordinary combat numbers, care and progression continue in the tactical encounter. Sound is optional, with reduced motion in the menu.</p></div>
     <div id="panel-journal" class="menu-panel" hidden><h3>A record of the ranging.</h3><p id="journal-empty">Your account begins when you enter the forest.</p><ol id="journal-lines" class="journal-lines"></ol></div>
     <div id="panel-credits" class="menu-panel" hidden><h3>A story beyond the Wall.</h3><p>An original directed adaptation of the opening prologue of <em>A Game of Thrones</em> by George R. R. Martin. Dialogue is newly written for this scene.</p><p>The story follows the book's encounter and outcomes. Gared's on-screen flight south is an adaptation; the White Walker's appearance follows the selected television-inspired art direction.</p><p>Forest scenery is adapted from <a href="https://free-game-assets.itch.io/free-winter-nature-pixel-game-backgrounds" target="_blank" rel="noreferrer">CraftPix Free Winter Nature Pixel Game Backgrounds</a>, acquired from its official distribution page. Characters and scenery use the project's simplified pixel artwork.</p><p>Encounter effects are exported from <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noreferrer">PixelFX by Patch / Hugo Duprez</a>. <a href="${PIXELFX_LICENSE_URL}" target="_blank" rel="noreferrer">MIT license</a> · <a href="${PIXELFX_NOTICE_URL}" target="_blank" rel="noreferrer">Notices</a>.</p><p class="small-note">Ambient wind and story tones are synthesized locally. No external audio recording is used.</p></div>
   </dialog>
   <dialog id="checkpoint-confirm" aria-labelledby="checkpoint-confirm-title"><h2 id="checkpoint-confirm-title">Replace the saved tutorial?</h2><p>This replaces the tutorial's checkpoint with your current committed place. Tactical progress and older story-only saves stay untouched. The existing tutorial checkpoint cannot be recovered afterward.</p><div class="checkpoint-actions"><button type="button" class="quiet" id="checkpoint-confirm-cancel">Cancel</button><button type="button" class="primary" id="checkpoint-confirm-replace">Replace checkpoint</button></div></dialog>
-  <dialog id="tutorial-turn-dialog" aria-labelledby="tutorial-turn-title"><h2 id="tutorial-turn-title">End the player phase?</h2><p>Waymar's attack is committed. Confirm to let the enemy respond; Cancel keeps the player phase open.</p><div class="checkpoint-actions"><button type="button" class="quiet" id="tutorial-turn-cancel">Cancel</button><button type="button" class="primary" id="tutorial-turn-confirm">Confirm end phase</button></div></dialog>`;
+  <dialog id="tutorial-turn-dialog" aria-labelledby="tutorial-turn-title"><h2 id="tutorial-turn-title">End Turn?</h2><p>Waymar's attack is committed. Confirm to let the enemy respond; Cancel keeps the player phase open.</p><div class="checkpoint-actions"><button type="button" class="quiet" id="tutorial-turn-cancel">Cancel</button><button type="button" class="primary" id="tutorial-turn-confirm">End Turn</button></div></dialog>`;
+
+// The scene is the viewport. HUDs are children of it, never document rows.
+const field = document.querySelector(".playfield")!;
+for (const selector of [".masthead", ".scene-heading", "#tutorial-phase", "#tutorial-panel", "#tutorial-error", "#story-controls", ".checkpoint-recovery"])
+  field.append(document.querySelector(selector)!);
+const transition = document.createElement("div");
+transition.id = "turn-transition"; transition.className = "turn-transition"; transition.setAttribute("role", "status"); transition.hidden = true; field.append(transition);
+const legend = document.createElement("div"); legend.className = "unit-legend"; legend.setAttribute("aria-label", "Unit categories");
+legend.innerHTML = '<span data-faction="player">Blue · Your units</span><span data-faction="enemy">Red · Enemy</span><span data-faction="ally">Green · Ally</span><span data-faction="support">Yellow · Support</span>';
+field.append(legend);
 
 const model = new PrologueModel();
 let tutorial = createTutorialState();
@@ -100,6 +109,8 @@ let recoveryMessage = "";
 let checkpointSaveFailed = false;
 let observedCheckpoint = checkpointSignature();
 let completionSent = false;
+let lastPhase = "";
+let phaseTimer = 0;
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const menu = $<HTMLDialogElement>("#menu-dialog");
 const replacement = $<HTMLDialogElement>("#checkpoint-confirm");
@@ -218,22 +229,36 @@ function render(): void {
   const lineKey = `${stage}|${line?.speaker}|${line?.text}`;
   if (lastDialogue !== lineKey) {
     lastDialogue = lineKey;
-    $("#dialogue-kind").textContent = ending ? "END OF PROLOGUE" : line ? "THE RANGING" : "YOUR STORY";
-    $("#speaker-name").textContent = line?.speaker ?? (title ? "Beyond the Wall" : ending ? "One man returns" : actor === "will" ? "Will" : "Gared");
+    const narration = !line || line.kind === "narration";
+    $("#story-controls").dataset.dialogueKind = narration ? "narration" : "speech";
+    $("#dialogue-kind").textContent = narration ? "NARRATION" : "SPEAKING";
+    const portraits: Record<string, string> = { Will: ART.will, "Waymar Royce": ART.waymar, Gared: ART.gared };
+    const portrait = $("#dialogue-portrait"), source = line && portraits[line.speaker];
+    portrait.hidden = narration || !source;
+    portrait.style.backgroundImage = source && !narration ? `url("${source}")` : "none";
+    portrait.setAttribute("aria-label", source && line ? `${line.speaker}, sprite portrait` : "Portrait unavailable");
+    $("#speaker-name").textContent = line?.kind === "narration" ? "Narrator" : line?.speaker ?? (title ? "Beyond the Wall" : ending ? "One man returns" : actor === "will" ? "Will" : "Gared");
+    $("#dialogue-narration").hidden = !line?.narration;
+    $("#dialogue-narration").textContent = line?.narration ? `Narration: ${line.narration}` : "";
     $("#dialogue-text").textContent = line?.text ?? (title ? "A patrol of the Night's Watch ventures into the haunted forest." : ending ? "The truth has a long road south. This account ends here." : model.beat.title + ".");
   }
   $("#story-navigation").hidden = title;
   tutorialUI.render();
   const enemyResponse = model.index === 18 && tutorial.progress.endTurn === 1;
   $("#tutorial-phase").hidden = !lessonForPassage(model.index) && !enemyResponse;
-  $("#tutorial-phase").textContent = enemyResponse ? "Enemy phase · The Other responds" : "Player phase · Follow the highlighted lesson";
+  $("#tutorial-phase").textContent = enemyResponse ? "Enemy Turn · The Other responds" : "Player Turn";
+  const phaseKey = title || ending ? "" : enemyResponse ? "enemy" : lessonForPassage(model.index) ? `player-${model.index === 17 ? 16 : model.index}` : "";
+  if (phaseKey && phaseKey !== lastPhase) {
+    lastPhase = phaseKey; clearTimeout(phaseTimer);
+    transition.textContent = enemyResponse ? "Enemy Turn" : "Player Turn"; transition.dataset.phase = enemyResponse ? "enemy" : "player"; transition.hidden = false;
+    phaseTimer = window.setTimeout(() => { transition.hidden = true; }, 650);
+  }
   document.body.dataset.tutorialPhase = enemyResponse ? "enemy" : "player";
   $("#tutorial-error").textContent = tutorialError;
   $<HTMLButtonElement>("#begin").disabled = !ready || checkpointMode === "blocked";
   $<HTMLButtonElement>("#advance").disabled = !ready || paused || !game?.canAdvance();
-  $<HTMLButtonElement>("#previous").disabled = !ready || paused || !model.canPrevious;
   if (integrated) $<HTMLButtonElement>("#continue-tactical").disabled = !ending || paused || checkpointMode === "blocked" || completionSent;
-  $("#control-hint").textContent = title ? "Enter the forest to learn the controls." : ending ? "Tutorial complete. Continue to tactics or replay the lessons." : lessonForPassage(model.index) && document.body.dataset.tutorialComplete === "false" ? "Complete the highlighted tutorial action before continuing." : game?.canAdvance() ? "Next continues; Previous revisits the scene and repeats any reached lesson." : "Watch the committed action finish. Next will be ready in a moment.";
+  $("#control-hint").textContent = title ? "Enter the forest to learn the controls." : ending ? "Tutorial complete. Continue to tactics or replay the lessons." : lessonForPassage(model.index) && document.body.dataset.tutorialComplete === "false" ? "Complete the highlighted tutorial action before continuing." : game?.canAdvance() ? "Tap anywhere to continue. Earlier dialogue is in the Journal." : "Watch the committed action finish. Next will be ready in a moment.";
   $("#passage-count").hidden = title;
   $("#passage-count").textContent = `${Math.min(model.index + 1, model.total)} / ${model.total}`;
   audio.setPaused(paused);
@@ -243,16 +268,18 @@ function render(): void {
 }
 
 function renderJournal(): void {
-  const journalKey = JSON.stringify(model.state.journal);
+  const journalKey = JSON.stringify([model.state.journal, tutorial.progress]);
   if (lastJournal === journalKey) return;
   lastJournal = journalKey;
   $("#journal-empty").hidden = model.state.journal.length > 0;
   $("#journal-lines").replaceChildren(...model.state.journal.map((line) => {
     const item = document.createElement("li");
-    const speaker = document.createElement("strong"); speaker.textContent = line.speaker;
-    const text = document.createElement("p"); text.textContent = line.text;
+    const speaker = document.createElement("strong"); speaker.textContent = line.kind === "narration" ? "Narration" : line.speaker;
+    const text = document.createElement("p"); text.textContent = line.narration ? `${line.text} [Narration] ${line.narration}` : line.text;
     item.append(speaker, text); return item;
   }));
+  const actions = [tutorial.progress.approach === 2 && "Will moved to the ridge and waited.", tutorial.progress.clash === 1 && "Waymar attacked. The Other parried.", tutorial.progress.endTurn === 1 && "Player Turn ended. The Other responded.", tutorial.progress.escape === 1 && "Gared escaped south."];
+  for (const action of actions) if (action) { const item=document.createElement("li"); const label=document.createElement("strong");label.textContent="Action history";const text=document.createElement("p");text.textContent=action;item.append(label,text);$("#journal-lines").append(item); }
 }
 
 function setPanel(panel: string): void {
@@ -298,6 +325,7 @@ function begin(): void {
 }
 function tutorialAction(action: TutorialAction): void {
   if (!ready || model.state.paused || checkpointMode === "blocked" || menu.open || replacement.open || turnDialog.open) return;
+  if (game?.isMoving() && action.type !== "back") return;
   try {
     tutorial = applyTutorialAction(tutorial, model.index, action);
     tutorialError = "";
@@ -325,16 +353,9 @@ function restart(startImmediately: boolean): void {
   $(startImmediately ? "#story-controls" : "#begin").focus();
 }
 function advance(): void { if (ready && checkpointMode !== "blocked" && game?.canAdvance()) { audio.advance(); game.advance(); } }
-function previous(): void {
-  if (ready && checkpointMode !== "blocked" && !model.state.paused && model.canPrevious) {
-    tutorial = createTutorialState(rewindTutorialProgress(tutorial.progress, model.index - 1));
-    model.previous(); game?.reset(); render();
-  }
-}
 
 $("#begin").addEventListener("click", begin);
 $("#advance").addEventListener("click", advance);
-$("#previous").addEventListener("click", previous);
 $("#replay").addEventListener("click", () => restart(true));
 $("#restart").addEventListener("click", () => restart(false));
 $("#resume").addEventListener("click", closeMenu);
@@ -405,11 +426,17 @@ window.addEventListener("keydown", (event) => {
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest("input, select, textarea, [contenteditable=true]")) return;
   if (["Enter", " "].includes(event.key) && target?.closest("button, a")) return;
-  if (!["Enter", " ", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  if (!["Enter", " ", "ArrowRight"].includes(event.key)) return;
   event.preventDefault();
-  if (event.key === "ArrowLeft") previous();
-  else if (model.state.stage === "title") begin();
+  if (model.state.stage === "title") begin();
   else advance();
+});
+// Background and dialogue taps advance once. Buttons, open menus and lesson
+// inputs retain their own meanings, so a commit cannot also skip the next line.
+document.addEventListener("click", event => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest("button, a, input, dialog, #tutorial-panel, #checkpoint-recovery") || menu.open || replacement.open || turnDialog.open || ["title", "ending"].includes(model.state.stage)) return;
+  advance();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open && !replacement.open && !turnDialog.open) openMenu();
@@ -462,6 +489,7 @@ function cleanup(): void {
   heightObserver?.disconnect();
   cancelAnimationFrame(heightFrame);
   window.removeEventListener("resize", scheduleHeight);
+  clearTimeout(phaseTimer);
   tutorialUI.destroy();
   audio.destroy(); game?.destroy();
 }

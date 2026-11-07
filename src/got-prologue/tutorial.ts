@@ -52,16 +52,16 @@ const garedOrigin = point(304, 432), garedTarget = point(208, 496);
 
 /** Authored routes, not a general terrain or collision map. Costs belong only to this tutorial. */
 const lessons: readonly TutorialLesson[] = Object.freeze([
-  Object.freeze({ id: "approach", title: "Movement, Back and Wait", passageIndex: 5, actor: "will",
+  Object.freeze({ id: "approach", title: "Move and act", passageIndex: 5, actor: "will",
     origin: willOrigin, target: willTarget, movementCost: 5,
     route: Object.freeze([willOrigin, point(368, 400), point(368, 368), point(368, 336), point(368, 304), willTarget]) }),
-  Object.freeze({ id: "clash", title: "Forecast and commit an attack", passageIndex: 16, actor: "waymar",
+  Object.freeze({ id: "clash", title: "Attack", passageIndex: 16, actor: "waymar",
     origin: waymarOrigin, target: otherTarget, movementCost: 0, route: Object.freeze([]) }),
-  Object.freeze({ id: "endTurn", title: "End the player phase", passageIndex: 17, actor: "waymar",
+  Object.freeze({ id: "endTurn", title: "End Turn", passageIndex: 17, actor: "waymar",
     origin: waymarOrigin, target: otherTarget, movementCost: 0, route: Object.freeze([]) }),
-  Object.freeze({ id: "escape", title: "Reach the escape objective", passageIndex: 27, actor: "gared",
+  Object.freeze({ id: "escape", title: "Escape", passageIndex: 27, actor: "gared",
     origin: garedOrigin, target: garedTarget, movementCost: 5,
-    route: Object.freeze([garedOrigin, point(240, 464), garedTarget]) })
+    route: Object.freeze([garedOrigin, point(272, 432), point(240, 432), point(208, 432), point(208, 464), garedTarget]) })
 ]);
 
 const completion: Readonly<Record<TutorialLessonId, number>> = { approach: 2, clash: 1, endTurn: 1, escape: 1 };
@@ -168,7 +168,7 @@ export function applyTutorialAction(state: TutorialState, index: number, action:
     }
     case "wait":
       requireTutorial(lesson.id === "approach", "Wait belongs to the movement lesson.");
-      requireTutorial(state.progress.approach === 1, "Use Back on the first movement preview before committing.");
+      // Back is available for practice, never a hidden prerequisite to Wait.
       requireTutorial(state.selectedActor === "will" && state.preview?.type === "move" && samePoint(state.preview.target, lesson.target),
         "Preview Will's route before confirming Wait.");
       return committed(state, "approach");

@@ -2,12 +2,13 @@ import Phaser from "phaser";
 import { ART, ANIMATION_ART, FX_ART, type ArtKey } from "./assets";
 import { WORLD, type PrologueModel } from "./model";
 import { beatDuration, stageAt, type CastId, type Pose } from "./choreography";
-import { copyTutorialView, tutorialStaging, tutorialTargetAt, type TutorialView } from "./tutorialPresentation";
+import { copyTutorialView, provisionalPosition, TUTORIAL_MOVE_MS, tutorialStaging, tutorialTargetAt, type TutorialView } from "./tutorialPresentation";
 
 export type { TutorialView } from "./tutorialPresentation";
 
 export interface PrologueGame {
   canAdvance(): boolean;
+  isMoving(): boolean;
   advance(): void;
   previous(): void;
   reset(): void;
@@ -28,6 +29,8 @@ class ForestScene extends Phaser.Scene {
   private advanceReady = false;
   private tutorialView: TutorialView | null = null;
   private tutorialSignature = "";
+  private moveElapsed = 0;
+  private settled: TutorialView["settled"];
   private cast = {} as Record<CastId, Phaser.GameObjects.Image>;
   private watchers: Phaser.GameObjects.Image[] = [];
   private fx = {} as Record<keyof typeof FX_ART, Phaser.GameObjects.Sprite>;
@@ -35,7 +38,7 @@ class ForestScene extends Phaser.Scene {
   private weather!: Phaser.GameObjects.Graphics;
   private shade!: Phaser.GameObjects.Rectangle;
   private tutorialInk!: Phaser.GameObjects.Graphics;
-  private preview!: Phaser.GameObjects.Image;
+
   private snow = Array.from({ length: 72 }, (_, i) => ({ x: (i * 137 + 43) % 768, y: (i * 79 + 11) % 512, speed: 7 + i % 13 }));
 
   constructor(private model: PrologueModel, private changed: () => void, private ready: (loaded: boolean, error?: string) => void, private tutorialTarget?: (id: string) => void) { super("haunted-forest"); }
@@ -68,7 +71,7 @@ class ForestScene extends Phaser.Scene {
     this.fx.slash=this.add.sprite(0,0,"fx-slash").setOrigin(44/136,92/104).setScale(.48).setDepth(930);
     this.fx.shatter=this.add.sprite(0,0,"fx-shatter").setOrigin(68/224,90/112).setScale(.40).setDepth(930);
     this.tutorialInk=this.add.graphics().setDepth(940);
-    this.preview=this.add.image(0,0,"will").setOrigin(.5,(this.cast.will.height-4)/this.cast.will.height).setAlpha(.45).setDepth(945).setVisible(false);
+
     this.input.on("pointerdown",(pointer:Phaser.Input.Pointer)=>{
       if(!this.loaded||this.model.state.paused||!this.tutorialView?.hold)return;
       const point=this.cameras.main.getWorldPoint(pointer.x,pointer.y);
@@ -86,16 +89,20 @@ class ForestScene extends Phaser.Scene {
     const signature=`${this.model.state.stage}:${this.model.state.lineIndex}`;
     if(this.loaded)this.synchronize();
     if(view?.hold&&!this.tutorialView?.hold)this.elapsed=0;
+    if (this.tutorialView?.hold && !view?.hold && this.tutorialView.preview) this.settled = { ...this.tutorialView.preview };
+    const before = JSON.stringify(this.tutorialView?.preview);
+    if (before !== JSON.stringify(view?.preview)) this.moveElapsed = 0;
     this.tutorialView=copyTutorialView(view);this.tutorialSignature=signature;
     if(this.loaded)this.paint();
   }
+  isMoving():boolean { return !!this.tutorialView?.preview && !this.reducedMotion && this.moveElapsed < TUTORIAL_MOVE_MS; }
   projectWorld(x:number,y:number):{x:number;y:number}|null {
     if(!this.loaded)return null;
     const point=this.cameras.main.matrixCombined.transformPoint(x,y);
     const bounds=this.game.canvas.getBoundingClientRect();
     return {x:bounds.left+point.x*bounds.width/WORLD.pixelWidth,y:bounds.top+point.y*bounds.height/WORLD.pixelHeight};
   }
-  reset():void {this.signature="";this.elapsed=0;this.advanceReady=false;this.tutorialView=null;this.tutorialSignature="";if(this.loaded){this.synchronize();this.changed();}}
+  reset():void {this.settled=undefined;this.moveElapsed=0;this.signature="";this.elapsed=0;this.advanceReady=false;this.tutorialView=null;this.tutorialSignature="";if(this.loaded){this.synchronize();this.changed();}}
   canAdvance():boolean {return this.loaded&&!this.model.state.paused&&!this.tutorialView?.hold&&!!this.model.line&&this.elapsed>=beatDuration(this.model.state.stage,this.model.state.lineIndex);}
   advance():void {if(this.canAdvance()&&this.model.advance()){this.synchronize();this.changed();}}
   previous():void {if(this.loaded&&!this.model.state.paused&&this.model.previous()){this.synchronize();this.changed();}}
@@ -103,11 +110,12 @@ class ForestScene extends Phaser.Scene {
     const signature=`${this.model.state.stage}:${this.model.state.lineIndex}`;
     if(signature===this.signature)return;
     if(signature!==this.tutorialSignature)this.tutorialView=null;
-    this.signature=signature;this.elapsed=0;this.advanceReady=false;this.paint();
+    this.settled=undefined;this.moveElapsed=0;this.signature=signature;this.elapsed=0;this.advanceReady=false;this.paint();
   }
   update(_time:number,delta:number):void {
     if(!this.loaded||this.model.state.paused)return;
-    this.synchronize();const step=Math.min(delta,50);if(!this.tutorialView?.hold)this.elapsed+=step;this.ambientElapsed+=step;this.paint();
+    this.synchronize();const step=Math.min(delta,50);const wasMoving=this.isMoving();if(!this.tutorialView?.hold)this.elapsed+=step*4;this.moveElapsed+=step;this.ambientElapsed+=step;this.paint();
+    if(wasMoving&&!this.isMoving())this.changed();
     const ready=this.canAdvance();if(ready!==this.advanceReady){this.advanceReady=ready;this.changed();}
   }
   private apply(body:Phaser.GameObjects.Image,p:Pose):void {
@@ -117,6 +125,21 @@ class ForestScene extends Phaser.Scene {
   private paint():void {
     const {stage,lineIndex}=this.model.state;
     const staging=tutorialStaging(stage,lineIndex,this.elapsed,this.reducedMotion,this.tutorialView);
+    const position = this.tutorialView && provisionalPosition(this.tutorialView,this.moveElapsed,this.reducedMotion);
+    if (position && this.tutorialView?.preview) {
+      const id=this.tutorialView.preview.actor, actor=staging.cast[id];
+      actor.x=position.x;actor.y=position.y;
+      if(this.isMoving())actor.texture=`walk_${id}_${Math.floor(this.moveElapsed/70)%4}`;
+      if(id==="gared"){staging.cast.horse.x=position.x+23;staging.cast.horse.y=position.y-14;}
+    }
+    if(!this.tutorialView?.hold && this.settled){
+      const actor=staging.cast[this.settled.actor];
+      if(stage==="approach") {actor.x=this.settled.x;actor.y=this.settled.y;actor.texture="will";}
+      if(stage==="escape") {
+        const t=Math.min(1,this.elapsed/3100);actor.x=this.settled.x+(185-this.settled.x)*t;actor.y=this.settled.y+(540-this.settled.y)*t;
+        staging.cast.horse.x=actor.x+23;staging.cast.horse.y=actor.y-14;
+      }
+    }
     for(const [id,p] of Object.entries(staging.cast))this.apply(this.cast[id as CastId],p);
     staging.watchers.forEach((p,i)=>this.apply(this.watchers[i],p));
     this.cameras.main.setZoom(staging.zoom).centerOn(...staging.camera);
@@ -142,26 +165,22 @@ class ForestScene extends Phaser.Scene {
   }
   private paintTutorial():void {
     const view=this.tutorialView;
-    this.tutorialInk.clear();this.preview.setVisible(false);
-    if(view){
-      if(view.route&&view.route.length>1){
-        this.tutorialInk.lineStyle(3,0x83c8ed,.8).beginPath().moveTo(...view.route[0]);
-        for(const [x,y] of view.route.slice(1))this.tutorialInk.lineTo(x,y);
-        this.tutorialInk.strokePath();
-      }
-      for(const marker of view.markers??[]){
-        this.tutorialInk.fillStyle(0x3b86b6,.25).fillCircle(marker.x,marker.y,19).lineStyle(2,0x9bd7ff,.95).strokeCircle(marker.x,marker.y,19);
-        this.tutorialInk.lineStyle(2,0xbde7ff,.85).lineBetween(marker.x-5,marker.y,marker.x+5,marker.y).lineBetween(marker.x,marker.y-5,marker.x,marker.y+5);
-      }
-      if(view.selected){
-        const body=this.cast[view.selected];
-        if(body.visible)this.tutorialInk.lineStyle(3,0xe9d398,1).strokeEllipse(body.x,body.y-1,34,13);
-      }
-      if(view.preview){
-        const body=this.cast[view.preview.actor];
-        this.preview.setTexture(body.texture.key).setPosition(Math.round(view.preview.x),Math.round(view.preview.y)).setOrigin(body.originX,body.originY)
-          .setFlipX(body.flipX).setScale(body.scaleX,body.scaleY).setAngle(body.angle).setVisible(true);
-        this.tutorialInk.lineStyle(2,0xa9dcff,.85).strokeEllipse(this.preview.x,this.preview.y-1,32,12);
+    this.tutorialInk.clear();
+    if(view?.hold){
+      // A square, 32-world-pixel grid stays legible over the forest. Only the
+      // highlighted destination is traversable in this authored lesson.
+      this.tutorialInk.lineStyle(1,0xd9e8c2,.32);
+      for(let x=0;x<=768;x+=32)this.tutorialInk.lineBetween(x,0,x,512);
+      for(let y=0;y<=512;y+=32)this.tutorialInk.lineBetween(0,y,768,y);
+      if(view.selected && view.route) for(const [x,y] of view.route.slice(1))
+        this.tutorialInk.fillStyle(0x247cdf,.45).fillRect(x-15,y-15,30,30).lineStyle(1,0xcce8ff,.95).strokeRect(x-16,y-16,32,32);
+      for(const marker of view.markers??[])
+        this.tutorialInk.fillStyle(0x499aff,.6).fillRect(marker.x-16,marker.y-16,32,32).lineStyle(2,0xe7f5ff,1).strokeRect(marker.x-16,marker.y-16,32,32);
+      const lessonActor=this.model.state.stage==="approach"?"will":this.model.state.stage==="escape"?"gared":"waymar";
+      for(const id of ["will","waymar","gared","other"] as const){
+        const body=this.cast[id];if(!body.visible||body.alpha<=.3)continue;
+        const color=id==="other"?0xef5555:id===lessonActor?0x4c9cff:0x56cf8a;
+        this.tutorialInk.fillStyle(color,.65).fillRect(body.x-13,body.y-3,26,6).lineStyle(view.selected===id?3:1,color,1).strokeRect(body.x-15,body.y-31,30,34);
       }
     }
     // Observation only: these attributes report sprite positions, never accept game state.
@@ -170,8 +189,10 @@ class ForestScene extends Phaser.Scene {
       const body=this.cast[id];canvas.setAttribute(`data-tutorial-${id}`,`${body.x},${body.y}`);
       canvas.setAttribute(`data-tutorial-${id}-visible`,String(body.visible&&body.alpha>0));
     }
-    if(this.preview.visible)canvas.setAttribute("data-tutorial-preview",`${this.preview.x},${this.preview.y}`);
+    if(view?.preview)canvas.setAttribute("data-tutorial-preview",`${view.preview.x},${view.preview.y}`);
     else canvas.removeAttribute("data-tutorial-preview");
+    canvas.setAttribute("data-tutorial-moving",String(this.isMoving()));
+    canvas.setAttribute("data-tutorial-grid",String(!!view?.hold));
     canvas.setAttribute("data-tutorial-hold",String(!!view?.hold));
     canvas.setAttribute("data-tutorial-passage",this.signature);
   }
@@ -182,6 +203,6 @@ export function createPrologueGame(parent:string,model:PrologueModel,onChange:()
   const game=new Phaser.Game({type:Phaser.AUTO,parent,width:WORLD.pixelWidth,height:WORLD.pixelHeight,
     backgroundColor:"#0b1a22",pixelArt:true,roundPixels:true,scene:[scene],audio:{noAudio:true},
     scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},render:{antialias:false,transparent:false}});
-  return {canAdvance:()=>scene.canAdvance(),advance:()=>scene.advance(),previous:()=>scene.previous(),reset:()=>scene.reset(),
+  return {canAdvance:()=>scene.canAdvance(),isMoving:()=>scene.isMoving(),advance:()=>scene.advance(),previous:()=>scene.previous(),reset:()=>scene.reset(),
     setReducedMotion:value=>scene.setReducedMotion(value),setTutorialView:view=>scene.setTutorialView(view),projectWorld:(x,y)=>scene.projectWorld(x,y),destroy:()=>game.destroy(true)};
 }

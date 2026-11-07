@@ -52,7 +52,7 @@ describe("prologue tutorial actions", () => {
     expect(lessonForPassage(27)?.target).toEqual([208, 496]);
   });
 
-  it("requires selection, preview, Back, a new preview and Wait before committing Will's movement", () => {
+  it("allows immediate Wait or optional Back practice after selecting and moving Will", () => {
     const origin = structuredClone(lessonForPassage(5)!.origin);
     const initial = createTutorialState();
     const selected = applyTutorialAction(initial, 5, { type: "select", actor: "will" });
@@ -60,7 +60,7 @@ describe("prologue tutorial actions", () => {
     expect(preview.progress).toEqual(initialTutorialProgress());
     expect(preview.preview).toEqual({ type: "move", target: [368, 272] });
     expect(canLeaveTutorial(5, preview.progress)).toBe(false);
-    expectAtomicRejection(preview, 5, { type: "wait" }, /Back/);
+    expect(applyTutorialAction(preview, 5, { type: "wait" })).toEqual(createTutorialState(afterApproach));
     const canceled = applyTutorialAction(preview, 5, { type: "back" });
     expect(canceled.progress).toEqual({ approach: 1, clash: 0, endTurn: 0, escape: 0 });
     expect(canceled.preview).toBeNull();

@@ -5,6 +5,7 @@ export interface TutorialView {
   hold: boolean;
   selected?: CastId;
   preview?: { actor: CastId; x: number; y: number };
+  settled?: { actor: CastId; x: number; y: number };
   route?: readonly (readonly [number, number])[];
   markers?: readonly { id: string; x: number; y: number; label?: string }[];
 }
@@ -22,6 +23,7 @@ export function copyTutorialView(view: TutorialView | null): TutorialView | null
   return {
     ...view,
     ...(view.preview ? { preview: { ...view.preview } } : {}),
+    ...(view.settled ? { settled: { ...view.settled } } : {}),
     ...(view.route ? { route: view.route.map(([x, y]) => [x, y] as const) } : {}),
     ...(view.markers ? { markers: view.markers.map(marker => ({ ...marker })) } : {}),
   };
@@ -45,4 +47,18 @@ export function tutorialTargetAt(
   const actor = actors.filter(candidate => candidate.visible && Math.abs(point.x - candidate.x) <= 20 && point.y >= candidate.y - 44 && point.y <= candidate.y + 8)
     .sort((a, b) => Math.hypot(point.x - a.x, point.y - (a.y - 18)) - Math.hypot(point.x - b.x, point.y - (b.y - 18)) || a.id.localeCompare(b.id))[0];
   return actor?.id ?? null;
+}
+
+/** A provisional move takes under half a second and never mutates the save. */
+export const TUTORIAL_MOVE_MS = 320;
+export function provisionalPosition(view: TutorialView, elapsed: number, reduced = false): { x: number; y: number } | null {
+  if (!view.preview) return null;
+  const route = view.route;
+  if (!route || route.length < 2 || reduced) return { x: view.preview.x, y: view.preview.y };
+  const steps = route.length - 1;
+  const progress = Math.min(1, Math.max(0, elapsed / TUTORIAL_MOVE_MS)) * steps;
+  const index = Math.min(steps - 1, Math.floor(progress));
+  const t = progress - index;
+  return { x: route[index][0] + (route[index + 1][0] - route[index][0]) * t,
+    y: route[index][1] + (route[index + 1][1] - route[index][1]) * t };
 }
