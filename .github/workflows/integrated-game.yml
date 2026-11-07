@@ -59,6 +59,7 @@ jobs:
             assets/got-book-one/stark-family/sheets/arya-02-details-v02.png
             assets/got-book-one/lannister-family/sheets/cersei-02-details-v01.png
             assets/got-book-one/lannister-family/sheets/jaime-02-details-v01.png
+            assets/got-book-one/baratheon-family/sheets/robert-02-details-v01.png
           retention-days: 1
           if-no-files-found: error
       - run: npx playwright install --with-deps chromium
