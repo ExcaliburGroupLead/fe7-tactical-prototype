@@ -58,3 +58,10 @@ Local Chromium cannot start because the executor rejects socket creation; the ma
 
 ## Next steps and restart
 Continue `codex/got-integrated-build`, draft [PR #4](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/4). Read `AGENTS.md`, `MEMORY.md` and this record. Finish the three coordinated UX areas, preserve exact sheet provenance for face crops, run units/types/build and revised private CI, then inspect runtime-only output. Hosting requires concrete destination/access authorization; never deploy the checkout, sheets/masters or ROM/raw reference assets. Every code/plan/status/validation update must be committed, pushed and remotely verified; keep the draft PR current and pending/failed checks truthful.
+
+### Restored three-trial acceptance
+
+New-rules plan verification and actual-input release regressions are tracked in
+[restored combat trial verification](got-fe7-trial-verification.md). Prior fixed
+exchange plans do not establish restored-engine acceptance. Local browser startup
+will not be retried; private CI supplies the remaining browser gate.

@@ -21,6 +21,11 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Verify exact original-sheet portrait crops
+        run: |
+          python3 -m pip install Pillow==13.0.0
+          python3 scripts/extract-dialogue-portraits.py --check
+          python3 tests/dialogue-portrait-extraction.py
       - run: npx tsc --noEmit
       - run: npm run build:release
       - name: Include runtime notices
@@ -35,6 +40,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
       - name: Preserve exact large runtime inputs for verification
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: integrated-runtime-backgrounds
@@ -49,6 +55,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
       - name: Preserve selected existing sheets for portrait inspection
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: dialogue-face-sheet-inputs
