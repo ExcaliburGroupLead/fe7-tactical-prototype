@@ -4,6 +4,7 @@ import type { BattleUnit } from "../got-pov/types";
 import { ART, ANIMATION_ART } from "./assets";
 import "./styles.css";
 
+const embedded = new URLSearchParams(location.search).get("integrated") === "1" && window.parent !== window;
 // Explicit review-only content bindings. These never enter campaign state.
 const sprites: Record<string, CombatSprite> = {
   waymar: { ready: ART.waymar, prepare: ANIMATION_ART.action_waymar_0, strike: ANIMATION_ART.action_waymar_2, recover: ANIMATION_ART.action_waymar_3, defeated: ART.waymar_fallen },
@@ -32,12 +33,13 @@ const a=unit("guard","Company guard","player"), b=unit("raider","Training oppone
 cases.exchange.clips = [clip(a,b),clip({...b,hp:16},a),{...clip({...a,hp:16},{...b,hp:16}),hpBefore:16,hpAfter:8}].map((c,i)=>({...c,id:`exchange-${i}`,exchangeId:"review-exchange",strikeRole:(["initial","counter","followup"] as const)[i]}));
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-<header class="workshop-header"><a class="wordmark" href="${import.meta.env.DEV ? "got-visual.html" : "./"}">ICE <span>&</span> STEEL</a><span>VISUAL DEVELOPMENT / 01</span>${import.meta.env.DEV ? '<a href="got-game.html">Open game</a>' : '<span>REVIEW BUILD</span>'}</header>
+<header class="workshop-header"><a class="wordmark" href="./got-visual.html">ICE <span>&</span> STEEL</a><span>VISUAL DEVELOPMENT / 01</span>${embedded ? '<span>INTEGRATED REVIEW</span>' : '<a href="./got-game.html">Open game</a>'}</header>
 <main><section class="intro"><p class="eyebrow">GAME OF THRONES × FIRE EMBLEM</p><h1>A new frame<br>for every encounter.</h1><p>A battle presentation workshop using our existing sprites. Select a scene to review its motion, silhouettes and combat feedback.</p></section>
-<div class="workspace"><aside aria-label="Review scenes"><p class="eyebrow">SCENE STUDIES</p><nav>${Object.entries(cases).map(([id,c],i)=>`<button type="button" data-case="${id}" aria-pressed="false"><span>0${i+1}</span>${c.title}</button>`).join("")}</nav><label class="motion"><input id="reduce" type="checkbox"> Reduce motion</label><p class="aside-note">Independent visual branch.<br>No campaign saves are read or written.</p></aside>
+<div class="workspace"><aside aria-label="Review scenes"><p class="eyebrow">SCENE STUDIES</p><nav>${Object.entries(cases).map(([id,c],i)=>`<button type="button" data-case="${id}" aria-pressed="false"><span>0${i+1}</span>${c.title}</button>`).join("")}</nav><label class="motion"><input id="reduce" type="checkbox"> Reduce motion</label><p class="aside-note">Integrated visual workshop.<br>No campaign saves are read or written.</p></aside>
 <section class="stage"><div class="scene-heading"><div><p class="eyebrow">BATTLE FRAME / LIVE PREVIEW</p><h2 id="scene-title"></h2></div><button id="replay" type="button">Replay scene</button></div><div id="preview"></div><p id="scene-note" class="scene-note"></p></section></div>
 <section class="asset-section"><div><p class="eyebrow">FROM OUR ART LIBRARY</p><h2>One world. Distinct silhouettes.</h2><p>Native sprites at 2× scale. Existing action poses are used where available; missing poses hold the ready stance.</p></div><div class="roster">${Object.entries(sprites).map(([id,s])=>`<figure><img src="${s.ready}" width="128" height="128" alt="${id === "other" ? "The Other" : id} existing pixel sprite"><figcaption>${id === "other" ? "The Other" : id}<small>${s.strike ? "Action frames" : "Still / poses pending"}</small></figcaption></figure>`).join("")}</div></section>
 <footer>64 × 64 native frames · Shared ground anchor · Existing playback clock<br>Visual fixtures are not authored encounters or approved character classes.</footer></main>`;
+if (embedded) document.querySelector<HTMLAnchorElement>(".wordmark")?.removeAttribute("href");
 const reduced = document.querySelector<HTMLInputElement>("#reduce")!;
 const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
 reduced.checked=motionQuery.matches;

@@ -163,11 +163,11 @@ function commitTransition(transition: CampaignTransition) {
 function safely(action: () => void) {
   const previousMode = mode;
   const previousInspection = inspectedId;
-  const previousScreen = state.screen, previousHome = home, previousOpening = opening;
+  const previousScreen = state.screen, previousHome = home, previousOpening = opening, previousStoryChapter = storyChapter;
   try { action(); errorText = ""; }
   catch (error) { errorText = error instanceof Error ? error.message : String(error); }
   render();
-  if (isRelease && !combatPlayer.isPlaying() && (previousScreen !== state.screen || previousHome !== home || previousOpening !== opening)) {
+  if (isRelease && !combatPlayer.isPlaying() && (previousScreen !== state.screen || previousHome !== home || previousOpening !== opening || previousStoryChapter !== storyChapter)) {
     requestAnimationFrame(() => { if (!dialog.open && !helpDialog?.open) view.scrollIntoView({ block: "start", behavior: "instant" }); });
   }
   if (isRelease && keyboardInput && !home && !opening && state.screen === "battle") {
@@ -262,7 +262,7 @@ function back() {
 }
 document.addEventListener("keydown", event => {
   if (isRelease) keyboardInput = true;
-  if (event.key !== "Escape" || dialog.open || helpDialog?.open || home) return;
+  if (event.key !== "Escape" || dialog.open || helpDialog?.open || home || storyChapter) return;
   event.preventDefault();
   if (combatPlayer.isPlaying()) combatPlayer.skip();
   else safely(back);

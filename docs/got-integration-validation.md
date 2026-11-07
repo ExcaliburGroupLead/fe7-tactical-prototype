@@ -13,11 +13,13 @@ Story chapters have separate versioned passage saves, corruption preservation an
 - Packaging/launcher suite: 26 passed.
 - TypeScript passed after chapter integration and after main-menu integration.
 - Temporary five-entry Vite compatibility probe passed the strict input/output guards. This is not the game build.
-- Full unit suite on the current source: pending frozen rerun.
+- Full unit suite after shell integration: 467 passed, 1 pre-existing FE7 TODO.
 - Full production build, package and browser acceptance: pending. Seven >1 MB existing PNG backgrounds cannot be fetched through the current connector. Original Git blobs remain unchanged on the remote branch; no placeholders were used.
 
 ## Private CI
 
 A proposed `Integrated browser game` workflow checks the private checkout with read-only contents permission and no persisted credentials. It runs units/types/build/browser tests and retains a private runtime-only build artifact. A short-lived artifact of the seven existing runtime backgrounds enables exact local visual verification. There is no deployment, public release, checkout/source artifact, credential generation or visibility change.
+
+Independent review also identified and fixed chapter-transition scrolling and nested workshop navigation. The workshop now stays in its frame when embedded; standalone links target the explicit game page. Browser regressions are being added.
 
 Physical Mac/Safari and physical mobile remain untested. A successful Linux Chromium run will not establish those gates.
