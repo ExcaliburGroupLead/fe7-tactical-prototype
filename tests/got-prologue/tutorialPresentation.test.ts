@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beatDuration, stageAt } from "../../src/got-prologue/choreography";
-import { copyTutorialView, provisionalPosition, TUTORIAL_MOVE_MS, tutorialStaging, tutorialTargetAt, type TutorialView } from "../../src/got-prologue/tutorialPresentation";
+import { copyTutorialView, placeTutorialPanel, provisionalPosition, TUTORIAL_MOVE_MS, tutorialStaging, tutorialTargetAt, type TutorialView } from "../../src/got-prologue/tutorialPresentation";
 
 describe("tutorial scene presentation", () => {
   it("holds movement at its actual origin even after time passes, then resumes the authored route", () => {
@@ -68,5 +68,22 @@ describe("fast provisional unit movement", () => {
     expect(provisionalPosition({hold:true,selected:"will"},160)).toBeNull();
     expect(provisionalPosition(view,0,true)).toEqual({x:368,y:272});
     expect(view.preview).toEqual({actor:"will",x:368,y:272});
+  });
+});
+
+
+describe("overlay placement",()=>{
+  it("keeps narrow-iframe enemy and destination taps clear of the action overlay",()=>{
+    const panel={left:158,top:114,width:176,height:190};
+    const target={left:148,top:260,width:48,height:48};
+    const position=placeTutorialPanel(342,480,panel,[target]);
+    expect(position.left).toBeGreaterThanOrEqual(0);
+    expect(position.left+panel.width).toBeLessThanOrEqual(342);
+    expect(position.top).toBeGreaterThanOrEqual(56);
+    expect(position.top+panel.height).toBeLessThan(target.top);
+  });
+  it("does not move an overlay that already leaves the actual input clear",()=>{
+    const panel={left:900,top:82,width:240,height:180};
+    expect(placeTutorialPanel(1200,800,panel,[{left:500,top:400,width:48,height:48}])).toEqual({left:900,top:82});
   });
 });

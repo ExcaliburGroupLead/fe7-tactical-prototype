@@ -37,7 +37,7 @@ body.story-screen { min-width:0; overscroll-behavior:none; }
 .story-screen .dialogue-ribbon[data-kind=narration] .eyebrow, .story-screen .dialogue-ribbon[data-kind=narration] #control-hint, .story-screen .dialogue-ribbon[data-kind=narration] #passage-count, .story-screen .dialogue-ribbon[data-kind=narration] .advance-button { color:#b9d0dc; }
 .story-screen .dialogue-ribbon[data-kind=speech] { padding-left:114px; }
 .story-screen .dialogue-portrait { position:absolute; left:12px; bottom:12px; width:88px; height:100px; border:1px solid #9a8a69; background:#253747; overflow:hidden; image-rendering:pixelated; }
-.story-screen .dialogue-portrait img { position:absolute; width:256px; height:256px; max-width:none; left:var(--face-left,-84px); top:var(--face-top,-88px); image-rendering:pixelated; }
+.story-screen .dialogue-portrait img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:contain; object-position:top center; image-rendering:pixelated; }
 .story-screen .portrait-source { position:absolute; z-index:1; bottom:0; left:0; right:0; font:8px/1.25 system-ui,sans-serif; text-align:center; padding:2px; background:#0b1829e8; color:#e5e9e3; }
 .story-screen .dialogue-portrait[data-missing=true] { display:flex; align-items:center; justify-content:center; padding:8px; }
 .story-screen .dialogue-portrait[data-missing=true] .portrait-source { position:static; font-size:11px; background:none; }
@@ -92,7 +92,6 @@ body.story-screen { min-width:0; overscroll-behavior:none; }
  .story-screen #control-hint { font-size:10px; }
  .story-screen .dialogue-ribbon[data-kind=speech] { padding-left:86px; }
  .story-screen .dialogue-portrait { left:8px; bottom:auto; top:10px; width:68px; height:88px; }
- .story-screen .dialogue-portrait img { left:calc(var(--face-left,-84px) - 10px); }
  .story-screen .scene-heading { left:8px; right:8px; }
  .story-screen .story-checkpoint { right:8px; max-width:calc(100% - 16px); font-size:9px; }
  .story-screen .title-overlay h1 { font-size:clamp(36px,8vw,54px); }

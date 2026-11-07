@@ -42,14 +42,14 @@ name and a crop from that character's existing runtime sprite. Mixed speech and
 prose are visually separate within the same passage, preserving passage indices.
 Actual detailed Will/Waymar/Gared face sheets were not found; the sprite-face
 fallback is not a claim that detailed sheet portraits have been imported.
-No runtime asset or package allowlist addition was needed.
+No runtime asset or package allowlist addition was needed. A bounded overlay placement helper avoids active unit/destination tap targets even when the host narrows the iframe; it never extends the document or requires forced clicks.
 
 Latest validation after the browser-test update: the shared tree passed the full
 unit suite (476 + 1 existing TODO before two added narration checks), TypeScript,
 the base build, and guarded `build:release` with 133 production files and existing
-runtime art verification. Six desktop/touch prologue regression cases are discovered,
+runtime art verification. Focused prologue suite now passes all **150 tests**. Six desktop/touch prologue regression cases are discovered,
 covering viewport bounds, forward-only taps, speech/narration portraits, journal,
-checkpoint restore, immediate Wait, intermediate movement and Back rollback. The
+checkpoint restore, immediate Wait, intermediate movement and Back rollback. Real map-background taps also advance dialogue. CI screenshot outputs cover the speech portrait, narration/grid and moved-unit action menu at each viewport. The
 shared full-tutorial helper now uses square map targets and the new End Turn flow.
 Browser execution remains unverified locally because of the previously established
 Chromium socket restriction. Private CI must execute these cases, not just discover

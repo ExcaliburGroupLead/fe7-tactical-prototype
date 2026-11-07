@@ -1,4 +1,3 @@
-import { ART } from "./assets";
 import { installStoryAdapter } from "../got-story/adapter";
 import { SecretsModel } from "./model";
 import { createSecretsGame } from "./scene";
@@ -51,7 +50,7 @@ app.innerHTML = `
           <p class="tower-notice" id="tower-notice"></p><ol class="heard-lines" id="heard-lines" aria-label="Overheard exchanges"></ol>
         </section>
         <section class="dialogue-ribbon" id="story-controls" aria-label="Current dialogue" tabindex="-1" data-kind="narration">
-          <div class="dialogue-portrait" id="dialogue-portrait" hidden><img id="portrait-image" alt=""><span class="portrait-source" id="portrait-source">Sprite portrait</span></div>
+          <div class="dialogue-portrait" id="dialogue-portrait" hidden><img id="portrait-image" alt=""><span class="portrait-source" id="portrait-source">Character sheet</span></div>
           <div class="speaker-block"><span class="eyebrow" id="dialogue-kind">YOUR STORY</span><h2 id="speaker-name">The North</h2><span class="speaker-line" aria-hidden="true"></span></div>
           <p class="dialogue-text" id="dialogue-text" aria-live="polite" aria-atomic="true">The royal visit brings promises, warnings and secrets to Winterfell.</p>
           <div class="story-navigation" id="story-navigation" role="group" aria-label="Story navigation" hidden>
@@ -105,15 +104,23 @@ const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: (
 playfield.append($(".story-checkpoint"));
 
 
-// Interim faces are head crops of existing chapter sprites, not new portrait art.
-const portraits: Readonly<Record<string, string>> = { Robert: ART.robert, Eddard: ART.ned, Catelyn: ART.catelyn, Cersei: ART.cersei, Jaime: ART.jaime };
+// Faces are deterministic crops of the existing character sheets, mapped only to authored speech.
+const portraits: Readonly<Record<string, string>> = {
+  "Robert": new URL("../../assets/got-book-one/dialogue-portraits/robert.png", import.meta.url).href,
+  "Eddard": new URL("../../assets/got-book-one/dialogue-portraits/eddard.png", import.meta.url).href,
+  "Catelyn": new URL("../../assets/got-book-one/dialogue-portraits/catelyn.png", import.meta.url).href,
+  "Cersei": new URL("../../assets/got-book-one/dialogue-portraits/cersei.png", import.meta.url).href,
+  "Jaime": new URL("../../assets/got-book-one/dialogue-portraits/jaime.png", import.meta.url).href,
+};
 const portraitImage = $<HTMLImageElement>("#portrait-image");
 function unavailablePortrait(): void {
   portraitImage.hidden = true;
   $("#dialogue-portrait").dataset.missing = "true";
   $("#portrait-source").textContent = "Portrait unavailable";
 }
-portraitImage.addEventListener("error", unavailablePortrait);
+portraitImage.addEventListener("error", () => {
+  if (portraitImage.getAttribute("src") && portraitImage.complete && portraitImage.naturalWidth === 0) unavailablePortrait();
+});
 function renderPortrait(speaker: string | null): void {
   const holder = $("#dialogue-portrait");
   holder.hidden = !speaker;
@@ -121,9 +128,9 @@ function renderPortrait(speaker: string | null): void {
   const url = portraits[speaker];
   if (!url) { portraitImage.removeAttribute("src"); unavailablePortrait(); return; }
   holder.dataset.missing = "false";
-  $("#portrait-source").textContent = "Sprite portrait";
+  $("#portrait-source").textContent = "Character sheet";
   portraitImage.hidden = false;
-  portraitImage.alt = `${speaker}, head crop from the existing character sprite`;
+  portraitImage.alt = `${speaker}, portrait from the existing character sheet`;
   portraitImage.src = url;
 }
 

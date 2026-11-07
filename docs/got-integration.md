@@ -11,6 +11,34 @@ Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/
 - Existing records do not approve named-character tactical stats/classes. Authored story cast and fixed outcomes stay separate from neutral Company Trials squads. Missing combat poses remain explicit fallbacks; no new art generation is inferred.
 - User screenshots are visual references only. Their Fire Emblem pixels are not copied into runtime assets.
 
+## Combat forecast restoration (November 7)
+
+The owner requests the original Fire Emblem-style precombat preview. The original
+`src/main.ts` paired HP/DMG/HIT/CRIT panel consumes `src/rules/combat.ts`, whose
+FE7 rules include probabilistic hit/crit, weapon weight, triangle/terrain and
+durability. The separate GoT release instead uses deterministic
+`src/got-pov/battle.ts` exchanges; its reduced prose preview omitted numeric HIT
+and paired unit/weapon stats. These are different engines, not a missing CSS skin.
+
+The restoration now includes the original engine, not only its presentation.
+New games will use the existing FE7 combat functions through a documented neutral
+GoT adapter: 2RN hit, criticals, weight/constitution AS, terrain, weapon triangle,
+range counters, follow-ups and durability. Existing neutral growth/equipment
+mappings and explicit provisional defaults fill the data missing from the GoT
+model; these are not named-cast assignments or final balance approval. Preserve
+both the original FE7 baseline and old raw GoT saves. Old deterministic saves
+continue only under an explicit legacy label; no silent rules migration.
+
+The paired in-viewport preview will show actual engine-calculated HP/DMG/HIT/CRIT,
+weapons/stats and counter/follow-up eligibility with explicit Confirm/Cancel.
+Random forecasts are probabilities, not promised final HP; preview must not roll
+or consume RNG. Parity covers shared calculations and controlled resolution.
+Engine/save/event migration, preview UI and regression tests are in progress.
+Local Chromium is blocked before launch by executor socket restrictions and will
+not be retried. Private CI must supply browser acceptance. All three trials need
+new-rules actual-input verification; previous deterministic acceptance is not a
+pass for restored mechanics.
+
 ## Current status
 - [x] Inspect source PRs and publish dedicated draft integration branch, preserving all three source PRs.
 - [x] Import applicable story source and art without raw packs/masters in game output.

@@ -1,8 +1,18 @@
 {
-  "version": 2,
+  "version": 3,
   "source_commit": "bcb78602d833d1616acd713418a25e3dda8eab94",
-  "purpose": "Exactly 55 unchanged opening art/notices plus 53 selected story runtime PNGs. No masters, raw packs, prompts, atlases or review images.",
+  "purpose": "Exactly 108 unchanged selected opening/story art and notices, plus 10 small deterministic existing-sheet face crops. No full sheets, masters, raw packs, prompts, atlases or review images.",
   "files": {
+    "assets/got-book-one/dialogue-portraits/arya.png": "cded2e97f6364b1535f8b2440440d50441277632879f918c535223ea47993334",
+    "assets/got-book-one/dialogue-portraits/bran.png": "a44ad272c529f5630095c24f1b3fa062ed0e52a353acc5c8ae2845ce2bf5bb30",
+    "assets/got-book-one/dialogue-portraits/catelyn.png": "5c33382f97c254f50ab06b5e4641567a4ca604f23989bb3b355a71e055513ad8",
+    "assets/got-book-one/dialogue-portraits/cersei.png": "3213fe368fc7f925a7b67e2e6a8b731c0157f1804651adfe5bf19a3a87a2eee0",
+    "assets/got-book-one/dialogue-portraits/eddard.png": "2555766a1c40e9e1d30ec19bebefc9eced2e53fbebfcff6c21891ff79fcf7ac8",
+    "assets/got-book-one/dialogue-portraits/jaime.png": "3be60f377e7bfe51ec71277477730216c14f438591616284c5e29e1ca22ecc1d",
+    "assets/got-book-one/dialogue-portraits/jon.png": "2f141b82d699330751353839a29790fe4b71d2b5d1713c87f6ab215e75e1e750",
+    "assets/got-book-one/dialogue-portraits/robb.png": "4526951b21cd38d52c1a22d30878f27e6a7051623bafbe012cf0a65c3c50509e",
+    "assets/got-book-one/dialogue-portraits/robert.png": "3cb2b91f623a76324841641aadf5b40c56cf792c5078941bf37bf3ca3c6290da",
+    "assets/got-book-one/dialogue-portraits/sansa.png": "0512615a56d8b508bbf4f3a98e47756e9f2835e5c8d1fd7c6f2ad39f59a6b83c",
     "assets/got-book-one/pixel-sprites/simplified-v02/native/catelyn_stark.png": "676f5fa76d3ffa7cbccf59870536427041a9ad7b2d0013c3fb331ba7d11119a6",
     "assets/got-book-one/pixel-sprites/simplified-v02/native/cersei_lannister.png": "9740b0dd3de380341e0b229e545dbc36ae6b15b762c81f8320320e736d084e39",
     "assets/got-book-one/pixel-sprites/simplified-v02/native/eddard_stark.png": "a565f7c1b0e0770cd669c21bd9d6280bc52b40eb957920ffb9bcb965749d5c6f",
@@ -112,5 +122,6 @@
     "assets/got-book-one/wolves-of-winterfell/art/pups/pup_shaggydog.png": "24c47dde374da00060aab6a9927c46e28dd1220f83c37de90127c08b9d19a64d",
     "assets/got-book-one/wolves-of-winterfell/art/pups/pup_summer.png": "bdae5fc79613d55ceb6bcf6d588dea364068f7252c29cb743f95bf0ff479bfb3"
   },
-  "story_source_commit": "61166d2e9770228273de8074fe75c28184eb17e0"
+  "story_source_commit": "61166d2e9770228273de8074fe75c28184eb17e0",
+  "portrait_source_commit": "8ec0674e364794ac78a356e208b103043f18a627"
 }

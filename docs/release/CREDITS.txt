@@ -31,6 +31,25 @@ claimed. Review the destination, audience and applicable rights before sharing.
 The story checkpoint records provenance in the private development repository;
 that source material and raw art inputs are not included in this package.
 
+
+DIALOGUE PORTRAITS FROM EXISTING SHEETS
+
+Ten small face portraits are deterministic crops of existing detail sheets for
+Eddard, Jon, Catelyn, Bran, Robb, Sansa, Arya, Cersei, Jaime and Robert. The private
+source sheets were present in visual commit
+8ec0674e364794ac78a356e208b103043f18a627. Only the speaker's matching portrait is
+used for speech; narration does not acquire a character face merely because its
+point of view is named. Speakers without a matching sheet retain an explicitly
+identified existing-sprite fallback, not another person's face.
+
+The crops preserve the original pixels/background with nearest-pixel scaling
+to 160 by 160. No portraits were regenerated, retouched or inferred from the
+user's reference screenshots. The development crop manifest records each
+source Git blob, SHA256, exact rectangle, dimensions and output SHA256. Full
+sheets, their labels, costume studies and masters are excluded from the runtime
+package. Cropping does not imply broader gallery, cast/stat or distribution
+approval. The private-handoff and franchise-rights caveats above still apply.
+
 ENVIRONMENT SOURCE
 
 CraftPix / Free Game Assets: Free Winter Nature Pixel Game Backgrounds.

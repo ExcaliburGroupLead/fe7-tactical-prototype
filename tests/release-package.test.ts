@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 // @ts-expect-error The release tooling is plain portable JavaScript.
-import { assertBuildReceipt, assertReleaseBundle, assertReleaseModule, collectReleaseBuild, fileReceipt, releaseEntries, sha256, validateRuntimeArtManifest, verifyRuntimeArt } from "../scripts/release-package-utils.mjs";
+import { assertBuildReceipt, assertReleaseBundle, assertReleaseModule, collectReleaseBuild, fileReceipt, releaseEntries, sha256, validateRuntimeArtManifest, validatePortraitManifest, verifyRuntimeArt } from "../scripts/release-package-utils.mjs";
 // @ts-expect-error The release tooling is plain portable JavaScript.
 import { packageGotRelease } from "../scripts/package-got-release.mjs";
 
@@ -72,20 +72,32 @@ describe("private release packaging boundary", () => {
     await expect(collectReleaseBuild(root, selected)).rejects.toThrow(/Unselected/);
   });
 
-  it("pins the original 55 art hashes and exact 53 story paths to the reviewed revision", async () => {
+  it("pins the original 55 hashes, exact 53 story paths and 10 portrait paths", async () => {
     const art = JSON.parse(await readFile(new URL("../docs/release/runtime-art-inputs.json", import.meta.url), "utf8"));
     const selected = validateRuntimeArtManifest(art);
-    expect(Object.keys(selected)).toHaveLength(108);
+    expect(Object.keys(selected)).toHaveLength(118);
     expect(Object.isFrozen(selected)).toBe(true);
     expect(() => validateRuntimeArtManifest({ ...art, story_source_commit: "0".repeat(40) })).toThrow(/Unsupported/);
     const original = "assets/got-book-one/pixel-sprites/simplified-v02/native/white_walker.png";
     expect(() => validateRuntimeArtManifest({ ...art, files: { ...art.files, [original]: "0".repeat(64) } })).toThrow(/original art hashes/);
     const path = "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_0.png";
-    for (const wrong of [path.replace("walk_bran_0", "unselected"), path.replace("cast", "masters"), path.replace("cast", "review"), path.replace("walk_bran_0", "cast-atlas"), "reference-roms/raw.zip"]) {
+    for (const wrong of [path.replace("walk_bran_0", "unselected"), path.replace("cast", "masters"), path.replace("cast", "review"), path.replace("walk_bran_0", "cast-atlas"), "reference-roms/raw.zip", "assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png"]) {
       const files = { ...art.files }; delete files[path]; files[wrong] = art.files[path];
       expect(() => validateRuntimeArtManifest({ ...art, files }), wrong).toThrow(/paths/);
     }
     expect(() => validateRuntimeArtManifest({ ...art, files: { ...art.files, [path]: "not-a-hash" } })).toThrow(/hash/);
+  });
+
+  it("ties every portrait to matching sheet provenance and bounded crop output", async () => {
+    const art = JSON.parse(await readFile(new URL("../docs/release/runtime-art-inputs.json", import.meta.url), "utf8"));
+    const crops = JSON.parse(await readFile(new URL("../docs/release/dialogue-portrait-crops.json", import.meta.url), "utf8"));
+    expect(() => validatePortraitManifest(crops, art.files)).not.toThrow();
+    for (const change of [{ id: "gared" }, { source_path: crops.portraits[1].source_path }, { source_git_blob: "wrong" }, { crop_xywh: [0, 0, 9999, 9999] }, { output_dimensions: [1448, 1086] }, { output_path: crops.portraits[0].source_path }, { output_sha256: "0".repeat(64) }]) {
+      const bad = structuredClone(crops); Object.assign(bad.portraits[0], change);
+      expect(() => validatePortraitManifest(bad, art.files), JSON.stringify(change)).toThrow(/portrait|Portrait/);
+    }
+    const bad = structuredClone(crops); bad.portraits[1] = bad.portraits[0];
+    expect(() => validatePortraitManifest(bad, art.files)).toThrow(/identity/);
   });
 
   it("rejects unrecorded/raw code and art imports before bundling", () => {

@@ -62,3 +62,21 @@ export function provisionalPosition(view: TutorialView, elapsed: number, reduced
   return { x: route[index][0] + (route[index + 1][0] - route[index][0]) * t,
     y: route[index][1] + (route[index + 1][1] - route[index][1]) * t };
 }
+
+export interface TutorialRect { left: number; top: number; width: number; height: number }
+/** Choose an in-viewport corner that does not sit over the next real input. */
+export function placeTutorialPanel(width: number, bottom: number, panel: TutorialRect, targets: readonly TutorialRect[]): { left: number; top: number } {
+  const minTop = 56, maxTop = Math.max(minTop, bottom - panel.height - 8);
+  const lefts = [panel.left, 8, Math.max(8, width - panel.width - 8)];
+  const tops = [panel.top, minTop, maxTop, ...targets.flatMap(target => [target.top - panel.height - 12, target.top + target.height + 12])];
+  let best = {left:panel.left, top:panel.top}, bestScore = Infinity;
+  for (const x of lefts) for (const y of tops) {
+    const left = Math.max(0, Math.min(width - panel.width, x));
+    const top = Math.max(minTop, Math.min(maxTop, y));
+    const overlap = targets.reduce((area,target) => area + Math.max(0,Math.min(left+panel.width,target.left+target.width)-Math.max(left,target.left)) *
+      Math.max(0,Math.min(top+panel.height,target.top+target.height)-Math.max(top,target.top)),0);
+    const score=overlap*10000+Math.abs(left-panel.left)+Math.abs(top-panel.top);
+    if(score<bestScore){bestScore=score;best={left,top};}
+  }
+  return best;
+}

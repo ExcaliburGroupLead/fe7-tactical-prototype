@@ -1,4 +1,5 @@
 import type { PrologueGame } from "./scene";
+import { placeTutorialPanel, type TutorialRect } from "./tutorialPresentation";
 import { canLeaveTutorial, lessonForPassage, type TutorialAction, type TutorialState } from "./tutorial";
 
 interface TutorialUIOptions {
@@ -37,11 +38,13 @@ export function createTutorialUI(options: TutorialUIOptions) {
     frame = 0;
     if (disposed) return;
     const rect = map.getBoundingClientRect();
+    const targets: TutorialRect[] = [];
     for (const anchor of anchors) {
       const game = options.getGame();
       const point = game?.projectWorld(anchor.x, anchor.y);
       anchor.button.hidden = !point;
       if (point) {
+        targets.push({left:point.x-rect.left-24,top:point.y-rect.top-24,width:48,height:48});
         anchor.button.style.left = `${point.x - rect.left}px`; anchor.button.style.top = `${point.y - rect.top}px`;
         if (anchor.tile) {
           const edge = game?.projectWorld(anchor.x + 32, anchor.y);
@@ -50,11 +53,18 @@ export function createTutorialUI(options: TutorialUIOptions) {
         }
       }
     }
+    if (targets.length) {
+      const bounds=panel.getBoundingClientRect();
+      const dialogue=document.querySelector<HTMLElement>("#story-controls")?.getBoundingClientRect();
+      const position=placeTutorialPanel(rect.width,(dialogue?.top??rect.bottom)-rect.top,{left:bounds.left-rect.left,top:bounds.top-rect.top,width:bounds.width,height:bounds.height},targets);
+      panel.style.left=`${position.left}px`;panel.style.top=`${position.top}px`;panel.style.right="auto";
+    }
     if (anchors.length) frame = requestAnimationFrame(positionTargets);
   }
   function render() {
     cancelAnimationFrame(frame); frame = 0; anchors.length = 0;
     panel.replaceChildren(); map.replaceChildren();
+    panel.style.removeProperty("left");panel.style.removeProperty("top");panel.style.removeProperty("right");
     const state = options.getState(), index = options.getIndex();
     const lesson = lessonForPassage(index);
     panel.hidden = !lesson;

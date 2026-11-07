@@ -45,6 +45,8 @@ test("the opening is viewport-sized and forward-only, saves committed actions an
   await expect(story(page).locator("#story-controls")).toHaveAttribute("data-dialogue-kind", "speech");
   await expect(story(page).locator("#speaker-name")).toHaveText("Gared");
   await expect(story(page).locator("#dialogue-portrait")).toBeVisible();
+  await expect(story(page).locator("#dialogue-portrait")).toHaveCSS("background-image", /gared/);
+  await page.screenshot({path:test.info().outputPath("prologue-speech-viewport.png")});
   await expect(story(page).locator("#advance")).toBeEnabled();
   // A real tap on dialogue advances exactly once, with no Previous control.
   await activate(story(page).locator("#dialogue-text"));
@@ -61,11 +63,16 @@ test("the opening is viewport-sized and forward-only, saves committed actions an
   await expect(story(page).locator("#advance")).toBeDisabled();
   await activate(story(page).locator("#menu-close"));
   await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
-  for (let index = 1; index < 5; index++) await next(page);
+  // The map background also counts as Next, not just the dialogue box.
+  await expect(story(page).locator("#advance")).toBeEnabled();
+  await activate(story(page).locator("#prologue-canvas canvas"));
+  await expect(story(page).locator("#passage-count")).toHaveText("3 / 28");
+  for (let index = 2; index < 5; index++) await next(page);
   await expect(story(page).locator("#passage-count")).toHaveText("6 / 28");
   await expect(story(page).locator("#story-controls")).toHaveAttribute("data-dialogue-kind", "narration");
   await expect(story(page).locator("#speaker-name")).toHaveText("Narrator");
   await expect(story(page).locator("#dialogue-portrait")).not.toBeVisible();
+  await page.screenshot({path:test.info().outputPath("prologue-narration-grid-viewport.png")});
   await expect(story(page).locator("#advance")).toBeDisabled();
   const canvas = story(page).locator("#prologue-canvas canvas");
   await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
@@ -77,6 +84,7 @@ test("the opening is viewport-sized and forward-only, saves committed actions an
   await activate(story(page).getByRole("button", {name:"Move Will to the blue square", exact:true}));
   await expect(canvas).toHaveAttribute("data-tutorial-will", "368,272");
   await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await page.screenshot({path:test.info().outputPath("prologue-moved-action-menu-viewport.png")});
   expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(0);
   await page.reload(); await ready(page);
   await expect(canvas).not.toHaveAttribute("data-tutorial-preview", /.+/);

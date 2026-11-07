@@ -8,8 +8,11 @@ const codeDirectories = ["src/got-pov", "src/got-prologue", "src/gameplay-lab", 
 const sourceFiles = [...releaseEntries, "vite.config.ts", "package.json", "package-lock.json",
   "scripts/build-got-release.mjs", "scripts/release-package-utils.mjs", "scripts/package-got-release.mjs",
   "scripts/demo-launcher.mjs", "scripts/Start-Demo.command", "scripts/stored-zip.mjs",
-  "docs/release/runtime-art-inputs.json", "docs/release/README.txt", "docs/release/CREDITS.txt",
+  "docs/release/runtime-art-inputs.json", "docs/release/dialogue-portrait-crops.json", "scripts/extract-dialogue-portraits.py", "docs/release/README.txt", "docs/release/CREDITS.txt",
   "docs/release/licenses/Phaser-LICENSE.txt", "docs/release/licenses/EventEmitter3-LICENSE.txt"];
+const portraitSourceCommit = "8ec0674e364794ac78a356e208b103043f18a627";
+const portraitIds = Object.freeze(["arya", "bran", "catelyn", "cersei", "eddard", "jaime", "jon", "robb", "robert", "sansa"]);
+const portraitArtPaths = new Set(portraitIds.map(id => `assets/got-book-one/dialogue-portraits/${id}.png`));
 const storySourceCommit = "61166d2e9770228273de8074fe75c28184eb17e0";
 // Exact selected runtime paths from the pinned story tree, not directory globs.
 const storyArtPaths = new Set([
@@ -123,20 +126,41 @@ async function codePaths(root, directory) {
   return out;
 }
 
-/** Pin the original 55 hashes and the exact 53 additional story runtime paths. */
+/** Pin the original 55 hashes, 53 story paths and 10 small existing-sheet face crops. */
 export function validateRuntimeArtManifest(art) {
-  requireRelease(plainObject(art) && art.version === 2 && plainObject(art.files) &&
+  requireRelease(plainObject(art) && art.version === 3 && plainObject(art.files) &&
     art.source_commit === "bcb78602d833d1616acd713418a25e3dda8eab94" &&
-    art.story_source_commit === storySourceCommit && Object.keys(art.files).length === 108,
+    art.story_source_commit === storySourceCommit && art.portrait_source_commit === portraitSourceCommit && Object.keys(art.files).length === 118,
     "Unsupported selected-art manifest.");
-  const original = Object.entries(art.files).filter(([name]) => !storyArtPaths.has(name)).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+  const original = Object.entries(art.files).filter(([name]) => !storyArtPaths.has(name) && !portraitArtPaths.has(name)).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
   requireRelease(original.length === 55 && sha256(JSON.stringify(original)) === originalArtReceiptHash &&
-    [...storyArtPaths].every(name => Object.hasOwn(art.files, name)),
+    [...storyArtPaths, ...portraitArtPaths].every(name => Object.hasOwn(art.files, name)),
     "Selected-art paths or original art hashes changed. Review the exact allowlist.");
   for (const expected of Object.values(art.files)) {
     requireRelease(typeof expected === "string" && /^[a-f0-9]{64}$/.test(expected), "Invalid selected-art hash.");
   }
   return Object.freeze({ ...art.files });
+}
+
+/** Crop recipes are development evidence, never permission to bundle full sheets. */
+export function validatePortraitManifest(manifest, art) {
+  requireRelease(plainObject(manifest) && manifest.version === 1 && manifest.source_commit === portraitSourceCommit &&
+    manifest.method === "pixel-center-nearest-rgb8-stored-png-v1" && Array.isArray(manifest.portraits) && manifest.portraits.length === portraitIds.length,
+    "Unsupported portrait crop manifest.");
+  const seen = new Set();
+  for (const entry of manifest.portraits) {
+    requireRelease(plainObject(entry) && portraitIds.includes(entry.id) && !seen.has(entry.id), "Invalid portrait identity.");
+    seen.add(entry.id);
+    const family = ["cersei", "jaime"].includes(entry.id) ? "lannister-family" : entry.id === "robert" ? "baratheon-family" : "stark-family";
+    const version = ["arya", "eddard"].includes(entry.id) ? "02" : "01";
+    requireRelease(entry.source_path === `assets/got-book-one/${family}/sheets/${entry.id}-02-details-v${version}.png` &&
+      /^[a-f0-9]{40}$/.test(entry.source_git_blob) && /^[a-f0-9]{64}$/.test(entry.source_sha256), "Invalid portrait source provenance.");
+    requireRelease(Array.isArray(entry.source_dimensions) && entry.source_dimensions.length === 2 && entry.source_dimensions.every(n => Number.isInteger(n) && n > 0 && n <= 4096), "Invalid portrait source dimensions.");
+    const crop = entry.crop_xywh;
+    requireRelease(Array.isArray(crop) && crop.length === 4 && crop.every(Number.isInteger) && crop[0] >= 0 && crop[1] >= 0 && crop[2] > 0 && crop[3] > 0 && crop[0] + crop[2] <= entry.source_dimensions[0] && crop[1] + crop[3] <= entry.source_dimensions[1], "Invalid portrait crop rectangle.");
+    requireRelease(JSON.stringify(entry.output_dimensions) === "[160,160]" && entry.output_path === `assets/got-book-one/dialogue-portraits/${entry.id}.png` &&
+      /^[a-f0-9]{64}$/.test(entry.output_sha256) && entry.output_sha256 === art[entry.output_path], "Portrait output does not match the runtime allowlist.");
+  }
 }
 
 /** Reject unrecorded imports before Vite can turn a raw/source file into an asset. */
@@ -176,6 +200,7 @@ export async function snapshotReleaseInputs(directory) {
   const root = resolve(directory), inputs = new Set(sourceFiles);
   for (const name of codeDirectories) for (const path of await codePaths(root, name)) inputs.add(path);
   const art = validateRuntimeArtManifest(JSON.parse((await regularBytes(resolve(root, "docs/release/runtime-art-inputs.json"))).toString()));
+  validatePortraitManifest(JSON.parse((await regularBytes(resolve(root, "docs/release/dialogue-portrait-crops.json"))).toString()), art);
   await verifyRuntimeArt(root, art);
   for (const name of Object.keys(art)) inputs.add(name);
   const snapshot = Object.create(null);

@@ -574,7 +574,8 @@ test("chapter dialogue advances on scenery or text, keeps controls inert, distin
     if (chapter === "secrets") {
       await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "speech");
       await expect(frame.locator("#speaker-name")).toHaveText("Robert");
-      await expect(frame.locator("#portrait-image")).toHaveAttribute("alt", /^Robert,/);
+      await expect(frame.locator("#portrait-image")).toHaveAttribute("alt", "Robert, portrait from the existing character sheet");
+      await expect.poll(() => frame.locator("#portrait-image").evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(160);
     }
     await expect(frame.locator("#advance")).toBeEnabled({timeout:15000});
     const scenery=frame.locator(`#${chapter}-canvas`);
@@ -587,7 +588,8 @@ test("chapter dialogue advances on scenery or text, keeps controls inert, distin
       await expect(frame.locator("#speaker-name")).toHaveText("Eddard Stark");
       await expect(frame.locator("#portrait-image")).toHaveAttribute("alt", /^Eddard Stark,/);
       await expect(frame.locator("#portrait-image")).toBeVisible();
-      expect(await frame.locator("#portrait-image").evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect.poll(() => frame.locator("#portrait-image").evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(160);
+      await expect(frame.locator("#portrait-source")).toHaveText("Character sheet");
     } else {
       await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "narration");
       await expect(frame.locator("#dialogue-portrait")).toBeHidden();

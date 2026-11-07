@@ -67,9 +67,49 @@ PNGs may enter the release art receipt; the crop manifest stays development-only
 Prologue speakers without a matching detail sheet retain the explicit sprite
 face fallback. Dialogue/UI integration belongs to the interface workers.
 
-Status: extraction script, crop inspection and revised allowlist are pending
-receipt of the nine original sheets. Prior full build/package acceptance is
+Status: all ten existing sheets (including Robert) were inspected, and their
+clean face crops are complete. `scripts/extract-dialogue-portraits.py` decodes
+PNG with Python 3/Pillow, selects exact pixel-center nearest samples and writes
+an explicitly specified metadata-free RGB PNG stream. The checked-in 160×160
+outputs do not need Python/Pillow at runtime or during ordinary release builds.
+The script never alters originals. `docs/release/dialogue-portrait-crops.json`
+records exact sheet identities, source hashes, rectangles and output hashes.
+
+The version-3 art manifest permits 118 exact files: the unchanged 108 baseline
+inputs plus ten named portrait PNGs. Only explicitly imported portraits enter
+the build. The sheet files themselves are not build inputs, and import/emission
+boundaries still refuse their paths and hashes. Crop metadata and extraction
+script are receipt inputs, not served runtime files.
+
+Actual focused checks: ten real source-to-crop reproductions passed, including
+source Git blob/SHA256 validation. All outputs were visually inspected; Sansa's
+rectangle was inset to remove neighboring text. Five Python extraction tests
+pass (exact pixels/repeatability, original preservation, changed hash/output,
+wrong identity/path, invalid bounds and symlink refusal). The 27 packaging and
+launcher tests pass. Revised UI/browser acceptance remains pending.
+
+Reproduce in a full private checkout with Python 3 and Pillow (tested 13.0.0):
+`python scripts/extract-dialogue-portraits.py --check`.
+For the separately materialized inspection inputs, add
+`--sheet-root /workspace/shared/dialogue-face-inputs`.
+Run asset-tool regressions with `python tests/dialogue-portrait-extraction.py`.
+Do not publish the source sheets or private inspection artifact. Prior full build/package acceptance is
 baseline evidence only; it does not validate this portrait/interface revision.
 The earlier seven-background materialization blocker was resolved, as recorded
 in `docs/got-integration-validation.md`. Do not retry the denied local Chromium
 startup. Use unit/type/build boundaries and the approved private CI browser gate.
+
+
+### Portrait runtime boundary check
+
+The current working-tree production build passed with 139 files. A fresh
+immutable package at this checkpoint contained 143 served / 146 packaged files;
+its ZIP SHA256 was
+`61f7e03d426813c1f24ca07db302e7272216100b7bddb8826034c11f47cf8452`
+(12,961,635 bytes). The runtime includes exactly six imported face crops:
+Catelyn, Cersei, Eddard, Jaime, Jon and Robert. None of the ten original sheet
+hashes, source-sheet paths, crop recipes or extraction tools is served. All 108
+previous runtime art/notice hashes were independently compared and unchanged.
+This validates packaging boundaries on the working-tree snapshot, not final
+UX acceptance or the later published revision. Revised actual-input private CI
+and visual/browser review remain required before a release claim.
