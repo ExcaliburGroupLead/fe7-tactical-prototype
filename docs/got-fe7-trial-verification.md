@@ -104,3 +104,22 @@ Ridge Patrol completes during the original enemy phase when the boss falls to a
 counterattack. Browser result handling must cover that path. The original UI
 adapter is still in flight; TypeScript and actual browser acceptance must be
 rerun after it lands. Prior neutral-combat tests remain separate legacy evidence.
+
+## Canonical browser regression preparation
+
+The release flow now uses real original-controller inventory/weapon/staff inputs
+and the shared three-trial plans. It retains full tutorial completion, movement
+preview cancellation and rollback, mid-preview Save/reload, final result reload,
+checkpoint replay/cancel, storage failures, corrupt-save recovery, native keyboard
+map input, normal/reduced-motion playback, real miss-counter frame observation,
+Skip, Home during a resolved attack, and duplicate-load integrity. Original
+saves use `got-original:save:v1`; all older namespaces remain untouched. A separate
+explicit old-schema migration fixture checks legacy continuation, not full-run
+acceptance. New mode asserts no fabricated promotion screen.
+
+Viewport tests now exercise the original Mara movement, original command panel,
+Journal/session history and original End Turn confirmation/phase loop. Local
+TypeScript passes and browser discovery lists 52 cases across the five configured
+projects. No browser has been launched locally; these scripts still require
+private CI actual-input execution. Additional original support-action inputs are
+being prepared next.

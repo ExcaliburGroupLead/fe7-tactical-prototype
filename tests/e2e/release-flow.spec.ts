@@ -1,11 +1,13 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { test as base } from "./localChrome";
 import { playTutorialGate } from "./prologueTutorial";
-import { releasePlans, type ReleaseMember, type ReleaseOrder, type ReleasePlan } from "./releasePlans";
+import { originalReleasePlans } from "./originalReleasePlans";
+import type { OriginalPlannedOrder, OriginalTrialPlan } from "../helpers/originalTrialPlanner";
+import type { OriginalCampaign } from "../../src/got-pov/originalCampaign";
 
-const SAVE = "got-pov:fe7:v1";
+const SAVE = "got-original:save:v1";
 const TUTORIAL = "got-prologue:release:v1";
-const LEGACY_KEYS = ["got-pov:save:v1", "got-prologue:save:v2", "got-prologue:save:v1", "got-pov:release:v1"];
+const LEGACY_KEYS = ["got-pov:save:v1", "got-prologue:save:v2", "got-prologue:save:v1", "got-pov:release:v1", "got-pov:fe7:v1"];
 const activate = (control: Locator) => test.info().project.use.hasTouch ? control.tap() : control.click();
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const tile = (page: Page, x: number, y: number) => page.locator('.pov-tile[data-x="' + x + '"][data-y="' + y + '"]');
@@ -13,7 +15,6 @@ const screen = (page: Page, name: string) => expect(page.locator("body")).toHave
 const idle = (page: Page) => expect(page.locator("body")).toHaveAttribute("data-pov-playback", "idle", { timeout: 15000 });
 const rawSave = (page: Page) => page.evaluate(key => localStorage.getItem(key), SAVE);
 const legacy = (page: Page) => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), LEGACY_KEYS);
-const member = (page: Page, id: ReleaseMember) => page.locator('#pov-party article[data-unit-id="' + id + '"]');
 const noOverflow = (page: Page) => expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
 const test = base.extend<{ game: Page }>({
@@ -62,6 +63,7 @@ const test = base.extend<{ game: Page }>({
     expect(assets).toEqual([]);
     await expect(page.locator("#pov-error")).toBeEmpty();
     await expect(page.locator("#pov-save-error")).toBeEmpty();
+    if (await page.locator("#original-error").count()) await expect(page.locator("#original-error")).toBeEmpty();
     await noOverflow(page);
   }
 });
@@ -91,58 +93,45 @@ async function continueGame(page: Page, destination: string) {
   await screen(page, destination);
 }
 
-async function position(page: Page, name: string) {
-  const escaped = name.replace(/[.*+?^{}()|[\]\\$]/g, "\\$&");
-  const target = page.locator("#pov-board .pov-tile").and(page.getByRole("button", {
-    name: new RegExp(", " + escaped + ", \\d+/\\d+ HP")
-  }));
-  await expect(target).toHaveCount(1);
-  return { x: Number(await target.getAttribute("data-x")), y: Number(await target.getAttribute("data-y")) };
-}
+const campaign = async (page: Page): Promise<OriginalCampaign> => JSON.parse((await rawSave(page))!);
+const unitTile = (page: Page, id: string) => page.locator(`#pov-board .pov-tile:has([data-unit-id="${id}"])`);
 
-async function prepareOrder(page: Page, plan: ReleasePlan, order: ReleaseOrder) {
+async function prepareOrder(page: Page, order: OriginalPlannedOrder) {
   await expect(page.locator("#pov-phase")).toHaveText(/^Player Phase/, { timeout: 15000 });
   await idle(page);
-  const [id, x, y, kind, targetId] = order;
-  const from = await position(page, plan.names[id]);
-  await activate(tile(page, from.x, from.y));
+  await activate(unitTile(page, order.unitId));
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "move");
-  await activate(tile(page, x, y));
+  await activate(tile(page, order.to.x, order.to.y));
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "command");
-  if (kind === "attack" || kind === "heal") {
-    await activate(button(page, kind === "attack" ? "Attack" : "Provide care"));
-    const target = await position(page, plan.names[targetId!]);
-    await activate(tile(page, target.x, target.y));
-    await expect(page.locator("body")).toHaveAttribute("data-pov-mode", kind === "attack" ? "attack-confirm" : "heal-confirm");
-  } else if (kind === "interact") await activate(button(page, "Secure beacon"));
+  if (order.action.type === "attack" || order.action.type === "staff") {
+    if (order.action.type === "attack") await activate(page.locator("#original-attack"));
+    await activate(page.locator(`#original-panel [data-item-id="${order.action.itemId}"]`));
+    await expect(page.locator("body")).toHaveAttribute("data-pov-mode", order.action.type === "attack" ? "target" : "staff");
+    await activate(unitTile(page, order.action.targetId));
+    if (order.action.type === "attack") await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "forecast");
+  }
 }
 
-async function confirmOrder(page: Page, order: ReleaseOrder) {
-  const label = ({ attack: "Confirm attack", heal: "Confirm care", interact: "Confirm objective", wait: "Wait" })[order[3]];
-  await activate(button(page, label));
+async function confirmOrder(page: Page, order: OriginalPlannedOrder) {
+  if (order.action.type === "attack") await activate(page.locator("#pov-confirm-attack"));
+  else if (order.action.type === "wait" || order.action.type === "seize") await activate(button(page, order.action.type === "wait" ? "Wait" : "Seize"));
+  // Original staff targeting commits immediately. It does not use a custom
+  // care confirmation, three-charge supply or separate healing formula.
   await idle(page);
 }
 
-async function playPlan(page: Page, plan: ReleasePlan) {
+async function playPlan(page: Page, plan: OriginalTrialPlan) {
   for (const order of plan.orders) {
-    await prepareOrder(page, plan, order);
+    await prepareOrder(page, order);
     await confirmOrder(page, order);
   }
+  // Ridge Patrol wins on a real enemy-phase counter, not the final player hit.
   await screen(page, "results");
-  await expect(page.locator("#pov-result").getByRole("heading", { name: "Victory", exact: true })).toBeVisible();
-  for (const id of ["guard", "bow", "medic"] as const) {
-    const hp = await member(page, id).locator('[data-stat="hp"]').innerText();
-    expect(Number(hp.split("/")[0])).toBeGreaterThan(0);
-  }
-}
-
-async function company(page: Page) {
-  const state = {} as Record<ReleaseMember, { xp: string; className: string }>;
-  for (const id of ["guard", "bow", "medic"] as const) state[id] = {
-    xp: await member(page, id).locator('[data-stat="xp"]').innerText(),
-    className: await member(page, id).locator("p").first().innerText()
-  };
-  return state;
+  await expect(page.locator("#pov-original-result")).toHaveText("Victory");
+  const saved = await campaign(page);
+  expect(saved.stageIndex).toBe(plan.stageIndex);
+  for (const unit of Object.values(saved.battle.units).filter(unit => unit.faction === "player")) expect(unit.stats.hp).toBeGreaterThan(0);
+  await expect(page.locator("#pov-promotions")).toHaveCount(0);
 }
 
 async function playTutorial(page: Page) {
@@ -172,7 +161,7 @@ async function playTutorial(page: Page) {
   await screen(page, "briefing");
 }
 
-test("release starts, completes the real tutorial and all three trials, and continues without duplicate progression", async ({ game: page }) => {
+test("release completes the real tutorial and three original-controller trials, preserving saves and retries", async ({ game: page }) => {
   test.setTimeout(600000);
   const old = await legacy(page);
   await expect(page.locator("#pov-continue")).toHaveCount(0);
@@ -180,165 +169,163 @@ test("release starts, completes the real tutorial and all three trials, and cont
   await playTutorial(page);
   expect(await legacy(page)).toEqual(old);
   await activate(button(page, "Start training encounter"));
-  await playPlan(page, releasePlans[0]);
-  for (const label of ["Promote Shieldbearer to Veteran Foot Soldier", "Promote Bowhand to Marksman", "Promote Field Medic to Veteran Medic"]) {
-    await activate(button(page, label));
-  }
-  const first = await company(page);
-  expect(Object.values(first).every(row => Number(row.xp) >= 400)).toBe(true);
+  await expect(page.locator("body")).toHaveAttribute("data-pov-combat-model", "original");
+  await playPlan(page, originalReleasePlans[0]);
+  const first = await campaign(page);
+  expect(first.gameId).toBe("got-original");
+  expect(first.battle.log.some(line => /healed/.test(line))).toBe(true);
+  expect(first.battle.log.some(line => /miss/.test(line))).toBe(true);
   await activate(page.locator("#pov-home"));
   await page.reload();
   await continueGame(page, "results");
-  expect(await company(page)).toEqual(first);
+  expect(await campaign(page)).toEqual(first);
   await activate(button(page, "Continue to Ridge Patrol"));
   await page.reload();
   await continueGame(page, "briefing");
-  expect(await company(page)).toEqual(first);
-  await expect(page.locator("#pov-campaign-progress")).toHaveAttribute("data-stage", "2");
+  const secondStart = await campaign(page);
+  expect(secondStart.stageIndex).toBe(1);
+  expect(secondStart.battle.rngState).toBe(first.battle.rngState);
   await activate(button(page, "Start training encounter"));
 
-  // Save during an uncommitted preview: Continue restores the committed tile.
+  // Saving an original-controller movement preview retains its committed
+  // origin, RNG and equipment rather than turning the ghost move into progress.
+  const beforePreview = await campaign(page);
+  await activate(unitTile(page, "lord"));
   await activate(tile(page, 1, 4));
-  await activate(tile(page, 1, 3));
   await activate(button(page, "Save game"));
   await page.reload();
   await continueGame(page, "battle");
-  await expect(tile(page, 1, 4)).toHaveAttribute("aria-label", /Shieldbearer/);
-  await expect(tile(page, 1, 3)).not.toHaveAttribute("aria-label", /Shieldbearer/);
-  await playPlan(page, releasePlans[1]);
-  const second = await company(page);
-  for (const id of ["guard", "bow", "medic"] as const) expect(Number(second[id].xp)).toBeGreaterThan(Number(first[id].xp));
+  expect(await campaign(page)).toEqual(beforePreview);
+  await expect(tile(page, 1, 5)).toHaveAttribute("aria-label", /Rowan/);
+  await expect(tile(page, 1, 4)).not.toHaveAttribute("aria-label", /Rowan/);
+  await playPlan(page, originalReleasePlans[1]);
+  const second = await campaign(page);
+  expect(second.battle.log.some(line => /critical/.test(line))).toBe(true);
+  expect(second.battle.phase).toBe("enemy");
   await activate(button(page, "Replay from checkpoint"));
   await chooseDialog(page, "Cancel");
-  expect(await company(page)).toEqual(second);
+  expect(await campaign(page)).toEqual(second);
   await activate(button(page, "Replay from checkpoint"));
   await chooseDialog(page, "Confirm");
   await screen(page, "battle");
-  expect(await company(page)).toEqual(first);
-  await playPlan(page, releasePlans[1]);
-  expect(await company(page)).toEqual(second);
+  expect((await campaign(page)).battle).toEqual(secondStart.battle);
+  await playPlan(page, originalReleasePlans[1]);
+  expect(await campaign(page)).toEqual(second);
+
   await activate(button(page, "Continue to Beacon Road"));
   await page.reload();
   await continueGame(page, "briefing");
-  await expect(page.locator("#pov-campaign-progress")).toHaveAttribute("data-stage", "3");
+  expect((await campaign(page)).stageIndex).toBe(2);
   await activate(button(page, "Start training encounter"));
-  await playPlan(page, releasePlans[2]);
+  await playPlan(page, originalReleasePlans[2]);
   await expect(page.locator("#pov-campaign-complete")).toBeVisible();
   await expect(page.locator("#pov-next-encounter")).toHaveCount(0);
-  const finished = await company(page);
+  const finished = await campaign(page);
   await activate(button(page, "Save game"));
   await activate(page.locator("#pov-home"));
   await page.reload();
   await continueGame(page, "results");
   for (let repeat = 0; repeat < 2; repeat++) {
     await activate(button(page, "Load saved game"));
-    expect(await company(page)).toEqual(finished);
+    expect(await campaign(page)).toEqual(finished);
     await expect(page.locator("#pov-campaign-complete")).toBeVisible();
   }
   expect(await legacy(page)).toEqual(old);
-  await page.screenshot({ path: test.info().outputPath("release-finished-company.png"), fullPage: true });
+  await page.screenshot({ path: test.info().outputPath("release-finished-original-company.png"), fullPage: true });
   await activate(page.locator("#pov-home"));
   await activate(page.locator("#pov-start-campaign"));
   await chooseDialog(page, "Cancel");
   await continueGame(page, "results");
-  expect(await company(page)).toEqual(finished);
+  expect(await campaign(page)).toEqual(finished);
   await activate(page.locator("#pov-home"));
   await activate(page.locator("#pov-start-campaign"));
   await chooseDialog(page, "Confirm");
   await screen(page, "prologue");
-  const fresh = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), SAVE);
-  expect(Object.values(fresh.party).map((entry: unknown) => (entry as { progression: { xp: number } }).progression.xp)).toEqual([300, 300, 300]);
+  const fresh = await campaign(page);
+  expect(fresh.stageIndex).toBe(0);
+  expect(fresh.battle.rngState).toBe(7);
+  expect(fresh.battle.units.knight.stats.hp).toBe(18);
   expect(await legacy(page)).toEqual(old);
 });
 
-test("release help, forecasts, criticals, reactions and interruption preserve the committed exchange", async ({ game: page }) => {
-  test.setTimeout(180000);
-  await activate(page.locator("#pov-help"));
-  await expect(page.locator("#pov-help-dialog")).toContainText("four more attack speed");
-  await activate(page.locator("#pov-help-close"));
+test("release forecasts cancel without changing original movement, RNG or equipment", async ({ game: page }) => {
   await start(page, true);
-  await expect(page.locator("body")).toHaveAttribute("data-pov-combat-model", "fe7");
-  const plan = releasePlans[0];
+  const plan = originalReleasePlans[0];
+  for (const order of plan.orders.slice(0, 2)) {
+    await prepareOrder(page, order); await confirmOrder(page, order);
+  }
   const before = await rawSave(page);
-  await prepareOrder(page, plan, plan.orders[0]);
+  await prepareOrder(page, plan.orders[2]);
   await expect(page.locator("#pov-forecast")).not.toContainText("Final HP:");
+  await expect(page.locator('#pov-forecast [data-stat="hit"] [data-side="attacker"]')).toHaveText(/\d+%/);
+  await expect(page.locator('#pov-forecast [data-stat="crit"] [data-side="defender"]')).toHaveText(/\d+%/);
   await activate(page.locator("#pov-forecast-details summary"));
-  await expect(page.locator('#pov-exchange-order [data-strike-role="initial"]')).toBeVisible();
   await expect(page.locator('#pov-exchange-order [data-strike-role="counter"]')).toBeVisible();
-  // The counter is eligibility, not a promise: the default stream resolves
-  // this opening as a critical defeat before the defender can act.
   await activate(button(page, "Cancel attack"));
   for (let backs = 0; backs < 3; backs++) await activate(button(page, "Back"));
+  await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "idle");
+  await expect(tile(page, 2, 4)).toHaveAttribute("aria-label", /Mara/);
   expect(await rawSave(page)).toBe(before);
-  await expect(tile(page, 1, 4)).toHaveAttribute("aria-label", /Shieldbearer/);
-
-  await activate(page.locator("#pov-reduced-motion"));
-  await expect(page.locator("#pov-reduced-motion")).not.toBeChecked();
-  await prepareOrder(page, plan, plan.orders[0]);
-  await activate(button(page, "Confirm attack"));
-  await expect(page.locator("body")).toHaveAttribute("data-pov-playback", "playing");
-  const criticalCommit = await rawSave(page);
-  const firstState = JSON.parse(criticalCommit!);
-  expect(firstState.battle.units.find((unit: { id: string }) => unit.id === "foe-scout").hp).toBe(0);
-  expect(firstState.battle.log.some((line: string) => /critical/i.test(line))).toBe(true);
-  await activate(page.locator("#pov-combat-skip"));
-  await idle(page);
-  expect(await rawSave(page)).toBe(criticalCommit);
   await page.reload();
   await continueGame(page, "battle");
-  expect(await rawSave(page)).toBe(criticalCommit);
-  for (const order of plan.orders.slice(1, 3)) {
-    await prepareOrder(page, plan, order);
-    await confirmOrder(page, order);
-  }
-  await expect(page.locator("#pov-phase")).toHaveText(/^Player Phase · Turn 2/, { timeout: 15000 });
+  expect(await rawSave(page)).toBe(before);
+});
 
-  // Home during an actual attack clears callbacks without rerolling or
-  // consuming another weapon use when the committed checkpoint is continued.
-  await prepareOrder(page, plan, plan.orders[3]);
-  await activate(button(page, "Confirm attack"));
+test("original resolved counters, skip, Home interruption and reload never reroll or repeat combat", async ({ game: page }) => {
+  test.setTimeout(180000);
+  await start(page, true);
+  const plan = originalReleasePlans[0];
+  for (const order of plan.orders.slice(0, 2)) {
+    await prepareOrder(page, order); await confirmOrder(page, order);
+  }
+  const motion = page.locator("#pov-reduced-motion");
+  if (await motion.isChecked()) await activate(motion);
+  await prepareOrder(page, plan.orders[2]);
+  const counter = page.waitForFunction(() => {
+    const scene = document.querySelector<HTMLElement>("#pov-combat");
+    return scene?.dataset.busy === "true" && scene.dataset.strikeRole === "counter" ? {
+      actor: document.querySelector("#pov-combat-actor-name")?.textContent,
+      exchangeId: scene.dataset.exchangeId, locked: document.querySelector<HTMLElement>("#pov-view")?.inert
+    } : false;
+  }, undefined, { polling: "raf", timeout: 10000 });
+  await activate(page.locator("#pov-confirm-attack"));
+  const handle = await counter, reaction = await handle.jsonValue();
+  await handle.dispose();
+  if (!reaction) throw new Error("The original engine's resolved counter frame was not observed");
+  expect(reaction.actor).toBe("Raider");
+  expect(reaction.exchangeId).toBeTruthy();
+  expect(reaction.locked).toBe(true);
+  const resolved = await rawSave(page);
+  expect((await campaign(page)).battle.log).toContain("Raider: miss to Mara.");
+  await activate(page.locator("#pov-combat-skip"));
+  await idle(page);
+  expect(await rawSave(page)).toBe(resolved);
+  await page.reload();
+  await continueGame(page, "battle");
+  expect(await rawSave(page)).toBe(resolved);
+
+  await prepareOrder(page, plan.orders[3]);
+  await activate(page.locator("#pov-confirm-attack"));
   await expect(page.locator("body")).toHaveAttribute("data-pov-playback", "playing");
   const interrupted = await rawSave(page);
   await activate(page.locator("#pov-home"));
   await continueGame(page, "battle");
-  expect(await rawSave(page)).toBe(interrupted);
-  for (const order of plan.orders.slice(4, 6)) {
-    await prepareOrder(page, plan, order);
-    await confirmOrder(page, order);
-  }
-
-  // Observe a genuinely resolved counter in the later leader exchange. The
-  // first attack's critical cannot be replaced with a guaranteed counter.
-  await prepareOrder(page, plan, plan.orders[6]);
-  const counter = page.waitForFunction(() => {
-    const scene = document.querySelector<HTMLElement>("#pov-combat");
-    return scene?.dataset.busy === "true" && scene.dataset.strikeRole === "counter" ?
-      { actor: document.querySelector("#pov-combat-actor-name")?.textContent, exchangeId: scene.dataset.exchangeId,
-        locked: document.querySelector<HTMLElement>("#pov-view")?.inert } : false;
-  }, undefined, { polling: "raf", timeout: 10000 });
-  await activate(button(page, "Confirm attack"));
-  const handle = await counter, reaction = await handle.jsonValue();
-  await handle.dispose();
-  if (!reaction) throw new Error("The resolved leader counterattack frame was not observed");
-  expect(reaction.actor).toBe("Training Captain");
-  expect(reaction.exchangeId).toBeTruthy();
-  expect(reaction.locked).toBe(true);
-  const committedCounter = await rawSave(page);
-  await activate(page.locator("#pov-combat-skip"));
   await idle(page);
-  expect(await rawSave(page)).toBe(committedCounter);
-
-  await activate(page.locator("#pov-reduced-motion"));
-  await expect(page.locator("#pov-reduced-motion")).toBeChecked();
-  await prepareOrder(page, plan, plan.orders[7]);
+  expect(await rawSave(page)).toBe(interrupted);
+  // A subsequent action must not receive the canceled animation's callback.
+  if (!(await motion.isChecked())) await activate(motion);
+  for (const order of plan.orders.slice(4, 7)) {
+    await prepareOrder(page, order); await confirmOrder(page, order);
+  }
+  await prepareOrder(page, plan.orders[7]);
   await activate(page.locator("#pov-forecast-details summary"));
   await expect(page.locator('#pov-exchange-order [data-strike-role="followup"]')).toBeVisible();
-  await expect(page.locator('#pov-exchange-order [data-strike-role="counter"]')).toHaveCount(0);
-  await expect(page.locator("#pov-forecast")).toContainText("No counterattack");
+  await expect(page.locator('#pov-exchange-order [data-strike-role="counter"]')).toBeVisible();
   await confirmOrder(page, plan.orders[7]);
-  const afterFollowup = await rawSave(page);
+  const followup = await rawSave(page);
   await activate(button(page, "Load saved game"));
-  expect(await rawSave(page)).toBe(afterFollowup);
+  await idle(page);
+  expect(await rawSave(page)).toBe(followup);
 });
 
 test("release storage failures and corrupt data report recovery without replacing committed progress", async ({ game: page }) => {
@@ -365,6 +352,7 @@ test("release storage failures and corrupt data report recovery without replacin
   // Only invalid bytes are supplied for this explicit recovery edge case.
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: SAVE, value: broken });
   await page.reload();
+  await activate(button(page, "Recover original save"));
   await screen(page, "recovery");
   expect(await rawSave(page)).toBe(broken);
   await activate(button(page, "Replace invalid save"));
@@ -372,7 +360,7 @@ test("release storage failures and corrupt data report recovery without replacin
   expect(await rawSave(page)).toBe(broken);
   await activate(button(page, "Replace invalid save"));
   await chooseDialog(page, "Confirm");
-  await screen(page, "prologue");
+  await screen(page, "briefing");
   expect(await rawSave(page)).not.toBe(broken);
   expect(await legacy(page)).toEqual(old);
 });
@@ -413,20 +401,20 @@ test("release standalone entry and keyboard map controls resume the same checkpo
     y: Number(document.activeElement?.getAttribute("data-y"))
   }));
   for (let x = from.x; x !== 1; x += x < 1 ? 1 : -1) await page.keyboard.press(x < 1 ? "ArrowRight" : "ArrowLeft");
-  for (let y = from.y; y !== 4; y += y < 4 ? 1 : -1) await page.keyboard.press(y < 4 ? "ArrowDown" : "ArrowUp");
-  await expect(tile(page, 1, 4)).toBeFocused();
+  for (let y = from.y; y !== 5; y += y < 5 ? 1 : -1) await page.keyboard.press(y < 5 ? "ArrowDown" : "ArrowUp");
+  await expect(tile(page, 1, 5)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "move");
-  await expect(tile(page, 1, 4)).toBeFocused();
+  await expect(tile(page, 1, 5)).toBeFocused();
   await page.keyboard.press("ArrowUp");
-  await expect(tile(page, 1, 3)).toBeFocused();
+  await expect(tile(page, 1, 4)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "command");
   await page.keyboard.press("Escape");
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "move");
   await page.keyboard.press("Escape");
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "idle");
-  await expect(tile(page, 1, 4)).toHaveAttribute("aria-label", /Shieldbearer/);
+  await expect(tile(page, 1, 5)).toHaveAttribute("aria-label", /Rowan/);
   expect(await rawSave(page)).toBe(committed);
   expect(await legacy(page)).toEqual(old);
 });
