@@ -50,6 +50,24 @@ describe("private demo delivery launcher", () => {
     expect(server.listening).toBe(false); server.close();
   });
 
+
+  it("serves only explicitly listed integrated chapter/workshop pages", async () => {
+    const directory = await fixture();
+    const files: Record<string, string> = { "got-game.html": sha("<h1>Release</h1>") };
+    await writeFile(join(directory, "got-game.html"), "<h1>Release</h1>");
+    for (const name of ["wolves-of-winterfell.html", "winterfell-secrets.html", "got-visual.html"]) {
+      const html = `<h1>${name}</h1>`;
+      await writeFile(join(directory, name), html); files[name] = sha(html);
+      expect(normalizeRequestPath(`/${name}`, "got-game.html")).toBe(name);
+    }
+    const manifest = { version: 1, entry: "got-game.html", files };
+    expect([...(await verifyDemoFiles(directory, manifest)).keys()].sort()).toEqual(Object.keys(files).sort());
+    expect(normalizeRequestPath("/unselected-chapter.html", "got-game.html")).toBeNull();
+    expect(normalizeRequestPath("/", "got-game.html")).toBe("got-game.html");
+    await writeFile(join(directory, "winterfell-secrets.html"), "changed");
+    await expect(verifyDemoFiles(directory, manifest)).rejects.toThrow(/hash/);
+  });
+
   it("rejects missing, private or arbitrary release entry targets", () => {
     for (const entry of [undefined, null, "the-others-return.html", "assets/app.js", "reference-roms/fe7-us.gba", "https://example.com/", "../got-game.html"]) {
       expect(() => validateDemoManifest({ ...valid(), entry }), String(entry)).toThrow();

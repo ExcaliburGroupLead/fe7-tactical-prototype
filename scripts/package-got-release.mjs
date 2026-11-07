@@ -15,7 +15,7 @@ export async function packageGotRelease(outputDirectory) {
   const withinBuild = relative(resolve(root, "dist/got-release"), output);
   requireRelease(withinBuild.startsWith(`..${sep}`) || withinBuild === "..", "Choose a package output outside the generated release build.");
   const sourceHashes = await snapshotReleaseInputs(root);
-  const production = await collectReleaseBuild(resolve(root, "dist/got-release"));
+  const production = await collectReleaseBuild(resolve(root, "dist/got-release"), sourceHashes);
   const receiptPath = resolve(root, "dist/got-release-build.json"), receiptInfo = await lstat(receiptPath);
   requireRelease(receiptInfo.isFile() && !receiptInfo.isSymbolicLink() && receiptInfo.size <= 2 * 1024 * 1024, "Invalid release build receipt file.");
   const receipt = JSON.parse(await readFile(receiptPath, "utf8"));
@@ -31,6 +31,13 @@ export async function packageGotRelease(outputDirectory) {
     requireRelease(info.isFile() && !info.isSymbolicLink() && info.size <= 128 * 1024, "Invalid release launcher input.");
     files.set(name, await readFile(path));
   }
+  // Notices and launcher bytes are receipt inputs too, not mutable packaging extras.
+  for (const [name, data] of files) {
+    const source = name === "play-demo.mjs" ? "scripts/demo-launcher.mjs" :
+      name === "Start-Demo.command" ? "scripts/Start-Demo.command" : `docs/release/${name}`;
+    if (!production.has(name)) requireRelease(sha256(data) === sourceHashes[source], `Release package input changed: ${name}. Rebuild before packaging.`);
+  }
+  assertBuildReceipt(receipt, await snapshotReleaseInputs(root), fileReceipt(production));
   const served = Object.fromEntries([...files].filter(([name]) => !["play-demo.mjs", "Start-Demo.command"].includes(name)).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0).map(([name,data]) => [name,sha256(data)]));
   const manifest = validateDemoManifest({ version: 1, entry: "got-game.html", files: served });
   files.set("demo-files.json", Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`));

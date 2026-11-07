@@ -1,4 +1,4 @@
-THE OTHERS RETURN — TACTICAL GAME V1
+THE OTHERS RETURN — INTEGRATED PRIVATE BUILD
 
 PLAY LOCALLY
 
@@ -18,6 +18,20 @@ has separate local saves. Use the same printed origin to resume a saved game.
 It verifies all listed runtime hashes before serving; missing/changed/symlinked
 files require a fresh complete extraction. It serves no directory listing,
 reference ROM, development source, launcher, manifest or verification report.
+
+INCLUDED PLAYABLE ENTRIES
+
+The home entry is got-game.html. The same local package also includes:
+
+    the-others-return.html     The Others Return tutorial/opening
+    wolves-of-winterfell.html  The Wolves of Winterfell story chapter
+    winterfell-secrets.html    Winterfell Secrets story chapter
+    got-visual.html            Combat animation workshop
+
+All pages use the same printed local origin and included runtime assets. The
+Winterfell chapters are directed story/exploration prototypes, not additional
+tactical battles or final cast/class bindings. The workshop previews six combat
+scenarios; it does not change campaign damage, rewards, experience or saves.
 
 START, CONTINUE AND FINISH
 
@@ -58,8 +72,8 @@ phase action. The forecast shows the actual predicted order and HP results.
 This deterministic model uses no random hits/criticals, weapon durability,
 inventory management or weapon triangle. It is the documented release-default
 assumption, not a user-selected final ruleset or full FE7 mechanical parity.
-The fixed class paths, numeric loadouts and anonymous SVG fighters are the
-finite release's company roles; they do not assign classes/stats to story cast.
+The fixed class paths, numeric loadouts and anonymous prototype fighters are
+the tactical company's gameplay roles; they do not assign classes/stats to story cast.
 
 COMBAT PLAYBACK AND SAVES
 
@@ -71,6 +85,14 @@ not serialized. Invalid saved data remains preserved for explicit recovery.
 Storage failure is reported instead of claiming progress was saved.
 Release saves are separate from the accepted earlier demo's saved run.
 
+The two Winterfell chapters auto-resume their own passage checkpoints, separate
+from the tactical saves. Chapter II continues from Wolves to Winterfell Secrets;
+the final Secrets continuation returns to the tactical encounters. Restarting a
+chapter affects that chapter only. Reloading Secrets during the climb restarts
+from the ground, without retaining heard exchanges or ledges from that attempt.
+A completed passage boundary is saved. Invalid story saves are kept until you
+explicitly confirm replacement, and storage failures are reported.
+
 RUN/TEST LIMITS AND CONTENTS
 
 Use Chrome/Chromium for the closest previously verified browser engine.
@@ -80,7 +102,8 @@ file opening must not be inferred from Linux or mobile browser emulation.
 If Mac command execution is blocked, use the Terminal Node command above
 without changing operating-system security settings.
 
-Only the built game/prologue, runtime code/styles/art, this README, credits,
+Only the five built game/story/workshop entries, runtime code/styles/art,
+this README, credits,
 required notices and local launcher files are included. No ROM, raw art pack,
 source master, gallery, credentials or player save is included. Read CREDITS.txt
 and licenses/. This is a private local handoff; no public Release/deployment

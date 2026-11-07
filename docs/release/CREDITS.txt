@@ -8,9 +8,28 @@ commit bcb78602d833d1616acd713418a25e3dda8eab94. The supplied dialogue/art/chore
 gates, previews, commitment, tutorial checkpoints, iframe lifecycle and the
 explicit neutral-encounter handoff were added here. No tutorial XP or final
 cast class/stat assignments are inferred.
-Later Winterfell scenes, cast bindings and character-gallery approvals are not
-included or inferred. The three connected tactical encounters and progression are
-provisional gameplay prototypes, not canonical story outcomes.
+The Wolves of Winterfell and Winterfell Secrets are now included as directed
+story/exploration chapters, with only their explicitly selected runtime cast,
+props, animation frames and backgrounds. Their source is the same private
+repository's story checkpoint, commit
+61166d2e9770228273de8074fe75c28184eb17e0 (PR #3).
+The existing prologue art hashes are unchanged. This integration adds 53 selected
+story PNGs, not the complete sprite collection, masters, atlases or review sheets.
+The three connected tactical encounters and progression remain provisional
+gameplay prototypes, not canonical story outcomes. Named story characters are
+not assigned tactical classes/stats merely by including their story art.
+
+PRIVATE HANDOFF AND RIGHTS
+
+A Game of Thrones, its characters and settings are the work of George R. R.
+Martin and their respective rights holders. Including supplied or generated
+adaptation art does not establish rights for unrestricted public distribution,
+commercial release or reuse as an asset pack. This is a private development
+handoff. No franchise endorsement, public-distribution clearance, broader
+character-gallery approval, deployment or repository visibility change is
+claimed. Review the destination, audience and applicable rights before sharing.
+The story checkpoint records provenance in the private development repository;
+that source material and raw art inputs are not included in this package.
 
 ENVIRONMENT SOURCE
 
@@ -73,8 +92,11 @@ https://github.com/rehan-remade/hollow-crown, Copyright (c) 2026 rehan-remade, M
 
 COMBAT PRESENTATION
 
-The new tactical combat figures are original procedural SVG prototype figures
-created in this workstream. They are anonymous gameplay roles, not final story
+The tactical combat figures are original procedural SVG prototype figures
+created in this workstream. The integrated visual presentation and separate
+six-scenario workshop come from the visual-overhaul workstream (PR #1). Its
+selected Waymar, Other, wight, Will and Gared frames reuse the existing runtime
+art; unavailable combat poses retain the documented prototype fallback. They are anonymous gameplay roles, not final story
 character art or cast/class assignments. Melee, bow, care, hit and defeat poses
 play already committed combat facts. No story artwork or exported effects were
 regenerated for this presentation layer.

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 // @ts-expect-error The release tooling is plain portable JavaScript.
-import { assertBuildReceipt, collectReleaseBuild, fileReceipt } from "../scripts/release-package-utils.mjs";
+import { assertBuildReceipt, assertReleaseBundle, assertReleaseModule, collectReleaseBuild, fileReceipt, releaseEntries, sha256, validateRuntimeArtManifest, verifyRuntimeArt } from "../scripts/release-package-utils.mjs";
 // @ts-expect-error The release tooling is plain portable JavaScript.
 import { packageGotRelease } from "../scripts/package-got-release.mjs";
 
@@ -11,24 +11,23 @@ const temporary: string[] = [];
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), "got-release-package-")); temporary.push(root);
   await mkdir(join(root, "assets"));
-  await writeFile(join(root, "got-game.html"), "<h1>Release</h1>");
-  await writeFile(join(root, "the-others-return.html"), "<h1>Prologue</h1>");
+  for (const name of releaseEntries) await writeFile(join(root, name), `<h1>${name}</h1>`);
   await writeFile(join(root, "assets/game-12345678.js"), "export const game = true;\n");
   return root;
 }
 afterEach(async () => { await Promise.all(temporary.splice(0).map(path => rm(path, { recursive: true, force: true }))); });
 
 describe("private release packaging boundary", () => {
-  it("collects only the two entries and flat hashed production files", async () => {
+  it("collects only the five integrated entries and flat hashed production files", async () => {
     const files = await collectReleaseBuild(await fixture());
-    expect([...files.keys()].sort()).toEqual(["assets/game-12345678.js", "got-game.html", "the-others-return.html"]);
+    expect([...files.keys()].sort()).toEqual(["assets/game-12345678.js", ...releaseEntries].sort());
     const receipt = fileReceipt(files);
     expect(receipt["assets/game-12345678.js"].bytes).toBe(26);
     expect(receipt["got-game.html"].sha256).toMatch(/^[a-f0-9]{64}$/);
   });
 
   it("rejects private/raw/nested/legacy output instead of copying it", async () => {
-    for (const name of ["reference-roms", "src", "got-pov.html", "raw-pack.zip", "assets/unhashed.png", "assets/input-12345678.gba", "assets/app-12345678.js.map"]) {
+    for (const name of ["reference-roms", "src", "got-pov.html", "raw-pack.zip", "assets/unhashed.png", "assets/input-12345678.gba", "assets/app-12345678.js.map", "assets/story-12345678.zip", "assets/raw-12345678.ts", "assets/gallery-12345678.html", "assets/master-12345678.svg"]) {
       const root = await fixture();
       if (["reference-roms", "src"].includes(name)) await mkdir(join(root, name));
       else await writeFile(join(root, name), "not a runtime input");
@@ -48,6 +47,75 @@ describe("private release packaging boundary", () => {
     await rm(join(root, "assets/linked-12345678.js"));
     await rm(join(root, "got-game.html"));
     await expect(collectReleaseBuild(root)).rejects.toThrow(/missing/);
+  });
+
+
+  it("requires every story/workshop entry, not just the tactics home", async () => {
+    for (const name of ["wolves-of-winterfell.html", "winterfell-secrets.html", "got-visual.html"]) {
+      const root = await fixture(); await rm(join(root, name));
+      await expect(collectReleaseBuild(root), name).rejects.toThrow(/missing/);
+    }
+  });
+
+  it("accepts only selected art/notice bytes, even under a valid hashed filename", async () => {
+    const root = await fixture();
+    const image = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN8sAAAAASUVORK5CYII=", "base64");
+    const selected = { "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_0.png": sha256(image) };
+    await writeFile(join(root, "assets/walk_bran_0-12345678.png"), image);
+    await expect(collectReleaseBuild(root, selected)).resolves.toBeInstanceOf(Map);
+    await expect(collectReleaseBuild(root, {})).rejects.toThrow(/Unselected/);
+    await expect(collectReleaseBuild(root, { "src/private.png": sha256(image) })).rejects.toThrow(/Unselected/);
+    await writeFile(join(root, "assets/walk_bran_0-12345678.png"), Buffer.concat([image, Buffer.from("changed")]));
+    await expect(collectReleaseBuild(root, selected)).rejects.toThrow(/Unselected/);
+    await rm(join(root, "assets/walk_bran_0-12345678.png"));
+    await writeFile(join(root, "assets/raw-pack-12345678.txt"), "unselected archive disguised as a notice");
+    await expect(collectReleaseBuild(root, selected)).rejects.toThrow(/Unselected/);
+  });
+
+  it("pins the original 55 art hashes and exact 53 story paths to the reviewed revision", async () => {
+    const art = JSON.parse(await readFile(new URL("../docs/release/runtime-art-inputs.json", import.meta.url), "utf8"));
+    const selected = validateRuntimeArtManifest(art);
+    expect(Object.keys(selected)).toHaveLength(108);
+    expect(Object.isFrozen(selected)).toBe(true);
+    expect(() => validateRuntimeArtManifest({ ...art, story_source_commit: "0".repeat(40) })).toThrow(/Unsupported/);
+    const original = "assets/got-book-one/pixel-sprites/simplified-v02/native/white_walker.png";
+    expect(() => validateRuntimeArtManifest({ ...art, files: { ...art.files, [original]: "0".repeat(64) } })).toThrow(/original art hashes/);
+    const path = "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_0.png";
+    for (const wrong of [path.replace("walk_bran_0", "unselected"), path.replace("cast", "masters"), path.replace("cast", "review"), path.replace("walk_bran_0", "cast-atlas"), "reference-roms/raw.zip"]) {
+      const files = { ...art.files }; delete files[path]; files[wrong] = art.files[path];
+      expect(() => validateRuntimeArtManifest({ ...art, files }), wrong).toThrow(/paths/);
+    }
+    expect(() => validateRuntimeArtManifest({ ...art, files: { ...art.files, [path]: "not-a-hash" } })).toThrow(/hash/);
+  });
+
+  it("rejects unrecorded/raw code and art imports before bundling", () => {
+    const root = "/tmp/release-inputs";
+    const sources = { "src/got-story/navigation.ts": "a", "src/got-wolves/main.ts": "b", "wolves-of-winterfell.html": "c", "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_0.png": "d", "scripts/package-got-release.mjs": "e" };
+    for (const name of ["src/got-story/navigation.ts", "src/got-wolves/main.ts", "wolves-of-winterfell.html", "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_0.png?url", "node_modules/phaser/dist/phaser.js"]) {
+      expect(() => assertReleaseModule(`${root}/${name}`, root, sources), name).not.toThrow();
+    }
+    for (const name of ["src/got-story/unrecorded.ts", "src/got-story/navigation.ts?raw", "scripts/package-got-release.mjs", "assets/got-book-one/wolves-of-winterfell/art/cast/unselected.png?url", "reference-roms/raw.zip", "assets/masters/raw.png", "../outside.ts"]) {
+      expect(() => assertReleaseModule(`${root}/${name}`, root, sources), name).toThrow(/Unrecorded/);
+    }
+  });
+
+  it("rejects changed/missing runtime image bytes before building", async () => {
+    const root = await fixture(), name = "assets/selected.png";
+    await writeFile(join(root, name), "selected image fixture");
+    const selected = { [name]: sha256("selected image fixture") };
+    await expect(verifyRuntimeArt(root, selected)).resolves.toBeUndefined();
+    await writeFile(join(root, name), "wrong bytes");
+    await expect(verifyRuntimeArt(root, selected)).rejects.toThrow(/runtime art changed/);
+    await rm(join(root, name));
+    await expect(verifyRuntimeArt(root, selected)).rejects.toThrow();
+  });
+
+  it("rejects raw archives and source files masquerading as emitted JS assets", () => {
+    const selected = { "assets/got-book-one/prologue/art/pixelfx/LICENSE.txt": sha256("allowed notice") };
+    expect(() => assertReleaseBundle({ "assets/notice-12345678.txt": { type: "asset", fileName: "assets/notice-12345678.txt", source: "allowed notice" } }, selected)).not.toThrow();
+    for (const fileName of ["assets/raw-12345678.js", "assets/raw-12345678.zip", "assets/review-12345678.png", "assets/raw-12345678.txt"]) {
+      expect(() => assertReleaseBundle({ [fileName]: { type: "asset", fileName, source: "unselected raw bytes" } }, selected), fileName).toThrow(/Unselected/);
+    }
   });
 
   it("requires identical source and build receipts, including file lists", () => {

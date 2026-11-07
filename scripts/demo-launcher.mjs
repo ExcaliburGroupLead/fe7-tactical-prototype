@@ -7,7 +7,7 @@ import { dirname, extname, isAbsolute, join, relative, resolve, sep } from "node
 import { fileURLToPath } from "node:url";
 
 const ENTRY_FILES = new Set(["got-pov.html", "got-game.html"]);
-const TOP_LEVEL_FILES = new Set([...ENTRY_FILES, "the-others-return.html", "README.txt", "CREDITS.txt"]);
+const TOP_LEVEL_FILES = new Set([...ENTRY_FILES, "the-others-return.html", "wolves-of-winterfell.html", "winterfell-secrets.html", "got-visual.html", "README.txt", "CREDITS.txt"]);
 const FORBIDDEN_PARTS = new Set(["reference-roms", ".local-reference", ".git", "src", "tools", "node_modules", "verification", ".aws", ".codex", ".agents"]);
 const MIME = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",

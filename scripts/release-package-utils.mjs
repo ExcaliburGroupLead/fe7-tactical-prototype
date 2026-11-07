@@ -3,9 +3,71 @@ import { lstat, readFile, readdir } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { normalizeRequestPath } from "./demo-launcher.mjs";
 
-export const releaseEntries = ["got-game.html", "the-others-return.html"];
-const codeDirectories = ["src/got-pov", "src/got-prologue", "src/gameplay-lab"];
-const sourceFiles = ["got-game.html", "the-others-return.html", "vite.config.ts", "package.json", "package-lock.json", "scripts/build-got-release.mjs", "scripts/release-package-utils.mjs", "docs/release/runtime-art-inputs.json"];
+export const releaseEntries = Object.freeze(["got-game.html", "the-others-return.html", "wolves-of-winterfell.html", "winterfell-secrets.html", "got-visual.html"]);
+const codeDirectories = ["src/got-pov", "src/got-prologue", "src/gameplay-lab", "src/got-visual", "src/got-wolves", "src/got-secrets", "src/got-story"];
+const sourceFiles = [...releaseEntries, "vite.config.ts", "package.json", "package-lock.json",
+  "scripts/build-got-release.mjs", "scripts/release-package-utils.mjs", "scripts/package-got-release.mjs",
+  "scripts/demo-launcher.mjs", "scripts/Start-Demo.command", "scripts/stored-zip.mjs",
+  "docs/release/runtime-art-inputs.json", "docs/release/README.txt", "docs/release/CREDITS.txt",
+  "docs/release/licenses/Phaser-LICENSE.txt", "docs/release/licenses/EventEmitter3-LICENSE.txt"];
+const storySourceCommit = "61166d2e9770228273de8074fe75c28184eb17e0";
+// Exact selected runtime paths from the pinned story tree, not directory globs.
+const storyArtPaths = new Set([
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/catelyn_stark.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/cersei_lannister.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/eddard_stark.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/jaime_lannister.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/joffrey_baratheon.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/north_soldier_household_spear_retainer.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/rickon_stark.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/robert_baratheon.png",
+  "assets/got-book-one/pixel-sprites/simplified-v02/native/sansa_stark.png",
+  "assets/got-book-one/winterfell-secrets/art/crypt.png",
+  "assets/got-book-one/winterfell-secrets/art/props/bran_bed.png",
+  "assets/got-book-one/winterfell-secrets/art/solar.png",
+  "assets/got-book-one/winterfell-secrets/art/tower-exterior.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/action_bran_climb_0.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/action_bran_climb_1.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/action_bran_climb_2.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/action_bran_climb_3.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/action_ned_0.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/action_ned_1.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/action_ned_2.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/arya_home.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/bran_pup.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/jon_ghost.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/theon.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_0.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_1.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_2.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_bran_3.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_jon_0.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_jon_1.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_jon_2.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_jon_3.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_ned_0.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_ned_1.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_ned_2.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_ned_3.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_robb_0.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_robb_1.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_robb_2.png",
+  "assets/got-book-one/wolves-of-winterfell/art/cast/walk_robb_3.png",
+  "assets/got-book-one/wolves-of-winterfell/art/environments/execution-hill.png",
+  "assets/got-book-one/wolves-of-winterfell/art/environments/winterfell-courtyard.png",
+  "assets/got-book-one/wolves-of-winterfell/art/environments/wolfswood-road.png",
+  "assets/got-book-one/wolves-of-winterfell/art/props/execution_stump.png",
+  "assets/got-book-one/wolves-of-winterfell/art/props/gared_bound.png",
+  "assets/got-book-one/wolves-of-winterfell/art/props/gared_covered.png",
+  "assets/got-book-one/wolves-of-winterfell/art/props/mother_wolf.png",
+  "assets/got-book-one/wolves-of-winterfell/art/pups/pup_ghost.png",
+  "assets/got-book-one/wolves-of-winterfell/art/pups/pup_grey_wind.png",
+  "assets/got-book-one/wolves-of-winterfell/art/pups/pup_lady.png",
+  "assets/got-book-one/wolves-of-winterfell/art/pups/pup_nymeria.png",
+  "assets/got-book-one/wolves-of-winterfell/art/pups/pup_shaggydog.png",
+  "assets/got-book-one/wolves-of-winterfell/art/pups/pup_summer.png"
+]);
+const originalArtReceiptHash = "40ff5794b6b782ba77a60ba51c0f7dcbc45078a3c088023237ba60cad0ad1952";
 const maxFileBytes = 32 * 1024 * 1024;
 export const sha256 = data => createHash("sha256").update(data).digest("hex");
 export function requireRelease(condition, message) { if (!condition) throw new Error(message); }
@@ -18,7 +80,8 @@ async function regularBytes(path) {
 }
 
 /** Flat, content-hashed Vite output only; no source directories or raw packs. */
-export async function collectReleaseBuild(directory) {
+export async function collectReleaseBuild(directory, sourceHashes = {}) {
+  const selectedHashes = new Set(Object.entries(sourceHashes).filter(([name]) => name.startsWith("assets/got-book-one/")).map(([, hash]) => hash));
   const root = resolve(directory), info = await lstat(root);
   requireRelease(info.isDirectory() && !info.isSymbolicLink(), "Release build must be a real directory.");
   const files = new Map();
@@ -26,17 +89,21 @@ export async function collectReleaseBuild(directory) {
     requireRelease(normalizeRequestPath(`/${name}`, "got-game.html") === name, `Forbidden release output: ${name}`);
     const data = await regularBytes(path);
     if (name.endsWith(".png")) requireRelease(data.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])), "A release PNG has invalid image bytes.");
-    files.set(name, { data, sha256: sha256(data), bytes: data.length });
+    const hash = sha256(data);
+    if (name.startsWith("assets/") && !/\.(js|css)$/.test(name)) {
+      requireRelease(selectedHashes.has(hash), `Unselected release asset: ${name}`);
+    }
+    files.set(name, { data, sha256: hash, bytes: data.length });
   };
   for (const entry of (await readdir(root, { withFileTypes: true })).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
     if (releaseEntries.includes(entry.name)) { await add(entry.name, resolve(root, entry.name)); continue; }
     requireRelease(entry.name === "assets" && entry.isDirectory() && !entry.isSymbolicLink(), `Unexpected release output: ${entry.name}`);
     for (const asset of (await readdir(resolve(root, "assets"), { withFileTypes: true })).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
-      requireRelease(asset.isFile() && !asset.isSymbolicLink() && /^[A-Za-z0-9_][A-Za-z0-9_.-]*-[A-Za-z0-9_-]{8}\.(?:js|css|png|webp|jpg|jpeg|gif|svg|txt|md|woff|woff2|wav|ogg|mp3)$/.test(asset.name), `Unexpected release asset: ${asset.name}`);
+      requireRelease(asset.isFile() && !asset.isSymbolicLink() && /^[A-Za-z0-9_][A-Za-z0-9_.-]*-[A-Za-z0-9_-]{8}\.(?:js|css|png|txt|md)$/.test(asset.name), `Unexpected release asset: ${asset.name}`);
       await add(`assets/${asset.name}`, resolve(root, "assets", asset.name));
     }
   }
-  requireRelease(releaseEntries.every(name => files.has(name)), "Release build is missing a game/prologue entry.");
+  requireRelease(releaseEntries.every(name => files.has(name)), "Release build is missing an integrated game/story/workshop entry.");
   requireRelease(files.size <= 256, "Release build has too many files.");
   return files;
 }
@@ -44,6 +111,8 @@ export async function collectReleaseBuild(directory) {
 export function fileReceipt(files) { return Object.fromEntries([...files].sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0).map(([name, file]) => [name, { sha256: file.sha256, bytes: file.bytes }])); }
 
 async function codePaths(root, directory) {
+  const info = await lstat(resolve(root, directory));
+  requireRelease(info.isDirectory() && !info.isSymbolicLink(), "Source directories must be real release inputs.");
   const out = [];
   for (const entry of await readdir(resolve(root, directory), { withFileTypes: true })) {
     requireRelease(!entry.isSymbolicLink(), "Source symlinks are not release build inputs.");
@@ -54,20 +123,61 @@ async function codePaths(root, directory) {
   return out;
 }
 
-/** Only owned code and the explicitly selected 55 art/notice files are read. */
+/** Pin the original 55 hashes and the exact 53 additional story runtime paths. */
+export function validateRuntimeArtManifest(art) {
+  requireRelease(plainObject(art) && art.version === 2 && plainObject(art.files) &&
+    art.source_commit === "bcb78602d833d1616acd713418a25e3dda8eab94" &&
+    art.story_source_commit === storySourceCommit && Object.keys(art.files).length === 108,
+    "Unsupported selected-art manifest.");
+  const original = Object.entries(art.files).filter(([name]) => !storyArtPaths.has(name)).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+  requireRelease(original.length === 55 && sha256(JSON.stringify(original)) === originalArtReceiptHash &&
+    [...storyArtPaths].every(name => Object.hasOwn(art.files, name)),
+    "Selected-art paths or original art hashes changed. Review the exact allowlist.");
+  for (const expected of Object.values(art.files)) {
+    requireRelease(typeof expected === "string" && /^[a-f0-9]{64}$/.test(expected), "Invalid selected-art hash.");
+  }
+  return Object.freeze({ ...art.files });
+}
+
+/** Reject unrecorded imports before Vite can turn a raw/source file into an asset. */
+export function assertReleaseModule(id, directory, sourceHashes) {
+  if (id.startsWith("\0") || !isAbsolute(id)) return;
+  const root = resolve(directory), path = id.split(/[?#]/, 1)[0];
+  const name = relative(root, path).split(sep).join("/");
+  requireRelease(name !== ".." && !name.startsWith("../") && !isAbsolute(name) &&
+    (name.startsWith("node_modules/") || (Object.hasOwn(sourceHashes, name) && !/[?&]raw(?:[=&]|$)/.test(id) &&
+      (releaseEntries.includes(name) || name.startsWith("assets/got-book-one/") ||
+        codeDirectories.some(directory => name.startsWith(`${directory}/`))))),
+    `Unrecorded release import: ${name}`);
+}
+
+/** Emitted JS must be a compiled chunk, never a raw file copied through ?url. */
+export function assertReleaseBundle(bundle, sourceHashes) {
+  const selected = new Set(Object.entries(sourceHashes).filter(([name]) => name.startsWith("assets/got-book-one/")).map(([, hash]) => hash));
+  for (const output of Object.values(bundle)) {
+    if (output.type === "chunk" || releaseEntries.includes(output.fileName) || output.fileName.endsWith(".css")) continue;
+    requireRelease(output.type === "asset" && /\.(png|txt|md)$/.test(output.fileName) && selected.has(sha256(output.source)),
+      `Unselected emitted release asset: ${output.fileName}`);
+  }
+}
+
+export async function verifyRuntimeArt(directory, selected) {
+  const root = resolve(directory);
+  for (const [name, expected] of Object.entries(selected)) {
+    const path = resolve(root, name), within = relative(root, path);
+    requireRelease(within !== ".." && !within.startsWith(`..${sep}`), "A runtime art input escaped its source root.");
+    const data = await regularBytes(path);
+    requireRelease(sha256(data) === expected, `Selected runtime art changed: ${name}. Review it before changing the allowlist.`);
+  }
+}
+
+/** Only recorded owned code and explicitly selected runtime art/notices are read. */
 export async function snapshotReleaseInputs(directory) {
   const root = resolve(directory), inputs = new Set(sourceFiles);
   for (const name of codeDirectories) for (const path of await codePaths(root, name)) inputs.add(path);
-  const art = JSON.parse((await regularBytes(resolve(root, "docs/release/runtime-art-inputs.json"))).toString());
-  requireRelease(art.version === 1 && plainObject(art.files) && Object.keys(art.files).length === 55, "Unsupported selected-art manifest.");
-  for (const [name, expected] of Object.entries(art.files)) {
-    requireRelease(typeof name === "string" && !isAbsolute(name) && !name.split("/").some(part => ["..", "masters", "review", "references", "provenance", "prompts", "reference-roms", ".local-reference"].includes(part)) &&
-      (name.startsWith("assets/got-book-one/prologue/art/") || name === "assets/got-book-one/pixel-sprites/simplified-v02/native/white_walker.png") && /\.(png|txt|md)$/.test(name), "Forbidden selected-art input.");
-    requireRelease(typeof expected === "string" && /^[a-f0-9]{64}$/.test(expected), "Invalid selected-art hash.");
-    const data = await regularBytes(resolve(root, name));
-    requireRelease(sha256(data) === expected, `Selected runtime art changed: ${name}. Review it before changing the allowlist.`);
-    inputs.add(name);
-  }
+  const art = validateRuntimeArtManifest(JSON.parse((await regularBytes(resolve(root, "docs/release/runtime-art-inputs.json"))).toString()));
+  await verifyRuntimeArt(root, art);
+  for (const name of Object.keys(art)) inputs.add(name);
   const snapshot = Object.create(null);
   for (const name of [...inputs].sort()) {
     const path = resolve(root, name), within = relative(root, path);

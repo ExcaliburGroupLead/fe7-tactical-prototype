@@ -7,21 +7,50 @@ one private production build and immutable local package. The owner's integratio
 request supersedes the earlier separation of these runtime entry pages, not the
 restrictions on source assets, ROMs, deployment or public distribution.
 
-- [ ] Build and serve `got-game.html`, `the-others-return.html`,
+- [x] Configure the build and launcher to serve `got-game.html`, `the-others-return.html`,
   `wolves-of-winterfell.html`, `winterfell-secrets.html` and `got-visual.html`.
-- [ ] Include chapter/workshop/shared-story sources in the build receipt.
-- [ ] Preserve all 55 existing art/notice hashes. Add only the 53 selected runtime
+- [x] Include chapter/workshop/shared-story sources, notices and launcher in the
+  immutable build receipt.
+- [x] Preserve all 55 existing art/notice hashes. Allow only the 53 selected runtime
   PNGs from story commit `61166d2e9770228273de8074fe75c28184eb17e0`.
-- [ ] Reject unselected art, raw archives, source/ROM leakage, changed inputs,
+- [x] Reject unselected art, raw archives, source/ROM leakage, changed inputs,
   mismatched receipts and missing entries before packaging.
-- [ ] Update usage/credits and prove the build, immutable package and launcher.
+- [x] Update usage/credits and launcher/boundary regression tests.
+- [ ] Prove the full production build and immutable extracted package.
 
-Current state: implementation and tests are pending. Runtime images are being
-materialized separately; shared story-navigation code is being implemented by
-the integration worker. Use the existing `npm run build:release` and
-`npm run package:release -- --out /path/to/new-folder` commands. No separate
-release variant, merge, deployment or visibility change is authorized here.
+## Current implementation and validation
 
-Actual verification will be recorded below when run. Prior release acceptance is
-historical and does not verify these integrated entries. Physical Mac/Safari and
-mobile acceptance remain separate gates.
+The existing release command now builds all five entries. Vite's public-directory
+copy is disabled, imports outside recorded owned code/selected art or installed
+runtime dependencies are rejected, and emitted art/notice bytes must match the
+selected input hashes. Raw source imports and copied raw JavaScript assets are
+rejected. The package still uses `got-game.html`, the same immutable receipt and
+local-only launcher; its output directory is never overwritten.
+
+The version-2 art manifest contains exactly 108 paths. The original 55 path/hash
+pairs are additionally pinned by a canonical digest. The 53 added story paths are
+an explicit set from the pinned commit, not a directory-wide import permission.
+The six new background SHA256 values come from their conversion records in that
+same story commit. Their bytes are not yet locally verified.
+
+Actual checks on 2026-11-07:
+
+- 26 packaging/launcher regression tests passed, with no skips or retries.
+- TypeScript `--noEmit` and `git diff --check` passed.
+- A temporary five-entry Vite fixture passed the same import/emission guards
+  and strict collection (8 output files). This checks tool compatibility only,
+  not the full game or missing backgrounds; the synthetic fixture was removed.
+- Full production build/package execution is pending: the connector cannot
+  materialize seven PNGs over 1 MB, including the already pinned prologue ground
+  and six story backgrounds. No placeholder image was substituted. Verify those
+  actual bytes from a full checkout before claiming the integrated build passes.
+- The shared-story adapter/navigation work is in progress separately. Browser
+  acceptance, physical Mac/Safari and real mobile validation are not claimed.
+
+Restart with `npm run build:release` after obtaining the full recorded inputs,
+then `npm run package:release -- --out /path/to/new-folder`. Run
+`npx vitest run tests/demo-launcher.test.ts tests/release-package.test.ts` for the
+focused boundary gate. Follow with immutable ZIP extraction, launcher startup,
+all five entry checks and the integrated actual-input browser suite. No merge,
+deployment or visibility change is authorized here. Prior release acceptance is
+historical and does not verify these integrated entries.
