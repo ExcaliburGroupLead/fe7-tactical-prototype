@@ -68,3 +68,22 @@ once, and replay of all three stages from their unchanged RNG checkpoints. Both
 local tests and TypeScript pass. This remains combat-only evidence for the old
 neutral trial contract; the next canonical controller mode uses its original
 roster/inventories and does not invent an XP or promotion system.
+
+## Canonical controller preparation
+
+A separate legal-input planner now drives the unchanged `BattleController` with
+its original unit IDs, inventory choices, original movement destinations,
+forecast/Confirm attack, healing staff and Wait. It does not read or replace RNG.
+The unmodified original `createPlayableScenario()` is completed through these
+commands, including real staff and attack actions. Its starting state is not
+mutated by planning. The focused controller-planning test and TypeScript pass.
+
+This is preparation for the new `got-original:save:v1` mode, not a three-scenario
+or browser pass. The scenario factory, new save lifecycle and UI integration are
+still being implemented. New mode has no invented XP/promotions; legacy trial
+regressions above remain independent.
+
+The original-controller planner's threat ranking now also consumes the shared
+original combat forecast and movement search, rather than estimating raw
+strength-minus-defense itself. Enemy phase readiness is projected on a copy;
+no live RNG or state is changed. The focused original scenario test still passes.

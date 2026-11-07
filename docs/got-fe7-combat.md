@@ -64,9 +64,21 @@ and are included in the broader base-mechanics audit.
 
 Initial implementation: TypeScript passed; all 130 pre-existing GoT tactical unit
 tests passed. These regression passes establish old behavior preservation, not
-new FE7 acceptance. New parity, seeded RNG, durability, miss/critical presentation,
-strict persistence and campaign-continuation tests are still pending. The separate
+new FE7 acceptance. The new 35-case parity, seeded RNG, durability, miss/critical presentation,
+strict persistence and campaign-continuation suite now passes. Its mixed-rank
+fixture found and fixed a shared-class rank overwrite in the adapter. A fresh
+GoT tactical run passed 172 tests across 16 files, including the separately added
+trial-plan tests. TypeScript passed again. The separate
 trial-play verifier is using the new public API. Browser verification remains in
 private CI because local Chromium launch is blocked by executor socket policy.
 No browser launch retry, merge, push from this synthetic checkout or deployment
 is performed here. Parent publishes scoped commits through the GitHub connector.
+
+## Canonical restoration supersedes neutral adapter as the live target
+
+The owner subsequently clarified that every base mechanic, including movement,
+must remain the original prototype. The live target therefore now uses the
+original `GameState`, `BattleController` and `createPlayableScenario` roster, not
+this neutral adapter as its authority. The adapter remains an explicitly
+versioned compatibility checkpoint. Canonical campaign/save work is next in
+`originalCampaign.ts`; no full canonical acceptance is claimed by these tests.

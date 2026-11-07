@@ -82,3 +82,11 @@ requires the original `GameState` and `BattleController` for all implemented bas
 mechanics. A new canonical state/save adapter, full controller-driven viewport
 and host integration are now in progress. The neutral GoT campaign's independent
 movement/care/XP logic is not claimed to have original-mechanics parity.
+
+## Complete shared engine, quality over deadline
+
+The owner clarified that reusable mechanics must be finished now, not deferred
+until another campaign, and withdrew the end-of-day deadline. Follow
+[shared engine completion](shared-engine-completion.md) for the expanded inventory,
+quality gates, dependencies and provisional estimates. The canonical controller
+work is a foundation checkpoint; copying its TODOs is not full shared completion.

@@ -32,7 +32,9 @@ export function buildFe7Battle(source: BattleState): GameState {
     // All trial combatants are neutral foot infantry, with only this fixed
     // equipment available. No canonical cast class, mastery or crit bonus.
     state.classes[unit.classId] ??= { id: unit.classId, name: unit.classId, movementType: "foot", tags: ["infantry"], weaponRanks: {} };
-    state.classes[unit.classId].weaponRanks![weapon.weaponType] = weapon.rank;
+    const ranks = state.classes[unit.classId].weaponRanks!;
+    const previous = ranks[weapon.weaponType];
+    if (!previous || "EDCBAS".indexOf(previous) < "EDCBAS".indexOf(weapon.rank)) ranks[weapon.weaponType] = weapon.rank;
     state.units[unit.id] = {
       id: unit.id, name: unit.name, faction: unit.team, classId: unit.classId,
       stats: { hp: unit.hp, maxHp: unit.maxHp, str: unit.power, def: unit.guard, mov: unit.movement,
