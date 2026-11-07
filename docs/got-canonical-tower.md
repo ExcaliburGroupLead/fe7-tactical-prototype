@@ -187,3 +187,12 @@ minimal authored exchange state. Five new unit cases pass, including the entire
 blocked/budget refusal, Back, committed Wait, ordered acknowledgments and unchanged
 battle/RNG/story text. TypeScript passes. This is not shell, persistence or browser
 completion; those adapters are the next package.
+
+### Persistence checkpoint
+
+`tacticalTowerPersistence.ts` now uses the shared snapshot validator and original
+Cancel projection, with one separate atomic canonical Secrets namespace. Seven
+new tests pass: legacy/trial isolation, uncommitted rollback without live-state
+mutation, committed route reload, Seize and each exchange reload, gate rejection,
+invalid/oversized/content-tampered preservation and read/write/verification failure.
+TypeScript passes. Shell/view and actual-input acceptance remain pending.

@@ -147,3 +147,30 @@ passed, guarded release build passed with **139 runtime files**, and diff checks
 passed. The previous Take TODO is now an exact recorded-outcome comparison, not
 proof that all shared support mechanics are complete. No fresh ROM or browser
 check was run; browser acceptance remains private CI work.
+
+
+### Current shared-mechanics and acceptance work
+
+The canonical trial/controller foundation is implemented. It is not completion
+of the full shared engine. The first actual canonical browser run passed23/28;
+forecast/Wait clipping repairs await an exact-head rerun. Chapter acceptance
+also required correcting its stale pre-canonical test save key. See the current
+[verification record](got-integration-validation.md) for failed, passed and
+pending stages instead of treating authored tests as executed acceptance.
+
+A bounded Take package is being finalized with explicit inherited eligibility
+and action-economy limits. First Trade-after-Take, Give and remaining carrier
+behavior need independent evidence and remain open. The existing pinned private
+reference harness is being recovered for sanitized observation reports only.
+Strict registered-scene snapshots now support canonical Seize scenes without
+loosening the existing three-trial save schema.
+
+The approved reversible Secrets replacement uses original grid movement to an
+upper-window Seize, then three ordered narrative acknowledgments. It changes
+neither dialogue nor the existing story outcome; the legacy physics prototype
+and its saves remain separately available. Tutorial story treatment awaits the
+owner's choice: fixed fate as narration with a true training encounter, or a
+rules-driven duel with explicit retry/branching. Neither may force battle RNG or
+silently impersonate canonical mechanics. Progression, status/fog/weather,
+campaign events/recruitment and remaining AI/objective fidelity continue under
+the complete shared-engine inventory. Browser hosting is still not deployed.

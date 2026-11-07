@@ -240,3 +240,14 @@ and require explicit versioned extensions, not relaxed catch-all validation.
 Validation: 51 snapshot/campaign/three-trial tests pass, including 18 new generic
 snapshot cases and full trial input-plan replay. TypeScript passes. No browser
 run or new campaign acceptance is implied by this utility checkpoint.
+
+### Take browser acceptance preparation
+
+`tests/e2e/release-take.spec.ts` starts the ordinary authored trial and uses
+actual unit/menu/tile inputs for Rescue → Take, layered Cancel/Escape,
+confirmation, reload, Canto preview rollback, and Wait. Expected full state is
+computed through an independent original controller, never injected into browser
+storage. It also records the currently guarded Trade-after-Take limitation.
+The same legal sequence has passed the canonical persistence unit fixtures.
+TypeScript passes and five configured desktop/touch browser cases are discovered;
+execution/screenshots remain pending private CI. Local Chromium was not retried.
