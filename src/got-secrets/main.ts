@@ -1,3 +1,4 @@
+import { installStoryAdapter } from "../got-story/adapter";
 import { SecretsModel } from "./model";
 import { createSecretsGame } from "./scene";
 import { PrologueAudio } from "../got-prologue/audio";
@@ -70,7 +71,7 @@ app.innerHTML = `
     <div class="menu-heading"><div><p class="eyebrow">WINTERFELL SECRETS</p><h2 id="menu-title">Your place is kept.</h2></div><button type="button" class="close-menu" id="menu-close" aria-label="Close menu and resume">×</button></div>
     <nav class="menu-tabs" aria-label="Menu sections"><button type="button" data-panel="pause">Pause</button><button type="button" data-panel="help">Controls</button><button type="button" data-panel="journal">Journal</button><button type="button" data-panel="credits">About</button></nav>
     <div id="panel-pause" class="menu-panel"><p>The chapter will wait for you.</p><button class="primary" type="button" id="resume">Return to the story <span aria-hidden="true">→</span></button><label class="motion-setting"><input type="checkbox" id="reduced-motion"> Reduce motion and flashes</label><button class="text-control restart-control" type="button" id="restart">Restart from the beginning</button></div>
-    <div id="panel-help" class="menu-panel" hidden><h3>Read. Climb. Listen.</h3><p>Previous and Next guide the story. At the tower, take control of Bran and reach the upper window. Safe balconies save your progress; a slip returns you to the last one.</p><dl class="control-list"><div><dt>Story passages</dt><dd>Left / right arrow · Enter / Space</dd></div><div><dt>Move on the tower</dt><dd>A / D or left / right arrow</dd></div><div><dt>Jump</dt><dd>Space</dd></div><div><dt>Climb a nearby grip</dt><dd>Hold W or up arrow</dd></div><div><dt>Listen at the window</dt><dd>Hold E during the wind</dd></div><div><dt>Leave the playable passage</dt><dd>Previous button or P</dd></div><div><dt>Pause</dt><dd>Escape</dd></div></dl><p>Touch controls appear beneath the tower. Hold Listen while the wind hides you, and release when footsteps approach. A mistake retries the current exchange; earlier exchanges stay heard.</p><p class="small-note">After all three exchanges, Next continues the fixed story. Reduced motion keeps the controls responsive while limiting decorative movement. Sound is optional.</p></div>
+    <div id="panel-help" class="menu-panel" hidden><h3>Read. Climb. Listen.</h3><p>Previous and Next guide the story. At the tower, take control of Bran and reach the upper window. Safe balconies keep your place during this visit; a slip returns you to the last one. Reloading restarts the climb and listening from the ground.</p><dl class="control-list"><div><dt>Story passages</dt><dd>Left / right arrow · Enter / Space</dd></div><div><dt>Move on the tower</dt><dd>A / D or left / right arrow</dd></div><div><dt>Jump</dt><dd>Space</dd></div><div><dt>Climb a nearby grip</dt><dd>Hold W or up arrow</dd></div><div><dt>Listen at the window</dt><dd>Hold E during the wind</dd></div><div><dt>Leave the playable passage</dt><dd>Previous button or P</dd></div><div><dt>Pause</dt><dd>Escape</dd></div></dl><p>Touch controls appear beneath the tower. Hold Listen while the wind hides you, and release when footsteps approach. A mistake retries the current exchange; earlier exchanges stay heard.</p><p class="small-note">After all three exchanges, Next continues the fixed story. Reduced motion keeps the controls responsive while limiting decorative movement. Sound is optional.</p></div>
     <div id="panel-journal" class="menu-panel" hidden><h3>A record of the journey.</h3><p id="journal-empty">Your account begins when the king arrives.</p><ol id="journal-lines" class="journal-lines"></ol></div>
     <div id="panel-credits" class="menu-panel" hidden><h3>Secrets behind stone.</h3><p>An original adaptation of the early Winterfell story in <em>A Game of Thrones</em> by George R. R. Martin. Dialogue and narration are newly written.</p><p>The royal request, proposed marriage and letter are compressed into a short sequence. Lysa's accusation is presented as a claim, not established proof. The climbing route and listening intervals are original gameplay.</p><p>The twins remain fully clothed in private conversation. The camera stays outside the window; no sexual acts or nudity are shown. The push is non-graphic, and Bran's survival, coma and later paralysis are stated in the story.</p><p>Artwork uses the project's simplified pixel style. <a href="./wolves-of-winterfell.html">Return to The Wolves of Winterfell</a>.</p><p class="small-note">Wind and story tones are synthesized locally. No external audio recording is used.</p></div>
   </dialog>`;
@@ -89,6 +90,7 @@ const menu = $<HTMLDialogElement>("#menu-dialog");
 const reducedMotion = $<HTMLInputElement>("#reduced-motion");
 try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 catch { reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; }
+const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: () => restart(false) });
 
 function chapterNumber(stage: Stage): number {
   if (["title", "arrival"].includes(stage)) return 1;
@@ -159,6 +161,7 @@ function render(): void {
   audio.setStage(audioStage(stage));
   renderTower();
   if (menu.open) renderJournal();
+  storyAdapter.update(ready);
 }
 
 function renderJournal(): void {
@@ -188,7 +191,7 @@ function openMenu(panel = "pause"): void {
     restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     clearControls();
     model.setPaused(true);
-    menu.showModal();
+    storyAdapter.showDialog(menu);
   }
   render();
 }
@@ -204,6 +207,7 @@ function begin(): void {
   $("#story-controls").focus();
 }
 function restart(startImmediately: boolean): void {
+  if (!storyAdapter.reset()) return;
   if (menu.open) menu.close();
   clearControls();
   model.restart();
@@ -295,7 +299,7 @@ try {
     $("#resource-message").textContent = error ?? "";
     game?.setReducedMotion(reducedMotion.checked);
     render();
-    if (loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus();
+    if (!storyAdapter.integrated && loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus();
   });
   game.setReducedMotion(reducedMotion.checked);
 } catch (error) {
@@ -303,4 +307,11 @@ try {
   $("#resource-message").textContent = error instanceof Error ? error.message : "Please reload to try again.";
   $("#asset-state").textContent = "The scene needs a reload.";
 }
-window.addEventListener("beforeunload", () => { audio.destroy(); game?.destroy(); }, { once: true });
+let disposed = false;
+function cleanup(): void {
+  if (disposed) return;
+  disposed = true;
+  storyAdapter.destroy(); audio.destroy(); game?.destroy();
+}
+window.addEventListener("beforeunload", cleanup, { once: true });
+window.addEventListener("pagehide", cleanup, { once: true });

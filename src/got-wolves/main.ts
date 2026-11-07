@@ -1,3 +1,4 @@
+import { installStoryAdapter } from "../got-story/adapter";
 import { WolvesModel } from "./model";
 import { createWolvesGame } from "./scene";
 import { PrologueAudio } from "../got-prologue/audio";
@@ -81,6 +82,7 @@ const menu = $<HTMLDialogElement>("#menu-dialog");
 const reducedMotion = $<HTMLInputElement>("#reduced-motion");
 try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 catch { reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; }
+const storyAdapter = installStoryAdapter({ chapter: "wolves", model, restart: () => restart(false) });
 
 function chapterNumber(stage: Stage): number {
   if (["title", "judgment", "sentence", "lesson"].includes(stage)) return 1;
@@ -131,6 +133,7 @@ function render(): void {
   audio.setPaused(paused);
   audio.setStage(audioStage(stage));
   if (menu.open) renderJournal();
+  storyAdapter.update(ready);
 }
 
 function renderJournal(): void {
@@ -158,7 +161,7 @@ function openMenu(panel = "pause"): void {
   if (!menu.open) {
     restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     model.setPaused(true);
-    menu.showModal();
+    storyAdapter.showDialog(menu);
   }
   render();
 }
@@ -174,6 +177,7 @@ function begin(): void {
   $("#story-controls").focus();
 }
 function restart(startImmediately: boolean): void {
+  if (!storyAdapter.reset()) return;
   if (menu.open) menu.close();
   model.restart();
   lastJournal = "";
@@ -246,7 +250,7 @@ try {
     $("#resource-message").textContent = error ?? "";
     game?.setReducedMotion(reducedMotion.checked);
     render();
-    if (loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus();
+    if (!storyAdapter.integrated && loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus();
   });
   game.setReducedMotion(reducedMotion.checked);
 } catch (error) {
@@ -254,4 +258,11 @@ try {
   $("#resource-message").textContent = error instanceof Error ? error.message : "Please reload to try again.";
   $("#asset-state").textContent = "The scene needs a reload.";
 }
-window.addEventListener("beforeunload", () => { audio.destroy(); game?.destroy(); }, { once: true });
+let disposed = false;
+function cleanup(): void {
+  if (disposed) return;
+  disposed = true;
+  storyAdapter.destroy(); audio.destroy(); game?.destroy();
+}
+window.addEventListener("beforeunload", cleanup, { once: true });
+window.addEventListener("pagehide", cleanup, { once: true });

@@ -14,13 +14,18 @@ function stateAt(index:number,paused=false):SecretsState {
 }
 export class SecretsModel {
   state=stateAt(-1);
+  /** Restore only a validated passage boundary; transient animation/gameplay is reconstructed. */
+  restore(index:number):void {
+    if(!Number.isInteger(index)||index < -1||index > PASSAGES.length)throw new Error("Unsupported chapter passage.");
+    this.state=stateAt(index);
+  }
   get index(){return this.state.beatIndex;}
   get total(){return PASSAGES.length;}
   get beat(){return STORY[this.state.stage];}
   get beatId(){return `${this.state.stage}:${this.state.lineIndex}`;}
   get line():Line|null{return this.beat.lines[this.state.lineIndex]??null;}
   get canPrevious(){return !this.state.paused&&this.index>=0;}
-  start():void {if(this.state.stage==="title")this.state=stateAt(0);}
+  start():void {if(this.state.stage==="title"&&!this.state.paused)this.state=stateAt(0);}
   restart():void {this.state=stateAt(-1);}
   setPaused(paused:boolean):void {this.state.paused=paused;}
   setHeard(count:number):void {if(this.state.stage==="climb")this.state.heard=Math.max(0,Math.min(3,Math.floor(count)));}
