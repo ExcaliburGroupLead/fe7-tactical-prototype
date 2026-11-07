@@ -49,3 +49,13 @@ rollback, turn, dialogue and Journal tests. Their browser execution and screen
 inspection remain pending private CI; discovery is not an acceptance pass.
 The CI job now includes the complete prologue suite, and cancels stale runs
 from this concurrency group when a newer update arrives.
+
+## Authoritative mechanics packaging checkpoint
+
+The latest user direction makes the original grid controller/rules authoritative
+for all battle behavior. The release boundary now records `src/rules` and the
+exact controller/reference-scenario/playable-scenario modules. It still refuses
+unrelated entry code, evidence catalogs, raw imports, ROMs and source output.
+Portrait extraction is now verified in CI against all ten original source sheets.
+The active browser run is allowed to finish while newer updates queue, so frequent
+required pushes do not repeatedly cancel acceptance before screenshots are saved.

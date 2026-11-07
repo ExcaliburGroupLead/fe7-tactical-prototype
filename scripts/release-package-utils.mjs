@@ -4,8 +4,10 @@ import { isAbsolute, relative, resolve, sep } from "node:path";
 import { normalizeRequestPath } from "./demo-launcher.mjs";
 
 export const releaseEntries = Object.freeze(["got-game.html", "the-others-return.html", "wolves-of-winterfell.html", "winterfell-secrets.html", "got-visual.html"]);
-const codeDirectories = ["src/got-pov", "src/got-prologue", "src/gameplay-lab", "src/got-visual", "src/got-wolves", "src/got-secrets", "src/got-story"];
-const sourceFiles = [...releaseEntries, "vite.config.ts", "package.json", "package-lock.json",
+const codeDirectories = ["src/got-pov", "src/got-prologue", "src/gameplay-lab", "src/got-visual", "src/got-wolves", "src/got-secrets", "src/got-story", "src/rules"];
+// Only the authoritative controller and its two owned scenario factories.
+const mechanicsModules = ["src/battleController.ts", "src/content/referenceScenario.ts", "src/content/playableScenario.ts"];
+const sourceFiles = [...releaseEntries, ...mechanicsModules, "vite.config.ts", "package.json", "package-lock.json",
   "scripts/build-got-release.mjs", "scripts/release-package-utils.mjs", "scripts/package-got-release.mjs",
   "scripts/demo-launcher.mjs", "scripts/Start-Demo.command", "scripts/stored-zip.mjs",
   "docs/release/runtime-art-inputs.json", "docs/release/dialogue-portrait-crops.json", "scripts/extract-dialogue-portraits.py", "docs/release/README.txt", "docs/release/CREDITS.txt",
@@ -170,7 +172,7 @@ export function assertReleaseModule(id, directory, sourceHashes) {
   const name = relative(root, path).split(sep).join("/");
   requireRelease(name !== ".." && !name.startsWith("../") && !isAbsolute(name) &&
     (name.startsWith("node_modules/") || (Object.hasOwn(sourceHashes, name) && !/[?&]raw(?:[=&]|$)/.test(id) &&
-      (releaseEntries.includes(name) || name.startsWith("assets/got-book-one/") ||
+      (releaseEntries.includes(name) || mechanicsModules.includes(name) || name.startsWith("assets/got-book-one/") ||
         codeDirectories.some(directory => name.startsWith(`${directory}/`))))),
     `Unrecorded release import: ${name}`);
 }

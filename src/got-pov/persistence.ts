@@ -1,6 +1,6 @@
 import { getClassBenefits, getLevel } from "../gameplay-lab/progression";
 import { validateBattle } from "./battle";
-import { createBattleUnits, encounter, playerIds, povProgression, POV_CAMPAIGN_CONTENT, POV_CONTENT, POV_RELEASE_CONTENT, POV_RELEASE_SAVE_KEY, POV_RULESET, POV_SAVE_KEY, rewardPolicy } from "./catalog";
+import { createBattleUnits, encounter, playerIds, povProgression, POV_CAMPAIGN_CONTENT, POV_CONTENT, POV_FE7_CONTENT, POV_FE7_SAVE_KEY, POV_RELEASE_CONTENT, POV_RELEASE_SAVE_KEY, POV_RULESET, POV_SAVE_KEY, rewardPolicy } from "./catalog";
 import { validateRewardLedger } from "./rewards";
 import type { BattleState, BattleUnit, Party, PartyMember, PovState, RewardLedger } from "./types";
 
@@ -73,9 +73,10 @@ function validateLedger(value: unknown): asserts value is RewardLedger {
 
 function validateUnitFields(unit: unknown): asserts unit is BattleUnit {
   const value = record(unit, "Battle unit");
-  fields(value, ["id", "name", "team", "classId", "position", "hp", "maxHp", "power", "guard", "movement", "minRange", "maxRange", "healingPower", "healingCharges", "moved", "acted"], ["attackSpeed", "loadoutId"]);
+  fields(value, ["id", "name", "team", "classId", "position", "hp", "maxHp", "power", "guard", "movement", "minRange", "maxRange", "healingPower", "healingCharges", "moved", "acted"], ["attackSpeed", "loadoutId", "fe7"]);
   requireSave(shortText(value.id) && shortText(value.name) && shortText(value.classId), "Battle unit identity is invalid.");
   fields(record(value.position, "Unit position"), ["x", "y"]);
+  if (value.fe7 !== undefined) fields(record(value.fe7, "FE7 unit inputs"), ["skill", "speed", "luck", "constitution", "magic", "resistance", "weaponId", "weaponUses"]);
 }
 
 function sameProgression(left: PartyMember, right: PartyMember): boolean {
@@ -94,12 +95,12 @@ export function validatePovState(value: unknown): asserts value is PovState {
   const state = record(value, "Save");
   fields(state, ["schemaVersion", "gameId", "rulesetId", "contentVersion", "growthMode", "screen", "party", "battle", "rewards", "checkpoint"]);
   requireSave(state.schemaVersion === 1 && state.gameId === "got-pov", "This save format is not supported.");
-  requireSave(state.rulesetId === POV_RULESET && (state.contentVersion === POV_CONTENT || state.contentVersion === POV_CAMPAIGN_CONTENT || state.contentVersion === POV_RELEASE_CONTENT), "This save belongs to a different ruleset or content version.");
+  requireSave(state.rulesetId === POV_RULESET && (state.contentVersion === POV_CONTENT || state.contentVersion === POV_CAMPAIGN_CONTENT || state.contentVersion === POV_RELEASE_CONTENT || state.contentVersion === POV_FE7_CONTENT), "This save belongs to a different ruleset or content version.");
   requireSave(state.growthMode === "fixed" || state.growthMode === "seeded-random", "Saved growth policy is unknown.");
   requireSave(typeof state.screen === "string" && ["briefing", "battle", "results"].includes(state.screen), "Saved screen is unknown.");
   validateParty(state.party);
   const checkpoint = record(state.checkpoint, "Encounter checkpoint");
-  fields(checkpoint, ["party", "rewards"]);
+  fields(checkpoint, ["party", "rewards"], ["rngState"]);
   validateParty(checkpoint.party);
   validateLedger(state.rewards);
   validateLedger(checkpoint.rewards);
@@ -108,12 +109,14 @@ export function validatePovState(value: unknown): asserts value is PovState {
   requireSave(!checkpointLedger.applied && checkpointLedger.outcome === undefined && checkpointLedger.processedEventIds.length === 0 && Object.keys(checkpointLedger.careByTarget).length === 0 && playerIds.every(id => checkpointLedger.pendingXp[id] === 0), "Encounter checkpoint must contain a fresh reward ledger.");
 
   const battle = record(state.battle, "Battle");
-  fields(battle, ["instanceId", "encounterId", "turn", "phase", "units", "objectiveSecured", "eventSequence", "log"], ["outcome", "combatModel"]);
+  fields(battle, ["instanceId", "encounterId", "turn", "phase", "units", "objectiveSecured", "eventSequence", "log"], ["outcome", "combatModel", "rngState"]);
   requireSave(shortText(battle.instanceId) && Array.isArray(battle.units), "Battle identity or units are invalid.");
   requireSave(Array.isArray(battle.log) && battle.log.length <= 100 && battle.log.every(line => typeof line === "string" && line.length <= 1000), "Battle log is invalid or too large.");
   for (const unit of battle.units) validateUnitFields(unit);
   validateBattle(battle as unknown as BattleState);
   requireSave((saved.contentVersion === POV_RELEASE_CONTENT) === (saved.battle.combatModel === "exchange"), "Combat model does not match the saved content contract.");
+  requireSave((saved.contentVersion === POV_FE7_CONTENT) === (saved.battle.combatModel === "fe7"), "FE7 combat model does not match the saved content contract.");
+  requireSave(saved.battle.combatModel === "fe7" ? Number.isSafeInteger(saved.checkpoint.rngState) && saved.checkpoint.rngState! >= 0 && saved.checkpoint.rngState! <= 0xffffffff : saved.checkpoint.rngState === undefined, "Encounter checkpoint RNG does not match the combat model.");
   requireSave(saved.contentVersion !== POV_CONTENT || saved.battle.encounterId === encounter.id, "Legacy content supports only the first encounter.");
   if (saved.battle.encounterId !== encounter.id) requireSave(saved.battle.instanceId === `${saved.battle.encounterId}:1`, "Campaign battle identity does not match its encounter.");
   const templates = createBattleUnits(saved.checkpoint.party, saved.growthMode, saved.battle.encounterId, saved.battle.combatModel);
@@ -123,6 +126,11 @@ export function validatePovState(value: unknown): asserts value is PovState {
     requireSave(unit, "Battle roster is missing a required unit.");
     for (const key of ["name", "team", "classId", "maxHp", "power", "guard", "movement", "minRange", "maxRange", "healingPower"] as const) {
       requireSave(unit[key] === expected[key], "Battle statistics do not match the encounter checkpoint.");
+    }
+    if (expected.fe7) {
+      requireSave(unit.fe7, "Saved FE7 combat inputs are missing.");
+      for (const key of ["skill", "speed", "luck", "constitution", "magic", "resistance", "weaponId"] as const) requireSave(unit.fe7[key] === expected.fe7[key], "Saved FE7 statistics do not match the encounter checkpoint.");
+      requireSave(unit.fe7.weaponUses <= expected.fe7.weaponUses, "Saved weapon uses exceed the encounter allocation.");
     }
     requireSave(unit.healingCharges <= expected.healingCharges, "Saved healing supplies exceed the encounter allocation.");
     requireSave(unit.attackSpeed === expected.attackSpeed && unit.loadoutId === expected.loadoutId, "Saved speed or fixed equipment does not match the encounter checkpoint.");
@@ -153,13 +161,14 @@ export function validatePovState(value: unknown): asserts value is PovState {
       requireSave(origin.progression.advancementHistory.every((classId, index) => member.progression.advancementHistory[index] === classId), "Promotion history must extend the encounter checkpoint.");
     }
   }
+  if (saved.battle.combatModel === "fe7" && saved.battle.eventSequence === 0) requireSave(saved.battle.rngState === saved.checkpoint.rngState, "A fresh encounter must retain its checkpoint RNG.");
   if (saved.screen === "briefing") {
     requireSave(saved.battle.turn === 1 && saved.battle.phase === "player" && saved.battle.eventSequence === 0 && !saved.battle.objectiveSecured && saved.rewards.processedEventIds.length === 0 && playerIds.every(id => saved.rewards.pendingXp[id] === 0), "Briefing cannot contain battle progress.");
     requireSave(templates.every(expected => {
       const unit = saved.battle.units.find(entry => entry.id === expected.id)!;
       return unit.hp === expected.hp && unit.healingCharges === expected.healingCharges &&
         unit.position.x === expected.position.x && unit.position.y === expected.position.y &&
-        unit.moved === expected.moved && unit.acted === expected.acted;
+        unit.moved === expected.moved && unit.acted === expected.acted && unit.fe7?.weaponUses === expected.fe7?.weaponUses;
     }), "Briefing roster must match the fresh encounter.");
   }
 }
@@ -167,12 +176,13 @@ export function validatePovState(value: unknown): asserts value is PovState {
 function byteSize(payload: string): number { return new TextEncoder().encode(payload).byteLength; }
 
 function validateSaveKey(key: string): void {
-  requireSave(key === POV_SAVE_KEY || key === POV_RELEASE_SAVE_KEY, "Unsupported game save key.");
+  requireSave(key === POV_SAVE_KEY || key === POV_RELEASE_SAVE_KEY || key === POV_FE7_SAVE_KEY, "Unsupported game save key.");
 }
 
 function validateStorageContract(key: string, state: PovState): void {
   validateSaveKey(key);
-  requireSave((key === POV_RELEASE_SAVE_KEY) === (state.contentVersion === POV_RELEASE_CONTENT), "Save content does not match this game's storage namespace.");
+  requireSave((key === POV_RELEASE_SAVE_KEY) === (state.contentVersion === POV_RELEASE_CONTENT) &&
+    (key === POV_FE7_SAVE_KEY) === (state.contentVersion === POV_FE7_CONTENT), "Save content does not match this game's storage namespace.");
 }
 
 export function loadSave(storage: SaveStorage, key = POV_SAVE_KEY): LoadResult {

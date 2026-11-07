@@ -1,0 +1,105 @@
+import { describe, expect, test } from "vitest";
+import { applyBattleAction } from "../../src/got-pov/battle";
+import { createPovState, startEncounter } from "../../src/got-pov/campaign";
+import { buildPrecombatForecast } from "../../src/got-pov/combatForecast";
+import { buildFe7Battle } from "../../src/got-pov/fe7Adapter";
+import { forecastCombat, resolveCombat } from "../../src/rules/combat";
+import { makeFixedRandom } from "../../src/rules/random";
+
+function prepared(model: "fe7" | "exchange" = "fe7") {
+  const state = startEncounter(createPovState("fixed", model));
+  return applyBattleAction(state.battle, { type: "move", unitId: "guard", to: { x: 4, y: 4 } }).state;
+}
+
+describe("restored precombat comparison", () => {
+  test("displays the original forecast fields without consuming any battle state or RNG", () => {
+    const battle = prepared();
+    const before = structuredClone(battle);
+    const original = buildFe7Battle(battle);
+    const canonical = forecastCombat(original, "guard", "foe-scout");
+    const shown = buildPrecombatForecast(battle, "guard", "foe-scout");
+    expect(shown.model).toBe("fe7");
+    for (const key of ["attacker", "defender"] as const) {
+      expect(shown[key]).toMatchObject({
+        damage: canonical[key].damage, hit: canonical[key].hit, crit: canonical[key].crit,
+        attackSpeed: canonical[key].attackSpeed, attackCount: canonical[key].attackCount,
+        canAttack: canonical[key].canCounter
+      });
+      expect(shown[key]).not.toHaveProperty("hpAfter");
+    }
+    expect(shown.attacker.weaponName).toBe("Iron Sword");
+    expect(shown.defender.weaponName).toBe("Iron Axe");
+    expect(shown.defender.hit).toBeLessThan(100);
+    expect(shown.explanation).toContain("two-roll");
+    expect(buildPrecombatForecast(battle, "guard", "foe-scout")).toEqual(shown);
+    expect(battle).toEqual(before);
+  });
+
+  test("the committed action and original resolver use the same forecast and saved RNG", () => {
+    const battle = prepared();
+    const original = buildFe7Battle(battle);
+    const resolved = resolveCombat(original, "guard", "foe-scout");
+    const shown = buildPrecombatForecast(battle, "guard", "foe-scout");
+    const committed = applyBattleAction(battle, { type: "attack", unitId: "guard", targetId: "foe-scout" });
+    for (const [side, id] of [["attacker", "guard"], ["defender", "foe-scout"]] as const) {
+      expect(shown[side]).toMatchObject({ damage: resolved.forecast[side].damage, hit: resolved.forecast[side].hit, crit: resolved.forecast[side].crit });
+      expect(committed.state.units.find(unit => unit.id === id)!.hp).toBe(original.units[id].stats.hp);
+    }
+    expect(buildFe7Battle(committed.state).rngState).toBe(original.rngState);
+  });
+
+  test("the same forecast can miss, hit or crit; its UI never invents a certain final HP", () => {
+    const battle = prepared();
+    const target = battle.units.find(unit => unit.id === "foe-scout")!;
+    target.fe7!.skill = 20;
+    const shown = buildPrecombatForecast(battle, "guard", "foe-scout");
+    const low = resolveCombat(buildFe7Battle(battle), "guard", "foe-scout", makeFixedRandom([0]));
+    const high = resolveCombat(buildFe7Battle(battle), "guard", "foe-scout", makeFixedRandom([99]));
+    expect(low.forecast).toEqual(high.forecast);
+    expect(shown.defender.crit).toBe(low.forecast.defender.crit);
+    expect(low.rounds.some(strike => strike.critical)).toBe(true);
+    expect(high.rounds.some(strike => !strike.hit)).toBe(true);
+    expect(low.rounds).not.toEqual(high.rounds);
+    expect(shown.attacker.hpAfter).toBeUndefined();
+    expect(shown.defender.hpAfter).toBeUndefined();
+  });
+
+  test("terrain and current weapon uses are read from the same original rules state", () => {
+    const battle = prepared();
+    // The real board has a forest at F4. Move both fixture units one row up.
+    battle.units.find(unit => unit.id === "guard")!.position = { x: 4, y: 3 };
+    const target = battle.units.find(unit => unit.id === "foe-scout")!; target.position = { x: 5, y: 3 };
+    const source = battle.units.find(unit => unit.id === "guard")!;
+    source.fe7!.speed = 30; source.fe7!.weaponUses = 1;
+    const original = forecastCombat(buildFe7Battle(battle), "guard", "foe-scout");
+    const shown = buildPrecombatForecast(battle, "guard", "foe-scout");
+    expect(shown.attacker.damage).toBe(original.attacker.damage);
+    expect(shown.attacker.hit).toBe(original.attacker.hit);
+    expect(shown.attacker.attackCount).toBe(1);
+    expect(shown.attacker.followUp).toBe(false);
+    expect(shown.attacker.uses).toMatch(/^1\//);
+    expect(shown.defender.details.find(([name]) => name === "Terrain")?.[1]).toContain("AVO +20");
+  });
+
+  test("ranged preview marks an ineligible counter as unavailable, not a zero-percent roll", () => {
+    const state = startEncounter(createPovState("fixed", "fe7"));
+    const battle = applyBattleAction(state.battle, { type: "move", unitId: "bow", to: { x: 3, y: 4 } }).state;
+    const shown = buildPrecombatForecast(battle, "bow", "foe-scout");
+    expect(shown.range).toBe(2);
+    expect(shown.defender).toMatchObject({ canAttack: false, hit: null, crit: null, damageLabel: "—", attackCount: 0 });
+    expect(shown.counter).toContain("No counterattack");
+    expect(shown.order.map(strike => strike.role)).not.toContain("counter");
+  });
+
+  test("legacy comparisons remain truthful, exact and clearly separate", () => {
+    const battle = prepared("exchange");
+    const before = structuredClone(battle);
+    const shown = buildPrecombatForecast(battle, "guard", "foe-scout");
+    const committed = applyBattleAction(battle, { type: "attack", unitId: "guard", targetId: "foe-scout" });
+    expect(shown.model).toBe("exchange");
+    expect(shown.attacker.hit).toBe(100); expect(shown.attacker.crit).toBe(0);
+    expect(shown.explanation).toContain("Legacy guaranteed-hit");
+    for (const side of [shown.attacker, shown.defender]) expect(side.hpAfter).toBe(committed.state.units.find(unit => unit.id === side.id)!.hp);
+    expect(battle).toEqual(before);
+  });
+});

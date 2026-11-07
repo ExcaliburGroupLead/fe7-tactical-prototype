@@ -1,3 +1,4 @@
+import { getFe7Weapon } from "./catalog";
 import { validateBattle } from "./battle";
 import type { BattleEvent, BattleEventKind, BattleState, BattleUnit, StrikeRole } from "./types";
 
@@ -15,6 +16,9 @@ export interface CombatClip {
   /** Presentational labels from the committed release exchange, not new actions. */
   exchangeId?: string;
   strikeRole?: StrikeRole;
+  hit?: boolean;
+  critical?: boolean;
+  damage?: number;
 }
 
 export type CombatStage = "prepare" | "strike" | "impact" | "recover" | "complete";
@@ -61,15 +65,17 @@ export function buildCombatClips(before: BattleState, after: BattleState, events
     requirePresentation(event && event.id === `${before.instanceId}:${before.eventSequence + index + 1}` && eventKinds.has(event.kind),
       "Combat presentation events are invalid or out of order.");
     const hasExchange = event.exchangeId !== undefined || event.strikeRole !== undefined;
-    requirePresentation(!hasExchange || (before.combatModel === "exchange" && ["attack", "kill"].includes(event.kind) &&
+    requirePresentation(!hasExchange || ((before.combatModel === "exchange" || before.combatModel === "fe7") && ["attack", "kill"].includes(event.kind) &&
       typeof event.exchangeId === "string" && ["initial", "counter", "followup"].includes(event.strikeRole!)),
     "Combat presentation exchange metadata is invalid.");
-    if (before.combatModel === "exchange" && ["attack", "kill"].includes(event.kind)) {
+    if ((before.combatModel === "exchange" || before.combatModel === "fe7") && ["attack", "kill"].includes(event.kind)) {
       requirePresentation(hasExchange, "Combat presentation is missing the committed exchange labels.");
     }
+    if (before.combatModel === "fe7" && ["attack", "kill"].includes(event.kind)) requirePresentation(Number.isSafeInteger(event.strikeIndex) && event.strikeIndex! >= 0, "Combat presentation is missing FE7 strike order.");
+    else requirePresentation(event.hit === undefined && event.critical === undefined && event.damage === undefined && event.baseDamage === undefined && event.strikeIndex === undefined && event.awardAttackXp === undefined, "Legacy presentation cannot contain FE7 facts.");
   });
   const moved = new Set<string>(), handledKills = new Set<number>();
-  const exchanges = new Map<string, { initiator: string; defender: string; counter: boolean; followup: boolean }>();
+  const exchanges = new Map<string, { initiator: string; defender: string; counter: boolean; followup: boolean; strikes: number; counts: Record<string, number>; followupActor?: string }>();
   let currentExchange: string | undefined;
   const clips: CombatClip[] = [];
   const getUnit = (id: string | undefined): BattleUnit => {
@@ -94,19 +100,47 @@ export function buildCombatClips(before: BattleState, after: BattleState, events
     const actor = getUnit(event.actorId), target = getUnit(event.targetId);
     requirePresentation(actor.id !== target.id && actor.hp > 0 && target.hp > 0,
       "Combat presentation requires living, distinct participants.");
-    requirePresentation(Number.isSafeInteger(event.amount) && Number(event.amount) > 0,
-      "Combat presentation requires a positive resolved amount.");
+    requirePresentation(Number.isSafeInteger(event.amount) && (Number(event.amount) > 0 || (before.combatModel === "fe7" && event.kind === "attack" && event.amount === 0)),
+      "Combat presentation requires a valid resolved amount.");
     const amount = event.amount!;
+    if (before.combatModel === "fe7" && event.kind === "attack") requirePresentation(
+      typeof event.hit === "boolean" && typeof event.critical === "boolean" && (!event.critical || event.hit) &&
+      Number.isSafeInteger(event.baseDamage) && event.baseDamage! >= 0 && Number.isSafeInteger(event.damage) &&
+      event.damage === (event.hit ? event.baseDamage! * (event.critical ? 3 : 1) : 0) && amount === Math.min(target.hp, event.damage!),
+      "Combat presentation FE7 hit, critical or damage facts are inconsistent.");
     const hpBefore = target.hp;
     const hpAfter = event.kind === "attack" ? hpBefore - amount : hpBefore + amount;
     requirePresentation(hpAfter >= 0 && hpAfter <= target.maxHp,
       "Combat presentation amount exceeds the resolved HP bounds.");
     requirePresentation(event.kind === "attack" ? actor.team !== target.team : actor.team === target.team,
       "Combat presentation has inconsistent participant teams.");
-    if (event.strikeRole === "initial") {
+    if (before.combatModel === "fe7" && event.kind === "attack") {
+      if (event.strikeIndex === 0) {
+        requirePresentation(event.strikeRole === "initial" && event.exchangeId === event.id && !exchanges.has(event.exchangeId), "FE7 initial strike must open a unique exchange.");
+        exchanges.set(event.exchangeId, { initiator: actor.id, defender: target.id, counter: false, followup: false, strikes: 0, counts: {} });
+        currentExchange = event.exchangeId;
+      }
+      const exchange = exchanges.get(event.exchangeId!);
+      requirePresentation(exchange && currentExchange === event.exchangeId && event.strikeIndex === exchange.strikes, "FE7 strikes are outside their exchange or out of order.");
+      const count = exchange.counts[actor.id] ?? 0;
+      const pairSize = getFe7Weapon(actor.fe7!.weaponId).brave ? 2 : 1;
+      requirePresentation((actor.id === exchange.initiator && target.id === exchange.defender) || (actor.id === exchange.defender && target.id === exchange.initiator), "FE7 exchange participants are inconsistent.");
+      const expectedRole = count >= pairSize ? "followup" : actor.id === exchange.initiator ? "initial" : "counter";
+      requirePresentation(event.strikeRole === expectedRole && count < pairSize * 2, "FE7 strike role does not match the committed order.");
+      if (event.strikeRole === "initial") requirePresentation(!exchange.counter && !exchange.followup, "FE7 opening pair cannot follow a reaction.");
+      if (event.strikeRole === "counter") {
+        requirePresentation(!exchange.followup, "FE7 counter cannot follow a follow-up.");
+        exchange.counter = true;
+      }
+      if (event.strikeRole === "followup") {
+        requirePresentation(!exchange.followupActor || exchange.followupActor === actor.id, "Only one FE7 participant can follow up.");
+        exchange.followup = true; exchange.followupActor = actor.id;
+      }
+      exchange.strikes++; exchange.counts[actor.id] = count + 1;
+    } else if (event.strikeRole === "initial") {
       requirePresentation(event.exchangeId === event.id && !exchanges.has(event.exchangeId),
         "Combat presentation initial strike must open a unique exchange.");
-      exchanges.set(event.exchangeId, { initiator: actor.id, defender: target.id, counter: false, followup: false });
+      exchanges.set(event.exchangeId, { initiator: actor.id, defender: target.id, counter: false, followup: false, strikes: 0, counts: {} });
       currentExchange = event.exchangeId;
     } else if (event.strikeRole) {
       const exchange = exchanges.get(event.exchangeId!);
@@ -128,7 +162,7 @@ export function buildCombatClips(before: BattleState, after: BattleState, events
       const kill = events[index + 1];
       requirePresentation(kill?.kind === "kill" && kill.actorId === actor.id && kill.targetId === target.id,
         "Combat presentation is missing the resolved kill event.");
-      requirePresentation(kill.exchangeId === event.exchangeId && kill.strikeRole === event.strikeRole,
+      requirePresentation(kill.exchangeId === event.exchangeId && kill.strikeRole === event.strikeRole && kill.strikeIndex === event.strikeIndex,
         "Combat presentation kill does not belong to its resolved strike.");
       handledKills.add(index + 1);
     }
@@ -137,7 +171,8 @@ export function buildCombatClips(before: BattleState, after: BattleState, events
       id: event.id, type: event.kind, actor: structuredClone(actor), target: structuredClone(target),
       hpBefore, hpAfter, amount, defeated, durationMs: event.kind === "attack" ? 900 : 650,
       ranged: event.kind === "attack" && (distance > 1 || actor.minRange > 1 || actor.classId === "archer" || actor.classId === "marksman"),
-      ...(event.strikeRole ? { strikeRole: event.strikeRole, exchangeId: event.exchangeId } : {})
+      ...(event.strikeRole ? { strikeRole: event.strikeRole, exchangeId: event.exchangeId } : {}),
+      ...(event.hit !== undefined ? { hit: event.hit, critical: event.critical, damage: event.damage } : {})
     });
     target.hp = hpAfter;
     // Reactions don't spend the defender's activation, even in the visual copy.
@@ -153,6 +188,9 @@ export function buildCombatClips(before: BattleState, after: BattleState, events
 }
 
 export function combatStrikeLabel(clip: CombatClip): string {
+  if (clip.hit === false) return "Miss";
+  if (clip.critical) return "Critical hit";
+  if (clip.type === "attack" && clip.amount === 0) return "No damage";
   if (clip.strikeRole === "counter") return "Counterattack";
   if (clip.strikeRole === "followup") return "Follow-up";
   if (clip.strikeRole === "initial") return "Opening attack";
@@ -185,10 +223,10 @@ export function combatFrame(clip: CombatClip, elapsedMs: number, reducedMotion =
     stage: "complete", progress: 1, displayTargetHp: clip.hpAfter, actorAction: "ready",
     targetAction: clip.defeated ? "defeat" : "ready", projectileProgress: null, effectAlpha: 0
   };
-  const targetAction = clip.type === "heal" ? "healed" : clip.defeated ? "defeat" : "hurt";
+  const targetAction = clip.type === "heal" ? "healed" : clip.hit === false || clip.amount === 0 ? "ready" : clip.defeated ? "defeat" : "hurt";
   if (reducedMotion) return {
     stage: "impact", progress, displayTargetHp: clip.hpAfter, actorAction: "ready",
-    targetAction, projectileProgress: null, effectAlpha: 1
+    targetAction, projectileProgress: null, effectAlpha: targetAction === "ready" ? 0 : 1
   };
   const scale = duration / (clip.type === "attack" ? 900 : 650);
   const prepareEnd = scale * (clip.type === "attack" ? 180 : 120);
@@ -201,6 +239,6 @@ export function combatFrame(clip: CombatClip, elapsedMs: number, reducedMotion =
     actorAction: stage === "prepare" ? "prepare" : stage === "recover" ? "recover" : "strike",
     targetAction: impacted ? targetAction : "ready",
     projectileProgress: clip.ranged && elapsed >= prepareEnd && elapsed < recoverAt ? clamp((elapsed - prepareEnd) / (impactAt - prepareEnd)) : null,
-    effectAlpha: impacted ? 1 - clamp((elapsed - impactAt) / (duration - impactAt)) : 0
+    effectAlpha: impacted && targetAction !== "ready" ? 1 - clamp((elapsed - impactAt) / (duration - impactAt)) : 0
   };
 }

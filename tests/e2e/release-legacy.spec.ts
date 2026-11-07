@@ -28,7 +28,7 @@ test("release New game preserves populated legacy demo saves created through nor
   await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
   await activate(page.getByRole("button", { name: "Save game", exact: true }));
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!),
-    "got-pov:release:v1")).toMatchObject({ contentVersion: "neutral-release-v1", battle: { combatModel: "exchange" } });
+    "got-pov:fe7:v1")).toMatchObject({ contentVersion: "neutral-fe7-v1", battle: { combatModel: "fe7" } });
   await activate(page.locator("#pov-new"));
   await activate(page.locator("#pov-dialog").getByRole("button", { name: "Confirm", exact: true }));
   expect(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), LEGACY)).toEqual(old);

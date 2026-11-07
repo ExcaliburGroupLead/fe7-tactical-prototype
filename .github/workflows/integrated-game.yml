@@ -6,7 +6,8 @@ permissions:
   contents: read
 concurrency:
   group: integrated-game-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Finish active acceptance; GitHub keeps only the newest queued checkpoint.
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest

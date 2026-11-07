@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { test } from "./localChrome";
 
-const SAVE = "got-pov:release:v1";
+const SAVE = "got-pov:fe7:v1";
 const activate = (control: Locator) => test.info().project.use.hasTouch ? control.tap() : control.click();
 const tile = (page: Page, x: number, y: number) => page.locator(`.pov-tile[data-x="${x}"][data-y="${y}"]`);
 const rawSave = (page: Page) => page.evaluate(key => localStorage.getItem(key), SAVE);

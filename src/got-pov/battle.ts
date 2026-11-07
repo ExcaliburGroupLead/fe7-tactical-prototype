@@ -1,3 +1,6 @@
+import { forecastCombat, resolveCombat, type CombatForecast, type StrikeForecast } from "../rules/combat";
+import { buildFe7Battle } from "./fe7Adapter";
+import { FE7_INITIAL_SEED, getFe7Weapon } from "./catalog";
 import { encounter as firstEncounter, getEncounter, getLoadout, povProgression } from "./catalog";
 import type { BattleAction, BattleEvent, BattleEventKind, BattleState, BattleTransition, BattleUnit, CombatModel, Point, StrikeRole } from "./types";
 
@@ -39,7 +42,8 @@ function occupant(state: BattleState, point: Point, exceptId?: string): BattleUn
 export function validateBattle(state: BattleState): void {
   requireRule(state && typeof state === "object", "A battle state is required");
   requireRule(text(state.instanceId), "A battle instance ID is required");
-  requireRule(state.combatModel === undefined || state.combatModel === "exchange", "Unknown combat model");
+  requireRule(state.combatModel === undefined || state.combatModel === "exchange" || state.combatModel === "fe7", "Unknown combat model");
+  requireRule(state.combatModel === "fe7" ? integer(state.rngState, 0, 0xffffffff) : state.rngState === undefined, "Combat RNG does not match the battle model");
   const encounter = getEncounter(state.encounterId);
   requireRule(integer(state.turn, 1, encounter.maxTurns), "Battle turn is outside the encounter limit");
   requireRule(state.phase === "player" || state.phase === "enemy", "Unknown battle phase");
@@ -64,11 +68,18 @@ export function validateBattle(state: BattleState): void {
     requireRule(integer(unit.minRange, 1, encounter.width + encounter.height) && integer(unit.maxRange, unit.minRange, encounter.width + encounter.height), "Invalid weapon range");
     requireRule(integer(unit.healingCharges, 0, 20), "Invalid healing supplies");
     requireRule(typeof unit.moved === "boolean" && typeof unit.acted === "boolean", "Invalid activation flags");
-    if (state.combatModel === "exchange") {
+    if (state.combatModel === "fe7") {
+      requireRule(unit.attackSpeed === undefined && unit.loadoutId === undefined && unit.fe7 && typeof unit.fe7 === "object", "FE7 combat requires its own stats and equipment");
+      for (const value of [unit.fe7.skill, unit.fe7.speed, unit.fe7.luck, unit.fe7.constitution, unit.fe7.magic, unit.fe7.resistance]) requireRule(integer(value, 0, 200), "Invalid FE7 combat stat");
+      const weapon = getFe7Weapon(unit.fe7.weaponId);
+      requireRule(integer(unit.fe7.weaponUses, 0, weapon.maxUses), "Invalid FE7 weapon durability");
+      requireRule(unit.minRange === Math.min(...weapon.range) && unit.maxRange === Math.max(...weapon.range), "FE7 weapon range does not match its definition");
+    } else if (state.combatModel === "exchange") {
+      requireRule(unit.fe7 === undefined, "Legacy release cannot contain FE7 equipment");
       requireRule(integer(unit.attackSpeed, 0, 200) && text(unit.loadoutId), "Exchange combat requires attack speed and a fixed loadout");
       const loadout = getLoadout(unit.loadoutId!);
       requireRule(unit.minRange === loadout.minRange && unit.maxRange === loadout.maxRange, "Weapon range does not match the fixed loadout");
-    } else requireRule(unit.attackSpeed === undefined && unit.loadoutId === undefined, "Legacy combat cannot contain release loadouts or speed");
+    } else requireRule(unit.attackSpeed === undefined && unit.loadoutId === undefined && unit.fe7 === undefined, "Legacy combat cannot contain release loadouts or speed");
     if (alive(unit)) {
       const position = key(unit.position);
       requireRule(!occupied.has(position), "Living units cannot share a tile");
@@ -86,14 +97,15 @@ export function validateBattle(state: BattleState): void {
   }
 }
 
-export function createBattle(instanceId: string, units: BattleUnit[], encounterId = firstEncounter.id, combatModel?: CombatModel): BattleState {
-  requireRule(combatModel === undefined || combatModel === "exchange", "Unknown combat model");
+export function createBattle(instanceId: string, units: BattleUnit[], encounterId = firstEncounter.id, combatModel?: CombatModel, rngState = FE7_INITIAL_SEED): BattleState {
+  requireRule(combatModel === undefined || combatModel === "exchange" || combatModel === "fe7", "Unknown combat model");
   const encounter = getEncounter(encounterId);
   const state: BattleState = {
     instanceId, encounterId: encounter.id, turn: 1, phase: "player", units: structuredClone(units),
     objectiveSecured: false, eventSequence: 0,
     log: ["Secure the signal after defeating the training opposition."],
-    ...(combatModel === "exchange" ? { combatModel } : {})
+    ...(combatModel ? { combatModel } : {}),
+    ...(combatModel === "fe7" ? { rngState } : {})
   };
   validateBattle(state);
   return state;
@@ -151,6 +163,7 @@ function forecast(state: BattleState, unitId: string, targetId: string) {
 
 export function attackForecast(state: BattleState, unitId: string, targetId: string): { damage: number; targetHpAfter: number } {
   validateBattle(state);
+  requireRule(state.combatModel !== "fe7", "Use the probabilistic FE7 combat preview");
   return forecast(state, unitId, targetId);
 }
 
@@ -180,6 +193,7 @@ export interface ExchangeForecast {
  */
 export function exchangeForecast(state: BattleState, unitId: string, targetId: string): ExchangeForecast {
   validateBattle(state);
+  requireRule(state.combatModel !== "fe7", "Use the probabilistic FE7 combat preview");
   const opening = forecast(state, unitId, targetId);
   const unit = state.units.find(candidate => candidate.id === unitId)!;
   const target = state.units.find(candidate => candidate.id === targetId)!;
@@ -212,7 +226,33 @@ export function exchangeForecast(state: BattleState, unitId: string, targetId: s
     counterAvailable, attackerSpeed, defenderSpeed };
 }
 
-function emit(state: BattleState, events: BattleEvent[], kind: BattleEventKind, message: string, detail: Pick<BattleEvent, "actorId" | "targetId" | "amount" | "exchangeId" | "strikeRole"> = {}) {
+export interface BattleCombatPreview extends CombatForecast { model: "fe7" | "exchange" | "legacy" }
+
+/** Pure paired preview. FE7 damage is per hit, never a promised final HP. */
+export function previewCombat(state: BattleState, unitId: string, targetId: string): BattleCombatPreview {
+  validateBattle(state);
+  if (state.combatModel === "fe7") {
+    const unit = activeUnit(state, unitId);
+    const target = state.units.find(candidate => candidate.id === targetId);
+    requireRule(target && alive(target) && target.team !== unit.team, "Choose a living enemy target");
+    const result = forecastCombat(buildFe7Battle(state), unitId, targetId);
+    requireRule(result.attacker.canCounter && result.attacker.attackCount > 0, "Target is outside weapon range or weapon is broken");
+    return { model: "fe7", ...result };
+  }
+  const result = exchangeForecast(state, unitId, targetId);
+  const actor = state.units.find(unit => unit.id === unitId)!;
+  const defender = state.units.find(unit => unit.id === targetId)!;
+  const side = (id: string, speed: number): StrikeForecast => {
+    const strikes = result.strikes.filter(strike => strike.actorId === id);
+    return { attackSpeed: speed, followUp: strikes.some(strike => strike.role === "followup"),
+      attackCount: strikes.length, canCounter: strikes.length > 0, effectiveMultiplier: 1,
+      triangle: { damage: 0, hit: 0 }, damage: strikes[0]?.damage ?? 0, hit: strikes.length ? 100 : 0, crit: 0 };
+  };
+  return { model: state.combatModel ?? "legacy", range: distance(actor.position, defender.position),
+    attacker: side(unitId, result.attackerSpeed), defender: side(targetId, result.defenderSpeed) };
+}
+
+function emit(state: BattleState, events: BattleEvent[], kind: BattleEventKind, message: string, detail: Pick<BattleEvent, "actorId" | "targetId" | "amount" | "exchangeId" | "strikeRole" | "hit" | "critical" | "damage" | "baseDamage" | "strikeIndex" | "awardAttackXp"> = {}) {
   requireRule(state.eventSequence < MAX_EVENT_SEQUENCE, "Encounter event limit reached");
   const event: BattleEvent = { id: `${state.instanceId}:${++state.eventSequence}`, kind, text: message, ...detail };
   events.push(event);
@@ -255,7 +295,35 @@ function move(state: BattleState, unit: BattleUnit, point: Point, events: Battle
 }
 
 function attack(state: BattleState, unit: BattleUnit, targetId: string, events: BattleEvent[]) {
-  if (state.combatModel === "exchange") {
+  if (state.combatModel === "fe7") {
+    // Same original forecast as the panel; only this commit consumes the stream.
+    previewCombat(state, unit.id, targetId);
+    const adapter = buildFe7Battle(state);
+    const result = resolveCombat(adapter, unit.id, targetId);
+    const exchangeId = `${state.instanceId}:${state.eventSequence + 1}`;
+    const hitsByActor = new Set<string>();
+    const counts = new Map<string, number>();
+    for (const [strikeIndex, strike] of result.rounds.entries()) {
+      const actor = state.units.find(candidate => candidate.id === strike.actorId)!;
+      const target = state.units.find(candidate => candidate.id === strike.targetId)!;
+      const amount = target.hp - strike.targetHpAfter;
+      const count = counts.get(actor.id) ?? 0;
+      const pairSize = getFe7Weapon(actor.fe7!.weaponId).brave ? 2 : 1;
+      const role: StrikeRole = count >= pairSize ? "followup" : actor.id === unit.id ? "initial" : "counter";
+      counts.set(actor.id, count + 1);
+      const awardAttackXp = amount > 0 && !hitsByActor.has(actor.id);
+      if (amount > 0) hitsByActor.add(actor.id);
+      target.hp = strike.targetHpAfter;
+      const detail = { actorId: actor.id, targetId: target.id, exchangeId, strikeRole: role, strikeIndex };
+      const message = !strike.hit ? `${actor.name} missed ${target.name}.` :
+        `${actor.name}${strike.critical ? " critically hit" : " hit"} ${target.name} for ${strike.damage} damage.`;
+      emit(state, events, "attack", message, { ...detail, amount, hit: strike.hit, critical: strike.critical,
+        damage: strike.damage, baseDamage: strike.baseDamage, awardAttackXp });
+      if (!alive(target)) emit(state, events, "kill", `${target.name} is down.`, detail);
+    }
+    state.rngState = adapter.rngState;
+    for (const actor of state.units) actor.fe7!.weaponUses = Math.max(0, adapter.itemInstances[`${actor.id}:weapon`].uses);
+  } else if (state.combatModel === "exchange") {
     const result = exchangeForecast(state, unit.id, targetId);
     const exchangeId = `${state.instanceId}:${state.eventSequence + 1}`;
     for (const strike of result.strikes) {
@@ -323,7 +391,7 @@ function enemyTurn(state: BattleState, unit: BattleUnit, events: BattleEvent[]) 
   const encounter = getEncounter(state.encounterId);
   const targets = state.units.filter(candidate => candidate.team === "player" && alive(candidate));
   const permitted = unit.id === "foe-leader" ? [{ point: { ...unit.position }, cost: 0, path: [], canStop: true }] : routes(state, unit, unit.movement);
-  const attacks = permitted.flatMap(route => targets.filter(target => {
+  const attacks = (state.combatModel === "fe7" && unit.fe7!.weaponUses === 0 ? [] : permitted).flatMap(route => targets.filter(target => {
     const range = distance(route.point, target.position);
     return range >= unit.minRange && range <= unit.maxRange;
   }).map(target => ({ route, target }))).sort(orderTargets);
@@ -354,7 +422,7 @@ function enemyTurn(state: BattleState, unit: BattleUnit, events: BattleEvent[]) 
   finishActor(state, unit, events);
 }
 
-/** Resolve the complete deterministic enemy phase as one atomic transition. */
+/** Resolve the complete enemy phase as one atomic transition, including saved RNG. */
 export function resolveEnemyPhase(state: BattleState): BattleTransition {
   validateBattle(state);
   requireRule(!state.outcome && state.phase === "enemy", "No enemy phase to resolve");

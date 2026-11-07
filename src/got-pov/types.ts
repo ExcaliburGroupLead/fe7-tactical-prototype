@@ -7,7 +7,7 @@ export type Team = "player" | "enemy";
 export type BattlePhase = "player" | "enemy";
 export type Outcome = "victory" | "defeat";
 /** Release assumption; omitted keeps the accepted single-strike demo. */
-export type CombatModel = "exchange";
+export type CombatModel = "exchange" | "fe7";
 export type StrikeRole = "initial" | "counter" | "followup";
 export interface FixedLoadout {
   id: string;
@@ -15,6 +15,17 @@ export interface FixedLoadout {
   might: number;
   minRange: number;
   maxRange: number;
+}
+/** Neutral GoT inputs to the original FE7 rules, never inferred from UI labels. */
+export interface Fe7CombatData {
+  skill: number;
+  speed: number;
+  luck: number;
+  constitution: number;
+  magic: number;
+  resistance: number;
+  weaponId: string;
+  weaponUses: number;
 }
 export interface BattleUnit {
   id: string;
@@ -35,6 +46,7 @@ export interface BattleUnit {
   acted: boolean;
   attackSpeed?: number;
   loadoutId?: string;
+  fe7?: Fe7CombatData;
 }
 export type TerrainId = "plain" | "forest" | "wall";
 export interface EncounterDefinition {
@@ -57,6 +69,13 @@ export interface BattleEvent {
   text: string;
   exchangeId?: string;
   strikeRole?: StrikeRole;
+  /** FE7 resolved facts; amount remains actual HP lost, damage includes overkill. */
+  hit?: boolean;
+  critical?: boolean;
+  damage?: number;
+  baseDamage?: number;
+  strikeIndex?: number;
+  awardAttackXp?: boolean;
 }
 export interface BattleState {
   instanceId: string;
@@ -69,6 +88,7 @@ export interface BattleState {
   eventSequence: number;
   log: string[];
   combatModel?: CombatModel;
+  rngState?: number;
 }
 export type BattleAction =
   | { type: "move"; unitId: string; to: Point }
@@ -112,5 +132,5 @@ export interface PovState {
   party: Party;
   battle: BattleState;
   rewards: RewardLedger;
-  checkpoint: { party: Party; rewards: RewardLedger };
+  checkpoint: { party: Party; rewards: RewardLedger; rngState?: number };
 }

@@ -61,14 +61,22 @@ function validateEvent(event: BattleEvent): void {
   requireRule(event.actorId === undefined || nonempty(event.actorId), "Invalid reward actor ID");
   requireRule(event.targetId === undefined || nonempty(event.targetId), "Invalid reward target ID");
   requireRule(event.amount === undefined || (Number.isSafeInteger(event.amount) && event.amount >= 0), "Effective event amounts must be nonnegative safe integers");
+  const fe7 = event.strikeIndex !== undefined;
+  if (fe7) requireRule(Number.isSafeInteger(event.strikeIndex) && event.strikeIndex! >= 0 && event.strikeIndex! < 8, "Invalid FE7 strike index");
+  if (event.hit !== undefined || event.critical !== undefined || event.damage !== undefined || event.baseDamage !== undefined || event.awardAttackXp !== undefined || (fe7 && event.kind === "attack")) {
+    requireRule(fe7 && event.kind === "attack" && typeof event.hit === "boolean" && typeof event.critical === "boolean" && typeof event.awardAttackXp === "boolean" &&
+      Number.isSafeInteger(event.baseDamage) && event.baseDamage! >= 0 && Number.isSafeInteger(event.damage) && event.damage! >= 0 &&
+      (!event.critical || event.hit) && event.damage === (event.hit ? event.baseDamage! * (event.critical ? 3 : 1) : 0) &&
+      Number.isSafeInteger(event.amount) && event.amount! <= event.damage && (!event.awardAttackXp || event.amount! > 0), "Invalid FE7 resolved reward facts");
+  }
   const exchange = event.exchangeId !== undefined || event.strikeRole !== undefined;
   if (exchange) {
     requireRule((event.kind === "attack" || event.kind === "kill") && nonempty(event.exchangeId) && ["initial", "counter", "followup"].includes(event.strikeRole ?? ""), "Invalid exchange reward metadata");
     const own = /^(.*):([1-9]\d*)$/.exec(event.id);
     const group = /^(.*):([1-9]\d*)$/.exec(event.exchangeId!);
     requireRule(own && group && own[1] === group[1] && Number.isSafeInteger(Number(own[2])) && Number.isSafeInteger(Number(group[2])) && Number(group[2]) <= Number(own[2]), "Exchange reward belongs to another event namespace");
-    if (event.kind === "attack" && event.strikeRole === "initial") requireRule(event.exchangeId === event.id, "Initial attack must open its exchange");
-    if (event.kind === "attack" && event.strikeRole === "counter") requireRule(Number(own[2]) === Number(group[2]) + 1, "A counter must immediately follow its opening attack");
+    if (event.kind === "attack" && event.strikeRole === "initial" && (!fe7 || event.strikeIndex === 0)) requireRule(event.exchangeId === event.id, "Initial attack must open its exchange");
+    if (event.kind === "attack" && event.strikeRole === "counter" && !fe7) requireRule(Number(own[2]) === Number(group[2]) + 1, "A counter must immediately follow its opening attack");
   }
 }
 
@@ -86,7 +94,7 @@ export function accrueRewards(ledger: RewardLedger, events: BattleEvent[], polic
   for (const event of events) {
     if (processed.has(event.id)) continue;
     requireRule(!next.applied && next.outcome === undefined, "Completed mission reward ledger is closed");
-    if (event.exchangeId && !(event.kind === "attack" && event.strikeRole === "initial")) requireRule(processed.has(event.exchangeId), "Exchange reward is missing its opening attack");
+    if (event.exchangeId && event.exchangeId !== event.id) requireRule(processed.has(event.exchangeId), "Exchange reward is missing its opening attack");
     processed.add(event.id);
     next.processedEventIds.push(event.id);
     if (event.kind === "victory" || event.kind === "defeat") {
@@ -95,7 +103,9 @@ export function accrueRewards(ledger: RewardLedger, events: BattleEvent[], polic
     } else if (isPlayer(event.actorId)) {
       // Initial/counter participants receive one participation award. A speed
       // follow-up never multiplies attack XP; actual kills still award once.
-      if (event.kind === "attack" && event.strikeRole !== "followup" && isEnemyTarget(event.targetId) && (event.amount ?? 0) > 0) award(event.actorId, policy.attack);
+      // FE7 marks the first damaging hit so misses/zero damage cannot steal or
+      // multiply the participation award on a later successful follow-up.
+      if (event.kind === "attack" && (event.awardAttackXp ?? (event.strikeRole !== "followup")) && isEnemyTarget(event.targetId) && (event.amount ?? 0) > 0) award(event.actorId, policy.attack);
       else if (event.kind === "kill" && isEnemyTarget(event.targetId)) award(event.actorId, policy.kill);
       else if (event.kind === "objective") award(event.actorId, policy.objective);
       else if (event.kind === "heal" && isPlayer(event.targetId) && (event.amount ?? 0) > 0) {

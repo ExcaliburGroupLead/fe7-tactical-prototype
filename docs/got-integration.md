@@ -65,3 +65,20 @@ New-rules plan verification and actual-input release regressions are tracked in
 [restored combat trial verification](got-fe7-trial-verification.md). Prior fixed
 exchange plans do not establish restored-engine acceptance. Local browser startup
 will not be retried; private CI supplies the remaining browser gate.
+
+### Precombat checkpoint and canonical follow-up
+
+The paired viewport overlay now restores HP/DMG/HIT/CRIT, equipped weapon,
+attack speed/range/uses, optional full stats/terrain/triangle details and attack
+order with fixed visible Cancel/Confirm controls. The display reads the original
+combat forecast, does not consume RNG and does not promise final HP for random
+combat. Six focused comparison/parity/purity tests and TypeScript pass. Ten
+browser cases are discoverable across configured projects but have not run here.
+The separate legacy save remains labeled guaranteed-hit; new mechanics save
+writes do not touch those raw bytes.
+
+This is an intermediate combat-only checkpoint. The owner's broader correction
+requires the original `GameState` and `BattleController` for all implemented base
+mechanics. A new canonical state/save adapter, full controller-driven viewport
+and host integration are now in progress. The neutral GoT campaign's independent
+movement/care/XP logic is not claimed to have original-mechanics parity.

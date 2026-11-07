@@ -36,3 +36,35 @@ physical mobile remain separate untested gates.
    through the engine; forecasts must not consume RNG or mutate saved state.
 3. Run updated actual-input release tests in private CI and review failures and
    retained screenshots/traces. Keep canceled and interrupted flows covered.
+
+## Interim combat-adapter checkpoint
+
+The public-command planner passes all three current neutral trials with the
+application's unmodified default seed 7. The recorded runs take 3, 4 and 5 turns,
+keep all three members alive, and contain actual misses, criticals, counters and
+ranged follow-ups. The first guard attack is a critical defeat, so the browser
+reaction test now observes a real later leader counter instead of expecting a
+counter after that defeated opponent. Fixed command plans are shared by release
+browser tests; no valid new-game checkpoint is injected into those tests.
+
+Local checks: the one initial three-trial planning test passes, TypeScript passes,
+and release browser discovery lists 46 cases. Browser execution has not run
+locally. Engine playback accounting and explicit old deterministic continuation
+still need their focused checks.
+
+**This is not acceptance of the expanded mechanics request.** The owner has now
+required original movement, actions, turns, AI and other battle mechanisms as
+well as combat. The present trial planner still calls the GoT campaign boundary,
+whose movement budget, AI, objective and progression differ from the original
+controller. The integration is moving to the canonical original GameState and
+BattleController; plans and outcome assertions must be regenerated against that
+supported contract. Existing GoT maps/story may remain scenario data, not an
+alternate rules implementation. Keep this checkpoint as interim combat evidence.
+
+The interim shared-plan replay now also passes after every committed player and
+enemy transition: physical weapon-use accounting, misses and critical damage,
+playback immutability, strict save roundtrip, duplicate-save identity, XP applied
+once, and replay of all three stages from their unchanged RNG checkpoints. Both
+local tests and TypeScript pass. This remains combat-only evidence for the old
+neutral trial contract; the next canonical controller mode uses its original
+roster/inventories and does not invent an XP or promotion system.

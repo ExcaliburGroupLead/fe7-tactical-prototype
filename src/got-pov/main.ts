@@ -1,10 +1,12 @@
 import "./styles.css";
 import { availableAdvancements, getLevel } from "../gameplay-lab/progression";
-import { createBattleUnits, encounters, encounterIndex, getEncounter, getLoadout, nextEncounterDefinition, playerIds, povProgression, POV_RELEASE_SAVE_KEY, POV_SAVE_KEY } from "./catalog";
-import { applyBattleAction, attackForecast, exchangeForecast, reachableTiles } from "./battle";
+import { createBattleUnits, encounters, encounterIndex, getEncounter, getLoadout, nextEncounterDefinition, playerIds, povProgression, POV_FE7_SAVE_KEY, POV_RELEASE_SAVE_KEY, POV_SAVE_KEY } from "./catalog";
+import { applyBattleAction, attackForecast, reachableTiles } from "./battle";
 import { advanceEncounter, commitActivationWithEvents, createPovState, endPlayerPhaseWithEvents, promoteMember, retryEncounter, runEnemyTurnWithEvents, startEncounter, type ActivationCommand, type CampaignTransition } from "./campaign";
 import { attackRangeTiles, enemyThreatTiles } from "./tacticalInspection";
 import { previewWalkDuration, previewWalkPath } from "./tacticalPresentation";
+import { buildPrecombatForecast } from "./combatForecast";
+import { renderForecastPanel } from "./forecastPanel";
 import { buildCombatClips } from "./combatPresentation";
 import { createCombatPlayer, figureMarkup } from "./combatPlayer";
 import { loadSave, saveGame, type SaveStorage } from "./persistence";
@@ -17,13 +19,13 @@ import type { BattleState, PlayerId, Point, PovState } from "./types";
 
 type Mode = "idle" | "move" | "command" | "attack-target" | "attack-confirm" | "heal-target" | "heal-confirm" | "interact-confirm";
 const isRelease = document.querySelector("#got-pov")?.getAttribute("data-release") === "true";
-const saveKey = isRelease ? POV_RELEASE_SAVE_KEY : POV_SAVE_KEY;
+let saveKey = isRelease ? POV_FE7_SAVE_KEY : POV_SAVE_KEY;
 const storage: SaveStorage = {
   getItem: key => window.localStorage.getItem(key),
   setItem: (key, value) => window.localStorage.setItem(key, value),
   removeItem: key => window.localStorage.removeItem(key)
 };
-let state = createPovState("fixed", isRelease ? "exchange" : undefined);
+let state = createPovState("fixed", isRelease ? "fe7" : undefined);
 let home = isRelease;
 let resumeAvailable = false;
 let keyboardInput = false;
@@ -102,7 +104,7 @@ root.innerHTML = `
   <div id="pov-turn-banner" role="status" aria-live="polite" hidden></div>
   <dialog id="pov-journal-dialog" aria-labelledby="pov-journal-title"><div class="pov-journal-heading"><h2 id="pov-journal-title">Journal</h2><button id="pov-journal-close">Close journal</button></div><div id="pov-journal-content"></div></dialog>
   <dialog id="pov-dialog"><h2 id="pov-dialog-title"></h2><p id="pov-dialog-description"></p><div class="pov-actions"><button id="pov-dialog-cancel">Cancel</button><button id="pov-dialog-confirm">Confirm</button></div></dialog>`;
-if (isRelease) root.insertAdjacentHTML("beforeend", `<dialog id="pov-help-dialog" aria-labelledby="pov-help-title"><h2 id="pov-help-title">How to play</h2><p>Select a blue unit, choose a blue destination, then choose an action. Back cancels a preview; a confirmed action or Wait spends the move and action.</p><p>Attacks always hit. Damage is Power minus Guard, at least one. A living defender counters if its weapon reaches the attacker. A unit with at least four more attack speed strikes again. Read the ordered forecast before confirming; a lethal hit stops later strikes.</p><p>Bows reach two to three tiles and cannot counter an adjacent attacker. Care restores an adjacent ally using a finite supply. Forest costs two movement; walls block movement.</p><p>Defeat the opposition and secure each beacon. Your XP and promotions carry between encounters. The whole company and care supplies recover at the next camp. Retry restores only this encounter's checkpoint.</p><p>Keyboard: Tab to controls, arrow keys across the map, Enter or Space to select, Escape to go Back or skip combat. On touch screens, tap units, destinations and commands. Reduced motion preserves every result.</p><p>Saves stay in this browser and local server address. Keep the same profile and port to Continue later.</p><button id="pov-help-close">Return to game</button></dialog>`);
+if (isRelease) root.insertAdjacentHTML("beforeend", `<dialog id="pov-help-dialog" aria-labelledby="pov-help-title"><h2 id="pov-help-title">How to play</h2><p>Select a blue unit, choose a blue destination, then choose an action. Back cancels a preview; a confirmed action or Wait spends the move and action.</p><p>New games use the original combat mechanics: weapon and unit stats, terrain, weapon triangle, two-roll hit checks, critical hits and weapon uses. Read both sides of HP, DMG, HIT and CRIT before Confirm attack. Cancel attack or Escape spends nothing. Damage is per normal hit, not a guaranteed result. A living defender counters in range; four more attack speed allows a follow-up if weapon uses remain. Heavy weapons reduce attack speed beyond constitution.</p><p>New-game iron bows reach two tiles and cannot counter adjacent attacks. Older saves retain their clearly labeled legacy guaranteed-hit rules, including their old bow ranges. Care restores an adjacent ally using a finite supply. Forest costs two movement; walls block movement.</p><p>Defeat the opposition and secure each beacon. Your XP and promotions carry between encounters. The whole company and care supplies recover at the next camp. Retry restores only this encounter's checkpoint.</p><p>Keyboard: Tab to controls, arrow keys across the map, Enter or Space to select, Escape to go Back or skip combat. On touch screens, tap units, destinations and commands. Reduced motion preserves every result.</p><p>Saves stay in this browser and local server address. Keep the same profile and port to Continue later.</p><button id="pov-help-close">Return to game</button></dialog>`);
 const view = root.querySelector<HTMLElement>("#pov-view")!;
 const dialog = root.querySelector<HTMLDialogElement>("#pov-dialog")!;
 const helpDialog = root.querySelector<HTMLDialogElement>("#pov-help-dialog");
@@ -250,9 +252,10 @@ function newCampaign() {
   leaveStory();
   const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true, ...(isRelease ? { key: RELEASE_TUTORIAL_SAVE_KEY } : {}) });
   if (!reset.ok && (!isRelease || resumeAvailable)) throw new Error(reset.message);
-  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "exchange" : undefined); resumeAvailable = true; home = false; opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
+  saveKey = isRelease ? POV_FE7_SAVE_KEY : POV_SAVE_KEY;
+  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
 }
-root.querySelector("#pov-new")!.addEventListener("click", () => confirm("Start a new campaign?", "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign));
+root.querySelector("#pov-new")!.addEventListener("click", () => confirm("Start a new campaign?", isRelease ? "Start a restored-mechanics campaign and reset its tutorial and current restored save? Older guaranteed-hit saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign));
 root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
 function returnHome() { leaveStory(); clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollTo({ top: 0, behavior: "instant" })); }
 root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
@@ -417,9 +420,19 @@ function renderCommands(parent: HTMLElement, battle: BattleState) {
   const panel = card(parent); panel.id = "pov-panel";
   const unit = battle.units.find(entry => entry.id === selectedId);
   const titles: Record<Mode, string> = { idle: "Choose a unit", move: "Choose a destination", command: "Actions", "attack-target": "Attack target", "attack-confirm": "Attack forecast", "heal-target": "Care target", "heal-confirm": "Care forecast", "interact-confirm": "Secure beacon" };
-  heading(panel, titles[mode]);
   panel.dataset.mode = mode;
   panel.dataset.inspection = String(!!inspectedId);
+  if (isRelease && mode === "attack-confirm" && unit && targetId) {
+    const confirmedTarget = targetId;
+    renderForecastPanel(panel, buildPrecombatForecast(battle, unit.id, confirmedTarget),
+      () => safely(back),
+      () => safely(() => {
+        if (mode !== "attack-confirm" || selectedId !== unit.id || targetId !== confirmedTarget) return;
+        finish({ type: "attack", unitId: unit.id, targetId: confirmedTarget });
+      }));
+    return;
+  }
+  heading(panel, titles[mode]);
   const inspected = inspectedId ? battle.units.find(entry => entry.id === inspectedId && entry.hp > 0) : undefined;
   if (inspected && mode === "idle") {
     const details = document.createElement("section"); details.id = "pov-inspection"; details.dataset.unitId = inspected.id;
@@ -453,21 +466,6 @@ function renderCommands(parent: HTMLElement, battle: BattleState) {
     const damage = paragraph(forecastBox, String(forecast.damage)); damage.id = "pov-forecast-damage";
     const after = paragraph(forecastBox, String(forecast.targetHpAfter)); after.id = "pov-forecast-after";
     damage.setAttribute("aria-label", "Forecast damage"); after.setAttribute("aria-label", "Target HP after attack"); panel.append(forecastBox);
-    if (isRelease) {
-      const exchange = exchangeForecast(battle, unit.id, targetId);
-      after.textContent = String(exchange.targetHpAfter);
-      damage.setAttribute("aria-label", "Opening strike damage"); after.setAttribute("aria-label", "Target HP after exchange");
-      paragraph(forecastBox, `${unit.name}: AS ${exchange.attackerSpeed} · ${target.name}: AS ${exchange.defenderSpeed}`);
-      const order = document.createElement("ol"); order.id = "pov-exchange-order";
-      for (const strike of exchange.strikes) {
-        const actorName = battle.units.find(entry => entry.id === strike.actorId)!.name;
-        const targetName = battle.units.find(entry => entry.id === strike.targetId)!.name;
-        const line = document.createElement("li"); line.dataset.strikeRole = strike.role;
-        line.textContent = `${strike.role === "counter" ? "Counterattack" : strike.role === "followup" ? "Follow-up" : "Opening strike"}: ${actorName} → ${targetName}, ${strike.damage} damage (${strike.targetHpAfter} HP left).`; order.append(line);
-      }
-      forecastBox.append(order);
-      paragraph(forecastBox, `${exchange.counterAvailable ? "The defender can counter within weapon range." : "No counterattack: the defender cannot return a strike."} Final HP: ${unit.name} ${exchange.attackerHpAfter}/${unit.maxHp}; ${target.name} ${exchange.targetHpAfter}/${target.maxHp}.`);
-    }
     button(panel, "Confirm attack", () => finish({ type: "attack", unitId: unit.id, targetId: target.id }));
   }
   if (mode === "heal-confirm" && targetId) {
@@ -487,7 +485,7 @@ function renderBriefing() {
   const intro = card(view, `Mechanics encounter: ${encounter.name}`);
   paragraph(intro, encounter.briefing);
   paragraph(intro, `Encounter ${encounterIndex(encounter.id) + 1} of ${encounters.length}. Defeat the ${enemies} enemies and secure the beacon at ${coordinate(encounter.objective)} within ${encounter.maxTurns} turns. Each unit can move once, then attack, provide care, interact or Wait. Forest costs two movement; walls block movement.`);
-  paragraph(intro, isRelease ? "The soldier and medic strike adjacent targets; the bow reaches two to three tiles. A defender counters within weapon range, and four more attack speed grants a follow-up. Read both sides of the forecast before confirming. The medic's care restores adjacent allies with three supplies." : "The soldier attacks adjacent targets. The archer attacks at range 2–3. The medic provides adjacent, nonmagical care with three supplies. Damage is deterministic, with no counterattacks or critical rolls in this provisional slice.");
+  paragraph(intro, state.battle.combatModel === "fe7" ? "The soldier and medic use iron swords at range one; iron bows fire at range two. Read HP, damage, hit, critical chance and both weapons before confirming an attack. Unit stats, terrain, weapon triangle, weight and remaining uses affect the original combat rules. The medic provides adjacent nonmagical care with three supplies." : isRelease ? "The soldier and medic strike adjacent targets; the bow reaches two to three tiles. A defender counters within weapon range, and four more attack speed grants a follow-up. Read both sides of the forecast before confirming. The medic's care restores adjacent allies with three supplies." : "The soldier attacks adjacent targets. The archer attacks at range 2–3. The medic provides adjacent, nonmagical care with three supplies. Damage is deterministic, with no counterattacks or critical rolls in this provisional slice.");
   paragraph(intro, isRelease ? "Mission XP is awarded at victory. The company begins at career level four; level five opens each class's fixed promotion. Promotion preserves career experience." : "Mission XP stays pending until victory. Demo trainees start at career level 4 so one successful mission can demonstrate their fixed promotion path. These units and numbers are neutral test fixtures, not story-cast assignments.", "pov-muted");
   if (encounterIndex(encounter.id) > 0) paragraph(intro, "Your company keeps all earlier earned XP and promotions. At this checkpoint the company regroups: fallen trainees return, HP and care supplies are restored. This is an explicit demo rule; there is no permanent death in these training encounters.");
   if (isRelease && encounterIndex(encounter.id) === 0) button(intro, "Continue story: Wolves of Winterfell", () => openStory("wolves"));
@@ -530,6 +528,9 @@ function renderBattle() {
   const status = card(view); status.classList.add("pov-battle-status");
   const phase = heading(status, `${battle.phase === "player" ? "Player" : "Enemy"} Phase · Turn ${battle.turn}/${encounter.maxTurns}`); phase.id = "pov-phase";
   paragraph(status, `${encounter.name} · Defeat enemies and secure ${coordinate(encounter.objective)} · Beacon ${battle.objectiveSecured ? "secured" : "not secured"} · ${battle.units.filter(unit => unit.team === "enemy" && unit.hp > 0).length} enemies remain`);
+  if (isRelease && battle.combatModel !== "fe7") {
+    const legacyLabel = paragraph(status, "Legacy campaign · guaranteed hits · original save preserved", "pov-legacy-mode"); legacyLabel.id = "pov-legacy-mode";
+  }
   const layout = document.createElement("div"); layout.className = "pov-battle-layout"; view.append(layout);
   const map = renderBoard(layout, battle);
   const end = button(map, isRelease ? "End Turn" : "End player phase", () => confirm("End player phase?", "Remaining unit actions will be forfeited.", () => commitTransition(endPlayerPhaseWithEvents(state))), mode !== "idle" || battle.phase !== "player"); end.id = "pov-end-phase";
@@ -609,14 +610,26 @@ function renderHome() {
   if (resumeAvailable) {
     const encounter = getEncounter(state.battle.encounterId);
     paragraph(panel, `Your company: ${encounter.name} · Encounter ${encounterIndex(encounter.id) + 1} of ${encounters.length}${state.battle.outcome ? ` · ${state.battle.outcome === "victory" ? "Victory" : "Defeat"}` : state.screen === "battle" ? ` · Turn ${state.battle.turn}` : " · Ready to begin"}.`);
-    const next = button(panel, "Continue", () => { home = false; clearControl(); }); next.id = "pov-continue";
+    const next = button(panel, state.battle.combatModel === "exchange" ? "Continue legacy campaign" : "Continue", () => { home = false; clearControl(); }); next.id = "pov-continue";
   }
+  const legacy = loadSave(storage, POV_RELEASE_SAVE_KEY);
+  if (saveKey !== POV_RELEASE_SAVE_KEY && legacy.status === "valid") {
+    paragraph(panel, "An older guaranteed-hit campaign is preserved separately. It keeps its original rules and progress.", "pov-muted");
+    const continueLegacy = button(panel, "Continue legacy campaign", () => {
+      const saved = loadSave(storage, POV_RELEASE_SAVE_KEY);
+      if (saved.status !== "valid") throw new Error("The legacy save could not be loaded; its data has not been changed.");
+      leaveStory(); clearAI(); cancelPlayback(); clearControl();
+      state = saved.state; saveKey = POV_RELEASE_SAVE_KEY; resumeAvailable = true;
+      home = false; opening = false; recovery = false; autosaveBlocked = false; saveError = "";
+      saveStatus = "Legacy guaranteed-hit campaign loaded. New game uses restored mechanics in a separate save.";
+    }); continueLegacy.id = "pov-continue-legacy";
+  } else if (legacy.status === "invalid") paragraph(panel, "An unreadable legacy save is preserved. Starting a new game will not replace it.", "pov-muted");
   const start = button(panel, "Start new game", () => {
     if (resumeAvailable || autosaveBlocked) confirm("Start a new campaign?", "Replace this edition's current campaign and tutorial progress? Earlier demo saves remain unchanged.", newCampaign);
     else newCampaign();
   }); start.id = "pov-start-campaign";
   paragraph(panel, "Progress saves automatically in this browser. Read the ordered attack forecast, use Back before committing, and choose Reduced motion whenever you prefer.", "pov-muted");
-  paragraph(panel, "A fixed-class tactical game with deterministic combat. Every decision counts; there are no random misses or critical hits.", "pov-muted");
+  paragraph(panel, "New games restore the original combat rules: calculated hit and critical chances, weapon triangle, terrain, attack speed and durability. Older guaranteed-hit saves remain available in legacy mode.", "pov-muted");
   const chapters = card(view, "Story chapters & character art"); chapters.id = "pov-story-menu-panel";
   paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets, then return to Company Trials. The authored cast and story outcomes stay separate from the neutral tactical training company.");
   if (lastStoryChapter) button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
@@ -631,6 +644,7 @@ function render() {
   cancelWalk();
   const playing = combatPlayer.isPlaying();
   document.body.dataset.povPlayback = playing ? "playing" : "idle";
+  document.body.dataset.povCombatModel = state.battle.combatModel ?? "legacy";
   root.querySelector("#pov-status")!.textContent = saveStatus;
   root.querySelector("#pov-save-error")!.textContent = saveError;
   root.querySelector("#pov-error")!.textContent = errorText;
