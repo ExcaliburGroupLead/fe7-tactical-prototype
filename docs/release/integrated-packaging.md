@@ -54,3 +54,22 @@ focused boundary gate. Follow with immutable ZIP extraction, launcher startup,
 all five entry checks and the integrated actual-input browser suite. No merge,
 deployment or visibility change is authorized here. Prior release acceptance is
 historical and does not verify these integrated entries.
+
+## Current portrait extraction revision (2026-11-07)
+
+The owner now requests the speaker's face from the existing character sheets,
+with narration visually distinct from speech. Prepare deterministic face crops
+from nine selected Stark/Lannister detail sheets after inspecting their actual
+pixels. Record source commit, Git blob/hash, exact rectangle, output dimensions
+and output hash. Do not regenerate art, alter the original sheets, or include a
+full sheet/master in production. Only small explicitly selected runtime portrait
+PNGs may enter the release art receipt; the crop manifest stays development-only.
+Prologue speakers without a matching detail sheet retain the explicit sprite
+face fallback. Dialogue/UI integration belongs to the interface workers.
+
+Status: extraction script, crop inspection and revised allowlist are pending
+receipt of the nine original sheets. Prior full build/package acceptance is
+baseline evidence only; it does not validate this portrait/interface revision.
+The earlier seven-background materialization blocker was resolved, as recorded
+in `docs/got-integration-validation.md`. Do not retry the denied local Chromium
+startup. Use unit/type/build boundaries and the approved private CI browser gate.
