@@ -1,0 +1,189 @@
+# Canonical Winterfell tower contract
+
+## Status and ownership
+
+The coordinator approved this bounded reversible design. This is the contract for replacing the integrated Secrets
+platforming gate with a scenario running the original `GameState` and
+`BattleController`. It is not implemented or browser-accepted yet. The existing
+`tower.ts`, `scene.ts`, legacy model tests and actual-input climb route remain a
+preserved prototype. No shared movement, action, phase, combat or AI formula is
+changed for this chapter.
+
+- Tactical presentation worker: this document, new
+  `src/got-secrets/tacticalTower*` scenario/event/view adapters and focused tests;
+  coordinated Secrets shell routing after the interfaces below are settled.
+- Forecast/integration worker: shared canonical snapshot normalization,
+  validation/controller restoration contract. Do not copy the trial-specific
+  persistence validator into another campaign.
+- Original-rules worker: the only writer of shared mechanical rules. The tower
+  requires no rule extension.
+- Browser verifier: actual-input canonical tower route and interruption checks,
+  separate from the preserved legacy climb acceptance.
+- Coordinator: approve the documented content choice, publish each scoped
+  checkpoint and decide the canonical-versus-legacy entry routing.
+
+## Exact boundary
+
+The chapter has 25 existing passages and three existing overheard exchanges in
+`src/got-secrets/story.ts`. Its fixed ending is unchanged: Bran hears the secret,
+is seen, slips, is pulled up and pushed, and survives unconscious. The later
+loss of the use of his legs remains authored aftermath text, not a combat injury
+calculation. The canonical tower never rolls to decide that outcome and never
+modifies Bran's tactical HP to simulate the authored fall.
+
+The proposed gameplay replacement is explicit: move through a tower route on
+the ordinary grid, commit each activation normally, and use the existing Seize
+objective action on the upper-window tile. Then acknowledge the three authored
+exchanges one at a time, forward only, with Journal access. This replaces timed
+jump/grip physics and real-time wind/listening input. It does not pretend those
+old reflex mechanics are original-grid mechanics. The coordinator approved
+this listening-content choice. A future turn-based listening challenge would
+need a separate authored event contract, not an invented change to movement or
+action economy.
+
+## Scenario data, not a second engine
+
+A proposed 8-by-7 schematic route uses only the original plains and wall terrain
+definitions. `.` is a walkable stone route; `#` is blocked stone. The route starts
+at B7 and ends at G1. It is a floor-plan schematic, not simulated climbing height.
+
+```
+######.#
+#......#
+#.######
+#......#
+######.#
+#......#
+#.######
+```
+
+The route is 21 ordinary movement-cost-one steps. Range, occupancy, path search,
+move preview, Back, Wait, turn reset and exact-tile Seize all come from the
+original controller/rules. No teleport, velocity, jump/grip rule, automatic
+movement, timer-based victory or scripted successful input is added. With no
+enemy/NPC actors, the original phase code skips their empty phases; the chapter
+must not invent meaningless enemy turns.
+
+The single blue player unit is displayed as Bran but uses a clearly labeled,
+**provisional scenario profile** copied from an existing original foot-unit
+profile. That is not approval of a final Bran class, stat spread, weapon or
+promotion. Keep the inherited mechanical fields unchanged, provide no inventory
+or opponents, and disclose the provisional profile in the scenario briefing and
+unit details. Any original class label must be described as a borrowed prototype
+profile, not a cast assignment. No yellow support actor is needed or claimed.
+Do not alter the shared original roster to create this scenario.
+
+A scene factory returns a normal `GameState` with one required player unit,
+`objective: { type: "seize", tile: { x: 6, y: 0 } }`, and that unit as
+`seizeUnitId`. Static content identity/version, terrain, classes, map, roster and
+objective are registered with the shared validator. There is no combat, XP,
+promotion, temporary-support mechanic, new status effect or new enemy AI.
+
+## Authored event state
+
+The minimal external event record is `{ heard: 0 | 1 | 2 | 3 }` beside the
+canonical battle snapshot. Derive the displayed mode rather than saving a second
+mechanical phase:
+
+- No canonical Seize victory: climbing. `heard` must be zero.
+- Canonical Seize victory and `heard < 3`: listening to the next fixed exchange.
+- Canonical Seize victory and `heard === 3`: story gate complete.
+
+An explicit listening acknowledgment increments `heard` by one. It cannot move a
+unit, change HP, consume RNG, spend an action, skip a missing exchange, or advance
+the parent chapter before all three are acknowledged. Repeated rendering, saves,
+reduced motion, Journal, page visibility and route animations do not acknowledge
+an exchange. Journal lists canonical action history plus exactly the acknowledged
+exchanges. No Previous action is added.
+
+The display may label the existing objective command “Listen at window” if it
+still invokes the original Seize action and makes the exact-tile requirement
+clear. Hiding unavailable buttons is presentation only. No special click handler
+may directly set `victoryAchieved`, teleport to the window or call
+`completeClimb()` before the derived event gate is complete.
+
+## Shared save and controller interface
+
+The existing `got-story:secrets:save:v1` and trial/legacy battle namespaces are
+read-only to the new tower edition. A new versioned canonical Secrets namespace
+holds the chapter checkpoint, registered tower identity, normalized canonical
+battle and authored event record atomically. A separate unrelated campaign save
+must never be written as a side effect of this chapter.
+
+The forecast/integration worker owns new `src/rules/battleSnapshot.ts` with
+`validateBattleSnapshot(value, template)` and `committedBattleSnapshot(state)`,
+plus a controller restoration helper outside the pure rules module. The APIs
+will support:
+
+1. Validate a canonical snapshot against an explicit trusted scenario factory.
+   Accept the matching Seize terminal flag; retain strict roster/content,
+   inventory, carry, activation and RNG validation.
+2. Produce a committed snapshot with the original Cancel operation on a clone.
+   Uncommitted movement reloads at its original anchor. Committed inventory,
+   support or Canto data remains committed. Never replace the live controller
+   with this save projection on each render.
+3. Restore a controller from the validated snapshot, including existing
+   committed Trade/Canto semantics where the registered scenario supports them.
+4. Validate/save the tiny authored event envelope without a second battle
+   reducer. No arbitrary scenario callbacks, URLs or executable data come from
+   storage.
+
+Bad, oversized, inaccessible or incompatible data is preserved and reported.
+Replacing it requires an explicit restart decision, not a silent reset. Reload
+must preserve committed route progress and acknowledged exchanges; it must not
+replay a Seize or auto-acknowledge text. This persistence change from the legacy
+“reload restarts the climb” prototype must be stated in the new UI.
+
+## Presentation and lifecycle
+
+Use the existing canonical viewport renderer and ordinary controller commands.
+Keep the solid blue range grid, immediate fast path animation, Back rollback,
+phase label, End Turn, unit/profile inspection and Journal. The tower's narration,
+commands and listening dialogue stay within the playfield. Narrative Next taps
+remain gated while tactical actions are active; pressing a tactical command
+cannot also skip a passage.
+
+The legacy Phaser tower simulation must not run concurrently and overwrite the
+new event state. The preferred shell integration destroys that scene when the
+canonical tower mounts, and recreates the existing story scene after the gate,
+without editing the preserved physics or legacy scene logic. Pause/menu and
+visibility transitions must suspend input and timers; navigation destroys the
+canonical view and cancels presentation callbacks. Recreating the scene cannot
+reset the canonical save or replay the authored outcome.
+
+## Acceptance and next steps
+
+Before calling this complete:
+
+- Unit proofs compare identical command streams against direct original
+  controller use; blocked tiles, over-budget movement and off-window Seize fail
+  unchanged. Back restores the original square; committed Wait stays committed.
+- The entire route is solved through public commands at the original movement
+  budget. No fixture grants victory or injects a completed checkpoint.
+- Event proofs cover exact exchange order, duplicate acknowledgment prevention,
+  pre-objective refusal, canceled movement, replay-safe mount, Journal and RNG.
+- Persistence proofs cover reload before/after a movement commit, at the window,
+  after each exchange, corrupted data, mismatched content and storage failure.
+  Existing prototype and other campaign raw saves remain unchanged.
+- Actual-input desktop/touch tests complete the route and three exchanges, reload
+  mid-route/listening, cancel movement and navigate away. All controls, Journal
+  and dialogue fit the viewport. Capture real pixels in private CI.
+- The 25-passage story, existing exchange wording and final outcome are unchanged.
+  The canonical chapter gate cannot be bypassed by scene taps or old platforming
+  controls.
+
+Current next action: implement the approved scenario/events and unit tests while
+the shared save API is extracted, then complete shell/browser integration.
+Local Chromium remains unavailable after the recorded socket denial; no launch
+retry or local browser pass is claimed. Physical mobile/Safari and deployment
+remain separate gates. Every checkpoint is committed for central publication;
+no merge, public hosting, visibility change or new dependency is authorized here.
+
+### Scenario/event checkpoint
+
+`src/got-secrets/tacticalTower.ts` now provides the approved content factory and
+minimal authored exchange state. Five new unit cases pass, including the entire
+21-step route through public controller commands in five turns, exact-tile Seize,
+blocked/budget refusal, Back, committed Wait, ordered acknowledgments and unchanged
+battle/RNG/story text. TypeScript passes. This is not shell, persistence or browser
+completion; those adapters are the next package.

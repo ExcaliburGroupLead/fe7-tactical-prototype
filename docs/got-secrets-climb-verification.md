@@ -54,3 +54,19 @@ finds 16 desktop/touch cases. Diff checks pass. Global TypeScript currently
 reports unrelated in-progress Take-mode label additions in `originalViewModel`
 and `src/main.ts`; their owner is notified. Browser execution remains pending
 private CI, and no local launch was attempted.
+
+## Canonical tactical sentinel correction
+
+The later canonical CI run `42424142084` at `aa11456` exposed a separate stale
+fixture key before any integrated chapter test could execute. The real Start
+training encounter flow now saves to `got-original:save:v1`, but the shared
+story sentinel still read `got-pov:release:v1`. It therefore failed on null in
+all 16 desktop/touch story cases, not on a chapter gameplay assertion.
+
+The sentinel now imports the runtime's `ORIGINAL_SAVE_KEY`, verifies the actual
+original-mode battle and game identity, and compares its exact earned save
+bytes after chapter actions. It independently preserves all three historical
+keys (demo, deterministic release and interim FE7 combat edition), including
+null when never created. No valid save or checkpoint is fabricated. Focused
+TypeScript may still await concurrent Take edits; test discovery/diff checks
+are run for this correction. Actual browser acceptance still requires CI.

@@ -44,8 +44,8 @@ export class TacticalScene extends Phaser.Scene {
       const { x, y } = state.units[id].position;
       grid.lineStyle(3, mode === "staff" ? 0xf9eaae : 0xffdfb0, 1).strokeRect(x * TILE + 3, y * TILE + 3, TILE - 6, TILE - 6);
     }
-    if (mode === "trade-target" || mode === "rescue-target" || mode === "rescue-confirm" || (mode.startsWith("trade-") && this.controller.targetId)) {
-      const ids = this.controller.targetId ? [this.controller.targetId] : this.controller.alliedTargets(mode === "rescue-target" ? "rescue" : "trade");
+    if (mode === "trade-target" || mode === "rescue-target" || mode === "rescue-confirm" || mode === "take-target" || mode === "take-confirm" || (mode.startsWith("trade-") && this.controller.targetId)) {
+      const ids = this.controller.targetId ? [this.controller.targetId] : this.controller.alliedTargets(mode === "rescue-target" ? "rescue" : mode === "take-target" ? "take" : "trade");
       for (const id of ids) {
         const { x, y } = state.units[id].position;
         grid.lineStyle(3, 0xf9eaae, 1).strokeRect(x * TILE + 3, y * TILE + 3, TILE - 6, TILE - 6);

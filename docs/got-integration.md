@@ -128,3 +128,22 @@ TypeScript and diff checks passed after this copy correction.
 Secrets full-climb failure diagnosis and repair evidence is tracked in
 [Secrets climb verification](got-secrets-climb-verification.md). The first
 viewport CI failure remains open pending a legitimate-input repair and rerun.
+
+
+### Bounded shared Take checkpoint
+
+The original shared action/controller now supports Take, and both renderers use
+that command. Existing EXT-TAKE-01/02 records are compared directly for transfer,
+retained commands and rider Back-to-Canto. Rescue-based eligibility, unchanged
+participant data, foot/exhausted completion and Take-to-Drop are an explicitly
+approved inherited/provisional contract, not newly observed FE7 behavior.
+No save fields changed; two-trial tests retain reciprocal links and committed
+movement anchors through reload. Trade after Take remains a named UI/reducer
+gap, while Give, repeated Trade, carrier death and additional Canto class mapping
+remain unfinished. See [the support contract and evidence](shared-support-mechanics-plan.md).
+
+Fresh local checks for this checkpoint: **664 unit tests passed**, TypeScript
+passed, guarded release build passed with **139 runtime files**, and diff checks
+passed. The previous Take TODO is now an exact recorded-outcome comparison, not
+proof that all shared support mechanics are complete. No fresh ROM or browser
+check was run; browser acceptance remains private CI work.

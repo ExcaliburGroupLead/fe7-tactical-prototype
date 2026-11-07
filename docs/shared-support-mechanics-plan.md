@@ -9,11 +9,12 @@ continuation contract. Give, repeated/multi-partner Trade, carrier combat/death
 and additional class Canto mappings have no complete checked-in observation set.
 Do not remove their guards or mark them complete because the existing tests pass.
 
-Recommended first isolated package: **Take transfer and committed continuation**,
-after the coordinator approves ownership of the shared files. Reuse the original
-activation, carrying and Canto machinery. Close the eligibility/continuation
-fixtures below before enabling the command in both original and GoT interfaces.
-No production rule, controller or renderer was edited during this inventory.
+The coordinator has now approved the first bounded package: **Take transfer and
+committed continuation**, using original activation, carrying and Canto machinery.
+Its positive transfer/Back behavior matches the two checked-in observations.
+The inherited eligibility, foot/exhausted completion, unchanged participant data
+and Take-to-Drop contract are explicitly provisional, not new ROM observations.
+The unresolved Trade-after-Take restriction remains visible and tested.
 
 ## Evidence boundary and provenance
 
@@ -79,7 +80,7 @@ inputs on an appropriate executor; absence here is not a permission denial.
 These assertions are bounded by the manifest methods and scenarios. They do not
 establish every class, status, faction or action combination.
 
-### Unfinished, with sufficient evidence for a narrow positive comparison
+### Implemented narrow positive comparison
 
 **Take:** `EXT-TAKE-01-retains-command` and `EXT-TAKE-02-back-canto`, at extended
 manifest lines 314–343, are marked passed. Method is
@@ -95,18 +96,21 @@ The ledger identifies this as Lowen taking Eliwood from Marcus. It explicitly
 says Give and repeated transfers remain unresolved. The records do not report
 all donor/passenger flags, inventory, coordinates or remaining movement values.
 
-`tests/rules/reference-observations.test.ts:225` still contains the Take TODO.
-`GameAction`, `InteractionMode`, `beginSupport`, `alliedTargets` and
-`confirmSupport` have no Take branch. Existing data already represents the
-required three-unit relationship, so a new parallel carrying model is unnecessary.
+The former Take TODO in `tests/rules/reference-observations.test.ts` is now an
+exact comparison of both recorded outcomes. `GameAction`, `InteractionMode`,
+`beginSupport`, `alliedTargets` and `confirmSupport` use the shared Take action.
+Existing carrying links represent the three-unit relationship; there is no new
+parallel model or save field.
 
-### Unresolved; obtain observations/specification before enabling
+### Unresolved reference coverage and remaining guarded features
 
 - **Take prerequisites and chains:** recipient Aid boundary; recipient already
   carrying/carried; donor/passenger faction, hidden/status/acted state; foot and
   exhausted-MOV receivers; Take→Drop, Take→Trade, Take→item, Take→another transfer;
   cancellation before/after confirmation; donor and passenger ended flags.
-  The positive two-check sample cannot settle these combinations.
+  The positive two-check sample cannot settle these combinations. The approved
+  bounded implementation covers some via inherited rules below; those require
+  new reference comparisons before they can be called confirmed FE7 behavior.
 - **Give:** no Give check or GameAction exists. Do not assume Give is Take with
   actor/target reversed: the actor spends the action, Canto belongs to that
   actor, and donor/receiver/passenger phase flags need their own evidence.
@@ -143,7 +147,7 @@ required three-unit relationship, so a new parallel carrying model is unnecessar
 
 ### S1: Take transfer and committed continuation
 
-Reserve these files to one shared-engine owner before edits:
+The shared-engine owner implemented these files; UI bindings remain separate:
 
 1. `src/rules/stats.ts`: shared transfer eligibility query, or a new narrowly
    scoped `src/rules/support.ts` if this keeps existing stat helpers unchanged.
@@ -154,8 +158,9 @@ Reserve these files to one shared-engine owner before edits:
 4. `tests/rules/take.test.ts` (new), `tests/rules/reference-observations.test.ts`
    (replace the TODO only when its promised comparison is implemented), and
    `tests/rules/support-interface.test.ts`/`canto.test.ts` for continuation.
-5. `src/content/evidenceLedger.ts` and the reference manifest only for actual
-   new observations/results, never invented captures or expected outcomes.
+5. `src/content/evidenceLedger.ts`: separately classify confirmed positive flow
+   and provisional inherited bounds. Neither reference manifest was changed;
+   no capture or expected observation was invented.
 
 Keep the original and GoT UI files with their active UI owners. Once the shared
 command is stable, they wire it in `src/main.ts`,
@@ -166,13 +171,13 @@ The known successful transfer changes only the reciprocal carrying relationship,
 commits the activation and retains its command state. Reuse existing common
 phase/controllability checks. Aid, alliances and no-nested-carrying are existing
 shared safety constraints, but extending them to every Take eligibility case
-must be labeled a proposed inherited contract until the matching reference case
-or an explicit shared-rule specification settles it.
+are now an approved inherited contract, labeled provisional until matching
+reference cases settle FE7 parity.
 
-Do not ship a broad Take command from two positive observations and call it
-complete. The isolated implementation/test work can proceed after ownership is
-approved, while missing reference checks run in parallel; public enablement in
-both entry points waits for the acceptance matrix below.
+Do not call this broad Take parity or complete action economy. The coordinator
+approved the bounded inherited contract for the shared command and both UI
+bindings while missing reference checks proceed. No publication/deployment or
+fresh browser acceptance is implied by local source tests.
 
 ### Acceptance matrix to close before declaring S1 complete
 
@@ -231,17 +236,16 @@ parallel; their shared reducer/controller writes need serialized ownership.
   explicit committed support facts only if needed, never rerun the action to
   animate it. Forecast/queries/cancel/Journal must not advance RNG.
 
-## Actual validation and next action
+## Historical inventory validation
 
 Fresh read-only baseline check: `vitest run` for `canto`, `support-interface`,
 `reference-observations` and `original-campaign` passed **82 tests**, with the one
 existing Take TODO. These are source regression/comparison tests, not fresh ROM
 observations, browser tests or proof of the missing features.
 
-Next coordinator decision: reserve S1 shared source/test ownership, recover the
-existing private observation harness, and assign the missing Take matrix. This
-planning update changes documentation only. No original rule was edited, no
-browser restriction was retried and no merge/deployment occurred.
+That initial inventory was documentation-only. The implementation checkpoint
+below supersedes its ownership decision and Take TODO, without turning these
+historical tests into new reference or browser evidence.
 
 
 ## Minimal harness recovery and reference pass
@@ -301,3 +305,36 @@ Use normal command input after clearly labeled controlled setup, with before/
 after snapshots and explicit expected records. Add comparison tests only from
 observed results. These questions are exact enough to unblock S1 without asking
 an observer to investigate all of Fire Emblem at once.
+
+
+## Bounded Take implementation checkpoint
+
+Approved November 7: reuse Rescue eligibility, preserve donor/passenger stats,
+inventory, position and acted flags, retain commands, use existing Back completion
+and existing Drop. These unobserved variants are inherited/provisional. The
+exact EXT-TAKE-01/02 outcomes are confirmed from the existing manifest only.
+
+- Shared `canTake` checks the existing capacity/alliance and reciprocal-link
+  invariants. `actionError`/`performAction` add adjacency, phase, control and
+  committed Canto guards. Rejected actions operate on a draft and are atomic.
+- Confirmation transfers only the three carrying links and commits the existing
+  activation. Target/confirmation Back before commitment makes no rule change;
+  command Back after Take finishes or enters existing class-specific Canto.
+- Existing Drop after Take uses the original passenger terrain/occupancy,
+  own-phase acted flag and remaining movement rules. Give, carrier combat/death,
+  repeated Trade and additional class Canto mappings remain unfinished.
+- **Trade after Take remains an open gap:** the normal UI refuses it because
+  `activation.committed` is also the current one-Trade guard. The Trade reducer
+  still permits a legal exchange. A focused fixture records both facts, rather
+  than asserting that this discrepancy is FE7 behavior or adding a save field.
+- Save tests cover two canonical trials before confirmation, after committed
+  Take, during Canto preview, after Take-to-Drop and on repeated reload. Original
+  strict validation and committed movement anchors are reused unchanged.
+
+Tests distinguish the two observed comparisons from provisional eligibility,
+continuation and serialization fixtures. Fresh local validation: the three
+focused Take/reference/save files pass **59 tests** (30 Take, 4 two-trial save,
+25 reference comparisons); the integrated working tree passes **664 unit tests**,
+TypeScript, guarded release build (**139 runtime files**) and diff checks.
+No new ROM observation, local browser run, push, merge or deploy was performed. Next: recover the exact reference inputs above and resolve the
+unobserved eligibility/transfer/Trade matrix before broadening parity claims.

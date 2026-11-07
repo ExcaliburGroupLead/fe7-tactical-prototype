@@ -95,14 +95,22 @@ export const evidenceLedger: EvidenceEntry[] = [
     source: "Original browser interface design; FE7 REF-FLOW-02/03/04 and EXT-TRADE-01/02 verify single exchanges, not repeated or multi-partner Trade sequences.",
     test_scenario: "Select an eligible ally, preview and cancel an exchange, confirm one exchange, retain ordinary commands, then use Back to finish or enter Canto. Confirm Rescue/Drop separately before commitment.",
     decision: "Expose explicit confirmation previews and one Trade exchange per activation in the normal UI. Keep Attack, Items and eligible Rescue/Drop commands after that exchange, and identify the additional-Trade limit in the interface.",
-    deviation: "The extra confirmation previews and one-exchange UI limit are prototype choices, not claims about FE7 menu behavior. Carrier combat, Take/Give, repeated Trade and unverified Canto class mappings remain unavailable."
+    deviation: "The extra confirmation previews and one-exchange UI limit are prototype choices, not claims about FE7 menu behavior. Carrier combat, Give, repeated Trade and unverified Canto class mappings remain unavailable. Take now uses this same committed activation; the UI therefore also blocks Trade after Take even when no Trade occurred. That inherited restriction and the reducer/UI discrepancy remain open, not verified FE7 action economy."
   },
   {
     rule: "take-action-flow",
     status: "confirmed",
     source: "FE7 US EXT-TAKE-01/02, controlled carrier relationship followed by normal Take input.",
     test_scenario: "Lowen takes Eliwood from Marcus, keeps ordinary commands, then enters Canto on Back. This does not establish every Take/Drop chain or Give prerequisite.",
-    decision: "Record the observation and keep a pending comparison test before introducing a Take command.",
-    deviation: "Take is observed but not implemented. Give and repeated transfers remain unresolved."
+    decision: "Implement the three-unit transfer with existing carrying links, retain commands and use the existing Back-to-Canto path. Compare both exact recorded outcomes through the shared controller.",
+    deviation: "Only this positive transfer/continuation is confirmed. Broader eligibility and chains are classified separately; no fresh ROM replay was run for this implementation. Give and repeated transfers remain unresolved."
+  },
+  {
+    rule: "take-inherited-bounds",
+    status: "reasonable-inference",
+    source: "Coordinator-approved bounded shared-rule specification, November 7, 2026; existing Rescue eligibility and finish-command/Drop rules. Not additional FE7 Take observations.",
+    test_scenario: "Aid equality/one below, reciprocal links/no nesting/allies, atomic rejection, unchanged donor/passenger HP/position/inventory/acted flags, foot/exhausted receiver Back, Take-to-Drop, pure selection and committed save/Canto anchors in two trials.",
+    decision: "Inherit Rescue capacity/alliance and common actor/adjacency checks; transfer only reciprocal links; retain commands for all eligible receivers, then use existing Back and Drop completion. Preserve existing serialized activation without new save fields.",
+    deviation: "This is a provisional inherited contract pending reference cases, not verified full Take parity. Trade after Take remains blocked by the current UI committed guard but is allowed by the existing Trade reducer; do not label complete action economy."
   }
 ];

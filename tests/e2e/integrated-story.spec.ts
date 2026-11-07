@@ -5,10 +5,10 @@ import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
 import { TIMELINE } from "../../src/got-wolves/model";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
 import { TOWER_CLIMB_ROUTE, towerRouteReached, type TowerControl } from "../helpers/towerRoute";
+import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 
 type Chapter = "wolves" | "secrets";
-const TACTICAL_KEY = "got-pov:release:v1";
-const LEGACY_KEY = "got-pov:save:v1";
+const LEGACY_KEYS = ["got-pov:save:v1", "got-pov:release:v1", "got-pov:fe7:v1"] as const;
 const activate = (control: Locator) => test.info().project.use.hasTouch ? control.tap() : control.click();
 const story = (page: Page) => page.frameLocator("#pov-story-frame");
 const screen = (page: Page, expected: string) => expect(page.locator("body")).toHaveAttribute("data-pov-screen", expected);
@@ -56,14 +56,17 @@ async function tacticalSentinel(page: Page) {
   await screen(page, "briefing");
   await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
   await screen(page, "battle");
-  const saved = await raw(page, TACTICAL_KEY);
+  await expect(page.locator("body")).toHaveAttribute("data-pov-combat-model", "original");
+  const saved = await raw(page, ORIGINAL_SAVE_KEY);
   expect(saved).not.toBeNull();
-  const legacy = await raw(page, LEGACY_KEY);
+  expect(JSON.parse(saved!).gameId).toBe("got-original");
+  const legacy = await Promise.all(LEGACY_KEYS.map(key => raw(page, key)));
   await activate(page.locator("#pov-home"));
   await screen(page, "home");
   return async () => {
-    expect(await raw(page, TACTICAL_KEY), "story navigation must preserve exact tactical-save bytes").toBe(saved);
-    expect(await raw(page, LEGACY_KEY), "legacy tactical data remains independent").toBe(legacy);
+    expect(await raw(page, ORIGINAL_SAVE_KEY), "story navigation must preserve exact original tactical-save bytes").toBe(saved);
+    for (const [index, key] of LEGACY_KEYS.entries())
+      expect(await raw(page, key), `${key} remains independently unchanged`).toBe(legacy[index]);
   };
 }
 async function readyChapter(page: Page, chapter: Chapter) {

@@ -3,7 +3,7 @@ import { forecastCombat, resolveCombat } from "./combat";
 import { makeFixedRandom } from "./random";
 import { movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
-import { canControl, canRescue, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
+import { canControl, canRescue, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
 
 export type GameAction =
   | { type: "equip"; unitId: string; itemInstanceId: string }
@@ -15,6 +15,7 @@ export type GameAction =
   | { type: "staff"; unitId: string; targetId: string; itemInstanceId: string }
   | { type: "trade"; unitId: string; targetId: string; unitSlot: number; targetSlot: number }
   | { type: "rescue"; unitId: string; targetId: string }
+  | { type: "take"; unitId: string; targetId: string }
   | { type: "drop"; unitId: string; to: Position }
   | { type: "useItem"; unitId: string; itemInstanceId: string }
   | { type: "seize"; unitId: string };
@@ -131,6 +132,18 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       unit.rescuedUnitId = target.id;
       target.carriedBy = id;
       finishNoncombatAction(state, id);
+      break;
+    }
+    case "take": {
+      const donor = alliedTarget(action.targetId);
+      requireRule(canTake(state, id, donor.id), "This unit cannot take that passenger");
+      const passenger = state.units[donor.rescuedUnitId!];
+      unit.rescuedUnitId = passenger.id;
+      donor.rescuedUnitId = undefined;
+      passenger.carriedBy = unit.id;
+      // EXT-TAKE-01/02: the transfer commits but retains ordinary commands.
+      // Back uses the existing finish-command path, not Rescue's immediate finish.
+      activation().committed = true;
       break;
     }
     case "drop": {

@@ -208,3 +208,35 @@ acceptance covers normal movement/cancel/action/forecast/phase mechanics,
 checkpoint reload during each lesson, interrupted narration or animation,
 unchanged RNG while previewing, and two campaign skins using the same lesson
 runtime. The original prologue's approved artwork remains presentation data.
+
+### Take presentation checkpoint
+
+The shared GoT view model and original grid entry now expose the same controller
+Take query, donor selection, explicit confirmation and layered Back behavior.
+Neither UI performs a transfer itself. Target highlights use canonical eligibility;
+committed support copy no longer incorrectly calls every commitment a Trade.
+The focused view-model/Take/persistence group passes 20 tests and TypeScript passes.
+The positive core observation package is being finalized separately; foot/exhausted
+continuation, Drop chaining and the inherited Trade guard remain explicit contract
+limits, not newly claimed reference observations. Browser checks remain pending CI.
+
+### Registered-scene snapshot foundation
+
+`src/rules/battleSnapshot.ts` now owns the existing strict canonical battle
+validator and committed-movement normalizer. `src/battleSnapshotController.ts`
+restores an original controller's command/Canto selection from that validated
+snapshot. A scene must supply its own trusted authored factory and versioned
+outer save/content ID; the template must never come from saved JSON. Tower and
+later tutorial scenes can reuse these helpers without a second battle reducer.
+
+The current profile is deliberately fixed-content: roster identity, base stats,
+classes, map, items, AI and objectives stay authored; HP, item uses/ownership,
+carrying, action state, RNG and history may change. Existing trial v1 checks
+are preserved. New registered Seize scenes can persist the original exact-tile
+completed Seize action. Dynamic progression, recruitment, status effects,
+hidden units and cross-faction rescue persistence remain outside this profile
+and require explicit versioned extensions, not relaxed catch-all validation.
+
+Validation: 51 snapshot/campaign/three-trial tests pass, including 18 new generic
+snapshot cases and full trial input-plan replay. TypeScript passes. No browser
+run or new campaign acceptance is implied by this utility checkpoint.

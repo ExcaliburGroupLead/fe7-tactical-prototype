@@ -113,7 +113,7 @@ describe("private release packaging boundary", () => {
 
   it("allows recorded original mechanics but rejects unrelated reference imports", () => {
     const root = "/tmp/release-core";
-    const names = ["src/battleController.ts", "src/rules/actions.ts", "src/rules/movement.ts", "src/content/referenceScenario.ts", "src/content/playableScenario.ts"];
+    const names = ["src/battleController.ts", "src/battleSnapshotController.ts", "src/rules/actions.ts", "src/rules/movement.ts", "src/content/referenceScenario.ts", "src/content/playableScenario.ts"];
     const sources = Object.fromEntries(names.map(name => [name, "recorded"]));
     for (const name of names) expect(() => assertReleaseModule(`${root}/${name}`, root, sources)).not.toThrow();
     for (const name of ["src/main.ts", "src/content/evidenceLedger.ts", "src/rules/unrecorded.ts", "reference-roms/FE7.gba", "src/battleController.ts?raw"]) {

@@ -126,6 +126,42 @@ describe("original controller command presentation", () => {
     expect(control.mode).toBe("canto");
   });
 
+  it("presents Take selection and confirmation without an independent transfer rule", () => {
+    const setup = () => {
+      const state = createPlayableScenario();
+      state.units.knight.position = { x: 3, y: 5 };
+      state.units.knight.rescuedUnitId = "lord";
+      state.units.lord.carriedBy = "knight";
+      return state;
+    };
+    const ui = new BattleController(setup), direct = new BattleController(setup);
+    enter(ui, "cavalier");
+    direct.clickTile(direct.state.units.cavalier.position); direct.clickTile(direct.state.units.cavalier.position);
+    const before = structuredClone(ui.state);
+    invoke(ui, "take");
+    expect(ui.mode).toBe("take-target");
+    expect(originalCommands(ui).filter(command => command.unitId).map(command => command.unitId)).toEqual(ui.alliedTargets("take"));
+    invoke(ui, "take-knight");
+    expect(originalCommandNote(ui)).toContain("Take Rowan from Mara?");
+    expect(ui.state).toEqual(before);
+    invoke(ui, "back"); expect(ui.mode).toBe("take-target");
+    invoke(ui, "take-knight");
+    const result = invoke(ui, "confirm-take");
+    direct.beginSupport("take"); direct.clickTile(direct.state.units.knight.position);
+    expect(result).toEqual(direct.confirmSupport()); expect(ui.state).toEqual(direct.state);
+    expect(ui.mode).toBe("command");
+    expect(originalCommandNote(ui)).toContain("Support action committed");
+    expect(originalCommandNote(ui)).not.toContain("Trade is committed");
+    invoke(ui, "back"); expect(ui.mode).toBe("canto");
+    expect(ui.state.units.lord.carriedBy).toBe("cavalier");
+  });
+
+  it("shows unavailable Take disabled when no eligible carrier is adjacent", () => {
+    const control = new BattleController(createPlayableScenario);
+    enter(control, "knight");
+    expect(originalCommands(control).find(command => command.id === "take")?.disabled).toBe(true);
+  });
+
   it("exposes engine-authorized Seize without inventing adjacent interaction", () => {
     const control = new BattleController(createReferenceScenario);
     control.state.objective = { type: "seize", tile: { x: 1, y: 0 } };

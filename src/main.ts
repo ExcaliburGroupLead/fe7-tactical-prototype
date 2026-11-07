@@ -102,7 +102,7 @@ function renderPanel() {
   const unit = state.units[selectedId ?? inspectedId ?? ""];
   const headings = { idle: "Company", move: "Movement", command: "Commands", weapons: "Weapons", target: "Attack Target", forecast: "Combat Forecast", items: "Inventory", staff: "Heal Target", canto: "Canto", "canto-command": "Canto Commands",
     "trade-target": "Trade Partner", "trade-own": "Offer Item", "trade-other": "Receive Item", "trade-confirm": "Confirm Trade",
-    "rescue-target": "Rescue Ally", "rescue-confirm": "Confirm Rescue", "drop-target": "Drop Destination", "drop-confirm": "Confirm Drop" };
+    "rescue-target": "Rescue Ally", "rescue-confirm": "Confirm Rescue", "drop-target": "Drop Destination", "drop-confirm": "Confirm Drop", "take-target": "Choose Carrier", "take-confirm": "Confirm Take" };
   document.querySelector("#panel-title")!.textContent = headings[mode];
   panel.replaceChildren();
   if (unit && isOnMap(unit)) {
@@ -141,10 +141,11 @@ function renderPanel() {
     command("Trade", () => control.beginSupport("trade"), { icon: "bag", disabled: !control.alliedTargets("trade").length });
     if (state.activation?.committed) {
       const limit = document.createElement("p"); limit.className = "support-status";
-      limit.textContent = "Exchange committed. Further trades this activation await validation. Back finishes commands without undoing the exchange.";
+      limit.textContent = "Support action committed. Further trades this activation await validation. Back finishes commands without undoing the action.";
       panel.append(limit);
     }
     command("Rescue", () => control.beginSupport("rescue"), { icon: "shield", disabled: !control.alliedTargets("rescue").length });
+    command("Take", () => control.beginSupport("take"), { icon: "shield", disabled: !control.alliedTargets("take").length });
     if (unit.rescuedUnitId) command("Drop", () => control.beginSupport("drop"), { icon: "shield", disabled: !control.dropTargets().length });
     command("Wait", () => control.execute({ type: "wait", unitId: unit.id }), { icon: "shield" });
   } else if (mode === "weapons") {
@@ -155,11 +156,11 @@ function renderPanel() {
       const action = item.itemType === "weapon" ? { type: "equip" as const, unitId: unit.id, itemInstanceId: id } : { type: "useItem" as const, unitId: unit.id, itemInstanceId: id };
       command(`${item.itemType === "weapon" ? "Equip" : "Use"} ${item.name}`, () => control.execute(action), { detail: `${state.itemInstances[id].uses}/${item.maxUses}`, disabled: Boolean(actionError(state, action)) });
     }
-  } else if (mode === "trade-target" || mode === "rescue-target") {
-    const kind = mode === "trade-target" ? "trade" : "rescue";
+  } else if (mode === "trade-target" || mode === "rescue-target" || mode === "take-target") {
+    const kind = mode === "trade-target" ? "trade" : mode === "take-target" ? "take" : "rescue";
     for (const id of control.alliedTargets(kind)) {
       const ally = state.units[id];
-      command(`${kind === "trade" ? "Trade with" : "Rescue"} ${ally.name}`, () => control.clickTile(ally.position), { detail: kind === "rescue" ? `CON ${ally.stats.con} / AID ${calculateAid(state, unit.id)}` : `${ally.inventory.length}/5 items` });
+      command(`${kind === "trade" ? "Trade with" : kind === "take" ? "Take from" : "Rescue"} ${ally.name}`, () => control.clickTile(ally.position), { detail: kind === "take" ? `Carrying ${state.units[ally.rescuedUnitId!].name}` : kind === "rescue" ? `CON ${ally.stats.con} / AID ${calculateAid(state, unit.id)}` : `${ally.inventory.length}/5 items` });
     }
   } else if (mode === "trade-own" || mode === "trade-other") {
     const owner = mode === "trade-own" ? unit : state.units[control.targetId!];
@@ -183,6 +184,12 @@ function renderPanel() {
     preview.textContent = `Rescue ${state.units[control.targetId!].name}? The passenger leaves the map. Confirm commits the action${state.classes[unit.classId].canto ? " and uses only remaining movement for Canto" : " and ends the unit's turn"}.`;
     panel.append(preview);
     command("Confirm Rescue", () => control.confirmSupport(), { primary: true, icon: "shield" });
+  } else if (mode === "take-confirm") {
+    const donor = state.units[control.targetId!];
+    const preview = document.createElement("p"); preview.className = "support-status";
+    preview.textContent = `Take ${state.units[donor.rescuedUnitId!].name} from ${donor.name}? Confirm commits the transfer and movement; commands stay available.`;
+    panel.append(preview);
+    command("Confirm Take", () => control.confirmSupport(), { primary: true, icon: "shield" });
   } else if (mode === "drop-target") {
     for (const to of control.dropTargets()) command(`Drop at ${String.fromCharCode(65 + to.x)}${to.y + 1}`, () => control.clickTile(to), { detail: terrainAt(state, to).name });
   } else if (mode === "drop-confirm") {

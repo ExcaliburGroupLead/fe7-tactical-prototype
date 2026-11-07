@@ -6,7 +6,7 @@ import { advancePhase, availableUnits, runAiUnit } from "./rules/phases";
 import { canControl, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, unitAt } from "./rules/stats";
 
 export type InteractionMode = "idle" | "move" | "command" | "weapons" | "target" | "forecast" | "items" | "staff" | "canto" | "canto-command"
-  | "trade-target" | "trade-own" | "trade-other" | "trade-confirm" | "rescue-target" | "rescue-confirm" | "drop-target" | "drop-confirm";
+  | "trade-target" | "trade-own" | "trade-other" | "trade-confirm" | "rescue-target" | "rescue-confirm" | "drop-target" | "drop-confirm" | "take-target" | "take-confirm";
 
 export class BattleController {
   state: GameState;
@@ -40,11 +40,11 @@ export class BattleController {
       this.mode = "forecast";
     } else if (this.mode === "staff" && unit && this.targets().includes(unit.id)) {
       return this.execute({ type: "staff", unitId: this.selectedId!, targetId: unit.id, itemInstanceId: this.weaponId! });
-    } else if (this.mode === "trade-target" || this.mode === "rescue-target") {
-      const kind = this.mode === "trade-target" ? "trade" : "rescue";
+    } else if (this.mode === "trade-target" || this.mode === "rescue-target" || this.mode === "take-target") {
+      const kind = this.mode === "trade-target" ? "trade" : this.mode === "take-target" ? "take" : "rescue";
       if (!unit || !this.alliedTargets(kind).includes(unit.id)) throw new Error("Choose an eligible adjacent ally");
       this.targetId = unit.id;
-      this.mode = kind === "trade" ? "trade-own" : "rescue-confirm";
+      this.mode = kind === "trade" ? "trade-own" : kind === "take" ? "take-confirm" : "rescue-confirm";
     } else if (this.mode === "drop-target") {
       if (!this.dropTargets().some((target) => distance(target, position) === 0)) throw new Error("Choose a valid adjacent drop tile");
       this.dropPosition = { ...position };
@@ -52,16 +52,16 @@ export class BattleController {
     }
   }
 
-  beginSupport(kind: "trade" | "rescue" | "drop"): void {
+  beginSupport(kind: "trade" | "rescue" | "drop" | "take"): void {
     if (this.mode !== "command" || !this.selectedId) throw new Error("No active command menu");
     const choices = kind === "drop" ? this.dropTargets() : this.alliedTargets(kind);
     if (!choices.length) throw new Error(`No eligible ${kind} targets`);
     this.clearSupportSelection();
     this.weaponId = this.targetId = undefined;
-    this.mode = kind === "trade" ? "trade-target" : kind === "rescue" ? "rescue-target" : "drop-target";
+    this.mode = kind === "trade" ? "trade-target" : kind === "rescue" ? "rescue-target" : kind === "take" ? "take-target" : "drop-target";
   }
 
-  alliedTargets(kind: "trade" | "rescue"): string[] {
+  alliedTargets(kind: "trade" | "rescue" | "take"): string[] {
     if (!this.selectedId) return [];
     const unitId = this.selectedId;
     const actor = this.state.units[unitId];
@@ -71,7 +71,7 @@ export class BattleController {
     if (kind === "trade" && this.state.activation?.committed) return [];
     return Object.values(this.state.units).filter((unit) => {
       if (!isOnMap(unit) || unit.hidden || unit.id === unitId || isEnemy(actor, unit) || unit.faction === "neutral" || distance(actor.position, unit.position) !== 1) return false;
-      if (kind === "rescue") return !actionError(this.state, { type: "rescue", unitId, targetId: unit.id });
+      if (kind === "rescue" || kind === "take") return !actionError(this.state, { type: kind, unitId, targetId: unit.id });
       return this.inventorySlots(unitId).some((unitSlot) => this.inventorySlots(unit.id).some((targetSlot) =>
         !actionError(this.state, { type: "trade", unitId, targetId: unit.id, unitSlot, targetSlot })));
     }).map((unit) => unit.id);
@@ -120,6 +120,9 @@ export class BattleController {
     } else if (this.mode === "rescue-confirm" && this.targetId) {
       if (!this.alliedTargets("rescue").includes(this.targetId)) throw new Error("Rescue target is no longer eligible");
       return this.execute({ type: "rescue", unitId, targetId: this.targetId });
+    } else if (this.mode === "take-confirm" && this.targetId) {
+      if (!this.alliedTargets("take").includes(this.targetId)) throw new Error("Take donor is no longer eligible");
+      return this.execute({ type: "take", unitId, targetId: this.targetId });
     } else if (this.mode === "drop-confirm" && this.dropPosition) {
       return this.execute({ type: "drop", unitId, to: this.dropPosition });
     } else throw new Error("No support command to confirm");
@@ -176,7 +179,7 @@ export class BattleController {
       this.selectedId = this.state.activation.unitId;
       this.weaponId = this.targetId = undefined;
       this.mode = "canto";
-    } else if (action.type === "trade") {
+    } else if (action.type === "trade" || action.type === "take") {
       this.selectedId = action.unitId;
       this.weaponId = this.targetId = undefined;
       this.mode = "command";
@@ -191,9 +194,10 @@ export class BattleController {
     else if (this.mode === "trade-confirm") { this.mode = "trade-other"; this.tradeTargetSlot = undefined; }
     else if (this.mode === "trade-other") { this.mode = "trade-own"; this.tradeUnitSlot = this.tradeTargetSlot = undefined; }
     else if (this.mode === "trade-own") { this.mode = "trade-target"; this.targetId = undefined; this.clearSupportSelection(); }
+    else if (this.mode === "take-confirm") { this.mode = "take-target"; this.targetId = undefined; }
     else if (this.mode === "rescue-confirm") { this.mode = "rescue-target"; this.targetId = undefined; }
     else if (this.mode === "drop-confirm") { this.mode = "drop-target"; this.dropPosition = undefined; }
-    else if (["trade-target", "rescue-target", "drop-target"].includes(this.mode)) {
+    else if (["trade-target", "rescue-target", "drop-target", "take-target"].includes(this.mode)) {
       this.mode = "command";
       this.targetId = undefined;
       this.clearSupportSelection();

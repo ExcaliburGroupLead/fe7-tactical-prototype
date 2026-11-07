@@ -1,0 +1,88 @@
+import { describe, expect, test } from "vitest";
+import { BattleController } from "../../src/battleController";
+import { performAction } from "../../src/rules/actions";
+import { createOriginalController, createOriginalScenario, loadOriginalCampaign, saveOriginalCampaign, updateOriginalBattle, type OriginalCampaign } from "../../src/got-pov/originalCampaign";
+import type { SaveStorage } from "../../src/got-pov/persistence";
+
+function campaignFixture(stageIndex: number): OriginalCampaign {
+  const battle = createOriginalScenario(stageIndex);
+  return { schemaVersion: 1, gameId: "got-original", stageIndex, screen: "battle", battle, checkpoint: structuredClone(battle) };
+}
+function saveAndLoad(campaign: OriginalCampaign): OriginalCampaign {
+  const values = new Map<string, string>();
+  const storage: SaveStorage = { getItem: key => values.get(key) ?? null, setItem: (key, raw) => { values.set(key, raw); }, removeItem: key => { values.delete(key); } };
+  expect(saveOriginalCampaign(storage, campaign)).toEqual({ ok: true });
+  const loaded = loadOriginalCampaign(storage); expect(loaded.status).toBe("valid");
+  if (loaded.status !== "valid") throw new Error("Expected valid canonical save");
+  return loaded.state;
+}
+function prepareReceiver(control: BattleController) {
+  // Existing original Rescue creates the input carrying relationship. This
+  // tests serialization/entry parity, not a fresh FE7 observation of this chain.
+  control.clickTile(control.state.units.knight.position); control.clickTile({ x: 2, y: 5 });
+  control.beginSupport("rescue"); control.clickTile(control.state.units.lord.position); control.confirmSupport();
+  control.clickTile(control.state.units.cavalier.position); control.clickTile({ x: 3, y: 5 });
+}
+
+describe("canonical Take snapshot infrastructure", () => {
+  test.each([0, 1])("trial %i saves preview rollback, committed Take and Canto anchors without a new schema", stage => {
+    const campaign = campaignFixture(stage), direct = new BattleController(() => createOriginalScenario(stage)), wrapped = createOriginalController(campaign);
+    prepareReceiver(direct); prepareReceiver(wrapped);
+    expect(wrapped.state).toEqual(direct.state);
+    const afterRescue = updateOriginalBattle(campaign, wrapped.state);
+    const beforeTransfer = structuredClone(wrapped.state);
+    wrapped.beginSupport("take"); wrapped.clickTile(wrapped.state.units.knight.position);
+    expect(wrapped.mode).toBe("take-confirm");
+    const previewSave = saveAndLoad(updateOriginalBattle(afterRescue, wrapped.state));
+    expect(previewSave.battle.units.lord.carriedBy).toBe("knight");
+    expect(previewSave.battle.units.cavalier.position).toEqual(campaign.checkpoint.units.cavalier.position);
+    expect(previewSave.battle.activation).toBeUndefined();
+    expect(wrapped.state).toEqual(beforeTransfer);
+
+    performAction(direct.state, { type: "take", unitId: "cavalier", targetId: "knight" }); wrapped.confirmSupport();
+    expect(wrapped.state).toEqual(direct.state);
+    const committedSave = saveAndLoad(updateOriginalBattle(afterRescue, wrapped.state));
+    expect(committedSave.schemaVersion).toBe(1);
+    expect(committedSave.battle.units.knight.rescuedUnitId).toBeUndefined();
+    expect(committedSave.battle.units.cavalier.rescuedUnitId).toBe("lord");
+    expect(committedSave.battle.units.lord.carriedBy).toBe("cavalier");
+    const restored = createOriginalController(committedSave);
+    expect(restored.mode).toBe("command"); expect(restored.selectedId).toBe("cavalier");
+    expect(restored.state).toEqual(wrapped.state);
+
+    performAction(direct.state, { type: "finish-command", unitId: "cavalier" }); restored.cancel();
+    expect(restored.mode).toBe("canto"); expect(restored.state).toEqual(direct.state);
+    const anchor = structuredClone(restored.state);
+    restored.clickTile({ x: 4, y: 5 });
+    const cantoSave = saveAndLoad(updateOriginalBattle(committedSave, restored.state));
+    expect(cantoSave.battle).toEqual(anchor);
+    expect(restored.state.units.cavalier.position).toEqual({ x: 4, y: 5 });
+    const again = createOriginalController(cantoSave); expect(again.mode).toBe("canto");
+    again.clickTile({ x: 4, y: 5 }); again.execute({ type: "wait", unitId: "cavalier" });
+    performAction(direct.state, { type: "move", unitId: "cavalier", to: { x: 4, y: 5 } }); performAction(direct.state, { type: "wait", unitId: "cavalier" });
+    expect(again.state).toEqual(direct.state);
+    expect(saveAndLoad(updateOriginalBattle(cantoSave, again.state)).battle).toEqual(again.state);
+  });
+
+  test.each([0, 1])("trial %i keeps the inherited Take-to-Drop result and remaining Canto on repeated load", stage => {
+    const campaign = campaignFixture(stage), control = createOriginalController(campaign);
+    prepareReceiver(control); control.beginSupport("take"); control.clickTile(control.state.units.knight.position); control.confirmSupport();
+    const taken = saveAndLoad(updateOriginalBattle(campaign, control.state));
+    const restored = createOriginalController(taken);
+    restored.beginSupport("drop"); restored.clickTile({ x: 4, y: 5 }); restored.confirmSupport();
+    expect(restored.mode).toBe("canto");
+    const dropped = saveAndLoad(updateOriginalBattle(taken, restored.state));
+    expect(dropped.battle.units.lord.position).toEqual({ x: 4, y: 5 });
+    expect(dropped.battle.units.lord.hasActed).toBe(true);
+    expect(dropped.battle.units.lord.carriedBy).toBeUndefined();
+    expect(dropped.battle.units.cavalier.rescuedUnitId).toBeUndefined();
+    expect(dropped.battle.activation?.movementSpent).toBe(taken.battle.activation?.movementSpent);
+    const again = createOriginalController(saveAndLoad(dropped));
+    expect(again.mode).toBe("canto"); expect(again.state).toEqual(restored.state);
+    expect(() => again.confirmSupport()).toThrow(/No support/);
+    again.execute({ type: "wait", unitId: "cavalier" });
+    expect(again.state.units.cavalier.hasActed).toBe(true);
+    expect(saveAndLoad(updateOriginalBattle(dropped, again.state)).battle).toEqual(again.state);
+  });
+
+});

@@ -216,7 +216,8 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     const moving = control.selectedId && ["move", "canto"].includes(control.mode);
     const reach = moving ? reachableTiles(state, control.selectedId!) : new Map();
     const attackArea = moving ? attackableTilesFromReach(state, control.selectedId!) : new Set<string>();
-    const targets = ["target", "staff", "forecast"].includes(control.mode) ? control.targets() : control.mode === "trade-target" || control.mode === "rescue-target" ? control.alliedTargets(control.mode === "trade-target" ? "trade" : "rescue") : [];
+    const supportKind = control.mode === "trade-target" ? "trade" : control.mode === "rescue-target" ? "rescue" : control.mode === "take-target" ? "take" : undefined;
+    const targets = ["target", "staff", "forecast"].includes(control.mode) ? control.targets() : supportKind ? control.alliedTargets(supportKind) : [];
     const drops = ["drop-target", "drop-confirm"].includes(control.mode) ? control.dropTargets() : [];
     for (let y = 0; y < state.map.height; y++) for (let x = 0; x < state.map.width; x++) {
       const to = { x, y }, key = positionKey(to), terrain = terrainAt(state, to), unit = unitAt(state, to);

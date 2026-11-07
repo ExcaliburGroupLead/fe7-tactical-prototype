@@ -47,8 +47,8 @@ TODO** and TypeScript pass. The guarded production build remains 133 files
 before portrait outputs. Added actual-input desktop/touch viewport, animation,
 rollback, turn, dialogue and Journal tests. Their browser execution and screen
 inspection remain pending private CI; discovery is not an acceptance pass.
-The CI job now includes the complete prologue suite, and cancels stale runs
-from this concurrency group when a newer update arrives.
+The CI job includes the complete prologue suite. The later authoritative-mechanics
+checkpoint below supersedes the initial cancel-on-push concurrency setting.
 
 ## Authoritative mechanics packaging checkpoint
 
@@ -78,3 +78,28 @@ Fresh coordinated canonical checks:581 tests passed,1 original Take TODO,
 TypeScript and guarded139-file production build passed. Original support-browser
 cases are authored but not yet run. Full shared-engine unfinished systems remain
 open per the completion inventory.
+
+## Canonical browser failures and repairs
+
+Run [42424531761](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42424531761)
+at `04571a2` passed units, exact portrait provenance, types and the guarded build.
+Its independent tactical job passed **23 of 28** actual-input cases. Five viewport
+checks failed: forecast clipping on desktop/touch and short landscape, plus the
+touch Wait button. The subsequent fixed forecast footer and compact action menu
+have unit/type/build checks but still require browser rerun on their exact head.
+
+The same run's story job passed **11 of 28**. Sixteen failures stopped before
+chapter interaction because the test sentinel still read the retired release
+save key after a canonical new game. The sentinel now imports the canonical key
+and independently verifies all three legacy save namespaces remain unchanged.
+The remaining mobile prologue tap failure predates the pointer-release repair.
+Earlier Secrets climb timing failures have a rendered-position, continuous-input
+repair with seven frame-cadence/observation-delay regressions. These repairs do
+not erase failed-run evidence and do not establish browser acceptance by themselves.
+
+Actual CI screenshots from run42424142084 were inspected: desktop visible grid,
+on-screen lesson/Wait/Back, portrait-free narration and mobile named-speaker face
+layout are present. This is limited screenshot review of the old tutorial, not
+canonical tutorial acceptance, complete mobile usability or physical-device QA.
+The separate small screenshot artifact is usable; no raw reference material is
+included. New strict snapshot-controller packaging allowance passed13 tests.
