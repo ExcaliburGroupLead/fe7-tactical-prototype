@@ -11,6 +11,7 @@ import { RELEASE_TUTORIAL_SAVE_KEY, loadTutorialSave, saveTutorialGame } from ".
 import { TIMELINE } from "../got-prologue/model";
 import { initialTutorialProgress } from "../got-prologue/tutorial";
 import { readPrologueMessage } from "./prologueBridge";
+import { readStoryMessage, type StoryChapter } from "../got-story/bridge";
 import type { BattleState, PlayerId, Point, PovState } from "./types";
 
 type Mode = "idle" | "move" | "command" | "attack-target" | "attack-confirm" | "heal-target" | "heal-confirm" | "interact-confirm";
@@ -52,6 +53,22 @@ if (encounterEntry) {
 }
 let opening = !encounterEntry;
 let prologueFrame: HTMLIFrameElement | undefined;
+let storyChapter: StoryChapter | "workshop" | undefined;
+let storyFrame: HTMLIFrameElement | undefined;
+let lastStoryChapter: StoryChapter | undefined;
+try {
+  const saved = localStorage.getItem("got-integrated:last-chapter:v1");
+  if (saved === "wolves" || saved === "secrets") lastStoryChapter = saved;
+} catch { /* Chapter navigation still works without storage. */ }
+function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
+function openStory(chapter: StoryChapter | "workshop") {
+  clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
+  storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
+  if (chapter !== "workshop") {
+    lastStoryChapter = chapter;
+    try { localStorage.setItem("got-integrated:last-chapter:v1", chapter); } catch { /* Optional navigation hint. */ }
+  }
+}
 
 const loaded = loadSave(storage, saveKey);
 if (loaded.status === "valid") { state = loaded.state; resumeAvailable = true; opening = state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry; saveStatus = "Loaded local save."; }
@@ -69,7 +86,7 @@ const root = document.querySelector<HTMLElement>("#got-pov")!;
 document.body.dataset.povRelease = String(isRelease);
 root.innerHTML = `
   <header class="pov-header"><p class="pov-eyebrow">${isRelease ? "A TACTICAL CAMPAIGN" : "SEPARATE GAME · DEVELOPMENT SLICE"}</p><h1>${isRelease ? "The Others Return" : "GoT proof-of-value"}</h1><p>${isRelease ? "Company Trials · three encounters, one company" : "The Others Return · tactical gameplay slice"}</p>
-    <div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">${isRelease ? "New game" : "New campaign"}</button><button id="pov-prologue">View prologue</button>${isRelease ? '<button id="pov-home">Main menu</button>' : ""}</div>
+    <div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">${isRelease ? "New game" : "New campaign"}</button><button id="pov-prologue">View prologue</button>${isRelease ? '<button id="pov-home">Main menu</button><button id="pov-story-menu">Story & art</button>' : ""}</div>
     ${isRelease ? '<button id="pov-help">How to play</button>' : ""}
     <label class="pov-motion"><input id="pov-reduced-motion" type="checkbox"> Reduced motion</label>
   </header>
@@ -185,23 +202,35 @@ root.querySelector("#pov-save")!.addEventListener("click", () => safely(() => {
   else { persist(); if (mode !== "idle") saveStatus += " Pending movement and menus were not saved."; }
 }));
 root.querySelector("#pov-load")!.addEventListener("click", () => safely(() => {
-  clearAI(); cancelPlayback();
+  leaveStory(); clearAI(); cancelPlayback();
   const result = loadSave(storage, saveKey);
   if (result.status === "valid") { clearAI(); clearControl(); state = result.state; resumeAvailable = true; home = false; opening = false; recovery = false; autosaveBlocked = false; saveError = ""; saveStatus = "Loaded local save."; }
   else if (result.status === "missing") { saveStatus = "No saved game found; the current run is unchanged."; }
   else { clearAI(); saveError = result.message; saveStatus = "The current run has not been replaced."; if (result.status === "invalid") { recovery = true; autosaveBlocked = true; } }
 }));
 function newCampaign() {
+  leaveStory();
   const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true, ...(isRelease ? { key: RELEASE_TUTORIAL_SAVE_KEY } : {}) });
   if (!reset.ok && (!isRelease || resumeAvailable)) throw new Error(reset.message);
   clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "exchange" : undefined); resumeAvailable = true; home = false; opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
 }
 root.querySelector("#pov-new")!.addEventListener("click", () => confirm("Start a new campaign?", "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign));
-root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
-function returnHome() { clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollIntoView({ block: "start", behavior: "instant" })); }
+root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
+function returnHome() { leaveStory(); clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollIntoView({ block: "start", behavior: "instant" })); }
 root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
+root.querySelector("#pov-story-menu")?.addEventListener("click", () => safely(returnHome));
 window.addEventListener("message", event => {
-  if (home || !opening || recovery || !prologueFrame?.isConnected) return;
+  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop") return;
+  const message = readStoryMessage(event, storyFrame.contentWindow, location.origin, storyChapter);
+  if (message?.type === "height") { storyFrame.style.height = `${message.height}px`; return; }
+  if (message?.type === "complete" || message?.type === "navigate") safely(() => {
+    if (message.target === "tactics") { leaveStory(); opening = false; saveStatus = "Story chapters complete. Company Trials keeps its separate tactical progress."; }
+    else if (message.target === "prologue") { leaveStory(); opening = true; prologueFrame = undefined; }
+    else openStory(message.target);
+  });
+});
+window.addEventListener("message", event => {
+  if (home || storyChapter || !opening || recovery || !prologueFrame?.isConnected) return;
   const message = readPrologueMessage(event, prologueFrame.contentWindow, location.origin);
   if (message?.type === "height") { prologueFrame.style.height = `${message.height}px`; return; }
   if (message?.type === "complete") safely(() => { opening = false; clearControl(); saveStatus = "Prologue complete. The tactical encounter is ready; existing training progress is preserved."; });
@@ -410,6 +439,7 @@ function renderBriefing() {
   paragraph(intro, isRelease ? "The soldier and medic strike adjacent targets; the bow reaches two to three tiles. A defender counters within weapon range, and four more attack speed grants a follow-up. Read both sides of the forecast before confirming. The medic's care restores adjacent allies with three supplies." : "The soldier attacks adjacent targets. The archer attacks at range 2–3. The medic provides adjacent, nonmagical care with three supplies. Damage is deterministic, with no counterattacks or critical rolls in this provisional slice.");
   paragraph(intro, isRelease ? "Mission XP is awarded at victory. The company begins at career level four; level five opens each class's fixed promotion. Promotion preserves career experience." : "Mission XP stays pending until victory. Demo trainees start at career level 4 so one successful mission can demonstrate their fixed promotion path. These units and numbers are neutral test fixtures, not story-cast assignments.", "pov-muted");
   if (encounterIndex(encounter.id) > 0) paragraph(intro, "Your company keeps all earlier earned XP and promotions. At this checkpoint the company regroups: fallen trainees return, HP and care supplies are restored. This is an explicit demo rule; there is no permanent death in these training encounters.");
+  if (isRelease && encounterIndex(encounter.id) === 0) button(intro, "Continue story: Wolves of Winterfell", () => openStory("wolves"));
   button(intro, "Start training encounter", () => commit(startEncounter(state)));
   renderParty(view);
 }
@@ -426,6 +456,20 @@ function renderPrologue() {
   prologueFrame.src = `./the-others-return.html?integrated=1${isRelease ? "&campaign=release" : ""}`;
   prologueFrame.setAttribute("allow", "autoplay");
   panel.append(prologueFrame);
+}
+
+function renderStory() {
+  if (storyFrame?.isConnected) return;
+  view.replaceChildren();
+  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? "Winterfell Secrets" : "Combat visual workshop";
+  const panel = card(view, title); panel.classList.add("pov-prologue-card");
+  paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
+  button(panel, "Return to chapter menu", returnHome);
+  button(panel, "Go to trials", () => { leaveStory(); opening = false; });
+  storyFrame = document.createElement("iframe"); storyFrame.id = "pov-story-frame";
+  storyFrame.title = title; storyFrame.style.width = "100%"; storyFrame.style.height = "1100px"; storyFrame.style.border = "0";
+  const page = storyChapter === "wolves" ? "wolves-of-winterfell.html" : storyChapter === "secrets" ? "winterfell-secrets.html" : "got-visual.html";
+  storyFrame.src = `./${page}?integrated=1`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
 }
 
 function renderBattle() {
@@ -499,6 +543,14 @@ function renderHome() {
   }); start.id = "pov-start-campaign";
   paragraph(panel, "Progress saves automatically in this browser. Read the ordered attack forecast, use Back before committing, and choose Reduced motion whenever you prefer.", "pov-muted");
   paragraph(panel, "A fixed-class tactical game with deterministic combat. Every decision counts; there are no random misses or critical hits.", "pov-muted");
+  const chapters = card(view, "Story chapters & character art"); chapters.id = "pov-story-menu-panel";
+  paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets, then return to Company Trials. The authored cast and story outcomes stay separate from the neutral tactical training company.");
+  if (lastStoryChapter) button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
+  button(chapters, "The Others Return · tutorial", () => { leaveStory(); home = false; opening = true; prologueFrame = undefined; });
+  button(chapters, "Wolves of Winterfell", () => openStory("wolves"));
+  button(chapters, "Winterfell Secrets", () => openStory("secrets"));
+  button(chapters, "Combat visual workshop", () => openStory("workshop"));
+  paragraph(chapters, "Each story chapter resumes its own saved passage. New game resets only the tactical campaign and tutorial; chapter replay/reset controls are inside each chapter. Saves stay in this browser and address.", "pov-muted");
 }
 
 function render() {
@@ -518,14 +570,14 @@ function render() {
   });
   progress.dataset.encounterId = state.battle.encounterId;
   progress.dataset.stage = String(current + 1);
-  progress.hidden = home || opening || recovery;
+  progress.hidden = home || opening || !!storyChapter || recovery;
   if (isRelease) {
     (root.querySelector(".pov-toolbar") as HTMLElement).hidden = home;
     (root.querySelector(".pov-content-note") as HTMLElement).hidden = home;
     root.querySelector<HTMLElement>(".pov-save-status")!.hidden = home && !saveError;
     (root.querySelector("#pov-home") as HTMLButtonElement).disabled = recovery;
   }
-  (root.querySelector("#pov-save") as HTMLButtonElement).disabled = recovery || opening;
+  (root.querySelector("#pov-save") as HTMLButtonElement).disabled = recovery || opening || !!storyChapter;
   (root.querySelector("#pov-prologue") as HTMLButtonElement).disabled = recovery;
   root.querySelector("#pov-prologue")!.textContent = opening ? (isRelease ? "Go to trials" : state.screen === "briefing" ? "Open mechanics encounter" : "Return to encounter") : "View prologue";
   if (playing) {
@@ -535,16 +587,18 @@ function render() {
     return;
   }
   view.inert = false; view.classList.remove("pov-playback-locked");
-  if (home || !opening || recovery) { view.replaceChildren(); prologueFrame = undefined; }
+  if (home || (!opening && !storyChapter) || recovery) { view.replaceChildren(); prologueFrame = undefined; storyFrame = undefined; }
+  if (storyChapter && prologueFrame?.isConnected) { view.replaceChildren(); prologueFrame = undefined; }
   document.body.dataset.povMode = mode;
-  document.body.dataset.povScreen = recovery ? "recovery" : home ? "home" : opening ? "prologue" : state.screen;
+  document.body.dataset.povScreen = recovery ? "recovery" : home ? "home" : storyChapter ? storyChapter : opening ? "prologue" : state.screen;
   if (recovery) renderRecovery();
   else if (home) renderHome();
+  else if (storyChapter) renderStory();
   else if (opening) renderPrologue();
   else if (state.screen === "briefing") renderBriefing();
   else if (state.screen === "battle") renderBattle();
   else renderResults();
-  if (!recovery && !home && !opening && state.screen === "battle" && state.battle.phase === "enemy" && !aiTimer) {
+  if (!recovery && !home && !opening && !storyChapter && state.screen === "battle" && state.battle.phase === "enemy" && !aiTimer) {
     aiTimer = setTimeout(() => { aiTimer = undefined; safely(() => commitTransition(runEnemyTurnWithEvents(state))); }, 500);
   }
 }

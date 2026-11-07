@@ -1,0 +1,56 @@
+name: Integrated browser game
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: npm run build:release
+      - name: Include runtime notices
+        run: |
+          mkdir -p dist/got-release/notices
+          cp docs/release/CREDITS.txt dist/got-release/notices/
+          cp docs/release/licenses/*.txt dist/got-release/notices/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-browser-build
+          path: dist/got-release/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Preserve exact large runtime inputs for verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-runtime-backgrounds
+          path: |
+            assets/got-book-one/prologue/art/forest-ground.png
+            assets/got-book-one/wolves-of-winterfell/art/environments/execution-hill.png
+            assets/got-book-one/wolves-of-winterfell/art/environments/wolfswood-road.png
+            assets/got-book-one/wolves-of-winterfell/art/environments/winterfell-courtyard.png
+            assets/got-book-one/winterfell-secrets/art/crypt.png
+            assets/got-book-one/winterfell-secrets/art/solar.png
+            assets/got-book-one/winterfell-secrets/art/tower-exterior.png
+          retention-days: 1
+          if-no-files-found: error
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/integrated-story.spec.ts tests/e2e/visual-workshop.spec.ts
+      - run: npx playwright test --config=playwright.release.config.ts --project=chromium-desktop --project=chromium-touch
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: integrated-test-failures
+          path: test-results/
+          retention-days: 3
