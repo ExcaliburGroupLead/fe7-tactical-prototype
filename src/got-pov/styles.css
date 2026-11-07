@@ -240,7 +240,7 @@ body[data-pov-release="true"] #pov-combat-host:has(#pov-combat:not([hidden])) { 
 @media(prefers-reduced-motion:reduce) { .pov-token[data-walking] svg { animation: none; } }
 
 /* Precombat is an in-playfield overlay. Its choices never scroll out of view;
-   only the comparison and optional details scroll on short/touch displays. */
+   the four essential stats stay fixed; only secondary details can scroll. */
 body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] {
   inset: 8px; width: min(650px,calc(100% - 16px)); height: fit-content; max-height: calc(100% - 16px);
   margin: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px;
@@ -248,29 +248,28 @@ body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] {
 }
 body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] > h2 { flex: 0 0 auto; text-align: center; margin: 0; }
 body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] #pov-forecast {
-  min-height: 0; max-height: none; overflow: auto; overscroll-behavior: contain; padding: 0 8px 8px;
-  border: 1px solid #869cb7; border-radius: 4px; scrollbar-gutter: stable;
+  display: flex; flex-direction: column; gap: 6px; min-height: 0; max-height: none; overflow: hidden; padding: 0;
+  border: 0; border-radius: 0; background: transparent;
 }
+.pov-forecast-essential { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.pov-forecast-side { min-width: 0; padding: 7px; border: 1px solid #90adcf; border-radius: 4px; background: #204b7b; }
+.pov-forecast-side[data-role="defender"] { background: #703b43; border-color: #d8a6a7; }
+.pov-forecast-side header { min-width: 0; text-align: center; }
+.pov-forecast-side header strong, .pov-forecast-side header small { display: block; overflow-wrap: anywhere; }
+.pov-forecast-side header strong { font-size: 16px; line-height: 1.2; }
+.pov-forecast-side header small { font-size: 12px; line-height: 1.3; }
+.pov-forecast-core-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2px; margin: 5px 0 0; text-align: center; }
+.pov-forecast-core-stats dt { font-size: 10px; line-height: 1.3; color: #d8e4ef; }
+.pov-forecast-core-stats dd { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums; color: #ffe8ad; white-space: nowrap; }
+.pov-forecast-core-stats [data-stat="hp"] dd { color: #c8f1c4; }
+#pov-forecast-secondary { flex: 1 1 auto; min-height: 32px; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; border: 1px solid #869cb7; border-radius: 4px; padding: 0 6px; background: #1d282f; }
 body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] .pov-forecast-actions {
   flex: 0 0 auto; display: flex; gap: 10px; width: 100%; padding: 2px;
 }
 body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] .pov-forecast-actions button { flex: 1 1 0; width: auto; margin: 0; }
 body[data-pov-release="true"] #pov-panel #pov-confirm-attack { background: #f2dc9d; border-color: #fff1bd; font-weight: 700; }
-.pov-forecast-table { border-collapse: collapse; width: 100%; table-layout: fixed; color: #eef4ff; font-size: 14px; }
-.pov-forecast-table th, .pov-forecast-table td { text-align: center; padding: 4px; overflow-wrap: anywhere; }
-.pov-forecast-table thead th { width: 41%; padding-block: 8px; background: #204b7b; }
-.pov-forecast-table thead th:last-child { background: #703b43; }
-.pov-forecast-table thead th.pov-forecast-stat { width: 18%; background: transparent; color: #e7ce90; }
-.pov-forecast-table thead strong, .pov-forecast-table thead small, .pov-forecast-role { display: block; }
-.pov-forecast-table thead strong { font-size: 16px; line-height: 1.2; }
-.pov-forecast-table thead small { font-size: 12px; line-height: 1.3; padding-top: 3px; font-weight: 400; }
-.pov-forecast-role { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
-.pov-forecast-table tbody tr { border-top: 1px solid #8b9fb333; }
-.pov-forecast-table tbody th { font-size: 11px; color: #bdcddd; }
-.pov-forecast-table [data-stat="damage"] td, .pov-forecast-table [data-stat="hit"] td, .pov-forecast-table [data-stat="crit"] td { font-weight: 700; font-size: 18px; color: #ffe8ad; }
-.pov-forecast-table [data-stat="hp"] td { font-weight: 700; color: #baedb6; }
 .pov-forecast-reactions { border-block: 1px solid #9cafbd55; padding-block: 5px; }
-#pov-forecast-details { margin-top: 5px; }
+#pov-forecast-details { margin: 0; }
 #pov-forecast-details summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; color: #e4d19b; font-size: 12px; }
 #pov-forecast-details summary::before { content: "+"; font-weight: 700; padding-right: 8px; }
 #pov-forecast-details[open] summary::before { content: "−"; }
@@ -282,14 +281,24 @@ body[data-pov-release="true"] #pov-panel .pov-forecast-explanation { font-size: 
 .pov-forecast-rule-label, .pov-legacy-mode { color: #f3d994; font-weight: 700; }
 @media(max-width:760px) {
   body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] { padding: 8px; }
-  .pov-forecast-table thead strong { font-size: 14px; }
-  .pov-forecast-table thead small { font-size: 11px; }
-  .pov-forecast-table th, .pov-forecast-table td { padding: 3px; }
-  .pov-forecast-table [data-stat="damage"] td, .pov-forecast-table [data-stat="hit"] td, .pov-forecast-table [data-stat="crit"] td { font-size: 17px; }
+  .pov-forecast-side { padding: 5px; }
+  .pov-forecast-side header strong { font-size: 14px; }
+  .pov-forecast-side header small { font-size: 11px; }
+  .pov-forecast-core-stats dd { font-size: 13px; letter-spacing: -.03em; }
+
 }
 @media(max-height:540px) {
   body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] { inset: 4px; max-height: calc(100% - 8px); gap: 3px; padding: 5px; }
   body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] > h2 { font-size: 14px; }
+  body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] #pov-forecast { gap: 3px; }
+  .pov-forecast-side { padding: 3px 5px; }
+  .pov-forecast-side header strong { font-size: 14px; }
+  .pov-forecast-side header small { font-size: 11px; }
+  .pov-forecast-core-stats { margin-top: 2px; }
+  .pov-forecast-core-stats dd { font-size: 14px; }
+  #pov-forecast-details summary { min-height: 28px; }
+  #pov-forecast-secondary { min-height: 30px; }
+
 }
 
 #pov-original-battle { width: 100%; height: 100%; min-height: 0; overflow: hidden; }

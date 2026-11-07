@@ -300,3 +300,15 @@ storage read API. It checks write protection, continued session play, successful
 reload and unchanged prior bytes. TypeScript passes; five browser configurations
 discover the case. Execution remains pending CI, distinct from the six passing
 host lifecycle unit tests.
+
+### Exact action facts: independent cross-entry gate
+
+The additive detailed transaction API has a separate integration gate in
+`original-action-facts-parity.test.ts`. Across all three authored trials it
+compares 95 player/enemy transactions against the unchanged public reducer and
+actual GoT controller commands. Full result/state/save JSON, RNG, participant
+snapshots, strike weapon identity, useful HP loss and final outcomes agree.
+Mutating returned observations leaves committed state and results intact.
+The gate and TypeScript pass. No action facts, progression metadata, counters or
+new RNG policies are added to existing canonical saves. The shared fact package
+is infrastructure for future validated policies, not awarded EXP/WEXP itself.

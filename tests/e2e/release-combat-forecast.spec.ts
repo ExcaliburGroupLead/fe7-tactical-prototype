@@ -18,6 +18,9 @@ async function openForecast(page: Page) {
 }
 async function bounds(page: Page) {
   for (const id of ["pov-panel", "pov-forecast", "pov-back", "pov-confirm-attack"]) await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 1 });
+  for (const stat of ["hp", "damage", "hit", "crit"]) for (const side of ["attacker", "defender"])
+    await expect(page.locator(`#pov-forecast [data-stat="${stat}"] [data-side="${side}"]`), `${side} ${stat} is readable without scrolling`).toBeInViewport({ratio: 1});
+  expect(await page.locator("#pov-forecast").evaluate(node => node.scrollTop), "Essential stats never require scrolling").toBe(0);
   expect(await page.evaluate(() => ({ x: scrollX, y: scrollY, wide: document.documentElement.scrollWidth > innerWidth, tall: document.documentElement.scrollHeight > innerHeight + 1 })))
     .toEqual({ x: 0, y: 0, wide: false, tall: false });
 }
@@ -73,6 +76,11 @@ test("short landscape forecast keeps both choices visible while details scroll i
   await page.setViewportSize({ width: 844, height: 390 });
   await bounds(page);
   await page.screenshot({ path: test.info().outputPath("landscape-precombat-forecast.png") });
+  await activate(page.locator("#pov-forecast-details summary"));
+  await page.locator("#pov-forecast-secondary").press("End");
+  await expect.poll(() => page.locator("#pov-forecast-secondary").evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+  await bounds(page);
+  await page.screenshot({path: test.info().outputPath("landscape-forecast-secondary-details.png")});
   await activate(page.locator("#pov-back"));
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "target");
   expect(await rawSave(page)).toBe(before);

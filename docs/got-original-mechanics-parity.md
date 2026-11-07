@@ -245,3 +245,15 @@ square. Five focused regressions cover original routes, this committed case,
 ordinary rollback, Canto rollback and mismatched proposed endpoints. They pass.
 Full TypeScript/build rerun waits for the concurrent Take interface additions;
 that pending integration is not a failure of the tested movement helper.
+
+### Essential forecast visibility correction
+
+Private CI's 28/28 tactical input pass verified outer bounds but the actual mobile
+and short-landscape screenshots exposed a weaker test: only HP was initially
+visible, while DMG/HIT/CRIT required internal scrolling. The panel now keeps each
+side's name, weapon and all four essential values in a fixed compact comparison.
+Only class/full stats/range/uses/counter details and attack order scroll below it.
+New browser assertions require every HP/DMG/HIT/CRIT value and both choices to be
+fully visible before scrolling and after expanding/scrolling secondary details.
+Eight forecast units, TypeScript and the 142-file guarded build pass. This new
+layout still requires its own private CI and actual screenshot review.
