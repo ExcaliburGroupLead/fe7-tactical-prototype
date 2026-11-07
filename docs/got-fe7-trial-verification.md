@@ -87,3 +87,20 @@ The original-controller planner's threat ranking now also consumes the shared
 original combat forecast and movement search, rather than estimating raw
 strength-minus-defense itself. Enemy phase readiness is projected on a copy;
 no live RNG or state is changed. The focused original scenario test still passes.
+
+## Canonical three-trial engine checkpoint
+
+All three new original-controller scenarios now pass legal-input planning and
+shared-plan replay: Eastern Watchpost in 4 turns, Ridge Patrol in 2 turns, and
+Beacon Road in 3 turns. All five original player units survive. The normal RNG
+starts unchanged and carries between stages. The planner protects the required
+lord from a normal counter plus enemy retaliation; it changes player choices,
+not game rules or outcomes. No seed/stat/weapon edits were needed.
+
+The browser's command list is `tests/e2e/originalReleasePlans.ts`. Three focused
+unit tests pass, including save/load after every player and enemy controller
+step, duplicate-save identity, and exact checkpoint retry across all stages.
+Ridge Patrol completes during the original enemy phase when the boss falls to a
+counterattack. Browser result handling must cover that path. The original UI
+adapter is still in flight; TypeScript and actual browser acceptance must be
+rerun after it lands. Prior neutral-combat tests remain separate legacy evidence.

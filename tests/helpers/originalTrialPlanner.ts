@@ -91,7 +91,10 @@ export function deriveOriginalTrial(initial: GameState) {
           const damage = Math.min(target.stats.hp, forecast.attacker.damage * forecast.attacker.attackCount);
           const retaliation = Math.min(actor.stats.hp, forecast.defender.damage * forecast.defender.attackCount);
           const lethal = damage >= target.stats.hp ? 180 : 0;
-          const score = 150 + damage * 15 + forecast.attacker.hit + lethal - retaliation * 12 + base;
+          // Protect a unit from the normal counter plus the next enemy phase.
+          // This is a cautious player choice, never a modified combat rule.
+          const survivalPenalty = retaliation + threatened >= actor.stats.hp ? 2000 : 0;
+          const score = 150 + damage * 15 + forecast.attacker.hit + lethal - retaliation * 12 + base - survivalPenalty;
           candidates.push({ order: { unitId: actor.id, to, action: { type: "attack", itemId, targetId: target.id } }, score });
         }
       }
