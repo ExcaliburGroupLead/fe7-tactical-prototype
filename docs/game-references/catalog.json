@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-06",
+  "updated_on": "2026-11-07",
   "scope": "Game repositories and related references shared by the owner, recovered from conversation and existing project research. Not an exhaustive web directory or blanket adoption approval.",
   "entries": [
     {
@@ -444,6 +444,49 @@
       "status": "reference-candidate-not-adopted",
       "notes": [
         "Repo identification from indexed description was tentative; direct X-link mapping remains unverified. Preserve notices and excluded-font terms."
+      ]
+    },
+    {
+      "id": "pokeapi-sprites",
+      "name": "PokéAPI Sprites",
+      "kind": "repository",
+      "repository_url": "https://github.com/PokeAPI/sprites",
+      "source_urls": [
+        "https://x.com/dextune/status/2119097545620410461",
+        "https://x.com/dextune/status/2119097545981042942",
+        "https://github.com/dextune/pokeapi-sprites",
+        "https://github.com/PokeAPI/sprites"
+      ],
+      "added_on": "2026-11-07",
+      "reviewed_on": "2026-11-07",
+      "reviewed_commit": "1b3b7c0a538dd2226ae08d0d2f8955125075bbd4",
+      "license": "CC0 1.0 repository statement; image copyright expressly reserved to The Pokémon Company. Not blanket sprite-use clearance.",
+      "license_source": "https://github.com/PokeAPI/sprites/blob/1b3b7c0a538dd2226ae08d0d2f8955125075bbd4/LICENCE.txt",
+      "evidence": "Retrieved DEXTUNE's post and thread link on 2026-11-07. The linked dextune/pokeapi-sprites URL returned 404 through GitHub API and webpage retrieval. Independently verified PokeAPI/sprites README and LICENCE.txt at the pinned revision; the mirror's relationship to that repository remains unverified.",
+      "summary": "Downloadable Pokémon sprite collection with default front/back, female and shiny PNG variants, generation-specific art, Dream World SVGs, official-artwork PNGs and Showdown GIFs. README credits Smogon and other contributors.",
+      "possible_use": "Reference for the owner's future Pokémon x Fire Emblem concept: roster/selection portraits, variant indexing and front/back battle presentation. Assess tactical-map silhouettes, movement directions and action coverage separately; these are not established by a battle-sprite collection.",
+      "tags": [
+        "pokemon",
+        "pokémon",
+        "fire-emblem",
+        "future-pokemon-x-fire-emblem",
+        "sprites",
+        "portraits",
+        "battle-animation",
+        "png",
+        "svg",
+        "gif",
+        "asset-rights"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "The user supplied this for a future Pokémon x Fire Emblem project. Keep that idea separate from the FE7 baseline and current GoT release; no game implementation or asset import was requested.",
+        "The original post advertises downloading the collection and links the unavailable dextune/pokeapi-sprites URL. Do not describe that URL as a verified fork, a canonical upstream or a currently usable download.",
+        "Post retrieval returned no image/media URLs. No attached media was visually inspected, and this does not establish that the original post has no media.",
+        "LICENCE.txt starts with an image-copyright notice for The Pokémon Company before its CC0 repository statement. Public availability, CC0 metadata or the README's download instructions do not establish permission to redistribute Pokémon artwork or franchise branding.",
+        "README credits Smogon's custom B&W-style sprites for Pokémon IDs above 650 and other contributors; individual asset provenance and applicable rights require review before reuse.",
+        "PNG/SVG/GIF sets vary in style and dimensions. FE-style directional walk, attack, hurt and defeat frame coverage, species/form completeness and engine-ready timing were not audited.",
+        "No upstream sprites, code or binaries were copied into this project, installed or executed. This is source/documentation review only."
       ]
     },
     {

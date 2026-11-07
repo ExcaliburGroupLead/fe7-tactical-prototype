@@ -1,7 +1,7 @@
 # Game reference directory
 
 A durable, searchable index of game repositories and related links shared by the owner.
-Last catalog update: 2026-11-06. This pass records 24 repository entries (including an owner fork) and 4 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
+Last catalog update: 2026-11-07. This directory records 25 repository entries (including an owner fork) and 4 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
 
 ## Search
 
@@ -185,6 +185,21 @@ These are repository identities, not blanket integration or licensing approvals.
 - Source: https://x.com/songsong/status/2117424693452136731
 - Caution: Repo identification from indexed description was tentative; direct X-link mapping remains unverified. Preserve notices and excluded-font terms.
 
+### PokéAPI Sprites
+
+- Repository: https://github.com/PokeAPI/sprites
+- License summary: CC0 1.0 repository statement, with an express image-copyright notice for The Pokémon Company. This is not blanket permission to reuse Pokémon art or branding.
+- What it is: A downloadable Pokémon sprite collection with default front/back, female and shiny PNG variants, generation-specific art, Dream World SVGs, official-artwork PNGs and Showdown GIFs.
+- Possible use: The owner's **future Pokémon x Fire Emblem** concept: roster/selection portraits, variant indexing and front/back battle presentation. Tactical-map directions and walk/attack/hurt/defeat coverage need separate assessment. Keep this future idea separate from the current FE7 baseline and GoT release.
+- Tags: pokemon, pokémon, fire-emblem, future-pokemon-x-fire-emblem, sprites, portraits, battle-animation, png, svg, gif, asset-rights
+- Evidence: Post/thread retrieved on 2026-11-07. The independently verified [README](https://github.com/PokeAPI/sprites/blob/1b3b7c0a538dd2226ae08d0d2f8955125075bbd4/README.md) and [license](https://github.com/PokeAPI/sprites/blob/1b3b7c0a538dd2226ae08d0d2f8955125075bbd4/LICENCE.txt) are pinned at `1b3b7c0a538dd2226ae08d0d2f8955125075bbd4`. No installation, execution or asset import.
+- Source: https://x.com/dextune/status/2119097545620410461
+- Thread link: https://x.com/dextune/status/2119097545981042942
+- Unresolved link: The thread names https://github.com/dextune/pokeapi-sprites, which returned 404 through both GitHub API and webpage retrieval. Its relationship to PokeAPI/sprites is unverified; do not describe it as a verified fork or usable download.
+- Media limit: Retrieval returned no image/media URLs. No attached media was visually inspected; absence of media in the response is not proof that the post has none.
+- Caution: The README credits Smogon's custom B&W-style sprites for Pokémon IDs above 650 and other contributors. Individual provenance and rights still need review before reuse or distribution.
+- Caution: Styles and dimensions vary. Species/form completeness, tactical animation coverage and engine-ready timing were not audited.
+
 ### Recast Navigation
 
 - Repository: https://github.com/recastnavigation/recastnavigation
@@ -349,6 +364,6 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 
 ## Catalog-pass validation and limits
 
-- JSON parses; ids and canonical repository URLs are unique; all 28 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
+- JSON parses; ids and canonical repository URLs are unique; all 29 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
 - This is a documentation/index change. Game runtime, dependency, browser and build suites were not rerun. No upstream code, art, models or binaries were copied or installed.
-- Next research gaps: resolve the Hugo Duprez post; find a verified Willowmere repository/license if the author publishes one; confirm PixelFX's original-post mapping. Existing research dates are preserved, not represented as new audits.
+- Next research gaps: resolve the DEXTUNE mirror link and selected Pokémon asset rights/animation coverage before adoption; resolve the Hugo Duprez post; find a verified Willowmere repository/license if the author publishes one; confirm PixelFX's original-post mapping. Existing research dates are preserved, not represented as new audits.
