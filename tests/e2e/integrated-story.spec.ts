@@ -119,6 +119,7 @@ test("integrated menu opens tutorial, both chapters, workshop and trials without
   await noOverflow(page, prologue);
   await home(page);
   const wolves = await openChapter(page, "wolves");
+  await activate(wolves.locator("#pause-open"));
   await activate(wolves.locator("#credits-open"));
   await expect(wolves.locator("#menu-dialog")).toBeVisible();
   await activate(wolves.locator("#panel-credits").getByRole("link", { name: "The Others Return", exact: true }));
@@ -126,6 +127,7 @@ test("integrated menu opens tutorial, both chapters, workshop and trials without
   await expect(page.locator("#pov-story-frame")).toHaveCount(0);
   await home(page);
   const secrets = await openChapter(page, "secrets");
+  await activate(secrets.locator("#pause-open"));
   await activate(secrets.locator("#credits-open"));
   await activate(secrets.locator("#panel-credits").getByRole("link", { name: "Return to The Wolves of Winterfell", exact: true }));
   await readyChapter(page, "wolves");
@@ -153,7 +155,7 @@ test("integrated menu opens tutorial, both chapters, workshop and trials without
   await home(page);
 });
 
-test("each chapter resumes, rewinds and resets only its own real passage checkpoint", async ({ game: page }) => {
+test("each chapter resumes, reviews its journal and resets only its own real passage checkpoint", async ({ game: page }) => {
   test.setTimeout(120000);
   const unchanged = await tacticalSentinel(page);
   let wolvesSaved: string | null = null;
@@ -171,9 +173,14 @@ test("each chapter resumes, rewinds and resets only its own real passage checkpo
     await expect(frame.locator("#passage-count")).toHaveText(`4 / ${count(chapter)}`);
     await expect(frame.locator("#story-save-status")).toContainText("Resumed");
     expect(await raw(page, STORY_SAVE_KEYS[chapter])).toBe(saved);
-    await activate(frame.locator("#previous"));
-    await expect(frame.locator("#passage-count")).toHaveText(`3 / ${count(chapter)}`);
-    expect((await checkpoint(page, chapter)).passageIndex).toBe(2);
+    await expect(frame.locator("#previous")).toHaveCount(0);
+    await activate(frame.locator("#journal-open"));
+    await expect(frame.locator("#journal-lines li")).toHaveCount(4);
+    expect(await raw(page, STORY_SAVE_KEYS[chapter])).toBe(saved);
+    await activate(frame.locator("#menu-close"));
+    await page.keyboard.press("ArrowLeft");
+    await expect(frame.locator("#passage-count")).toHaveText(`4 / ${count(chapter)}`);
+    expect((await checkpoint(page, chapter)).passageIndex).toBe(3);
     await activate(frame.locator("#pause-open"));
     await expect(frame.locator("#menu-dialog")).toBeVisible();
     await activate(frame.locator("#restart"));
@@ -208,9 +215,11 @@ test("full Wolves playthrough reloads the ending, replays, then hands off to Sec
   frame = await readyChapter(page, "wolves");
   await expect(frame.locator("body")).toHaveAttribute("data-stage", "ending");
   expect(await raw(page, STORY_SAVE_KEYS.wolves)).toBe(completedSave);
-  await activate(frame.locator("#previous"));
-  await expect(frame.locator("body")).toHaveAttribute("data-stage", "home");
-  await advance(frame);
+  await expect(frame.locator("#previous")).toHaveCount(0);
+  await activate(frame.locator("#ending-journal"));
+  await expect(frame.locator("#journal-lines li")).toHaveCount(TIMELINE.length);
+  await activate(frame.locator("#menu-close"));
+  expect(await raw(page, STORY_SAVE_KEYS.wolves)).toBe(completedSave);
   await activate(frame.locator("#replay"));
   await expect(frame.locator("#passage-count")).toHaveText(`1 / ${TIMELINE.length}`);
   expect((await checkpoint(page, "wolves")).passageIndex).toBe(0);
@@ -316,9 +325,14 @@ test("Secrets earns a balcony through held input but reload and reentry never in
   await expect(frame.locator("#advance")).toBeDisabled();
   await expect(frame.locator("#story-save-status")).toContainText("restart from the ground");
   expect(await raw(page, STORY_SAVE_KEYS.secrets)).toBe(save);
-  await activate(frame.locator("#previous"));
-  await expect(frame.locator("body")).toHaveAttribute("data-stage", "tower");
-  await advance(frame);
+  await expect(frame.locator("#previous")).toHaveCount(0);
+  await activate(frame.locator("#journal-open"));
+  await expect(frame.locator("#journal-lines")).not.toContainText("Reached safe balcony");
+  await activate(frame.locator("#menu-close"));
+  await page.keyboard.press("p");
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "climb");
+  await home(page);
+  frame = await openChapter(page, "secrets");
   await expect(frame.locator("body")).toHaveAttribute("data-stage", "climb");
   await expect(frame.locator("#checkpoint-note")).toContainText("Ground");
   await expect(frame.locator("#heard-lines li")).toHaveCount(0);
@@ -478,6 +492,7 @@ test("standalone chapter Back and Forward restore a live scene and validated sav
       await activate(page.locator("#advance"));
     }
     expect((await checkpoint(page, chapter)).passageIndex).toBe(2);
+    await activate(page.locator("#pause-open"));
     await activate(page.locator("#credits-open"));
     await activate(page.locator("#panel-credits").getByRole("link", {
       name: chapter === "wolves" ? "The Others Return" : "Return to The Wolves of Winterfell", exact: true
@@ -505,4 +520,81 @@ test("standalone chapter Back and Forward restore a live scene and validated sav
   }
   await page.goto("/got-game.html");
   await screen(page, "home");
+});
+
+async function fittedChapter(frame: FrameLocator) {
+  const bounds = await frame.locator("#scene-region").evaluate(node => {
+    const r = node.getBoundingClientRect();
+    return { top:r.top, left:r.left, right:r.right, bottom:r.bottom, width:innerWidth, height:innerHeight,
+      scrollHeight:document.documentElement.scrollHeight, scrollWidth:document.documentElement.scrollWidth };
+  });
+  expect(bounds.top).toBeGreaterThanOrEqual(0); expect(bounds.left).toBeGreaterThanOrEqual(0);
+  expect(bounds.right).toBeLessThanOrEqual(bounds.width+1); expect(bounds.bottom).toBeLessThanOrEqual(bounds.height+1);
+  expect(bounds.scrollHeight).toBeLessThanOrEqual(bounds.height+1); expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.width+1);
+  for (const selector of [".masthead", "#story-controls", "#tower-controls", "#menu-dialog"]) {
+    const control = frame.locator(selector);
+    if (await control.count() && await control.isVisible()) {
+      const fits = await control.evaluate(node => {
+        const r=node.getBoundingClientRect();
+        return r.left>=0 && r.top>=0 && r.right<=innerWidth+1 && r.bottom<=innerHeight+1;
+      });
+      expect(fits, `${selector} stays over the viewport playfield`).toBe(true);
+    }
+  }
+}
+
+test("chapter dialogue advances on scenery or text, keeps controls inert, distinguishes speech and fits the viewport", async ({ game: page }) => {
+  test.setTimeout(120000);
+  const unchanged = await tacticalSentinel(page);
+  for (const chapter of ["wolves", "secrets"] as const) {
+    const frame = await openChapter(page, chapter);
+    await begin(frame, chapter);
+    await expect(frame.locator("#previous")).toHaveCount(0);
+    await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "narration");
+    await expect(frame.locator("#speaker-name")).toHaveText("Narrator");
+    await expect(frame.locator("#dialogue-portrait")).toBeHidden();
+    const opening = await frame.locator("#dialogue-text").textContent();
+    await expect(frame.locator("#advance")).toBeEnabled({timeout:15000});
+    await activate(frame.locator("#dialogue-text"));
+    await expect(frame.locator("#passage-count")).toHaveText(`2 / ${count(chapter)}`);
+    if (chapter === "secrets") {
+      await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "speech");
+      await expect(frame.locator("#speaker-name")).toHaveText("Robert");
+      await expect(frame.locator("#portrait-image")).toHaveAttribute("alt", /^Robert,/);
+    }
+    await expect(frame.locator("#advance")).toBeEnabled({timeout:15000});
+    const scenery=frame.locator(`#${chapter}-canvas`);
+    const size=await scenery.boundingBox(); expect(size).not.toBeNull();
+    const options={position:{x:20,y:Math.floor(size!.height/2)}};
+    if (test.info().project.use.hasTouch) await scenery.tap(options); else await scenery.click(options);
+    await expect(frame.locator("#passage-count")).toHaveText(`3 / ${count(chapter)}`);
+    if (chapter === "wolves") {
+      await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "speech");
+      await expect(frame.locator("#speaker-name")).toHaveText("Eddard Stark");
+      await expect(frame.locator("#portrait-image")).toHaveAttribute("alt", /^Eddard Stark,/);
+      await expect(frame.locator("#portrait-image")).toBeVisible();
+      expect(await frame.locator("#portrait-image").evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    } else {
+      await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "narration");
+      await expect(frame.locator("#dialogue-portrait")).toBeHidden();
+    }
+    const saved=await raw(page,STORY_SAVE_KEYS[chapter]);
+    await activate(frame.locator("#journal-open"));
+    await expect(frame.locator("#journal-lines li")).toHaveCount(3);
+    await expect(frame.locator("#journal-lines")).toContainText(opening!);
+    await expect(frame.locator('#journal-lines li[data-kind="speech"]')).toHaveCount(1);
+    await activate(frame.locator("#journal-lines li").first().locator("p"));
+    await fittedChapter(frame);
+    expect(await raw(page,STORY_SAVE_KEYS[chapter])).toBe(saved);
+    await test.info().attach(`${chapter}-journal-${test.info().project.name}`,{body:await page.screenshot(),contentType:"image/png"});
+    await activate(frame.locator("#menu-close"));
+    await page.keyboard.press("ArrowLeft");
+    expect(await raw(page,STORY_SAVE_KEYS[chapter])).toBe(saved);
+    await fittedChapter(frame);
+    await test.info().attach(`${chapter}-dialogue-${test.info().project.name}`,{body:await page.screenshot(),contentType:"image/png"});
+    await advance(frame);
+    await expect(frame.locator("#passage-count")).toHaveText(`4 / ${count(chapter)}`);
+    await unchanged();
+    await home(page);
+  }
 });

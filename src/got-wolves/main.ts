@@ -1,3 +1,4 @@
+import { ART } from "./assets";
 import { installStoryAdapter } from "../got-story/adapter";
 import { WolvesModel } from "./model";
 import { createWolvesGame } from "./scene";
@@ -5,8 +6,9 @@ import { PrologueAudio } from "../got-prologue/audio";
 import type { Stage } from "./story";
 import "../got-prologue/styles.css";
 import "./styles.css";
+import "../got-story/styles.css";
 
-document.body.classList.add("wolves-chapter");
+document.body.classList.add("wolves-chapter", "story-screen");
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 app.innerHTML = `
@@ -20,7 +22,7 @@ app.innerHTML = `
       <div class="scene-column">
         <div class="scene-heading"><span id="chapter-label">CHAPTER I</span><span class="location"><span aria-hidden="true">◇</span> <span id="location-label">THE NORTH</span></span></div>
         <section class="playfield" aria-label="The North" id="scene-region">
-          <div id="wolves-canvas" aria-label="The North. Characters move with the story; use Previous and Next to follow the scene."></div>
+          <div id="wolves-canvas" aria-label="The North. Characters move with the story. Click or tap the scene to continue; the journal keeps earlier passages."></div>
           <div class="scene-vignette" aria-hidden="true"></div>
           <div class="scene-caption" id="scene-caption" aria-hidden="true">THE NORTH</div>
           <section class="title-overlay" id="title-overlay" aria-labelledby="title-heading">
@@ -29,7 +31,7 @@ app.innerHTML = `
             <p class="title-intro">A boy witnesses his father's duty.<br>On the road home, six lives wait in the snow.</p>
             <button class="primary begin" id="begin" type="button" disabled>Follow Bran <span aria-hidden="true">→</span></button>
             <p class="asset-state" id="asset-state" role="status">Preparing the North…</p>
-            <p class="title-footnote">A directed story · Previous and Next</p>
+            <p class="title-footnote">Tap the scene to continue · Journal keeps your history</p>
           </section>
           <section class="ending-overlay" id="ending-overlay" aria-labelledby="ending-heading" hidden>
             <p class="eyebrow">CHAPTER I COMPLETE</p><div class="title-rule" aria-hidden="true"></div>
@@ -40,12 +42,12 @@ app.innerHTML = `
           </section>
           <div class="resource-error" id="resource-error" role="alert" hidden><p>The chapter could not be opened.</p><span id="resource-message"></span><button type="button" class="primary" id="retry">Reload scene</button></div>
         </section>
-        <section class="dialogue-ribbon" id="story-controls" aria-label="Current dialogue" tabindex="-1">
+        <section class="dialogue-ribbon" id="story-controls" aria-label="Current dialogue" tabindex="-1" data-kind="narration">
+          <div class="dialogue-portrait" id="dialogue-portrait" hidden><img id="portrait-image" alt=""><span class="portrait-source" id="portrait-source">Sprite portrait</span></div>
           <div class="speaker-block"><span class="eyebrow" id="dialogue-kind">YOUR STORY</span><h2 id="speaker-name">The North</h2><span class="speaker-line" aria-hidden="true"></span></div>
           <p class="dialogue-text" id="dialogue-text" aria-live="polite" aria-atomic="true">Bran rides with his father to witness a sentence. The road home will bring a discovery.</p>
           <div class="story-navigation" id="story-navigation" role="group" aria-label="Story navigation" hidden>
-            <button type="button" class="advance-button previous-button" id="previous" disabled><span aria-hidden="true">←</span> Previous<small>LEFT ARROW</small></button>
-            <button type="button" class="advance-button" id="advance">Next <span aria-hidden="true">→</span><small>ENTER / RIGHT ARROW</small></button>
+            <button type="button" class="advance-button" id="advance">Next <span aria-hidden="true">→</span><small>TAP THE SCENE</small></button>
           </div>
         </section>
       </div>
@@ -63,7 +65,7 @@ app.innerHTML = `
     <div class="menu-heading"><div><p class="eyebrow">THE WOLVES OF WINTERFELL</p><h2 id="menu-title">Your place is kept.</h2></div><button type="button" class="close-menu" id="menu-close" aria-label="Close menu and resume">×</button></div>
     <nav class="menu-tabs" aria-label="Menu sections"><button type="button" data-panel="pause">Pause</button><button type="button" data-panel="help">Controls</button><button type="button" data-panel="journal">Journal</button><button type="button" data-panel="credits">About</button></nav>
     <div id="panel-pause" class="menu-panel"><p>The chapter will wait for you.</p><button class="primary" type="button" id="resume">Return to the story <span aria-hidden="true">→</span></button><label class="motion-setting"><input type="checkbox" id="reduced-motion"> Reduce motion and flashes</label><button class="text-control restart-control" type="button" id="restart">Restart from the beginning</button></div>
-    <div id="panel-help" class="menu-panel" hidden><h3>The story moves with you.</h3><p>Read each passage and watch the characters respond. Select Next when you are ready, or Previous to revisit the preceding passage and its scene.</p><dl class="control-list"><div><dt>Next passage</dt><dd>Right arrow, Enter or Space</dd></div><div><dt>Previous passage</dt><dd>Left arrow</dd></div><div><dt>Pause / resume</dt><dd>Escape</dd></div></dl><p>On touch screens, use Previous and Next below the dialogue. Characters travel and act automatically with the text.</p><p class="small-note">The journal records the story. Sound is optional, and reduced motion is available in the menu.</p></div>
+    <div id="panel-help" class="menu-panel" hidden><h3>The story moves with you.</h3><p>Read each passage and watch the characters respond. Click or tap anywhere on the scene or dialogue to continue, or select Next. Menus and other controls do not advance the story. Earlier passages stay in the journal; the story only moves forward.</p><dl class="control-list"><div><dt>Next passage</dt><dd>Right arrow, Enter or Space</dd></div><div><dt>Pause / resume</dt><dd>Escape</dd></div></dl><p>The dialogue and controls stay over the scene. Characters travel and act automatically with the text. Open Journal for previous conversations and actions, or restart explicitly from the menu.</p><p class="small-note">The journal records the story. Sound is optional, and reduced motion is available in the menu.</p></div>
     <div id="panel-journal" class="menu-panel" hidden><h3>A record of the journey.</h3><p id="journal-empty">Your account begins when you follow Bran.</p><ol id="journal-lines" class="journal-lines"></ol></div>
     <div id="panel-credits" class="menu-panel" hidden><h3>A wolf for each child.</h3><p>An original directed adaptation of Bran's first chapter in <em>A Game of Thrones</em> by George R. R. Martin. Narration and dialogue are newly written for this scene.</p><p>The chapter follows Ned's judgment, the dead direwolf and antler, Jon's appeal for five pups, and the discovery of the separate white sixth pup. The execution is conveyed without graphic detail.</p><p>The Winterfell homecoming brings the six pairings together in a compressed scene. Later names are shown for reference; Bran's pup remains unnamed here and is called Summer later.</p><p>Scenery, characters and animated poses use the project's simplified pixel style. The earlier story and its artwork credits are available in <a href="./the-others-return.html">The Others Return</a>.</p><p class="small-note">Ambient wind and story tones are synthesized locally. No external audio recording is used.</p></div>
   </dialog>`;
@@ -82,7 +84,39 @@ const menu = $<HTMLDialogElement>("#menu-dialog");
 const reducedMotion = $<HTMLInputElement>("#reduced-motion");
 try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 catch { reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+// Every active control lives over the same viewport-sized playfield, not below it.
+const playfield = $("#scene-region");
+playfield.prepend($(".masthead"), $(".scene-heading"));
+playfield.append($("#story-controls"), menu);
+$("#story-navigation").prepend($("#passage-count"));
+$("#story-controls").append($("#control-hint"));
+$("#panel-pause").append($("#help-open"), $("#credits-open"));
 const storyAdapter = installStoryAdapter({ chapter: "wolves", model, restart: () => restart(false) });
+playfield.append($(".story-checkpoint"));
+
+
+// Interim faces are head crops of existing chapter sprites, not new portrait art.
+const portraits: Readonly<Record<string, string>> = { "Eddard Stark": ART.walk_ned_0, "Jon Snow": ART.walk_jon_0 };
+const portraitImage = $<HTMLImageElement>("#portrait-image");
+function unavailablePortrait(): void {
+  portraitImage.hidden = true;
+  $("#dialogue-portrait").dataset.missing = "true";
+  $("#portrait-source").textContent = "Portrait unavailable";
+}
+portraitImage.addEventListener("error", unavailablePortrait);
+function renderPortrait(speaker: string | null): void {
+  const holder = $("#dialogue-portrait");
+  holder.hidden = !speaker;
+  if (!speaker) { portraitImage.removeAttribute("src"); portraitImage.alt = ""; return; }
+  const url = portraits[speaker];
+  if (!url) { portraitImage.removeAttribute("src"); unavailablePortrait(); return; }
+  holder.dataset.missing = "false";
+  $("#portrait-source").textContent = "Sprite portrait";
+  portraitImage.hidden = false;
+  portraitImage.alt = `${speaker}, head crop from the existing character sprite`;
+  portraitImage.src = url;
+}
 
 function chapterNumber(stage: Stage): number {
   if (["title", "judgment", "sentence", "lesson"].includes(stage)) return 1;
@@ -117,17 +151,20 @@ function render(): void {
   $("#act-count").innerHTML = `${["I", "II", "III", "IV", "V"][chapter - 1]} <span>/ V</span>`;
   document.querySelectorAll(".chapter-track i").forEach((pip, index) => pip.classList.toggle("reached", index < chapter));
   const line = model.line;
-  const lineKey = `${stage}|${line?.speaker}|${line?.text}`;
+  const lineKey = `${stage}|${line?.kind}|${line?.speaker}|${line?.text}`;
   if (lastDialogue !== lineKey) {
     lastDialogue = lineKey;
-    $("#dialogue-kind").textContent = ending ? "END OF CHAPTER I" : line ? "BRAN I" : "YOUR STORY";
-    $("#speaker-name").textContent = line?.speaker ?? (title ? "The North" : ending ? "A pack begins" : actor);
+    const speaking = line?.kind === "speech";
+    $("#story-controls").dataset.kind = speaking ? "speech" : "narration";
+    renderPortrait(speaking ? line.speaker : null);
+    $("#dialogue-kind").textContent = speaking ? "SPEAKING" : "NARRATION";
+    $("#speaker-name").textContent = speaking ? line.speaker : "Narrator";
     $("#dialogue-text").textContent = line?.text ?? (title ? "Bran rides with his father to witness a sentence. The road home will bring a discovery." : ending ? "The children have given their word. The wolves have a home." : model.beat.title + ".");
   }
-  $("#story-navigation").hidden = title;
+  $("#story-navigation").hidden = title || ending;
+  $("#story-controls").hidden = title || ending;
   $<HTMLButtonElement>("#advance").disabled = !ready || paused || !game?.canAdvance();
-  $<HTMLButtonElement>("#previous").disabled = !ready || paused || !model.canPrevious;
-  $("#control-hint").textContent = title ? "Follow Bran to begin." : ending ? "The chapter is complete. Revisit a passage or begin again." : game?.canAdvance() ? "Read at your pace. Next continues; Previous revisits the scene." : "Watch the scene unfold. Next will be ready in a moment.";
+  $("#control-hint").textContent = title ? "Follow Bran to begin." : ending ? "The chapter is complete. Read the journal, continue or replay." : game?.canAdvance() ? "Tap the scene to continue · Journal keeps your history." : "Watch the scene unfold…";
   $("#passage-count").hidden = title;
   $("#passage-count").textContent = `${Math.min(model.index + 1, model.total)} / ${model.total}`;
   audio.setPaused(paused);
@@ -143,7 +180,8 @@ function renderJournal(): void {
   $("#journal-empty").hidden = model.state.journal.length > 0;
   $("#journal-lines").replaceChildren(...model.state.journal.map((line) => {
     const item = document.createElement("li");
-    const speaker = document.createElement("strong"); speaker.textContent = line.speaker;
+    item.dataset.kind = line.kind;
+    const speaker = document.createElement("strong"); speaker.textContent = line.kind === "speech" ? `${line.speaker} · speaking` : line.kind === "action" ? "Action" : "Narrator";
     const text = document.createElement("p"); text.textContent = line.text;
     item.append(speaker, text); return item;
   }));
@@ -185,12 +223,22 @@ function restart(startImmediately: boolean): void {
   game?.reset(); render();
   $(startImmediately ? "#story-controls" : "#begin").focus();
 }
-function advance(): void { if (ready && game?.canAdvance()) { audio.advance(); game.advance(); } }
-function previous(): void { if (ready && !model.state.paused && model.canPrevious) { game?.previous(); } }
+function advance(): void { if (ready && !menu.open && !model.state.paused && game?.canAdvance()) { audio.advance(); game.advance(); } }
+
+
+// Native clicks/taps on scenery or dialogue advance exactly once. Interactive UI,
+// text selection, menus, title/ending screens and unfinished actions never do.
+playfield.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (event.defaultPrevented || event.button !== 0 || !target || menu.open ||
+    ["title", "ending"].includes(model.state.stage) ||
+    target.closest("button, a, input, select, textarea, summary, dialog, [role=button], [contenteditable], .story-checkpoint, #tower-controls") ||
+    window.getSelection()?.toString()) return;
+  advance();
+});
 
 $("#begin").addEventListener("click", begin);
 $("#advance").addEventListener("click", advance);
-$("#previous").addEventListener("click", previous);
 $("#replay").addEventListener("click", () => restart(true));
 $("#restart").addEventListener("click", () => restart(false));
 $("#resume").addEventListener("click", closeMenu);
@@ -230,10 +278,9 @@ window.addEventListener("keydown", (event) => {
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest("input, select, textarea, [contenteditable=true]")) return;
   if (["Enter", " "].includes(event.key) && target?.closest("button, a")) return;
-  if (!["Enter", " ", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  if (!["Enter", " ", "ArrowRight"].includes(event.key)) return;
   event.preventDefault();
-  if (event.key === "ArrowLeft") previous();
-  else if (model.state.stage === "title") begin();
+  if (model.state.stage === "title") begin();
   else advance();
 });
 document.addEventListener("visibilitychange", () => {

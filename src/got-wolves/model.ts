@@ -14,8 +14,7 @@ export class WolvesModel{
     if(!Number.isInteger(index)||index < -1||index > TIMELINE.length)throw new Error("Unsupported chapter passage.");
     this.state=stateAt(index);
   }
- get beat(){return STORY[this.state.stage]}get beatId(){return `${this.state.stage}:${this.state.lineIndex}`}get index(){return this.state.beatIndex}get total(){return TIMELINE.length}get line():Line|null{return TIMELINE[this.index]?.line??null}get canPrevious(){return !this.state.paused&&this.index>=0}
+ get beat(){return STORY[this.state.stage]}get beatId(){return `${this.state.stage}:${this.state.lineIndex}`}get index(){return this.state.beatIndex}get total(){return TIMELINE.length}get line():Line|null{return TIMELINE[this.index]?.line??null}
  start(){if(this.state.stage==='title'&&!this.state.paused)this.state=stateAt(0)}restart(){this.state=stateAt(-1)}setPaused(value:boolean){this.state.paused=value}
  advance():boolean{if(this.state.paused||this.index<0||this.index>=this.total)return false;this.state=stateAt(this.index+1);return true}
- previous():boolean{if(!this.canPrevious)return false;this.state=stateAt(this.index-1);return true}
 }

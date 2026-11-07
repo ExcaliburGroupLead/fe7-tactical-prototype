@@ -4,7 +4,7 @@ function stateAt(index:number,paused=false):SecretsState {
   const entry=PASSAGES[index],stage:Stage=index<0?"title":entry?.stage??"ending";
   const journal:Line[]=[];
   for(let n=0;n<=Math.min(index,PASSAGES.length-1);n++){
-    if(n===CLIMB_INDEX+1)journal.push(...EXCHANGES.map(l=>({...l})));
+    if(n===CLIMB_INDEX+1)journal.push({kind:"action",speaker:"Bran",text:"Reached the upper window and heard all three exchanges."},...EXCHANGES.map(l=>({...l})));
     const p=PASSAGES[n];journal.push({...STORY[p.stage].lines[p.lineIndex]});
   }
   return {beatIndex:index,stage,lineIndex:entry?.lineIndex??0,paused,
@@ -24,7 +24,6 @@ export class SecretsModel {
   get beat(){return STORY[this.state.stage];}
   get beatId(){return `${this.state.stage}:${this.state.lineIndex}`;}
   get line():Line|null{return this.beat.lines[this.state.lineIndex]??null;}
-  get canPrevious(){return !this.state.paused&&this.index>=0;}
   start():void {if(this.state.stage==="title"&&!this.state.paused)this.state=stateAt(0);}
   restart():void {this.state=stateAt(-1);}
   setPaused(paused:boolean):void {this.state.paused=paused;}
@@ -34,5 +33,4 @@ export class SecretsModel {
     if(this.state.paused||!this.line||this.state.stage==="climb"&&!this.state.climbComplete)return false;
     this.state=stateAt(this.index+1);return true;
   }
-  previous():boolean {if(!this.canPrevious)return false;this.state=stateAt(this.index-1);return true;}
 }

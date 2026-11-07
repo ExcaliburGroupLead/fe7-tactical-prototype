@@ -3,11 +3,14 @@ export interface Pose{x:number;y:number;texture:string;visible:boolean;flip:bool
 export interface Staging{background:'hill'|'road'|'home';cast:Record<string,Pose>;zoom:number;camera:[number,number];fade:number;focus:string|null}
 const clamp=(n:number)=>Math.max(0,Math.min(1,n));const mix=(a:number,b:number,t:number)=>a+(b-a)*clamp(t);
 const p=(texture:string,x:number,y:number,visible=true):Pose=>({texture,x,y,visible,flip:false,alpha:1,scale:1});
-export function beatDuration(stage:Stage,line:number):number{if(stage==='sentence')return line?2600:1500;if(stage==='lesson')return line?300:1500;if(stage==='road')return 3400;if(stage==='discovery')return line?1600:2200;if(stage==='antler')return 1500;if(stage==='plea')return line?300:1500;if(stage==='promise')return line?1800:300;if(stage==='ghost')return line?1800:2400;if(stage==='home')return line?1600:2800;return 300}
+export const STORY_SPEED = 2.5;
+function authoredDuration(stage:Stage,line:number):number{if(stage==='sentence')return line?2600:1500;if(stage==='lesson')return line?300:1500;if(stage==='road')return 3400;if(stage==='discovery')return line?1600:2200;if(stage==='antler')return 1500;if(stage==='plea')return line?300:1500;if(stage==='promise')return line?1800:300;if(stage==='ghost')return line?1800:2400;if(stage==='home')return line?1600:2800;return 300}
+export function beatDuration(stage:Stage,line:number):number{return authoredDuration(stage,line)/STORY_SPEED}
 function walk(body:Pose,from:[number,number],to:[number,number],ms:number,duration:number,cycle:string,reduced:boolean){body.x=mix(from[0],to[0],ms/duration);body.y=mix(from[1],to[1],ms/duration);body.flip=to[0]<from[0];if(!reduced&&ms<duration)body.texture=`walk_${cycle}_${Math.floor(ms/140)%4}`}
 const pups=['grey_wind','lady','nymeria','summer','shaggydog','ghost'];const children=['robb','sansa','arya','bran','rickon','jon'];
 const homeSpots:[[number,number],[number,number],[number,number],[number,number],[number,number],[number,number]]=[[274,310],[384,310],[494,310],[274,400],[384,400],[494,400]];
 export function stageAt(stage:Stage,line:number,elapsed:number,reduced=false):Staging{
+ elapsed *= STORY_SPEED;
  const cast:Record<string,Pose>={ned:p('walk_ned_0',350,316),robb:p('walk_robb_0',480,330),jon:p('walk_jon_0',452,370),bran:p('walk_bran_0',390,390),gared:p('gared_bound',402,286),covered:p('gared_covered',405,308,false),theon:p('theon',535,350),guard1:p('guard',285,300),guard2:p('guard',520,272),stump:p('execution_stump',402,293),mother:p('mother_wolf',430,275,false),sansa:p('sansa',384,310,false),arya:p('arya_home',494,310,false),rickon:p('rickon',384,400,false),catelyn:p('catelyn',540,260,false),horse:p('horse',160,396,false)};
  pups.forEach((id,i)=>cast['pup_'+id]=p('pup_'+id,410+i*12,292,false));
  const out:Staging={background:'hill',cast,zoom:1.35,camera:[404,318],fade:0,focus:null};

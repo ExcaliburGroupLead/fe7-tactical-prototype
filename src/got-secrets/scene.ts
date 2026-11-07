@@ -5,7 +5,8 @@ import type { Stage } from "./story";
 import { GRIPS, PLATFORMS, TowerController, type TowerInput, type TowerState } from "./tower";
 export type Control=keyof TowerInput;
 export interface TowerView {state:Readonly<TowerState>;cue:"quiet"|"warning"|"footsteps";atWindow:boolean}
-export interface SecretsGame {canAdvance():boolean;advance():void;previous():void;reset():void;setReducedMotion(value:boolean):void;setControl(control:Control,pressed:boolean):void;clearControls():void;tower():TowerView;destroy():void}
+export interface SecretsGame {canAdvance():boolean;advance():void;reset():void;setReducedMotion(value:boolean):void;setControl(control:Control,pressed:boolean):void;clearControls():void;tower():TowerView;destroy():void}
+const STORY_SPEED = 2.5;
 const idleInput=():TowerInput=>({left:false,right:false,jump:false,climb:false,listen:false});
 const mix=(a:number,b:number,t:number)=>a+(b-a)*Math.max(0,Math.min(1,t));
 function duration(stage:Stage,line:number):number {if(stage==="arrival"&&line===0)return 1500;if(stage==="push")return line===0?1400:2100;if(stage==="secret")return 900;return 350;}
@@ -49,9 +50,8 @@ class SecretsScene extends Phaser.Scene {
   setReducedMotion(value:boolean):void {this.reduced=value;if(this.loaded)this.paint();}
   setControl(control:Control,pressed:boolean):void {this.inputState[control]=pressed;}
   clearControls():void {this.inputState=idleInput();}
-  canAdvance():boolean {return this.loaded&&!this.model.state.paused&&!!this.model.line&&(this.model.state.stage==="climb"?this.model.state.climbComplete:this.elapsed>=duration(this.model.state.stage,this.model.state.lineIndex));}
+  canAdvance():boolean {return this.loaded&&!this.model.state.paused&&!!this.model.line&&(this.model.state.stage==="climb"?this.model.state.climbComplete:this.elapsed>=duration(this.model.state.stage,this.model.state.lineIndex)/STORY_SPEED);}
   advance():void {if(this.canAdvance()&&this.model.advance()){this.synchronize();this.changed();}}
-  previous():void {if(this.loaded&&this.model.previous()){this.synchronize();this.changed();}}
   private synchronize():void {
     if(this.signature===this.model.beatId)return;
     this.signature=this.model.beatId;this.elapsed=0;this.notifyElapsed=0;this.clearControls();
@@ -90,7 +90,7 @@ class SecretsScene extends Phaser.Scene {
     return climbing&&this.textures.exists(climb)?climb:this.textures.exists(walk)?walk:'bran';
   }
   private paint():void {
-    const {stage,lineIndex}=this.model.state,t=this.elapsed;
+    const {stage,lineIndex}=this.model.state,t=this.elapsed*STORY_SPEED;
     const towerStage=['tower','climb','secret','push'].includes(stage);
     const background=towerStage?'tower':['crypt','proposal'].includes(stage)?'crypt':['letter','aftermath','ending'].includes(stage)?'solar':'courtyard';
     for(const [key,image] of Object.entries(this.backgrounds))image.setVisible(key===background);
@@ -136,6 +136,6 @@ export function createSecretsGame(parent:string,model:SecretsModel,onChange:()=>
   const scene=new SecretsScene(model,onChange,onReady);
   const game=new Phaser.Game({type:Phaser.AUTO,parent,width:768,height:512,backgroundColor:'#0a1418',pixelArt:true,roundPixels:true,scene:[scene],audio:{noAudio:true},
     scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},render:{antialias:false}});
-  return {canAdvance:()=>scene.canAdvance(),advance:()=>scene.advance(),previous:()=>scene.previous(),reset:()=>scene.reset(),setReducedMotion:v=>scene.setReducedMotion(v),
+  return {canAdvance:()=>scene.canAdvance(),advance:()=>scene.advance(),reset:()=>scene.reset(),setReducedMotion:v=>scene.setReducedMotion(v),
     setControl:(key,value)=>scene.setControl(key,value),clearControls:()=>scene.clearControls(),tower:()=>({state:scene.towerController.state,cue:scene.towerController.cue,atWindow:scene.towerController.atWindow}),destroy:()=>game.destroy(true)};
 }

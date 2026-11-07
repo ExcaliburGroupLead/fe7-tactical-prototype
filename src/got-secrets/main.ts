@@ -1,13 +1,15 @@
+import { ART } from "./assets";
 import { installStoryAdapter } from "../got-story/adapter";
 import { SecretsModel } from "./model";
 import { createSecretsGame } from "./scene";
 import { PrologueAudio } from "../got-prologue/audio";
-import { EXCHANGES, type Stage } from "./story";
+import { EXCHANGES, type Line, type Stage } from "./story";
 import type { Control } from "./scene";
 import "../got-prologue/styles.css";
 import "./styles.css";
+import "../got-story/styles.css";
 
-document.body.classList.add("secrets-chapter");
+document.body.classList.add("secrets-chapter", "story-screen");
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 app.innerHTML = `
@@ -21,7 +23,7 @@ app.innerHTML = `
       <div class="scene-column">
         <div class="scene-heading"><span id="chapter-label">CHAPTER II</span><span class="location"><span aria-hidden="true">◇</span> <span id="location-label">WINTERFELL</span></span></div>
         <section class="playfield" aria-label="The North" id="scene-region">
-          <div id="secrets-canvas" aria-label="Winterfell. Follow the story with Previous and Next; control Bran during the tower climb."></div>
+          <div id="secrets-canvas" aria-label="Winterfell. Click or tap the scene to continue; control Bran during the tower climb. The journal keeps earlier passages."></div>
           <div class="scene-vignette" aria-hidden="true"></div>
           <div class="scene-caption" id="scene-caption" aria-hidden="true">WINTERFELL</div>
           <section class="title-overlay" id="title-overlay" aria-labelledby="title-heading">
@@ -48,12 +50,12 @@ app.innerHTML = `
           <div class="touch-controls" role="group" aria-label="Hold a button to move, climb or listen"><button type="button" data-control="left" aria-label="Move left" aria-pressed="false">← <span>Left</span><small>A / ←</small></button><button type="button" data-control="right" aria-label="Move right" aria-pressed="false"><span>Right</span> →<small>D / →</small></button><button type="button" data-control="jump" aria-pressed="false">Jump<small>SPACE</small></button><button type="button" data-control="climb" aria-pressed="false">Climb ↑<small>HOLD W / ↑</small></button><button type="button" data-control="listen" aria-describedby="listen-cue" aria-pressed="false">Listen<small>HOLD E</small></button></div>
           <p class="tower-notice" id="tower-notice"></p><ol class="heard-lines" id="heard-lines" aria-label="Overheard exchanges"></ol>
         </section>
-        <section class="dialogue-ribbon" id="story-controls" aria-label="Current dialogue" tabindex="-1">
+        <section class="dialogue-ribbon" id="story-controls" aria-label="Current dialogue" tabindex="-1" data-kind="narration">
+          <div class="dialogue-portrait" id="dialogue-portrait" hidden><img id="portrait-image" alt=""><span class="portrait-source" id="portrait-source">Sprite portrait</span></div>
           <div class="speaker-block"><span class="eyebrow" id="dialogue-kind">YOUR STORY</span><h2 id="speaker-name">The North</h2><span class="speaker-line" aria-hidden="true"></span></div>
           <p class="dialogue-text" id="dialogue-text" aria-live="polite" aria-atomic="true">The royal visit brings promises, warnings and secrets to Winterfell.</p>
           <div class="story-navigation" id="story-navigation" role="group" aria-label="Story navigation" hidden>
-            <button type="button" class="advance-button previous-button" id="previous" disabled><span aria-hidden="true">←</span> Previous<small>LEFT ARROW</small></button>
-            <button type="button" class="advance-button" id="advance">Next <span aria-hidden="true">→</span><small>ENTER / RIGHT ARROW</small></button>
+            <button type="button" class="advance-button" id="advance">Next <span aria-hidden="true">→</span><small>TAP THE SCENE</small></button>
           </div>
         </section>
       </div>
@@ -71,7 +73,7 @@ app.innerHTML = `
     <div class="menu-heading"><div><p class="eyebrow">WINTERFELL SECRETS</p><h2 id="menu-title">Your place is kept.</h2></div><button type="button" class="close-menu" id="menu-close" aria-label="Close menu and resume">×</button></div>
     <nav class="menu-tabs" aria-label="Menu sections"><button type="button" data-panel="pause">Pause</button><button type="button" data-panel="help">Controls</button><button type="button" data-panel="journal">Journal</button><button type="button" data-panel="credits">About</button></nav>
     <div id="panel-pause" class="menu-panel"><p>The chapter will wait for you.</p><button class="primary" type="button" id="resume">Return to the story <span aria-hidden="true">→</span></button><label class="motion-setting"><input type="checkbox" id="reduced-motion"> Reduce motion and flashes</label><button class="text-control restart-control" type="button" id="restart">Restart from the beginning</button></div>
-    <div id="panel-help" class="menu-panel" hidden><h3>Read. Climb. Listen.</h3><p>Previous and Next guide the story. At the tower, take control of Bran and reach the upper window. Safe balconies keep your place during this visit; a slip returns you to the last one. Reloading restarts the climb and listening from the ground.</p><dl class="control-list"><div><dt>Story passages</dt><dd>Left / right arrow · Enter / Space</dd></div><div><dt>Move on the tower</dt><dd>A / D or left / right arrow</dd></div><div><dt>Jump</dt><dd>Space</dd></div><div><dt>Climb a nearby grip</dt><dd>Hold W or up arrow</dd></div><div><dt>Listen at the window</dt><dd>Hold E during the wind</dd></div><div><dt>Leave the playable passage</dt><dd>Previous button or P</dd></div><div><dt>Pause</dt><dd>Escape</dd></div></dl><p>Touch controls appear beneath the tower. Hold Listen while the wind hides you, and release when footsteps approach. A mistake retries the current exchange; earlier exchanges stay heard.</p><p class="small-note">After all three exchanges, Next continues the fixed story. Reduced motion keeps the controls responsive while limiting decorative movement. Sound is optional.</p></div>
+    <div id="panel-help" class="menu-panel" hidden><h3>Read. Climb. Listen.</h3><p>Click or tap the scene or dialogue to continue, or select Next. The story moves forward; the journal holds earlier conversations and actions. At the tower, take control of Bran and reach the upper window. Safe balconies keep your place during this visit; a slip returns you to the last one. Reloading restarts the climb and listening from the ground.</p><dl class="control-list"><div><dt>Story passages</dt><dd>Right arrow · Enter / Space</dd></div><div><dt>Move on the tower</dt><dd>A / D or left / right arrow</dd></div><div><dt>Jump</dt><dd>Space</dd></div><div><dt>Climb a nearby grip</dt><dd>Hold W or up arrow</dd></div><div><dt>Listen at the window</dt><dd>Hold E during the wind</dd></div><div><dt>Pause</dt><dd>Escape</dd></div></dl><p>Touch controls stay inside the tower playfield. Hold Listen while the wind hides you, and release when footsteps approach. A mistake retries the current exchange; earlier exchanges stay heard.</p><p class="small-note">After all three exchanges, Next continues the fixed story. Reduced motion keeps the controls responsive while limiting decorative movement. Sound is optional.</p></div>
     <div id="panel-journal" class="menu-panel" hidden><h3>A record of the journey.</h3><p id="journal-empty">Your account begins when the king arrives.</p><ol id="journal-lines" class="journal-lines"></ol></div>
     <div id="panel-credits" class="menu-panel" hidden><h3>Secrets behind stone.</h3><p>An original adaptation of the early Winterfell story in <em>A Game of Thrones</em> by George R. R. Martin. Dialogue and narration are newly written.</p><p>The royal request, proposed marriage and letter are compressed into a short sequence. Lysa's accusation is presented as a claim, not established proof. The climbing route and listening intervals are original gameplay.</p><p>The twins remain fully clothed in private conversation. The camera stays outside the window; no sexual acts or nudity are shown. The push is non-graphic, and Bran's survival, coma and later paralysis are stated in the story.</p><p>Artwork uses the project's simplified pixel style. <a href="./wolves-of-winterfell.html">Return to The Wolves of Winterfell</a>.</p><p class="small-note">Wind and story tones are synthesized locally. No external audio recording is used.</p></div>
   </dialog>`;
@@ -90,7 +92,40 @@ const menu = $<HTMLDialogElement>("#menu-dialog");
 const reducedMotion = $<HTMLInputElement>("#reduced-motion");
 try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 catch { reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+// Every active control lives over the same viewport-sized playfield, not below it.
+const playfield = $("#scene-region");
+playfield.prepend($(".masthead"), $(".scene-heading"));
+playfield.append($("#story-controls"), menu);
+$("#story-navigation").prepend($("#passage-count"));
+$("#story-controls").append($("#control-hint"));
+$("#panel-pause").append($("#help-open"), $("#credits-open"));
+playfield.append($("#tower-controls"));
 const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: () => restart(false) });
+playfield.append($(".story-checkpoint"));
+
+
+// Interim faces are head crops of existing chapter sprites, not new portrait art.
+const portraits: Readonly<Record<string, string>> = { Robert: ART.robert, Eddard: ART.ned, Catelyn: ART.catelyn, Cersei: ART.cersei, Jaime: ART.jaime };
+const portraitImage = $<HTMLImageElement>("#portrait-image");
+function unavailablePortrait(): void {
+  portraitImage.hidden = true;
+  $("#dialogue-portrait").dataset.missing = "true";
+  $("#portrait-source").textContent = "Portrait unavailable";
+}
+portraitImage.addEventListener("error", unavailablePortrait);
+function renderPortrait(speaker: string | null): void {
+  const holder = $("#dialogue-portrait");
+  holder.hidden = !speaker;
+  if (!speaker) { portraitImage.removeAttribute("src"); portraitImage.alt = ""; return; }
+  const url = portraits[speaker];
+  if (!url) { portraitImage.removeAttribute("src"); unavailablePortrait(); return; }
+  holder.dataset.missing = "false";
+  $("#portrait-source").textContent = "Sprite portrait";
+  portraitImage.hidden = false;
+  portraitImage.alt = `${speaker}, head crop from the existing character sprite`;
+  portraitImage.src = url;
+}
 
 function chapterNumber(stage: Stage): number {
   if (["title", "arrival"].includes(stage)) return 1;
@@ -110,7 +145,6 @@ function setText(selector:string,text:string):void {const element=$(selector);if
 function renderTower():void {
   const active=model.state.stage==="climb";
   $("#tower-controls").hidden=!active;
-  $("#previous small").textContent=active?"P / PREVIOUS":"LEFT ARROW";
   if(!active||!game)return;
   const view=game.tower(),state=view.state;
   setText("#tower-objective",state.completed?"Conversation heard":view.atWindow?"Listen in the wind":"Reach the upper window");
@@ -143,18 +177,21 @@ function render(): void {
   const chapter = chapterNumber(stage);
   $("#act-count").innerHTML = `${["I", "II", "III", "IV", "V"][chapter - 1]} <span>/ V</span>`;
   document.querySelectorAll(".chapter-track i").forEach((pip, index) => pip.classList.toggle("reached", index < chapter));
-  const line = model.line;
-  const lineKey = `${stage}|${line?.speaker}|${line?.text}`;
+  const line = stage === "climb" && model.state.heard > 0 ? EXCHANGES[model.state.heard - 1] : model.line;
+  const lineKey = `${stage}|${line?.kind}|${line?.speaker}|${line?.text}`;
   if (lastDialogue !== lineKey) {
     lastDialogue = lineKey;
-    $("#dialogue-kind").textContent = ending ? "END OF CHAPTER II" : line ? "WINTERFELL" : "YOUR STORY";
-    $("#speaker-name").textContent = line?.speaker ?? (title ? "The North" : ending ? "The boy who lives" : actor);
+    const speaking = line?.kind === "speech";
+    $("#story-controls").dataset.kind = speaking ? "speech" : "narration";
+    renderPortrait(speaking ? line.speaker : null);
+    $("#dialogue-kind").textContent = speaking ? stage === "climb" ? "OVERHEARD" : "SPEAKING" : "NARRATION";
+    $("#speaker-name").textContent = speaking ? line.speaker : "Narrator";
     $("#dialogue-text").textContent = line?.text ?? (title ? "The royal visit brings promises, warnings and secrets to Winterfell." : ending ? "Bran lives. The secret at the window remains hidden, and the family waits for him to wake." : model.beat.title + ".");
   }
-  $("#story-navigation").hidden = title;
+  $("#story-navigation").hidden = title || ending;
+  $("#story-controls").hidden = title || ending;
   $<HTMLButtonElement>("#advance").disabled = !ready || paused || !game?.canAdvance();
-  $<HTMLButtonElement>("#previous").disabled = !ready || paused || !model.canPrevious;
-  $("#control-hint").textContent = stage === "climb" && !model.state.climbComplete ? "Reach the window and hear three exchanges. Previous leaves the climb." : title ? "Enter Winterfell to begin." : ending ? "The chapter is complete. Revisit a passage or begin again." : game?.canAdvance() ? "Read at your pace. Next continues; Previous revisits the scene." : "Watch the scene unfold. Next will be ready in a moment.";
+  $("#control-hint").textContent = stage === "climb" && !model.state.climbComplete ? "Reach the window and hear three exchanges. Journal keeps your history." : title ? "Enter Winterfell to begin." : ending ? "The chapter is complete. Read the journal, continue or replay." : game?.canAdvance() ? "Tap the scene to continue · Journal keeps your history." : "Watch the scene unfold…";
   $("#passage-count").hidden = title;
   $("#passage-count").textContent = `${Math.min(model.index + 1, model.total)} / ${model.total}`;
   audio.setPaused(paused);
@@ -165,14 +202,21 @@ function render(): void {
 }
 
 function renderJournal(): void {
-  const lines=[...model.state.journal,...(model.state.stage==="climb"?EXCHANGES.slice(0,model.state.heard):[])];
+  const actions: Line[] = [];
+  if (model.state.stage === "climb" && game) {
+    const tower = game.tower().state;
+    for (let balcony = 1; balcony <= tower.checkpoint; balcony++) actions.push({kind:"action", speaker:"Bran", text:`Reached safe balcony ${balcony} of 5.`});
+    if (tower.retries) actions.push({kind:"action", speaker:"Bran", text:`Retried the current exchange ${tower.retries} time${tower.retries === 1 ? "" : "s"}; earlier heard exchanges were kept.`});
+  }
+  const lines=[...model.state.journal,...actions,...(model.state.stage==="climb"?EXCHANGES.slice(0,model.state.heard):[])];
   const journalKey = JSON.stringify(lines);
   if (lastJournal === journalKey) return;
   lastJournal = journalKey;
   $("#journal-empty").hidden = lines.length > 0;
   $("#journal-lines").replaceChildren(...lines.map((line) => {
     const item = document.createElement("li");
-    const speaker = document.createElement("strong"); speaker.textContent = line.speaker;
+    item.dataset.kind = line.kind;
+    const speaker = document.createElement("strong"); speaker.textContent = line.kind === "speech" ? `${line.speaker} · speaking` : line.kind === "action" ? "Action" : "Narrator";
     const text = document.createElement("p"); text.textContent = line.text;
     item.append(speaker, text); return item;
   }));
@@ -217,12 +261,22 @@ function restart(startImmediately: boolean): void {
   game?.reset(); render();
   $(startImmediately ? "#story-controls" : "#begin").focus();
 }
-function advance(): void { if (ready && game?.canAdvance()) { audio.advance(); game.advance(); } }
-function previous(): void { if (ready && !model.state.paused && model.canPrevious) { clearControls(); lastFragments=-1; game?.previous(); } }
+function advance(): void { if (ready && !menu.open && !model.state.paused && game?.canAdvance()) { audio.advance(); game.advance(); } }
+
+
+// Native clicks/taps on scenery or dialogue advance exactly once. Interactive UI,
+// text selection, menus, title/ending screens and unfinished actions never do.
+playfield.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (event.defaultPrevented || event.button !== 0 || !target || menu.open ||
+    ["title", "ending"].includes(model.state.stage) ||
+    target.closest("button, a, input, select, textarea, summary, dialog, [role=button], [contenteditable], .story-checkpoint, #tower-controls") ||
+    window.getSelection()?.toString()) return;
+  advance();
+});
 
 $("#begin").addEventListener("click", begin);
 $("#advance").addEventListener("click", advance);
-$("#previous").addEventListener("click", previous);
 $("#replay").addEventListener("click", () => restart(true));
 $("#restart").addEventListener("click", () => restart(false));
 $("#resume").addEventListener("click", closeMenu);
@@ -276,12 +330,11 @@ window.addEventListener("keydown",event=>{
   if(model.state.stage==="climb"){
     const control=controlKeys[event.key.toLowerCase()];
     if(control){event.preventDefault();setControl(control,true);return;}
-    if(event.key.toLowerCase()==="p"&&!event.repeat){event.preventDefault();previous();return;}
   }
   if(event.repeat)return;
   if(["Enter"," "].includes(event.key)&&target?.closest("button,a"))return;
-  if(!["Enter"," ","ArrowLeft","ArrowRight"].includes(event.key))return;
-  event.preventDefault();if(event.key==="ArrowLeft")previous();else if(model.state.stage==="title")begin();else advance();
+  if(!["Enter"," ","ArrowRight"].includes(event.key))return;
+  event.preventDefault();if(model.state.stage==="title")begin();else advance();
 });
 window.addEventListener("keyup",event=>{const control=controlKeys[event.key.toLowerCase()];if(control)setControl(control,false);});
 window.addEventListener("blur",clearControls);

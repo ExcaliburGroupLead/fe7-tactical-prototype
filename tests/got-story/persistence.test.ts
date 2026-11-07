@@ -104,7 +104,7 @@ describe("canonical state reconstruction", () => {
     const restored = restore(store, "secrets") as SecretsModel;
     expect(restored.state.stage).toBe("secret"); expect(restored.state.heard).toBe(3);
     expect(restored.state.journal.filter(line => EXCHANGES.some(exchange => exchange.text === line.text))).toHaveLength(3);
-    restored.previous(); expect(restored.state.heard).toBe(0); expect(restored.state.climbComplete).toBe(false);
+    restored.restore(CLIMB_INDEX); expect(restored.state.heard).toBe(0); expect(restored.state.climbComplete).toBe(false);
     saveStoryGame(store, "secrets", restored.index);
     expect((restore(store, "secrets") as SecretsModel).advance()).toBe(false);
   });

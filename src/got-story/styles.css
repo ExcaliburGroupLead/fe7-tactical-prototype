@@ -1,0 +1,135 @@
+/* Shared chapter presentation. All controls remain inside one viewport playfield. */
+html:has(body.story-screen), body.story-screen, .story-screen #app { width:100%; height:100%; overflow:hidden; }
+body.story-screen { min-width:0; overscroll-behavior:none; }
+.story-screen .prologue-shell { width:100%; height:100dvh; min-height:0; max-width:none; padding:0; margin:0; }
+.story-screen .story-layout, .story-screen .scene-column { display:block; position:relative; width:100%; height:100%; min-height:0; padding:0; margin:0; }
+.story-screen .playfield, .story-screen[data-stage] .playfield { width:100%; height:100%; min-height:0; max-height:none; aspect-ratio:auto; border:0; box-shadow:none; }
+.story-screen .playfield::after { z-index:1; }
+.story-screen .scene-vignette { pointer-events:none; }
+.story-screen .scene-caption, .story-screen .story-rail, .story-screen .page-footer { display:none; }
+.story-screen .masthead { position:absolute; z-index:7; top:0; left:0; right:0; height:64px; min-height:0; padding:8px 14px; gap:12px; background:linear-gradient(#08151af5,#08151abc); border-bottom:1px solid #bdb99844; }
+.story-screen .wordmark { font-size:12px; min-width:0; line-height:1.2; gap:8px; letter-spacing:.03em; }
+.story-screen .wordmark .mark { font-size:21px; }
+.story-screen .wordmark small { font-size:7px; margin-top:3px; }
+.story-screen .top-controls { gap:4px; }
+.story-screen .top-controls button, .story-screen #pause-open { min-height:44px; padding:8px 10px; font-size:12px; background:#122328e6; border:1px solid #667a78; color:#f1eee0; }
+.story-screen #journal-open { display:block; }
+.story-screen .scene-heading { position:absolute; top:70px; left:16px; right:16px; z-index:2; margin:0; padding:6px 8px; background:#071419ba; font-size:9px; letter-spacing:.1em; pointer-events:none; }
+.story-screen .story-checkpoint { position:absolute; z-index:6; top:105px; right:16px; left:auto; max-width:min(470px,calc(100% - 32px)); margin:0; padding:7px 10px; gap:6px; font-size:10px; background:#0b1c25e8; border:1px solid #8da1a466; }
+.story-screen .story-checkpoint p { flex:1 1 180px; }
+.story-screen .story-checkpoint button { font-size:11px; }
+/* Routine save text stays compact; recovery controls remain actionable. */
+.story-screen .story-checkpoint:not(:has(button:not([hidden]))) { pointer-events:none; opacity:.85; }
+.story-screen .dialogue-ribbon { position:absolute; left:18px; right:18px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:6; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; min-height:0; max-height:46%; overflow:auto; gap:7px 16px; padding:14px 18px; border:2px solid #d5c69d; border-radius:9px; background:#eee7d5f5; color:#1b2932; box-shadow:0 2px 0 #152732,0 8px 25px #0008; cursor:pointer; }
+.story-screen .speaker-block { grid-column:1; display:flex; gap:9px; align-items:baseline; min-width:0; }
+.story-screen .speaker-block h2 { font:700 19px/1.15 Georgia,serif; margin:0; color:#273b4c; }
+.story-screen .speaker-block .eyebrow { font-size:9px; color:#645742; letter-spacing:.09em; }
+.story-screen .speaker-line { display:none; }
+.story-screen .dialogue-text { grid-column:1/-1; max-width:none; font:clamp(16px,1.8vw,22px)/1.45 Georgia,serif; color:#182b37; margin:0; }
+.story-screen .story-navigation { grid-column:2; grid-row:1; margin:0; width:auto; gap:15px; justify-content:flex-end; }
+.story-screen .story-navigation .advance-button { padding:0 6px; min-width:70px; min-height:44px; color:#264b60; font-size:13px; }
+.story-screen .advance-button small { display:none; }
+.story-screen #passage-count { font-size:11px; font-variant-numeric:tabular-nums; color:#53616c; margin:0; white-space:nowrap; }
+.story-screen #control-hint { grid-column:1/-1; margin:0; font-size:11px; line-height:1.3; color:#576567; }
+.story-screen .dialogue-ribbon[data-kind=narration] { background:#0b1d29ef; border-color:#8baab7; color:#e4eaf0; }
+.story-screen .dialogue-ribbon[data-kind=narration] .dialogue-text { color:#e2eaf0; font-style:italic; }
+.story-screen .dialogue-ribbon[data-kind=narration] .speaker-block h2 { color:#e6edf0; }
+.story-screen .dialogue-ribbon[data-kind=narration] .eyebrow, .story-screen .dialogue-ribbon[data-kind=narration] #control-hint, .story-screen .dialogue-ribbon[data-kind=narration] #passage-count, .story-screen .dialogue-ribbon[data-kind=narration] .advance-button { color:#b9d0dc; }
+.story-screen .dialogue-ribbon[data-kind=speech] { padding-left:114px; }
+.story-screen .dialogue-portrait { position:absolute; left:12px; bottom:12px; width:88px; height:100px; border:1px solid #9a8a69; background:#253747; overflow:hidden; image-rendering:pixelated; }
+.story-screen .dialogue-portrait img { position:absolute; width:256px; height:256px; max-width:none; left:var(--face-left,-84px); top:var(--face-top,-88px); image-rendering:pixelated; }
+.story-screen .portrait-source { position:absolute; z-index:1; bottom:0; left:0; right:0; font:8px/1.25 system-ui,sans-serif; text-align:center; padding:2px; background:#0b1829e8; color:#e5e9e3; }
+.story-screen .dialogue-portrait[data-missing=true] { display:flex; align-items:center; justify-content:center; padding:8px; }
+.story-screen .dialogue-portrait[data-missing=true] .portrait-source { position:static; font-size:11px; background:none; }
+.story-screen .title-overlay, .story-screen .ending-overlay { inset:64px 0 0; padding:36px 18px 18px; overflow:auto; justify-content:center; }
+.story-screen .ending-overlay h2 { font-size:clamp(30px,5vh,48px); }
+.story-screen .ending-actions { max-width:700px; gap:10px 18px; }
+.story-screen .ending-actions .primary, .story-screen .ending-actions .quiet { min-height:44px; }
+.story-screen[data-stage=title] .scene-heading, .story-screen[data-stage=ending] .scene-heading { display:none; }
+.story-screen[data-stage=title] .story-checkpoint, .story-screen[data-stage=ending] .story-checkpoint { top:70px; }
+.story-screen .pup-pairings { width:min(500px,100%); grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 18px; }
+.story-screen .pup-pairings dd { font-size:17px; }
+.story-screen #menu-dialog, .story-screen #menu-dialog.integrated-dialog { position:fixed; inset:72px 12px 12px; margin:auto; width:min(660px,calc(100% - 24px)); height:fit-content; max-height:calc(100dvh - 84px); padding:22px; overflow:auto; overscroll-behavior:contain; }
+.story-screen #menu-dialog::backdrop { background:#020b108f; backdrop-filter:blur(2px); }
+.story-screen #panel-pause .text-control { display:block; margin:10px 0; min-height:44px; }
+.story-screen .menu-tabs button, .story-screen .close-menu { min-height:44px; }
+.story-screen .close-menu { min-width:44px; }
+.story-screen .journal-lines li[data-kind=narration] p { font-style:italic; color:#bbd0db; }
+.story-screen .journal-lines li[data-kind=action] { border-color:var(--gold); }
+/* The tower remains real-time gameplay; its controls and dialogue share one overlay. */
+.story-screen .tower-controls { position:absolute; z-index:6; left:18px; right:18px; bottom:max(14px,env(safe-area-inset-bottom)); max-height:48%; overflow:auto; padding:10px 12px; border:1px solid #c2ab79; border-radius:8px; background:#0b1b25f0; }
+.story-screen[data-stage=climb] .dialogue-ribbon { top:100px; bottom:auto; left:18px; right:18px; max-height:23%; padding:10px 14px; }
+.story-screen[data-stage=climb] .dialogue-text { font-size:15px; line-height:1.35; }
+.story-screen[data-stage=climb] #control-hint { display:none; }
+.story-screen[data-stage=climb] .story-checkpoint { top:64px; right:14px; font-size:9px; max-width:calc(100% - 28px); }
+.story-screen .tower-status { gap:8px; }
+.story-screen .tower-status h2 { margin:0; font-size:18px; }
+.story-screen .tower-status .eyebrow { display:none; }
+.story-screen .tower-status>p { margin:0; font-size:10px; max-width:200px; line-height:1.3; }
+.story-screen .listen-cue { font-size:12px; margin:6px 0; padding:4px 8px; line-height:1.4; }
+.story-screen .touch-controls { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.story-screen .touch-controls button { grid-column:auto; min-height:44px; padding:5px 3px; font-size:12px; }
+.story-screen .touch-controls small { font-size:8px; margin-top:2px; }
+.story-screen .listening-meters { gap:15px; margin-bottom:6px; }
+.story-screen .listening-meters progress, .story-screen .listening-meters meter { margin-top:3px; }
+.story-screen .tower-notice { margin:5px 0 0; min-height:0; font-size:10px; line-height:1.3; }
+.story-screen .heard-lines { display:none; } /* Current exchange appears in the dialogue box; full history is in Journal. */
+.story-screen .heard-lines li { font-size:12px; line-height:1.35; }
+.story-screen .heard-lines li:not(:last-child) { display:none; }
+@media(max-width:600px) {
+ .story-screen .masthead { padding:6px 8px; gap:5px; }
+ .story-screen .wordmark { font-size:9px; max-width:132px; }
+ .story-screen .wordmark .mark, .story-screen .wordmark small { display:none; }
+ .story-screen .top-controls { gap:3px; }
+ .story-screen .top-controls button, .story-screen #pause-open { padding:6px; font-size:11px; }
+ .story-screen .dialogue-ribbon { left:8px; right:8px; bottom:max(8px,env(safe-area-inset-bottom)); padding:11px 12px; gap:6px 8px; max-height:44%; }
+ .story-screen .dialogue-text { font-size:16px; line-height:1.4; }
+ .story-screen .speaker-block { display:block; }
+ .story-screen .speaker-block h2 { font-size:17px; }
+ .story-screen .speaker-block .eyebrow { font-size:8px; }
+ .story-screen .story-navigation { gap:5px; }
+ .story-screen .story-navigation .advance-button { min-width:59px; font-size:12px; }
+ .story-screen #control-hint { font-size:10px; }
+ .story-screen .dialogue-ribbon[data-kind=speech] { padding-left:86px; }
+ .story-screen .dialogue-portrait { left:8px; bottom:auto; top:10px; width:68px; height:88px; }
+ .story-screen .dialogue-portrait img { left:calc(var(--face-left,-84px) - 10px); }
+ .story-screen .scene-heading { left:8px; right:8px; }
+ .story-screen .story-checkpoint { right:8px; max-width:calc(100% - 16px); font-size:9px; }
+ .story-screen .title-overlay h1 { font-size:clamp(36px,8vw,54px); }
+ .story-screen .ending-overlay { justify-content:flex-start; padding-top:58px; }
+ .story-screen .ending-overlay h2 { font-size:34px; }
+ .story-screen .pup-pairings { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:340px; gap:7px 18px; }
+ .story-screen .pup-pairings dd { font-size:15px; }
+ .story-screen .ending-overlay .pairing-note { font-size:10px; }
+ .story-screen .ending-actions a { flex-basis:auto; white-space:normal; }
+ .story-screen #menu-dialog { padding:16px; }
+ .story-screen .menu-heading h2 { font-size:25px; }
+ .story-screen .menu-tabs { gap:18px; margin:14px 0; }
+ .story-screen .tower-controls { left:8px; right:8px; bottom:max(8px,env(safe-area-inset-bottom)); padding:8px; }
+ .story-screen[data-stage=climb] .dialogue-ribbon { left:8px; right:8px; top:118px; max-height:24%; }
+ .story-screen[data-stage=climb] .dialogue-text { font-size:13px; }
+ .story-screen .tower-status h2 { font-size:16px; }
+ .story-screen .tower-status>p { font-size:9px; max-width:125px; }
+ .story-screen .listen-cue { font-size:11px; }
+ .story-screen .touch-controls button { font-size:11px; }
+ .story-screen .touch-controls small { font-size:7px; }
+}
+@media(max-height:570px) {
+ .story-screen .masthead { height:50px; padding-block:3px; }
+ .story-screen .scene-heading { top:54px; }
+ .story-screen .story-checkpoint { top:80px; max-width:42%; font-size:8px; }
+ .story-screen .dialogue-ribbon { max-height:45%; padding-block:7px; }
+ .story-screen .dialogue-text { font-size:15px; }
+ .story-screen .title-overlay, .story-screen .ending-overlay { inset:50px 0 0; justify-content:flex-start; padding-top:12px; }
+ .story-screen[data-stage=title] .story-checkpoint, .story-screen[data-stage=ending] .story-checkpoint { top:54px; }
+ .story-screen .ending-overlay h2 { font-size:28px; }
+ .story-screen .title-rule { margin:7px 0; }
+ .story-screen .title-intro, .story-screen .ending-overlay>p:not(.eyebrow) { margin:8px 0; }
+ .story-screen #menu-dialog, .story-screen #menu-dialog.integrated-dialog { inset:54px 8px 8px; max-height:calc(100dvh - 62px); }
+ .story-screen[data-stage=climb] .scene-heading, .story-screen[data-stage=climb] .story-checkpoint { display:none; }
+ .story-screen[data-stage=climb] .dialogue-ribbon { top:58px; right:55%; left:8px; max-height:calc(100% - 66px); }
+ .story-screen[data-stage=climb] .tower-controls { left:47%; right:8px; top:58px; bottom:auto; max-height:calc(100% - 66px); }
+ .story-screen[data-stage=climb] .speaker-block .eyebrow, .story-screen .touch-controls small { display:none; }
+ .story-screen .listen-cue { font-size:10px; }
+ .story-screen .heard-lines li { font-size:11px; }
+}
