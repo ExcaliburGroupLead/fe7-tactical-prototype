@@ -1,7 +1,8 @@
 # Original mechanics parity audit
 
-Updated November 7, 2026. Status: implementation audit and restoration plan,
-not a claim that the GoT build already has parity.
+Updated November 7, 2026. Status: implementation audit, canonical restoration and
+shared-mechanics completion inventory. Passing original-rules parity is a
+necessary checkpoint, not a claim that all shared mechanics are finished.
 
 ## Authority and audit boundary
 
@@ -51,8 +52,10 @@ invent named-cast classes/stats to fill gaps.
   renderer and verify it through real pointer/touch input.
 - **Decision:** data or campaign behavior has no original equivalent. Keep it
   separate/deferred rather than inventing an FE7 rule or claiming parity.
-- **Excluded:** unsupported, guarded or TODO behavior is not an omitted feature
-  to implement as part of this restoration.
+- **Open shared work:** unsupported, guarded or TODO behavior is not restored
+  merely by copying its guard. The owner now wants shared mechanics finished;
+  these gaps need the evidence/specification listed below before implementation.
+  They are not permission to invent FE7 behavior.
 
 ## Movement, range, terrain and occupancy
 
@@ -158,6 +161,57 @@ Complete FE7 emulation; exact FE7 RNG stream; arbitrary weather/fog; status tick
 rules; Take/Give; carrier combat/passenger death; repeated Trade chains; every
 mounted class's Canto; relationship support bonuses; a new XP/promotion/permanent
 loss system; approval for cast stats, deployment or public visibility.
+
+## Shared-mechanics completion inventory
+
+The owner's later clarification expands the goal beyond restoring the existing
+prototype: shared mechanics must be completed for all campaigns. The earlier
+matrix's “Excluded” labels mean **not already implemented in the original**, not
+“finished” or permission to defer the owner's request. No arbitrary deadline
+supersedes quality or verification. The following is the remaining work inventory;
+unknown behavior must be resolved with verified evidence or an explicit game
+specification before its guard is removed.
+
+| Shared capability | Current implementation/evidence | What remains before implementation can be called complete |
+| --- | --- | --- |
+| Take | `tests/rules/reference-observations.test.ts` has an explicit TODO. Ledger records EXT-TAKE-01/02: Lowen takes Eliwood from Marcus, retains commands, Back enters Canto. No `GameAction` or controller menu exists. | Implement the verified transfer/commit/Back scope with reciprocal carrier links, capacity/eligibility and atomic refusal; verify transfer prerequisites and additional Take→Drop/transfer chains separately. Add source-controller, save and actual-input tests. The existing observation alone does not settle every chain. |
+| Give | No action, menu or validated prerequisite/action-economy record. | Verify giver/receiver eligibility, capacity, adjacency, commitment, remaining commands/Canto and passenger state. Then one shared action/controller/UI/save implementation. Do not derive it by simply reversing Take. |
+| Carrier combat and passenger death | Effective carrier SKL/SPD halving is implemented/tested. `actions` rejects attacking when attacker **or target** is carrying. Ledger identifies passenger death as unresolved. | Verify carrier death, passenger survival/placement/action status, terrain/occupancy constraints and nested phase/outcome effects; implement shared outcome handling and corresponding playback/save records. Removing the guard without this handling is incomplete and unsafe. |
+| Fog | Reach helper can encounter hidden opponents and `resolveMovementPath` reports the blocked step; playable action layer rejects fog. | Establish visibility/reveal rules, hidden collision commitment and remaining action semantics, target eligibility, AI visibility, save state and presentation. Add full turn/controller tests, not just the isolated helper test. |
+| Weather movement | Type and lookup hook exist; missing weather tables throw. No playable validated weather data. | Verify per-terrain/per-movement-type rain/snow tables and any timing exceptions; introduce shared content data and boundary tests. Do not substitute generic doubled costs. |
+| Status timing/effects | Types include poison/sleep/silence/berserk; control/item checks partially recognize them. Start-of-phase effects reject any statuses. Poison/terrain order remains unresolved. | Verify damage/rolls, order with healing, countdown/expiry, control/AI effects and cure behavior. Then implement atomic shared phase effects with RNG/save equivalence. Existing sleep/silence eligibility checks do not constitute complete statuses. |
+| Restore/status staves and non-healing items | Types list Restore/status staff and poison cure/resistance boost. Only Heal staff and healing consumables are executable. | Verify target/range/rank/use/effect/timing rules and explicit supported item data; add action/controller/persistence/forecast or confirmation treatment. Type alternatives alone are not shipped behavior. |
+| Recovery AI and exact AI claims | `chooseAiAction` throws for recovery. Stationary/attack-in-range/aggressive are intentionally simple named profiles; exact FE7 tie-breaks are unresolved. | Define or verify recovery selection/path/action behavior. Keep named current profiles truthful; exact FE7 chapter AI needs its own evidence, not guessed priorities. |
+| Repeated/multi-partner Trade | Reducer supports individual exchanges; normal controller intentionally allows one per activation based on established scope. | Verify commitment, menu retention, allowable repeated partners and ending/Canto behavior before lifting UI limit. Add cancellation, inventory-ownership and save round-trip cases. |
+| Expanded Canto class/trigger mappings | Cavalier opt-in and current noncombat triggers are implemented; other mounted classes and transfer triggers are not established. | Verify explicit mappings and triggers. Do not make every mounted/flier class Canto-capable simply because it has `mounted:true`. |
+| Additional objective variants | Defeat-boss/rout/exact-tile seize and defend-turn completion exist. Optional `defend.tile` is represented but not used to detect tile loss. | Define or verify defense-location loss and any new event objectives. Preserve required-unit priority and explicit victory timing. Do not imply every objective type has full scripted-campaign support. |
+| XP/growth/promotion across campaigns | Original battle has none. Separate lab/old GoT experiment has fixed paths and provisional career-XP/growth/reward choices. | Reconcile the shared progression specification with the owner's earlier fixed-class goal and latest single-mechanics direction. Adopt one explicit shared contract, with evidence for any claimed FE7 behavior, then integrate saves/rewards/stat effects. No inferred FE7 XP formula or silent conversion of old saves. |
+| Between-chapter recovery/death | Original engine resolves battle defeat/death and restart. Current canonical trials instantiate original roster/checkpoints; this is trial content, not a permanent-loss/revival campaign system. | Specify shared campaign recovery, persistent resources and death policy; implement once outside story skins with clear edition/migration tests. Do not call full-party trial reset a universal mechanics rule. |
+
+This list follows actual implemented types, guards and documented unresolved
+areas. It does not expand scope to unrelated mechanics merely because another
+Fire Emblem game has them. Each campaign must consume the shared implementation;
+story/art/UI must not silently implement an alternate version.
+
+### Canonical renderer checkpoint
+
+`src/got-pov/originalControllerView.ts` and `originalViewModel.ts` now render the
+original controller directly, with all currently implemented weapon/item/staff,
+Trade/Rescue/Drop/Canto and eligible Seize controls. Grid range/path data comes
+from `src/rules/movement.ts`. Actual command return values flow to a separate
+committed-animation callback; no resolver is replayed. New read-only command
+presentation tests compare state and results with direct controller calls.
+
+`temporarySupportIds` is a **presentation annotation only**: only existing
+player-faction units can be colored yellow. The original scenario contains no
+temporary support recruit, and the Journal states that honestly. Control and
+hostility remain original controller decisions.
+
+Fresh scoped check for that checkpoint: TypeScript and **107 tests plus one
+existing Take TODO** pass across the original rules and new command presentation
+suite. This is not browser, pixel, full shared-mechanics or cross-campaign
+completion. Canonical save/host/forecast/animation integration is coordinated
+separately; exact final-head private CI remains required.
 
 ## Validation and restart
 

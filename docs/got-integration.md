@@ -118,3 +118,9 @@ execution and screenshot review remain pending private CI because local
 Chromium cannot create sockets. This checkpoint restores implemented baseline
 mechanics; the broader unfinished shared-mechanics inventory and quality gates
 remain open in [shared engine completion](shared-engine-completion.md).
+
+The canonical help copy now describes original class-specific movement,
+finite staff/items, inventory/support/Canto, defeat-boss/protect objectives and
+rollback boundaries. Removed obsolete care-charge/beacon/XP instructions from
+new-game help; those experiments remain confined to labeled legacy editions.
+TypeScript and diff checks passed after this copy correction.

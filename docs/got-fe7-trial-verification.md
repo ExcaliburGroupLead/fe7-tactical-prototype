@@ -123,3 +123,15 @@ TypeScript passes and browser discovery lists 52 cases across the five configure
 projects. No browser has been launched locally; these scripts still require
 private CI actual-input execution. Additional original support-action inputs are
 being prepared next.
+
+Original support acceptance scripts are now prepared for all configured browser
+projects: mounted Rescue, restricted remaining-movement Canto and rollback,
+mid-Canto save/reload, next-turn Drop and passenger action spending; Trade preview
+cancel, confirmed transfer and committed foot Back; disabled full-health item
+use, legal Vulnerary healing, durability and repeated-load integrity. Every
+sequence was first verified through the unchanged original controller from its
+normal starting company. No browser state fixture is used for these sequences.
+
+Local focused checks: 6 canonical trial/support plan tests pass and TypeScript
+passes. Release discovery now lists 67 cases in 5 files across five projects.
+Browser execution and screen inspection remain pending private CI, not passed.
