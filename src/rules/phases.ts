@@ -1,5 +1,5 @@
 import type { GameState, Phase } from "./types";
-import { performAction } from "./actions";
+import { performAction, type ActionResult } from "./actions";
 import { chooseAiAction } from "./ai";
 import { evaluateObjective } from "./objectives";
 import { canControl, isOnMap } from "./stats";
@@ -24,15 +24,16 @@ export function advancePhase(state: GameState): void {
   Object.assign(state, draft);
 }
 
-export function runAiUnit(state: GameState, unitId: string): void {
+export function runAiUnit(state: GameState, unitId: string): ActionResult[] {
   if (state.phase === "player") throw new Error("Player units require player commands");
-  if (!availableUnits(state).some((unit) => unit.id === unitId)) return;
+  if (!availableUnits(state).some((unit) => unit.id === unitId)) return [];
   const draft = structuredClone(state);
   const first = chooseAiAction(draft, unitId);
-  performAction(draft, first);
+  const results = [performAction(draft, first)];
   if (first.type === "move") {
     const next = chooseAiAction(draft, unitId);
-    performAction(draft, next.type === "attack" ? next : { type: "wait", unitId });
+    results.push(performAction(draft, next.type === "attack" ? next : { type: "wait", unitId }));
   }
   Object.assign(state, draft);
+  return results;
 }

@@ -1,7 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { applyBattleAction } from "../../src/got-pov/battle";
 import { createPovState, startEncounter } from "../../src/got-pov/campaign";
-import { buildPrecombatForecast } from "../../src/got-pov/combatForecast";
+import { BattleController } from "../../src/battleController";
+import { createPlayableScenario } from "../../src/content/playableScenario";
+import { buildOriginalPrecombatForecast, buildPrecombatForecast } from "../../src/got-pov/combatForecast";
 import { buildFe7Battle } from "../../src/got-pov/fe7Adapter";
 import { forecastCombat, resolveCombat } from "../../src/rules/combat";
 import { makeFixedRandom } from "../../src/rules/random";
@@ -101,5 +103,45 @@ describe("restored precombat comparison", () => {
     expect(shown.explanation).toContain("Legacy guaranteed-hit");
     for (const side of [shown.attacker, shown.defender]) expect(side.hpAfter).toBe(committed.state.units.find(unit => unit.id === side.id)!.hp);
     expect(battle).toEqual(before);
+  });
+});
+
+
+describe("canonical original-controller forecast", () => {
+  test("the GoT comparison is the controller's original forecast, including a selected weapon", () => {
+    const controller = new BattleController(createPlayableScenario);
+    controller.state.units.bandit.position = { x: 2, y: 5 };
+    controller.clickTile({ x: 1, y: 5 }); controller.clickTile({ x: 1, y: 5 });
+    const sword = controller.state.units.lord.inventory.find(id => controller.state.itemInstances[id].definitionId === "ironSword")!;
+    controller.chooseWeapon(sword); controller.clickTile({ x: 2, y: 5 });
+    const before = structuredClone(controller.state), rng = controller.state.rngState;
+    const expected = controller.forecast()!;
+    const shown = buildOriginalPrecombatForecast(controller.previewState(), "lord", "bandit");
+    for (const side of ["attacker", "defender"] as const) expect(shown[side]).toMatchObject({
+      damage: expected[side].damage, hit: expected[side].hit, crit: expected[side].crit,
+      attackSpeed: expected[side].attackSpeed, attackCount: expected[side].attackCount
+    });
+    expect(shown.attacker.name).toBe(controller.state.units.lord.name);
+    expect(shown.attacker.className).toBe(controller.state.classes.lord.name);
+    expect(controller.state).toEqual(before); expect(controller.state.rngState).toBe(rng);
+    const direct = controller.previewState(); resolveCombat(direct, "lord", "bandit");
+    controller.confirmCombat();
+    expect(controller.state.units.lord.stats.hp).toBe(direct.units.lord.stats.hp);
+    expect(controller.state.units.bandit.stats.hp).toBe(direct.units.bandit.stats.hp);
+    expect(controller.state.rngState).toBe(direct.rngState);
+  });
+
+  test("canonical carrier effective stats and unarmed counters are not replaced with neutral defaults", () => {
+    const state = createPlayableScenario();
+    state.units.cavalier.position = { x: 3, y: 5 };
+    state.units.bandit.position = { x: 4, y: 5 };
+    state.units.cavalier.rescuedUnitId = "archer"; state.units.archer.carriedBy = "cavalier";
+    const actual = forecastCombat(state, "cavalier", "bandit");
+    const shown = buildOriginalPrecombatForecast(state, "cavalier", "bandit");
+    expect(shown.attacker.attackSpeed).toBe(actual.attacker.attackSpeed);
+    expect(shown.attacker.hit).toBe(actual.attacker.hit);
+    delete state.units.bandit.equippedItemId; state.units.bandit.inventory = [];
+    const unarmed = buildOriginalPrecombatForecast(state, "cavalier", "bandit");
+    expect(unarmed.defender).toMatchObject({ hit: null, crit: null, damageLabel: "—", canAttack: false, uses: "0" });
   });
 });

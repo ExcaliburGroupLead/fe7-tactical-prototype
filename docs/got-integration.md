@@ -90,3 +90,31 @@ until another campaign, and withdrew the end-of-day deadline. Follow
 [shared engine completion](shared-engine-completion.md) for the expanded inventory,
 quality gates, dependencies and provisional estimates. The canonical controller
 work is a foundation checkpoint; copying its TODOs is not full shared completion.
+
+### Canonical original-controller checkpoint
+
+The release's new-game path now uses the actual original `GameState` and
+`BattleController`, not the neutral GoT reducer. GoT's host owns navigation,
+viewport presentation and storage routing only. The canonical view delegates
+movement, equipment, staff/items, Trade, Rescue/Drop, Canto, phases, AI and
+objectives to that controller. Separate explicit menu choices retain both older
+GoT editions and never migrate their raw saves. New canonical saves use
+`got-original:save:v1`; uncommitted moves normalize to the original rollback
+anchor while committed inventory/support/Canto and RNG survive reload.
+
+The forecast takes `controller.previewState()` and the same original
+`forecastCombat` output. Actual animation consumes the original resolver's
+returned rounds once; misses, criticals, sequential HP, counters and follow-ups
+remain facts from the committed action. Skip, reduced motion, Home and reload
+must not re-resolve combat. The original company and all three trial plans are
+covered by deterministic input-plan replay; the GoT XP/promotion experiment is
+explicitly separate, not silently used as original progression.
+
+Current local integrated checks: **578 unit tests passed, 1 existing TODO**,
+TypeScript passed, guarded release build passed with **139 runtime files**,
+and diff checks passed. The new actual-input forecast, cancellation, save,
+interruption and landscape/touch cases are authored and discoverable. Browser
+execution and screenshot review remain pending private CI because local
+Chromium cannot create sockets. This checkpoint restores implemented baseline
+mechanics; the broader unfinished shared-mechanics inventory and quality gates
+remain open in [shared engine completion](shared-engine-completion.md).

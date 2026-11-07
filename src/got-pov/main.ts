@@ -7,6 +7,7 @@ import { attackRangeTiles, enemyThreatTiles } from "./tacticalInspection";
 import { previewWalkDuration, previewWalkPath } from "./tacticalPresentation";
 import { buildPrecombatForecast } from "./combatForecast";
 import { renderForecastPanel } from "./forecastPanel";
+import { OriginalTacticsHost } from "./originalHost";
 import { buildCombatClips } from "./combatPresentation";
 import { createCombatPlayer, figureMarkup } from "./combatPlayer";
 import { loadSave, saveGame, type SaveStorage } from "./persistence";
@@ -25,6 +26,7 @@ const storage: SaveStorage = {
   setItem: (key, value) => window.localStorage.setItem(key, value),
   removeItem: key => window.localStorage.removeItem(key)
 };
+let canonicalMode = isRelease;
 let state = createPovState("fixed", isRelease ? "fe7" : undefined);
 let home = isRelease;
 let resumeAvailable = false;
@@ -69,6 +71,7 @@ try {
 } catch { /* Chapter navigation still works without storage. */ }
 function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
 function openStory(chapter: StoryChapter | "workshop") {
+  originalHost?.leave();
   clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
   storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
   if (chapter !== "workshop") {
@@ -77,7 +80,7 @@ function openStory(chapter: StoryChapter | "workshop") {
   }
 }
 
-const loaded = loadSave(storage, saveKey);
+const loaded = isRelease ? { status: "missing" as const } : loadSave(storage, saveKey);
 if (loaded.status === "valid") { state = loaded.state; resumeAvailable = true; opening = state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry; saveStatus = "Loaded local save."; }
 else if (loaded.status === "invalid") { recovery = true; autosaveBlocked = true; saveError = `${loaded.message} The saved data has been preserved.`; }
 else if (loaded.status === "unavailable") { saveError = loaded.message; saveStatus = "Storage unavailable; progress is only in this session."; }
@@ -109,7 +112,28 @@ const view = root.querySelector<HTMLElement>("#pov-view")!;
 const dialog = root.querySelector<HTMLDialogElement>("#pov-dialog")!;
 const helpDialog = root.querySelector<HTMLDialogElement>("#pov-help-dialog");
 const journalDialog = root.querySelector<HTMLDialogElement>("#pov-journal-dialog")!;
-root.querySelector("#pov-journal")!.addEventListener("click", () => { renderJournal(); journalDialog.showModal(); });
+let originalPlaybackDone: (() => void) | undefined;
+const originalHost = isRelease ? new OriginalTacticsHost({
+  storage, reducedMotion,
+  onStatus: (message, error = "") => {
+    saveStatus = message; saveError = error;
+    root.querySelector("#pov-status")!.textContent = message;
+    root.querySelector("#pov-save-error")!.textContent = error;
+  },
+  onScreenChange: () => render(),
+  onExit: () => safely(returnHome),
+  playClips: (clips, done) => {
+    originalPlaybackDone = done;
+    combatPlayer.play(clips, reducedMotion);
+    view.inert = true;
+    document.body.dataset.povPlayback = "playing";
+    requestAnimationFrame(() => root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true }));
+  },
+  cancelPresentation: () => { originalPlaybackDone = undefined; combatPlayer.cancel(); view.inert = false; },
+  confirm
+}) : undefined;
+if (originalHost?.hasResume && (originalHost.stage > 0 || originalHost.screen !== "briefing")) opening = false;
+root.querySelector("#pov-journal")!.addEventListener("click", () => { if (canonicalMode && originalHost?.openJournal()) return; renderJournal(); journalDialog.showModal(); });
 root.querySelector("#pov-journal-close")!.addEventListener("click", () => journalDialog.close());
 root.querySelector("#pov-help")?.addEventListener("click", () => helpDialog?.showModal());
 root.querySelector("#pov-help-close")?.addEventListener("click", () => helpDialog?.close());
@@ -117,6 +141,8 @@ const motionControl = root.querySelector<HTMLInputElement>("#pov-reduced-motion"
 motionControl.checked = reducedMotion;
 const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-combat-host")!, {
   onComplete: () => {
+    const done = originalPlaybackDone; originalPlaybackDone = undefined;
+    view.inert = false; done?.();
     render();
     if (!isRelease && !home && !opening) requestAnimationFrame(() => {
       (state.screen === "results" ? view : root.querySelector(".pov-battle-status"))?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -126,6 +152,7 @@ const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-co
 motionControl.addEventListener("change", () => {
   reducedMotion = motionControl.checked;
   try { localStorage.setItem("got-pov:reduced-motion:v1", String(reducedMotion)); } catch { /* The preference still applies in this session. */ }
+  originalHost?.setReducedMotion(reducedMotion);
   if (reducedMotion && combatPlayer.isPlaying()) combatPlayer.skip();
 });
 
@@ -177,12 +204,13 @@ function announcePhase() {
 function clearAI() { if (aiTimer) clearTimeout(aiTimer); aiTimer = undefined; }
 
 function persist() {
+  if (canonicalMode && originalHost) { originalHost.save(); return; }
   if (autosaveBlocked) { saveStatus = "Playing without saving; the invalid saved data is preserved."; return; }
   const result = saveGame(storage, state, saveKey);
   if (result.ok) { saveStatus = "Saved locally."; saveError = ""; }
   else { saveStatus = "Progress is only in this session; save failed."; saveError = result.message; }
 }
-function cancelPlayback() { combatPlayer.cancel(); view.inert = false; view.classList.remove("pov-playback-locked"); }
+function cancelPlayback() { originalPlaybackDone = undefined; combatPlayer.cancel(); view.inert = false; view.classList.remove("pov-playback-locked"); }
 function commit(next: PovState) { clearAI(); cancelPlayback(); state = next; resumeAvailable = true; clearControl(); persist(); }
 function commitTransition(transition: CampaignTransition) {
   const before = state.battle;
@@ -243,6 +271,7 @@ root.querySelector("#pov-save")!.addEventListener("click", () => safely(() => {
 }));
 root.querySelector("#pov-load")!.addEventListener("click", () => safely(() => {
   leaveStory(); clearAI(); cancelPlayback();
+  if (canonicalMode && originalHost) { originalHost.load(); home = false; opening = false; return; }
   const result = loadSave(storage, saveKey);
   if (result.status === "valid") { clearAI(); clearControl(); state = result.state; resumeAvailable = true; home = false; opening = false; recovery = false; autosaveBlocked = false; saveError = ""; saveStatus = "Loaded local save."; }
   else if (result.status === "missing") { saveStatus = "No saved game found; the current run is unchanged."; }
@@ -252,12 +281,14 @@ function newCampaign() {
   leaveStory();
   const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true, ...(isRelease ? { key: RELEASE_TUTORIAL_SAVE_KEY } : {}) });
   if (!reset.ok && (!isRelease || resumeAvailable)) throw new Error(reset.message);
+  canonicalMode = isRelease;
   saveKey = isRelease ? POV_FE7_SAVE_KEY : POV_SAVE_KEY;
+  originalHost?.reset();
   clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
 }
 root.querySelector("#pov-new")!.addEventListener("click", () => confirm("Start a new campaign?", isRelease ? "Start a restored-mechanics campaign and reset its tutorial and current restored save? Older guaranteed-hit saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign));
-root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
-function returnHome() { leaveStory(); clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollTo({ top: 0, behavior: "instant" })); }
+root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
+function returnHome() { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollTo({ top: 0, behavior: "instant" })); }
 root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
 root.querySelector("#pov-story-menu")?.addEventListener("click", () => safely(returnHome));
 window.addEventListener("message", event => {
@@ -307,6 +338,10 @@ function back() {
 }
 document.addEventListener("keydown", event => {
   if (isRelease) keyboardInput = true;
+  if (canonicalMode) {
+    if (event.key === "Escape" && combatPlayer.isPlaying()) { event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); }
+    return;
+  }
   if (event.key !== "Escape" || dialog.open || helpDialog?.open || journalDialog.open || home || storyChapter) return;
   event.preventDefault();
   if (combatPlayer.isPlaying()) combatPlayer.skip();
@@ -550,6 +585,13 @@ function renderBattleLog(parent: HTMLElement) {
 function renderJournal() {
   const content = root.querySelector<HTMLElement>("#pov-journal-content")!;
   content.replaceChildren();
+  if (canonicalMode && originalHost) {
+    heading(content, `${originalHost.name} · Action history`, "h3");
+    paragraph(content, "Original mechanics company. Story dialogue stays in each chapter's Journal.", "pov-muted");
+    const log = document.createElement("ol"); log.id = "pov-log";
+    for (const entry of [...originalHost.battle.log].reverse()) { const line = document.createElement("li"); line.textContent = entry; log.append(line); }
+    content.append(log); return;
+  }
   paragraph(content, "Company Trials · neutral training company. Named story characters and their conversations remain in each chapter's Journal.", "pov-muted");
   const legend = document.createElement("div"); legend.className = "pov-team-legend";
   legend.innerHTML = '<span class="team-player">Blue · Player</span><span class="team-enemy">Red · Enemy</span><span class="team-neutral">Green · Unplayable</span><span class="team-support">Yellow · Temporary support</span>';
@@ -605,31 +647,48 @@ function renderRecovery() {
 }
 
 function renderHome() {
+  originalHost?.destroyView();
   const panel = card(view, "Company Trials"); panel.id = "pov-home-screen";
-  paragraph(panel, "Begin with a ranging beyond the Wall, then lead a soldier, archer and field medic through three tactical encounters. Train the company, earn promotions, and secure the final beacon.");
-  if (resumeAvailable) {
-    const encounter = getEncounter(state.battle.encounterId);
-    paragraph(panel, `Your company: ${encounter.name} · Encounter ${encounterIndex(encounter.id) + 1} of ${encounters.length}${state.battle.outcome ? ` · ${state.battle.outcome === "victory" ? "Victory" : "Defeat"}` : state.screen === "battle" ? ` · Turn ${state.battle.turn}` : " · Ready to begin"}.`);
-    const next = button(panel, state.battle.combatModel === "exchange" ? "Continue legacy campaign" : "Continue", () => { home = false; clearControl(); }); next.id = "pov-continue";
+  paragraph(panel, "Begin with a ranging beyond the Wall, then command the original company through three tactical trials. GoT supplies the story and presentation; the original grid game's rules control the battles.");
+  if (originalHost?.hasResume || (canonicalMode && resumeAvailable)) {
+    paragraph(panel, `Original mechanics · ${originalHost!.name} · Trial ${originalHost!.stage + 1} of 3.`);
+    const next = button(panel, "Continue", () => {
+      canonicalMode = true; home = false; clearControl();
+      if (originalHost!.stage > 0 || originalHost!.screen !== "briefing") opening = false;
+      else {
+        const tutorial = loadTutorialSave(storage, RELEASE_TUTORIAL_SAVE_KEY);
+        opening = tutorial.status === "valid" && tutorial.checkpoint.passageIndex !== TIMELINE.length;
+      }
+    }); next.id = "pov-continue";
   }
-  const legacy = loadSave(storage, POV_RELEASE_SAVE_KEY);
-  if (saveKey !== POV_RELEASE_SAVE_KEY && legacy.status === "valid") {
-    paragraph(panel, "An older guaranteed-hit campaign is preserved separately. It keeps its original rules and progress.", "pov-muted");
-    const continueLegacy = button(panel, "Continue legacy campaign", () => {
-      const saved = loadSave(storage, POV_RELEASE_SAVE_KEY);
-      if (saved.status !== "valid") throw new Error("The legacy save could not be loaded; its data has not been changed.");
-      leaveStory(); clearAI(); cancelPlayback(); clearControl();
-      state = saved.state; saveKey = POV_RELEASE_SAVE_KEY; resumeAvailable = true;
-      home = false; opening = false; recovery = false; autosaveBlocked = false; saveError = "";
-      saveStatus = "Legacy guaranteed-hit campaign loaded. New game uses restored mechanics in a separate save.";
-    }); continueLegacy.id = "pov-continue-legacy";
-  } else if (legacy.status === "invalid") paragraph(panel, "An unreadable legacy save is preserved. Starting a new game will not replace it.", "pov-muted");
+  if (originalHost?.loadError) {
+    paragraph(panel, `The original-rules save could not be read: ${originalHost.loadError} Its bytes are preserved.`, "pov-muted");
+    button(panel, "Recover original save", () => { canonicalMode = true; home = false; opening = false; originalHost.load(); });
+  }
   const start = button(panel, "Start new game", () => {
-    if (resumeAvailable || autosaveBlocked) confirm("Start a new campaign?", "Replace this edition's current campaign and tutorial progress? Earlier demo saves remain unchanged.", newCampaign);
+    if (originalHost?.hasResume || originalHost?.loadError || resumeAvailable) confirm("Start a new campaign?", "Replace the original-mechanics campaign and tutorial progress? All older edition saves remain unchanged.", newCampaign);
     else newCampaign();
   }); start.id = "pov-start-campaign";
-  paragraph(panel, "Progress saves automatically in this browser. Read the ordered attack forecast, use Back before committing, and choose Reduced motion whenever you prefer.", "pov-muted");
-  paragraph(panel, "New games restore the original combat rules: calculated hit and critical chances, weapon triangle, terrain, attack speed and durability. Older guaranteed-hit saves remain available in legacy mode.", "pov-muted");
+  paragraph(panel, "Movement, equipment, combat forecasts, items, staff healing, Trade, Rescue, Drop, Canto, turns and enemy actions use the original controller. New trials restore the original company; XP and promotions belong only to the older progression experiment.", "pov-muted");
+  const legacy = loadSave(storage, POV_RELEASE_SAVE_KEY);
+  const intermediate = loadSave(storage, POV_FE7_SAVE_KEY);
+  for (const [result, key, label, id] of [
+    [legacy, POV_RELEASE_SAVE_KEY, "Continue legacy campaign", "pov-continue-legacy"],
+    [intermediate, POV_FE7_SAVE_KEY, "Continue earlier combat build", "pov-continue-combat-build"]
+  ] as const) {
+    if (result.status === "valid") {
+      paragraph(panel, key === POV_RELEASE_SAVE_KEY ? "Older guaranteed-hit campaign preserved separately." : "Earlier combat-only edition preserved separately; it still uses the old movement and progression experiment.", "pov-muted");
+      const resume = button(panel, label, () => {
+        const saved = loadSave(storage, key);
+        if (saved.status !== "valid") throw new Error("The older save could not be loaded; its data has not been changed.");
+        originalHost?.leave(); canonicalMode = false;
+        leaveStory(); clearAI(); cancelPlayback(); clearControl(); state = saved.state; saveKey = key; resumeAvailable = true;
+        home = false; opening = false; recovery = false; autosaveBlocked = false; saveError = "";
+        saveStatus = key === POV_RELEASE_SAVE_KEY ? "Legacy guaranteed-hit campaign loaded. New game uses original mechanics in a separate save." : "Earlier combat-only build loaded. New game uses the full original controller.";
+      }); resume.id = id;
+    } else if (result.status === "invalid") paragraph(panel, "An unreadable older-edition save is preserved; starting a new game will not replace it.", "pov-muted");
+  }
+  paragraph(panel, "Progress saves automatically in this browser. Preview the attack before committing; cancel spends nothing. Saves remain tied to this browser profile and address.", "pov-muted");
   const chapters = card(view, "Story chapters & character art"); chapters.id = "pov-story-menu-panel";
   paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets, then return to Company Trials. The authored cast and story outcomes stay separate from the neutral tactical training company.");
   if (lastStoryChapter) button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
@@ -644,7 +703,7 @@ function render() {
   cancelWalk();
   const playing = combatPlayer.isPlaying();
   document.body.dataset.povPlayback = playing ? "playing" : "idle";
-  document.body.dataset.povCombatModel = state.battle.combatModel ?? "legacy";
+  document.body.dataset.povCombatModel = canonicalMode ? "original" : state.battle.combatModel ?? "legacy";
   root.querySelector("#pov-status")!.textContent = saveStatus;
   root.querySelector("#pov-save-error")!.textContent = saveError;
   root.querySelector("#pov-error")!.textContent = errorText;
@@ -670,6 +729,19 @@ function render() {
   (root.querySelector("#pov-save") as HTMLButtonElement).disabled = recovery || opening || !!storyChapter;
   (root.querySelector("#pov-prologue") as HTMLButtonElement).disabled = recovery;
   root.querySelector("#pov-prologue")!.textContent = opening ? (isRelease ? "Go to trials" : state.screen === "briefing" ? "Open mechanics encounter" : "Return to encounter") : "View prologue";
+  if (canonicalMode && originalHost && !home && !opening && !storyChapter) {
+    if (playing) { view.inert = true; document.body.dataset.povPlayback = "playing"; return; }
+    clearAI(); cancelPlayback();
+    progress.hidden = true;
+    view.inert = false; view.classList.remove("pov-playback-locked");
+    document.body.dataset.povScreen = originalHost.screen;
+    document.body.dataset.povPlayback = "idle";
+    document.body.dataset.povMode = originalHost.controller.mode;
+    (root.querySelector("#pov-journal") as HTMLButtonElement).disabled = originalHost.screen === "recovery";
+    (root.querySelector("#pov-save") as HTMLButtonElement).disabled = originalHost.screen === "recovery";
+    root.querySelector("#pov-journal-content")!.replaceChildren(); originalHost.render(view); return;
+  }
+  originalHost?.destroyView();
   if (playing) {
     view.inert = true; view.classList.add("pov-playback-locked");
     view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
@@ -700,5 +772,5 @@ function render() {
 
 render();
 
-window.addEventListener("pagehide", event => { clearAI(); cancelPlayback(); if (!event.persisted) combatPlayer.destroy(); });
+window.addEventListener("pagehide", event => { originalHost?.leave(); clearAI(); cancelPlayback(); if (!event.persisted) combatPlayer.destroy(); });
 window.addEventListener("pageshow", event => { if (event.persisted) render(); });

@@ -71,7 +71,7 @@ function validateOriginalBattle(value: unknown, stageIndex: number): asserts val
   const template = createOriginalScenario(stageIndex);
   fields(raw, ["turn", "phase", "map", "terrain", "classes", "itemDefinitions", "itemInstances", "units", "objective", "requiredUnitIds", "seizeUnitId", "rngState", "reference", "log"], ["fogOfWar", "weather", "victoryAchieved", "activation"]);
   for (const key of ["map", "terrain", "classes", "itemDefinitions", "objective", "requiredUnitIds", "seizeUnitId", "reference", "fogOfWar", "weather"] as const) requireOriginal(equal(raw[key], template[key]), `Original ${key} differs from the trial content.`);
-  requireOriginal(integer(raw.turn, 1, 100000) && ["player", "enemy", "npc"].includes(String(raw.phase)) && uint32(raw.rngState), "Invalid original turn, phase or RNG.");
+  requireOriginal(integer(raw.turn, 1, Number.MAX_SAFE_INTEGER) && ["player", "enemy", "npc"].includes(String(raw.phase)) && uint32(raw.rngState), "Invalid original turn, phase or RNG.");
   requireOriginal(raw.victoryAchieved === undefined, "This trial does not use a separate seized-objective flag.");
   requireOriginal(Array.isArray(raw.log) && raw.log.length <= 5000 && raw.log.every(line => typeof line === "string" && line.length <= 1000), "Invalid original battle history.");
   const units = object(raw.units, "Original roster"), items = object(raw.itemInstances, "Original inventory instances");
@@ -120,10 +120,14 @@ function validateOriginalBattle(value: unknown, stageIndex: number): asserts val
     const actor = battle.units[activation.unitId];
     requireOriginal(canControl(actor) && actor.faction === battle.phase && typeof activation.committed === "boolean" && integer(activation.movementSpent, 0, actor.stats.mov), "Invalid original active-unit state.");
     validatePosition(activation.origin, battle);
+    requireOriginal(movementCost(battle, actor, activation.origin) !== undefined, "Original activation origin is blocked.");
     if (activation.canto !== undefined) {
       const canto = object(activation.canto, "Original Canto anchor"); fields(canto, ["origin", "movementSpent"]); validatePosition(canto.origin, battle);
       requireOriginal(activation.committed && battle.classes[actor.classId].canto && integer(canto.movementSpent, 0, Number(activation.movementSpent)), "Invalid original Canto commitment.");
+      requireOriginal(movementCost(battle, actor, canto.origin) !== undefined, "Original Canto origin is blocked.");
     }
+    const rollback = battle.activation!.canto?.origin ?? (!activation.committed ? battle.activation!.origin : undefined);
+    if (rollback) requireOriginal(!Object.values(battle.units).some(other => other.id !== actor.id && isOnMap(other) && positionKey(other.position) === positionKey(rollback)), "Original rollback anchor is occupied.");
   }
 }
 
@@ -196,7 +200,9 @@ export function loadOriginalCampaign(storage: SaveStorage): OriginalLoadResult {
   try {
     requireOriginal(new TextEncoder().encode(raw).byteLength <= MAX_BYTES, "Original campaign save is too large.");
     const campaign: unknown = JSON.parse(raw); validateOriginalCampaign(campaign);
-    return { status: "valid", state: { ...campaign, battle: committedSnapshot(campaign.battle) } };
+    const snapshot = { ...campaign, battle: committedSnapshot(campaign.battle) };
+    validateOriginalCampaign(snapshot);
+    return { status: "valid", state: snapshot };
   } catch { return { status: "invalid", message: "This original-rules save is invalid or belongs to different content. The saved data has not been changed." }; }
 }
 export function saveOriginalCampaign(storage: SaveStorage, campaign: OriginalCampaign): SaveResult {

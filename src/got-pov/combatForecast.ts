@@ -2,7 +2,8 @@ import { exchangeForecast, previewCombat } from "./battle";
 import { getLoadout, povProgression } from "./catalog";
 import { buildFe7Battle } from "./fe7Adapter";
 import { getEffectiveStats, getEquippedWeapon, terrainAt } from "../rules/stats";
-import type { StrikeForecast } from "../rules/combat";
+import { forecastCombat, type StrikeForecast } from "../rules/combat";
+import type { GameState } from "../rules/types";
 import type { BattleState, BattleUnit, StrikeRole } from "./types";
 
 export interface PrecombatSide {
@@ -102,5 +103,50 @@ export function buildPrecombatForecast(state: BattleState, attackerId: string, d
     explanation: original
       ? "HIT uses the original two-roll check. CRIT is the chance after a hit; a critical deals ×3 damage. Damage is per normal hit. A defeat or broken weapon can stop later attacks."
       : "Legacy guaranteed-hit rules: no random misses or criticals. Damage and final HP below are exact; a lethal hit stops the exchange."
+  };
+}
+
+
+/** The canonical GoT screen consumes the original state and original forecast
+ * directly. No neutral-campaign conversion or alternate battle rules apply. */
+export function buildOriginalPrecombatForecast(state: GameState, attackerId: string, defenderId: string): PrecombatForecast {
+  const forecast = forecastCombat(state, attackerId, defenderId);
+  const side = (id: string, facts: StrikeForecast): PrecombatSide => {
+    const unit = state.units[id], stats = getEffectiveStats(state, id);
+    const weapon = getEquippedWeapon(state, id), terrain = terrainAt(state, unit.position);
+    const canAttack = facts.canCounter && facts.attackCount > 0;
+    const pairSize = weapon?.brave ? 2 : 1;
+    const range = !weapon ? "—" : weapon.range.length > 1 && weapon.range.every((value, index) => value === weapon.range[0] + index)
+      ? `${weapon.range[0]}–${weapon.range.at(-1)}` : weapon.range.join(", ");
+    return {
+      id, name: unit.name, className: state.classes[unit.classId].name,
+      weaponName: weapon?.name ?? "Unarmed / broken weapon", hp: stats.hp, maxHp: stats.maxHp,
+      damage: facts.damage, damageLabel: canAttack ? `${facts.damage}${facts.attackCount > 1 ? ` × ${facts.attackCount}` : ""}` : "—",
+      hit: canAttack ? facts.hit : null, crit: canAttack ? facts.crit : null,
+      attackSpeed: facts.attackSpeed, attackCount: facts.attackCount, canAttack,
+      followUp: canAttack && facts.followUp && facts.attackCount > pairSize,
+      range, uses: weapon && unit.equippedItemId ? `${state.itemInstances[unit.equippedItemId].uses}/${weapon.maxUses}` : "0",
+      details: [
+        ["STR / MAG / SKL", `${stats.str} / ${stats.mag} / ${stats.skl}`],
+        ["SPD / LCK / CON", `${stats.spd} / ${stats.lck} / ${stats.con}`],
+        ["DEF / RES", `${stats.def} / ${stats.res}`],
+        ["Weapon Mt / Wt", weapon ? `${weapon.might} / ${weapon.weight}` : "—"],
+        ["Weapon Hit / Crit", weapon ? `${weapon.hit}% / ${weapon.crit}%` : "—"],
+        ["Terrain", `${terrain.name} · DEF +${terrain.defense} · AVO +${terrain.avoid}`],
+        ["Triangle DMG / HIT", `${facts.triangle.damage >= 0 ? "+" : ""}${facts.triangle.damage} / ${facts.triangle.hit >= 0 ? "+" : ""}${facts.triangle.hit}`],
+        ["Effectiveness", `×${facts.effectiveMultiplier}`]
+      ]
+    };
+  };
+  const attacker = side(attackerId, forecast.attacker), defender = side(defenderId, forecast.defender);
+  const order: PrecombatForecast["order"] = [{ role: "initial", text: `${attacker.name} attacks ${defender.name}.` }];
+  if (defender.canAttack) order.push({ role: "counter", text: `${defender.name} counters if still able to fight.` });
+  if (attacker.followUp || defender.followUp) order.push({ role: "followup", text: `${(attacker.followUp ? attacker : defender).name} attacks again if both units survive.` });
+  return {
+    model: "fe7", attacker, defender, range: forecast.range, order,
+    counter: defender.canAttack ? `Counterattack: ${defender.name} can return a strike.` : `No counterattack: ${defender.weaponName} cannot attack at range ${forecast.range}.`,
+    followup: attacker.followUp || defender.followUp ? `Follow-up: ${(attacker.followUp ? attacker : defender).name} can strike again.`
+      : "No follow-up: speed, range or remaining weapon uses prevent a second attack.",
+    explanation: "HIT uses the original two-roll check. CRIT is the chance after a hit; a critical deals ×3 damage. Damage is per normal hit. A defeat or broken weapon can stop later attacks."
   };
 }

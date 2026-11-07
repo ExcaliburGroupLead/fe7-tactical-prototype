@@ -1,5 +1,5 @@
 import type { GameState, Position } from "./rules/types";
-import { actionError, performAction, type GameAction } from "./rules/actions";
+import { actionError, performAction, type GameAction, type ActionResult } from "./rules/actions";
 import { forecastCombat } from "./rules/combat";
 import { evaluateObjective } from "./rules/objectives";
 import { advancePhase, availableUnits, runAiUnit } from "./rules/phases";
@@ -23,7 +23,7 @@ export class BattleController {
 
   get finished(): boolean { return Object.keys(evaluateObjective(this.state)).length > 0; }
 
-  clickTile(position: Position): void {
+  clickTile(position: Position): ActionResult | void {
     const unit = unitAt(this.state, position);
     if (this.finished || this.state.phase !== "player") return;
     if (this.mode === "idle") {
@@ -39,7 +39,7 @@ export class BattleController {
       this.targetId = unit.id;
       this.mode = "forecast";
     } else if (this.mode === "staff" && unit && this.targets().includes(unit.id)) {
-      this.execute({ type: "staff", unitId: this.selectedId!, targetId: unit.id, itemInstanceId: this.weaponId! });
+      return this.execute({ type: "staff", unitId: this.selectedId!, targetId: unit.id, itemInstanceId: this.weaponId! });
     } else if (this.mode === "trade-target" || this.mode === "rescue-target") {
       const kind = this.mode === "trade-target" ? "trade" : "rescue";
       if (!unit || !this.alliedTargets(kind).includes(unit.id)) throw new Error("Choose an eligible adjacent ally");
@@ -111,17 +111,17 @@ export class BattleController {
     }
   }
 
-  confirmSupport(): void {
+  confirmSupport(): ActionResult {
     if (!this.selectedId) throw new Error("No active support command");
     const unitId = this.selectedId;
     if (this.mode === "trade-confirm" && this.targetId && this.tradeUnitSlot !== undefined && this.tradeTargetSlot !== undefined) {
       if (!this.alliedTargets("trade").includes(this.targetId)) throw new Error("Trade partner is no longer eligible");
-      this.execute({ type: "trade", unitId, targetId: this.targetId, unitSlot: this.tradeUnitSlot, targetSlot: this.tradeTargetSlot });
+      return this.execute({ type: "trade", unitId, targetId: this.targetId, unitSlot: this.tradeUnitSlot, targetSlot: this.tradeTargetSlot });
     } else if (this.mode === "rescue-confirm" && this.targetId) {
       if (!this.alliedTargets("rescue").includes(this.targetId)) throw new Error("Rescue target is no longer eligible");
-      this.execute({ type: "rescue", unitId, targetId: this.targetId });
+      return this.execute({ type: "rescue", unitId, targetId: this.targetId });
     } else if (this.mode === "drop-confirm" && this.dropPosition) {
-      this.execute({ type: "drop", unitId, to: this.dropPosition });
+      return this.execute({ type: "drop", unitId, to: this.dropPosition });
     } else throw new Error("No support command to confirm");
   }
 
@@ -160,16 +160,17 @@ export class BattleController {
       ? forecastCombat(this.previewState(), this.selectedId, this.targetId) : undefined;
   }
 
-  confirmCombat(): void {
+  confirmCombat(): ActionResult {
     if (this.mode !== "forecast" || !this.targetId || !this.selectedId || !this.weaponId) throw new Error("No forecast to confirm");
     const draft = this.previewState();
-    performAction(draft, { type: "attack", attackerId: this.selectedId, defenderId: this.targetId });
+    const result = performAction(draft, { type: "attack", attackerId: this.selectedId, defenderId: this.targetId });
     this.state = draft;
     this.finishAction();
+    return result;
   }
 
-  execute(action: GameAction): void {
-    performAction(this.state, action);
+  execute(action: GameAction): ActionResult {
+    const result = performAction(this.state, action);
     this.clearSupportSelection();
     if (this.state.activation?.canto) {
       this.selectedId = this.state.activation.unitId;
@@ -180,6 +181,7 @@ export class BattleController {
       this.weaponId = this.targetId = undefined;
       this.mode = "command";
     } else if (action.type !== "equip") this.finishAction();
+    return result;
   }
 
   cancel(): void {
@@ -215,11 +217,12 @@ export class BattleController {
     this.clearSelection();
   }
 
-  enemyStep(): void {
-    if (this.finished || this.state.phase === "player") return;
+  enemyStep(): ActionResult[] {
+    if (this.finished || this.state.phase === "player") return [];
     const unit = availableUnits(this.state)[0];
-    if (unit) runAiUnit(this.state, unit.id);
-    else advancePhase(this.state);
+    if (unit) return runAiUnit(this.state, unit.id);
+    advancePhase(this.state);
+    return [];
   }
 
   restart(): void { this.state = this.factory(); this.inspectedId = undefined; this.clearSelection(); }

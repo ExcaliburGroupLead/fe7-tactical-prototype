@@ -63,3 +63,27 @@ These are structural checks, not authentication that a local outcome was earned.
 Next: finish the original controller renderer/host, retain committed combat rounds
 through a narrow return hook for playback, run the final aggregate checks and
 private browser workflow. No merge or deployment is authorized by these commits.
+
+## Committed presentation return hook
+
+The coordinator approved a narrow observability change to the original controller
+and phase runner. `confirmCombat`, `execute` and `confirmSupport` now return the
+existing `ActionResult` from the action already performed. Targeted staff clicks
+pass through that result. `runAiUnit` and `enemyStep` return the existing result
+sequence from one AI step. No action is replayed and no new random rolls occur.
+The UI can consume exact hit/miss/critical rounds rather than infer them from HP.
+
+Five new hook cases compare returned results, full state and RNG with direct
+original actions/AI sequencing. All five pass. The complete available unit suite
+now passes 560 tests with one existing Take TODO. The canonical validator accepts
+any positive safe-integer turn, imposing no custom encounter turn cap. Aggregate
+TypeScript still reports only the pending renderer-module import at this point.
+
+## Save hardening follow-up
+
+The canonical suite now has 30 passing cases. Additional checks cover original
+last-use sword removal/automatic backup equipment, depleted staff removal, and
+malformed uncommitted/Canto rollback anchors. A loaded snapshot is validated again
+after canonical cancellation; a forged anchor cannot restore a unit onto a wall
+or another living unit. Raw invalid saves remain unchanged. No battle rule or
+original-controller behavior changes in this follow-up.

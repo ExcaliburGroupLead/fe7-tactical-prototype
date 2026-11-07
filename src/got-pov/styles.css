@@ -291,3 +291,8 @@ body[data-pov-release="true"] #pov-panel .pov-forecast-explanation { font-size: 
   body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] { inset: 4px; max-height: calc(100% - 8px); gap: 3px; padding: 5px; }
   body[data-pov-release="true"] #pov-panel[data-mode="attack-confirm"] > h2 { font-size: 14px; }
 }
+
+#pov-original-battle { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+.pov-original-overview { max-width: 900px; margin-inline: auto; }
+.pov-original-overview button { display: block; min-width: min(100%,260px); margin: 10px 0; }
+body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] #pov-view { position: relative; }

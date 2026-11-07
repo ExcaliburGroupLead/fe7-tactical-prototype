@@ -10,6 +10,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, c
 /** In-game confirmation surface. Only callbacks can commit or cancel; rendering
  * never calls the combat resolver or writes a save. */
 export function renderForecastPanel(panel: HTMLElement, forecast: PrecombatForecast, cancel: () => void, confirm: () => void): void {
+  panel.replaceChildren();
   panel.setAttribute("aria-label", "Attack forecast");
   const heading = element("h2", "Attack forecast"); heading.id = "pov-forecast-title";
   panel.append(heading);
