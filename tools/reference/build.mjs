@@ -24,5 +24,6 @@ run(cmakeCommand, [...cmakePrefix, "-S", source, "-B", build, "-DLIBMGBA_ONLY=ON
 run(cmakeCommand, [...cmakePrefix, "--build", build, "-j", "8"]);
 run("cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-I", `${source}/include`, "-I", `${build}/include`,
   "tools/reference/mgba-driver.c", `${build}/libmgba.a`, "-o", ".local-reference/mgba-driver", "-lpthread", "-lm",
-  ...(process.platform === "darwin" ? ["-framework", "CoreFoundation"] : [])]);
+  ...(process.platform === "darwin" ? ["-framework", "CoreFoundation"] : process.platform === "linux" ? ["-ldl"] : [])]);
 console.log("Built the pinned mGBA research driver in .local-reference/mgba-driver");
+

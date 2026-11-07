@@ -49,3 +49,56 @@ exact dependencies, setup/state prerequisites and failure paths. Local syntax,
 fixture and safety-boundary tests must distinguish preparation from actual
 emulator acceptance. The coordinator publishes all scoped local commits. No
 merge, deployment, new ROM acquisition or ROM redistribution is authorized.
+
+## Harness inspected and first executable probe prepared
+
+The recovered first observer can recreate its baseline without historical save
+or state transfer: it boots the verified ROM, prepares isolated progression
+metadata, calls the original new-game routine, then performs normal chapter
+inputs. Its existing 23 assertions must pass before the new probe starts. The
+old observer's report is regenerated only in the ephemeral CI checkout. Its
+captures, raw driver logs and states are never selected for publication.
+
+The new `tools/reference/observe-fe7-take.mjs` reads that baseline and verifies
+the existing unit pointers/chapter profile. Seven independent setups cover the
+historical mounted receiver, a foot receiver, exhausted mounted movement, Aid
+exactly equal to passenger CON, Aid one below CON, ended donor and ended
+passenger. Carrier flags, reciprocal IDs, CON/MOV bonuses and ended flags are
+explicit setup changes in the report. The Aid getter is an isolated probe;
+the exact pre-call state is restored before any normal input resumes.
+
+Each case opens the command menu by ordinary directional/A input. A bounded
+scan of eight menu candidates searches for an actual reciprocal Take transfer.
+After a found transfer, independent baseline reloads test Back and bounded
+Drop/first-Trade input candidates. Reports contain derived before/after facts,
+normal key inputs and inventory-conservation changes, not guessed menu labels.
+A missing transfer in this finite scan is **not** proof of universal
+ineligibility. A report marked `complete` means the bounded exploratory run
+finished, not that all mechanics questions are answered or FE7 parity passed.
+The first actual output requires review before comparison assertions or runtime
+rule changes; Give, further transfers and the full eligibility matrix remain
+open.
+
+The separate `.github/workflows/reference-mechanics.yml` is limited to changes
+under `tools/reference/**` or that workflow. It also permits manual dispatch,
+uses read-only contents permission/no persisted credentials, and runs only on
+private same-repository PRs or private manual runs. It requires the Ubuntu
+runner's CMake, Git, C compiler and Node 22; no new ROM source is used. The build
+retains the pinned official mGBA revision and adds Linux `libdl` linkage beside
+the existing pthread/math linkage. Actual Linux compilation is pending CI.
+
+Artifact protection is fail-closed: a strict recursive numeric-fact schema
+rejects unknown keys, raw byte/state/capture/log fields, unexpected pins, arbitrary
+commands, oversized arrays and reports over 1 MiB. A dedicated empty output
+directory can contain exactly `fe7-take-observations.json`; symlink inputs and
+extra files are refused. The upload action names that one file explicitly and
+runs only after sanitization succeeds. Raw emulator data is removed afterward.
+Partial probe facts can be retained with explicit failure status; missing or
+invalid reports do not become an artifact.
+
+Local validation: all five Node safety-boundary tests pass; syntax checks pass
+for the new observer/report and modified build script; diff checks pass. No
+emulator build, ROM read, reference gameplay or CI run happened locally. The
+local absence of CMake/mGBA/ROM remains the exact execution blocker, not a
+failed reference-mechanics assertion. The coordinator owns publication and CI
+review.

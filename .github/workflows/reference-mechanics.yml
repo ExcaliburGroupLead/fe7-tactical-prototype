@@ -1,0 +1,51 @@
+name: Private FE7 Take observations
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/reference/**'
+      - '.github/workflows/reference-mechanics.yml'
+permissions:
+  contents: read
+concurrency:
+  group: reference-take-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify report boundary and existing private input
+        run: |
+          node --test tools/reference/take-report.test.mjs
+          cmake --version
+          cc --version
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded Take and follow-up input candidates
+        run: node tools/reference/observe-fe7-take.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only the sanitized derived-fact report
+        id: sanitize
+        if: always()
+        run: node tools/reference/take-report.mjs .local-reference/fe7-us/take-observations.json reference-report/fe7-take-observations.json
+      - name: Preserve only sanitized observations, never raw emulator artifacts
+        if: always() && steps.sanitize.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-take-sanitized-observations
+          path: reference-report/fe7-take-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral emulator saves, states and captures
+        if: always()
+        run: rm -rf .local-reference/fe7-us reference-report
