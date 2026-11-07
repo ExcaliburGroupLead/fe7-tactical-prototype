@@ -98,3 +98,143 @@ body[data-pov-release="true"] #pov-help { min-height: 44px; }
   body[data-pov-release="true"] .pov-metrics dd { font-size: 14px; }
   body[data-pov-release="true"] .pov-party-member button { width: 100%; padding: 6px; font-size: 13px; }
 }
+
+/* The release is one viewport-sized game, never a map followed by document UI.
+   Long history/forecasts scroll inside their own bounded in-game surfaces. */
+body[data-pov-release="true"] { height: 100dvh; overflow: hidden; }
+body[data-pov-release="true"] #got-pov {
+  position: relative; isolation: isolate; display: flex; flex-direction: column;
+  width: 100%; max-width: 1600px; height: 100dvh; min-height: 0;
+  padding: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+}
+body[data-pov-release="true"] .pov-header,
+body[data-pov-release="true"][data-pov-screen="home"] .pov-header {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap;
+  padding: 0 0 6px; text-align: left;
+}
+body[data-pov-release="true"] .pov-header > p,
+body[data-pov-release="true"] .pov-content-note { display: none; }
+body[data-pov-release="true"] .pov-header h1 { font: 22px/1.15 Georgia,serif; margin: 4px auto 4px 0; }
+body[data-pov-release="true"] .pov-toolbar {
+  order: 3; display: grid; grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 4px; width: 100%; margin: 0;
+}
+body[data-pov-release="true"] .pov-toolbar button,
+body[data-pov-release="true"] #pov-help { font-size: 12px; padding: 6px 8px; }
+body[data-pov-release="true"] .pov-motion,
+body[data-pov-release="true"][data-pov-screen="home"] .pov-motion { margin: 0; font-size: 11px; min-height: 36px; gap: 5px; }
+body[data-pov-release="true"] .pov-save-status { flex: 0 0 auto; font-size: 11px; }
+body[data-pov-release="true"] .pov-save-status p { margin: 2px 0; }
+body[data-pov-release="true"] #pov-campaign-progress { flex: 0 0 auto; margin: 5px 0; gap: 4px; font-size: 11px; }
+body[data-pov-release="true"] #pov-campaign-progress span { padding: 3px 5px; }
+body[data-pov-release="true"] #pov-error,
+body[data-pov-release="true"] #pov-animation-error { position: absolute; z-index: 30; left: 10px; right: 10px; bottom: 8px; margin: 0; padding: 8px; background: #3b2124; }
+body[data-pov-release="true"] #pov-view { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+body[data-pov-release="true"][data-pov-screen="battle"] #pov-view { display: flex; flex-direction: column; overflow: hidden; }
+body[data-pov-release="true"] .pov-card { margin-bottom: 12px; }
+body[data-pov-release="true"] #pov-home-screen { margin: 12px auto; padding: 18px 24px; }
+body[data-pov-release="true"] .pov-battle-status { flex: 0 0 auto; padding: 6px 10px; margin: 0; background: #10242e; border-radius: 0; }
+body[data-pov-release="true"] .pov-battle-status h2 { margin: 0; font-size: 16px; }
+body[data-pov-release="true"] .pov-battle-status p { margin: 2px 0; font-size: 11px; }
+body[data-pov-release="true"] .pov-battle-layout { position: relative; flex: 1 1 0; min-height: 0; display: block; container-type: size; }
+body[data-pov-release="true"] .pov-map-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 12px 12px 68px; margin: 0; border-radius: 0;
+  background: radial-gradient(ellipse at 30% 25%,#62775a66,transparent 65%), repeating-linear-gradient(135deg,#23362c 0 28px,#283c32 28px 56px);
+}
+body[data-pov-release="true"] #pov-board { width: min(calc(100% - 274px),calc((100cqh - 80px) * var(--map-ratio))); max-height: 100%; flex-shrink: 0; border: 2px solid #b0c58a; box-shadow: 0 8px 32px #020d1699; }
+body[data-pov-release="true"] .pov-map-card > .pov-muted { display: none; }
+body[data-pov-release="true"] #pov-threat-toggle { position: absolute; bottom: 12px; left: 12px; max-width: calc(100% - 150px); font-size: 12px; padding: 6px 10px; }
+body[data-pov-release="true"] #pov-end-phase { position: absolute; bottom: 12px; right: 12px; min-width: 120px; color: #fff4d5; border-color: #bba66d; background: #254d6d; font-weight: 700; }
+body[data-pov-release="true"] #pov-panel {
+  position: absolute; top: 12px; right: 12px; width: 250px; max-height: calc(100% - 80px); overflow: auto;
+  overscroll-behavior: contain; margin: 0; padding: 12px; z-index: 4; border: 2px solid #b8c6df; border-radius: 7px;
+  background: linear-gradient(135deg,#153763f5,#10243cf5); box-shadow: 0 4px 0 #0c1929,0 10px 22px #0008;
+}
+body[data-pov-release="true"] #pov-panel h2 { margin: 0 0 5px; font-size: 18px; color: #fff0bd; }
+body[data-pov-release="true"] #pov-panel p { font-size: 12px; line-height: 1.35; margin: 5px 0; }
+body[data-pov-release="true"] #pov-panel button { margin: 6px 0 0; min-height: 44px; padding: 7px 10px; background: #d8e6f5; color: #142c49; border-color: #8ba9d1; }
+body[data-pov-release="true"] #pov-panel button:disabled { background: #30475b; color: #97acbb; }
+body[data-pov-release="true"] #pov-panel #pov-back { background: #243f5e; color: #dbe9f8; }
+body[data-pov-release="true"] #pov-forecast { padding: 8px; }
+body[data-pov-release="true"] #pov-exchange-order { font-size: 12px; padding-left: 18px; }
+body[data-pov-release="true"] #pov-exchange-order li { margin: 5px 0; }
+body[data-pov-release="true"] #pov-inspection { margin-bottom: 0; padding-left: 8px; }
+
+/* Solid FE-style movement/attack fills keep every grid cell readable. */
+.pov-tile { border-color: #c7d59b85; box-shadow: inset -1px -1px #253c35aa; }
+.pov-tile.reachable, .pov-tile.reachable:hover:enabled { background: #2869ae; box-shadow: inset 0 0 0 1px #91c5f0; }
+.pov-tile.attack-area, .pov-tile.weapon-range, .pov-tile.threatened,
+.pov-tile.attack-area:hover:enabled, .pov-tile.weapon-range:hover:enabled, .pov-tile.threatened:hover:enabled { background: #a84240; box-shadow: inset 0 0 0 1px #e6a784; }
+.pov-tile.reachable.threatened, .pov-tile.reachable.threatened:hover:enabled { background: #2869ae; box-shadow: inset 0 0 0 2px #e78e80; }
+.pov-tile.threatened::after { display: none; }
+.pov-tile.targetable { outline: 3px solid #fff0aa; outline-offset: -4px; }
+.pov-tile.selected { outline-color: #fff4b4; z-index: 2; }
+.pov-tile.selected:has([data-walking]) { z-index: 5; }
+.pov-tile .pov-coordinate { color: #f7ffdf; text-shadow: 0 1px 2px #102517; pointer-events: none; }
+.pov-token { position: relative; pointer-events: none; }
+.pov-token.team-player { border-color: #aedbff; background-color: #1e6fc8; }
+.pov-token.team-enemy { border-color: #ffb1ad; background-color: #bd3235; }
+.pov-figure-token::before { content: ""; position: absolute; z-index: -1; bottom: 3%; width: 90%; height: 25%; border: 2px solid #c5e6ff; border-radius: 50%; background: #1971d2; box-shadow: 0 2px 3px #091b29; }
+.pov-figure-token.team-enemy::before { background: #ce363a; border-color: #ffc2ac; }
+.pov-figure-token { isolation: isolate; }
+.pov-token[data-walking] { z-index: 8; }
+.pov-token[data-walking] svg { animation: pov-step 140ms steps(2,end) infinite; }
+@keyframes pov-step { 50% { transform: translateY(-3px); } }
+#pov-turn-banner { position: absolute; z-index: 40; left: 8%; right: 8%; top: 43%; text-align: center; padding: 18px; border-block: 2px solid #add8ff; background: linear-gradient(90deg,#12458200,#124582f2 20%,#124582f2 80%,#12458200); color: white; font: bold clamp(24px,5vw,44px)/1.2 Georgia,serif; text-shadow: 1px 2px #102333; pointer-events: none; }
+#pov-turn-banner[data-team="enemy"] { background: linear-gradient(90deg,#7d252500,#7d2525f2 20%,#7d2525f2 80%,#7d252500); border-color: #ffc4ae; }
+#pov-turn-banner[hidden] { display: none; }
+#pov-journal-dialog { width: min(760px,calc(100% - 20px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 18px; }
+.pov-journal-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: -18px; background: #263139; padding: 8px 0; z-index: 1; }
+.pov-journal-heading h2 { margin: 0; }
+.pov-team-legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.pov-team-legend span { border-left: 5px solid; padding: 5px 8px; background: #15232c; }
+.pov-team-legend .team-player { border-color: #3996ff; }.pov-team-legend .team-enemy { border-color: #e85555; }.pov-team-legend .team-neutral { border-color: #4fbd75; }.pov-team-legend .team-support { border-color: #efcd4a; }
+#pov-log { padding-left: 22px; font-size: 13px; }#pov-log li { margin: 8px 0; }
+dialog { max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; }
+
+/* Both iframe contracts are viewport-based. Content-height messages are ignored. */
+.pov-prologue-card { display: flex; flex-direction: column; height: calc(100dvh - 150px); min-height: 0; }
+.pov-prologue-card > h2, .pov-prologue-card > p { display: none; }
+#pov-prologue-frame, #pov-story-frame { display: block; width: 100%; height: 100%; flex: 1 1 0; min-height: 0; border: 0; color-scheme: dark; }
+.pov-story-toolbar { display: flex; flex: 0 0 auto; gap: 6px; padding: 4px; }
+.pov-story-toolbar button { padding: 5px 10px; font-size: 12px; }
+body[data-pov-release="true"] .pov-prologue-card { height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; }
+body[data-pov-release="true"] #pov-combat-host { position: absolute; inset: 0; pointer-events: none; z-index: 20; display: grid; align-items: center; }
+body[data-pov-release="true"] #pov-combat { pointer-events: auto; width: min(760px,calc(100% - 16px)); max-height: calc(100dvh - 24px); overflow: auto; margin: auto; }
+body[data-pov-release="true"] #pov-combat-host:has(#pov-combat:not([hidden])) { background: #08121e99; }
+
+@media(max-width:760px) {
+  body[data-pov-release="true"] .pov-header { gap: 3px 8px; }
+  body[data-pov-release="true"] .pov-header h1 { font-size: 17px; }
+  body[data-pov-release="true"] .pov-toolbar { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  body[data-pov-release="true"] .pov-toolbar button { padding: 3px; font-size: 11px; }
+  body[data-pov-release="true"] .pov-motion { font-size: 10px; }
+  body[data-pov-release="true"] .pov-battle-status h2 { font-size: 14px; }
+  body[data-pov-release="true"] .pov-battle-status p { font-size: 10px; }
+  body[data-pov-release="true"] .pov-map-card { justify-content: flex-start; align-items: center; padding: 6px; }
+  body[data-pov-release="true"] #pov-board { width: min(100%,calc((100cqh - 240px) * var(--map-ratio))); }
+  body[data-pov-release="true"] #pov-panel { top: auto; bottom: 64px; left: 8px; right: 8px; width: auto; max-height: 170px; padding: 8px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px 6px; }
+  body[data-pov-release="true"] #pov-panel > h2,
+  body[data-pov-release="true"] #pov-panel > p,
+  body[data-pov-release="true"] #pov-panel > section,
+  body[data-pov-release="true"] #pov-panel > div { grid-column: 1/-1; }
+  body[data-pov-release="true"] #pov-panel h2 { font-size: 16px; }
+  body[data-pov-release="true"] #pov-panel p { margin: 0; font-size: 11px; }
+  body[data-pov-release="true"] #pov-panel button { margin: 0; font-size: 12px; }
+  body[data-pov-release="true"] #pov-panel[data-mode="move"] > p:not(.pov-unit-summary) { grid-column: 2; grid-row: 3; align-self: center; }
+  body[data-pov-release="true"] #pov-panel[data-mode="idle"][data-inspection="false"] { display: block; }
+  body[data-pov-release="true"] #pov-panel #pov-forecast { max-height: 110px; overflow: auto; }
+  body[data-pov-release="true"] #pov-panel:has(#pov-forecast) { max-height: 228px; }
+  body[data-pov-release="true"] #pov-panel[data-mode="attack-target"] > .pov-unit-summary,
+  body[data-pov-release="true"] #pov-panel[data-mode="heal-target"] > .pov-unit-summary { display: none; }
+  #pov-journal-dialog { padding: 12px; }.pov-journal-heading { top: -12px; }
+}
+@media(max-height:540px) and (min-width:761px) {
+  body[data-pov-release="true"] .pov-header h1 { font-size: 17px; }
+  body[data-pov-release="true"] .pov-save-status { display: none; }
+  body[data-pov-release="true"] .pov-battle-status p { display: none; }
+  body[data-pov-release="true"] #pov-panel { padding: 7px; }
+  body[data-pov-release="true"] #pov-panel > .pov-unit-summary { display: none; }
+}
+@media(prefers-reduced-motion:reduce) { .pov-token[data-walking] svg { animation: none; } }
