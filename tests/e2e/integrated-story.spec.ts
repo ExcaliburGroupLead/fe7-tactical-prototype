@@ -197,6 +197,9 @@ test("full Wolves playthrough reloads the ending, replays, then hands off to Sec
   await expect(frame.locator(".pup-pairings > div")).toHaveCount(6);
   await expect(frame.locator(".pup-pairings")).toContainText("Unnamed");
   await expect(frame.locator(".pup-pairings")).toContainText("later Summer");
+  await test.info().attach(`wolves-ending-${test.info().project.name}`, {
+    body: await frame.locator("#scene-region").screenshot(), contentType: "image/png"
+  });
   await noOverflow(page, frame);
   const completedSave = await raw(page, STORY_SAVE_KEYS.wolves);
   await page.reload();
@@ -322,4 +325,184 @@ test("Secrets earns a balcony through held input but reload and reentry never in
   await expect(frame.locator("#advance")).toBeDisabled();
   await unchanged();
   await home(page);
+});
+
+type TowerControl = "left" | "right" | "jump" | "climb" | "listen";
+/** Hold shipped controls without altering game state or its clock. Durations are the verified jump/grip route. */
+async function towerControls(page: Page, frame: FrameLocator) {
+  const touch = !!test.info().project.use.hasTouch;
+  const client = touch ? await page.context().newCDPSession(page) : undefined;
+  const keys: Record<TowerControl, string> = { left: "a", right: "d", jump: "Space", climb: "w", listen: "e" };
+  async function hold(controls: TowerControl[], until: number | (() => Promise<void>)) {
+    await frame.locator(".touch-controls").scrollIntoViewIfNeeded();
+    if (touch) {
+      const points = [];
+      for (const [index, control] of controls.entries()) {
+        const button = frame.locator(`[data-control="${control}"]`);
+        await expect(button).toBeEnabled();
+        const box = await button.boundingBox();
+        if (!box) throw new Error(`The ${control} touch control has no visible bounds`);
+        points.push({ id: index + 1, x: box.x + box.width / 2, y: box.y + box.height / 2, radiusX: 2, radiusY: 2, force: 1 });
+      }
+      await client!.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: points });
+    } else {
+      // Click ordinary chapter content so subsequent real key input targets this iframe.
+      await frame.locator("#tower-objective").click();
+      for (const control of controls) await page.keyboard.down(keys[control]);
+    }
+    try {
+      if (typeof until === "number") await page.waitForTimeout(until);
+      else await until();
+    } finally {
+      if (touch) await client!.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      else for (const control of [...controls].reverse()) await page.keyboard.up(keys[control]);
+    }
+  }
+  return { hold, close: async () => { await client?.detach(); } };
+}
+
+test("full Secrets climb, listening retry, surviving ending and repeated completion preserve the tactical checkpoint", async ({ game: page }) => {
+  test.setTimeout(240000);
+  const unchanged = await tacticalSentinel(page);
+  let frame = await openChapter(page, "secrets");
+  await begin(frame, "secrets");
+  for (let index = 0; index < CLIMB_INDEX; index++) await advance(frame);
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "climb");
+  const input = await towerControls(page, frame);
+  const balcony = (number: number) => async () => {
+    await expect(frame.locator("#checkpoint-note")).toContainText(`Safe balcony ${number} / 5`, { timeout: 10000 });
+  };
+  try {
+    await input.hold(["climb"], balcony(1));
+    await input.hold(["right"], 550);
+    await input.hold(["right", "jump"], 400);
+    await input.hold(["climb"], balcony(2));
+    await input.hold(["left"], 200);
+    await input.hold(["climb"], balcony(3));
+    await input.hold(["right", "jump"], 400);
+    await input.hold(["climb"], balcony(4));
+    await input.hold(["right"], 340);
+    await input.hold(["climb"], balcony(5));
+    await expect(frame.locator("#tower-objective")).toHaveText("Listen in the wind");
+    await expect(frame.locator("#advance")).toBeDisabled();
+    await expect(frame.locator("#heard-lines li")).toHaveCount(0);
+
+    // Start in a new quiet interval, not an arbitrary late point in the initial interval.
+    await expect(frame.locator("#listen-cue")).toHaveAttribute("data-cue", "footsteps", { timeout: 15000 });
+    await expect(frame.locator("#listen-cue")).toHaveText(/Wind covers the tower/, { timeout: 15000 });
+    await input.hold(["listen"], async () => {
+      await expect(frame.locator("#heard-lines li")).toHaveCount(1, { timeout: 15000 });
+    });
+    await expect(frame.locator("#advance")).toBeDisabled();
+    expect((await checkpoint(page, "secrets")).passageIndex).toBe(CLIMB_INDEX);
+
+    // Deliberately keep listening during danger; only the current exchange retries.
+    await expect(frame.locator("#listen-cue")).toHaveAttribute("data-cue", "footsteps", { timeout: 15000 });
+    await input.hold(["listen"], async () => {
+      await expect(frame.locator("#tower-notice")).toContainText("Someone turns toward the window", { timeout: 10000 });
+    });
+    await expect(frame.locator("#heard-lines li")).toHaveCount(1);
+    await expect(frame.locator("#advance")).toBeDisabled();
+    for (const heard of [2, 3]) {
+      await expect(frame.locator("#listen-cue")).toHaveText(/Wind covers the tower/, { timeout: 15000 });
+      await input.hold(["listen"], async () => {
+        await expect(frame.locator("#heard-lines li")).toHaveCount(heard, { timeout: 15000 });
+      });
+    }
+  } finally { await input.close(); }
+  await expect(frame.locator("#tower-objective")).toHaveText("Conversation heard");
+  await expect(frame.locator("#advance")).toBeEnabled();
+  await advance(frame);
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "secret");
+  expect((await checkpoint(page, "secrets")).passageIndex).toBe(CLIMB_INDEX + 1);
+  await expect(frame.locator("#dialogue-text")).toContainText("fully dressed");
+  await advance(frame);
+  await advance(frame);
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "push");
+  await expect(frame.locator("#dialogue-text")).toContainText("pulls Bran back onto the sill");
+  await advance(frame);
+  await expect(frame.locator("#dialogue-text")).toContainText("Then Jaime pushes");
+  await advance(frame);
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "aftermath");
+  await expect(frame.locator("#dialogue-text")).toContainText("He is breathing");
+  await advance(frame);
+  await expect(frame.locator("#dialogue-text")).toContainText("remains in a coma");
+  await advance(frame);
+  await expect(frame.locator("#dialogue-text")).toContainText("loss of the use of his legs");
+  await advance(frame);
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "ending");
+  await expect(frame.locator("#ending-overlay")).toContainText("Alive");
+  expect((await checkpoint(page, "secrets")).passageIndex).toBe(PASSAGES.length);
+  await noOverflow(page, frame);
+  await test.info().attach(`secrets-ending-${test.info().project.name}`, {
+    body: await frame.locator("#scene-region").screenshot(), contentType: "image/png"
+  });
+  await activate(frame.locator("#pause-open"));
+  await expect(frame.locator("#menu-dialog")).toBeVisible();
+  await expect(frame.locator("#menu-dialog")).toBeInViewport();
+  if (test.info().project.use.hasTouch) await test.info().attach("secrets-mobile-chapter-menu", {
+    body: await page.screenshot(), contentType: "image/png"
+  });
+  await activate(frame.locator("#resume"));
+  const endingSave = await raw(page, STORY_SAVE_KEYS.secrets);
+  await page.reload();
+  await screen(page, "home");
+  await activate(page.getByRole("button", { name: "Continue story chapter", exact: true }));
+  frame = await readyChapter(page, "secrets");
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "ending");
+  expect(await raw(page, STORY_SAVE_KEYS.secrets)).toBe(endingSave);
+  await activate(frame.locator("#story-continue"));
+  await screen(page, "battle");
+  await expect(page.locator("#pov-story-frame")).toHaveCount(0);
+  await unchanged();
+  await home(page);
+  frame = await openChapter(page, "secrets");
+  await expect(frame.locator("body")).toHaveAttribute("data-stage", "ending");
+  await activate(frame.locator("#story-continue"));
+  await screen(page, "battle");
+  await unchanged();
+  await home(page);
+});
+
+test("standalone chapter Back and Forward restore a live scene and validated saved passage", async ({ game: page }) => {
+  test.setTimeout(120000);
+  const unchanged = await tacticalSentinel(page);
+  for (const chapter of ["wolves", "secrets"] as const) {
+    const entry = chapter === "wolves" ? "/wolves-of-winterfell.html" : "/winterfell-secrets.html";
+    const other = chapter === "wolves" ? "/the-others-return.html" : "/wolves-of-winterfell.html";
+    await page.goto(entry);
+    await expect(page.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });
+    await activate(page.locator("#begin"));
+    for (let n = 0; n < 2; n++) {
+      await expect(page.locator("#advance")).toBeEnabled({ timeout: 15000 });
+      await activate(page.locator("#advance"));
+    }
+    expect((await checkpoint(page, chapter)).passageIndex).toBe(2);
+    await activate(page.locator("#credits-open"));
+    await activate(page.locator("#panel-credits").getByRole("link", {
+      name: chapter === "wolves" ? "The Others Return" : "Return to The Wolves of Winterfell", exact: true
+    }));
+    await expect(page).toHaveURL(url => url.pathname === other);
+    await expect(page.locator("#asset-state")).toHaveText(chapter === "wolves" ? "The patrol is ready." : "The chapter is ready.", { timeout: 20000 });
+    await page.goBack();
+    await expect(page).toHaveURL(url => url.pathname === entry);
+    await expect(page.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });
+    await expect(page.locator("#passage-count")).toHaveText(`3 / ${count(chapter)}`);
+    await expect(page.locator(`#${chapter}-canvas canvas`)).toBeVisible();
+    // Real Next proves that the restored canvas is not a disposed BFCache shell.
+    await expect(page.locator("#advance")).toBeEnabled({ timeout: 15000 });
+    await activate(page.locator("#advance"));
+    expect((await checkpoint(page, chapter)).passageIndex).toBe(3);
+    await page.goForward();
+    await expect(page).toHaveURL(url => url.pathname === other);
+    await page.goBack();
+    await expect(page).toHaveURL(url => url.pathname === entry);
+    await expect(page.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });
+    await expect(page.locator("#passage-count")).toHaveText(`4 / ${count(chapter)}`);
+    await expect(page.locator("#advance")).toBeEnabled({ timeout: 15000 });
+    await noOverflow(page);
+    await unchanged();
+  }
+  await page.goto("/got-game.html");
+  await screen(page, "home");
 });

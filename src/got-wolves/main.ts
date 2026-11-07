@@ -266,3 +266,8 @@ function cleanup(): void {
 }
 window.addEventListener("beforeunload", cleanup, { once: true });
 window.addEventListener("pagehide", cleanup, { once: true });
+// A back/forward-cache restore can revive the DOM after pagehide destroyed Phaser.
+// Reload reconstructs the validated passage checkpoint rather than retaining a dead scene.
+window.addEventListener("pageshow", (event: PageTransitionEvent) => {
+  if (event.persisted && disposed) location.reload();
+});
