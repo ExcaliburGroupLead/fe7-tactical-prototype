@@ -1,5 +1,17 @@
 # FE7 Tactical Prototype and The Others Return
 
+**Current work:** the integrated browser game is on `codex/got-integrated-build`
+in [draft PR #4](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/4).
+Its `/got-game.html` menu connects Company Trials, the White Walker tutorial,
+Wolves of Winterfell, Winterfell Secrets and the visual workshop. Browser play
+is the intended handoff, not a required download. A major viewport/dialogue/turn
+interface revision is in progress; no hosted URL is published yet.
+[Current scope and next steps](docs/got-integration.md) ·
+[Actual validation and limits](docs/got-integration-validation.md).
+
+The release/download instructions and acceptance below describe the preserved
+pre-integration v1, not completion of the current revision.
+
 The separate GoT-inspired **The Others Return — Company Trials v1** is playable
 at `/got-game.html` on `codex/got-v1-release`. Start with the White Walker
 four-lesson tutorial, then complete Signal Drill, Ridge Patrol and Beacon Road.

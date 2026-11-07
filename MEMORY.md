@@ -1,8 +1,18 @@
 # Project Memory
 
-Last updated: 2026-11-02.
+Last updated: 2026-11-07.
 
-## Active finite v1 release
+## Active integrated browser build
+
+The owner requested integration of PRs #1–#3, direct browser play, and then a
+major on-screen interface correction. Continue draft PR #4 on
+`codex/got-integrated-build`; see [current scope and restart](docs/got-integration.md)
+and [validation](docs/got-integration-validation.md). Every development update,
+including plans and status, must be committed/pushed and remotely verified.
+The old periodic-checkpoint wording below is historical and superseded.
+No merge, public deployment, credential creation or visibility change is implied.
+
+## Historical finite v1 release
 
 - **Browser handoff follow-up:** The owner clarified the game should be playable in a browser, not just a downloaded local ZIP. Investigate a safe hosted option from the verified production build, including isolated runtime files/notices, rights, audience, browser persistence, costs and provider prerequisites. The opening adapts *A Game of Thrones* and public-distribution rights are not established in project records. Deployment, credentials, terms acceptance and visibility changes remain unauthorized pending a concrete destination/audience decision. [Hosting investigation](docs/got-v1-release.md#browser-accessible-handoff-investigation).
 - A locally validated 65-file static candidate can be reproduced with `scripts/prepare-got-v1-static.py` and the tracked ZIP; its inventory is recorded in `docs/reference/got-v1-static-inventory-2026-11-02.json`. Four existing actual-input desktop/touch cases plus nested-path prologue/reload/Continue passed; all 65 HTTP hashes matched and private/source/ROM paths returned 404. The candidate is **not deployed**. Cloudflare Pages Direct Upload is one option but its production URL is public unless separately protected; access policies before first upload and actual account availability remain unverified. The two CraftPix-based forest image-generation references also need terms review before sharing. Browser saves remain local to each origin/profile. Next: decide provider, audience and rights/access approach; no site creation or upload until explicitly authorized.

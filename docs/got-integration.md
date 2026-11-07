@@ -1,22 +1,32 @@
 # Integrated crossover build
 
 ## Active goal
-Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/cast sprites in one browser app. Primary entry: `got-game.html`. Optional local packaging is a reproducibility fallback, not the intended browser-access handoff. No merge/deployment authorized by this branch.
+Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/cast sprites in one browser app. Primary entry: `got-game.html`. Optional local packaging is a reproducibility fallback, not the intended browser-access handoff. No merge/deployment is authorized by this branch.
+
+**Current work: November 7 hands-on interface revision.** The owner rejected below-map menus and dialogue. Release is paused while all play controls move into the viewport: visible grid, blue player/red enemy/green NPC/yellow temporary support presentation, simple unit/destination/action selection, fast real movement with pre-commit Back rollback, turn banners and working End Turn. Dialogue advances forward on screen taps; history lives in Journal. Character speech uses a named face from existing character sheets where available; narration is visually distinct with no misattributed face. The unfinished phrase “lets also make the” supplies no additional requirement.
 
 ## Sources and integration choices
 - Visual/release baseline: `8ec0674e364794ac78a356e208b103043f18a627`; source release head `c0550f89ab1fe9cfd419ab5d96484e376c1719e6`.
 - Imported two later chapter sources, their tests, 53 selected runtime PNGs and source/adaptation metadata from story head `61166d2e9770228273de8074fe75c28184eb17e0`. The newer interactive prologue/tutorial/save contracts are retained, not replaced by the divergent story copy.
-- Existing records do not approve named-character tactical stats/classes. Authored story cast and fixed outcomes stay separate from the neutral Company Trials squad. Missing combat poses retain explicit fallback; no new art is invented.
+- Existing records do not approve named-character tactical stats/classes. Authored story cast and fixed outcomes stay separate from neutral Company Trials squads. Missing combat poses remain explicit fallbacks; no new art generation is inferred.
+- User screenshots are visual references only. Their Fire Emblem pixels are not copied into runtime assets.
 
 ## Current status
-- [x] Inspect source PRs and publish dedicated draft integration branch.
-- [x] Import applicable story source and asset blobs without copying raw packs/masters.
-- [ ] Connect chapter navigation, independent strict story checkpoints and shared main menu.
-- [ ] Extend the allowlisted production build to all five entry pages and verify exact runtime content.
-- [ ] Run unit/type/build/browser acceptance against final code and produce browser-ready artifact.
+- [x] Inspect source PRs and publish dedicated draft integration branch, preserving all three source PRs.
+- [x] Import applicable story source and art without raw packs/masters in game output.
+- [x] Connect chapter navigation, independent strict story checkpoints and shared main menu.
+- [x] Extend allowlisted production build to five entry pages and verify 108 exact art/notice inputs.
+- [x] Baseline unit/type/build/package validation and initial Chromium desktop/touch release acceptance.
+- [ ] Revise tutorial interaction and remove the mandatory, unexplained Back gate.
+- [ ] Fit tactical/story interfaces to viewport and replace separate below-map controls with overlays.
+- [ ] Add forward-only dialogue, Journal and correct face/narration distinction.
+- [ ] Verify final revised code through actual-input desktop/touch browser cases, screenshot review and interruption/reload cases.
+- [ ] Obtain destination/access approval and deliver a verified browser URL. No site has been deployed by this integration task.
 
 ## Verification and blockers
-Source text and 99 small runtime PNGs materialized locally. Fresh `npm ci --ignore-scripts --cache /tmp/fe7-npm-cache` succeeded (47 packages); default cache path was unwritable and was not used further. GitHub connector returns empty content for >1 MB PNG contents and binary decoding errors from blob reads: 7 existing backgrounds cannot yet materialize locally. No placeholder assets are substituted. Their original Git blobs are preserved on this branch; private CI is being prepared to validate the exact real checkout and supply an artifact. Runtime/build/browser acceptance is pending. Physical Mac/Safari and mobile remain unverified.
+Baseline: 467 unit tests passed, 1 pre-existing FE7 TODO; TypeScript and 26 packaging/launcher cases passed. The full real-art build has 133 files. The seven large backgrounds were recovered from the exact private CI checkout and all hashes matched, with no placeholders. CI run [42420544028](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42420544028) at `4cf9539` passed 6 workshop and 9 release browser cases. Later chapter-specific tests are still running. None of this validates the new UX revision.
+
+Local Chromium cannot start because the executor rejects socket creation; the managed browser cannot reach shell loopback. Private repository CI provides real browser acceptance and screenshots. Physical Mac/Safari and physical mobile remain unverified. Current results and precise pending checks are in [integration verification](got-integration-validation.md).
 
 ## Next steps and restart
-Continue `codex/got-integrated-build`, draft PR #4. Read `AGENTS.md`, `MEMORY.md` and this record. Finish chapter adapters and menu integration, validate units/types, build with real large images through repository CI, then test the extracted allowlisted build. Hosting requires a concrete authorized destination/access choice; never deploy the checkout or ROM/raw reference assets. Every code/plan/status/validation update must be committed, pushed and remotely verified; retain truthful pending/failed checks.
+Continue `codex/got-integrated-build`, draft [PR #4](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/4). Read `AGENTS.md`, `MEMORY.md` and this record. Finish the three coordinated UX areas, preserve exact sheet provenance for face crops, run units/types/build and revised private CI, then inspect runtime-only output. Hosting requires concrete destination/access authorization; never deploy the checkout, sheets/masters or ROM/raw reference assets. Every code/plan/status/validation update must be committed, pushed and remotely verified; keep the draft PR current and pending/failed checks truthful.

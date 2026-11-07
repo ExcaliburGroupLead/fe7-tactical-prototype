@@ -1,3 +1,28 @@
+## Active interaction repair (2026-11-07)
+
+The owner supplied hands-on screenshots and requested a viewport-sized playfield,
+overlaid dialogue/menus, forward-only dialogue taps, square tactical grid targets,
+fast visible movement, reversible uncommitted moves and clear turn controls.
+This supersedes the old ghost-only preview, mandatory Back and Previous UI below.
+The fixed four story outcomes, existing save identities and cast balance remain.
+The implementation will replace the first lesson's route button with selecting
+Will and a blue map square, actually move his sprite before Wait, and make Back
+return him to his original square. End Turn will visibly release the authored
+Other response. All controls must fit the standalone and embedded viewport.
+
+Reference screenshots were visually inspected. No reference pixels are imported.
+Repository-local `.agents` and the referenced home browser-harness skill are absent
+in this materialized executor. Existing local Chromium launch is blocked by socket
+creation restrictions; do not retry it. TypeScript, unit/build checks and actual-input
+browser regression authoring remain available. Browser execution must be verified
+in private CI, not described as passed locally. Scope is `src/got-prologue`, its
+focused tests, and this record; the integration coordinator owns shared release docs.
+
+- [ ] Implement coherent map movement, rollback and turn gates.
+- [ ] Overlay all game controls and remove backward dialogue navigation.
+- [ ] Verify unit/type/build checks and update actual-input desktop/touch tests.
+- [ ] Verify remote publication and private CI through the coordinator.
+
 # The Others Return tutorial
 
 The owner's explicit request, “use the prologue as a tutorial, create it as

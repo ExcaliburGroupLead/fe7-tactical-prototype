@@ -12,7 +12,8 @@ At session start, inspect branch/status and update the existing active goal or
 implementation record with the goal, intended changes and blockers. Maintain
 the completion checklist, decisions, actual validation, prioritized remaining
 work and restart steps during development; avoid redundant session logs.
-The current finite release checklist is `docs/got-v1-release.md`;
+The current integrated browser-build checklist is `docs/got-integration.md`;
+`docs/got-v1-release.md` preserves the pre-integration finite release;
 `docs/got-first-levels.md` preserves the earlier playable milestone. Keep the
 active release record current with every update.
 
@@ -61,3 +62,16 @@ acceptance, remaining work and the next actionable package at handoff.
 - This handoff correction changes documentation only. Prior runtime checks are
   historical evidence, not tests rerun by this update. No merge or deployment
   is authorized by committing, pushing or keeping the PR current.
+
+## Current integrated browser handoff (2026-11-07)
+
+- Continue `codex/got-integrated-build` in draft PR #4. Earlier PRs #1–#3 are
+  preserved sources, not the active integration target.
+- `docs/got-integration.md` is the active scope/restart record;
+  `docs/got-integration-validation.md` separates actual checks from pending gates.
+- The owner requested browser play and a viewport-based interface revision with
+  on-screen dialogue/actions, visible tactical grid, direct unit/destination
+  selection, faster reversible movement, working turns and a history Journal.
+  Character speech has the correct existing-sheet face; narration is distinct.
+- Baseline acceptance does not validate the new revision. Do not deploy or claim
+  ready until revised browser checks and hosting/access authorization are satisfied.

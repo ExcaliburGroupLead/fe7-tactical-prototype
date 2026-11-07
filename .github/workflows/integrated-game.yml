@@ -45,6 +45,22 @@ jobs:
             assets/got-book-one/winterfell-secrets/art/tower-exterior.png
           retention-days: 1
           if-no-files-found: error
+      - name: Preserve selected existing sheets for portrait inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: dialogue-face-sheet-inputs
+          path: |
+            assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png
+            assets/got-book-one/stark-family/sheets/bran-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/catelyn-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/jon-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/robb-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/sansa-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/arya-02-details-v02.png
+            assets/got-book-one/lannister-family/sheets/cersei-02-details-v01.png
+            assets/got-book-one/lannister-family/sheets/jaime-02-details-v01.png
+          retention-days: 1
+          if-no-files-found: error
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/e2e/integrated-story.spec.ts tests/e2e/visual-workshop.spec.ts
       - run: npx playwright test --config=playwright.release.config.ts --project=chromium-desktop --project=chromium-touch
