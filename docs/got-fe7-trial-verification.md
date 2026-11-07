@@ -135,3 +135,10 @@ normal starting company. No browser state fixture is used for these sequences.
 Local focused checks: 6 canonical trial/support plan tests pass and TypeScript
 passes. Release discovery now lists 67 cases in 5 files across five projects.
 Browser execution and screen inspection remain pending private CI, not passed.
+
+Final local verification of this coordinated checkpoint: full Vitest **581 passed
+and 1 existing TODO** across 52 files, TypeScript passes, and `git diff --check`
+passes. The 67-case browser suite is discovered but not locally executed. Private
+CI, retained screenshot/trace review and physical-device gates remain pending;
+no deployment or merge was performed. Later shared-engine completion work must
+rerun these plans when supported rules or scenario content change.

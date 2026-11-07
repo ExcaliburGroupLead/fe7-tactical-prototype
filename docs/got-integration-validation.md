@@ -59,3 +59,22 @@ unrelated entry code, evidence catalogs, raw imports, ROMs and source output.
 Portrait extraction is now verified in CI against all ten original source sheets.
 The active browser run is allowed to finish while newer updates queue, so frequent
 required pushes do not repeatedly cancel acceptance before screenshots are saved.
+
+## First revised viewport browser results
+
+CI run42422884202 at f622bd5 passed24 of28 story/tutorial/workshop cases.
+Four failures remain: Secrets full-climb path stalls before balcony2 on desktop
+and touch, and scenery taps do not advance on mobile in prologue/Wolves. These
+are active repair tasks, not accepted behavior. Tactical cases were skipped
+because the old sequential story step failed.
+
+The workflow now runs story/tutorial and canonical tactics as independent jobs
+after units/types/build/provenance. Either can report its failures and screenshots
+without hiding the other. Active immutable acceptance finishes while the newest
+checkpoint queues. A separate small screenshot artifact avoids forcing review
+of a228MB trace archive. No browser retry or forced input bypass is used locally.
+
+Fresh coordinated canonical checks:581 tests passed,1 original Take TODO,
+TypeScript and guarded139-file production build passed. Original support-browser
+cases are authored but not yet run. Full shared-engine unfinished systems remain
+open per the completion inventory.

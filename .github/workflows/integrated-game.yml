@@ -73,20 +73,65 @@ jobs:
             assets/got-book-one/baratheon-family/sheets/robert-02-details-v01.png
           retention-days: 1
           if-no-files-found: error
+  story-browser:
+    name: Story and tutorial browser acceptance
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/e2e/integrated-story.spec.ts tests/e2e/visual-workshop.spec.ts tests/e2e/got-prologue.spec.ts
-      - run: npx playwright test --config=playwright.release.config.ts --project=chromium-desktop --project=chromium-touch
-      - uses: actions/upload-artifact@v4
+      - name: Preserve browser evidence
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: integrated-browser-evidence
+          name: integrated-story-browser-evidence
           path: test-results/
           retention-days: 3
       - name: Preserve small visual review artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: integrated-browser-screenshots
+          name: integrated-story-browser-screenshots
+          path: test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore
+  tactics-browser:
+    name: Original tactical browser acceptance
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config=playwright.release.config.ts --project=chromium-desktop --project=chromium-touch
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tactics-browser-evidence
+          path: test-results/
+          retention-days: 3
+      - name: Preserve small visual review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tactics-browser-screenshots
           path: test-results/**/*.png
           retention-days: 3
           if-no-files-found: ignore
