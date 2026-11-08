@@ -1,0 +1,12 @@
+import {describe,expect,it} from 'vitest';
+import {transformFe7PromotionCore as promote,type Fe7PromotionCoreInput} from '../../src/rules/progression/promotion';
+const base=():Fe7PromotionCoreInput=>({linkedClassId:2,stats:[23,7,5,7,7,0,3],currentHp:18,targetBonuses:[3,2,1,2,3,2],targetCaps:[60,30,30,30,30,30],weaponExperience:[31,31,0,0,0,0,0,0],oldClassBase:[1,1,0,0,0,0,0,0],targetClassBase:[31,31,1,0,0,0,0,0]});
+describe('source-derived promotion core, no eligibility or final engine application',()=>{
+ it('transforms explicit stats/class/ranks and resets level/EXP without mutating inputs',()=>{const f=base(),copy=structuredClone(f);expect(promote(f)).toEqual({classId:2,level:1,experience:0,stats:[26,9,6,9,10,2,3],currentHp:18,weaponExperience:[61,61,1,0,0,0,0,0]});expect(f).toEqual(copy);});
+ it('uses target-class caps, leaves LCK unchanged and does not heal core currentHP',()=>{const f=base();f.stats=[59,29,29,30,30,29,30];f.currentHp=59;expect(promote(f).stats).toEqual([60,30,30,30,30,30,30]);expect(promote(f).currentHp).toBe(59);});
+ it('does not invent a combat single-S restriction for promotion',()=>{const f=base();f.weaponExperience=[250,250,0,0,0,0,0,0];expect(promote(f).weaponExperience.slice(0,2)).toEqual([251,251]);});
+ it('preserves byte subtraction before target-base addition, not signed clamp',()=>{const f=base();f.weaponExperience=[0,0,0,0,0,0,0,0];f.oldClassBase=[1,2,255,0,0,0,0,0];f.targetClassBase=[0,0,0,0,0,0,0,0];expect(promote(f).weaponExperience.slice(0,3)).toEqual([251,251,1]);});
+ it('covers every current/old-base byte with boundary target bases',()=>{const f=base();for(let current=0;current<256;current++)for(let old=0;old<256;old++)for(const next of [0,1,250,251,255]){f.weaponExperience=[current,0,0,0,0,0,0,0];f.oldClassBase=[old,0,0,0,0,0,0,0];f.targetClassBase=[next,0,0,0,0,0,0,0];expect(promote(f).weaponExperience[0]).toBe(Math.min(251,((current-old+256)%256)+next));}});
+ it('rejects holes, signed overflow, missing class link and invalid HP',()=>{const f=base();for(const bad of [{linkedClassId:0},{stats:Array(7)},{targetCaps:[60]},{currentHp:24},{stats:[127,7,5,7,7,0,3]},{oldClassBase:[256,0,0,0,0,0,0,0]}])expect(()=>promote({...f,...bad})).toThrow();});
+ it('makes no final HP clipping inference for a lower target cap',()=>{const f=base();f.targetCaps=[10,30,30,30,30,30];expect(promote(f)).toMatchObject({stats:[10,9,6,9,10,2,3],currentHp:18});});
+});

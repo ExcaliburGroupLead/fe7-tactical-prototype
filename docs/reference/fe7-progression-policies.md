@@ -197,3 +197,12 @@ status/inventory effects for injured/full/capped units; level/EXP reset;
 failed/cancelled action atomicity; save/load and campaign profile mapping.
 No default level10 rule, promotion choice, item consumption, healing or class
 transition has been implemented from this inventory.
+
+### Promotion core checkpoint
+
+The independent source-defined `UnitPromote` transformation is now isolated
+in `promotion.ts`, with seven tests and explicit metadata only. It includes
+six capped stat bonuses, unchanged core LCK/currentHP, byte-precise class-base
+rank transfer and level1/EXP0 reset. There is no combat single-S scan in this
+routine. See `fe7-promotion-policy.md` for strict input bounds and outstanding
+final-action/HP/eligibility/item/cancel/save gates. This is not live promotion.

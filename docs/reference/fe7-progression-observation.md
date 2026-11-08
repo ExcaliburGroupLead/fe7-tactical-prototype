@@ -343,3 +343,42 @@ tests and TypeScript checking pass. The fixture explicitly distinguishes target
 branch head`6b4463260e231ac5f3a0e9f51c2dd4edc755229f` from GitHub's executed
 synthetic PR merge`0fdf9479fcf46bdda9df8e910d83e65f200cfe79`; neither is substituted
 for the other. This test does not wire that RNG into any live campaign.
+
+## Schema-v4 known-combat reward metadata (authored, execution pending)
+
+The same four normal-input combat/cancel cases now additionally capture reward
+metadata at forecast, after resolution and exact replay. Both unit progression
+and reward metadata must remain identical over the extra240-frame settled check
+and match the replay. No new staff navigation or game-rule application is added.
+
+`progression-reward-metadata.mjs` derives only named bounded facts from the
+pinned `asm/code.s` blob `3ea1de67022f380e37e78f1a588fd3cf1d47c8e3`:
+
+- Each battle record's signed WEXP counter0x7b, category0x50, current numeric
+  ranks0x28..0x2f and class base ranks0x2c..0x33. They are not inferred from hits.
+- Actual post-use weapon0x48, including item ID, remaining uses, item kind and
+  item WEXP. `GetItemKind0801725c` and `func_08017494` establish item-table base
+  `08be222c`, stride36, kind byte7 and WEXP byte0x20. Empty weapon kind is255;
+  WEXP still reads item0's table value, never an invented zero-item default.
+- Combined final-boss attribute0x01000000, actual positive-damage marker0x7c,
+  signed usable-weapon level0x52, weapon/staff attribute mask5 and WEXP-excluded
+  mask0x440 from battle attributes0x4c.
+- Play reward-disable flag0x80, battle-config special-WEXP flag0x20 and
+  gBmStatus reward-disable flag0x40. The latter pointer is read from both exact
+  source literals08029658 and08029b64 and checked equal and within RAM; its
+  address is not guessed from another Fire Emblem game.
+- A named silencer-hit flag from the first seven battle-hit halfwords bit0x800,
+  matching the source scan. It is not a claim that the actor is an assassin.
+
+The report retains v1-v3 compatibility while requiring v4's exact new source
+blob and reward fields. Nested raw fields, missing metadata, invalid signed
+counts, altered pins and mismatched reward replay fail closed. No raw attributes,
+ROM tables, pointers or source are published. The128KiB compact cap and existing
+single-file private artifact boundary are unchanged. Fifty reference report
+tests pass (including three new v4 tests); observer syntax and diff checks pass.
+
+The next runner result must establish whether these scratch battle records
+remain available at every existing capture boundary, including cancel/death.
+No v4 actual values or full WEXP/kill-EXP comparison is claimed before that run.
+Successful staff/miss/EXP255/promoted/last-use observations remain a separate
+package after known-combat metadata acceptance.

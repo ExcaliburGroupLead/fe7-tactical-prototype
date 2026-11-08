@@ -86,7 +86,7 @@ test("publisher writes one safe file and refuses raw siblings, symlinks and re-p
 test("observer keeps its bounded controlled setup separate from ordinary A/B inputs", async () => {
   const source = await readFile("tools/reference/observe-fe7-progression.mjs", "utf8");
   assert.match(source, /"experience-99"/); assert.match(source, /entry\.setupChanges\.push/);
-  assert.match(source, /entry\.inputs\.push/); assert.match(source, /entry\.replayAfter = await resolve/);
+  assert.match(source, /entry\.inputs\.push/); assert.match(source, /const replay = await resolve/);
   assert.doesNotMatch(source, /ref\.call\(|ref\.capture\(/);
 });
 
@@ -189,4 +189,55 @@ test("v3 requires exact derived reward metadata without inferring values or weak
   const zero = fixtureV3(); for (const entry of zero.cases) for (const key of ["before", "forecast", "after", "replayAfter"])
     for (const unit of entry[key]) unit.classPower = 0;
   validateProgressionReport(zero);
+});
+
+
+import { REWARD_CODE_BLOB, ITEM_TABLE, decodeBattleRewardMetadata, readBattleRewardMetadata, validateRewardSnapshot } from "./progression-reward-metadata.mjs";
+function rewardUnit(id) {
+  const battle = Buffer.alloc(0x80), character = Buffer.alloc(0x2c), job = Buffer.alloc(0x34), item = Buffer.alloc(0x24);
+  battle[0xb] = id; battle[0x13] = 10; battle.writeUInt16LE(0x2d01, 0x48); battle[0x7b] = 2; battle[0x7c] = 1;
+  battle[0x50] = 0; battle[0x52] = 1; battle.writeUInt32LE(1, 0x4c); item[0x20] = 7;
+  character.writeUInt32LE(0x01000000, 0x28); job[0x2c] = 31;
+  return { battle, character, job, item, decoded: decodeBattleRewardMetadata(battle, character, job, item) };
+}
+const rewardSnapshotFixture = () => ({ units: [3, 135].map(id => rewardUnit(id).decoded), playRewardsDisabled: false, bmRewardsDisabled: false, specialBattleWexp: false, silencerHitRecorded: false });
+const fixtureV4 = () => {
+  const report = fixtureV3(); report.schemaVersion = 4; report.provenance.rewardCodeBlob = REWARD_CODE_BLOB;
+  for (const entry of report.cases) entry.rewardSnapshots = { forecast: rewardSnapshotFixture(), after: rewardSnapshotFixture(), replayAfter: rewardSnapshotFixture() };
+  return report;
+};
+test("v4 rewards preserve direct signed counter, final-boss/damage flags, post-use item and class bases", () => {
+  const { battle, character, job, item, decoded } = rewardUnit(3);
+  assert.equal(decoded.countedAttempts, 2); assert.equal(decoded.postUseItem.experiencePerCount, 7);
+  assert.equal(decoded.classBaseWeaponExperienceSlots[0], 31); assert(decoded.finalBoss && decoded.positiveDamageRecorded);
+  battle[0x7b] = 255; battle.writeUInt16LE(0, 0x48); item[7] = 4;
+  const empty = decodeBattleRewardMetadata(battle, character, job, item);
+  assert.equal(empty.countedAttempts, -1); assert.equal(empty.postUseItem.categoryIndex, 255);
+  assert.equal(empty.postUseItem.experiencePerCount, 7); // No invented zero-item WEXP rule.
+});
+test("v4 item lookup uses actual post-use low byte and verified36-byte stride", async () => {
+  const f = rewardUnit(3); f.battle.writeUInt32LE(0x08001000, 0); f.battle.writeUInt32LE(0x08002000, 4);
+  const requests = [];
+  const result = await readBattleRewardMetadata(0x0203a3f0, async (address, count) => {
+    requests.push([address, count]);
+    if (address === 0x0203a3f0) return f.battle;
+    if (address === 0x08001000) return f.character;
+    if (address === 0x08002000) return f.job;
+    assert.equal(address, ITEM_TABLE + 36); assert.equal(count, 36); return f.item;
+  });
+  assert.equal(result.postUseItem.itemId, 1); assert.equal(requests.length, 4);
+});
+test("v4 requires exact bounded reward metadata, source provenance and full reward replay", () => {
+  validateProgressionReport(fixtureV4());
+  for (const change of [
+    r => { r.cases[0].rewardSnapshots.after.units[0].postUseItem.bytes = [1]; },
+    r => { r.cases[0].rewardSnapshots.after.units[0].countedAttempts = 128; },
+    r => { r.cases[0].rewardSnapshots.after.units[0].classBaseWeaponExperienceSlots.pop(); },
+    r => { r.cases[0].rewardSnapshots.after.units[0].positiveDamageRecorded = 1; },
+    r => { r.cases[0].rewardSnapshots.replayAfter.units[0].postUseItem.itemId++; },
+    r => { r.cases[0].rewardSnapshots.after = null; },
+    r => { r.provenance.rewardCodeBlob = "a".repeat(40); },
+    r => { r.schemaVersion = 3; },
+  ]) { const report = fixtureV4(); change(report); assert.throws(() => validateProgressionReport(report)); }
+  assert.throws(() => validateRewardSnapshot({ ...rewardSnapshotFixture(), rawFlags: 0 }));
 });

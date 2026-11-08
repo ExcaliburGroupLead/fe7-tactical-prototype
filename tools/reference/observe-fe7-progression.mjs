@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { startSession } from "./session.mjs";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
 import { LAYOUT_COMMIT, LAYOUT_BLOB, readProgressionSlot, serializeProgressionReport } from "./progression-report.mjs";
+import { REWARD_CODE_BLOB, readBattleRewardMetadata } from "./progression-reward-metadata.mjs";
 const directory = ".local-reference/fe7-us";
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const baseline = await readFile(`${directory}/states/observed-baseline.state`);
@@ -21,6 +22,17 @@ const unit = async id => {
   return readProgressionSlot(id, bytes, ref.read);
 };
 const snapshot = () => Promise.all([3, 135].map(unit));
+const rewardSnapshot = async () => {
+  const units = await Promise.all([0x0203a3f0, 0x0203a470].map(address => readBattleRewardMetadata(address, ref.read)));
+  const play = await ref.read(0x0202bbf8, 32), battle = Buffer.from(await ref.read(0x0203a3d8, 2));
+  // Both pinned routine literals identify gBmStatus; never guess its RAM base.
+  const bm = await word(0x08029658); assert.equal(bm, await word(0x08029b64));
+  assert(bm >= 0x02000000 && bm + 5 <= 0x02040000);
+  const bmFlags = (await ref.read(bm + 4, 1))[0];
+  const hits = Buffer.from(await ref.read(0x0203a4f0, 28));
+  return { units, bmRewardsDisabled: !!(bmFlags & 0x40), playRewardsDisabled: !!(play[0x14] & 0x80), specialBattleWexp: !!(battle.readUInt16LE() & 0x20),
+    silencerHitRecorded: Array.from({length: 7}, (_, i) => !!(hits.readUInt16LE(i * 4) & 0x800)).some(Boolean) };
+};
 let entry;
 const press = async (key, settle = 40) => { entry.inputs.push({ key, settle }); await ref.press(key, settle, 3); };
 const cursor = async (x, y) => {
@@ -38,13 +50,13 @@ const strikes = async () => {
   }
   return values;
 };
-const report = { schemaVersion: 3, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
+const report = { schemaVersion: 4, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : null,
   reference: previous.reference, emulator: { version: ref.ready.version, sourceCommit: MGBA_COMMIT },
-  provenance: { baselineSha256: hash(baseline), historicalManifestSha256: hash(previousBytes), layoutCommit: LAYOUT_COMMIT, layoutBlob: LAYOUT_BLOB }, cases: [] };
+  provenance: { baselineSha256: hash(baseline), historicalManifestSha256: hash(previousBytes), layoutCommit: LAYOUT_COMMIT, layoutBlob: LAYOUT_BLOB, rewardCodeBlob: REWARD_CODE_BLOB }, cases: [] };
 try {
   for (const id of ["melee", "cancel-melee", "lethal-target", "experience-99"]) {
-    entry = { id, status: "observed", failureStage: null, setupChanges: [], inputs: [], before: [], forecast: [], after: [], replayAfter: [], strikes: [] };
+    entry = { id, status: "observed", failureStage: null, setupChanges: [], inputs: [], before: [], forecast: [], after: [], replayAfter: [], strikes: [], rewardSnapshots: { forecast: null, after: null, replayAfter: null } };
     report.cases.push(entry);
     let stage = "baseline";
     try {
@@ -62,19 +74,19 @@ try {
       stage = "before"; entry.before = await snapshot();
       stage = "forecast-input";
       await cursor(15, 9); await press("A", 45); await cursor(15, 6); await press("A", 80);
-      await press("A"); await press("A"); stage = "forecast-read"; entry.forecast = await snapshot();
+      await press("A"); await press("A"); stage = "forecast-read"; entry.forecast = await snapshot(); entry.rewardSnapshots.forecast = await rewardSnapshot();
       stage = "forecast-purity"; assert.deepEqual(entry.before, entry.forecast);
       stage = "save"; await ref.save("progression-confirm");
       const resolve = async () => {
         stage = "confirm"; await press(id === "cancel-melee" ? "B" : "A", id === "cancel-melee" ? 40 : 1800);
-        stage = "first-result"; const first = await snapshot(); await ref.frames(240);
-        stage = "settled-result"; const second = await snapshot();
-        stage = "settle-proof"; assert.deepEqual(second, first, "Progression still changing after bounded settle"); return second;
+        stage = "first-result"; const first = await snapshot(), firstRewards = await rewardSnapshot(); await ref.frames(240);
+        stage = "settled-result"; const second = await snapshot(), secondRewards = await rewardSnapshot();
+        stage = "settle-proof"; assert.deepEqual(second, first, "Progression still changing after bounded settle"); assert.deepEqual(secondRewards, firstRewards, "Reward metadata still changing after bounded settle"); return { units: second, rewards: secondRewards };
       };
-      entry.after = await resolve();
+      const result = await resolve(); entry.after = result.units; entry.rewardSnapshots.after = result.rewards;
       stage = "strikes"; if (id !== "cancel-melee") entry.strikes = await strikes();
-      stage = "replay-load"; await ref.load("progression-confirm"); entry.replayAfter = await resolve();
-      stage = "replay-proof"; assert.deepEqual(entry.after, entry.replayAfter);
+      stage = "replay-load"; await ref.load("progression-confirm"); const replay = await resolve(); entry.replayAfter = replay.units; entry.rewardSnapshots.replayAfter = replay.rewards;
+      stage = "replay-proof"; assert.deepEqual(entry.after, entry.replayAfter); assert.deepEqual(entry.rewardSnapshots.after, entry.rewardSnapshots.replayAfter);
       stage = "action-proof";
       if (id === "cancel-melee") assert.deepEqual(entry.after, entry.forecast);
       else {

@@ -91,16 +91,27 @@ test('same-class units retain distinct numeric ranks across repeated runtime res
   catalog.profile.units.knight = {initialClassId: 'lord', growthProfileId: 'neutral'};
   units.knight = {...structuredClone(units.lord), weaponExperience: {sword: 0}};
   delete catalog.template.units.knight.equippedItemId;
+  const lordSword = 'lord-iron-sword';
+  const knightSword = 'knight-iron-sword';
+  expect(catalog.template.units.lord.inventory).toContain(lordSword);
+  expect(catalog.template.units.knight.inventory).toContain(knightSword);
+  const swordDefinitionId = catalog.template.itemInstances[lordSword].definitionId;
+  expect(catalog.template.itemInstances[knightSword].definitionId).toBe(swordDefinitionId);
+  expect(catalog.template.itemDefinitions[swordDefinitionId]).toMatchObject({itemType: 'weapon', weaponType: 'sword', rank: 'E'});
   let state = createRuntimeProgressionBattle(catalog, units);
+  performAction(state, {type: 'equip', unitId: 'lord', itemInstanceId: lordSword}, context);
   for (let i = 0; i < 3; i++) {
     state = parseRuntimeProgressionBattle(serializeRuntimeProgressionBattle(state, context), context);
-    expect(canUseItem(state, 'lord', state.units.lord.inventory[0])).toBe(true);
-    expect(canUseItem(state, 'knight', state.units.knight.inventory[0])).toBe(false);
+    expect(canUseItem(state, 'lord', lordSword)).toBe(true);
+    expect(canUseItem(state, 'knight', knightSword)).toBe(false);
     expect(state.classes.lord.weaponRanks).toEqual({sword: 'E'});
   }
   const before = JSON.stringify(state);
-  expect(() => performAction(state, {type: 'equip', unitId: 'knight', itemInstanceId: state.units.knight.inventory[0]}, context)).toThrow();
+  expect(() => performAction(state, {type: 'equip', unitId: 'knight', itemInstanceId: knightSword}, context)).toThrow();
   expect(JSON.stringify(state)).toBe(before);
+  const forged = JSON.parse(serializeRuntimeProgressionBattle(state, context));
+  forged.battle.units.knight.equippedItemId = knightSword;
+  expect(() => parseRuntimeProgressionBattle(JSON.stringify(forged), context)).toThrow('equipped');
 });
 
 test('historical raw envelope defaults retain fixed-class equipment semantics', () => {

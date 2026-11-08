@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir, readdir, lstat } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
+import { REWARD_CODE_BLOB, validateRewardSnapshot } from "./progression-reward-metadata.mjs";
 export const LAYOUT_COMMIT = "5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b";
 export const LAYOUT_BLOB = "c5188e85f98e4b68c942ec41907662964a0d4e4d";
 export const REPORT_NAME = "fe7-progression-observations.json";
@@ -64,23 +65,32 @@ function snapshots(value, allowVacant = false, rewardMetadata = false) {
 }
 export function validateProgressionReport(report) {
   exact(report, ["schemaVersion", "kind", "status", "capturedAt", "sourceCommit", "reference", "emulator", "provenance", "cases"]);
-  assert([1, 2, 3].includes(report.schemaVersion)); const v2 = report.schemaVersion >= 2; assert.equal(report.kind, "fe7-progression-exploratory");
+  assert([1, 2, 3, 4].includes(report.schemaVersion)); const v2 = report.schemaVersion >= 2; assert.equal(report.kind, "fe7-progression-exploratory");
   assert(["complete", "partial"].includes(report.status)); assert.equal(new Date(report.capturedAt).toISOString(), report.capturedAt);
   if (report.sourceCommit !== null) hash(report.sourceCommit, 40);
   assert.deepEqual(report.reference, { game: "FE7", region: "US", route: "Eliwood", difficulty: "Normal", romSha1: ROM_SHA1 });
   exact(report.emulator, ["version", "sourceCommit"]); assert.equal(report.emulator.sourceCommit, MGBA_COMMIT);
   assert(/^0\.10\.5(?:[-+.][a-zA-Z0-9.-]+)?$/.test(report.emulator.version));
-  exact(report.provenance, ["baselineSha256", "historicalManifestSha256", "layoutCommit", "layoutBlob"]);
+  exact(report.provenance, ["baselineSha256", "historicalManifestSha256", "layoutCommit", "layoutBlob", ...(report.schemaVersion >= 4 ? ["rewardCodeBlob"] : [])]);
   hash(report.provenance.baselineSha256); hash(report.provenance.historicalManifestSha256);
   assert.equal(report.provenance.layoutCommit, LAYOUT_COMMIT); assert.equal(report.provenance.layoutBlob, LAYOUT_BLOB);
+  if (report.schemaVersion >= 4) assert.equal(report.provenance.rewardCodeBlob, REWARD_CODE_BLOB);
   list(report.cases, 4, entry => {
-    exact(entry, ["id", "status", "setupChanges", "inputs", "before", "forecast", "after", "replayAfter", "strikes", ...(v2 ? ["failureStage"] : [])]);
+    exact(entry, ["id", "status", "setupChanges", "inputs", "before", "forecast", "after", "replayAfter", "strikes", ...(v2 ? ["failureStage"] : []), ...(report.schemaVersion >= 4 ? ["rewardSnapshots"] : [])]);
     assert(["melee", "cancel-melee", "lethal-target", "experience-99"].includes(entry.id));
     assert(["observed", "probe-error"].includes(entry.status));
     if (v2) { if (entry.status === "observed") assert.equal(entry.failureStage, null); else assert(PROGRESSION_FAILURE_STAGES.includes(entry.failureStage)); }
     list(entry.setupChanges, 2, change => { exact(change, ["unitId", "field", "before", "after"]); assert([3, 135].includes(change.unitId)); assert(["experience", "hp"].includes(change.field)); int(change.before); int(change.after); });
     list(entry.inputs, 40, input => { exact(input, ["key", "settle"]); assert(["A", "B", "UP", "DOWN", "LEFT", "RIGHT"].includes(input.key)); int(input.settle, 2000); });
     for (const key of ["before", "forecast", "after", "replayAfter"]) { snapshots(entry[key], v2 && entry.id === "lethal-target" && ["after", "replayAfter"].includes(key), report.schemaVersion >= 3); if (entry.status === "observed") assert.equal(entry[key].length, 2); }
+    if (report.schemaVersion >= 4) {
+      exact(entry.rewardSnapshots, ["forecast", "after", "replayAfter"]);
+      Object.values(entry.rewardSnapshots).forEach(validateRewardSnapshot);
+      if (entry.status === "observed") {
+        assert(Object.values(entry.rewardSnapshots).every(value => value !== null));
+        assert.deepEqual(entry.rewardSnapshots.after, entry.rewardSnapshots.replayAfter);
+      }
+    }
     list(entry.strikes, 7, strike => { exact(strike, ["defender", "miss", "damage"]); bool(strike.defender); bool(strike.miss); int(strike.damage); });
     if (entry.status === "observed") {
       assert.deepEqual(entry.after, entry.replayAfter);
