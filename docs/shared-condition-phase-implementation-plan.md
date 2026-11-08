@@ -304,3 +304,24 @@ owner for P1 rather than blocking the atomicity repair. Every code, plan and
 validation update must be committed and pushed to the active private feature
 branch, with remote SHA verified by the integrator. No merge, deployment,
 visibility change, credential creation or new reference input is authorized.
+
+### P0a implementation checkpoint (2026-11-08)
+
+- Active isolated branch: `codex/phase-transaction-continuation`, based on frozen
+  PR5 `c8f544b`; neither frozen checkpoint is being edited. Untracked artwork and
+  unrelated files are excluded from staging.
+- In progress: add failing-first controller regressions, then stage supported
+  actions, selected combat equipment and automatic phase completion together.
+  Preserve the existing root-state reference contract: ordinary `execute`
+  mutates the existing state root; confirmed combat and promotion replace it.
+  Nested action state was already replaced by the canonical action service.
+- Committed support Back uses `execute(finish-command)` and must retain its
+  pending intent on failure. Promotion previews remain detached. No phase,
+  condition, progression, save, RNG or command rules are being changed.
+- Pending checks: unsupported-phase and valid-history overflow regressions;
+  full selection/state equality and same-intent recovery; representative action,
+  support/Canto, promotion, objective and reference-identity coverage; view/host
+  failure/save/receipt route; existing unit suites, TypeScript and builds.
+- Local browser/emulator execution remains denied and is not attempted. The
+  linked browser-harness skill remains absent. Browser/reference acceptance
+  stays a separate parent-owned gate, not implied by in-process unit checks.
