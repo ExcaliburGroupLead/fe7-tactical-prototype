@@ -184,3 +184,16 @@ current anchor-audit findings. The focused synthetic command is
 `node --test tools/reference/condition-schedule-*.test.mjs`.
 Do not widen caps, suppress repeated facts or treat model completion as real FE7
 evidence. Any next implementation package needs its own explicit reviewed scope.
+
+## Independent Package A checkpoint verification
+
+The immutable implementation `da2b909bceedb388be1f6ffccfd8b46fb2e80c7f`, published
+as `304dd680d5b0b9e4ea79bb0e8c004003a130ab32`, was independently rerun in the
+isolated verifier. All **313 Node report/gate tests**, **1,786 unit tests across
+113 files**, TypeScript and the guarded **142-file release build** passed.
+Logs: `/tmp/fe7-package-a-da2-reports.log`, `/tmp/fe7-package-a-da2-units.log`
+and `/tmp/fe7-package-a-da2-build.log`. The existing large-chunk warning remains.
+The implementation and subsequent docs-only validation record are published;
+all 448 tracked blobs and intended modes were verified. Independent Package A
+source review is still in progress. Package B has not started, and none of
+these checks is native/browser/reference execution or actual FE7 proof.
