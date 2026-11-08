@@ -2,8 +2,8 @@
 
 This branch, `codex/condition-evidence-continuation`, starts from frozen PR #6
 remote `2527b51a36c4952582b6537a34a16f7a81a0792f` (local snapshot
-`3185f9f0eee3f42b4aaa2ad314b6c13a2314a597`). Its draft PR targets
-`codex/phase-transaction-continuation`. PRs #4–#6 remain frozen; no merge or
+`3185f9f0eee3f42b4aaa2ad314b6c13a2314a597`). Its [draft PR #7](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/7)
+targets `codex/phase-transaction-continuation`. PRs #4–#6 remain frozen; no merge or
 deployment is authorized.
 
 ## Current goal and scope
@@ -106,3 +106,24 @@ all baseline acceptance fields remain null.
    full shared-engine/campaign completion separate. No completion estimate
    depends on treating unexecuted CI as passing.
 
+
+## Next bounded correctness package
+
+Read-only inventory reproduced two existing shared-runtime failures:
+
+1. Fixed-v1 accepts and saves a valid 5,000-line history, but a final-unit Wait
+   publishes an enemy-phase state with 5,001 lines and a detached phase receipt
+   before the host rejects the invalid snapshot. The progression-only validator
+   returns early for fixed-v1, leaving this durability boundary outside atomic
+   completion. Reproduce with failing regressions before correcting the smallest
+   shared validation/commit boundary. Preserve history limits, successful
+   state/RNG/equipment/support behavior and old saves. Do not truncate history.
+2. Both fixed-v1 and Company Trials v2 show "Your final battle state is saved"
+   after final-write quota failure or protected invalid-save session play. Legal
+   trial plans and the existing DOM adapter reproduce all four cases. Correct
+   completion presentation without promising persistence that did not occur;
+   preserve bytes, recovery and save-first receipts.
+
+The next implementation record will separate failing evidence, fixes and actual
+checks. No fix is present at this intent checkpoint. PRs #4–#6 remain frozen;
+any proposed narrow backport must be reviewed and explicitly reconciled.
