@@ -138,7 +138,9 @@ export class BattleController {
 
   /** Only the canonical service decides eligibility and the one fixed target. */
   promotionChoices(): PromotionPreview[] {
-    return this.selectedId ? promotionOptions(this.state, this.selectedId, this.progressionContext) : [];
+    return this.selectedId ? promotionOptions(this.state, this.selectedId, this.progressionContext).filter(choice => {
+      try { this.preparePromotionCompletion(choice.request); return true; } catch { return false; }
+    }) : [];
   }
 
   beginPromotion(itemInstanceId: string): void {
@@ -151,7 +153,11 @@ export class BattleController {
 
   promotionPreview(): PromotionPreview | undefined {
     if (this.mode !== "promotion-confirm" || !this.promotionRequest) return;
-    try { return previewPromotion(this.state, this.promotionRequest, this.progressionContext); }
+    try {
+      const preview = previewPromotion(this.state, this.promotionRequest, this.progressionContext);
+      this.preparePromotionCompletion(this.promotionRequest);
+      return preview;
+    }
     catch { return undefined; }
   }
 
@@ -205,7 +211,22 @@ export class BattleController {
     return result;
   }
 
+  /** Controller finalization is part of the same detached precommit boundary.
+   * A last-unit phase failure must not hide an already-spent item from saving. */
+  private preparePromotionCompletion(action: PromoteRequest): { draft: GameState; result: ActionResult } {
+    const draft = structuredClone(this.state);
+    const result = performAction(draft, action, this.progressionContext);
+    this.advanceAfterAction(draft);
+    return {draft, result};
+  }
+
   execute(action: GameAction): ActionResult {
+    if (action.type === "promote") {
+      const {draft, result} = this.preparePromotionCompletion(action);
+      this.state = draft;
+      this.clearSelection();
+      return result;
+    }
     const result = performAction(this.state, action, this.progressionContext);
     this.clearSupportSelection();
     if (this.state.activation?.canto) {
@@ -280,6 +301,10 @@ export class BattleController {
 
   private finishAction(): void {
     this.clearSelection();
-    if (!this.finished && this.state.phase === "player" && !availableUnits(this.state).length) advancePhase(this.state, this.progressionContext);
+    this.advanceAfterAction(this.state);
+  }
+
+  private advanceAfterAction(state: GameState): void {
+    if (!Object.keys(evaluateObjective(state)).length && state.phase === "player" && !availableUnits(state).length) advancePhase(state, this.progressionContext);
   }
 }

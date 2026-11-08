@@ -2,7 +2,7 @@ import { committedPromotionMessages, promotionDetails } from "./promotionPresent
 import { committedProgressionMessages, progressionSummary } from "./progressionPresentation";
 import "./originalControllerView.css";
 import type { BattleController } from "../battleController";
-import type { ActionResult, PromotionEvent } from "../rules/actions";
+import type { ActionResult } from "../rules/actions";
 import { attackableTilesFromReach, reachableTiles } from "../rules/movement";
 import { evaluateObjective } from "../rules/objectives";
 import { getEquippedWeapon, getItemDefinition, isOnMap, positionKey, terrainAt, unitAt } from "../rules/stats";
@@ -123,7 +123,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   confirmDialog.addEventListener("close", () => { if (!destroyed) render(); });
 
   let lastProgression: string[] = [];
-  let lastPromotion: PromotionEvent | undefined;
+  let lastPromotion: {summary: string; details: Array<[string, string]>} | undefined;
   function dispatch(action: () => ControllerResult, label: string, walk?: Walk) {
     if (destroyed || busy) return;
     stopTimer();
@@ -145,7 +145,10 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
         if (progression.length) lastProgression = progression;
         sessionHistory.push(...progression);
         const promotions = results.flatMap(result => result.promotionEvents ?? []);
-        if (promotions.length) lastPromotion = structuredClone(promotions.at(-1)!);
+        if (promotions.length) {
+          const event = promotions.at(-1)!;
+          lastPromotion = {summary: committedPromotionMessages(control.state, [{kind: "none", promotionEvents: [event]}])[0], details: promotionDetails(control.state, event)};
+        }
         sessionHistory.push(...committedPromotionMessages(control.state, results));
         if (sessionHistory.length > 100) sessionHistory.shift();
         const hasCombat = results.some(result => result.kind === "combat" && result.rounds.length > 0);
@@ -280,9 +283,9 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     if (command.unitId) b.dataset.unitId = command.unitId;
     if (command.detail) { const small = document.createElement("small"); small.textContent = command.detail; b.append(small); }
   }
-  function renderPromotionDetails(parent: HTMLElement, material: Parameters<typeof promotionDetails>[1]) {
+  function renderPromotionDetails(parent: HTMLElement, rows: Array<[string, string]>) {
     const list = document.createElement("dl"); list.className = "original-promotion-details";
-    for (const [label, value] of promotionDetails(control.state, material)) {
+    for (const [label, value] of rows) {
       const row = document.createElement("div"), key = document.createElement("dt"), detail = document.createElement("dd");
       key.textContent = label; detail.textContent = value; row.append(key, detail); list.append(row);
     }
@@ -299,19 +302,19 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       if (busy) panel.querySelectorAll<HTMLButtonElement>("button").forEach(button => { button.disabled = true; });
     } else {
       if (control.mode === "promotion-confirm") {
-        const content = document.createElement("div"); content.className = "original-promotion-content";
+        const content = document.createElement("div"); content.className = "original-promotion-content"; content.tabIndex = 0; content.setAttribute("aria-label", "Promotion details");
         const preview = control.promotionPreview();
         if (preview) {
           text(content, `${preview.before.actor.name} → ${control.state.classes[preview.after.actor.classId].name}. Fixed target; nothing is committed until Confirm.`);
-          renderPromotionDetails(content, preview);
+          renderPromotionDetails(content, promotionDetails(control.state, preview));
         } else text(content, "This preview is no longer eligible. Back returns to Items without applying it.");
         panel.append(content);
       }
       if (lastPromotion && control.mode !== "promotion-confirm") {
         const receipt = document.createElement("details"); receipt.id = "original-promotion-receipt"; receipt.className = "original-promotion-receipt";
         const summary = document.createElement("summary");
-        summary.textContent = committedPromotionMessages(control.state, [{ kind: "none", promotionEvents: [lastPromotion] }])[0];
-        receipt.append(summary); renderPromotionDetails(receipt, lastPromotion); panel.append(receipt);
+        summary.textContent = lastPromotion.summary;
+        receipt.append(summary); renderPromotionDetails(receipt, lastPromotion.details); panel.append(receipt);
       }
       if (lastProgression.length) {
         const receipt = text(panel, lastProgression.join("\n"), "original-progression-results");

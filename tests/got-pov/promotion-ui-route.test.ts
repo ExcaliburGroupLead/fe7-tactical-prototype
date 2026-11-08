@@ -25,6 +25,8 @@ describe("shared controller promotion UI route", () => {
     expect(preview.after.actor.stats.hp).toBe(full ? 23 : 18); expect(preview.after.actor.stats.maxHp).toBe(25);
     expect(promotionDetails(control.state, preview)).toContainEqual(["HP", `${full ? 23 : 18}/23 → ${full ? 23 : 18}/25`]);
     expect(promotionDetails(control.state, preview)).toContainEqual(["SWORD WEXP", "D (31) → D (61)"]);
+    expect(promotionDetails(control.state, preview)).toContainEqual(["Inventory after", "1. Practice Sword (46 uses); 2. Practice Axe (20 uses)"]);
+    expect(promotionDetails(control.state, preview)).toContainEqual(["Inventory before", "1. Promotion Seal (1 use); 2. Practice Sword (46 uses); 3. Practice Axe (20 uses)"]);
     preview.after.actor.stats.hp = 1; preview.request.expectedOperationSequence = 123;
     expect(control.promotionPreview()!.after.actor.stats.hp).toBe(full ? 23 : 18);
     expect(JSON.stringify(control.state)).toBe(before);
@@ -58,6 +60,34 @@ describe("shared controller promotion UI route", () => {
     control.cancel(); expect(control.mode).toBe("items");
     command(control, "item-seal").invoke(); command(control, "confirm-promotion").invoke();
     expect(control.state.progression!.operationSequence).toBe(2);
+  });
+  it("rejects a last-unit phase-finalization failure before any live promotion or mode change", () => {
+    const {control} = setup(); control.state.units.ally.hasActed = true;
+    control.state.log = Array.from({length: 4999}, (_, index) => `Existing history ${index}`);
+    const unavailable = JSON.stringify(control.state);
+    expect(control.promotionChoices()).toEqual([]); expect(() => control.beginPromotion("seal")).toThrow();
+    expect(JSON.stringify(control.state)).toBe(unavailable); expect(control.mode).toBe("items");
+    control.state.log.pop(); command(control, "item-seal").invoke();
+    expect(control.promotionPreview()).toBeDefined();
+    control.state.log.push("Later valid history entry"); const before = JSON.stringify(control.state);
+    expect(control.promotionPreview()).toBeUndefined();
+    expect(() => control.confirmPromotion()).toThrow("Invalid original battle history");
+    expect(JSON.stringify(control.state)).toBe(before); expect(control.mode).toBe("promotion-confirm");
+    expect(control.state.itemInstances.seal.uses).toBe(1); expect(control.state.progression!.operationSequence).toBe(0);
+    // The same pending intent remains available when its finalization can succeed.
+    control.state.log.pop(); expect(control.promotionPreview()).toBeDefined(); control.confirmPromotion();
+    expect(control.state.log).toHaveLength(5000); expect(control.state.phase).toBe("enemy");
+  });
+  it("commits a successful last-unit promotion and automatic next phase exactly once", () => {
+    const {control} = setup(); control.state.units.ally.hasActed = true;
+    const before = JSON.stringify(control.state), logLength = control.state.log.length;
+    command(control, "item-seal").invoke(); control.promotionPreview(); expect(JSON.stringify(control.state)).toBe(before);
+    const confirm = command(control, "confirm-promotion"), result = confirm.invoke();
+    expect(result && !Array.isArray(result) && result.promotionEvents).toHaveLength(1);
+    expect(control.state.phase).toBe("enemy"); expect(control.mode).toBe("idle");
+    expect(control.state.log).toHaveLength(logLength + 2); expect(control.state.progression!.operationSequence).toBe(1);
+    expect(control.state.rngState).toBe(JSON.parse(before).rngState);
+    const committed = JSON.stringify(control.state); expect(() => confirm.invoke()).toThrow(); expect(JSON.stringify(control.state)).toBe(committed);
   });
   it("invalidates pending intent on restart and cannot begin outside Items", () => {
     const {control} = setup(); command(control, "item-seal").invoke(); control.restart();

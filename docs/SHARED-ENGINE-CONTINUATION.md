@@ -73,3 +73,40 @@ failures have pure lifecycle coverage. Native desktop/touch layout is untested.
 Next: author and run source/package native acceptance only in existing private CI. The linked
 browser-harness skill path is absent in this executor; the no-local-browser rule
 remains in force.
+
+### Promotion UI review corrections and native test definition
+
+Read-only review found and reproduced a controller boundary failure: at4,999
+history entries with no other ready player, material promotion committed before
+an automatic phase transition exceeded the5,000-line log limit. Promotion now
+prepares the canonical action and the existing automatic phase transition on one
+detached candidate. Options/preview probe this same completion boundary; only
+complete success publishes state and clears selection. No material facts are
+reduced a second time, and no new phase policy or reward path was added. Tests
+cover the reproduced failure with byte-identical state/mode/request, recovery of
+the same pending intent, and one successful final-unit phase transition.
+
+Preview now includes ordered inventory and retained uses. The view captures the
+full receipt text/rows at commit so later inventory use cannot rewrite history.
+The menu calls an in-session run “Current case,” not “Saved case.” Case labels
+identify starting HP and invalid-save replacement explicitly names the Wounded
+starting case. Plain terrain uses the existing neutral ground color.
+
+A new `release-promotion.spec.ts` defines six actual-input desktop/touch cases:
+wounded/full previews, save/cancel/Home, duplicate confirmation, receipt/Journal,
+immediate reload, independent-case replacement, checkpoint replay, edition
+switching and opaque future-save recovery/session-only preservation. Expected
+controllers stay in the test process. Only opaque invalid historical bytes are
+seeded for recovery; successful gameplay is never injected. Read-only browser
+checks and PNG/viewport assertions are authored. Discovery passed; no browser
+execution or screenshot acceptance has occurred. Existing source/package test
+matching already includes these cases, so no workflow or permission changed.
+
+Working-tree checks before the final review fixes passed1,618 units across104
+files. After the fixes,76 focused controller/host/context/boundary tests,
+TypeScript and whitespace checks pass. The guarded build initially failed closed
+on the new content import. Its explicit mechanics allowlist now adds only
+`src/content/promotionTrials.ts` and `src/content/promotionTrialInputs.ts`, with
+positive and raw/unreviewed-import negative tests; all art/reference and security
+boundaries stay intact. A fresh guarded build/full exact-head suite and private
+CI source/package execution remain pending for this correction checkpoint.

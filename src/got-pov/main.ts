@@ -696,7 +696,7 @@ function renderHome() {
   paragraph(practice, "Two independent neutral fixtures: Wounded (18/23 HP) and Full HP (23/23 HP). Preview one fixed promotion with the original controller. Current HP stays unchanged; a Promotion Seal is consumed and the action ends without Canto.");
   paragraph(practice, "Authored map, class balance, growth and CON/MOV bases; prototype RNG. No named GoT cast assignment. This separate save never imports Company Trials or historical progress, and no progress carries between the two practice cases.", "pov-muted");
   if (promotionHost?.hasResume) {
-    paragraph(practice, `Saved case: ${promotionHost.name}.`);
+    paragraph(practice, `Current case: ${promotionHost.name}.`);
     button(practice, "Continue promotion practice", () => openPromotion()).id = "pov-continue-promotion";
   }
   if (promotionHost?.loadError) {

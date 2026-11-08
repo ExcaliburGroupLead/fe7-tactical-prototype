@@ -54,6 +54,7 @@ export interface TacticsCampaignService<T extends TacticsCampaignShape> {
     retryDescription: string;
     stageCount: number;
     allowBattleRetry?: boolean;
+    replacementDescription?: string;
   };
   retry(campaign: T): T;
 }
@@ -211,7 +212,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
       this.text(panel, "The saved data could not be read or validated and has not been changed. Older editions also remain untouched.");
       this.button(panel, "Retry loading", () => this.load());
       this.button(panel, "Continue without saving", () => { this.recovery = false; this.hasResume = true; this.reportStatus("Playing without saving; unreadable data preserved."); });
-      this.button(panel, "Replace invalid save", () => this.options.confirm("Replace invalid save?", `Replace only the unreadable ${this.label} campaign with a new one? Other edition saves stay unchanged.`, () => { this.reset(); this.options.onScreenChange(); }));
+      this.button(panel, "Replace invalid save", () => this.options.confirm("Replace invalid save?", this.service.presentation?.replacementDescription ?? `Replace only the unreadable ${this.label} campaign with a new one? Other edition saves stay unchanged.`, () => { this.reset(); this.options.onScreenChange(); }));
       return;
     }
     this.text(panel, this.stageCount === 1 ? this.name : `${this.name} · Trial ${this.stage + 1} of ${this.stageCount}`, "h2");
