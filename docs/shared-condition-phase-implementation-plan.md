@@ -2,11 +2,12 @@
 
 ## Decision and current boundary
 
-**Next safe implementation: make controller action plus automatic phase
-completion atomic for every supported action.** This is a prerequisite repair,
-not permission to enable poison. Then add detached phase receipts while retaining
-the current phase rules. Live conditions remain blocked on the evidence and
-versioned-state gates below.
+**P0a is implemented and passes the in-process checks recorded below:** controller
+action plus automatic phase completion is atomic for supported actions. This is
+a prerequisite repair, not permission to enable poison or a claim of complete
+browser acceptance. After P0a acceptance, P0b adds detached phase receipts while
+retaining the current phase rules. Live conditions remain blocked on the
+evidence and versioned-state gates below.
 
 This plan was prepared against private draft PR5, branch
 `codex/shared-engine-continuation`, stacked on frozen PR4. PR5 is now frozen for
@@ -24,7 +25,7 @@ inspected condition/phase/controller source was unchanged through `c8f544b`.
 The repository's linked browser-harness skill is absent here. Local browser and
 emulator execution remain denied and were not attempted.
 
-## What the actual code does
+## Frozen PR5 baseline before the P0a repair
 
 | Surface | Implemented today | Acceptance gap |
 | --- | --- | --- |
@@ -279,10 +280,11 @@ practice is not a completed reusable engine or GoT campaign.
 - [x] Existing focused baseline: **86 tests passed across 7 files**, command below.
   This is working-checkout evidence, not full exact-head release acceptance.
 - [x] Documentation whitespace and relative-link checks completed.
-- [ ] P0 implementation and failing-first permanent regressions.
-- [ ] Full final-head unit/type/guarded-build, normal-input source/package browser,
-  inspected images and all-nine private-reference acceptance for any runtime
-  implementation. No such new acceptance is claimed by this documentation pass.
+- [x] P0a implementation and failing-first permanent regressions; final controller
+  source `48eb432` passes tracked unit/type/build checks below.
+- [ ] P0a final-head normal-input source/package browser, inspected images and
+  parent-owned independent acceptance. In-process checks do not replace these.
+- [ ] P0b detached phase receipts; not implemented in P0a.
 - [ ] P1 evidence and P3 policy/schema gates before live condition enablement.
 
 Focused command used:
@@ -298,53 +300,75 @@ npm test -- --maxWorkers=2 \
 ```
 
 Restart: confirm the separately assigned continuation worktree and its frozen
-PR5 base, inspect branch/status, retain unrelated untracked artwork, and implement
-P0a first. Do not move frozen PR5 for this next package. Assign a separate reference-evidence
+PR5 base, inspect branch/status, retain unrelated untracked artwork, and review
+the P0a repair before starting P0b. Do not move frozen PR5 for this package. Assign a separate reference-evidence
 owner for P1 rather than blocking the atomicity repair. Every code, plan and
 validation update must be committed and pushed to the active private feature
 branch, with remote SHA verified by the integrator. No merge, deployment,
 visibility change, credential creation or new reference input is authorized.
 
-### P0a implementation checkpoint (2026-11-08)
+### P0a implementation and validation (2026-11-08)
 
-- Active isolated branch: `codex/phase-transaction-continuation`, based on frozen
-  PR5 `c8f544b`; neither frozen checkpoint is being edited. Untracked artwork and
-  unrelated files are excluded from staging.
-- In progress: add failing-first controller regressions, then stage supported
-  actions, selected combat equipment and automatic phase completion together.
-  Preserve the existing root-state reference contract: ordinary `execute`
-  mutates the existing state root; confirmed combat and promotion replace it.
-  Nested action state was already replaced by the canonical action service.
-- Committed support Back uses `execute(finish-command)` and must retain its
-  pending intent on failure. Promotion previews remain detached. No phase,
-  condition, progression, save, RNG or command rules are being changed.
-- Pending checks: unsupported-phase and valid-history overflow regressions;
-  full selection/state equality and same-intent recovery; representative action,
-  support/Canto, promotion, objective and reference-identity coverage; view/host
-  failure/save/receipt route; existing unit suites, TypeScript and builds.
-- Local browser/emulator execution remains denied and is not attempted. The
-  linked browser-harness skill remains absent. Browser/reference acceptance
-  stays a separate parent-owned gate, not implied by in-process unit checks.
+- [x] Implemented on isolated `codex/phase-transaction-continuation`, based on
+  PR5 `c8f544b`. Only `src/battleController.ts` changes production behavior.
+  Ordinary execution and confirmed combat stage action plus automatic phase
+  completion before publishing state or clearing any pending selection.
+- [x] Preserved ordinary `execute`'s public state-root identity and the existing
+  replacement behavior of confirmed combat/promotion. Canonical action services
+  already replaced nested state. Committed support Back still routes through
+  `execute(finish-command)`; promotion preview/intent behavior is unchanged.
+- [x] No changes to phase rules, conditions, progression rewards, RNG, saves,
+  commands, carrier/fog guards or historical reducers. Unrelated artwork and
+  untracked files were neither edited nor staged.
+- [x] Failing-first proof at `bdd6365`: **26 controller failures / 16 passes**
+  before the repair. The six-case real view/host suite had **3 failures / 3
+  passes**. Failures expose prematurely changed complete battle/selection state,
+  not a weakened phase guard. Test-only fixture corrections do not change rules.
+- [x] Repaired source `48eb432f02782dfc8790dc0af597fb240afd6fc7`: **42/42
+  controller tests and 6/6 actual view/host tests pass**. This includes ancestor
+  `c81bab2` correcting the new Wait assertion to its existing one-increment
+  progression behavior; no test correction remains pending.
+- [x] Controller matrix covers unsupported entering-phase status and valid
+  pre-action history overflow for Wait, item, staff, selected-weapon combat,
+  counter-kill, direct combat, committed Trade/Take/Give Back, foot Rescue/Drop
+  and Canto Wait. Each failure retains all own controller fields and battle
+  bytes, with the same intent recovering exactly once. Positive cases cover
+  no-auto-phase, victory/required-unit-death suppression, selected equipment,
+  explicit End Turn/empty AI-phase atomicity, root references and promotion.
+- [x] View tests execute real view dispatch, controller and host save callbacks
+  through a narrow Node tree/EventTarget adapter. Failure emits no save, session
+  action record, progression/promotion receipt or playback; recovery commits
+  once. Successful Wait/combat serialized save hashes match their pre-repair
+  values. Save precedes combat playback, and repeated/stale input cannot replay.
+- [x] Full tracked unit suite: **1,670 tests / 106 files pass**, maxWorkers 2.
+  The broader working-checkout run also passed **1,680 / 107**, including an
+  unrelated pre-existing untracked ten-test file; that extra file is not part
+  of this change or its tracked acceptance count.
+- [x] `npx tsc --noEmit`, `git diff --check`, `npm run build`,
+  `npm run build:release` and `npm run build:visual` pass. Release build produces
+  its guarded 142-file receipt and verifies selected runtime art. Existing
+  large-bundle and npm environment warnings remain; no dependencies changed.
+- [ ] Browser/layout/native-input/animation and extracted-package acceptance
+  remain parent-owned gates. Local browser/emulator execution remains denied
+  and was not attempted. The repository-linked browser-harness skill is absent.
+  This is working-checkout unit/type/build evidence, not a fresh packaged
+  release acceptance or new FE7 runtime evidence.
 
-P0a failing-first checkpoint: the new 42-case controller suite has **26 expected
-failures and 16 passes** against the unchanged controller. Failures reproduce
-unsupported entering-phase status and valid history-cap overflow for Wait,
-item, staff, selected-weapon combat, counter-kill, direct combat, committed
-Trade/Take/Give Back, foot Rescue/Drop and Canto Wait. Full own controller fields
-and battle bytes expose the premature commit; unrelated positive behavior,
-promotion and explicit phase paths pass. `npx tsc --noEmit` passes. The actual
-view/host dispatch suite additionally has three expected failures and three
-passes, with pre-repair successful save-byte hashes retained. These deliberately
-red regression checkpoints precede the fix, not a claimed acceptance pass.
+Reproduce the tracked-only unit gate (including root-level tooling tests):
 
-P0a repair checkpoint: `BattleController` now stages ordinary `execute` and
-confirmed combat with automatic advancement before publishing state/selection.
-The existing promotion path is retained. Ordinary execution still preserves the
-state root; combat/promotion still replace it. All **42 controller regressions
-pass**, including the 26 failures above, same-intent recovery, exactly-once
-progression/RNG and reference contracts. TypeScript and whitespace checks pass.
-The combined view/host run is **5/6 passing**: its remaining failure is a new
-assertion expecting Wait to leave progression sequence at zero; the unchanged
-canonical Wait service increments it once. That test expectation is being
-corrected, not the production progression behavior. Full suites/builds remain
-pending. No browser or emulator has run.
+```sh
+git ls-files tests | grep '\.test\.ts$' | tr '\n' '\0' | \
+  xargs -0 npm test -- --maxWorkers=2
+npx tsc --noEmit
+npm run build
+npm run build:release
+npm run build:visual
+git diff --check
+```
+
+Next: independent review and parent-owned final-head acceptance of P0a, then
+P0b receipts if assigned. P1 schedule evidence and P3 versioned policy gates
+still block live conditions. Publication/remote verification belongs to the
+integrator; this worker made no direct push, merge, deployment or visibility
+change. Later UI repairs carried from another branch require their own final
+head checks and do not inherit these results automatically.
