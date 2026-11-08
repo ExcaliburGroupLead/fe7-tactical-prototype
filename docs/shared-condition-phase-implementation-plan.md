@@ -340,10 +340,15 @@ visibility change, credential creation or new reference input is authorized.
   action record, progression/promotion receipt or playback; recovery commits
   once. Successful Wait/combat serialized save hashes match their pre-repair
   values. Save precedes combat playback, and repeated/stale input cannot replay.
-- [x] Full tracked unit suite: **1,670 tests / 106 files pass**, maxWorkers 2.
-  The broader working-checkout run also passed **1,680 / 107**, including an
-  unrelated pre-existing untracked ten-test file; that extra file is not part
-  of this change or its tracked acceptance count.
+- [x] Full effective working-checkout unit suite: **1,680 tests / 107 files
+  pass**, maxWorkers 2. This includes canonical remote-only input
+  `tests/got-secrets/tower.test.ts`, Git blob
+  `5d9d9adad4614aa56d1f28125e9daf5a16230397`, verified identical locally and in
+  the current private GitHub tree. Its untracked status is a synthetic-checkout
+  artifact, not evidence that the ten tests are unrelated or untrusted. The
+  **1,670 / 106** local-index-only run is a subset, not complete CI acceptance.
+  The remote-only file was not changed or staged. Isolated exact-head checks
+  with all verified remote inputs are being run separately by the integrator.
 - [x] `npx tsc --noEmit`, `git diff --check`, `npm run build`,
   `npm run build:release` and `npm run build:visual` pass. Release build produces
   its guarded 142-file receipt and verifies selected runtime art. Existing
@@ -354,17 +359,22 @@ visibility change, credential creation or new reference input is authorized.
   This is working-checkout unit/type/build evidence, not a fresh packaged
   release acceptance or new FE7 runtime evidence.
 
-Reproduce the tracked-only unit gate (including root-level tooling tests):
+Reproduce the full unit gate only after restoring/verifying all canonical remote
+inputs, including the tower-test blob above. Do not infer the complete remote
+file set from this synthetic checkout's local index:
 
 ```sh
-git ls-files tests | grep '\.test\.ts$' | tr '\n' '\0' | \
-  xargs -0 npm test -- --maxWorkers=2
+npm test -- --maxWorkers=2
 npx tsc --noEmit
 npm run build
 npm run build:release
 npm run build:visual
 git diff --check
 ```
+
+For diagnostics only, `git ls-files tests | grep '\.test\.ts$' | tr '\n' '\0' |
+xargs -0 npm test -- --maxWorkers=2` reproduces the 1,670-test local-index subset.
+That narrower command is not a replacement for the full unit gate above.
 
 Next: independent review and parent-owned final-head acceptance of P0a, then
 P0b receipts if assigned. P1 schedule evidence and P3 versioned policy gates
