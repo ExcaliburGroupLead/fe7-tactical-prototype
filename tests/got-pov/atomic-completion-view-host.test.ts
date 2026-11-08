@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { OriginalTacticsHost } from "../../src/got-pov/originalHost";
+import { OriginalTacticsHost, type HostOptions, type TacticsCampaignShape } from "../../src/got-pov/originalHost";
 import { createOriginalCampaign, ORIGINAL_SAVE_KEY, saveOriginalCampaign, startOriginalEncounter } from "../../src/got-pov/originalCampaign";
 import { createPromotionTrialsCampaign, PROMOTION_TRIALS_SAVE_KEY, savePromotionTrialsCampaign, startPromotionTrialsEncounter } from "../../src/got-pov/promotionTrialsCampaign";
 import { promotionTrialsService } from "../../src/got-pov/promotionTrialsService";
@@ -24,9 +24,9 @@ const cleanup: Array<() => void> = [];
 beforeEach(() => { vi.useFakeTimers(); dom = viewDocument(); vi.stubGlobal("document", dom); });
 afterEach(() => { cleanup.splice(0).forEach(fn => fn()); vi.useRealTimers(); vi.unstubAllGlobals(); });
 function options(storage: Storage) {
-  return { storage, reducedMotion: true, onStatus: vi.fn(), onScreenChange: vi.fn(), onExit: vi.fn(), confirm: vi.fn(), playClips: vi.fn(), cancelPresentation: vi.fn() };
+  return { storage, reducedMotion: true, onStatus: vi.fn(), onScreenChange: vi.fn(), onExit: vi.fn(), confirm: vi.fn(), playClips: vi.fn<HostOptions["playClips"]>(), cancelPresentation: vi.fn() };
 }
-function mount(host: OriginalTacticsHost<any>) {
+function mount<T extends TacticsCampaignShape>(host: OriginalTacticsHost<T>) {
   const root = new ViewNode("main"); dom.body.append(root); host.render(root.asElement());
   cleanup.push(() => host.destroyView());
   return root;
@@ -34,7 +34,7 @@ function mount(host: OriginalTacticsHost<any>) {
 function button(root: ViewNode, id: string) {
   const found = root.querySelector(`#${id}`); expect(found, id).not.toBeNull(); expect(found!.disabled, id).toBe(false); return found!;
 }
-function assertNoReceipts(host: OriginalTacticsHost<any>, root: ViewNode) {
+function assertNoReceipts<T extends TacticsCampaignShape>(host: OriginalTacticsHost<T>, root: ViewNode) {
   expect(root.querySelector("#original-progression-results")).toBeNull();
   expect(root.querySelector("#original-promotion-receipt")).toBeNull();
   host.openJournal(); expect(root.querySelector("#original-session-log")).toBeNull();
@@ -49,10 +49,12 @@ describe("actual view dispatch to host atomic completion (Node adapter, not brow
     c.clickTile({x:2,y:4}); c.clickTile(action === "combat" ? {x:3,y:3} : {x:2,y:4});
     if (action === "combat") { c.chooseWeapon("knight-armorslayer"); c.clickTile({x:4,y:3}); }
     const writes = storage.writes;
-    opts.playClips.mockImplementation(() => { expect(storage.writes).toBe(writes + 1); });
+    const writesAtPlayback: number[] = [];
+    opts.playClips.mockImplementation(() => { writesAtPlayback.push(storage.writes); });
     const root = mount(host); button(root, action === "combat" ? "pov-confirm-attack" : "original-wait").click();
     expect(root.querySelector("#original-error")!.textContent).toBe("");
     expect(storage.writes).toBe(writes + 1); expect(c.state.phase).toBe("enemy");
+    expect(writesAtPlayback).toEqual(action === "combat" ? [writes + 1] : []);
     expect(createHash("sha256").update(storage.values.get(ORIGINAL_SAVE_KEY)!).digest("hex")).toBe(successHash[action]);
   });
   for (const action of ["wait", "combat"] as const) it(`does not publish failed last-ready ${action}; same rendered intent recovers once`, () => {
@@ -75,6 +77,8 @@ describe("actual view dispatch to host atomic completion (Node adapter, not brow
     expect(createHash("sha256").update(storage.values.get(ORIGINAL_SAVE_KEY)!).digest("hex")).toBe(successHash[action]);
     expect(opts.playClips).toHaveBeenCalledTimes(action === "combat" ? 1 : 0);
     host.openJournal(); expect(root.querySelector("#original-session-log")!.children).toHaveLength(1);
+    root.querySelector("#original-journal-dialog")!.close();
+    if (action === "combat") opts.playClips.mock.calls[0][1]();
     intent.click(); expect(storage.writes).toBe(writes + 1);
   });
 
