@@ -9,6 +9,15 @@ or establish final acceptance. The initial checkout was
 `codex/phase-transaction-continuation`, private draft PR6. Concurrent P0b changes
 are outside this document's ownership.
 
+Independent review requires the corrections below before any real driver or CI
+work. The original local design commit `ae3eb9659e176874ca8fb3fa7d0a1741b759a315`
+was published by the parent as `eb8ba518c8b536fbe5dbeb954a4c3faf867575a8`.
+The unchanged original driver is pinned by Git blob
+`9c08ae6421dbf576212fe9a7ad76a5c0f33b5f69`. The next proposed implementation
+is **only a finite schema/validator and fake-core witness kernel in new files**.
+A linked emulator driver, reference execution and workflow wiring remain later
+review gates, not authorization granted by this revision.
+
 ## Recommendation and the exact boundary
 
 Add one separate, bounded **execution witness**, not more four-frame snapshots.
@@ -32,9 +41,10 @@ inside the private runner. Do not modify the existing driver/session semantics
 or nine observer jobs. A frame-only alternative can collect useful positive
 facts, but must leave the unresolved instruction-order gates open.
 
-Implement only after review of this plan. First review the reader, driver
-semantics and sanitizer with synthetic tests; then let the parent review exact
-CI wiring. No local browser/emulator execution, new reference inputs, direct
+Implement only after review of this plan. First review the finite schema,
+source-anchor manifest and fake-core kernel with synthetic tests; separately
+review any real reader/driver, then exact CI wiring. No local browser/emulator
+execution, new reference inputs, direct
 push, merge, deployment, credential creation or source/state upload is proposed.
 
 ## Evidence already available
@@ -98,7 +108,7 @@ exporting or reconstructing all their commands by observing execution directly.
 
 ## Driver correctness is the first hard gate
 
-Use a sibling `condition-schedule-driver.c` and build helper, leaving existing
+The eventual candidate is a sibling `condition-schedule-driver.c` and build helper, leaving existing
 `build.mjs`, driver, session and observer paths unchanged. Link the same library,
 with no debugger enablement, ROM patch, injected function call, register write,
 forced return, changed event/phase state or changed RNG implementation.
@@ -114,38 +124,103 @@ was checked:
 - `include/mgba/internal/arm/arm.h`, blob
   `f9eeafdb6dbfbf22b92b5bf3dc481597738512b2`, exposes the CPU state used by the
   existing isolated-call driver, including execution mode and event counters.
+- `include/mgba/internal/arm/isa-inlines.h`, blob
+  `ebda28e411f627c6cd1570aff6f29a3b79a60840`, defines PC refill and the
+  **in-instruction** `_ARMPCAddress` helper.
+- `src/gba/gba.c`, blob `26c2058ae7b00bc2c79ef83d346fb1aff2ab795c`, shows
+  HALT, DMA blocking and early-exit behavior inside event service.
+- `src/core/serialize.c`, blob `19b322503d2a8af37d57fdf72f490a876f8ab8b9`,
+  and `src/gba/serialize.c`, blob `1079932be843d494181f804bfa291aee121706ea`,
+  distinguish core-state serialization from named-state savedata/RTC extensions.
 
 A naïve `PC before core->step` is **not** an executed-instruction witness: a
-due event can redirect execution first. The sibling must reproduce the pinned
-event-service boundary before observing the next instruction, then execute that
-instruction exactly once through the normal step API. Verify ARM/Thumb pipeline
-PC normalization against the pinned prefetch/refill implementation; do not guess
-`PC-2`/`PC-4`, execute prefetched data as code, or sample before a pending IRQ.
-If this cannot be established without changing emulator semantics, stop and
-return a driver blocker. Do not switch to a software breakpoint that patches ROM.
+due event can redirect execution first. After service has returned and before
+the next instruction, the pinned refill/step code places `prefetch[0]` at
+**unsigned PC minus one instruction width**: Thumb2 bytes, ARM4 bytes. Execution
+mode and CPSR.T must agree. `_ARMPCAddress` subtracts two widths and is for
+in-instruction use after PC advancement; it must not be used at this boundary.
+Match the mode, normalized address, prefetched opcode and reviewed anchor
+predicate, including condition flags. Never treat a condition-failed ARM anchor,
+or an untaken branch whose taken edge is required, as the intended execution.
+
+Capture a candidate fact before stepping, but emit it **only after** the actual
+instruction executes exactly once. If another due event, IRQ, early exit or
+mode transition invalidates the candidate before execution, discard the
+candidate and re-establish the boundary; never emit it speculatively. An
+unmatched condition/anchor or uncertain execution fails proof. No ROM patch,
+forced return or fake opcode may make the anchor match.
 
 The driver must also preserve the original key-hold and frame-stop semantics.
-Service a frame-boundary event before deciding whether the requested frame count
-has finished; avoid the extra instruction that a plain `core->step` loop can
-execute after the boundary. Test no-trace and trace paths at the same emulated
-boundary. Wall-clock timing, IPC requests and diagnostic reads must not advance
-game time. A C loop collects facts in memory; do not send one IPC request per
-instruction or log every instruction.
+For each requested frame, mirror the original `core->runFrame` frame-counter
+and cycle-watchdog endpoints. Check those endpoints **after every returning
+event-service call**, before servicing another event or executing an instruction.
+Checking only after all pending events are drained can already overshoot. Match
+HALT/DMA/early-exit handling rather than forcing instruction progress; compare
+actual frame counters as well as requested counts. The event-service loop has a
+separate 10,000,000-call per-run budget, not the instruction budget. Bound a
+non-returning library call by the task-owned process/job deadline. Any stalled,
+exhausted or uncertain path fails; no forced unhalt or timeout-success fallback.
+
+The exact original command is keys once → `n` calls to `core->runFrame` → keys
+released once. Preserve command grouping, zero-frame calls, key holds, release
+points and setup/seed timing. Do not turn a held three-frame command into three
+one-frame commands with release/repress edges. Reads/checkpoints do not advance
+game time. A C loop collects facts in memory, not one IPC request per instruction.
+
+### Three independent execution arms and state isolation
+
+Every mandatory case must replay one frozen command/intervention stream in:
+
+1. The **unchanged original driver**, using its existing `core->runFrame` path.
+2. The sibling with observation disabled.
+3. The sibling with observation enabled, including its required exact replay.
+
+Agreement between arms2/3 alone cannot detect a shared stepping bug. Compare all
+three at identical command/frame boundaries, before/after setup and seed writes,
+and the terminal/control witnesses. Freeze the stream; a different observation
+must fail rather than move the seed, insert keys or independently adapt an arm.
+Match `idleOptimization=detect`, `audioSync=0`, `videoSync=0`, renderer/pixel-buffer
+setup, pinned library/build options and original configuration-loading behavior.
+
+The original driver already uses `mCoreSaveStateNamed`/`mCoreLoadStateNamed` with
+`SAVESTATE_SAVEDATA | SAVESTATE_RTC`. **This is not a baseline-reset defect.**
+Preserve that exact named-state path and flags. Do not substitute bare
+`core->saveState`/`core->loadState`, whose core record is not the actual savedata
+bytes. Start each arm/replay with the identical baseline and isolated, identical
+savedata backing; no prior arm's SRAM effects may leak into the next arm. Loading
+the authorized baseline between runs is not permission to restore or rewrite
+savedata, RTC, flags or any game state mid-trace.
+
+Internally compare core state **and the actual savedata bytes and RTC extension**,
+including CPU registers/modes, prefetch, cycles, next events, pending interrupts,
+DMA/HALT, video/audio and memory, rather than only unit/RNG/phase projections.
+Use zero-initialized serialization buffers/new zero-filled output files in all
+comparison paths. Named-state extension presence and length must also match.
+Begin with exact byte equality. Any exceptional treatment of a source-proven
+reserved/padding range needs a separate finite, versioned review with exact
+offsets and proof that no guest-visible field is removed. There is no broad
+host-metadata/nondeterminism exclusion, no ignoring RTC or SRAM differences and
+no clock-changing intervention to manufacture equality. Unknown differences
+block proof. Publish only equality booleans/checkpoint counts, never state/save
+bytes, register vectors or their private comparison files.
 
 Review requirements before accepting any runtime trace:
 
 - Fake-core tests cover due events, IRQ redirection, ARM/Thumb switch, halt,
   same-frame multiple callbacks, nested calls, return-stack ambiguity, process
-  slot reuse, frame counters and budget exhaustion. No emulator is needed.
-- Entry and completion must be distinct. Use reviewed post-call/epilogue anchors
-  or a bounded invocation stack with original stack-pointer/return checks.
-  Entry alone never means the callback or blocking child completed.
-- Run one private CI equivalence check from the same baseline/input stream with
-  trace enabled and disabled, comparing internal full-state digests at identical
-  canonical boundaries as well as exported unit/RNG/phase projections. Exclude
-  only identified nondeterministic host metadata, never game memory. Publish
-  only equality/count facts, not savestate data. If exact boundary equivalence
-  fails, the probe is partial; numerical agreement alone does not cure it.
+  slot reuse, callbacks during construction, frame counters, event-service
+  exhaustion and a library call that does not return. No emulator is needed.
+- Entry, normal return, tail transfer, abnormal exit and process teardown are
+  distinct. Match invocations using source-reviewed anchors and stack-bank,
+  privilege/exception context, original SP and return mode/address. Preserve
+  suspended invocations across IRQ entry/return and ARM/Thumb interworking;
+  address equality alone is not a return. Tail calls need an explicit reviewed
+  transfer edge, not an invented new call/return. Teardown or an abnormal exit
+  cannot be relabeled successful callback completion. Ambiguity fails closed.
+- Eventual private execution must pass the three-arm comparison above for every
+  mandatory case. Exact replay and numerical agreement alone do not cure a
+  baseline/original-driver mismatch. This is not executed in the next fake-core
+  package, and no equivalence success is presently claimed.
 - Every complete trace declares continuous coverage from before the End Turn
   confirmation through its defined endpoint, with zero dropped facts, no fast
   forward through that interval, and no ignored unknown relevant blockers.
@@ -164,25 +239,40 @@ register/ROM-dump command to the new observer.
 | `08032E18`, `080242E8`, `08032F64` | Terrain queue generation, ordered slot/kind/amount records and each actual heal/cure commit. |
 | `08032FB0`, `080243BC`, `08024A88`, `08033014` | Poison queue generation, allocated amounts, pre-commit bookkeeping boundary, consumer index and each HP result. Bookkeeping entry is not death. |
 | `08000BE0` only while the observed poison builder is active | Three-word RNG before/after, raw returned u16 and allocation ordinal. No unrelated RNG history. |
-| `080327FC`, `KillUnit` | Target slot, actual HP/status/dead/hidden/presence changes, invocation/completion, no death-intent substitution. |
-| `08079624`, `SetFlag`, `0802C1CC`, `08079704`, `0800AF5C` | Death-record selection category, actual flag65 change and recognized loss-event request, with their true order relative to HP and later targets. |
-| `SpawnProc`, `SpawnProcLocking`, teardown `08004528`, relevant proc dispatch/wait boundaries | Only tracked condition/phase processes, their relevant children/ancestors, creation/end, lock/sleep changes and actual parent resumption. |
+| `080327FC`, `KillUnit` (`08017E90`) | Target slot, actual HP/status/dead/hidden/presence changes, invocation/completion, no death-intent substitution. |
+| `08079624`, `SetFlag` (`080798E4`), `0802C1CC`, `08079704`, `0800AF5C` | Death-record selection category, actual flag65 change and recognized loss-event request, with their true order relative to HP and later targets. |
+| Spawn `08004494`, linked-constructor boundary `080044DE`, locking spawn `080044F8`, teardown `08004528` | Only relevant process creation/end, verified parent/child relationships and lock changes. The linked-constructor boundary precedes its immediate callback dispatch. |
+| Traversal `08004634`, interpreter `08004B84`, CALL `080048F8`, REPEAT setup `08004970`, blocking child `080049B8`, wait-existing `080049F4`, sleep `08004A84` | Relevant actual dispatch, wait and resumption boundaries, not all unrelated process activity. |
 
-Do not record all process dispatches, flags, event scripts or RNG draws. Resolve
-`SetFlag` and process-dispatch handler addresses from the same pinned source and
-review the finite constant table before implementation. Classify a process as
+Do not record all process dispatches, flags, event scripts or RNG draws. The
+table fixes the candidate source entry points; it is **not yet a complete hook
+manifest**. Before a real driver is implemented, resolve every selected entry,
+post-call/return, branch and constructor/teardown anchor to an exact pinned
+address, expected execution mode/opcode, precondition, argument interpretation
+and allowed effect/return relation. No wildcard function range or guessed
+epilogue is allowed. Review that finite manifest together with the exact event
+and error unions; an unresolved anchor blocks the linked driver, not permission
+to add arbitrary tracing. Classify a process as
 expiry/terrain/poison from its actual callback and verified argument/header,
 not from an unreviewed script name. Known recovery/map-animation/blue/non-blue
 script pointers may map to fixed enums. An unknown relevant child may get a
 bounded opaque token, but an unexplained blocking edge leaves that gate open.
 
 Assign process-instance tokens1..64 and invocation tokens1..256 in deterministic
-first-observed order. A reused pool slot gets a new token; a process existing at
-trace start is explicitly `preexisting`, not a witnessed spawn. Script identity
-can have a separate ordinal, but never carries pointer bits or a pointer hash.
-Verify pool alignment/range, parent/tree distinctions and at most64 live nodes.
-Export only relationships needed for the selected stages, with at most16 relevant
-instances per replay. Unknown/malformed/cyclic ancestry fails closed.
+observed chronological order. A reused pool slot gets a new lifetime/token.
+Take a bounded pool census at trace start; only a lifetime positively present
+there has origin `initial-census`. A process first recognized later is **not**
+therefore preexisting: require a witnessed creation/parent linkage or mark its
+origin `unresolved`. The pinned `SpawnProc` can execute the first callback before
+returning, so a spawn-return-only hook misses this case. Retain bounded private
+creation/lifetime ancestry until relevance is resolved, including such immediate
+callbacks, or fail the required ancestry proof. Do not backdate a birth to its
+first recognized callback. Late classification must preserve the witnessed
+creation's real order. Script ordinals contain no pointer bits or pointer hash.
+Verify pool alignment/range, parent/tree distinctions and at most64 live nodes;
+keep at most64 retained lifetime records and16 relevant exported instances per
+replay. Exhaustion, unresolved required origin, malformed/cyclic ancestry or
+unprovable slot reuse makes the run partial, without widening those bounds.
 
 The normalized fact has monotonic `sequence`, relative `frame`, finite `kind`
 and a kind-specific exact payload. Same-frame facts are ordered by sequence.
@@ -192,6 +282,79 @@ amounts. No free text, arbitrary arrays/objects, raw flags, addresses, names,
 error strings, filenames, screenshots, source snippets or encoded byte blobs.
 Keep full unit/terrain/equipment anchors only at setup and terminal checkpoints;
 intermediate facts are typed deltas, not repeated whole-world snapshots.
+
+### Exact finite unions before a driver
+
+The schema package must encode a closed tagged union, with exact keys for each
+variant. No generic `data`, optional arbitrary metadata, caller-selected field
+name, raw-address hook or fallback string is permitted. Its initial variant set
+is:
+
+- `invoke`: hook enum from the reviewed manifest, invocation token, process
+  token or null, and edge `enter`, `return`, `tail-transfer` or `abnormal-exit`.
+  Tail transfer names a second manifest hook; it is not normal completion.
+- `queue-built`: owner `expiry`, `terrain` or `poison`, generation, and at most8
+  ordered `{slot, kind, amount}` entries. Kind is `expiry`, `heal`, `cure` or
+  `poison`; expiry amount0, cure amount-1, heal amount0..127 and poison amount1..3.
+  Expiry/poison owners accept only their own kind; terrain accepts heal/cure.
+- `queue-cursor`: owner, generation, process token and index0..8. Generation is
+  per-owner1..8, advances only on a witnessed build/reset, and cursor/entries
+  must refer to the same generation; index cannot exceed its actual count.
+- `unit-change`: slot, field and before/after. Field is exactly `hp`, `status`,
+  `duration`, `ended`, `moved`, `dead`, `hidden` or `present`; numeric and boolean
+  fields have separate exact schemas. No raw unit flags.
+- `phase-change`: before/after faction and before/after turn.
+- `poison-rng`: invocation, allocation ordinal, three-u16 before/after states
+  and actual returned u16. The associated active poison builder is required.
+- `process-origin`: token, origin `initial-census`, `witnessed` or `unresolved`,
+  and parent discriminated as root-tree0..7, another token or unresolved.
+- `process-change`: token and one exact subtype: `ended`; `lock` with byte
+  before/after; `sleep` with signed-halfword before/after; or `resumed` with the
+  executed manifest hook. An endpoint alone cannot manufacture a resume.
+- `loss-record`: slot and selection `none`, `flag65` or `other`; `loss-flag`:
+  boolean before/after for flag65 only; `loss-request`: the single recognized
+  loss-event enum and selected slot or null when source attribution is absent.
+- `census`: faction, character-present count and builder-eligible count0..63.
+
+Each fact also has only the common `sequence`, `frame` and `kind` keys. An
+invocation carries no extra payload; queue/unit/phase changes are their own
+typed variants. The hook enum, corresponding in order to the source table, is
+`phase-finalize`, `refresh`, `phase-transition`, `phase-dispatch`, `countdown`,
+`expiry-init`, `expiry-clear`, `expiry-advance`, `terrain-init`, `terrain-build`,
+`terrain-commit`, `poison-init`, `poison-build`, `death-predict`, `poison-commit`,
+`next-rn`, `condition-hp`, `kill-unit`, `death-event`, `set-loss-flag`, `loss-check`,
+`loss-trigger`, `request-event`, `spawn`, `spawn-linked`, `spawn-locking`,
+`teardown`, `proc-traverse`, `proc-dispatch`, `proc-call`, `proc-repeat`,
+`proc-child-block`, `proc-wait-existing`, `proc-sleep`. The schema/kernel can
+test these symbolic hooks without a real emulator. Their exact machine-anchor
+manifest, including return/branch sites, still requires review before a driver.
+
+The sole per-run failure-code union is `pin-mismatch`, `fixture-invalid`,
+`phase-survival`, `seed-window`, `source-anchor`, `anchor-condition`,
+`step-uncertain`, `invocation-mismatch`, `origin-unresolved`, `unknown-blocker`,
+`invalid-read`, `queue-mismatch`, `rng-mismatch`, `terminal-incomplete`,
+`replay-mismatch`, `equivalence-mismatch`, `savedata-mismatch`, `rtc-mismatch`,
+`padding-unsupported`, `event-budget`, `instruction-budget`, `frame-budget`,
+`fact-budget`, `process-budget`, `invocation-budget`, `byte-budget`,
+`deadline`, `schema-invalid` or `path-invalid`. Publication failures use only
+the last two or `byte-budget`; never echo an exception's text or path.
+
+The equivalence result has exact boolean fields `originalEqualsUntraced`,
+`originalEqualsTraced`, `untracedEqualsTraced`, `savedataCompared`, `rtcCompared`,
+plus bounded `checkpointCount`; it is null until the comparison is completed.
+Complete status requires every equality true and the prescribed checkpoints,
+not a caller-provided success label. No padding-exclusion profile is approved.
+
+**Repeated no-change callbacks still count.** Every relevant invocation/return,
+including a wait with no changed scalar, consumes the same fact/invocation budget
+as any other occurrence. Counting only state changes would invent coverage.
+A 240-frame wait can exceed256 facts or tokens, especially with several related
+processes. The initial kernel must detect that and return partial/nonzero; no
+silent coalescing, dropped repeats, token reuse or raised cap is allowed. No
+summary encoding is approved by this plan. A later lossless summary needs its
+own finite reviewed schema that reconstructs every occurrence/order/frame and
+invocation identity, plus an explicit bounds decision. Until then, fake-core
+budget-failure tests are valid progress, not readiness for a real trace.
 
 ## Five mandatory cases, no adaptive substitute mechanics
 
@@ -218,9 +381,21 @@ stats, deployment/faction, event records, flags, turn or phase to make a case fi
 | `early-lethal-later-survivor` | Slots2/3: plain poison duration3, HP1/HP4; slots1/4 unchanged plain/no status. Require two preallocated amounts, actual early HP0+DEAD, later target commit and positive queue completion followed by stable unlocked player control. Select slot2 only if the actual death route is not required-loss; otherwise the fixture is unsuitable, not permission to change flags or choose an arbitrary replacement. |
 | `required-lethal-later-target` | Slots1/2: plain poison duration3, HP1/HP4; slots3/4 unchanged plain/no status. Treat slot1 as a **candidate** required unit until the actual selected death record/flag65/event request proves it. Determine whether the later target commits before/after a loss request, the queue drains, or the queue is positively terminated. Do not prescribe the answer. |
 
+These are plausible fixtures, not already verified routes. Survival of the
+intervening enemy/green phases with the exact selected HP/status/terrain state,
+the untouched countdown/seed window and slot2's actual non-required death route
+are positive runtime prerequisites. The historical single-slot success does
+not prove any of them. A changed HP/status, missing window, unexpected target
+or required-loss classification makes that case partial. Do not relocate units,
+change flags or substitute another unit to rescue it without separate review.
+
 Reconstruct setup and all queue expectations independently in the validator.
 For wounded cases use effective maximum minus5, requiring sufficient HP and a
 positive distinguishable gross heal. Full HP means equipped-effective maximum.
+The reviewed maxHP-minus5 setup on the retained10% terrain produces heals1/3
+at the relevant baseline maxima; it does **not** reach the HP ceiling. This
+package therefore makes no runtime clamp-boundary claim. Clamping remains a
+source/pure-helper fact; no near-full HP case is silently substituted.
 Current retained equipment has zero HP bonus. These cases validate arithmetic at
 that boundary only. A nonzero equipped-HP-bonus runtime case is **not** silently
 added by injecting equipment; keep it source-only and guard it out of the first
@@ -264,8 +439,9 @@ post-allocation state in place of the scheduling interval.
   clear on that slot. Source already proves the operations are distinct; the
   trace supplies their actual schedule and any recovery child completion.
 - **Per-unit terrain:** actual builder output and ordered consumer commits agree
-  with the per-unit queue, including full HP, clamp and no poison on cured slots.
+  with the per-unit queue, including full-HP omission and no poison on cured slots.
   A queue snapshot proves allocation, not that its entries were all applied.
+  These wounded fixtures do not independently test healing clamping.
 - **Allocate before HP:** poison-builder entry/completion, its two exact NextRN
   invocations and resulting whole queue precede both damage commits in sequence.
   Queue amounts and current HP are separate facts. A later target's HP must not
@@ -304,10 +480,17 @@ does not become complete support/death/event support through this probe.
 Proposed new report: `fe7-condition-schedule-observations.json`, kind
 `fe7-condition-schedule`, schema1, **192 KiB including newline**, five exact case
 IDs, two runs each. Preserve all existing report caps and paths unchanged.
+Those are the two recorded traced replays; the original and untraced comparison
+arms additionally execute the same frozen stream without additional trace
+artifacts. All arms/replays count toward the unchanged job deadline and must
+start from isolated identical named-state/savedata/RTC inputs.
 Per run: at most10,000 relative frames, 256 normalized facts,16 relevant process
 instances, four selected units, eight derived queue entries per generation,
 eight nested tracked invocations, and an independently bounded instruction
-budget initially500,000,000. No budget is increased automatically. The final
+budget initially500,000,000, plus the separate 10,000,000 event-service-call cap.
+Process lifetime records are capped at64 and invocation identities at256;
+no-change repeated calls consume these budgets. No budget is increased
+automatically. The final
 report byte limit is independently enforced; hitting it produces failure, not
 truncation, compression tricks, another file or a raw fallback. A private pilot
 must establish that the sibling fits the existing30-minute job limit.
@@ -321,6 +504,14 @@ can preserve bounded positive facts with a finite failure stage; observer exit
 remains nonzero. Do not print arbitrary exceptions, raw IPC or read results to
 CI logs. The new driver must emit only allowlisted facts/error codes; private
 temporary logs must never become an upload alternative.
+
+The eventual publisher must bound **both input bytes and serialized output** to
+192 KiB including the sole trailing newline. Accept only the exact reviewed
+input/output paths and ordinary files; reject symlink files or directory
+components, unexpected existing output entries and a nonempty output directory.
+Create the single output exclusively, never overwrite or append, then verify
+that it is the directory's only file. Malformed/oversize reports cannot fall
+back to another path, extension, archive, log or partial raw copy.
 
 Keep living cases stable for at least120 frames on the settled player turn2
 with full expected state, no active condition queue/blocker, and an actual
@@ -358,18 +549,26 @@ report review and head/base/merge verification belong to the parent.
 
 ## Implementation sequence and handoff
 
-1. Review this document, especially the instruction-event boundary, five-case
-   scope, extra derived process facts and proposed additive job. No production
-   observer/workflow change accompanies this plan.
-2. In new files only, implement the finite reference reader, sibling driver,
-   driver/session adapter, report schema/publisher and synthetic tests. Record
-   all hook addresses/semantics against pinned source. Test malformed pointers,
-   raw/extra fields, changed case/seed, reversed/same-frame order, missing child
-   completion, reused process IDs, unrelated RNG attribution, partial reports,
-   future schemas, oversize input/output and symlink/path attacks.
-3. Independent review must reject any remaining execution-coverage ambiguity.
-   An unexplained observer limitation is not a reason to relax a gameplay gate.
-4. Parent separately owns workflow/gate mapping and private pilot execution.
+1. Review this corrected document and finite contracts, especially the three
+   execution arms, event endpoints, savedata/RTC isolation, repeated-callback
+   accounting and five-case prerequisites. No production/observer/workflow
+   change accompanies this plan.
+2. The **first future implementation is only new finite schema/validator and
+   fake-core witness-kernel files with synthetic tests**, after parent approval.
+   No linked driver, session adapter, ROM reader, emulator build, reference
+   execution or workflow wiring is in that package. Test exact unions, raw/extra
+   fields, same-frame order, condition-failed anchors, IRQ/interworking returns,
+   constructor-time callbacks, false ancestry, partial reports, lossless counting
+   of repeats, every independent cap and frame-end checks after each service
+   call. Fake cases must show that a 256-fact cap fails rather than hiding a
+   longer wait. Schema tests also cover input/output byte limits and exact-path/
+   symlink rejection before any eventual publisher is allowed.
+3. Independently review that package and the complete finite machine-anchor
+   manifest. Only a later explicitly assigned package may implement the actual
+   reader/sibling driver/session adapter/publisher. Repeat-capacity or anchor
+   ambiguity remains a blocker; do not weaken coverage or change caps to get a
+   green result. No unknown observer behavior selects gameplay mechanics.
+4. Parent separately reviews workflow/gate mapping and private pilot execution.
    Inspect only the bounded report. A partial pilot identifies the next exact
    blocker; it does not authorize new setup writes, more inputs or raw uploads.
 5. After full exact replay, write an acceptance schedule listing **observed
