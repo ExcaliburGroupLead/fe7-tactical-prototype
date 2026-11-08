@@ -19,8 +19,8 @@ tests and blockers, is committed and remotely verified.
 - [x] Inspect its actual CI run/job results without retrying.
 - [x] Investigate available local-browser routes without repeating or bypassing
   the documented startup restriction.
-- [ ] Inventory the next concrete runtime package supported by existing evidence.
-- [ ] Independently review and implement a bounded package if one is unblocked.
+- [x] Inventory the next concrete runtime package supported by existing evidence.
+- [x] Independently review and implement the two reproduced correctness packages.
 - [ ] Execute full exact-head source/package browser and all-nine reference
   acceptance once the legitimate execution blocker is resolved.
 
@@ -150,3 +150,20 @@ Both bugs are reproduced and committed, followed by bounded implementation:
 
 The current checkpoint is not aggregate accepted. Frozen candidates have not
 moved. Full exact-head browser/package/reference gates remain mandatory.
+
+## Reviewed implementation checkpoint
+
+Published remote `5edbf31775b5a3fee4fdbc1ea60e8be4689340af` corresponds to local
+`bd7451b57673a01fd53c177f940b34de0eb903dc`. Both correctness packages are now
+review-cleared in their bounded scope. The fixed-content restore correction
+passes 499/499 independent focused tests across 20 files and TypeScript; the
+completion-copy review passes 25/25 immutable focused cases. The initial
+constructor regression and its original passing baseline are retained, not
+hidden. No existing validator, fixture, save schema, history limit or mechanic
+was weakened, and no frozen PR was moved.
+
+Next: run complete isolated reports, units, types and all builds on this tracked
+continuation, then read actual exact-head CI evidence. These local checks cannot
+replace source/package native-input/PNG/security or all-nine reference gates.
+The remaining major feature areas still require missing source/runtime evidence
+or explicit versioned contracts; do not fill that gap with speculative rules.

@@ -34,12 +34,14 @@ on `codex/condition-evidence-continuation`; PRs #4–#6 remain frozen.
   Frozen-head reference run `42463787146` and browser run `42463787164`
   failed before allocation, with zero steps; final native/package/reference
   acceptance remains open. No account/service cause is verified.
-- **PR #7, independent correctness work:** initial checkpoint `257c356fe6945bea430bd0015610def695abb6cb`
-  records exact PR6 checks, current CI evidence and local-browser investigation.
-  No alternative permitted browser route was established. Read-only inventory
-  reproduced a fixed-v1 history-boundary atomicity gap and misleading completion
-  copy after failed/protected saving. Corrections and independent review are
-  the next bounded package; no fix is claimed at this documentation checkpoint.
+- **PR #7, independent correctness work:** reviewed implementation
+  `5edbf31775b5a3fee4fdbc1ea60e8be4689340af` fixes fixed-v1/tower precommit
+  validation and misleading completion copy after failed/protected saving.
+  The constructor compatibility regression found during review is corrected
+  without changing the existing fixture or validator. Independent review passes
+  499 focused guard/compatibility tests and 25 isolated completion-copy cases.
+  Complete isolated aggregate checks are next; actual CI/browser/reference
+  acceptance remains blocked. No alternative permitted browser route exists.
 
 Use [the continuation record](CONDITION-EVIDENCE-CONTINUATION.md) for current
 scope, blockers and restart steps. Full exact-head source/package native-input,

@@ -143,3 +143,15 @@ all 32 new precommit tests and the previously listed compatibility suites.
 `npx tsc --noEmit` and `git diff --check` also pass. Independent re-review is
 requested on the corrected commit. No browser/package/reference acceptance has
 executed; those final gates remain mandatory.
+
+## Independent re-review
+
+The minimal correction at `bd7451b57673a01fd53c177f940b34de0eb903dc` removes only
+validation of the temporary discarded constructor state. Independent immutable
+re-review passes 499/499 tests across 20 focused files plus TypeScript, with
+production hashes unchanged throughout. The existing carried-passenger fixture
+and validator are unchanged. The reviewer confirmed trusted-template isolation,
+rejection immutability, receipt withholding, state-root identities and generic/
+progression compatibility, with no remaining must-fix in this bounded package.
+Full isolated aggregate and actual browser/package/reference acceptance are
+still required; no frozen candidate has been changed by this repair.
