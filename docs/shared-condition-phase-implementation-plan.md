@@ -388,3 +388,51 @@ still block live conditions. Publication/remote verification belongs to the
 integrator; this worker made no direct push, merge, deployment or visibility
 change. Later UI repairs carried from another branch require their own final
 head checks and do not inherit these results automatically.
+
+### P0b additive API proposal (2026-11-08; review pending)
+
+Inspection at `71c4906` confirms that all current phase changes originate in
+`advancePhase`, while the shared view receives legacy `ActionResult` values or
+`void`. Explicit End Turn, the last player action, committed support Back and
+the empty AI-phase step therefore need a separate successful-completion return
+path. Existing action reward facts remain action-local.
+
+Proposed scope, pending integrator compatibility review:
+
+- Add a detached `PhaseReceiptV1` contract in `rules/phaseReceipt.ts`: exiting and
+  entering phase/turn, phases actually skipped, RNG and objective before/after,
+  changed-unit snapshots, ordered refresh/terrain-heal facts and appended log
+  entries. Record operations where they already run, including zero-effective
+  terrain healing, rather than infer effects from final HP deltas.
+- Add `advancePhaseDetailed`; preserve `advancePhase` as the void compatibility
+  wrapper. Both use one canonical draft and publish after the existing final
+  progression validation. Keep the status rejection, refresh eligibility,
+  insertion order, terrain formula, empty-phase policy and turn increment.
+- Add return-only `ControllerCompletion<T> { result, phaseReceipts }` and
+  `Detailed` variants for execute, combat/promotion/support confirmation, tile
+  clicks, Back, explicit End Turn and AI steps. Existing public methods remain
+  wrappers with their existing result shapes. Nested completion routes carry
+  their receipt; preview-only promotion dry runs do not expose receipts.
+- Store no receipt queue, subscriber, durable identity or new `GameState` field.
+  Each successful detailed call owns its detached result once. Legacy callers
+  discard that return data without accumulating pending effects. AI retains its
+  current separate empty-phase completion step, not a new automatic transition.
+- Core worker owns `phaseReceipt.ts`, `phases.ts`, the existing status-effect
+  recording hook, `battleController.ts` and focused rules tests. Presentation
+  ownership remains with the integrator: migrate dispatch calls to detailed
+  returns, hand receipts through save-before-presentation metadata, and test
+  refresh/logging once, restart/disposal and stale callbacks without reducer
+  replay. No central production files changed for this proposal.
+
+Planned checks: legacy/detailed state and return parity; detached mutation
+isolation in both directions; actual phase/turn/skipping and refresh/heal order;
+zero/clamped heals; unsupported-status/activation/terminal/progression failures
+with no state or receipt publication; all player/AI/Back completion paths;
+preview silence; unchanged action rewards/RNG/saves. Run focused then full unit
+checks with at most two workers, TypeScript and guarded builds. Browser/emulator
+execution remains prohibited; browser/package acceptance is parent-owned.
+
+Restart: review this API proposal before editing the central files. Preserve
+unrelated untracked artwork and canonical remote-only inputs. Commit scoped
+checkpoints locally and report full SHAs; publication and remote verification
+belong to the integrator. P1/P3 still block live conditions and save expansion.
