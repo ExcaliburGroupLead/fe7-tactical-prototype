@@ -31,8 +31,14 @@ Node checks, then hand the immutable scoped commit to independent review. The
 parent owns publication, central records and isolated full exact-head checks.
 Package B timing, real readers/drivers/producers, new hooks, runtime/browser/
 emulator/CI, settings and reference inputs remain outside this package. Existing
-untracked assets, session and tower files stay untouched. No current tests have
-run yet; all validation below remains historical.
+untracked assets, session and tower files stay untouched.
+
+Failing-first evidence: `node --test tools/reference/condition-schedule-*.test.mjs`
+ran against unchanged model implementations with nine new Package A tests:
+**81 passed, 9 failed, 90 total**, all nine new regressions fail at the old
+open-invocation end rejection. Log: `/tmp/fe7-package-a-before-fix.log`.
+The pre-existing 81 synthetic tests passed. Implementation has not started at
+this test checkpoint; the validation section below remains historical.
 
 ## Implemented scope
 

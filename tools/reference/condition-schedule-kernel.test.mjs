@@ -586,3 +586,113 @@ test('stream integration rejects observe-only queue output without an executed b
     assert.throws(() => validateFactStream(result.facts, { complete }), error => error.code === 'queue-mismatch');
   }
 });
+
+// Package A fixtures are synthetic identity/unwind tapes, never real allocator,
+// exception, flag-store or machine-anchor evidence. Distinct continuations
+// make every normal return independently match its retained invocation.
+function lifetimeProgram(steps, initialCensus) {
+  const specs = steps.map((s, n) => ({ ...s, a: anchor(n + 1, s.hook, s.edge ?? 'observe') }));
+  const open = [];
+  specs.forEach((s, n) => {
+    if (s.a.edge === 'enter') open.push(n);
+    if (['return', 'abnormal-exit'].includes(s.a.edge)) {
+      const entry = specs[open.pop()];
+      if (entry) entry.state = { lr: (specs[n + 1]?.a.address ?? 0xf000) | 1 };
+    }
+  });
+  return { specs, final: state({ pc: 0xf002 }), options: { census: initialCensus } };
+}
+const runLifetime = p => sequence(p.specs, p.final, p.options);
+const endLifetime = r => ({ kind: 'process-change', ref: r, change: 'ended' });
+const lockLifetime = (r, before, after) => ({ kind: 'process-change', ref: r, change: 'lock', before, after });
+function selfEndProgram(hook = 'terrain-init') {
+  const p = ref(0);
+  return lifetimeProgram([
+    { hook, edge: 'enter', process: p },
+    { hook: 'teardown', edge: 'enter', process: p },
+    { hook: 'teardown', process: p, effects: [endLifetime(p)] },
+    { hook: 'teardown', edge: 'return', process: p },
+    { hook, edge: 'return', process: p },
+  ], census(p));
+}
+function assertClosedLifetime(result) {
+  finished(result);
+  const model = validateFactStream(result.facts, { complete: true });
+  assert.deepEqual(model.stack, []);
+  assert.equal(model.invocationCount, result.counters.invocations);
+  for (let n = 0; n <= result.facts.length; n++) validateFactStream(result.facts.slice(0, n));
+  return model;
+}
+for (const hook of ['terrain-init', 'poison-init', 'expiry-init']) test(`Package A: empty ${hook} ends before matched teardown and initializer returns`, () => {
+  const result = runLifetime(selfEndProgram(hook)); const model = assertClosedLifetime(result);
+  assert.deepEqual(result.facts.map(f => f.kind === 'invoke' ? `${f.hook}:${f.edge}` : f.kind === 'process-change' ? f.change : f.kind),
+    ['process-origin', `${hook}:enter`, 'teardown:enter', 'ended', 'teardown:return', `${hook}:return`]);
+  assert.equal(model.processes.get(1).ended, true);
+  assert.deepEqual(result.counters, { events: 0, instructions: 5, frames: 0, invocations: 2, lifetimes: 1, relevant: 1 });
+  assert.equal(model.activeQueue, null);
+});
+
+test('Package A: immediate child self-end unwinds callbacks and interpreter before private constructor bookkeeping', () => {
+  const parent = ref(0), child = ref(1);
+  const p = lifetimeProgram([
+    { hook: 'spawn-locking', edge: 'enter', process: parent },
+    { hook: 'spawn-linked', effects: [{ kind: 'create', ref: child, parent: { kind: 'process', ref: parent } }] },
+    { hook: 'proc-dispatch', edge: 'enter', process: child },
+    { hook: 'poison-init', edge: 'enter', process: child },
+    { hook: 'teardown', edge: 'enter', process: child, effects: [endLifetime(child)] },
+    { hook: 'teardown', edge: 'return', process: child },
+    { hook: 'poison-init', edge: 'return', process: child },
+    { hook: 'proc-dispatch', edge: 'return', process: child },
+    // CPU-only bookkeeping is deliberately not a public flag or lock fact.
+    { hook: 'spawn-linked', effects: [] },
+    { hook: 'spawn-locking', edge: 'return', process: parent },
+  ], census(parent));
+  const result = runLifetime(p), model = assertClosedLifetime(result);
+  assert.deepEqual(model.processes.get(2).parent, { kind: 'process', token: 1 });
+  assert.equal(model.processes.get(2).origin, 'witnessed');
+  assert.deepEqual(model.completed.map(i => [i.hook, i.process]), [['teardown', 2], ['poison-init', 2], ['proc-dispatch', 2], ['spawn-locking', 1]]);
+  assert.deepEqual(result.facts.filter(f => f.kind === 'process-change').map(f => f.change), ['ended']);
+  assert.equal(result.counters.lifetimes, 2); assert.equal(result.counters.invocations, 4);
+});
+
+function recursiveEndProgram(releaseOnReturn = false) {
+  const parent = ref(0), child = ref(1), grandchild = ref(2);
+  const steps = [
+    { hook: 'proc-repeat', edge: 'enter', process: parent, effects: [lockLifetime(parent, 1, 1)] },
+    { hook: 'teardown', edge: 'enter', process: child, effects: [lockLifetime(child, 1, 1)] },
+    { hook: 'teardown', edge: 'enter', process: grandchild, effects: [endLifetime(grandchild)] },
+    { hook: 'teardown', effects: [lockLifetime(child, 1, 0)] },
+    { hook: 'teardown', edge: 'return', process: grandchild },
+    { hook: 'teardown', process: child, effects: [endLifetime(child)] },
+    { hook: 'teardown', effects: releaseOnReturn ? [] : [lockLifetime(parent, 1, 0)] },
+    { hook: 'teardown', edge: 'return', process: child, effects: releaseOnReturn ? [lockLifetime(parent, 1, 0)] : [] },
+    { hook: 'proc-repeat', process: parent, effects: [{ kind: 'process-change', ref: parent, change: 'resumed', hook: 'proc-repeat' }] },
+    { hook: 'proc-repeat', edge: 'return', process: parent },
+  ];
+  return lifetimeProgram(steps, [{ ref: parent, parent: root }, { ref: child, parent: { kind: 'process', ref: parent } }, { ref: grandchild, parent: { kind: 'process', ref: child } }]);
+}
+for (const releaseOnReturn of [false, true]) test(`Package A: nested teardown releases only retained living parents, return receipt=${releaseOnReturn}`, () => {
+  const result = runLifetime(recursiveEndProgram(releaseOnReturn)), model = assertClosedLifetime(result);
+  assert.deepEqual(model.completed.map(i => i.process), [3, 2, 1]);
+  assert.deepEqual(result.facts.filter(f => f.kind === 'process-change').map(f => [f.token, f.change, f.after]),
+    [[1, 'lock', 1], [2, 'lock', 1], [3, 'ended', undefined], [2, 'lock', 0], [2, 'ended', undefined], [1, 'lock', 0], [1, 'resumed', undefined]]);
+  assert.equal(model.processes.get(1).ended, false); assert.equal(model.processes.get(1).lock, 0);
+});
+
+test('Package A: ended lifetime still requires each original return and cannot lend effects its newly exposed outer frame', () => {
+  const p = selfEndProgram(); p.specs.pop();
+  const partial = runLifetime(p); assertError(partial, 'invocation-mismatch');
+  assert(partial.facts.some(f => f.change === 'ended'));
+  const outer = ref(1), ended = ref(0);
+  for (const effect of [lockLifetime(outer, 0, 1), { kind: 'classify', ref: outer, classification: 'terrain' }]) {
+    const fixture = lifetimeProgram([
+      { hook: 'terrain-init', edge: 'enter', process: outer },
+      { hook: 'terrain-init', edge: 'enter', process: ended },
+      { hook: 'teardown', effects: [endLifetime(ended)] },
+      { hook: 'terrain-init', edge: 'return', process: ended, effects: [effect] },
+      { hook: 'terrain-init', edge: 'return', process: outer },
+    ], census(ended, outer));
+    const r = runLifetime(fixture); assertError(r, 'origin-unresolved');
+    assert.equal(r.facts.filter(f => f.edge === 'return').length, 0);
+  }
+});

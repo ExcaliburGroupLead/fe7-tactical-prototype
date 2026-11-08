@@ -283,3 +283,36 @@ test('backing buffers reject shadowed resizability and own accessors without inv
     const resizable=new ArrayBuffer(1,{maxByteLength:2});Object.defineProperty(resizable,'resizable',{value:false});checkBuffer(resizable);
   }
 });
+
+const lifetimeFacts = (...payloads) => payloads.map((p, n) => ({ sequence: n + 1, frame: 0, ...p }));
+const lifetimeOrigin = (token, parent = { kind: 'root-tree', tree: 0 }) => ({ kind: 'process-origin', token, origin: 'initial-census', parent });
+const lifetimeInvoke = (hook, invocation, process, edge) => ({ kind: 'invoke', hook, invocation, process, edge });
+const lifetimeEnd = token => ({ kind: 'process-change', token, change: 'ended' });
+const lifetimeLock = (token, before, after) => ({ kind: 'process-change', token, change: 'lock', before, after });
+function endedReportPrefix(hook = 'terrain-init') {
+  return lifetimeFacts(lifetimeOrigin(1), lifetimeInvoke(hook, 1, 1, 'enter'), lifetimeEnd(1));
+}
+function appendLifetime(facts, ...payloads) { return lifetimeFacts(...facts, ...payloads).map((f, n) => ({ ...f, sequence: n + 1 })); }
+
+test('Package A report: ended invocations remain open in prefixes and close only by matching retained tokens', () => {
+  const prefix = endedReportPrefix();
+  assert.equal(validateFactStream(prefix).processes.get(1).ended, true);
+  assert.deepEqual(validateFactStream(prefix).stack, [1]);
+  assert.throws(() => validateFactStream(prefix, { complete: true }), e => e.code === 'invocation-mismatch');
+  const facts = appendLifetime(prefix, lifetimeInvoke('terrain-init', 1, 1, 'return'));
+  const model = validateFactStream(facts, { complete: true });
+  assert.deepEqual(model.stack, []); assert.equal(model.completed.length, 1);
+  for (const tail of [lifetimeInvoke('terrain-init', 1, 1, 'return'), lifetimeInvoke('terrain-init', 2, 1, 'return'), lifetimeInvoke('terrain-init', 1, null, 'return')]) {
+    const invalid = tail.invocation === 1 && tail.process === 1 ? appendLifetime(facts, tail) : appendLifetime(prefix, tail);
+    for (const complete of [false, true]) assert.throws(() => validateFactStream(invalid, { complete }), e => e.code === 'invocation-mismatch');
+  }
+});
+
+test('Package A report: ended child teardown admits one separately witnessed parent decrement before return', () => {
+  const prefix = lifetimeFacts(lifetimeOrigin(1), lifetimeOrigin(2, { kind: 'process', token: 1 }), lifetimeLock(1, 2, 2), lifetimeInvoke('teardown', 1, 2, 'enter'), lifetimeEnd(2));
+  const facts = appendLifetime(prefix, lifetimeLock(1, 2, 1), lifetimeInvoke('teardown', 1, 2, 'return'));
+  const model = validateFactStream(facts, { complete: true });
+  assert.equal(model.processes.get(1).lock, 1);
+  for (const invalid of [appendLifetime(prefix, lifetimeLock(1, 2, 0)), appendLifetime(prefix, lifetimeLock(1, 2, 3)), appendLifetime(prefix, lifetimeLock(1, 2, 1), lifetimeLock(1, 1, 0))])
+    assert.throws(() => validateFactStream(invalid), e => e.code === 'unknown-blocker');
+});
