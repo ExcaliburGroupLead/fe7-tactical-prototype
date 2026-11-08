@@ -8,6 +8,46 @@ The viewport grid, direct movement, paired forecast, turns, on-screen dialogue,
 portraits, distinct narration and Journal are implemented. Accepted heads and
 remaining gates are separated below; no older test pass accepts later code.
 
+### Current cross-machine handoff
+
+This section supersedes the historical checkpoint and estimate text below.
+Work now continues in stacked draft [PR #6](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/6)
+on `codex/phase-transaction-continuation`; earlier candidates stay frozen.
+
+- **PR #4, playable slice:** frozen `28af47530bc3b921ba22fe38a77e4953808d0eec`
+  passed all 158 actual source/package browser cases and all nine reference
+  observers. Exact artifact, screenshot and native-input records are
+  [tactical](reference/pr4-tactical-acceptance-28af475-2026-11-08.md),
+  [story/tower](reference/pr4-story-tower-acceptance-28af475-2026-11-08.md) and
+  [reference](reference/fe7-final-slice-reference-2026-11-08.md).
+- **PR #5, promotion:** repaired frozen `7e1d5a6d32de57e6b4ca1dfed048d557e408b880`
+  passed 1,640 isolated unit tests, 203 report/gate tests, types/build and all
+  nine exact-head reference observers. Its browser run failed twice before
+  runner allocation. The pointer repair still has no repaired-head native
+  acceptance. The exact account/service cause is unknown; no blind retry or
+  settings change is pending. [Blocker](reference/pr5-browser-runner-blocker-2026-11-08.md).
+- **PR #6, shared-engine continuation:** atomic ordinary action/automatic-phase
+  completion and save-first detached phase receipts are implemented and
+  independently reviewed. The latest accepted synthetic-model correction is
+  `491638f31c623ca12a411c73ea4eddff74a8bf05` (local `197356c`): 1,786 isolated
+  units / 113 files, 340 Node report/gate tests, TypeScript and the guarded
+  142-file release build pass. The extra synthetic
+  witness validator/kernel does not establish FE7 schedule timing or a full
+  real observer. The source-anchor audit and lifetime correction are reviewed;
+  the timing-model correction is also reviewed. A bounded static pass is
+  checking the remaining process-pool/trampoline source bindings.
+  Native/package and exact-head reference acceptance of this branch remain open.
+
+The next safe work and restart procedure are in the
+[condition/phase plan](shared-condition-phase-implementation-plan.md) and
+[synthetic model record](reference/fe7-condition-schedule-implementation.md).
+The [CI separation proposal](ci-development-final-acceptance-plan.md) changes no
+workflow; every final frozen candidate still requires full exact-head acceptance.
+The playable slice is an accepted automated checkpoint, not full shared-engine
+or campaign completion. No reliable promotion completion estimate is available
+until the runner blocker is understood. Tutorial treatment, private hosting,
+rights/access and physical Mac/Safari/mobile checks remain separate gates.
+
 ## Frozen playable-slice candidate
 
 After Take eligibility correction758e8e3, freeze this PR4 candidate for full

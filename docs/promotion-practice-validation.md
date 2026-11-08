@@ -1,6 +1,47 @@
 # Promotion Practice validation
 
-## Current checkpoint
+## Repaired frozen candidate
+
+Private PR #5 is now frozen at remote
+`7e1d5a6d32de57e6b4ca1dfed048d557e408b880`, local
+`b5a5def94c55cc7b21d2060e31a48c41d806840b`. All 422 tracked blobs and intended
+modes were remotely verified. Exact isolated checks pass: **1,640 units across
+106 files**, **203 report/gate tests**, TypeScript and the guarded **142-file
+release build**. Eight isolated guard tests and independent read-only review
+also pass. These checks are not repaired-head browser acceptance.
+
+Actual intermediate source and package jobs exposed the same two touch
+failures: source 52 passed / 2 failed and package 50 passed / 2 failed in run
+42453437016. The first promotion confirmation committed the correct saved state;
+a second tap at the same coordinates about 53 ms later reached the newly
+exposed Ally control and changed idle mode to move. The failed assertions and
+evidence were retained, including package artifacts 13607405228 and 13607380327.
+
+The reviewed fix is presentation-only. After a successful promotion, a short
+same-position pointer guard intercepts repeated clicks within 24 CSS pixels and
+400 ms before underlying handlers run. Keyboard/detail-zero input, deliberate
+new-position intent, expiry and disposal clear or bypass it. It does not extend
+its window, change the controller or save API, or repeat a reducer. The original
+rapid native taps and idle assertions remain unchanged; no test sleep, timeout
+relaxation or skipped case was introduced.
+
+The new full browser run is **42454866782**, queued behind an active valid run.
+Reference run **42454866986** must complete fresh nine-observer artifact and
+provenance verification. Earlier candidate `d262465` passed its reference gate,
+recorded in [its scoped evidence](reference/pr5-promotion-reference-d262465-2026-11-08.md),
+but that cannot accept this repaired head or its browser behavior. Final native
+definitions include ten desktop/touch cases per source/package suite, including
+last-ready automatic phases, real victory/results/reload and session-only
+victory with unknown bytes preserved.
+
+The same repair was carried without conflicts into separate PR #6 as local
+`49da0144bb5bc8aa737abfa76aa2ad071aeee13e`. That exact isolated combined
+controller-plus-pointer checkpoint passes **1,688 units across 108 files**, the
+same **203 gate tests**, types and guarded **142-file build**. Later phase receipt
+work does not inherit those results without revalidation. No valid CI run was
+cancelled, and no local browser or emulator was launched.
+
+## Earlier implementation checkpoint
 
 Local `eefeb2e77e75f9808c378d94d06fbd1fb796cfcf` was published and remotely
 verified as `c8777f95552460d0d5b91589ed3a71075e058880` on private draft PR #5.

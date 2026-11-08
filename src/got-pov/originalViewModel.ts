@@ -1,6 +1,6 @@
 import { progressionSummary } from "./progressionPresentation";
 import { fe7WeaponRank } from "../rules/progression/weaponExperience";
-import type { BattleController } from "../battleController";
+import type { BattleController, ControllerCompletion } from "../battleController";
 import { actionError, type ActionResult, type GameAction } from "../rules/actions";
 import { availableUnits } from "../rules/phases";
 import { calculateAid, canUseItem, getEffectiveStats, getItemDefinition, isOnMap, terrainAt } from "../rules/stats";
@@ -8,6 +8,7 @@ import type { GameState, Position, Unit } from "../rules/types";
 
 /** Commands are a presentation of the original controller, never a second
  * reducer. Keep commitments and cancellation in BattleController/performAction. */
+export type OriginalCommandResult = ActionResult | ActionResult[] | void;
 export interface OriginalViewCommand {
   id: string;
   label: string;
@@ -15,7 +16,9 @@ export interface OriginalViewCommand {
   disabled?: boolean;
   itemId?: string;
   unitId?: string;
-  invoke(): ActionResult | ActionResult[] | void;
+  invoke(): OriginalCommandResult;
+  /** Same command, additive completion envelope; invoking either runs it once. */
+  invokeDetailed(): ControllerCompletion<OriginalCommandResult>;
 }
 export const originalCoordinate = (point: Position) => `${String.fromCharCode(65 + point.x)}${point.y + 1}`;
 export const originalModeTitles: Record<BattleController["mode"], string> = {
@@ -81,10 +84,13 @@ export function originalCommands(control: BattleController): OriginalViewCommand
   const { state, mode, selectedId } = control;
   const list: OriginalViewCommand[] = [];
   const unit = selectedId ? state.units[selectedId] : undefined;
-  const add = (id: string, label: string, invoke: () => ActionResult | ActionResult[] | void, options: Omit<OriginalViewCommand, "id" | "label" | "invoke"> = {}) => list.push({ id, label, invoke, ...options });
-  if (mode !== "idle") add("back", "Back", () => control.cancel(), { disabled: state.phase !== "player" || control.finished });
+  const add = (id: string, label: string, run: () => ControllerCompletion<OriginalCommandResult> | void, options: Omit<OriginalViewCommand, "id" | "label" | "invoke" | "invokeDetailed"> = {}) => {
+    const invokeDetailed = () => run() ?? {result: undefined, phaseReceipts: []};
+    list.push({id, label, invoke: () => invokeDetailed().result, invokeDetailed, ...options});
+  };
+  if (mode !== "idle") add("back", "Back", () => control.cancelDetailed(), { disabled: state.phase !== "player" || control.finished });
   if (mode === "idle") {
-    for (const ally of Object.values(state.units).filter(candidate => candidate.faction === "player")) add(`select-${ally.id}`, ally.name, () => control.clickTile(ally.position), {
+    for (const ally of Object.values(state.units).filter(candidate => candidate.faction === "player")) add(`select-${ally.id}`, ally.name, () => control.clickTileDetailed(ally.position), {
       unitId: ally.id, disabled: !isOnMap(ally) || state.phase !== "player" || control.finished,
       detail: ally.carriedBy ? `Carried by ${state.units[ally.carriedBy].name}` : !isOnMap(ally) ? "Fallen" : `${ally.stats.hp}/${ally.stats.maxHp} HP${state.progression ? ` · ${progressionSummary(state, ally.id)}` : ""}${ally.hasActed ? " · Done" : ""}`
     });
@@ -93,7 +99,7 @@ export function originalCommands(control: BattleController): OriginalViewCommand
   if (!unit) return list;
   const weapons = unit.inventory.filter(id => canUseItem(state, unit.id, id) && getItemDefinition(state, id).itemType === "weapon");
   const staves = unit.inventory.filter(id => canUseItem(state, unit.id, id) && getItemDefinition(state, id).itemType === "staff");
-  const execute = (action: GameAction) => () => control.execute(action);
+  const execute = (action: GameAction) => () => control.executeDetailed(action);
   if (mode === "canto-command") add("wait", "Wait", execute({ type: "wait", unitId: unit.id }));
   else if (mode === "command") {
     add("attack", "Attack", () => { control.mode = "weapons"; }, { disabled: !weapons.length || Boolean(unit.rescuedUnitId) });
@@ -121,10 +127,10 @@ export function originalCommands(control: BattleController): OriginalViewCommand
       add(`item-${id}`, `${item.itemType === "weapon" ? "Equip" : "Use"} ${item.name}`, execute(action), { itemId: id, detail: `${state.itemInstances[id].uses}/${item.maxUses}`, disabled: Boolean(actionError(state, action)) });
     }
   } else if (mode === "promotion-confirm") {
-    add("confirm-promotion", "Confirm promotion", () => control.confirmPromotion(), { disabled: !control.promotionPreview() });
+    add("confirm-promotion", "Confirm promotion", () => control.confirmPromotionDetailed(), { disabled: !control.promotionPreview() });
   } else if (mode === "trade-target" || mode === "rescue-target" || mode === "take-target" || mode === "give-target") {
     const kind = mode === "trade-target" ? "trade" : mode === "take-target" ? "take" : mode === "give-target" ? "give" : "rescue";
-    for (const id of control.alliedTargets(kind)) add(`${kind}-${id}`, `${kind === "trade" ? "Trade with" : kind === "take" ? "Take from" : kind === "give" ? "Give to" : "Rescue"} ${state.units[id].name}`, () => control.clickTile(state.units[id].position), { unitId: id });
+    for (const id of control.alliedTargets(kind)) add(`${kind}-${id}`, `${kind === "trade" ? "Trade with" : kind === "take" ? "Take from" : kind === "give" ? "Give to" : "Rescue"} ${state.units[id].name}`, () => control.clickTileDetailed(state.units[id].position), { unitId: id });
   } else if (mode === "trade-own" || mode === "trade-other") {
     const owner = mode === "trade-own" ? unit : state.units[control.targetId!];
     for (const slot of control.inventorySlots(owner.id)) {
@@ -135,11 +141,11 @@ export function originalCommands(control: BattleController): OriginalViewCommand
     }
   } else if (["trade-confirm", "rescue-confirm", "drop-confirm", "take-confirm", "give-confirm"].includes(mode)) {
     const kind = mode.split("-")[0];
-    add(`confirm-${kind}`, `Confirm ${kind[0].toUpperCase()}${kind.slice(1)}`, () => control.confirmSupport());
+    add(`confirm-${kind}`, `Confirm ${kind[0].toUpperCase()}${kind.slice(1)}`, () => control.confirmSupportDetailed());
   } else if (mode === "drop-target") {
-    for (const to of control.dropTargets()) add(`drop-${to.x}-${to.y}`, `Drop at ${originalCoordinate(to)}`, () => control.clickTile(to), { detail: terrainAt(state, to).name });
+    for (const to of control.dropTargets()) add(`drop-${to.x}-${to.y}`, `Drop at ${originalCoordinate(to)}`, () => control.clickTileDetailed(to), { detail: terrainAt(state, to).name });
   } else if (mode === "target" || mode === "staff") {
-    for (const id of control.targets()) add(`target-${id}`, state.units[id].name, () => control.clickTile(state.units[id].position), { unitId: id, detail: `${state.units[id].stats.hp} HP` });
+    for (const id of control.targets()) add(`target-${id}`, state.units[id].name, () => control.clickTileDetailed(state.units[id].position), { unitId: id, detail: `${state.units[id].stats.hp} HP` });
   }
   return list;
 }
