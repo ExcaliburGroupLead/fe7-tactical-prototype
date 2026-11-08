@@ -38,7 +38,7 @@ checkpoint coverage. Sibling-only agreement cannot establish equivalence.
 
 ## Validation and remaining gates
 
-The report module and its synthetic test file are implemented. Its 15 Node tests
+The report module and its synthetic test file are implemented. Its 16 Node tests
 pass, including five complete **synthetic-only** fixtures/two replays, strict
 three-arm/savedata/RTC gates, independently reconstructed setup and queue order,
 shared queue invalidation, wrong/omitted facts and seeds, false loss attribution,
@@ -59,6 +59,14 @@ Real reader/driver/session/publisher implementation, full reviewed machine-ancho
 manifest, fixture feasibility, repeat-capacity, three-arm savedata/RTC equivalence,
 private pilot/deadline feasibility, separate workflow mapping and exact-head
 acceptance remain explicit later gates. No live conditions or P3 authorization.
+
+Self-review correction after the first report checkpoint: the pinned source
+transition order is blue0 → red128 → green64 → blue0. The initial synthetic
+fixtures had red/green reversed; the corrected validator and explicit regression
+now pass. This is executed-transition modeling, not a claim that each faction
+receives an actual gameplay opportunity. Seed snapshots are now reconstructed
+from the preceding facts (including refresh), while HP/status/duration survival
+remains checked against setup. No runtime schedule has been inferred.
 
 Remaining: finish the fake-core kernel and its tests, inspect integration between
 the normalized unions and kernel facts, run applicable existing pure guards,

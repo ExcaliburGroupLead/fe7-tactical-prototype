@@ -18,12 +18,12 @@ function makeRun(id) {
   const call=(hook,body=()=>{},process=1)=>{const n=++invocation;emit('invoke',{hook,invocation:n,process,edge:'enter'});body(n);emit('invoke',{hook,invocation:n,process,edge:'return'});};
   const change=(n,field,after)=>{const before=state[n-1][field];state[n-1][field]=after;return emit('unit-change',{slot:n,field,before,after});};
   emit('process-origin',{token:1,origin:'initial-census',parent:{kind:'root-tree',tree:0}});
-  for(const [faction,present,eligible]of [[0,4,4],[64,5,5],[128,0,0]])emit('census',{faction,present,eligible});
-  call('phase-finalize',()=>{call('refresh',()=>{for(const u of state){change(u.slot,'ended',false);change(u.slot,'moved',false);}});call('phase-transition',()=>emit('phase-change',{beforeFaction:0,afterFaction:64,beforeTurn:1,afterTurn:1}));});call('phase-dispatch');
-  for(const [a,b,t]of [[64,128,1],[128,0,2]]){call('phase-transition',()=>emit('phase-change',{beforeFaction:a,afterFaction:b,beforeTurn:1,afterTurn:t}));call('phase-dispatch');}
+  for(const [faction,present,eligible]of [[0,4,4],[128,5,5],[64,0,0]])emit('census',{faction,present,eligible});
+  call('phase-finalize',()=>{call('refresh',()=>{for(const u of state){change(u.slot,'ended',false);change(u.slot,'moved',false);}});call('phase-transition',()=>emit('phase-change',{beforeFaction:0,afterFaction:128,beforeTurn:1,afterTurn:1}));});call('phase-dispatch');
+  for(const [a,b,t]of [[128,64,1],[64,0,2]]){call('phase-transition',()=>emit('phase-change',{beforeFaction:a,afterFaction:b,beforeTurn:1,afterTurn:t}));call('phase-dispatch');}
   frame=1;
   const poisonCase=['mixed-order','early-lethal-later-survivor','required-lethal-later-target'].includes(id);
-  if(poisonCase)r.seed={frame,afterSequence:r.facts.length,before:[1,2,3],after:copy(seed),faction:0,turn:2,locked:false,unitsBefore:copy(setup.after),unitsAfter:copy(setup.after)};
+  if(poisonCase)r.seed={frame,afterSequence:r.facts.length,before:[1,2,3],after:copy(seed),faction:0,turn:2,locked:false,unitsBefore:copy(state),unitsAfter:copy(state)};
   const queues=expectedQueues(setup.after);
   const build=owner=>emit('queue-built',{owner,generation:1,entries:copy(queues[owner])});
   const cursor=(owner,index)=>emit('queue-cursor',{owner,generation:1,process:1,index});
@@ -71,6 +71,14 @@ test('five independently reconstructed synthetic cases and two exact replays fit
   const r=fixture();assert.equal(validateConditionScheduleReport(r),r);const out=serializeConditionScheduleReport(r);assert(out.endsWith('\n')&&!out.endsWith('\n\n'));assert(Buffer.byteLength(out)<=REPORT_LIMIT);assert.deepEqual(parseConditionScheduleReport(out),r);assert.equal(inspectConditionScheduleReport(out).exitCode,0);
   assert.equal(r.cases[2].runs[0].facts.find(f=>f.kind==='queue-built'&&f.owner==='terrain').entries.map(e=>`${e.slot}:${e.kind}`).join(','),'1:heal,1:cure,2:heal,2:cure,3:cure');
 });
+test('source-pinned faction transition values and seed projections match preceding facts',()=>{
+  const r=fixture();const run=r.cases[1].runs[0];
+  assert.deepEqual(run.facts.filter(f=>f.kind==='phase-change').map(f=>[f.beforeFaction,f.afterFaction]),[[0,128],[128,64],[64,0]]);
+  assert.equal(run.seed.unitsBefore[0].ended,false);assert.equal(run.setup.after[0].ended,true);
+  reject(v=>v.cases[1].runs[0].seed.unitsBefore[0].ended=true,'seed-window');
+  reject(v=>v.cases[0].runs[0].facts.find(f=>f.kind==='phase-change').afterFaction=64);
+});
+
 test('finite partial and absent cases remain nonzero; missing required cases cannot be complete',()=>{
   const r=partial();assert.equal(inspectConditionScheduleReport(serializeConditionScheduleReport(r)).exitCode,1);r.cases=[];validateConditionScheduleReport(r);r.status='complete';assert.throws(()=>validateConditionScheduleReport(r));
   reject(r=>r.cases.pop(),'terminal-incomplete');reject(r=>r.cases[0].runs.pop());reject(r=>r.cases[0].runs[0].failure='deadline');

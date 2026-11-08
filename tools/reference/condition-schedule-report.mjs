@@ -107,7 +107,7 @@ function validateInputs(id,r) {
     check(id.includes('lethal'),'fixture-invalid');exact(i.postBuild,['key','before','afterSequence','slot','hp','duration','dead','rng']);check(i.postBuild.key==='START');inputProjection(i.postBuild.before);
     check(i.postBuild.before.faction===0 && i.postBuild.before.turn===2 && i.postBuild.before.lockedFrames>=240,'phase-survival');check(i.postBuild.slot===(id==='early-lethal-later-survivor'?2:1) && i.postBuild.hp===1 && i.postBuild.duration===2 && i.postBuild.dead===false,'phase-survival');eq(i.postBuild.rng,DRAW_STATES[1],'rng-mismatch');
   }
-  if(r.seed!==null) {check(seeded(id),'seed-window');exact(r.seed,['frame','afterSequence','before','after','faction','turn','locked','unitsBefore','unitsAfter']);int(r.seed.frame,10000);rng(r.seed.before);eq(r.seed.after,SEED,'rng-mismatch');check(r.seed.faction===0&&r.seed.turn===2&&r.seed.locked===false,'seed-window');eq(r.seed.unitsBefore,r.setup.after,'phase-survival');eq(r.seed.unitsAfter,r.seed.unitsBefore,'seed-window');}
+  if(r.seed!==null) {check(seeded(id),'seed-window');exact(r.seed,['frame','afterSequence','before','after','faction','turn','locked','unitsBefore','unitsAfter']);int(r.seed.frame,10000);rng(r.seed.before);eq(r.seed.after,SEED,'rng-mismatch');check(r.seed.faction===0&&r.seed.turn===2&&r.seed.locked===false,'seed-window');units(r.seed.unitsBefore);units(r.seed.unitsAfter);for(let n=0;n<4;n++)for(const field of ['hp','status','duration'])check(r.seed.unitsBefore[n][field]===r.setup.after[n][field],'phase-survival');eq(r.seed.unitsAfter,r.seed.unitsBefore,'seed-window');}
 }
 
 export function validateFactStream(facts,{initialUnits=null, complete=false}={}) {
@@ -187,13 +187,16 @@ function validateMandatory(id,r,m) {
   const invoked=h=>facts.filter(f=>f.kind==='invoke'&&f.edge==='enter'&&f.hook===h);
   for(const h of ['phase-finalize','refresh','phase-transition','phase-dispatch'])requireCompleted(m,h);
   const phase=facts.filter(f=>f.kind==='phase-change');
-  eq(phase.map(f=>[f.beforeFaction,f.afterFaction,f.beforeTurn,f.afterTurn]),[[0,64,1,1],[64,128,1,1],[128,0,1,2]],'terminal-incomplete');
+  // Pinned source transition order is blue0 -> red128 -> green64 -> blue0.
+  // These are executed transition facts, not claims that every faction gets a
+  // gameplay opportunity. Runtime surrounding-script scheduling remains open.
+  eq(phase.map(f=>[f.beforeFaction,f.afterFaction,f.beforeTurn,f.afterTurn]),[[0,128,1,1],[128,64,1,1],[64,0,1,2]],'terminal-incomplete');
   for(const p of phase){const transition=m.completed.find(i=>i.hook==='phase-transition'&&i.enter<p.sequence&&i.return>p.sequence);check(transition,'terminal-incomplete');check(m.completed.some(i=>i.hook==='phase-dispatch'&&i.enter>p.sequence),'terminal-incomplete');}
   const finalize=m.completed.find(i=>i.hook==='phase-finalize'),refresh=m.completed.find(i=>i.hook==='refresh'&&i.enter>finalize.enter&&i.return<finalize.return);
   check(refresh && refresh.return<phase[0].sequence,'terminal-incomplete');
-  const green=facts.find(f=>f.kind==='census'&&f.faction===128);check(green&&green.present===0&&green.eligible===0,'fixture-invalid');
+  const green=facts.find(f=>f.kind==='census'&&f.faction===64);check(green&&green.present===0&&green.eligible===0,'fixture-invalid');
   const blue=facts.find(f=>f.kind==='census'&&f.faction===0);check(blue&&blue.present===4&&blue.eligible===4,'fixture-invalid');
-  const red=facts.find(f=>f.kind==='census'&&f.faction===64);check(red&&red.present>0,'fixture-invalid');
+  const red=facts.find(f=>f.kind==='census'&&f.faction===128);check(red&&red.present>0,'fixture-invalid');
   const expected=expectedQueues(r.setup.after);let previous=-1;
   for(const owner of owners) {
     const queues=m.built.filter(q=>q.owner===owner);
@@ -300,7 +303,7 @@ export function validateRun(id,r) {
   const m=validateFactStream(r.facts,{initialUnits:r.setup.after,complete:r.status==='complete'});
   check(r.facts.every(f=>f.frame>=r.coverage.startFrame&&f.frame<=r.coverage.endFrame));
   exact(r.counters,['frames','instructions','events','lifetimes','invocations']);for(const k of Object.keys(r.counters))int(r.counters[k],LIMITS[k]);check(r.counters.frames>=r.coverage.endFrame&&r.counters.invocations===m.invocationCount&&r.counters.lifetimes>=m.processes.size);
-  if(r.seed) {int(r.seed.afterSequence,r.facts.length);const before=r.facts[r.seed.afterSequence-1],after=r.facts[r.seed.afterSequence];check((!before||before.frame<=r.seed.frame)&&(!after||after.frame>=r.seed.frame),'seed-window');}
+  if(r.seed) {int(r.seed.afterSequence,r.facts.length);const seedState=validateFactStream(r.facts.slice(0,r.seed.afterSequence),{initialUnits:r.setup.after}).state;eq(r.seed.unitsBefore,seedState,'seed-window');const before=r.facts[r.seed.afterSequence-1],after=r.facts[r.seed.afterSequence];check((!before||before.frame<=r.seed.frame)&&(!after||after.frame>=r.seed.frame),'seed-window');}
   if(r.status==='complete') {
     check(r.coverage.continuous&&!r.coverage.dropped&&!r.coverage.fastForwarded&&!r.coverage.unknownBlockers,'terminal-incomplete');
     check(r.terminal!==null,'terminal-incomplete');validateMandatory(id,r,m);validateTerminal(id,r,m);
