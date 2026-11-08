@@ -11,7 +11,7 @@ import {
 const flags = (patch = {}) => ({ T: true, N: false, Z: false, C: false, V: false, ...patch });
 const state = (patch = {}) => ({ mode: 'thumb', cpsr: flags(), pc: 0x102,
   opcode: 0x46c0, sp: 0x2000, lr: 0x801, bank: 'user', context: 'system',
-  frame: 0, cycles: 0, time: 0, halted: false, dma: false, earlyExit: false, ...patch });
+  frame: 0, cycles: 0, timingClock: 0, time: 0, halted: false, dma: false, earlyExit: false, ...patch });
 const anchor = (id, hook = 'proc-repeat', edge = 'observe', patch = {}) => ({
   id, hook, edge, mode: 'thumb', address: 0x100 + (id - 1) * 0x10,
   opcode: 0x46c0, predicate: 'always', requiresTaken: false, ...patch,
@@ -133,12 +133,11 @@ test('each returning event checks frame stop before another pending event', () =
   kernel.runFrame(); finished(kernel.finish());
 });
 
-test('each event checks cycle watchdog and early-exit before another service', () => {
-  for (const first of [{ cycles: 10 }, { earlyExit: true }]) {
-    const core = new FakeConditionCore({ state: state(), operations: [event(first), event({ cycles: 11, earlyExit: false })] });
-    const kernel = new ConditionScheduleKernel({ core, anchors: [], cycleWatchdog: 10 });
-    const result = kernel.runFrame(); assert.equal(result.counters.events, 1); assert.equal(result.counters.instructions, 0);
-  }
+test('each event checks timing-clock watchdog before another service', () => {
+  const core = new FakeConditionCore({ state: state(), operations: [event({ timingClock: 10 }), event({ timingClock: 11 })] });
+  const kernel = new ConditionScheduleKernel({ core, anchors: [], cycleWatchdog: 10 });
+  const result = kernel.runFrame(); assert.equal(result.error, null);
+  assert.equal(result.counters.events, 1); assert.equal(result.counters.instructions, 0);
 });
 
 test('grouped fake keys press once, hold across three frames, release once; zero frames still release', () => {
@@ -152,7 +151,7 @@ test('grouped fake keys press once, hold across three frames, release once; zero
 });
 
 test('grouped fake command refuses missing frame endpoint, releases after failure and has exact keys', () => {
-  const core = new FakeConditionCore({ state: state(), operations: [event({ cycles: 10 }), event({ frame: 1 })] });
+  const core = new FakeConditionCore({ state: state(), operations: [event({ timingClock: 10 }), event({ frame: 1 })] });
   const kernel = new ConditionScheduleKernel({ core, anchors: [], cycleWatchdog: 10 });
   assertError(kernel.runCommands([{ keys: ['A'], frames: 1 }]), 'step-uncertain');
   assert.deepEqual(core.keyHistory(), [{ frame: 0, keys: ['A'] }, { frame: 0, keys: [] }]);
@@ -479,7 +478,7 @@ test('public serialization contains symbolic facts and finite codes, never machi
   const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'refresh', 'return');
   const result = sequence([{ a }, { a: b }]); finished(result);
   const serialized = JSON.stringify(result);
-  for (const forbidden of ['address', 'opcode', 'cpsr', 'bank', 'context', '"pc"', '"sp"', '"lr"', 'private bytes']) assert.equal(serialized.includes(forbidden), false);
+  for (const forbidden of ['address', 'opcode', 'cpsr', 'bank', 'context', '"pc"', '"sp"', '"lr"', 'cycles', 'timingClock', '"time"', 'earlyExit', 'halted', 'dma', 'private bytes']) assert.equal(serialized.includes(forbidden), false);
   const core = new FakeConditionCore({ state: state(), operations: [instruction({})] });
   core.execute = () => { throw new Error('private bytes /secret/path 0x1234'); };
   const failed = runFakeConditionWitness({ core, anchors: [] }); assertError(failed, 'step-uncertain');
@@ -940,11 +939,10 @@ test('Package A review: projected-depth preflight cannot substitute for actual n
   }
 });
 
-// Package B failing-first contract. Existing fixtures migrate atomically with
-// the implementation; these explicit timing states exercise the new contract.
-const timedState = (patch = {}) => state({ timingClock: 0, ...patch });
+// Package B keeps all three private clocks distinct. Every fake fixture uses
+// the required timingClock field; missing clocks are explicitly rejected.
 const timingKernel = (operations, { initial = {}, ...options } = {}) => {
-  const core = new FakeConditionCore({ state: timedState(initial), operations });
+  const core = new FakeConditionCore({ state: state(initial), operations });
   return { core, kernel: new ConditionScheduleKernel({ core, anchors: [], ...options }) };
 };
 
@@ -1036,20 +1034,20 @@ test('timing: private clock and raw CPU counters require exact scalar domains wi
     const invalid = field === 'timingClock' ? [-1, 0x100000000, 1.5, NaN, Infinity, undefined] :
       [-0x80000001, 0x80000000, 1.5, NaN, Infinity, undefined];
     for (const value of invalid) {
-      assert.throws(() => new FakeConditionCore({ state: timedState({ [field]: value }), operations: [] }), /invalid-read/);
-      assertError(run(timedState(), [event({ [field]: value })]), 'invalid-read');
+      assert.throws(() => new FakeConditionCore({ state: state({ [field]: value }), operations: [] }), /invalid-read/);
+      assertError(run(state(), [event({ [field]: value })]), 'invalid-read');
     }
   }
   for (const cycles of [-0x80000000, -1, 0, 0x7fffffff]) {
-    for (const timingClock of [0, 0xffffffff]) finished(run(timedState({ cycles, timingClock }), []));
+    for (const timingClock of [0, 0xffffffff]) finished(run(state({ cycles, timingClock }), []));
   }
 });
 
 test('timing: cycleWatchdog remains a bounded uint32 elapsed threshold', () => {
   for (const cycleWatchdog of [0, -1, 1.5, 0x100000000, Number.MAX_SAFE_INTEGER]) {
-    assertError(run(timedState(), [], [], { cycleWatchdog }), 'schema-invalid');
+    assertError(run(state(), [], [], { cycleWatchdog }), 'schema-invalid');
   }
-  for (const cycleWatchdog of [1, 0xffffffff]) finished(run(timedState(), [], [], { cycleWatchdog }));
+  for (const cycleWatchdog of [1, 0xffffffff]) finished(run(state(), [], [], { cycleWatchdog }));
 });
 
 test('timing: earlyExit left true at a returning service cannot claim frame or watchdog success', () => {
@@ -1062,8 +1060,8 @@ test('timing: earlyExit left true at a returning service cannot claim frame or w
 
 test('timing: an instruction cannot publish a closing fact from a transient earlyExit boundary', () => {
   const enter = anchor(1, 'refresh', 'enter'), leave = anchor(2, 'refresh', 'return');
-  const result = run(timedState(at(enter)), [instruction(timedState(at(leave))),
-    instruction(timedState({ pc: 0x802, earlyExit: true }))], [enter, leave]);
+  const result = run(at(enter), [instruction(at(leave)),
+    instruction(state({ pc: 0x802, earlyExit: true }))], [enter, leave]);
   assertError(result, 'step-uncertain');
   assert.deepEqual(result.facts.map(f => f.edge), ['enter']);
   assert.throws(() => validateFactStream(result.facts, { complete: true }), /invocation-mismatch/);
@@ -1071,12 +1069,12 @@ test('timing: an instruction cannot publish a closing fact from a transient earl
 
 test('timing: earlyExit without a clearing due service fails at instruction or empty tape boundary', () => {
   for (const operations of [[], [instruction({})]]) {
-    assertError(run(timedState({ earlyExit: true }), operations), 'step-uncertain');
+    assertError(run(state({ earlyExit: true }), operations), 'step-uncertain');
   }
 });
 
 test('timing: tape exhaustion after an instruction crossing cannot substitute for service return', () => {
-  const result = run(timedState(), [instruction({ cycles: 10, timingClock: 10 })], [], { cycleWatchdog: 10 });
+  const result = run(state(), [instruction({ cycles: 10, timingClock: 10 })], [], { cycleWatchdog: 10 });
   assertError(result, 'step-uncertain'); assert.equal(result.counters.instructions, 1); assert.equal(result.counters.frames, 0);
   const { kernel } = timingKernel([instruction({ timingClock: 9 })], { cycleWatchdog: 10 });
   assert.equal(kernel.runFrame().status, 'running'); finished(kernel.finish());
@@ -1118,23 +1116,23 @@ test('timing: independent safety limits still fail after an instruction watchdog
 });
 
 test('timing: synthetic deadline clock is independently monotonic and cannot use raw cycles', () => {
-  assertError(run(timedState({ time: 5 }), [event({ cycles: -3, timingClock: 0xffffffff, time: 4 })]), 'step-uncertain');
+  assertError(run(state({ time: 5 }), [event({ cycles: -3, timingClock: 0xffffffff, time: 4 })]), 'step-uncertain');
   for (const time of [-1, 0.5, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
-    assert.throws(() => new FakeConditionCore({ state: timedState({ time }), operations: [] }), /invalid-read/);
-    assertError(run(timedState(), [instruction({ time })]), 'invalid-read');
+    assert.throws(() => new FakeConditionCore({ state: state({ time }), operations: [] }), /invalid-read/);
+    assertError(run(state(), [instruction({ time })]), 'invalid-read');
   }
-  assertError(run(timedState(), [event({ cycles: -10, timingClock: 0, time: 5 })], [], { deadline: 5 }), 'deadline');
+  assertError(run(state(), [event({ cycles: -10, timingClock: 0, time: 5 })], [], { deadline: 5 }), 'deadline');
 });
 
 test('timing: instruction video changes and service video jumps never become valid endpoints', () => {
   for (const operations of [[instruction({ frame: 1, timingClock: 10 })], [event({ frame: 2, timingClock: 10 })]]) {
-    assertError(run(timedState(), operations, [], { cycleWatchdog: 10 }), 'step-uncertain');
+    assertError(run(state(), operations, [], { cycleWatchdog: 10 }), 'step-uncertain');
   }
 });
 
 test('timing: invalidated candidates still service events after the instruction budget is reached', () => {
   const stale = anchor(1, 'refresh', 'enter', { opcode: 0xd000, requiresTaken: true });
-  const core = new FakeConditionCore({ state: timedState(at(stale)), operations: [
+  const core = new FakeConditionCore({ state: at(stale), operations: [
     { type: 'interpose' }, event({ frame: 1, timingClock: 10 }), instruction({}),
   ] });
   const kernel = new ConditionScheduleKernel({ core, anchors: [stale], limits: { instructions: 0 }, cycleWatchdog: 10 });
@@ -1148,14 +1146,14 @@ test('timing: unsupported exception receipt cannot become a watchdog endpoint', 
 });
 
 test('timing: public result and fact fields never expose private timing, flags or machine scalars', () => {
-  const result = run(timedState({ cycles: 0x1234567, timingClock: 0xfffffffe }), [
+  const result = run(state({ cycles: 0x1234567, timingClock: 0xfffffffe }), [
     instruction({ cycles: 0x1234568, timingClock: 0 }), event({ cycles: -123, timingClock: 2, frame: 1 }),
   ]);
   finished(result);
   assert.deepEqual(Object.keys(result).sort(), ['counters', 'error', 'facts', 'status']);
   assert.deepEqual(Object.keys(result.counters).sort(), ['events', 'frames', 'instructions', 'invocations', 'lifetimes', 'relevant']);
   const serialized = JSON.stringify(result);
-  for (const forbidden of ['cycles', 'timingClock', 'time', 'earlyExit', 'halted', 'dma', 'address', 'opcode', 'cpsr', '"pc"', '"sp"', '"lr"']) {
+  for (const forbidden of ['cycles', 'timingClock', 'time', 'earlyExit', 'halted', 'dma', 'address', 'opcode', 'cpsr', 'pc', 'sp', 'lr']) {
     assert.equal(serialized.includes(`"${forbidden}"`), false);
   }
 });

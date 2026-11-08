@@ -42,6 +42,33 @@ next checkpoint migrates every shared fake-state fixture with the schema and
 rechecks behavioral expectations, including the two old source-incompatible
 watchdog/early-exit tests. No report fields or coverage checks change.
 
+Behavioral isolation against the unchanged Package A implementation
+`18b027e90b81dbb9954d11e7d5a249f9df45693a` used three legacy-shape probes in
+`/tmp/fe7-package-b-legacy-behavior.test.mjs`. All three intentionally failed:
+raw-cycle reset yields `step-uncertain`; uncleared `earlyExit` returns without
+error; instruction-time watchdog crossing stops before the remaining burst and
+event service. Log: `/tmp/fe7-package-b-legacy-behavior.log`. These reproduce
+old behavior independently of the new field's schema rejection.
+
+The scoped implementation now passes **137/137 focused synthetic tests** at
+`/tmp/fe7-package-b-first-implementation.log`: the 116 existing tests plus 21
+new timing tests. Every fake-state fixture now requires private `timingClock`;
+the old cycle-watchdog/early-exit success test and grouped-command watchdog
+fixture intentionally use timing-clock endpoints instead. Uncleared transient
+flags now have explicit negative coverage. Report implementation/fixtures
+needed no change, and Package A invocation, effect and exception preflight
+logic is unchanged.
+
+Implemented: signed raw counters may reset; unsigned clock subtraction handles
+wrap; only each validated event return checks successful frame/watchdog stops.
+Instruction crossings wait for a service and fail if only tape end or a safety
+limit follows. Ordinary below-threshold tape completion remains synthetic only.
+Grouped commands still require exactly one actual video-frame advance per call
+and release keys on failure. Deadline time, all budgets, public result/counter
+keys, redaction, source pins and report coverage remain distinct and unchanged.
+Broader Node suites, scoped syntax/whitespace and guarded build are next;
+independent exact-head verification/review remains parent-owned and pending.
+
 ## Latest Package A acceptance within the synthetic scope
 
 Corrected local implementation `18b027e90b81dbb9954d11e7d5a249f9df45693a` is

@@ -65,7 +65,7 @@ const address = (s) => (s.pc - width(s)) >>> 0;
 
 function validateState(s) {
   exact(s, ['mode', 'cpsr', 'pc', 'opcode', 'sp', 'lr', 'bank', 'context',
-    'frame', 'cycles', 'time', 'halted', 'dma', 'earlyExit'], 'invalid-read');
+    'frame', 'cycles', 'timingClock', 'time', 'halted', 'dma', 'earlyExit'], 'invalid-read');
   exact(s.cpsr, ['T', 'N', 'Z', 'C', 'V'], 'invalid-read');
   check(MODES.has(s.mode) && Object.values(s.cpsr).every(boolean), 'invalid-read');
   check((s.mode === 'thumb') === s.cpsr.T, 'source-anchor');
@@ -74,7 +74,8 @@ function validateState(s) {
   check(address(s) % width(s) === 0, 'source-anchor');
   check(BANKS.has(s.bank) && CONTEXTS.has(s.context), 'invalid-read');
   check(s.bank === (s.context === 'system' ? 'user' : s.context), 'invalid-read');
-  check(['frame', 'cycles', 'time'].every(k => integer(s[k], 0, Number.MAX_SAFE_INTEGER)), 'invalid-read');
+  check(['frame', 'time'].every(k => integer(s[k], 0, Number.MAX_SAFE_INTEGER)), 'invalid-read');
+  check(integer(s.cycles, -0x80000000, 0x7fffffff) && u32(s.timingClock), 'invalid-read');
   check(['halted', 'dma', 'earlyExit'].every(k => boolean(s[k])), 'invalid-read');
 }
 
@@ -111,7 +112,7 @@ export class FakeConditionCore {
     check(after && typeof after === 'object' && !Array.isArray(after), 'invalid-read');
     const next = { ...this.#state, ...copy(after) };
     validateState(next);
-    check(next.frame >= this.#state.frame && next.cycles >= this.#state.cycles && next.time >= this.#state.time, 'step-uncertain');
+    check(next.frame >= this.#state.frame && next.time >= this.#state.time, 'step-uncertain');
     this.#state = next;
     this.#revision += 1;
   }
@@ -169,7 +170,7 @@ export class ConditionScheduleKernel {
       this.#limits[key] = value;
     }
     check(integer(deadline, 1, Number.MAX_SAFE_INTEGER));
-    check(integer(cycleWatchdog, 1, Number.MAX_SAFE_INTEGER));
+    check(integer(cycleWatchdog, 1, 0xffffffff));
     check(u32(poolBase) && integer(poolStride, 1, 0x10000) && poolBase + poolStride * 64 <= 0xffffffff);
     this.#deadline = deadline; this.#watchdog = cycleWatchdog;
     this.#poolBase = poolBase; this.#poolStride = poolStride;
@@ -510,26 +511,35 @@ export class ConditionScheduleKernel {
     check(this.#counts.frames <= this.#limits.frames, 'frame-budget');
     check(s.time - this.#initial.time < this.#deadline, 'deadline');
   }
-  #endpoint(startFrame, startCycles) {
+  #watchdogCrossed(start) {
+    // Raw CPU cycles may reset. Timing subtraction alone wraps as uint32;
+    // synthetic deadline time remains separately monotonic in #bounds.
+    return ((this.#core.snapshot().timingClock - start.timingClock) >>> 0) >= this.#watchdog;
+  }
+  #endpoint(start) {
     const s = this.#core.snapshot();
-    check(s.frame <= startFrame + 1, 'step-uncertain');
-    return s.frame !== startFrame || s.cycles - startCycles >= this.#watchdog || s.earlyExit;
+    check(s.frame <= start.frame + 1, 'step-uncertain');
+    return s.frame !== start.frame || this.#watchdogCrossed(start);
   }
   /** Run one runFrame-like endpoint, checking after EVERY event service. */
   runFrame() {
     if (this.#error || this.#finished) return this.result();
     const start = this.#core.snapshot();
+    let needsService = false;
     try {
       this.#bounds();
+      check(!start.earlyExit || this.#core.dueEvent(), 'step-uncertain');
       while (!this.#core.done()) {
         if (this.#core.dueEvent()) {
           check(this.#counts.events < this.#limits.events, 'event-budget');
           this.#counts.events += 1;
           const event = this.#core.serviceEvent();
           check(event.returned, 'deadline');
+          check(!event.after.earlyExit, 'step-uncertain');
           this.#prepareIrq(event)?.();
           this.#bounds();
-          if (this.#endpoint(start.frame, start.cycles)) return this.result();
+          if (this.#endpoint(start)) return this.result();
+          needsService = false;
           continue;
         }
         const ticket = this.#core.capture();
@@ -544,7 +554,7 @@ export class ConditionScheduleKernel {
         this.#bounds();
         // Video frame transitions are event-service effects, not fabricated
         // instruction progress. An exception return may be an instruction.
-        check(receipt.after.frame === receipt.before.frame, 'step-uncertain');
+        check(receipt.after.frame === receipt.before.frame && !receipt.after.earlyExit, 'step-uncertain');
         check(receipt.irq !== 'enter', 'invocation-mismatch');
         const candidate = this.#boundary(ticket.state);
         check(Array.isArray(receipt.effects), 'schema-invalid');
@@ -569,8 +579,12 @@ export class ConditionScheduleKernel {
           close?.();
         } else check(receipt.effects.length === 0 && receipt.process === null, 'source-anchor');
         commitIrq?.();
-        if (this.#endpoint(start.frame, start.cycles)) return this.result();
+        // An instruction-time crossing is not an original-style endpoint.
+        // Reach a validated service return within the independent safety caps;
+        // fake tape exhaustion cannot substitute for that returning boundary.
+        needsService ||= this.#watchdogCrossed(start);
       }
+      check(!needsService, 'step-uncertain');
     } catch (error) { this.#error = error instanceof ModelFailure && ERROR_CODES.has(error.code) ? error.code : 'step-uncertain'; }
     return this.result();
   }
@@ -603,6 +617,7 @@ export class ConditionScheduleKernel {
         check(this.#core.done() && this.#stack.length === 0 && this.#exceptions.length === 0, 'invocation-mismatch');
         check(this.#pendingBuild === null, 'queue-mismatch');
         check(this.#expected === null || this.#expectedIndex === this.#expected.length, 'source-anchor');
+        check(!this.#core.snapshot().earlyExit, 'step-uncertain');
         this.#bounds(); this.#finished = true;
       } catch (error) { this.#error = error instanceof ModelFailure ? error.code : 'step-uncertain'; }
     }
