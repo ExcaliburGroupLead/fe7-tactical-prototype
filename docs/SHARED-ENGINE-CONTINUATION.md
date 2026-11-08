@@ -39,3 +39,13 @@ into this branch deliberately and run affected checks. Do not overwrite ongoing
 feature work. Final shared-engine integration requires full exact-head unit,
 source/package browser/image and all-nine-reference acceptance again. A passing
 playable slice does not close the full engine or expanded campaign request.
+
+## Unit-runner resource bound
+
+The continuation workflow runs the same complete Vitest suite with maxWorkers=2.
+Two shared-checkout high-concurrency runs hit the unchanged exhaustive level
+transition test's five-second limit while other work/builds competed for CPU;
+bounded isolated reruns passed. This caps parallel worker processes only. Test
+selection, isolation, assertions, timeout, retry settings and all downstream
+browser/reference/package/security gates are unchanged. PR4's frozen workflow
+is not edited. Future acceptance still requires the exact committed candidate.

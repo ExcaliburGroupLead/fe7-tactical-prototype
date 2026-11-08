@@ -14,7 +14,7 @@ import type { Faction, GameState } from '../../src/rules/types';
 
 // Source-derived synthetic compatibility tests, not FE7 SRAM or new ROM evidence.
 // Pinned code.s 08023DD8 calls AreUnitIdsAllied (0x80), not exact faction (0xC0).
-// Explicit test.fails cases mark the proposed contract, pending parent review.
+// The approved correction changes only the persisted relationship predicate.
 function fixture(carrier: Faction = 'player', passenger: Faction = 'npc'): GameState {
   const state = createReferenceScenario();
   for (const row of state.map.tiles) for (const tile of row) tile.terrainId = 'plains';
@@ -99,15 +99,15 @@ describe('allied Rescue legal actions before persistence correction', () => {
   });
 });
 
-describe('proposed fixed-content allied persistence acceptance', () => {
-  test.fails.each([['player', 'npc'], ['npc', 'player']] as const)('%s/%s Rescue saves and reloads without changing legacy coordinates', (carrier, passenger) => {
+describe('fixed-content allied persistence acceptance', () => {
+  test.each([['player', 'npc'], ['npc', 'player']] as const)('%s/%s Rescue saves and reloads without changing legacy coordinates', (carrier, passenger) => {
     const template = fixture(carrier, passenger), state = structuredClone(template); performAction(state, rescue);
     const restored = fixedReload(state, template);
     expect(restored.mode).toBe('canto'); expect(restored.state.units.lord.position).toEqual(template.units.lord.position);
     expect(restored.state.units.lord.faction).toBe(passenger);
   });
 
-  test.fails('controller Rescue, Canto preview rollback, Take and Drop remain usable between reloads', () => {
+  test('controller Rescue, Canto preview rollback, Take and Drop remain usable between reloads', () => {
     const template = fixture(), control = selected(template);
     control.beginSupport('rescue'); control.clickTile({ x: 2, y: 5 }); control.confirmSupport();
     control.clickTile({ x: 2, y: 5 });
@@ -126,7 +126,7 @@ describe('proposed fixed-content allied persistence acceptance', () => {
     expect(ended.state.units.lord.carriedBy).toBeUndefined(); expect(ended.state.units.knight.rescuedUnitId).toBeUndefined();
   });
 
-  test.fails('allied carried-only terrain is accepted without synchronizing a stale position', () => {
+  test('allied carried-only terrain is accepted without synchronizing a stale position', () => {
     const template = fixture(); template.map.tiles[5][2].terrainId = 'wall';
     const state = linked(template); const restored = fixedReload(state, template);
     expect(restored.state.units.lord.position).toEqual({ x: 2, y: 5 });
@@ -134,6 +134,19 @@ describe('proposed fixed-content allied persistence acceptance', () => {
     expect(() => performAction(restored.state, { type: 'drop', unitId: 'cavalier', to: { x: 2, y: 5 } })).toThrow(/Passenger cannot occupy/);
     expect(JSON.stringify(restored.state)).toBe(raw);
   });
+
+  test.each([['player', 'npc', false], ['player', 'npc', true], ['npc', 'player', false], ['npc', 'player', true]] as const)(
+    '%s/%s allied Take/Drop preserve ended=%s across direct reloads', (carrier, passenger, ended) => {
+      const template = fixture(carrier, passenger); template.units.lord.hasActed = ended;
+      let state = structuredClone(template); performAction(state, rescue);
+      state = fixedReload(state, template).state; performAction(state, wait); performAction(state, take);
+      state = fixedReload(state, template).state;
+      expect(state.units.lord).toMatchObject({ faction: passenger, position: template.units.lord.position, hasActed: ended, carriedBy: 'knight' });
+      expect(state.activation?.postTakeTrade).toBeUndefined(); performAction(state, drop);
+      state = fixedReload(state, template).state;
+      expect(state.units.lord).toMatchObject({ faction: passenger, position: drop.to, hasActed: ended });
+      expect(state.units.lord.carriedBy).toBeUndefined();
+    });
 });
 
 describe('relationship validation does not replace identity or structural safety', () => {
@@ -153,9 +166,17 @@ describe('relationship validation does not replace identity or structural safety
     expect(() => validateBattleSnapshot(state, template)).toThrow(/links disagree/); expect(JSON.stringify(state)).toBe(raw);
   });
 
-  test.fails('rejects the pre-existing synthetic neutral/neutral loophole', () => {
+  test('rejects the pre-existing synthetic neutral/neutral loophole', () => {
     const template = fixture('neutral', 'neutral'), state = linked(template);
     expect(() => validateBattleSnapshot(state, template)).toThrow(/links disagree/);
+  });
+
+  test('fixed trusted stats retain their existing scope without a new Aid migration rule', () => {
+    const template = fixture('player', 'player'); template.units.lord.stats.con = calculateAid(template, 'cavalier') + 1;
+    const state = linked(template), raw = JSON.stringify(state);
+    // This authored starting link is not a legal new Rescue. Fixed validation
+    // has never rechecked capacity; progression validation separately does.
+    validateBattleSnapshot(state, template); expect(JSON.stringify(fixedReload(state, template).state)).toBe(raw);
   });
 
   test.each([
@@ -198,8 +219,8 @@ function progression(template = fixture()) {
   return { catalog, context: { catalogs: [catalog] }, state: createRuntimeProgressionBattle(catalog, units) };
 }
 
-describe('proposed registered-progression allied persistence acceptance', () => {
-  test.fails.each([['player', 'npc'], ['npc', 'player']] as const)('%s/%s Rescue commits once and reloads both progression envelopes', (carrier, passenger) => {
+describe('registered-progression allied persistence acceptance', () => {
+  test.each([['player', 'npc'], ['npc', 'player']] as const)('%s/%s Rescue commits once and reloads both progression envelopes', (carrier, passenger) => {
     const { state, context, catalog } = progression(fixture(carrier, passenger)), before = structuredClone(state);
     const detail = performActionDetailed(state, rescue, context);
     expect(detail.progressionEvents).toEqual([]); expect(state.rngState).toBe(before.rngState);
@@ -213,7 +234,7 @@ describe('proposed registered-progression allied persistence acceptance', () => 
     expect(serializeProgressionSession(parseProgressionSession(sessionRaw, catalog.profile, catalog.template, 'numeric-wexp'), catalog.profile, catalog.template, 'numeric-wexp')).toBe(sessionRaw);
   });
 
-  test.fails('progression controller Rescue matches direct actions and retains Take/Drop after reload', () => {
+  test('progression controller Rescue matches direct actions and retains Take/Drop after reload', () => {
     const { state, context } = progression(), control = new BattleController(() => structuredClone(state), context);
     control.clickTile({ x: 1, y: 5 }); control.clickTile({ x: 1, y: 5 });
     const direct = structuredClone(control.state), initial = structuredClone(control.state);
@@ -241,10 +262,43 @@ describe('proposed registered-progression allied persistence acceptance', () => 
     expect(JSON.stringify(restored)).toBe(invalid);
   });
 
-  test('rejected allied Rescue is atomic while the persistence contract remains unresolved', () => {
-    const { state, context } = progression(), raw = serializeRuntimeProgressionBattle(state, context);
-    expect(actionError(state, rescue)).toBeUndefined();
-    expect(() => performAction(state, rescue, context)).toThrow(/links disagree/);
+  test('the same progression capacity guard also checks an otherwise valid allied link', () => {
+    const { state, context } = progression(); performAction(state, rescue, context);
+    const raw = serializeRuntimeProgressionBattle(state, context), envelope = JSON.parse(raw);
+    envelope.battle.units.lord.stats.con = calculateAid(state, 'cavalier') + 1;
+    expect(() => parseRuntimeProgressionBattle(JSON.stringify(envelope), context)).toThrow(/carrying capacity/);
     expect(serializeRuntimeProgressionBattle(state, context)).toBe(raw);
+  });
+
+  test.each([
+    ['identity mutation', (s: GameState) => { s.units.lord.faction = 'player'; }],
+    ['missing reciprocal link', (s: GameState) => { delete s.units.cavalier.rescuedUnitId; }],
+    ['nested carrier', (s: GameState) => { s.units.cavalier.carriedBy = 'knight'; s.units.knight.rescuedUnitId = 'cavalier'; }],
+    ['dead passenger', (s: GameState) => { s.units.lord.stats.hp = 0; }],
+  ] as const)('progression rejects allied %s without changing a good envelope', (_label, mutate) => {
+    const { state, context } = progression(); performAction(state, rescue, context);
+    const raw = serializeRuntimeProgressionBattle(state, context), envelope = JSON.parse(raw);
+    mutate(envelope.battle);
+    expect(() => parseRuntimeProgressionBattle(JSON.stringify(envelope), context)).toThrow();
+    expect(serializeRuntimeProgressionBattle(state, context)).toBe(raw);
+  });
+
+  test.each([['player', 'enemy'], ['npc', 'enemy'], ['neutral', 'neutral']] as const)(
+    'progression rejects an identity-correct %s/%s link without rewriting input', (carrier, passenger) => {
+      const { state, context } = progression(fixture(carrier, passenger));
+      const raw = serializeRuntimeProgressionBattle(state, context), envelope = JSON.parse(raw);
+      envelope.battle = linked(envelope.battle);
+      expect(() => parseRuntimeProgressionBattle(JSON.stringify(envelope), context)).toThrow(/links disagree/);
+      expect(serializeRuntimeProgressionBattle(state, context)).toBe(raw);
+    });
+
+  test('successful allied Rescue never rewrites the earlier serialized envelope', () => {
+    const { state, context } = progression(), raw = serializeRuntimeProgressionBattle(state, context);
+    expect(actionError(state, rescue)).toBeUndefined(); performAction(state, rescue, context);
+    expect(serializeRuntimeProgressionBattle(state, context)).not.toBe(raw);
+    const prior = parseRuntimeProgressionBattle(raw, context);
+    expect(serializeRuntimeProgressionBattle(prior, context)).toBe(raw);
+    expect(prior.units.cavalier.rescuedUnitId).toBeUndefined(); expect(prior.units.lord.carriedBy).toBeUndefined();
+    expect(prior.progression!.operationSequence).toBe(0); expect(state.progression!.operationSequence).toBe(1);
   });
 });

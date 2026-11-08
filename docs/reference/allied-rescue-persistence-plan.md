@@ -2,17 +2,18 @@
 
 ## Scope and checkpoint
 
-Planning/test-only package on `codex/shared-engine-continuation`, PR5, after
-Trade correction `591d8c65773516781acb24e1967ff2f4b0a8ced8`. Frozen PR4 is untouched.
-No snapshot, action, controller or progression implementation changes are
-authorized by this checkpoint. Parent reviews the contract before the narrow
-snapshot edit; coordinate `battleSnapshot.ts` ownership with promotion first.
+Bounded package on `codex/shared-engine-continuation`, PR5, after Trade correction
+`591d8c65773516781acb24e1967ff2f4b0a8ced8`. Frozen PR4 is untouched. The initial
+plan/test checkpoint `b84f85b874aaabb55475896a3658edef9bf7cd99` preceded the fix.
+The parent approved the relationship-only correction; promotion confirmed no
+ownership conflict. Implementation changes only `battleSnapshot.ts` plus this
+contract and its tests, not actions, controller, progression or serialization.
 
-The defect is specific: a trusted authored catalog may contain both player and
-NPC units. Current `canRescue` and the action/controller allow an eligible allied
-passenger, but `validateBattleSnapshot` requires the linked factions to be equal.
-Fixed-content Rescue therefore commits an unsavable state. Progression Rescue
-fails its post-action snapshot validation atomically and commits nothing.
+The corrected defect is specific: a trusted authored catalog may contain both
+player and NPC units. `canRescue` and the action/controller allowed an eligible
+allied passenger, but `validateBattleSnapshot` required linked factions to be
+equal. Fixed-content Rescue committed an unsavable state; progression Rescue
+failed post-action snapshot validation atomically and committed nothing.
 
 ## Evidence and limits
 
@@ -40,9 +41,9 @@ Synthetic tests establish our engine's behavior only. Full allied Rescue input
 observations, source-complete coordinate/phase behavior, carrier death/combat,
 recruitment and wider support sequencing remain separate work.
 
-## Smallest proposed implementation
+## Approved implementation
 
-Replace only the carrier/passenger **relationship faction** condition inside
+The fix replaces only the carrier/passenger **relationship faction** condition inside
 `src/rules/battleSnapshot.ts`. A link may have:
 
 1. the same non-neutral faction (player/player, NPC/NPC, enemy/enemy), or
@@ -82,10 +83,10 @@ needed for this relationship correction.
 ## Test and review gates
 
 `tests/rules/allied-rescue-persistence.test.ts` is the scoped executable contract.
-Known missing acceptance is explicitly `test.fails`, not silently skipped or
-claimed implemented. Convert those cases to normal tests only with the reviewed
-snapshot correction. Current legal action behavior and strict rejection controls
-run as ordinary tests.
+The before-state checkpoint marked eight known failures explicitly with
+`test.fails`. The reviewed implementation converts all eight to ordinary tests
+and expands malformed-link, other-phase flag and capacity coverage. There are
+no remaining expected-failure or skipped cases in this package.
 
 - Fixed direct Rescue in both player/NPC directions and controller Rescue in
   player phase; cancellation/query purity; identical direct/controller result;
@@ -104,21 +105,28 @@ run as ordinary tests.
   input mutation. Valid carried-only terrain and bounded stale coordinates stay
   accepted. Progressed capacity cannot become invalid after a reload.
 
-Before implementation, publish this plan/test checkpoint for review. After
-approval and file handoff: change only the relationship predicate, remove the
-expected-failure markers, run focused fixed/progression/support/Canto suites,
-types, full unit suite and guarded release build. Review the final diff for
-unchanged identity/legacy serialization and publish the scoped commit separately.
+The plan/test checkpoint was committed before implementation and the parent
+approved the contract. The scoped implementation is separately committed from
+Trade and promotion. Exact-head isolated review and later browser acceptance
+remain separate gates, not implied by a passing synthetic suite.
 
 ## Validation
 
-The test-only checkpoint passes **31 controls with 8 expected failures** (39
+The test-only checkpoint passed **31 controls with 8 expected failures** (39
 cases), TypeScript and whitespace checks. The expected failures are four fixed
 allied reload cases, three progression acceptance cases and the synthetic
-neutral/neutral rejection. No implementation or browser acceptance is claimed
-by this checkpoint. Parent owns remote publication and the active integration
-index. The parent reviewed and approved the relationship-only implementation
-after this proposal; promotion confirmed no ownership conflict for the file.
+neutral/neutral rejection. The approved implementation passes all **52/52** new
+regressions and **281/281** focused tests across 13 support/fixed/progression
+files, TypeScript and the guarded **142-file** release build (existing chunk-size
+warning only). Parent owns remote publication and the active integration index.
+
+The first full-suite run, concurrent with the build and promotion work, had
+**1471 passing cases and one timeout** in the unchanged exhaustive level-transition
+test (5-second limit). The non-build-concurrent full rerun passed **1472/1472**
+tests across **99 files**. Full-worktree counts include the promotion worker's
+separate changes and do not independently
+accept that package or claim an isolated exact-head result. No browser/emulator,
+new reference observer or FE7 SRAM validation was run.
 
 [rescue]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L38252-L38299
 [alliance]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L37558-L37584
