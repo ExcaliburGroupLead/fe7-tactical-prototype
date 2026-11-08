@@ -104,3 +104,47 @@ Actual validation: 13 focused climb/listening tests pass; TypeScript, 16-case
 integrated-story discovery and diff checks pass. Browser execution remains a
 private CI gate. No local browser was launched, no runtime rule changed, and no
 remote publication is claimed by this local checkpoint.
+
+## Source-only late-route failure (November 8, head a6e6ed0)
+
+Source story job [128584794818](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42432545046/job/128584794818)
+failed both full legacy Secrets climb cases at the window assertion; the other
+26 source story/tutorial cases and the separate packaged-story job passed. This
+is not evidence of a canonical grid-tower or authored-story regression.
+
+The small screenshot artifact contained only prologue images, so the full
+private evidence archive was inspected instead. Its SHA256 is
+`4ebfd643fa18a785ef192c740ca0adabb83ae259fede64a4b7dc20d8d0e670d9`.
+Both failure trace images were viewed, and their last canvas snapshots show:
+
+- Desktop: painted `(392,310)`, left of the listening region's x410–520.
+  The final Left hold sampled x429, then awaited a separate checkpoint read
+  before releasing the key. Movement continued through those awaited calls.
+- Touch: painted `(432,410)`, on the lower balcony despite retained checkpoint5.
+  Right stayed held after the upper landing; the subsequent Left goal accepted
+  x480 without checking height. A checkpoint records the highest earned safe
+  balcony, not necessarily the current occupied balcony.
+
+The scripted route now acquires each real grip, releases horizontal movement,
+and keeps Climb held until the actual upper landing. It observes painted x/y
+and the checkpoint together in one read-only snapshot. Balcony goals require
+current height and supported x, not only the historical checkpoint. The final
+unnecessary Left adjustment is removed: the last grip lands at x500, already
+inside the window. Keyboard release stops horizontal motion first; native CDP
+touch events preserve the existing Climb contact while updating the active
+contacts. No synthetic DOM event, clock substitution, state injection, runtime
+physics change, save change or weakened listening/ending assertion is used.
+
+Two deterministic normal-input regressions reproduce both observed failure
+positions and expose the old predicates. The revised route earns all five
+balconies and reaches the window at 12/20/30/60/144 Hz with 350 ms delayed
+observations and 700 ms preparation pauses retaining Climb. Successful-window
+and failure PNGs are written directly into the small CI screenshot artifact,
+so future inspection does not require the large trace archive.
+
+Validation: all 44 local Secrets tests across six files pass (including ten
+pre-existing untracked tower tests, which are not staged). TypeScript passes;
+16 integrated-story desktop/touch cases are discovered without launching a
+browser; diff checks pass. Actual source and immutable-package desktop/touch
+acceptance remains pending on the published repair. No local browser/emulator
+was launched, and this local checkpoint does not claim remote publication.

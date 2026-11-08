@@ -453,3 +453,44 @@ Live unit before/after cancellation equality and both settled/replayed scratch
 states remain required. Twenty progression report tests and syntax/diff checks
 pass. Actual v6 completion awaits the next private runner; other three combat
 cases remain independently accepted from earlier reports.
+
+## Next independent ordinary staff capture plan
+
+Pinned source preparation is complete; no staff observer execution is claimed.
+`DoItemAction0802d00c` dispatches item0x4a to
+`DoItemHealStaffAction0802c324`. The latter reads action actor/target/slot at
+`0203a85c+0xc/+0xd/+0x12`. `CanUnitUseStaff080163d4` requires the actual staff
+attribute, usable status and numeric rank, but does not require replacing the
+actor's class identity. `GetUnitItemHealAmount08016b68` supplies Heal base10
+plus actual power, cap80; no healing formula will be accepted merely from menu
+selection or animation.
+
+Smallest controlled input setup:
+
+- Reload the original baseline each candidate. Actor3 at15,9 and friendly4 at
+  16,9 are adjacent in earlier sanitized observations; verify again in-run.
+- Read item0x4a's actual table kind7, attributes8, maximum uses0x14, range0x19,
+  unsigned per-use cost0x1a, required rank0x1c and WEXP0x20. Require staff
+  attribute4 and supported adjacent range; do not hard-code those table values.
+- Preserve actor character/class/coordinates. Explicitly record and patch only
+  its staff numeric rank to the observed required minimum and first inventory
+  item to Heal with table-provided uses. Keep target identity/position and set
+  only target4 HP to maxHP−1. Ensure other allies are full HP.
+- Candidate menu indices0..7 are exploratory, not assumed Staff positions.
+  Reload the setup before every candidate; select actor, confirm zero movement,
+  then bounded normal A/DOWN inputs. Accept only actual action actor3/target4/
+  slot0 plus target healing and correct staff depletion. Record the complete
+  candidate route and replay from its precommand state. Wrong command outcomes
+  are discarded by reload, never treated as staff evidence.
+- Start with normal Heal, EXP255 and last-use Heal (uses1). Capture pre-use item
+  per-use cost separately from actual post-use item WEXP, actual battle counter,
+  first-hit miss marker, rank/class bases, reward-disable flags and target HP.
+  Compare settled live-unit and reward records and exact replay. Mounted Canto
+  may follow, so action-consumption proof must not falsely demand endedtrue.
+- Promoted Heal and miss-producing staff require separately verified setups;
+  they are not represented by toggling an unrelated flag or inventing a menu.
+
+Use a separate bounded compact sanitizer/artifact so unfinished staff discovery
+cannot weaken or hide the four-case combat/cancellation acceptance. Existing
+private runner inputs and ordinary normal-input execution remain the only path;
+no local emulator/browser retry, new ROM, raw-state artifact or live rule change.

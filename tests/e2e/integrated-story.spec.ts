@@ -361,31 +361,59 @@ async function towerControls(page: Page, frame: FrameLocator) {
   const touch = !!test.info().project.use.hasTouch;
   const client = touch ? await page.context().newCDPSession(page) : undefined;
   const keys: Record<TowerControl, string> = { left: "a", right: "d", jump: "Space", climb: "w", listen: "e" };
-  async function hold(controls: TowerControl[], until: () => Promise<void>) {
+  const held = new Set<TowerControl>();
+  const points = new Map<TowerControl, { id: number; x: number; y: number; radiusX: number; radiusY: number; force: number }>();
+  const order = Object.keys(keys) as TowerControl[];
+  async function releaseExcept(controls: TowerControl[]) {
+    let changed = false;
+    for (const control of order) {
+      if (held.has(control) && !controls.includes(control)) {
+        if (!touch) await page.keyboard.up(keys[control]);
+        held.delete(control);
+        changed = true;
+      }
+    }
+    if (touch && changed) await client!.send("Input.dispatchTouchEvent", {
+      // CDP diffs the active touch points, releasing omitted contacts while
+      // preserving Climb. touchEnd requires an entirely empty point list.
+      type: held.size ? "touchMove" : "touchEnd",
+      touchPoints: [...held].map(control => points.get(control)!)
+    });
+  }
+  async function set(controls: TowerControl[]) {
+    // Stop horizontal motion before preparing another chord. Keep the real
+    // Climb contact down between grip acquisition and the vertical ascent.
+    await releaseExcept(controls.filter(control => control !== "left" && control !== "right"));
+    const additions = controls.filter(control => !held.has(control));
+    if (!additions.length) return;
     await frame.locator(".touch-controls").scrollIntoViewIfNeeded();
     if (touch) {
-      const points = [];
-      for (const [index, control] of controls.entries()) {
+      for (const control of additions) {
         const button = frame.locator(`[data-control="${control}"]`);
         await expect(button).toBeEnabled();
         const box = await button.boundingBox();
         if (!box) throw new Error(`The ${control} touch control has no visible bounds`);
-        points.push({ id: index + 1, x: box.x + box.width / 2, y: box.y + box.height / 2, radiusX: 2, radiusY: 2, force: 1 });
+        points.set(control, { id: order.indexOf(control) + 1, x: box.x + box.width / 2, y: box.y + box.height / 2, radiusX: 2, radiusY: 2, force: 1 });
       }
-      await client!.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: points });
+      const continuing = held.size > 0;
+      additions.forEach(control => held.add(control));
+      await client!.send("Input.dispatchTouchEvent", {
+        type: continuing ? "touchMove" : "touchStart", touchPoints: [...held].map(control => points.get(control)!)
+      });
     } else {
-      // Click ordinary chapter content so subsequent real key input targets this iframe.
-      await frame.locator("#tower-objective").click();
-      for (const control of controls) await page.keyboard.down(keys[control]);
-    }
-    try {
-      await until();
-    } finally {
-      if (touch) await client!.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-      else for (const control of [...controls].reverse()) await page.keyboard.up(keys[control]);
+      if (!held.size) await frame.locator("#tower-objective").click();
+      for (const control of additions) {
+        await page.keyboard.down(keys[control]);
+        held.add(control);
+      }
     }
   }
-  return { hold, close: async () => { await client?.detach(); } };
+  async function release() { await releaseExcept([]); }
+  async function hold(controls: TowerControl[], until: () => Promise<void>) {
+    try { await set(controls); await until(); }
+    finally { await release(); }
+  }
+  return { set, release, hold, close: async () => { try { await release(); } finally { await client?.detach(); } } };
 }
 
 test("full Secrets climb, listening retry, surviving ending and repeated completion preserve the tactical checkpoint", async ({ game: page }) => {
@@ -398,20 +426,25 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
   const input = await towerControls(page, frame);
   try {
     for (const step of TOWER_CLIMB_ROUTE) {
-      await input.hold(step.controls, async () => {
-        await expect.poll(async () => {
-          const paintedX = await frame.locator("#secrets-canvas canvas").getAttribute("data-bran-x");
-          if (paintedX === null) return false;
-          const x = Number(paintedX);
-          const note = await frame.locator("#checkpoint-note").innerText();
-          const checkpoint = Number(note.match(/Safe balcony (\d)/)?.[1] ?? 0);
-          return towerRouteReached(step.goal, { x, checkpoint });
-        }, { intervals: [16], timeout: 10000, message: `Real tower input reaches ${JSON.stringify(step.goal)}` }).toBe(true);
-      });
+      await input.set(step.controls);
+      await expect.poll(async () => {
+        // One read-only snapshot avoids combining an old x with a later label
+        // while the real movement keys remain held. A saved checkpoint alone
+        // does not prove Bran still occupies that balcony.
+        const observation = await frame.locator("#secrets-canvas canvas").evaluate(canvas => ({
+          x: Number(canvas.getAttribute("data-bran-x")),
+          y: Number(canvas.getAttribute("data-bran-y")),
+          checkpoint: Number(document.querySelector("#checkpoint-note")?.textContent?.match(/Safe balcony (\d)/)?.[1] ?? 0)
+        }));
+        return towerRouteReached(step.goal, observation);
+      }, { intervals: [16], timeout: 10000, message: `Real tower input reaches ${JSON.stringify(step.goal)}` }).toBe(true);
     }
+    await input.release();
     await expect(frame.locator("#tower-objective")).toHaveText("Listen in the wind");
     await expect(frame.locator("#advance")).toBeDisabled();
     await expect(frame.locator("#heard-lines li")).toHaveCount(0);
+    await expect(frame.locator('[data-control][aria-pressed="true"]')).toHaveCount(0);
+    await page.screenshot({ path: test.info().outputPath("secrets-window-earned.png") });
 
     // Start in a new quiet interval, not an arbitrary late point in the initial interval.
     await expect(frame.locator("#listen-cue")).toHaveAttribute("data-cue", "footsteps", { timeout: 15000 });
@@ -438,6 +471,9 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
         await expect(frame.locator("#heard-lines li")).toHaveCount(heard, { timeout: 15000 });
       });
     }
+  } catch (error) {
+    await page.screenshot({ path: test.info().outputPath("secrets-climb-failure.png") }).catch(() => undefined);
+    throw error;
   } finally { await input.close(); }
   await expect(frame.locator("#tower-objective")).toHaveText("Conversation heard");
   await expect(frame.locator("#advance")).toBeEnabled();

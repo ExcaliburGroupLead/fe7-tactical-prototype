@@ -48,9 +48,11 @@ describe("Secrets real-input climb route", () => {
         tick(game, frame, input, frame);
       expect(frames, `route step ${JSON.stringify(step)}`).toBeLessThan(hz * 15);
       // UI notifications + automation can lag. The chord remains held until
-      // observation, then no controls are held during a slow next interaction.
-      tick(game, .2, input, frame);
-      tick(game, .5, {}, frame);
+      // observation, then only Climb stays held during the next interaction.
+      tick(game, .35, input, frame);
+      // The browser releases horizontal motion first, retaining the existing
+      // native Climb contact while preparing the next chord.
+      tick(game, .7, { climb: true }, frame);
       if (step.goal.kind === "balcony") checkpoints.push(game.state.checkpoint);
     }
     expect(checkpoints).toEqual([1, 2, 3, 4, 5]);
@@ -58,5 +60,40 @@ describe("Secrets real-input climb route", () => {
     expect(game.atWindow).toBe(true);
     expect(game.state.fragments).toBe(0);
     expect(game.state.completed).toBe(false);
+  });
+
+  function earnedWindow() {
+    const game = new TowerController();
+    for (const step of TOWER_CLIMB_ROUTE) {
+      let frames = 0;
+      const input = Object.fromEntries(step.controls.map(control => [control, true]));
+      while (!towerRouteReached(step.goal, game.state) && frames++ < 900) tick(game, 1 / 60, input);
+      expect(frames).toBeLessThan(900);
+    }
+    expect(game.atWindow).toBe(true);
+    return game;
+  }
+
+  it("reproduces the desktop trace's final leftward overshoot beyond the actual window", () => {
+    const game = earnedWindow();
+    tick(game, .6, { left: true });
+    expect(game.state.x).toBeCloseTo(392);
+    expect(game.state.y).toBe(310);
+    expect(game.state.checkpoint).toBe(5);
+    expect(game.state.x <= 480).toBe(true); // The old final route goal passes.
+    expect(game.atWindow).toBe(false);
+  });
+
+  it("rejects the touch trace's retained checkpoint after falling onto the lower balcony", () => {
+    const game = earnedWindow();
+    tick(game, .4, { right: true }); // Leave the upper balcony's right edge.
+    tick(game, .7);
+    tick(game, 140 / 180, { left: true });
+    expect(game.state.x).toBeCloseTo(432);
+    expect(game.state.y).toBe(410);
+    expect(game.state.checkpoint).toBe(5);
+    expect(game.state.x <= 480).toBe(true); // Both old route goals pass.
+    expect(towerRouteReached({ kind: "balcony", number: 5 }, game.state)).toBe(false);
+    expect(game.atWindow).toBe(false);
   });
 });
