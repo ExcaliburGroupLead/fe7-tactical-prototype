@@ -347,14 +347,20 @@ visibility change, credential creation or new reference input is authorized.
   the current private GitHub tree. Its untracked status is a synthetic-checkout
   artifact, not evidence that the ten tests are unrelated or untrusted. The
   **1,670 / 106** local-index-only run is a subset, not complete CI acceptance.
-  The remote-only file was not changed or staged. Isolated exact-head checks
-  with all verified remote inputs are being run separately by the integrator.
+  The remote-only file was not changed or staged.
+- [x] The integrator independently reran exact isolated controller checkpoint
+  `48eb432f02782dfc8790dc0af597fb240afd6fc7` with all verified remote inputs:
+  **1,680 tests / 107 files**, **203 report/gate tests**, TypeScript and the
+  guarded **142-file release build** pass. Separate clean logs:
+  `/tmp/fe7-atomic-48eb-units.log`, `/tmp/fe7-atomic-48eb-reports.log` and
+  `/tmp/fe7-atomic-48eb-build.log`. These results belong to that checkpoint,
+  not to a later UI repair or a newer untested head.
 - [x] `npx tsc --noEmit`, `git diff --check`, `npm run build`,
   `npm run build:release` and `npm run build:visual` pass. Release build produces
   its guarded 142-file receipt and verifies selected runtime art. Existing
   large-bundle and npm environment warnings remain; no dependencies changed.
-- [ ] Browser/layout/native-input/animation and extracted-package acceptance
-  remain parent-owned gates. Local browser/emulator execution remains denied
+- [ ] Browser/layout/native-input/animation, extracted-package and new
+  nine-observer acceptance remain parent-owned gates. Local browser/emulator execution remains denied
   and was not attempted. The repository-linked browser-harness skill is absent.
   This is working-checkout unit/type/build evidence, not a fresh packaged
   release acceptance or new FE7 runtime evidence.
