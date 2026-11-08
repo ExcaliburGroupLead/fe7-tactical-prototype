@@ -118,3 +118,14 @@ No browser, server, emulator, build or CI command ran in this package.
 Remaining steps: independent review and parent-owned verified private
 publication, followed by aggregate exact-head checks and full source/package
 browser and reference acceptance when a permitted route is established.
+
+## Independent scoped review
+
+Read-only review of immutable implementation `5993dae063ef3c6377e0ddacb1af882a0f21334a`
+confirmed exactly two production expression changes, with no save/status/recovery,
+schema, receipt or Promotion Practice override changes. An extracted immutable
+snapshot passed 25/25 focused tests in the new completion suite and original/
+promotion host lifecycle suites; all extracted source/test hashes were unchanged
+after execution. No blocking finding remained in this copy package. The later
+service-union test typing correction and combined final head still require
+aggregate verification; the actual browser/reference gates remain open.

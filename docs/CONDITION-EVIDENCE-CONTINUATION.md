@@ -127,3 +127,26 @@ Read-only inventory reproduced two existing shared-runtime failures:
 The next implementation record will separate failing evidence, fixes and actual
 checks. No fix is present at this intent checkpoint. PRs #4–#6 remain frozen;
 any proposed narrow backport must be reviewed and explicitly reconciled.
+
+## Correctness package progress
+
+Both bugs are reproduced and committed, followed by bounded implementation:
+
+- Completion presentation has a two-expression-line fix. The new pure regression
+  checkpoint failed 9 cases and passed 2 Promotion Practice controls before the
+  fix; post-fix 84 focused tests and TypeScript pass. Independent immutable-copy
+  review passed 25 cases and found no blocker. Home/Continue is host lifecycle,
+  legacy coverage source-only and native assertions unexecuted.
+- Fixed-content precommit validation now uses the unchanged snapshot validator
+  and a captured trusted template. The first regression checkpoint failed 21
+  cases with 1 compatibility control; author expansion passes 227 focused tests.
+  Independent review caught a real compatibility failure in the existing allied
+  rescue restoration suite: the new constructor validates a temporary factory
+  state that restore immediately discards, rejecting a valid carried passenger
+  with a retained legacy coordinate. Of 331 independent focused cases, 330 pass
+  and this one fails. The fix must avoid validating that discarded state while
+  preserving actual snapshot and final commit/restart guards. No fixture or
+  validator weakening is permitted. Correction and re-review are underway.
+
+The current checkpoint is not aggregate accepted. Frozen candidates have not
+moved. Full exact-head browser/package/reference gates remain mandatory.
