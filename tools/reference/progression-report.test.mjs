@@ -241,3 +241,21 @@ test("v4 requires exact bounded reward metadata, source provenance and full rewa
   ]) { const report = fixtureV4(); change(report); assert.throws(() => validateProgressionReport(report)); }
   assert.throws(() => validateRewardSnapshot({ ...rewardSnapshotFixture(), rawFlags: 0 }));
 });
+
+
+test("v5 explicitly cleared cancel scratch slots do not weaken live-unit cancellation or replay", async () => {
+  const cleared = await readBattleRewardMetadata(0x0203a470, async (address, count) => { assert.equal(address, 0x0203a470); assert.equal(count, 0x80); return Buffer.alloc(0x80); }, true);
+  assert.deepEqual(cleared, {battleSlot:"target", vacant:true});
+  await assert.rejects(readBattleRewardMetadata(0x0203a470, async () => Buffer.alloc(0x80)));
+  const report = fixtureV4(); report.schemaVersion = 5;
+  const cancel = report.cases.find(c => c.id === "cancel-melee");
+  cancel.rewardSnapshots.after.units[1] = cleared; cancel.rewardSnapshots.replayAfter.units[1] = structuredClone(cleared);
+  validateProgressionReport(report);
+  for (const change of [
+    r => { r.schemaVersion = 4; },
+    r => { r.cases[0].rewardSnapshots.after.units[1] = cleared; },
+    r => { r.cases.find(c => c.id === "cancel-melee").rewardSnapshots.forecast.units[1] = cleared; },
+    r => { r.cases.find(c => c.id === "cancel-melee").rewardSnapshots.replayAfter.units[1] = rewardUnit(135).decoded; },
+    r => { r.cases.find(c => c.id === "cancel-melee").after[0].experience++; },
+  ]) { const copy = structuredClone(report); change(copy); assert.throws(() => validateProgressionReport(copy)); }
+});

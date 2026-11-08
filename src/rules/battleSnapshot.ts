@@ -1,7 +1,7 @@
 import type { WeaponExperienceCategory } from "./progression/types";
 import { performAction } from "./actions";
 import { movementCost } from "./movement";
-import { canControl, canUseItem, isOnMap, positionKey } from "./stats";
+import { isOwnCarriedPassenger, canControl, canUseItem, isOnMap, positionKey } from "./stats";
 import type { GameState, Position } from "./types";
 
 const uint32 = (value: unknown) => Number.isSafeInteger(value) && Number(value) >= 0 && Number(value) <= 0xffffffff;
@@ -86,10 +86,14 @@ export function validateBattleSnapshot(value: unknown, template: GameState, vali
       actor.hasActed && !battle.activation, "Invalid canonical Seize completion.");
   }
   if (raw.activation !== undefined) {
-    const activation = object(raw.activation, "Original activation"); fields(activation, ["unitId", "origin", "movementSpent", "committed"], ["canto"]);
+    const activation = object(raw.activation, "Original activation"); fields(activation, ["unitId", "origin", "movementSpent", "committed"], ["canto", "postTakeTrade"]);
     requireOriginal(typeof activation.unitId === "string" && Object.hasOwn(units, activation.unitId), "Original activation unit is unknown.");
     const actor = battle.units[activation.unitId];
     requireOriginal(canControl(actor) && actor.faction === battle.phase && typeof activation.committed === "boolean" && integer(activation.movementSpent, 0, actor.stats.mov), "Invalid original active-unit state.");
+    if (activation.postTakeTrade !== undefined) {
+      requireOriginal(typeof activation.postTakeTrade === "boolean" && activation.committed === true && activation.canto === undefined &&
+        !!actor.rescuedUnitId && isOwnCarriedPassenger(battle, actor.id, actor.rescuedUnitId), "Invalid post-Take exchange allowance.");
+    }
     validatePosition(activation.origin, battle);
     requireOriginal(movementCost(battle, actor, activation.origin) !== undefined, "Original activation origin is blocked.");
     if (activation.canto !== undefined) {

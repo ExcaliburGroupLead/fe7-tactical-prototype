@@ -230,9 +230,10 @@ describe("Take's inherited provisional eligibility and continuation", () => {
     expect(control.state).toEqual(before);
   });
 
-  test("Trade after Take remains a guarded UI gap, not a settled shared action-economy rule", () => {
+  test("historical unmarked committed activations retain the previous Trade guard", () => {
     const control = movedReceiver();
     expect(control.alliedTargets("trade")).toContain("knight"); confirmTake(control);
+    delete control.state.activation!.postTakeTrade;
     const before = structuredClone(control.state);
     expect(control.alliedTargets("trade")).toEqual([]);
     expect(() => control.beginSupport("trade")).toThrow(/No eligible trade/);

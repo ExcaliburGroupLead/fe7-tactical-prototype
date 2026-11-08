@@ -122,3 +122,73 @@ The complete-path sanitizer enforces the precise sequence, candidate coverage an
 replay equality, and still accepts the historical schema 1 report. Five Trade
 report tests, observer syntax and diff checks pass. This preparation does not
 claim execution of the corrected observer or new repeated-Trade mechanics.
+
+## Clean-anchor schema 2 result
+
+Run `42432871128`, Trade job `128585383172`, sanitized artifact `13598695907`:
+workflow head `ba6ec58a8a66411b719c779aaa902fecceec9b70`; actual synthetic PR merge
+source `f5f6bbe97b8dc02944b52e20aef5f8c9c01d3de6`. Captured
+`2026-11-08T01:08:24.995Z`, schema 2 / complete, 381,392 compact bytes. Only ZIP
+member `fe7-trade-observations.json` was retrieved. Report SHA-256:
+`632816a70d38343b83c7c7457ec62adb94332d7e731343819c1b680b14bcfb06`.
+Strict sanitizer validates all exact input sequences, post-first-swap anchor
+identity, eight candidate coverage and full numerical replay equality.
+
+First-swap final Back now has an isolated result: mounted remaining movement
+enters Canto without ending; foot and exhausted receivers end. This matches each
+cancel-without-swap final Back path. Both partner cases conserve every item/use
+pair in the exchange and retain carry links; before confirmation all sampled
+unit fields remain unchanged. These facts support first Trade after Take with
+the carried passenger or adjacent former donor. They do not expose internal
+commitment flags or gameplay RNG.
+
+All eight mounted reopen candidates exactly replay from the first-swap/B anchor.
+Offsets 0/3/6 drop the passenger; 1/4/7 remove an item from just the receiver;
+2/5 end the receiver and then reach other-unit state. None produces a conserved
+two-party exchange. These are bounded negative observations, not proof of universal
+second-Trade unavailability. Do not use the unrelated item-removal or actor-end
+tails as Trade semantics. No new second-exchange gameplay is authorized by them.
+
+Proposed minimal shared integration (awaiting coordinator review): add explicit
+first-Trade permission following a newly confirmed Take, independent of the
+existing movement commitment bit; recognize the own carried passenger only with
+valid reciprocal links, alongside existing adjacent partners; consume that
+permission on the first exchange. Preserve existing ordinary one-exchange UI
+restriction as provisional, preserve old activation/save data without inferred
+permissions, and cover direct action/controller/save parity. This is not a claim
+that the prototype's one-exchange limit equals all FE7 trade-screen behavior.
+Current checkpoint changes evidence documentation only; no core edits or new
+browser acceptance. Strict validation of the actual report succeeded.
+
+## Bounded shared implementation
+
+New own-phase Take activations set optional `postTakeTrade: true`, independent
+of movement `committed`. First confirmed exchange sets it to false. Selection,
+queries and layered cancel do not consume it. Keeping explicit false allows
+both reducer and controller to reject another exchange on this new path without
+changing historical unmarked direct-action behavior. Finish/Canto/end clears it.
+The field is accepted only as a boolean on committed, non-Canto activation with
+a live reciprocal own-phase passenger; unrelated snapshot fields remain closed.
+Existing saves without the field are not migrated or assigned inferred permission.
+
+Trade additionally accepts that own carried passenger only when the marker is
+true and reciprocal links are valid. Existing adjacent allies remain eligible.
+The original controller resolves selecting the carrier's tile during Trade to
+its eligible passenger, so the existing named action buttons and map interaction
+use the real controller rather than a test-only target assignment. No global
+hidden-unit or adjacency relaxation applies to other commands. Repeated Trade,
+multi-partner exchanges and historical direct-reducer/UI differences remain
+explicitly bounded rather than claimed as complete FE7 menu parity.
+
+Six rider/foot/exhausted × donor/passenger controller regressions failed before
+this correction and pass afterward. They cover selection/cancel purity, exact
+first swap, direct/controller equality, repeat rejection, RNG/item/stat neutrality
+and final Back. Two canonical trials save/reload available and consumed markers,
+retain unchanged raw-load bytes, and clear the field for Canto. Existing legacy
+save tests now explicitly omit the marker and preserve historical passenger data.
+Malformed, uncommitted, Canto and missing-passenger marker snapshots are rejected.
+
+Validation: 917 tests across 81 files in the current parallel integration tree,
+TypeScript, guarded 142-file release build and diff checks pass. No fresh browser
+or emulator acceptance is implied. The runtime still has no Trade EXP award;
+this package changes no progression policy or inventory-use accounting.

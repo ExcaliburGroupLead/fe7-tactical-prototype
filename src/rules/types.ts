@@ -165,6 +165,8 @@ export interface GameState {
     origin: Position;
     movementSpent: number;
     committed: boolean;
+    /** Explicit new Take exchange allowance; absent on historical activations. */
+    postTakeTrade?: boolean;
     canto?: { origin: Position; movementSpent: number };
   };
   log: string[];

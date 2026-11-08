@@ -4,7 +4,7 @@ import { actionError, performAction, type GameAction, type ActionResult } from "
 import { forecastCombat } from "./rules/combat";
 import { evaluateObjective } from "./rules/objectives";
 import { advancePhase, availableUnits, runAiUnit } from "./rules/phases";
-import { canControl, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, unitAt } from "./rules/stats";
+import { isOwnCarriedPassenger, canControl, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, unitAt } from "./rules/stats";
 
 export type InteractionMode = "idle" | "move" | "command" | "weapons" | "target" | "forecast" | "items" | "staff" | "canto" | "canto-command"
   | "trade-target" | "trade-own" | "trade-other" | "trade-confirm" | "rescue-target" | "rescue-confirm" | "drop-target" | "drop-confirm" | "take-target" | "take-confirm";
@@ -43,8 +43,9 @@ export class BattleController {
       return this.execute({ type: "staff", unitId: this.selectedId!, targetId: unit.id, itemInstanceId: this.weaponId! });
     } else if (this.mode === "trade-target" || this.mode === "rescue-target" || this.mode === "take-target") {
       const kind = this.mode === "trade-target" ? "trade" : this.mode === "take-target" ? "take" : "rescue";
-      if (!unit || !this.alliedTargets(kind).includes(unit.id)) throw new Error("Choose an eligible adjacent ally");
-      this.targetId = unit.id;
+      const target = kind === "trade" && unit && unit.id === this.selectedId && unit.rescuedUnitId ? this.state.units[unit.rescuedUnitId] : unit;
+      if (!target || !this.alliedTargets(kind).includes(target.id)) throw new Error("Choose an eligible adjacent ally");
+      this.targetId = target.id;
       this.mode = kind === "trade" ? "trade-own" : kind === "take" ? "take-confirm" : "rescue-confirm";
     } else if (this.mode === "drop-target") {
       if (!this.dropTargets().some((target) => distance(target, position) === 0)) throw new Error("Choose a valid adjacent drop tile");
@@ -69,9 +70,10 @@ export class BattleController {
     if (!actor) return [];
     // One exchange per activation is the observed browser prototype scope.
     // Repeated and multi-partner Trade need their own reference observations.
-    if (kind === "trade" && this.state.activation?.committed) return [];
+    if (kind === "trade" && this.state.activation?.committed && this.state.activation.postTakeTrade !== true) return [];
     return Object.values(this.state.units).filter((unit) => {
-      if (!isOnMap(unit) || unit.hidden || unit.id === unitId || isEnemy(actor, unit) || unit.faction === "neutral" || distance(actor.position, unit.position) !== 1) return false;
+      const carried = kind === "trade" && this.state.activation?.postTakeTrade === true && isOwnCarriedPassenger(this.state, unitId, unit.id);
+      if (!carried && (!isOnMap(unit) || unit.hidden || unit.id === unitId || isEnemy(actor, unit) || unit.faction === "neutral" || distance(actor.position, unit.position) !== 1)) return false;
       if (kind === "rescue" || kind === "take") return !actionError(this.state, { type: kind, unitId, targetId: unit.id });
       return this.inventorySlots(unitId).some((unitSlot) => this.inventorySlots(unit.id).some((targetSlot) =>
         !actionError(this.state, { type: "trade", unitId, targetId: unit.id, unitSlot, targetSlot })));

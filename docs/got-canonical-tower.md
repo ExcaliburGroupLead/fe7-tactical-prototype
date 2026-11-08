@@ -336,3 +336,24 @@ four-case browser discovery and diff checks pass locally. Updated source/package
 browser execution and fresh recovery pixels remain pending. No local browser
 retry, deployment, physical Safari verification or wider-engine completion is
 claimed by this checkpoint.
+
+### Recovery follow-up accepted on the exact published head (November 8)
+
+Run `42432545046` at `a6e6ed05ecb9da4dff34a859c185c24af8d194e5`
+passed all four source tower cases (job `128584794899`, 2.7 minutes) and
+all four immutable-package tower cases (job `128584794854`, 2.6 minutes).
+This head includes the Menu recovery correction. Package SHA-256:
+`bc13e7f08421c6b47586044b219afe2ea58b539bed6ae69f7a67812bb82707cd`.
+The updated malformed-save cases verify all tile-center hit targets, earn the
+upper route to G2 on turn five, preserve the original invalid bytes, and test
+both cancel and explicit confirmed replacement.
+
+Reviewed the actual desktop/touch recovery and recovery-menu PNGs in small
+artifact `13597822852` (`integrated-packaged-tower-screenshots`, SHA-256
+`4ef35536b9ff9b4efa5a708f925ce880d245129e07c4d1d425ebb3e3f940590e`).
+The warning is below the tactical controls rather than over upper map rows.
+Recovery controls are reachable in Menu; on mobile the bounded dialog scrolls
+internally to the visible replacement button. No new tower defect was found.
+This closes the source/package recovery follow-up for the named head, not
+physical-device Safari testing, deployment, or completion of unrelated engine
+systems. Later code changes require their own exact-head validation.

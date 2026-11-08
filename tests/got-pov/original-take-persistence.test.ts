@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { BattleController } from "../../src/battleController";
+import { validateBattleSnapshot } from "../../src/rules/battleSnapshot";
 import { performAction } from "../../src/rules/actions";
 import { createOriginalController, createOriginalScenario, loadOriginalCampaign, saveOriginalCampaign, updateOriginalBattle, type OriginalCampaign } from "../../src/got-pov/originalCampaign";
 import type { SaveStorage } from "../../src/got-pov/persistence";
@@ -101,6 +102,7 @@ describe("canonical Take snapshot infrastructure", () => {
     control.beginSupport("take"); control.clickTile(control.state.units.knight.position); control.confirmSupport();
     // Reconstruct the old supported v1 representation, not a new gameplay claim.
     const older = updateOriginalBattle(campaign, control.state);
+    delete older.battle.activation!.postTakeTrade;
     older.battle.units.lord.position = previousPassenger.position;
     older.battle.units.lord.hasActed = previousPassenger.hasActed;
     const loaded = saveAndLoad(older);
@@ -112,4 +114,37 @@ describe("canonical Take snapshot infrastructure", () => {
     expect(JSON.stringify(saveAndLoad(loaded))).toBe(bytes);
   });
 
+});
+
+describe("post-Take first exchange save compatibility", () => {
+ test.each([0,1])("trial %i retains explicit allowance and consumed state across reload", stage => {
+  const campaign=campaignFixture(stage), control=createOriginalController(campaign);
+  prepareReceiver(control); control.beginSupport("take"); control.clickTile(control.state.units.knight.position); control.confirmSupport();
+  expect(control.state.activation?.postTakeTrade).toBe(true);
+  const saved=saveAndLoad(updateOriginalBattle(campaign,control.state)), restored=createOriginalController(saved);
+  expect(restored.alliedTargets("trade")).toContain("lord");
+  restored.beginSupport("trade");restored.clickTile(restored.state.units.cavalier.position);restored.chooseTradeSlot(0);restored.chooseTradeSlot(0);
+  expect(saveAndLoad(updateOriginalBattle(saved,restored.state)).battle).toEqual(saved.battle);
+  restored.confirmSupport();expect(restored.state.activation?.postTakeTrade).toBe(false);
+  const used=saveAndLoad(updateOriginalBattle(saved,restored.state)), again=createOriginalController(used);
+  expect(again.state).toEqual(restored.state);expect(again.alliedTargets("trade")).toEqual([]);
+  const before=structuredClone(again.state);
+  expect(()=>performAction(again.state,{type:"trade",unitId:"cavalier",targetId:"knight",unitSlot:0,targetSlot:0})).toThrow();expect(again.state).toEqual(before);
+  again.cancel();expect(again.state.activation?.postTakeTrade).toBeUndefined();
+  expect(saveAndLoad(updateOriginalBattle(used,again.state)).battle).toEqual(again.state);
+ });
+});
+
+
+test("post-Take save marker rejects malformed, uncommitted, Canto and missing-passenger states", () => {
+ const campaign=campaignFixture(0), c=createOriginalController(campaign);
+ prepareReceiver(c);c.beginSupport("take");c.clickTile(c.state.units.knight.position);c.confirmSupport();
+ validateBattleSnapshot(c.state,campaign.checkpoint);
+ const malformed=structuredClone(c.state) as unknown as {activation: {postTakeTrade: unknown}};
+ malformed.activation.postTakeTrade="true";expect(()=>validateBattleSnapshot(malformed,campaign.checkpoint)).toThrow();
+ for(const mutate of [
+  (s: typeof c.state)=>{s.activation!.committed=false;},
+  (s: typeof c.state)=>{s.activation!.canto={origin:{...s.units.cavalier.position},movementSpent:2};},
+  (s: typeof c.state)=>{delete s.units.cavalier.rescuedUnitId;delete s.units.lord.carriedBy;},
+ ]) {const bad=structuredClone(c.state);mutate(bad);expect(()=>validateBattleSnapshot(bad,campaign.checkpoint)).toThrow();}
 });

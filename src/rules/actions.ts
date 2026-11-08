@@ -5,7 +5,7 @@ import { forecastCombat, resolveCombat, resolveCombatDetailed } from "./combat";
 import { makeFixedRandom } from "./random";
 import { movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
-import { canControl, canRescue, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
+import { isOwnCarriedPassenger, canControl, canRescue, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
 
 export type GameAction =
   | { type: "equip"; unitId: string; itemInstanceId: string }
@@ -39,6 +39,7 @@ function endTurn(state: GameState, id: string): void {
 function finishNoncombatAction(state: GameState, id: string): void {
   const unit = state.units[id];
   const activation = state.activation ??= { unitId: id, origin: { ...unit.position }, movementSpent: 0, committed: false };
+  delete activation.postTakeTrade;
   if (state.classes[unit.classId].canto && activation.movementSpent < unit.stats.mov) {
     activation.committed = true;
     activation.canto = { origin: { ...unit.position }, movementSpent: activation.movementSpent };
@@ -116,7 +117,11 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       return { kind: "combat", rounds: result.rounds };
     }
     case "trade": {
-      const target = alliedTarget(action.targetId);
+      requireRule(state.activation?.postTakeTrade !== false, "The post-Take exchange was already used");
+      if (state.activation?.postTakeTrade === true) requireRule(state.activation.committed &&
+        !!unit.rescuedUnitId && isOwnCarriedPassenger(state, id, unit.rescuedUnitId), "Invalid post-Take exchange allowance");
+      const carried = state.activation?.postTakeTrade === true && isOwnCarriedPassenger(state, id, action.targetId);
+      const target = carried ? state.units[action.targetId] : alliedTarget(action.targetId);
       requireRule([action.unitSlot, action.targetSlot].every((slot) => Number.isInteger(slot) && slot >= 0 && slot < 5), "Invalid inventory slot");
       requireRule(action.unitSlot <= unit.inventory.length && action.targetSlot <= target.inventory.length, "Invalid empty inventory slot");
       const held = unit.inventory[action.unitSlot];
@@ -131,6 +136,7 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       target.inventory = other;
       normalizeEquipment(state, id);
       normalizeEquipment(state, target.id);
+      if (activation().postTakeTrade === true) activation().postTakeTrade = false;
       activation().committed = true;
       break;
     }
@@ -155,6 +161,7 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       if (passenger.faction === state.phase) {
         passenger.position = { ...unit.position };
         passenger.hasActed = true;
+        activation().postTakeTrade = true;
       }
       // EXT-TAKE-01/02: the transfer commits but retains ordinary commands.
       // Back uses the existing finish-command path, not Rescue's immediate finish.

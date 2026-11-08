@@ -1,6 +1,6 @@
 # FE7 conditions: bounded private observation package
 
-## Current checkpoint
+## Initial authored checkpoint (historical)
 
 Authored November 8, 2026. **Not executed against the reference ROM.** Ten
 synthetic report/decoder/safety tests and both module syntax checks pass locally.
@@ -184,3 +184,75 @@ additional inputs, or unmatched locked samples. V1/V2 historical reports remain
 readable. No wait bound or completion/replay gate is weakened, and no event flag
 or game state is injected. All 12 conditions tests and observer syntax checks
 pass locally. Actual START-candidate execution is pending private CI publication.
+
+
+## Verified third run: bounded condition transitions accepted as evidence
+
+Private run [42432871128](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42432871128),
+head `ba6ec58a8a66411b719c779aaa902fecceec9b70`, conditions job
+128585383139 succeeded, including observation, sanitizer and artifact upload.
+Sanitized artifact 13597603854 contains the complete four-case schema-3 report,
+retained as [derived numerical observations](fe7-conditions-observations.json).
+Its `sourceCommit` is the actual checked-out PR merge-test commit
+`f5f6bbe97b8dc02944b52e20aef5f8c9c01d3de6`; GitHub's commit record confirms
+that it merges the above head into base 579d406960709f89bf8f4e47cb9ba03dbf2212e7.
+This is a historical execution of that PR candidate, not a rerun of later edits.
+
+All four original/replay timelines match exactly. START at relative frame 5016
+released the wait, with lock zero first sampled at 5047. No extra state writes
+were introduced. All final states are chapter 12, player phase, turn 2,
+lock zero, with at least 120 stable unlocked frames. Observed outcomes:
+
+- Plain control: 13/18 HP, no condition, unchanged.
+- Plain poison duration three: duration becomes two at frame 5119 while HP is
+  still 13; HP becomes 12 at frame 5283. Final status remains poison, duration two.
+- Plain poison duration one: status and duration become zero at frame 5119;
+  HP remains 13. No poison damage was observed in this expiry trial.
+- Terrain ID 11 (10 percent healing, cure true), poison duration three:
+  duration becomes two at 5119; HP becomes 14 at 5299 while still poisoned;
+  status and duration become zero at 5367. No separate poison HP decrease was visible in the sampled timeline.
+
+These temporally separated samples support decrement-before-damage in the
+three-turn plain trial, expiry preventing damage in the one-turn trial, and
+a net HP increase followed by cure on this selected terrain.
+The raw unit max-HP field is 18, but effective maximum HP and item HP bonus were
+not captured; one-HP healing is therefore not independently established. They do not prove every terrain,
+random damage value, condition kind, lethal interaction, maximum-HP clamp or
+full multi-unit ordering. The one observed poison roll is one, not proof of the
+whole source-derived one-to-three range. Shared status guards remain unchanged;
+any implementation needs an explicitly bounded contract and further fixtures
+for unsupported cases. No process-identity probing was necessary after success.
+
+The retained report passes the strict sanitizer. A new frozen-evidence regression
+checks its provenance, replay and numerical outcomes; all 13 conditions tests,
+syntax and diff checks pass locally. This regression validates retained evidence,
+not another emulator execution. Next: parent publishes this evidence checkpoint
+and chooses the next bounded policy/edge-case package without overstating scope.
+
+
+## Effective-HP and RNG reconciliation
+
+A subsequent pinned-source review found `GetUnitMaxHp` (08018AB0) adds the
+currently equipped item's HP bonus to the signed unit field at +0x12. The report's
+`unit.maxHp` is **base** max HP 18, not verified effective max HP. The observed
+sequence is HP 13 → 14 while still poisoned, then cure later. Floor(18 × 10/100)
+is one only if the equipped-item HP bonus is zero; effective max HP 23 would
+produce healing two. No equipment bonus or RNG state was recorded in schema 3,
+so hidden same-sample netting and RNG consumption cannot be excluded. Wording
+that terrain was proved to suppress poison damage is withdrawn. The regression
+checks observed values/order only, not suppression or a one-HP healing award.
+
+Pinned assembly source remains narrower evidence: `func_080242E8` enlists terrain
+healing using `GetUnitMaxHp`, followed by a separate cure target;
+`func_080243BC` samples `RandNext(3)+1` only for units whose low status nibble is
+poison when that target list is built. `func_08018C7C` clamps HP changes to zero
+and the effective item-adjusted maximum. These local functions do not alone
+establish the global process scheduling order or observed RNG draw count.
+No RNG-consumption claim is accepted. Capture effective equipped-item HP bonus
+and source-pinned numerical RNG before/after the relevant phase stages before
+turning this into an automatic status/terrain scheduler.
+
+A new isolated [explicit-stage helper](fe7-conditions-phase-steps.md) implements
+only individually supplied operations, not the uncertain schedule. It leaves
+live guards unchanged. Fourteen focused helper tests pass; the thirteen retained
+report tests still pass. These are pure policy/fixture tests, not fresh ROM runs.

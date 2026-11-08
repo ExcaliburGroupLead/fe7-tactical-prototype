@@ -152,3 +152,11 @@ export function isEnemy(a: Unit, b: Unit): boolean {
   }
   return (a.faction === "enemy") !== (b.faction === "enemy");
 }
+
+/** Narrow observed own-phase passenger target, never an unrelated hidden ally. */
+export function isOwnCarriedPassenger(state: GameState, actorId: string, targetId: string): boolean {
+  const actor = state.units[actorId], target = state.units[targetId];
+  return !!(actor && target && actorId !== targetId && actor.rescuedUnitId === targetId &&
+    target.carriedBy === actorId && !target.rescuedUnitId && target.stats.hp > 0 && !target.defeated &&
+    actor.faction === state.phase && target.faction === state.phase);
+}

@@ -14,9 +14,12 @@ export function decodeBattleRewardMetadata(battle, character, job, item) {
     postUseItem: { itemId: weapon & 255, uses: weapon >>> 8, categoryIndex: weapon === 0 ? 255 : item[7], experiencePerCount: item[0x20] },
     usableWeaponLevel: battle.readInt8(0x52), weaponOrStaff: !!(weaponAttributes & 5), wexpExcludedWeapon: !!(weaponAttributes & 0x440) };
 }
-export async function readBattleRewardMetadata(address, read) {
+export async function readBattleRewardMetadata(address, read, allowVacant = false) {
   assert([0x0203a3f0, 0x0203a470].includes(address));
   const battle = Buffer.from(await read(address, 0x80)), p = battle.readUInt32LE(0), j = battle.readUInt32LE(4);
+  // Cancel may clear a transient forecast battle record. Report NULL explicitly,
+  // never dereference it or borrow identity/rewards from a previous snapshot.
+  if (allowVacant && p === 0) return { battleSlot: address === 0x0203a3f0 ? "actor" : "target", vacant: true };
   for (const [ptr, length] of [[p, 0x2c], [j, 0x34]]) assert(ptr >= 0x08000000 && ptr + length <= 0x0a000000);
   const weapon = battle.readUInt16LE(0x48);
   return decodeBattleRewardMetadata(battle, Buffer.from(await read(p, 0x2c)), Buffer.from(await read(j, 0x34)), Buffer.from(await read(ITEM_TABLE + (weapon & 255) * ITEM_STRIDE, 0x24)));
@@ -25,17 +28,20 @@ const exact = (v, keys) => { assert(v && typeof v === 'object' && !Array.isArray
 const byte = v => assert(Number.isInteger(v) && v >= 0 && v <= 255);
 const signed = v => assert(Number.isInteger(v) && v >= -128 && v <= 127);
 const bool = v => assert.equal(typeof v, 'boolean');
-export function validateRewardSnapshot(value) {
+export function validateRewardSnapshot(value, allowVacant = false) {
   if (value === null) return;
   exact(value, ['units', 'bmRewardsDisabled', 'playRewardsDisabled', 'specialBattleWexp', 'silencerHitRecorded']);
   bool(value.bmRewardsDisabled); bool(value.playRewardsDisabled); bool(value.specialBattleWexp); bool(value.silencerHitRecorded);
   assert(Array.isArray(value.units) && value.units.length === 2);
-  for (const unit of value.units) {
+  for (const [index, unit] of value.units.entries()) {
+    if (allowVacant && unit.vacant === true) {
+      exact(unit, ['battleSlot', 'vacant']); assert.equal(unit.battleSlot, index === 0 ? 'actor' : 'target'); continue;
+    }
     exact(unit, ['unitId', 'hp', 'finalBoss', 'positiveDamageRecorded', 'countedAttempts', 'categoryIndex', 'weaponExperienceSlots', 'classBaseWeaponExperienceSlots', 'postUseItem', 'usableWeaponLevel', 'weaponOrStaff', 'wexpExcludedWeapon']);
     byte(unit.unitId); byte(unit.hp); byte(unit.categoryIndex); signed(unit.countedAttempts); signed(unit.usableWeaponLevel);
     for (const key of ['finalBoss', 'positiveDamageRecorded', 'weaponOrStaff', 'wexpExcludedWeapon']) bool(unit[key]);
     for (const key of ['weaponExperienceSlots', 'classBaseWeaponExperienceSlots']) { assert(Array.isArray(unit[key]) && unit[key].length === 8); unit[key].forEach(byte); }
     exact(unit.postUseItem, ['itemId', 'uses', 'categoryIndex', 'experiencePerCount']); Object.values(unit.postUseItem).forEach(byte);
   }
-  assert.deepEqual(value.units.map(unit => unit.unitId), [3, 135]);
+  value.units.forEach((unit, index) => { if (!unit.vacant) assert.equal(unit.unitId, [3, 135][index]); });
 }

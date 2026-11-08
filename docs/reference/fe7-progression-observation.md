@@ -382,3 +382,39 @@ remain available at every existing capture boundary, including cancel/death.
 No v4 actual values or full WEXP/kill-EXP comparison is claimed before that run.
 Successful staff/miss/EXP255/promoted/last-use observations remain a separate
 package after known-combat metadata acceptance.
+
+### V4 real capture and narrow cancellation-reader repair
+
+Run42433023699/job128585856312 at target head
+`28e8bf2f3f165374a959e8db8323515948e558a5` executed synthetic PR merge
+`6d6a948b274e03d819cf5f0dbb7a6ae1177cb66c`. Its sanitized artifact13598561224
+(JSON SHA256`18af48542ea0ff043ea28dc91185a1446ff8b317badaa56d1d21801358ec2bdf`)
+is partial: melee, lethal-target and EXP99 all pass full settled reward metadata
+and exact replay; cancel fails at first-result while reading transient battle
+metadata. The bounded error does not identify which pointer failed, so a cleared
+preview record is a repair hypothesis, not a claimed observed pointer value.
+
+Actual three-case fields: actor item1 WEXP-per-count1; category0; class bases
+`[1,1,0,0,0,0,0,0]`; normal/EXP99 counter1 and lethal counter2. Both units have
+finalBossfalse; play/bm disable flags, special battle flag, excluded weapon and
+silencer flag are false. The actor's positive-damage marker is true. Target
+positive-damage is true normally and false when killed before countering. The
+battle record already holds simulated post-use facts at forecast; this scratch
+state must not be mistaken for committed unit progression.
+
+Schema-v5 allows only an explicitly NULL character pointer in an after/replay
+cancel battle slot, reporting `{battleSlot, vacant:true}` without invented unit
+identity or carried-forward rewards. Live-unit cancellation still requires exact
+before/after equality; settled scratch state and replay must still match. Other
+invalid pointers and any vacant combat/forecast record remain errors. A new
+regression verifies these boundaries. Eighteen ordinary progression report tests
+pass; no v5 runtime success is claimed yet. This repairs observation, not rules.
+
+`tests/progression/recordedCombatRewards.test.ts` now compares only those three
+successful v4 combat cases. Full ordinary EXP awards and level transitions use
+captured positive-damage/final-boss/silencer facts; WEXP uses captured counter,
+post-use item WEXP, class bases and explicit source eligibility fields. No
+counter is reverse-solved from totals. The fixture identifies the partial report,
+failed cancellation exclusion, target head and executed synthetic PR merge.
+Six new comparisons pass; together with recorded growth,12 recorded tests pass,
+and TypeScript checking passes. No failed case is upgraded to acceptance.

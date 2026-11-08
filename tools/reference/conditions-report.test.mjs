@@ -96,3 +96,14 @@ test('v3 permits one START only after twelve recorded A candidates', () => {
  const bad=clone(r);bad.cases[0].continuationInputs[0].key='START';assert.throws(()=>validateConditionsReport(bad));
  r.schemaVersion=2;assert.throws(()=>validateConditionsReport(r));
 });
+
+test('retained sanitized CI evidence records replayed countdown, expiry and curing terrain transitions', async () => {
+ const r=JSON.parse(await readFile(new URL('../../docs/reference/fe7-conditions-observations.json',import.meta.url),'utf8'));
+ validateConditionsReport(r);assert.equal(r.status,'complete');assert.equal(r.sourceCommit,'f5f6bbe97b8dc02944b52e20aef5f8c9c01d3de6');
+ const outcomes=r.cases.map(c=>{const s=c.timeline.at(-1).state;return [c.id,s.unit.hp,s.unit.status,s.unit.duration,s.locked,s.phase,s.turn];});
+ assert.deepEqual(outcomes,[['plain-control',13,0,0,0,0,2],['plain-poison-three',12,1,2,0,0,2],['plain-poison-one',13,0,0,0,0,2],['healing-terrain-poison',14,0,0,0,0,2]]);
+ const healing=r.cases[3]; assert.deepEqual(healing.timeline[0].state.terrain,{id:11,healPercent:10,curesStatus:true});
+ const countdown=healing.timeline.find(t=>t.state.unit.duration===2), heal=healing.timeline.find(t=>t.state.unit.hp===14), cure=healing.timeline.find(t=>t.state.unit.status===0);
+ assert(countdown.frame<heal.frame && heal.frame<cure.frame);
+ assert(r.cases.every(c=>c.continuationInputs.at(-1).key==='START'));
+});
