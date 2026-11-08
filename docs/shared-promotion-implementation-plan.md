@@ -132,7 +132,7 @@ promote effective combat stats or accidentally include equipment/carrier bonuses
 
 ## One public intent and pure preview
 
-Proposed additive signatures, not implemented code:
+Additive canonical API (implemented; controller/host acceptance tracked separately):
 
 ```ts
 type PromoteAction = {
@@ -142,6 +142,7 @@ type PromoteAction = {
   ruleId: string;
   expectedClassId: string;
   expectedOperationSequence: number;
+  expectedContextToken: string; // Unsaved canonical data equality guard.
 };
 
 promotionOptions(state, unitId, context): readonly PromotionPreview[];
@@ -479,9 +480,43 @@ activation. Controller/host/menu/presentation integration and real native-input
 CI acceptance are assigned separately and still pending; no browser or emulator
 was executed locally. All nine reference jobs and artifact boundaries are unchanged.
 
-Open review finding: trusted same-ID catalog mutation after a preview currently
-recomputes the new valid result rather than rejecting a changed context. Unit,
-item, class and sequence guards remain enforced. The parent is reviewing an
-immutable-registration boundary before any request/API expansion. No save schema
-change is proposed. Complete promotion acceptance waits for that review/fix and
-the independent controller/host/native UI work.
+## Canonical context guard correction
+
+Independent review reproduced a STR8 preview followed by a valid same-ID bonus
+change and a STR9 confirmation. The parent approved an unsaved direct/controller
+request guard. `expectedContextToken` now compares an exact bounded canonical
+representation of all consumed trusted catalog data: profile and template,
+ordered categories, promotion/class/item/rule/growth/reward data, level policy
+and RNG policy. It includes no executable callback or bypassed legacy growth
+map. The request's token is only compared, never parsed as authority.
+
+Object keys are sorted recursively; arrays preserve their order. Equivalent
+cloned/reordered contexts work. Optional undefined object fields have the same
+meaning as absent snapshot fields. Non-data objects, accessors, symbols, hidden
+properties, cycles, sparse arrays, nonfinite values, excessive nesting and tokens
+above 262,144 UTF-8 bytes fail closed. Exact serialization avoids hash collisions;
+this is a stale-context guard, not authentication or cryptographic provenance.
+
+The material-only kernel keeps a separate `PromotionMaterialRequest`; the whole
+canonical action validates and strips the additional context guard before calling
+it. Both preview and confirm enforce the token, including fresh context objects,
+and the controller retains the original returned request until cancellation or
+commit. Reopening a preview is required after valid trusted metadata changes.
+Detached catalog factories remain separate; correctness no longer relies on a
+caller convention never to edit them. No token appears in a display receipt,
+unit history, battle/log or any save envelope. No schema migration is introduced.
+
+Focused regressions cover the exact STR counterexample, valid changes across
+relevant metadata, equivalent reordered/cloned contexts, direct/controller
+atomic rejection, replacement context objects, malformed action tokens, bounded
+canonical data, presentation/save exclusion and fresh-token final-terrain
+validation. The independent reviewer must recheck this separate correction before
+native live UI acceptance. Full promotion acceptance still waits for that review
+and the independent host/native-input CI work.
+
+Context correction validation: 219 focused planner/context/canonical/save/UI tests,
+1,621 full working-tree unit tests, TypeScript and diff checks passed. The guarded
+release build failed closed at the independently added live UI import boundary:
+`Unrecorded release import: src/content/promotionTrials.ts`. The UI/package owner
+is reviewing explicit new source-module allowlist entries; no guard was bypassed.
+This build failure is not a local browser/emulator run or a mechanics failure.

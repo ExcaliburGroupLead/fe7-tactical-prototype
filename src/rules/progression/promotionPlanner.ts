@@ -5,7 +5,7 @@ import { transformFe7PromotionCore } from './promotion';
 import { fe7WeaponRank } from './weaponExperience';
 import { PROMOTION_CATEGORY_ORDER, PROMOTION_CORE_STATS, validatePromotionPlanningCatalog, type PromotionPlanningCatalog } from './promotionPolicy';
 
-export interface PromoteRequest {
+export interface PromotionMaterialRequest {
   type: 'promote';
   unitId: string;
   itemInstanceId: string;
@@ -13,11 +13,16 @@ export interface PromoteRequest {
   expectedClassId: string;
   expectedOperationSequence: number;
 }
-/** Detached canonical projection. The later action adapter must validate the
+/** Unsaved direct/controller intent. A canonical context token is validated by
+ * the whole-state action adapter, not by the material-only kernel. */
+export interface PromoteRequest extends PromotionMaterialRequest {
+  expectedContextToken: string;
+}
+/** Detached canonical projection. The canonical action adapter validates the
  * whole GameState/context first and the whole candidate before its sole commit.
  * These are not client-supplied eligibility flags or a standalone action API. */
 export interface PromotionPlanningInput {
-  request: PromoteRequest;
+  request: PromotionMaterialRequest;
   actor: Unit;
   progress: UnitProgressV1;
   itemInstances: Record<string, ItemInstance>;

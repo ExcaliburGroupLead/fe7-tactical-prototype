@@ -1,5 +1,7 @@
 import { resolveRuntimeProgressionCatalog, applyRuntimeProgression, validateRuntimeProgression, type ProgressionContext, type ProgressionEvent } from "./progression/runtime";
 import { planOrdinaryPromotion, type PromoteRequest, type PromotionMaterialPlan } from "./progression/promotionPlanner";
+import {fields, record} from "./progression/profile";
+import {promotionContextToken, MAX_PROMOTION_CONTEXT_TOKEN_BYTES} from "./progression/promotionContext";
 import type { GameState, Position } from "./types";
 import { captureActionFacts, type ActionEffectFact, type ActionFactsV1 } from "./actionFacts";
 import { forecastCombat, resolveCombat, resolveCombatDetailed, type WeaponAvailabilityFact } from "./combat";
@@ -230,9 +232,14 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       break;
     }
     case "promote": {
+      const request = record(action, "Promotion action");
+      fields(request, ['type','unitId','itemInstanceId','ruleId','expectedClassId','expectedOperationSequence','expectedContextToken']);
       const catalog = resolveRuntimeProgressionCatalog(state, context);
       requireRule(catalog.promotion && state.progression, "This catalog does not support promotion");
-      const plan = planOrdinaryPromotion({request: action, actor: unit, progress: state.progression.units[id],
+      requireRule(typeof action.expectedContextToken === 'string' && action.expectedContextToken.length <= MAX_PROMOTION_CONTEXT_TOKEN_BYTES &&
+        action.expectedContextToken === promotionContextToken(catalog), "Promotion context changed; reopen the preview");
+      const {expectedContextToken: _contextGuard, ...materialRequest} = action;
+      const plan = planOrdinaryPromotion({request: materialRequest, actor: unit, progress: state.progression.units[id],
         itemInstances: state.itemInstances, operationSequence: state.progression.operationSequence,
         phase: state.phase, activation: state.activation, fogOfWar: !!state.fogOfWar,
         weather: state.weather ?? 'clear', battleFinished: !!Object.keys(evaluateObjective(state)).length},
@@ -327,7 +334,7 @@ export function promotionOptions(state: GameState, unitId: string, context?: Pro
       const itemInstanceId = actor.inventory[0];
       if (rule.fromClassId !== actor.classId || !itemInstanceId) continue;
       const action: PromoteRequest = {type: 'promote', unitId, itemInstanceId, ruleId,
-        expectedClassId: actor.classId, expectedOperationSequence: state.progression.operationSequence};
+        expectedClassId: actor.classId, expectedOperationSequence: state.progression.operationSequence, expectedContextToken: promotionContextToken(catalog)};
       try { options.push(previewPromotion(state, action, context)); } catch { /* Unavailable, no state mutation. */ }
     }
     return options;
