@@ -108,8 +108,13 @@ positive alone also passed against immutable `da2b909`, confirming this is not
 a new exception permission (`/tmp/fe7-package-a-irq-compat.log`). The earlier
 combined compatibility probe failed on the intentionally failing negative
 case; its evidence remains `/tmp/fe7-package-a-irq-compat-with-negatives.log`.
-TypeScript/build and independent re-review are pending at this checkpoint.
-No report schema, timing, caps, real exception manifest or runtime scope changed.
+Correction code checkpoint: `18b027e90b81dbb9954d11e7d5a249f9df45693a`.
+On that exact code, `npm run build:release` passed TypeScript and the guarded
+142-file build with selected runtime-art verification. The existing large-chunk
+warning remains; log `/tmp/fe7-package-a-irq-build.log`. No tracked runtime/build
+files changed. Independent re-review and parent-owned isolated exact-head checks
+remain pending. No report schema, timing, caps, real exception manifest or
+runtime scope changed. Package B is still unstarted.
 
 ## Implemented scope
 
