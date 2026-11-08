@@ -74,6 +74,10 @@ silent migration or ROM-identical prototype RNG claim is implied.
   evidence remains open; a separate [two-case observer plan](reference/fe7-promotion-observation-plan.md)
   is approved for isolated reader/validator/observer implementation. A ninth
   workflow job is not yet wired or authorized by that document.
+- Ordered fog unit-flag refresh is being derived from pinned source in the
+  [isolated fog policy](reference/fe7-fog-weather-policy.md). The scope is raw
+  flags and iteration only; all live fog guards remain. Synthetic helper
+  validation is pending and is not FE7 runtime acceptance.
 - Reference CI baseline records fully observed9135f61. Bookkeeping edits,
   gameplay differences and final acceptance force full observers. Only proved
   documentation-only changes can skip; skips never establish new acceptance.

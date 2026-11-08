@@ -307,3 +307,19 @@ ordinary application gaps; it cannot declare the reusable promotion system done.
 
 Validation for this plan: existing source/harness/workflow inspection and
 `git diff --check` only. No new tests or runtime result is claimed.
+
+### Bounded reader checkpoint
+
+The parent approved implementation of the isolated package, but not workflow
+wiring. `promotion-reference.mjs` now has runner-local, bounded list/class/item
+readers, deterministic mounted-pair selection, explicit derived world/battle
+projections and pure setup reconstruction. All ten lists are validated before
+selection; no fixture is named or invented if the requirements fail. It exports
+no decoded lists or raw records into a report. The ordinary core comparison is
+separate from captured HP/flags and does not mutate a unit.
+
+Seven synthetic reader/setup tests pass, including every signed level byte,
+every scenario byte for item0x89, malformed lists/pointers, absent mounted pairs,
+wrong membership, HP-bonus exclusion and unchanged non-setup fields. Node syntax
+and diff checks pass. There is still no promotion observer/validator execution,
+actual decoded pair, ninth job or actual promotion result at this checkpoint.

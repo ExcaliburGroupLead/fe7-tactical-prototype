@@ -7,6 +7,15 @@ Continue the shared FE7 US Eliwood Normal engine on
 behavior and checks pinned source for a narrow explicit-input helper. It does
 not enable fog/weather, alter actions or saves, or invent campaign metadata.
 
+## Active extension: ordered unit-flag refresh
+
+The next scoped package derives `RefreshUnitsOnMaps` iteration and raw flag
+writes from the pinned source, including phase, zero-vision, seal and torch
+interactions. It may add a pure explicit-input helper and synthetic boundary
+tests if the evidence is complete. Live GameState/controller/actions, saves,
+AI, targetability, workflow/probe changes and local browser/emulator execution
+remain excluded. No runtime validation is claimed at this planning checkpoint.
+
 ## Existing behavior, not complete FE7 support
 
 - `actions.ts` rejects every action when `fogOfWar` is true. Keep this guard.
