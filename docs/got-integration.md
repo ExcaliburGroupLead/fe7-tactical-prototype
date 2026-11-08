@@ -10,7 +10,7 @@ remaining gates are separated below; no older test pass accepts later code.
 
 ## Latest checkpoint
 
-Current published implementation checkpoint **bf25acdc** (local **6946534**) includes the separate **Company Trials: Progression** edition and
+Current published implementation checkpoint **bb2dc573** (local **9070a0d**) includes the separate **Company Trials: Progression** edition and
 bounded shared Give. Original GameState/BattleController owns all tactical rules.
 Explicit authored neutral balance supplies levels, growth, EXP and numeric ranks.
 All three existing maps carry progression, equipment/durability and RNG while
@@ -20,11 +20,12 @@ silent migration or ROM-identical prototype RNG claim is implied.
 
 ### Verified checks
 
-- Isolated `6946534`: **1,161 unit tests across 93 files**, **194 report/gate
+- Isolated `9070a0d`: **1,274 unit tests across 95 files**, **203 report/gate
   tests**, TypeScript and guarded **142-file build** pass.
 - Actual e9db2545 tactical run42447602979 passes **48/48 source** and **46/46
   package**, including all four repaired Give and eight progression cases per
-  job. Give PNG/package receipt review is underway.
+  job. All24 Give PNGs,2 changed progression images and18 matching prior images
+  reviewed;146 package served hashes and6 protected403s verified.
 - At7148ad1, source and packaged story each pass **28/28**, with canonical tower
   **4/4 +4/4**. Persisted ending/menu/tower images were inspected. A separate
   mobile Wolves ending heading overlap was found; fix60c73d7 and its layout
@@ -50,8 +51,13 @@ silent migration or ROM-identical prototype RNG claim is implied.
   targets before movement and switches native chords immediately. Twenty
   rate/delay/lift simulations pass without falls; actual7148ad1 source/package story acceptance and persisted ending screenshots
   now pass. A later Wolves heading-spacing correction needs a fresh run.
-- Newer Give cases now pass at e9db2545 in source/package. PNG review is
-  underway; older progression/tower success does not accept later changes.
+- Newer Give cases and their PNGs pass at e9db2545. Its source story has a
+  separate27/28 desktop grip2 observation-delay failure; package story28/28 and
+  tower4/4 each pass. Repaire010826 arms read-only observation before native
+  movement without physics/timeout/completion changes; actual new-head CI pending.
+- New nine-observer run42449482362 at8add7c2 passes all10 jobs/125steps. All9
+  compact reports and36bounded cases independently validate complete, with exact
+  artifact byte boundaries, Git blob identities and merge parents verified.
 
 ### Current shared rules and limits
 
@@ -76,17 +82,20 @@ silent migration or ROM-identical prototype RNG claim is implied.
   qualifies without changing canStop. Old enclosed Canto saves stay loadable.
   Twenty-one source/integration tests pass; later-head browser and controlled
   enclosed-terrain reference input remain separate checks.
-- Promotion item eligibility is an isolated explicit-metadata helper, tested at
-  signed-level/list/route boundaries. Missing ordinary process/settled application
-  evidence remains open; a separate [two-case observer plan](reference/fe7-promotion-observation-plan.md)
-  is approved for isolated reader/validator/observer implementation. A ninth
-  workflow job is not yet wired or authorized by that document.
+- Promotion eligibility/core remain isolated from live game actions. First actual
+  wounded/full normal-input observations at8add7c2 prove class/stat/rank/item
+  changes, level1/EXP0, unchanged current HP and ordinary ended state with exact
+  replay/cancellation. Stale battle copies retain the spent item and must not
+  overwrite real inventory. [Bounded evidence](reference/fe7-promotion-runtime-observations-2026-11-08.md)
+  does not settle all items/classes/terrain/carry/partial-action exceptions.
 - Ordered fog unit-flag refresh is an isolated source-backed helper in the
   [fog policy](reference/fe7-fog-weather-policy.md): exact phase branches,
   unsigned flags and mid-loop seal ordering have 34 new synthetic cases;
   all 114 focused fog/weather cases pass. No live fog guard, occupancy, AI,
   save or target policy changes; FE7 runtime comparison remains pending.
-- Reference CI baseline records fully observed9135f61. Bookkeeping edits,
+- Isolated hidden-path resolver42a2fcf adds99 synthetic tests and an independent
+  260,096-case source-order comparison. No live importer or fog guard removal.
+- Reference CI baseline is null after ninth-job wiring. Bookkeeping edits,
   gameplay differences and final acceptance force full observers. Only proved
   documentation-only changes can skip; skips never establish new acceptance.
 
@@ -96,13 +105,15 @@ Give fixture correctionaf0377f and PNG captures execute successfully at e9db2545
 The old7247f5c failures remain recorded, not erased. Current-head Wolves ending
 layout and final all-suite acceptance remain pending.
 
-The promotion reader/validator/observer is implemented but not yet run. All five
-independent findings are fixed through6946534: chronology, selected HIDDEN state,
-canonical I/O paths, finite CLI errors and an observed map-control selection.
-Forty promotion tests pass. Independent read-only review clears ninth-job wiring
-under the private pinned single-file plan; this is not runtime acceptance.
-Wiring is in progress and must reset the accepted eight-job baseline and require
-nine actual observers on the final head. Existing eight jobs remain intact.
+The reviewed ninth observer has actual complete bounded evidence and42 report
+regressions. Plan live promotion as one canonical atomic intent with explicit
+trusted class/item/caps/reward metadata and end-turn behavior. Existing v2
+Company Trials has no promotion paths and remains unchanged; any neutral
+promotion edition needs its own catalog/save identity. No named cast is inferred.
+
+Continue status correction1ced9c1 caches each selected edition's status/error
+without save rereads/writes or replay. Thirteen fixed/progression tests pass;
+new native status assertions and unobscured command images await CI.
 
 Ordered pure fog flag refresh is implemented without live callers. The
 [fog action contract](reference/fe7-fog-action-contract.md) distinguishes hidden
@@ -115,7 +126,7 @@ passengers retain strict living reciprocal/bounded state without incorrectly
 requiring independent carrier-terrain passability. Twenty safety cases include
 fixed/progression reload, unchanged rewards/RNG and strict negative checks.
 Actual e9db2545 Give cases pass; its confirmation, restored-command and donor-Canto
-PNGs are under review. Latest-head browser acceptance is still required. Earlier
+PNGs are reviewed. Latest-head browser acceptance is still required. Earlier
 9135f61 acceptance is distinct; superseded failures remain documented.
 
 Finish the repaired story/PNG and latest-head Give/tactics/story/tower

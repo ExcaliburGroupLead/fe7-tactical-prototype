@@ -2,22 +2,30 @@
 
 ## Latest validation checkpoint
 
-- Published bf25acdc maps to local6946534: all382 tracked blobs and intended
-  modes verified. Exact isolated snapshot passes **1,161 units across93 files**,
-  **194 report/gate tests**, TypeScript and guarded142-file release build.
+- Published bb2dc573 maps to local9070a0d: all388 tracked blobs and intended
+  modes verified. Exact isolated snapshot passes **1,274 units across95 files**
+  with maxWorkers=2, **203 report/gate tests**, types and guarded142-file build.
 - Actual e9db2545 run42447602979 tactics pass **48/48 source** and **46/46
-  package**, including all4 Give and8 progression cases per job. PNG and package
-  receipt inspection is underway; test discovery is not used as acceptance.
-- Actual7148ad1 source/package story each pass **28/28** and canonical tower
-  each **4/4**. Native touch releases, ending/menu and tower PNGs are reviewed.
-  A mobile Wolves ending heading overlap was found and repaired in60c73d7;
-  this new CSS/layout assertion still requires actual current-head CI/images.
-- Promotion tooling passes40 synthetic tests and resolves all five independent
-  review findings through6946534. Review permits bounded ninth-job wiring, not
-  runtime acceptance. Wiring is in progress with the eight-job baseline reset;
-  no actual promotion observation exists yet. All nine will be required afterward.
-- Pure ordered fog flag helper adds34 tests without live scheduling, occupancy,
-  targeting or AI changes. The new action contract is source evidence only.
+  package**, including all4 Give and8 progression cases per job. All24 Give PNGs,
+ 2changed progression PNGs/18matching prior images and package hashes/routes
+  reviewed. Continue-status correction1ced9c1 still needs new native acceptance.
+- Actual7148ad1 source/package story each pass **28/28**, tower each **4/4**,
+  with ending/menu/tower images reviewed. Later e9 source is27/28: trace proves
+  desktop delayed first observation overshoots grip2 approach; native touch and
+  packaged story pass. Repair e010826 pre-arms a read-only observer, preserves
+  real input/physics/timeouts and passes61Secrets tests. New CI remains required.
+- Wolves ending-spacing correction60c73d7 and asserted banner gap await fresh
+  image acceptance. Earlier success does not accept this later CSS.
+- Exact8add7c2 reference run42449482362 passes gate+all9actual observers,125steps,
+  no skips. All9 compact artifacts/36cases independently validate complete with
+  exact blob/ZIP/member boundaries and merge/base/head provenance. Baseline null.
+- Actual promotion wounded/full cases preserve HP18 and23 while maxHP23→25,
+  set level1/EXP0, apply class/ranks, consume the last-use item and reach ended.
+  Exact cancel/confirm replay and observed map-control selection pass. Sanitized
+  JSON154046bytes, SHA25637e3ccfbf7ca5bf822c935fb307e75755e99ea4f83bf77c75acbcdbe5aa40d93.
+  This is not broad live-promotion/save/exception acceptance.
+- Pure fog flag and hidden-path helpers remain isolated. Hidden resolver99tests
+  and260096independent synthetic source-order comparisons pass with no live calls.
 
 - Give fixes90d5764 resolve all three independently reproduced failures across
   direct Trade, fixed reload and progression Give;20 new safety cases preserve

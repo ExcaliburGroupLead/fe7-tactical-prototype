@@ -1,5 +1,26 @@
 # Shared progression contract and evidence inventory
 
+## Current implementation status: November 8, 2026
+
+The proposal below records the original November7 gaps. It is historical where
+it says the original engine has no progression fields or formulas. Current shared
+runtime/profile/session/reward modules now apply explicit source-backed EXP/WEXP
+and growth through the original action transaction. Neutral Company Trials v2
+carries earned levels, ranks, stats, inventory/durability and RNG through all3maps;
+its actual source/package browser cases and protected old-save checks pass at
+e9db2545. See [current progression UI](company-trials-progression-ui.md) and
+[package inventory](shared-mechanics-packages.md). Authored balance and prototype
+RNG remain labeled; no named cast or exact-ROM random stream is implied.
+
+Promotion eligibility/core helpers and the ninth private observer are now present.
+The first actual normal-input wounded/full trials at8add7c2 validate real-unit
+class/stat/rank/item transformation, unchanged current HP and ordinary ended
+state, with exact replay and cancellation. See [bounded findings](reference/fe7-promotion-runtime-observations-2026-11-08.md).
+Live atomic promotion, trusted content and compatible save integration are the
+next design package; no existing edition has silently gained promotion behavior.
+
+## Historical proposal and evidence inventory
+
 Status: **design proposal and source inventory, not an implemented or approved
 numeric progression ruleset**. Prepared November 7, 2026 against integration
 checkpoint `526960f`. Scope is reusable EXP, weapon EXP/ranks, level growth,

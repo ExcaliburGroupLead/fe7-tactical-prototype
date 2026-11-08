@@ -137,3 +137,147 @@ checks also passed. No runtime or
 workflow change is part of the baseline bookkeeping commit. Publication remains
 coordinated on the private feature branch; final source/browser/package and full
 reference acceptance must be checked on the chosen final head.
+
+
+## First nine-observer acceptance: head 8add7c2
+
+The first nine-observer implementation passed private PR #4
+[run 42449482362](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42449482362),
+attempt 1, on November 8, 2026. This is a new bounded acceptance record;
+the earlier eight-observer evidence above remains historical and unchanged.
+
+- Accepted PR head: `8add7c2bca9a2c7d43eeb04cf743b6b7ec2ea8a7`.
+- PR base: `579d406960709f89bf8f4e47cb9ba03dbf2212e7`.
+- Executed synthetic merge and every report's `sourceCommit`:
+  `c2afbe058e961e27c365dbe566ffc345ec87c062`.
+- GitHub's immutable merge-commit record confirms exactly those base/head
+  parents, in that order, and tree `2d02bba8a76872e82e0b94ecb540bff1c49a2b8b`,
+  identical to the accepted head tree. The run's top-level `head_sha` and all
+  artifact records independently identify the accepted head. Current mutable
+  PR-head metadata is not substituted for the run's head.
+- GitHub reports the run **completed / success**. All ten jobs and all 125
+  listed steps are **completed / success**; no observer or listed step is
+  skipped. Attempt 1 required no rerun.
+
+### Exact nine-observer results
+
+The gate job `validate-reports` is `128635464773`. Each observer's baseline,
+observation, validation, artifact upload and cleanup steps succeeded.
+All nine actual reports were independently validated as complete, rather than
+accepting only the workflow's green conclusion.
+
+| Job | Job ID | Report schema | Bounded cases |
+| --- | --- | --- | --- |
+| observe | 128635621664 | 2 | 7 |
+| observe-progression | 128635621620 | 6 | 4 |
+| observe-conditions | 128635621677 | 4 | 4 |
+| observe-trade | 128635621614 | 2 | 3 |
+| observe-progression-growth | 128635621656 | 1 | 5 |
+| observe-poison-boundaries | 128635621669 | 2 | 4 |
+| observe-staff | 128635621651 | 1 | 3 |
+| observe-give | 128635621621 | 2 | 4 |
+| observe-promotion | 128635621640 | 1 | 2 |
+
+The 36 cases retain their original scope: seven Take setups, four combat
+progression cases, four condition timelines, three post-Take Trade cases, five
+isolated growth probes, four poison boundaries, three ordinary staff cases,
+four Give setups and two ordinary promotion setups (`wounded` and `full`).
+Normal-input traces and isolated function/controlled-RNG probes remain distinct.
+Finite unsuccessful candidates do not establish universal menu ineligibility.
+The promotion pair is one controlled class/item fixture, not broad promotion
+coverage, named-cast approval, or authorization to adopt new gameplay rules.
+
+All reports identify the existing FE7 US ROM SHA-1
+`c735fdbb9e8abe19e0c6a44708df19acc962e204` and mGBA `0.10.5`, pinned to
+`26b7884bc25a5933960f3cdcd98bac1ae14d42e2`. Every report's reconstructed baseline
+SHA256 is `f4b4a91d3253510b64aff0db6ebe2522a2721bda3a6dd84ebc24ae91227ccd1e`.
+Report-specific historical-manifest and source pins passed their exact
+committed validators; they are not interchangeable provenance fields.
+
+### Exact downloaded artifact identities
+
+Only these nine allowlisted sanitized ZIPs were downloaded. Each belonged to
+run `42449482362` and head `8add7c2`, was unexpired at verification, and retained
+the workflow's three-day expiration. Downloaded ZIP byte lengths matched the
+artifact metadata and every ZIP SHA256 matched GitHub's published digest.
+
+| Artifact name | Artifact ID | ZIP bytes | ZIP SHA256 |
+| --- | --- | --- | --- |
+| fe7-take-sanitized-observations | 13605201780 | 6627 | `7cc90c25435c0aca045945269a825e1b486e32ddf12d5c9191f6cb9f734cd276` |
+| fe7-progression-sanitized-observations | 13604124461 | 1883 | `0e92f4dbbdc4ebb8fb4e2ac553cda60e55be088789c549c2c3a576e8d7b3e8c8` |
+| fe7-conditions-sanitized-observations | 13604868608 | 3189 | `5d1d7b3c93b4f35d43c19a83031d9c450f194dbbe05bd789b704f13d3312ee01` |
+| fe7-trade-sanitized-observations | 13604649292 | 5250 | `57c858090a5a814e0d86557a6bb4ae5290af57c6c8399ff0205f1d4547f63289` |
+| fe7-progression-growth-sanitized-observations | 13604458483 | 1248 | `f4424ea61d38b5e57ed52a38e0d89b63a2926dec86b1dff55fac2c75deb19524` |
+| fe7-poison-boundaries-sanitized-observations | 13604868652 | 3783 | `23348e841fef152861ec7dd225baeab78fbb7e2909ca71014fd508d40b6344a3` |
+| fe7-staff-sanitized-observations | 13604473407 | 1422 | `fe2196b93208bc91d70ee2338175b88cd8992325b50169f6df0374aeb5c67e10` |
+| fe7-give-sanitized-observations | 13604898524 | 5576 | `7de4b0c067c733a6ce15a6afb1553c4b632b6cd6b6db02b1ad1ea85e6e2d4f66` |
+| fe7-promotion-sanitized-observations | 13604418624 | 4055 | `e8d8400a10973a19d38c2f1b8f8411ee191a44478f03c8e3d6d4b48a06b7c0c3` |
+
+Each ZIP contained exactly its single allowlisted JSON member, with no extra
+members, directories, links or encrypted entries. Member names were checked
+before extraction, CRC checks passed, and actual uncompressed bytes were below
+the corresponding published caps. Exact compact reserialization reproduced
+every JSON byte, including each publisher's newline convention.
+
+| Sole JSON member | Bytes | Published cap | JSON SHA256 |
+| --- | --- | --- | --- |
+| `fe7-take-observations.json` | 337636 | 1048576 | `d843114210d04c1882f9eabe935119c080d3fbf85ca7bc50a9d29d59b708b8e6` |
+| `fe7-progression-observations.json` | 27683 | 131072 | `eac1da71706b1e8b37825305c3f54931f21b202e9dd9bb9d943736fc0d5e80fc` |
+| `fe7-conditions-observations.json` | 126494 | 196608 | `7e6dab04da2e93677366a5a1b6a3bbfb5a6ef777a5371bc787c9dc5c206eb695` |
+| `fe7-trade-observations.json` | 381392 | 1048576 | `a7b426521e777d45aca32aea9d9246a84a656bb1743c325f04425c598bad1175` |
+| `fe7-progression-growth-observations.json` | 9084 | 131072 | `23c3b1e010c1a46ea05a58baf816d47db5a3d9e5b2a5957f6286c23f773ab985` |
+| `fe7-poison-boundaries.json` | 135309 | 196608 | `0e6db4e8cb78ad66e256df164dabe20328b53ef3cd86a68b47f416dd73d5203d` |
+| `fe7-staff-observations.json` | 14332 | 131072 | `998711a82437fb2dfdc353e1be74a75af07492aa0b1d48977ad8cd292014430a` |
+| `fe7-give-observations.json` | 268208 | 1048576 | `4a0eaade43c9c736cf29b557914550f6c8f1ea7c8ce01236c87bd1cc57ad29c7` |
+| `fe7-promotion-observations.json` | 154046 | 262144 | `37e3ccfbf7ca5bf822c935fb307e75755e99ea4f83bf77c75acbcdbe5aa40d93` |
+
+Promotion artifact `13604418624` reconciles with successful
+`observe-promotion` job `128635621640`; its independently downloaded JSON is
+byte-for-byte identical to the previously reviewed 154,046-byte report.
+
+### Independent validator and workflow identity
+
+The nine validators and all three transitive helper modules were copied from
+the local committed source only after their Git blob identities matched the
+immutable accepted-head GitHub tree. The isolated validation imported no
+emulator session and executed no observer. Later working-tree changes were not
+used. The exact workflow was also fetched at the accepted head and matched blob
+`b91d182335d58a217591cbed39071cee78014899`.
+
+The following paths are under `tools/reference/`:
+
+| Validated source | Git blob |
+| --- | --- |
+| `take-report.mjs` | `f7e60846ec1dba8a6c30f98aeefa710a32256cb7` |
+| `progression-report.mjs` | `64dc767ccd9a142814afae37d88ec45ba9ecb2ed` |
+| `progression-reward-metadata.mjs` | `be8ed64ed0fe4f7a9c4d6e0f92703686d2e10824` |
+| `conditions-report.mjs` | `a8986ea32359dccbcb6d4d13bc2a202c24e992bf` |
+| `trade-report.mjs` | `12091ff56479cfc6edf5e846f58906bb09f0e669` |
+| `progression-growth-report.mjs` | `390837e4e9aafa321a9aed88dc611382265b7d4a` |
+| `conditions-boundaries-report.mjs` | `75776cdca1d52b953b44a476afed359c00a49f38` |
+| `staff-report.mjs` | `3da9eef95b4b1ce2853997ddc3c64e16e7bc7691` |
+| `give-report.mjs` | `fe7f0500c77a4579e8395c933ac421863c864310` |
+| `give-reference.mjs` | `1f4eb5d5116311f4dc38d4f259b115220aa34fe0` |
+| `promotion-report.mjs` | `c627cee0142f7599f45ecafa5e9bebe2c3b22c14` |
+| `promotion-reference.mjs` | `d5e77d18eb38aef8748ec84a53834a24492189a9` |
+
+Independent checks passed for all nine exact-key schemas, provenance pins,
+case completeness, bounded numeric/trace fields and each validator's replay
+and semantic assertions. Both ZIP/member verification and validator execution
+exited successfully. No report was weakened or repaired to obtain acceptance.
+
+### Scope and next gate
+
+This appendix adds derived results, hashes and provenance only. No ROM, raw
+memory, savestate, capture, upstream source archive or unfiltered log was
+downloaded or committed. No local browser or emulator was executed. Repository
+privacy, existing reference inputs, workflow, validators and baseline files
+were not changed by this verification.
+
+This run accepts the nine bounded reference reports at `8add7c2`; it does not
+certify later source changes, browser/controller/package behavior, physical
+devices, final release readiness, a merge or deployment. The all-nine baseline
+remains unchanged by this acceptance commit. Any later baseline adoption is a
+separate integrator decision and cannot make skipped observers count as new
+acceptance. A chosen later final head still requires its own applicable full
+reference and runtime/browser/package gates.
