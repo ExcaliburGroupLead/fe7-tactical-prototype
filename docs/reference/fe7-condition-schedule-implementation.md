@@ -1,174 +1,122 @@
 # Implement the finite condition witness model
 
-Status: scoped P1 implementation in progress, 2026-11-08. Branch
-`codex/phase-transaction-continuation`, private draft PR6. The reviewed design is
-[the observation plan](fe7-condition-schedule-observation-plan.md) at
-`24283957b93c27ee365c03119e426f061d493c38`; the starting implementation checkout is
-`163aafd20766cfab0e181acf184d417d352ac702`.
+Status: **implemented, independently source-reviewed and validated within the
+synthetic-only scope below**. Branch `codex/phase-transaction-continuation`,
+private draft PR6. The reviewed design is the
+[observation plan](fe7-condition-schedule-observation-plan.md) at
+`24283957b93c27ee365c03119e426f061d493c38`.
 
-## Scope and ownership
+The completed implementation is local commit
+`a089dae043b9fd07d0bbde9d171019357e582fcf`, published by the parent as
+`0124115397b4d4cc69735cfcef51fcfbc1bb6051`. The parent verified all 445 tracked
+blobs and modes between those revisions. This document finalizes the record;
+it does not change code or establish real FE7 acceptance.
 
-Only new isolated `tools/reference/condition-schedule-*` modules/tests and this
-record are owned. Implement a finite normalized schema/validator and a fake-core
-witness kernel with synthetic tests. No existing central, runtime, session,
-driver, observer, workflow or baseline file changes. Existing untracked assets
-and files are unrelated and remain untouched. The parent owns publication and
-central release records; this worker makes scoped local commits only.
+## Implemented scope
 
-The kernel models source-pinned event-before-instruction, PC/mode/condition,
-frame-stop, invocation and process-lifetime contracts, without linking an
-emulator. Exact machine anchors are unresolved, not guessed. Shared physical
-queue storage invalidates all prior owners on any build/reset. Complete model
-reports require positive completion/terminal evidence, exact replay, all three
-comparison equalities, actual savedata/RTC comparison flags and required nonempty
-checkpoint coverage. Sibling-only agreement cannot establish equivalence.
+The package owns only these four new isolated files and this record:
 
-## Checklist
+- `tools/reference/condition-schedule-report.mjs`
+- `tools/reference/condition-schedule-report.test.mjs`
+- `tools/reference/condition-schedule-kernel.mjs`
+- `tools/reference/condition-schedule-kernel.test.mjs`
 
-- [x] Read repository instructions/memory and exact revised design.
-- [x] Record scoped plan before implementation.
-- [x] Add exact finite event/error unions and bounded schema/semantic validation.
-- [x] Add fake-core execution, invocation/process and queue witness model.
-- [x] Test negative facts/order, intervention/seed reconstruction, completion,
-  loss attribution, raw/unsafe fields/paths and every independent budget.
-- [x] Test pending/repeated events, IRQ/HALT/DMA/frame stops, ARM/Thumb predicates,
-  nested/abnormal returns, construction, reuse and late process classification.
-- [x] Run focused synthetic tests and applicable existing pure guard tests.
-- [ ] Independent review and parent publication of the scoped package.
+It contains **independent synthetic models plus supported-stream integration**,
+not a full five-case producer. Kernel `finished` means a finite fake instruction
+tape ended; it is not report `complete`. The five complete report fixtures are
+manually constructed validator tests. The kernel produces the execution,
+process and queue subset, not unit/phase/RNG/loss facts or report checkpoints.
+Full-stream tests accept properly enclosed census, balanced calls, spawn-linked
+construction/immediate child callbacks and empty builder/consumer evidence.
+Observe-only birth/build facts remain rejected by the full-stream validator.
 
-## Validation and remaining gates
+The report validator enforces closed event/error unions, plain records and dense
+arrays, bounded tokens/facts/frames, exact replay, reconstructed setup/queue/input
+expectations and positive completion/terminal evidence. Shared physical queue
+storage invalidates prior owners at witnessed build/reset boundaries, including
+builder entry and tail transfer. Commits and early-death blocking/resumption
+must belong to the actual consumer. Repeated unchanged callbacks still count;
+overflow fails rather than coalescing evidence or raising caps.
 
-The report module and its synthetic test file are implemented. Its 16 Node tests
-pass, including five complete **synthetic-only** fixtures/two replays, strict
-three-arm/savedata/RTC gates, independently reconstructed setup and queue order,
-shared queue invalidation, wrong/omitted facts and seeds, false loss attribution,
-compact input/output byte caps and read-only exact-path/symlink preflight. An
-initial test pass exposed two test-expectation mistakes (34 hooks, and a
-checkpoint boundary value); corrected expectations pass. No publisher or CLI
-was added. A positive queue drain is the only complete required-loss model path
-currently implemented; loss-attributed termination remains blocked on its
-reviewed real teardown/ancestry manifest.
+The fake core exercises event-before-instruction and PC/mode/condition rules,
+exactly-once execution, frame endpoints after each event service, IRQ/interworking,
+normal/tail/abnormal returns, grouped keys, construction, process reuse and late
+classification. Its cycle, early-exit and process-end assumptions are **not a
+direct real-core adapter**. Exact machine anchors remain unresolved.
 
-No emulator, browser, linked driver,
-ROM/source input, reference execution or CI dispatch is permitted by this scope.
-The absent `~/src/browser-harness/SKILL.md` does not block synthetic Node tests.
-All nine existing observers and the three null acceptance fields remain intact.
-A test result here is synthetic model evidence, never execution of FE7.
+The synthetic comparator derives three-arm equality from supplied private
+core/savedata/RTC byte fixtures. Complete model reports require all three
+comparison equalities, both extension-comparison flags and exact nonempty
+checkpoint coverage reconstructed from the frozen command stream. Missing,
+empty, unequal-length, duplicated, wrong or reordered evidence fails. Same-frame
+causal order is retained. Only finite checkpoint identities and derived results
+serialize; byte fixtures never do. Inert byte checks reject subclasses, active
+properties and shared/resizable backing buffers using captured native getters.
 
-Real reader/driver/session/publisher implementation, full reviewed machine-anchor
-manifest, fixture feasibility, repeat-capacity, three-arm savedata/RTC equivalence,
-private pilot/deadline feasibility, separate workflow mapping and exact-head
-acceptance remain explicit later gates. No live conditions or P3 authorization.
+Compact reports are capped at **192 KiB including the final newline**. Exact-cap
+and one-extra-byte tests pass. Path checks are read-only exact-path/symlink
+preflight, not a race-safe publisher. No publisher or CLI was added.
 
-Self-review correction after the first report checkpoint: the pinned source
-transition order is blue0 → red128 → green64 → blue0. The initial synthetic
-fixtures had red/green reversed; the corrected validator and explicit regression
-now pass. This is executed-transition modeling, not a claim that each faction
-receives an actual gameplay opportunity. Seed snapshots are now reconstructed
-from the preceding facts (including refresh), while HP/status/duration survival
-remains checked against setup. No runtime schedule has been inferred.
+## Validation and review
 
-Remaining: finish the fake-core kernel and its tests, inspect integration between
-the normalized unions and kernel facts, run applicable existing pure guards,
-then independent review. The report model cannot establish real fixture
-identity, source-anchor validity or actual three-arm equality.
+Independent source review of immutable `a089dae` found no remaining must-fix
+within this narrowed scope. The reviewer did not execute tests and did not
+clear a full producer, real driver or runtime proof.
 
-Restart: inspect branch/status, read this record and the linked reviewed design,
-then run `node --test tools/reference/condition-schedule-*.test.mjs` once tests
-exist. Do not widen caps or suppress repeats to turn partial evidence complete.
+The parent independently validated immutable `a089dae` in the isolated checkout
+`/tmp/fe7-verify-9cc829b`:
 
-## Fake-core checkpoint
+- **284/284 Node report/gate tests passed**, including all **81 new synthetic
+  tests**: 32 report tests and 49 kernel tests.
+- **1,786/1,786 Vitest tests passed** across 113 files.
+- **TypeScript and the guarded release build passed**: 142 production files,
+  with selected runtime art verified. The existing large-chunk warning remains.
+- Scoped syntax and whitespace checks passed during implementation.
 
-The two isolated kernel files now pass 44 synthetic Node tests. Coverage includes
-ARM condition truth tables and Thumb predicates; event-before-instruction
-execution and candidate invalidation; IRQ/return-bank/SP/interworking; frame and
-cycle endpoints after each event service; grouped keys including zero-frame
-commands; constructor-time callbacks, late classification, process reuse and
-ancestry; explicit tail/abnormal exits; every independent cap; repeated unchanged
-calls; and queue invalidation at builder entry/private reset before replacement
-output. Cursor ownership cannot change consumer midway. `finished` describes only
-a consumed fake tape, never a complete FE7 observation. No machine anchor
-manifest or real core is present.
+Validation logs are `/tmp/fe7-model-a089-reports.log`,
+`/tmp/fe7-model-a089-units.log` and `/tmp/fe7-model-a089-build.log`.
+These are local development/build checks, not emulator/browser execution or
+exact-head reference CI acceptance. No real driver was built or run, no new
+ROM/upstream-source input was introduced, and this worker dispatched no CI.
+All nine existing observers, workflow/session paths, source/package guards and
+the three null baseline-acceptance fields remain unchanged by this package.
+The parent owns publication and central release records.
 
-Independent review requested report corrections for finite post-build sequence
-typing, stable-interval reconstruction, consumer attribution, plain nested data
-and positive checkpoint coverage. Those corrections are in the working tree,
-with a combined 70 synthetic tests passing, but are not part of this kernel-only
-checkpoint. The next scoped commit will freeze them for re-review.
+## Corrections retained for continuation
 
-## Independent-review corrections and current validation
+The initial synthetic fixture reversed red/green numeric values. It now uses
+the pinned source order blue0 → red128 → green64 → blue0, with regression
+coverage. Executed transition/dispatch facts do not establish a gameplay
+opportunity for each faction or resolve empty-phase script behavior.
 
-The report correction now passes 27 synthetic tests (71 combined with the
-44 kernel tests). It closes the reported data leak by unconditionally checking
-post-build sequence indices, validates plain nested records/arrays and every
-assignment field, binds HP/status commits to the active queue consumer, and
-binds early-death locking/child release/resumption to that same consumer.
+Independent review also found and closed: arbitrary post-build sequence payloads;
+stability inferred only from final labels; unrelated-consumer commits/locks;
+sparse arrays concealed by extra keys; asserted checkpoint counts without
+coverage; overridable byte-comparison methods/backing-buffer properties; seed
+phase/lock labels not reconstructed from facts; and stale queues after a tail
+transfer into a builder. Negative tests preserve these failures. Seed and stable
+state now replay their prefixes, while harmless completed same-process callbacks
+remain counted. Full-stream integration tests also preserve the rejection of
+observe-only evidence rather than weakening ancestry or completion rules.
 
-Stable state is replayed at the beginning of the claimed interval. Phase, queue,
-lock and sleep activity cannot be hidden by final labels. Harmless fully matched
-same-process callbacks remain counted within the interval. Each transition has
-a distinct witnessed dispatch interval; this does not establish a faction's
-gameplay opportunity or settle unresolved empty-phase script behavior.
+## Remaining gates and restart
 
-The frozen input model accounts for every requested frame and command hold,
-including idle waits. Timed intervention projections require replayed phase and
-continuous positive lock evidence, not an asserted waiting count. The synthetic
-comparison helper compares all supplied core/savedata/RTC buffers for each of
-three arms, rejects missing/empty/mismatched-length extensions, and derives the
-five boolean fields and count. Serialized checkpoints contain only exact finite
-`{kind, frame}` or command `{kind, frame, ordinal}` identities. Required coverage
-is reconstructed from the frozen stream, including each frame, setup, seed,
-command and terminal boundaries. Same-frame causal order is preserved; duplicate,
-wrong, missing or reordered identities fail even when counts match. No private
-comparison bytes are serialized. This models comparison, not actual driver
-equivalence or named-state/extension isolation.
+The machine-anchor audit is underway. It must resolve source-supported entries,
+returns, branches, event/frame semantics and teardown relationships before a
+real adapter is considered. No guessed anchor manifest or runtime schedule is
+approved here.
 
-Actual local checks: 71/71 new synthetic Node tests; 72/72 unchanged observation
-gate tests; 13/13 unchanged release-package boundary tests; syntax/whitespace
-checks. Exact-cap serialization includes its newline; one extra byte fails.
-No emulator/browser, real driver, build, ROM input, upstream source input or CI
-dispatch occurred. All existing observer/workflow/session/baseline files and
-source/package guards remain unchanged.
+Still unimplemented or unaccepted: the full five-case kernel-to-report producer;
+real reader/driver/session integration; fixture identity and feasibility; complete
+real command capture; source-justified empty-phase behavior; repeat-capacity and
+job-deadline feasibility; actual isolated three-arm named-state/savedata/RTC
+comparison; publisher and separately reviewed workflow wiring; private pilot and
+exact-head acceptance. Required-loss model completion currently accepts positive
+queue drain only. Loss-attributed termination requires its own reviewed
+teardown/ancestry proof. No live conditions or P3 authorization follows.
 
-Pending: independent review of immutable kernel and report corrections, then
-parent publication/central-record reconciliation. Real-reader/anchor manifest,
-fixture feasibility, complete real command capture, source-justified empty-phase
-behavior, loss-attributed termination, repeat-capacity, three-arm private runtime
-comparison, publisher/wiring and exact-head acceptance remain separate gates.
-
-## Final model-boundary corrections
-
-Re-review found a sparse-array hole masked by an extra key, an overridable
-Uint8Array comparison method, an unverified seed phase/lock label, and a
-tail-transfer builder invalidation gap. All are corrected with negative tests.
-Array indices must be exactly contiguous own data properties. Private comparison
-bytes must be inert exact Uint8Arrays backed by non-shared, non-resizable
-ArrayBuffers; subclasses, own methods and active properties are rejected, and
-equality uses indexed bytes. Seed phase and known unlocked process state are
-reconstructed from the same prefix as its units. A tail transfer into a builder
-invalidates shared storage without inventing a new invocation.
-
-The package deliberately contains **independent synthetic models**, not a full
-five-case producer. Kernel `finished` means its finite fake instruction tape
-ended; it is not report `complete`. Five-case complete report fixtures are
-manually constructed validator tests. The kernel currently produces the
-execution/process/queue subset, not unit/phase/RNG/loss facts or report checkpoints.
-Five added full-stream integration tests validate the supported subset with
-proper census, balanced invocation, spawn-linked constructor/immediate child
-callback and empty builder/consumer context. Observe-only birth/build facts
-remain rejected by the full-stream validator rather than being promoted into
-positive ancestry/completion evidence. A full kernel-to-five-case-report producer
-remains unimplemented and is not authorized by this checkpoint.
-
-Current checks: **80/80 synthetic tests** (31 report, 49 kernel), **72/72** unchanged
-observation-gate tests, **13/13** unchanged release-package boundary tests, syntax
-and whitespace checks. No browser/emulator/real-driver/ROM/source execution or CI
-dispatch. Await independent review of this immutable follow-up; all previously
-listed real-reader/manifest/runtime/equivalence/publisher/acceptance gates remain.
-
-Final inert-buffer hardening captures the native ArrayBuffer `resizable` getter
-and rejects all own backing-buffer properties before accessing it. A shadowed
-false value cannot disguise a resizable buffer, and hostile getters are never
-invoked. Fixed/resizable shadow and accessor regressions pass. The combined
-synthetic suite now passes **81/81** (32 report, 49 kernel); syntax/whitespace
-checks pass. This correction does not expand the model or runtime scope.
+Restart by inspecting branch/status and this record, then the linked design and
+current anchor-audit findings. The focused synthetic command is
+`node --test tools/reference/condition-schedule-*.test.mjs`.
+Do not widen caps, suppress repeated facts or treat model completion as real FE7
+evidence. Any next implementation package needs its own explicit reviewed scope.
