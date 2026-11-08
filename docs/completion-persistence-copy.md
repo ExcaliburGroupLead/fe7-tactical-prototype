@@ -14,12 +14,12 @@ whether the save succeeded, failed, or remains protected.
 - [x] Commit failing regressions using the existing Node DOM adapter and legal
   full-trial routes for fixed-v1 and Company Trials v2.
 - [x] Correct only completion presentation in `originalHost.ts` and `main.ts`.
-- [ ] Verify successful saves, final-write quota failure, invalid/unavailable
+- [x] Verify successful saves, final-write quota failure, invalid/unavailable
   save recovery, Home/Continue lifecycle, storage recovery, edition isolation
   and unchanged Promotion Practice completion text.
 - [x] Strengthen existing native final-victory definitions after confirming
   their file ownership. Definitions are not browser execution evidence.
-- [ ] Run focused pure tests and TypeScript, record actual results, and hand
+- [x] Run focused pure tests and TypeScript, record actual results, and hand
   committed checkpoints to the parent for serialized private publication.
 
 Owned paths: `src/got-pov/originalHost.ts`, `src/got-pov/main.ts`, this record,
@@ -79,3 +79,42 @@ The production diff consists of two text-expression lines. No controller,
 campaign, save, status, recovery, lifecycle or receipt code changed. The failing
 regression checkpoint is local `5b5c04e`; post-fix focused verification is pending
 at this implementation checkpoint. Full exact-head acceptance remains pending.
+
+## Focused verification checkpoint
+
+Implementation is local `5993dae`. The first post-fix run passed **84/84 tests
+across seven files** in 12.68 seconds, using `--maxWorkers=2`. TypeScript then
+found a test-only generic inference error in the edition-switch helper: passing
+a union of differently typed campaign services to the generic mount function.
+The helper now branches the mount call instead, preserving both typed services
+without a cast or production change.
+
+After that correction, `tsc --noEmit` passed and the same focused run again
+passed **84/84 tests across seven files** in 10.98 seconds:
+
+```sh
+./node_modules/.bin/tsc --noEmit
+./node_modules/.bin/vitest run \
+  tests/got-pov/completion-persistence-copy.test.ts \
+  tests/got-pov/campaign-status.test.ts \
+  tests/got-pov/original-host-lifecycle.test.ts \
+  tests/got-pov/company-trials-campaign.test.ts \
+  tests/got-pov/promotion-host-lifecycle.test.ts \
+  tests/got-pov/atomic-completion-view-host.test.ts \
+  tests/got-pov/phase-receipt-view-host.test.ts --maxWorkers=2
+```
+
+The new 11 cases pass, including eight legal full-trial host endings, both
+Promotion Practice overrides and the legacy source guard. The retained suites
+also verify saved-byte fixtures, save-before-playback/receipt behavior, edition
+status, recovery and host lifecycle. This package made no save or rule changes.
+
+Home/Continue coverage is explicitly the host-only lifecycle. It does not
+execute the shell's `renderHome` legacy-menu storage probes or prove zero I/O
+for whole-shell navigation. Native input, layout, focus, browser timing,
+legacy-shell execution and physical-device behavior remain unverified here.
+No browser, server, emulator, build or CI command ran in this package.
+
+Remaining steps: independent review and parent-owned verified private
+publication, followed by aggregate exact-head checks and full source/package
+browser and reference acceptance when a permitted route is established.

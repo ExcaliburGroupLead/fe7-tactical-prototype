@@ -81,7 +81,7 @@ async function completeTrials<T extends TacticsCampaignShape>(host: OriginalTact
 function completed(root: ViewNode) { expect.soft(root.querySelector("#pov-campaign-complete")?.textContent).toBe(COMPLETE); }
 function homeContinue<T extends TacticsCampaignShape>(host: OriginalTacticsHost<T>, root: ViewNode, storage: Storage) {
   const state = structuredClone(host.campaign), reads = storage.reads, writes = storage.writes, bytes = new Map(storage.values);
-  // The shell's Home/Continue lifecycle, without claiming native navigation.
+  // Host-only Home/Continue lifecycle: no renderHome legacy probes or native navigation.
   host.leave(); root.replaceChildren(); host.announceStatus(); host.render(root.asElement());
   expect(host.campaign).toEqual(state); expect(storage.reads).toBe(reads); expect(storage.writes).toBe(writes); expect(storage.values).toEqual(bytes);
 }
@@ -90,7 +90,6 @@ function editionTests<T extends TacticsCampaignShape>(service: TacticsCampaignSe
     for (const mode of ["saved", "quota", "invalid", "unavailable"] as const) it(`${mode}: truthful ending, unchanged bytes, Continue and explicit recovery`, async () => {
       const storage = new Storage(), protectedBytes = '{"schemaVersion":999,"future":"preserve exactly"}';
       const otherKey = key === ORIGINAL_SAVE_KEY ? COMPANY_TRIALS_SAVE_KEY : ORIGINAL_SAVE_KEY;
-      const otherService = key === ORIGINAL_SAVE_KEY ? companyTrialsService : originalCampaignService;
       storage.values.set(PROMOTION_TRIALS_SAVE_KEY, "untouched practice bytes");
       if (mode === "invalid") storage.values.set(key, protectedBytes);
       if (mode === "unavailable") { service.save(storage, service.create()); storage.unreadableKey = key; }
@@ -118,7 +117,8 @@ function editionTests<T extends TacticsCampaignShape>(service: TacticsCampaignSe
       homeContinue(host, root, storage); expect(opts.onStatus.mock.lastCall).toEqual(finalStatus);
       // Selecting and saving the other edition must not replace this ending or its status.
       host.leave(); const currentBytes = storage.values.get(key);
-      const other = mount(storage, otherService); other.host.reset(); other.host.announceStatus();
+      const other = key === ORIGINAL_SAVE_KEY ? mount(storage, companyTrialsService) : mount(storage, originalCampaignService);
+      other.host.reset(); other.host.announceStatus();
       expect(storage.values.has(otherKey)).toBe(true); expect(storage.values.get(key)).toBe(currentBytes);
       other.host.leave(); host.announceStatus(); host.render(root.asElement());
       expect(opts.onStatus.mock.lastCall).toEqual(finalStatus); expect(host.campaign).toEqual(ending);
