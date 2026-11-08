@@ -389,7 +389,7 @@ integrator; this worker made no direct push, merge, deployment or visibility
 change. Later UI repairs carried from another branch require their own final
 head checks and do not inherit these results automatically.
 
-### P0b additive API proposal (2026-11-08; review pending)
+### P0b additive API contract (2026-11-08; approved for scoped implementation)
 
 Inspection at `71c4906` confirms that all current phase changes originate in
 `advancePhase`, while the shared view receives legacy `ActionResult` values or
@@ -397,7 +397,7 @@ Inspection at `71c4906` confirms that all current phase changes originate in
 the empty AI-phase step therefore need a separate successful-completion return
 path. Existing action reward facts remain action-local.
 
-Proposed scope, pending integrator compatibility review:
+Integrator approved the following additive scope after compatibility review:
 
 - Add a detached `PhaseReceiptV1` contract in `rules/phaseReceipt.ts`: exiting and
   entering phase/turn, phases actually skipped, RNG and objective before/after,
@@ -432,7 +432,31 @@ preview silence; unchanged action rewards/RNG/saves. Run focused then full unit
 checks with at most two workers, TypeScript and guarded builds. Browser/emulator
 execution remains prohibited; browser/package acceptance is parent-owned.
 
-Restart: review this API proposal before editing the central files. Preserve
+Restart: continue the approved additive controller handoff after the core receipt checkpoint below. Preserve
 unrelated untracked artwork and canonical remote-only inputs. Commit scoped
 checkpoints locally and report full SHAs; publication and remote verification
 belong to the integrator. P1/P3 still block live conditions and save expansion.
+
+
+### P0b core receipt checkpoint (2026-11-08)
+
+- [x] Integrator approved return-only envelopes and preserved legacy wrappers.
+  No pending receipt queue or persisted identity is introduced.
+- [x] Added `PhaseReceiptV1`, `advancePhaseDetailed` and an optional existing-loop
+  terrain fact recorder. The legacy phase wrapper still returns `undefined`.
+  Refresh assignments precede terrain assignments; zero-effective healing is
+  explicit. Changed-unit snapshots are separate from no-op operation facts.
+- [x] Independent frozen pre-receipt algorithm tests cover every starting phase
+  with NPC present/absent, byte equality, insertion order, eligibility, skipped
+  factions, current uncapped turn increment, terminal results, mutation
+  isolation and unsupported-status/activation/history failures.
+- [x] Focused core checks: **29 tests / 3 files passed**, `maxWorkers=2`;
+  `npx tsc --noEmit` and `git diff --check` pass. Before implementation, the
+  controller/flow/result/status baseline passed **60 tests / 4 files**.
+- [ ] Controller detailed handoff and focused completion tests are next.
+- [ ] Presentation, full final-head checks and parent-owned browser/package
+  acceptance remain pending. These core tests are not release acceptance.
+
+The parent is integrating the separately reviewed PR5 touch repair in its
+owned view/guard files. This worker did not edit those files. Publication and
+remote verification remain parent-owned; no direct push occurred.
