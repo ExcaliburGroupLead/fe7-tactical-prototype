@@ -1,0 +1,41 @@
+# Shared-engine continuation
+
+This feature branch starts from frozen PR4 candidate
+`28af47530bc3b921ba22fe38a77e4953808d0eec` (local snapshot `b29df2f`). Its draft
+PR targets `codex/got-integrated-build`, so reviewers see only continuation work.
+PR4 retains its own full exact-head acceptance, not a moving feature target.
+The candidate's isolated1304 units,203 report/gate tests, types and guarded
+142-file build pass; actual candidate CI remains pending. The first force marker
+wording check failed and was corrected before this verified isolated pass.
+
+## Immediate packages and ownership
+
+1. Correct source-proven Trade target/actor eligibility, preserving the existing
+   bounded history and passive passenger rules. Six current negative cases are
+   documented in the [support contract](reference/fe7-support-command-history.md).
+2. Implement the reviewed [shared promotion plan](shared-promotion-implementation-plan.md)
+   as one canonical action with trusted metadata, pure preview, durable save and
+   normal UI acceptance. Keep existing Company Trials v2 unchanged. Plan review
+   precedes central edits; new neutral practice has its own namespace/catalog.
+3. Continue support-session/history evidence, live condition/death/fog integration,
+   targeting/AI and durable campaign systems. Isolated helpers are not live proof.
+
+All central edits are serialized by explicit file ownership. Promotion starts
+its pure module while Trade owns stats/actions; promotion central integration
+waits until those scoped commits finish. Every checkpoint is committed, pushed
+and linked from this draft PR. No named-cast assignment, existing-save migration,
+merge, deployment, new credential or expanded reference upload is implied.
+
+## Acceptance and integration
+
+Use the original GameState/BattleController across campaigns, not a new story
+reducer. Preserve the strict runtime/source/art/reference boundary and all nine
+independent private reference jobs. First nine-observer evidence at8add7c2 is
+retained separately; it does not accept changed runtime or a newer head.
+
+PR4 evidence updates can be recorded here without moving the frozen candidate.
+If a real candidate failure requires a PR4 repair, carry its committed change
+into this branch deliberately and run affected checks. Do not overwrite ongoing
+feature work. Final shared-engine integration requires full exact-head unit,
+source/package browser/image and all-nine-reference acceptance again. A passing
+playable slice does not close the full engine or expanded campaign request.
