@@ -1,14 +1,26 @@
 import type { PromoteRequest } from "./rules/progression/promotionPlanner";
 import type { ProgressionContext } from "./rules/progression/runtime";
+import type { PhaseReceiptV1 } from "./rules/phaseReceipt";
 import type { GameState, Position } from "./rules/types";
 import { actionError, performAction, promotionOptions, previewPromotion, type PromotionPreview, type GameAction, type ActionResult } from "./rules/actions";
 import { forecastCombat } from "./rules/combat";
 import { evaluateObjective } from "./rules/objectives";
-import { advancePhase, availableUnits, runAiUnit } from "./rules/phases";
+import { advancePhaseDetailed, availableUnits, runAiUnit } from "./rules/phases";
 import { isOwnCarriedPassenger, canControl, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, unitAt } from "./rules/stats";
 
 export type InteractionMode = "idle" | "move" | "command" | "weapons" | "target" | "forecast" | "items" | "staff" | "canto" | "canto-command"
   | "trade-target" | "trade-own" | "trade-other" | "trade-confirm" | "rescue-target" | "rescue-confirm" | "drop-target" | "drop-confirm" | "take-target" | "take-confirm" | "give-target" | "give-confirm" | "promotion-confirm";
+
+/** One successful call's detached presentation data. No receipt is retained on
+ * the controller or battle, and legacy methods return only the original result. */
+export interface ControllerCompletion<T> {
+  result: T;
+  phaseReceipts: PhaseReceiptV1[];
+}
+
+function completion<T>(result: T, phaseReceipts: PhaseReceiptV1[] = []): ControllerCompletion<T> {
+  return {result, phaseReceipts};
+}
 
 export class BattleController {
   state: GameState;
@@ -26,9 +38,11 @@ export class BattleController {
 
   get finished(): boolean { return Object.keys(evaluateObjective(this.state)).length > 0; }
 
-  clickTile(position: Position): ActionResult | void {
+  clickTile(position: Position): ActionResult | void { return this.clickTileDetailed(position).result; }
+
+  clickTileDetailed(position: Position): ControllerCompletion<ActionResult | void> {
     const unit = unitAt(this.state, position);
-    if (this.finished || this.state.phase !== "player") return;
+    if (this.finished || this.state.phase !== "player") return completion(undefined);
     if (this.mode === "idle") {
       this.inspectedId = unit?.id;
       if (unit?.faction === "player" && canControl(unit)) {
@@ -42,7 +56,7 @@ export class BattleController {
       this.targetId = unit.id;
       this.mode = "forecast";
     } else if (this.mode === "staff" && unit && this.targets().includes(unit.id)) {
-      return this.execute({ type: "staff", unitId: this.selectedId!, targetId: unit.id, itemInstanceId: this.weaponId! });
+      return this.executeDetailed({ type: "staff", unitId: this.selectedId!, targetId: unit.id, itemInstanceId: this.weaponId! });
     } else if (this.mode === "trade-target" || this.mode === "rescue-target" || this.mode === "take-target" || this.mode === "give-target") {
       const kind = this.mode === "trade-target" ? "trade" : this.mode === "take-target" ? "take" : this.mode === "give-target" ? "give" : "rescue";
       const target = kind === "trade" && unit && unit.id === this.selectedId && unit.rescuedUnitId ? this.state.units[unit.rescuedUnitId] : unit;
@@ -54,6 +68,7 @@ export class BattleController {
       this.dropPosition = { ...position };
       this.mode = "drop-confirm";
     }
+    return completion(undefined);
   }
 
   beginSupport(kind: "trade" | "rescue" | "drop" | "take" | "give"): void {
@@ -116,23 +131,25 @@ export class BattleController {
     }
   }
 
-  confirmSupport(): ActionResult {
+  confirmSupport(): ActionResult { return this.confirmSupportDetailed().result; }
+
+  confirmSupportDetailed(): ControllerCompletion<ActionResult> {
     if (!this.selectedId) throw new Error("No active support command");
     const unitId = this.selectedId;
     if (this.mode === "trade-confirm" && this.targetId && this.tradeUnitSlot !== undefined && this.tradeTargetSlot !== undefined) {
       if (!this.alliedTargets("trade").includes(this.targetId)) throw new Error("Trade partner is no longer eligible");
-      return this.execute({ type: "trade", unitId, targetId: this.targetId, unitSlot: this.tradeUnitSlot, targetSlot: this.tradeTargetSlot });
+      return this.executeDetailed({ type: "trade", unitId, targetId: this.targetId, unitSlot: this.tradeUnitSlot, targetSlot: this.tradeTargetSlot });
     } else if (this.mode === "rescue-confirm" && this.targetId) {
       if (!this.alliedTargets("rescue").includes(this.targetId)) throw new Error("Rescue target is no longer eligible");
-      return this.execute({ type: "rescue", unitId, targetId: this.targetId });
+      return this.executeDetailed({ type: "rescue", unitId, targetId: this.targetId });
     } else if (this.mode === "give-confirm" && this.targetId) {
       if (!this.alliedTargets("give").includes(this.targetId)) throw new Error("Give receiver is no longer eligible");
-      return this.execute({ type: "give", unitId, targetId: this.targetId });
+      return this.executeDetailed({ type: "give", unitId, targetId: this.targetId });
     } else if (this.mode === "take-confirm" && this.targetId) {
       if (!this.alliedTargets("take").includes(this.targetId)) throw new Error("Take donor is no longer eligible");
-      return this.execute({ type: "take", unitId, targetId: this.targetId });
+      return this.executeDetailed({ type: "take", unitId, targetId: this.targetId });
     } else if (this.mode === "drop-confirm" && this.dropPosition) {
-      return this.execute({ type: "drop", unitId, to: this.dropPosition });
+      return this.executeDetailed({ type: "drop", unitId, to: this.dropPosition });
     } else throw new Error("No support command to confirm");
   }
 
@@ -161,10 +178,12 @@ export class BattleController {
     catch { return undefined; }
   }
 
-  confirmPromotion(): ActionResult {
+  confirmPromotion(): ActionResult { return this.confirmPromotionDetailed().result; }
+
+  confirmPromotionDetailed(): ControllerCompletion<ActionResult> {
     if (this.mode !== "promotion-confirm" || !this.promotionRequest || this.selectedId !== this.promotionRequest.unitId) throw new Error("No promotion to confirm");
     // Revalidate the guarded intent. Display clones never become live state.
-    return this.execute(structuredClone(this.promotionRequest));
+    return this.executeDetailed(structuredClone(this.promotionRequest));
   }
 
   chooseWeapon(id: string): void {
@@ -202,33 +221,37 @@ export class BattleController {
       ? forecastCombat(this.previewState(), this.selectedId, this.targetId) : undefined;
   }
 
-  confirmCombat(): ActionResult {
+  confirmCombat(): ActionResult { return this.confirmCombatDetailed().result; }
+
+  confirmCombatDetailed(): ControllerCompletion<ActionResult> {
     if (this.mode !== "forecast" || !this.targetId || !this.selectedId || !this.weaponId) throw new Error("No forecast to confirm");
     const draft = this.previewState();
     const result = performAction(draft, { type: "attack", attackerId: this.selectedId, defenderId: this.targetId }, this.progressionContext);
     // The previewed equip, combat and automatic phase must all succeed before
     // replacing live state or clearing the pending forecast.
-    this.advanceAfterAction(draft);
+    const phaseReceipts = this.advanceAfterAction(draft);
     this.state = draft;
     this.clearSelection();
-    return result;
+    return completion(result, phaseReceipts);
   }
 
   /** Controller finalization is part of the same detached precommit boundary.
    * A last-unit phase failure must not hide an already-spent item from saving. */
-  private preparePromotionCompletion(action: PromoteRequest): { draft: GameState; result: ActionResult } {
+  private preparePromotionCompletion(action: PromoteRequest): ControllerCompletion<ActionResult> & { draft: GameState } {
     const draft = structuredClone(this.state);
     const result = performAction(draft, action, this.progressionContext);
-    this.advanceAfterAction(draft);
-    return {draft, result};
+    const phaseReceipts = this.advanceAfterAction(draft);
+    return {draft, result, phaseReceipts};
   }
 
-  execute(action: GameAction): ActionResult {
+  execute(action: GameAction): ActionResult { return this.executeDetailed(action).result; }
+
+  executeDetailed(action: GameAction): ControllerCompletion<ActionResult> {
     if (action.type === "promote") {
-      const {draft, result} = this.preparePromotionCompletion(action);
+      const {draft, result, phaseReceipts} = this.preparePromotionCompletion(action);
       this.state = draft;
       this.clearSelection();
-      return result;
+      return completion(result, phaseReceipts);
     }
     const draft = structuredClone(this.state);
     const result = performAction(draft, action, this.progressionContext);
@@ -236,7 +259,8 @@ export class BattleController {
     // Determine completion on the same candidate as the action. Canto and
     // retained support commands are not finished activations. Selection stays
     // untouched if finalization rejects, including committed support Back.
-    if (!draft.activation?.canto && !retainsCommand && action.type !== "equip") this.advanceAfterAction(draft);
+    const phaseReceipts = !draft.activation?.canto && !retainsCommand && action.type !== "equip"
+      ? this.advanceAfterAction(draft) : [];
     // Ordinary execute historically preserves the public state root, unlike
     // confirmCombat/promotion. Canonical actions already replace nested state.
     Object.assign(this.state, draft);
@@ -250,11 +274,13 @@ export class BattleController {
       this.weaponId = this.targetId = undefined;
       this.mode = "command";
     } else if (action.type !== "equip") this.clearSelection();
-    return result;
+    return completion(result, phaseReceipts);
   }
 
-  cancel(): void {
-    if (this.state.phase !== "player" || this.finished) return;
+  cancel(): void { this.cancelDetailed(); }
+
+  cancelDetailed(): ControllerCompletion<void> {
+    if (this.state.phase !== "player" || this.finished) return completion(undefined);
     if (this.mode === "promotion-confirm") { this.mode = "items"; this.promotionRequest = undefined; }
     else if (this.mode === "forecast") { this.mode = "target"; this.targetId = undefined; }
     else if (["target", "staff", "weapons", "items"].includes(this.mode)) { this.mode = "command"; this.weaponId = undefined; }
@@ -275,26 +301,35 @@ export class BattleController {
       this.mode = "canto";
     }
     else if (this.mode === "command" && this.selectedId) {
-      if (this.state.activation?.committed) this.execute({ type: "finish-command", unitId: this.selectedId });
+      if (this.state.activation?.committed) {
+        const {phaseReceipts} = this.executeDetailed({ type: "finish-command", unitId: this.selectedId });
+        return completion(undefined, phaseReceipts);
+      }
       else {
         performAction(this.state, { type: "cancel", unitId: this.selectedId }, this.progressionContext);
         this.mode = "move";
       }
     } else if (this.mode === "move") this.clearSelection();
+    return completion(undefined);
   }
 
-  endPhase(): void {
+  endPhase(): void { this.endPhaseDetailed(); }
+
+  endPhaseDetailed(): ControllerCompletion<void> {
     if (this.mode !== "idle" || this.state.phase !== "player") throw new Error("Finish or cancel the active unit first");
-    advancePhase(this.state, this.progressionContext);
+    const receipt = advancePhaseDetailed(this.state, this.progressionContext);
     this.clearSelection();
+    return completion(undefined, [receipt]);
   }
 
-  enemyStep(): ActionResult[] {
-    if (this.finished || this.state.phase === "player") return [];
+  enemyStep(): ActionResult[] { return this.enemyStepDetailed().result; }
+
+  enemyStepDetailed(): ControllerCompletion<ActionResult[]> {
+    if (this.finished || this.state.phase === "player") return completion([]);
     const unit = availableUnits(this.state)[0];
-    if (unit) return runAiUnit(this.state, unit.id, this.progressionContext);
-    advancePhase(this.state, this.progressionContext);
-    return [];
+    if (unit) return completion(runAiUnit(this.state, unit.id, this.progressionContext));
+    const receipt = advancePhaseDetailed(this.state, this.progressionContext);
+    return completion([], [receipt]);
   }
 
   restart(): void { this.state = this.factory(); this.inspectedId = undefined; this.clearSelection(); }
@@ -311,7 +346,8 @@ export class BattleController {
     this.dropPosition = undefined;
   }
 
-  private advanceAfterAction(state: GameState): void {
-    if (!Object.keys(evaluateObjective(state)).length && state.phase === "player" && !availableUnits(state).length) advancePhase(state, this.progressionContext);
+  private advanceAfterAction(state: GameState): PhaseReceiptV1[] {
+    return !Object.keys(evaluateObjective(state)).length && state.phase === "player" && !availableUnits(state).length
+      ? [advancePhaseDetailed(state, this.progressionContext)] : [];
   }
 }

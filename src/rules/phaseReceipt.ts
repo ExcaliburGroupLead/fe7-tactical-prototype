@@ -23,7 +23,9 @@ export interface PhaseTerrainHealFact {
 
 export type PhaseEffectFact = PhaseRefreshFact | PhaseTerrainHealFact;
 
-/** Detached observations from one committed phase transition. These are not
+/** Detached observations from one committed prototype phase transition. The
+ * recorded order is current engine behavior, not proof of FE7 phase timing.
+ * These are not
  * actions, reward inputs, saved state or durable replay/deduplication IDs.
  * Effects include existing no-op assignments in their actual execution order;
  * units contains only records changed by those assignments. */

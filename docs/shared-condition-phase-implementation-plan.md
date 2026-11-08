@@ -460,3 +460,35 @@ belong to the integrator. P1/P3 still block live conditions and save expansion.
 The parent is integrating the separately reviewed PR5 touch repair in its
 owned view/guard files. This worker did not edit those files. Publication and
 remote verification remain parent-owned; no direct push occurred.
+
+
+### P0b controller handoff checkpoint (2026-11-08)
+
+- [x] Added return-only `ControllerCompletion<T>` and all eight planned detailed
+  controller entry points. Legacy wrappers return their former values. Nested
+  staff, support and committed Back preserve their completion receipt; existing
+  action/progression/promotion results are unchanged. No controller queue exists.
+- [x] Automatic completion captures phase facts on the action candidate before
+  publishing state/selection. Promotion preview dry runs discard local receipts;
+  explicit End Turn and the separate empty-AI step each return their own receipt.
+- [x] New detailed-route matrix covers Wait, item, staff, selected/direct combat,
+  counter-kill, Trade/Take/Give Back, foot Rescue/Drop and Canto Wait with automatic
+  success, non-last success, unsupported-status failure and final-history failure.
+  Separate tests cover promotion preview/confirmation, explicit/AI completion,
+  terminal suppression, repeated intent, mutation isolation and restart.
+- [x] The new core/controller suites pass **75 tests / 2 files**. Existing
+  controller/result/flow/actual-view-host regressions pass **62 tests / 4 files**.
+  TypeScript and whitespace checks pass. Full final-head checks remain next.
+- [x] Receipt comments explicitly identify observed current prototype behavior.
+  Existing entering-faction refresh is unchanged and is not claimed to match
+  source-proven FE7 refresh timing. Source-schedule review remains separate.
+- [ ] Integrator-owned presentation wiring and its once-only save/display,
+  disposal/reload/stale-callback tests remain pending. Return-only receipts are
+  not durable replay identities and do not change saved battle bytes.
+
+Restart: use the additive `*Detailed` entry points in shared-view dispatch, pass
+`phaseReceipts` alongside legacy action `result` values, and save committed state
+before displaying receipt effects. Do not replay receipts into any reducer. The
+core worker runs unit/type/build checks while the integrator coordinates view
+ownership. Local browser/emulator restrictions and P1/P3 live-condition gates
+remain unchanged.

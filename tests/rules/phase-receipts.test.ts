@@ -150,6 +150,17 @@ describe("detached committed phase receipts", () => {
     expect(advancePhaseDetailed(state).logEntries).toEqual(["Turn 1: enemy phase."]);
   });
 
+  test("a late terrain lookup failure exposes no earlier refresh/heal facts or state", () => {
+    const state = createReferenceScenario();
+    state.units.bandit.stats.hp = 10; state.map.tiles[1][2].terrainId = "fort";
+    state.map.tiles[state.units.boss.position.y][state.units.boss.position.x].terrainId = "missing";
+    for (const unit of Object.values(state.units)) unit.hasActed = true;
+    const before = structuredClone(state);
+    let receipt: PhaseReceiptV1 | undefined;
+    expect(() => { receipt = advancePhaseDetailed(state); }).toThrow();
+    expect(receipt).toBeUndefined(); expect(state).toEqual(before);
+  });
+
   test("activation and terminal guards remain atomic", () => {
     const state = createReferenceScenario();
     state.activation = {unitId: "knight", origin: {...state.units.knight.position}, movementSpent: 0, committed: false};
