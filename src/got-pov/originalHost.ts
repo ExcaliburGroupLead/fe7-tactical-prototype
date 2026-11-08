@@ -179,9 +179,9 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
         profileNote: this.service.presentation?.profileNote ?? (this.progression ? "Progression edition · authored neutral balance · prototype RNG" : undefined),
         retryCheckpoint: this.service.presentation?.allowBattleRetry ? () => this.retry() : undefined,
         onCommit: (state, metadata) => {
+          this.campaign = this.service.update(this.campaign, state); this.notifySave();
           const progression = committedProgressionMessages(state, metadata?.results ?? []);
           if (progression.length) this.lastProgression = progression;
-          this.campaign = this.service.update(this.campaign, state); this.notifySave();
           if (this.campaign.screen === "results" && !metadata?.presentationPending) queueMicrotask(() => this.options.onScreenChange());
         },
         onExit: () => { this.leave(); this.options.onExit(); },

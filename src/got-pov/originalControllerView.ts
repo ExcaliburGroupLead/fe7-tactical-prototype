@@ -2,18 +2,20 @@ import { createPromotionPointerGuard, type PromotionPointerInput } from "./promo
 import { committedPromotionMessages, promotionDetails } from "./promotionPresentation";
 import { committedProgressionMessages, progressionSummary } from "./progressionPresentation";
 import "./originalControllerView.css";
-import type { BattleController } from "../battleController";
+import type { BattleController, ControllerCompletion } from "../battleController";
 import type { ActionResult } from "../rules/actions";
+import type { PhaseReceiptV1 } from "../rules/phaseReceipt";
 import { attackableTilesFromReach, reachableTiles } from "../rules/movement";
 import { evaluateObjective } from "../rules/objectives";
 import { getEquippedWeapon, getItemDefinition, isOnMap, positionKey, terrainAt, unitAt } from "../rules/stats";
 import type { GameState, Position, Unit } from "../rules/types";
 import { originalMovementAnimation, type OriginalWalk } from "./originalMovementPresentation";
+import { committedPhaseDisplay, PHASE_DISPLAY_LIMIT, type CommittedPhaseDisplay } from "./phasePresentation";
 import { originalCommands, originalCommandNote, originalCoordinate, originalModeTitles, originalObjectiveText, originalReadyCount, originalUnitDetails, type OriginalViewCommand } from "./originalViewModel";
 
 export interface OriginalBattleViewOptions {
   controller: BattleController;
-  onCommit(state: GameState, metadata?: { presentationPending: boolean; results: readonly ActionResult[] }): void;
+  onCommit(state: GameState, metadata?: { presentationPending: boolean; results: readonly ActionResult[]; phaseReceipts?: readonly PhaseReceiptV1[] }): void;
   onExit(): void;
   reducedMotion: boolean | (() => boolean);
   /** Visual annotation only; only canonical player-faction units can be yellow. */
@@ -72,10 +74,14 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   let error = "";
   let cursor: Position = control.state.units[control.selectedId ?? ""]?.position ?? Object.values(control.state.units).find(unit => unit.faction === "player" && isOnMap(unit))?.position ?? { x: 0, y: 0 };
   const sessionHistory: string[] = [];
+  // Display strings only. Never persisted, replayed, or reconstructed on reload.
+  const phaseHistory: CommittedPhaseDisplay[] = [];
   const chrome = document.createElement("header"); chrome.className = "original-status";
   const phase = document.createElement("h2"); phase.id = "pov-phase";
   const objective = document.createElement("p"); objective.id = "original-objective";
-  chrome.append(phase, objective); root.append(chrome);
+  const phaseSummary = document.createElement("p"); phaseSummary.id = "original-phase-summary";
+  phaseSummary.setAttribute("role", "status"); phaseSummary.hidden = true;
+  chrome.append(phase, objective, phaseSummary); root.append(chrome);
   const field = document.createElement("div"); field.className = "original-playfield"; root.append(field);
   const announcement = document.createElement("div"); announcement.id = "original-turn-banner"; announcement.className = "original-turn-banner";
   announcement.setAttribute("role", "status"); announcement.hidden = true; root.append(announcement);
@@ -129,6 +135,18 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       const log = document.createElement("ol"); log.id = "original-session-log";
       for (const entry of [...sessionHistory].reverse()) { const li = document.createElement("li"); li.textContent = entry; log.append(li); } journal.append(log);
     }
+    if (phaseHistory.length) {
+      const title = document.createElement("h3"); title.textContent = "Phase changes this session"; journal.append(title);
+      text(journal, "Recent committed phase changes. Current prototype rules; these details are not saved or replayed.");
+      const log = document.createElement("ol"); log.id = "original-phase-log";
+      for (const entry of [...phaseHistory].reverse()) {
+        const item = document.createElement("li"), details = document.createElement("details"), summary = document.createElement("summary");
+        summary.textContent = entry.summary; details.append(summary);
+        for (const line of entry.details) text(details, line);
+        item.append(details); log.append(item);
+      }
+      journal.append(log);
+    }
     if (!journal.open) journal.showModal();
   }
   journal.addEventListener("close", () => { if (!destroyed) render(); });
@@ -136,7 +154,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
 
   let lastProgression: string[] = [];
   let lastPromotion: {summary: string; details: Array<[string, string]>} | undefined;
-  function dispatch(action: () => ControllerResult, label: string, walk?: Walk) {
+  function dispatch(action: () => ControllerCompletion<ControllerResult>, label: string, walk?: Walk) {
     if (destroyed || busy) return;
     stopTimer();
     // Selected weapon exists only on the canonical preview clone until confirm.
@@ -144,11 +162,19 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     const beforeRaw = JSON.stringify(control.state);
     const actor = control.selectedId ? control.state.units[control.selectedId]?.name : undefined;
     try {
-      const result = action();
+      const {result, phaseReceipts} = action();
       error = "";
       const results = result ? Array.isArray(result) ? result : [result] : [];
       const changed = beforeRaw !== JSON.stringify(control.state);
       if (changed) {
+        const hasCombat = results.some(result => result.kind === "combat" && result.rounds.length > 0);
+        busy = Boolean(hasCombat && options.presentAction);
+        // The host snapshots/saves committed state before any display capture or
+        // callback. Its metadata is separate from our return-only receipts.
+        options.onCommit(control.state, { presentationPending: busy, results, phaseReceipts: structuredClone(phaseReceipts) });
+        if (destroyed) return;
+        phaseHistory.push(...phaseReceipts.map(receipt => committedPhaseDisplay(control.state, receipt)));
+        if (phaseHistory.length > PHASE_DISPLAY_LIMIT) phaseHistory.splice(0, phaseHistory.length - PHASE_DISPLAY_LIMIT);
         pendingWalk = originalMovementAnimation(before, control.state, walk);
         if (pendingWalk) lastWalk = pendingWalk;
         const recorded = `${actor ? `${actor}: ` : ""}${label}`;
@@ -163,35 +189,33 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
           lastPromotion = {summary: committedPromotionMessages(control.state, [{kind: "none", promotionEvents: [event]}])[0], details: promotionDetails(control.state, event)};
         }
         sessionHistory.push(...committedPromotionMessages(control.state, results));
-        if (sessionHistory.length > 100) sessionHistory.shift();
-        const hasCombat = results.some(result => result.kind === "combat" && result.rounds.length > 0);
-        // State is committed before animation; callbacks never replay it.
-        busy = Boolean(hasCombat && options.presentAction);
-        options.onCommit(control.state, { presentationPending: busy, results });
-        if (destroyed) return;
+        if (sessionHistory.length > 100) sessionHistory.splice(0, sessionHistory.length - 100);
         if (busy) {
-          const started = options.presentAction!(before, structuredClone(control.state), results, () => {
-            if (destroyed) return;
+          let completed = false;
+          const finish = () => {
+            if (destroyed || completed) return;
+            completed = true;
             busy = false; render(); options.onPresentationComplete?.();
-          });
-          if (!started) { busy = false; options.onPresentationComplete?.(); }
+          };
+          const started = options.presentAction!(before, structuredClone(control.state), results, finish);
+          if (!started) finish();
         }
       }
-    } catch (failure) { error = failure instanceof Error ? failure.message : String(failure); }
+    } catch (failure) { busy = false; error = failure instanceof Error ? failure.message : String(failure); }
     if (!destroyed) { render(); focusControl(); }
   }
   function back() {
     const previousWalk = lastWalk;
     const walk = previousWalk && ["command", "canto-command"].includes(control.mode) && previousWalk.unitId === control.selectedId
       ? { unitId: previousWalk.unitId, path: [...previousWalk.path].reverse() } : undefined;
-    dispatch(() => control.cancel(), "Back", walk);
+    dispatch(() => control.cancelDetailed(), "Back", walk);
   }
   function clickTile(to: Position) {
     cursor = { ...to };
     const actor = control.selectedId ? control.state.units[control.selectedId] : undefined;
     const route = actor && ["move", "canto"].includes(control.mode) ? reachableTiles(control.state, actor.id).get(positionKey(to)) : undefined;
     const walk = actor && route ? { unitId: actor.id, path: [{ ...actor.position }, ...route.path.map(point => ({ ...point }))] } : undefined;
-    dispatch(() => control.clickTile(to), `${walk ? "Move to" : "Select"} ${originalCoordinate(to)}`, walk);
+    dispatch(() => control.clickTileDetailed(to), `${walk ? "Move to" : "Select"} ${originalCoordinate(to)}`, walk);
   }
   function focusControl() {
     if (!keyboard || destroyed || busy || journal.open || confirmDialog.open) return;
@@ -205,7 +229,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     const heading = document.createElement("h2"); heading.textContent = "End player phase?"; confirmDialog.append(heading);
     text(confirmDialog, "Any remaining unit actions will be forfeited.");
     button(confirmDialog, "Cancel", () => confirmDialog.close(), "original-cancel-end-turn");
-    button(confirmDialog, "Confirm", () => { confirmDialog.close(); dispatch(() => control.endPhase(), "End Turn"); }, "original-confirm-end-turn");
+    button(confirmDialog, "Confirm", () => { confirmDialog.close(); dispatch(() => control.endPhaseDetailed(), "End Turn"); }, "original-confirm-end-turn");
     confirmDialog.showModal();
   }
   function showPhase() {
@@ -290,7 +314,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   }
   function paintCommand(parent: HTMLElement, command: OriginalViewCommand) {
     const label = options.commandLabels?.[command.id] ?? command.label;
-    const b = button(parent, label, () => command.id === "back" ? back() : dispatch(command.invoke, label), command.id === "back" ? "pov-back" : `original-${command.id}`, Boolean(command.disabled) || busy);
+    const b = button(parent, label, () => command.id === "back" ? back() : dispatch(command.invokeDetailed, label), command.id === "back" ? "pov-back" : `original-${command.id}`, Boolean(command.disabled) || busy);
     b.dataset.command = command.id;
     if (command.itemId) b.dataset.itemId = command.itemId;
     if (command.unitId) b.dataset.unitId = command.unitId;
@@ -311,7 +335,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     const title = document.createElement("h2"); title.textContent = originalModeTitles[control.mode]; panel.append(title);
     const unit = control.state.units[control.selectedId ?? control.inspectedId ?? ""];
     if (control.mode === "forecast") {
-      options.renderForecast(panel, control, back, () => dispatch(() => control.confirmCombat(), "Attack"));
+      options.renderForecast(panel, control, back, () => dispatch(() => control.confirmCombatDetailed(), "Attack"));
       if (busy) panel.querySelectorAll<HTMLButtonElement>("button").forEach(button => { button.disabled = true; });
     } else {
       if (control.mode === "promotion-confirm") {
@@ -351,6 +375,8 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     document.body.dataset.povPlayback = busy ? "playing" : "idle";
     phase.textContent = `${phaseName(control.state.phase)} Phase · Turn ${control.state.turn}`;
     objective.textContent = options.objectiveLabel ?? originalObjectiveText(control.state);
+    phaseSummary.textContent = phaseHistory.at(-1)?.summary ?? "";
+    phaseSummary.hidden = busy || !phaseHistory.length;
     field.replaceChildren(); renderBoard(); renderPanel();
     const footer = document.createElement("footer"); footer.className = "original-field-controls";
     const terrain = text(footer, `${originalReadyCount(control.state)} ready · Blue: move · Red: attack`); terrain.id = "original-terrain";
@@ -370,7 +396,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     if (busy) { phaseAnimation?.cancel(); announcement.hidden = true; }
     else showPhase();
     if (!busy && !control.finished && control.state.phase !== "player" && !journal.open && !confirmDialog.open) {
-      aiTimer = setTimeout(() => { aiTimer = undefined; dispatch(() => control.enemyStep(), `${phaseName(control.state.phase)} action`); }, reduced() ? 200 : 550);
+      aiTimer = setTimeout(() => { aiTimer = undefined; dispatch(() => control.enemyStepDetailed(), `${phaseName(control.state.phase)} action`); }, reduced() ? 200 : 550);
     }
   }
   document.addEventListener("keydown", event => {
@@ -392,6 +418,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     destroy() {
       if (destroyed) return;
       destroyed = true; promotionPointerGuard.arm(); activePointerClick = undefined; listeners.abort(); stopTimer(); cancelWalk(); phaseAnimation?.cancel(); options.cancelPresentation?.();
+      phaseHistory.length = 0;
       journal.close(); confirmDialog.close(); root.remove();
     }
   };

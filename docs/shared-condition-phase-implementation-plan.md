@@ -549,3 +549,51 @@ This plan is documentation only. No new runtime checks have run for presentation
 wiring. No live conditions, save changes, RNG/reward changes, inferred FE7 timing,
 new art, reference inputs, pushes, merges or deployment are part of this worker.
 Parent owns publication and remote verification for each scoped checkpoint.
+
+### P0b presentation implementation checkpoint (2026-11-08)
+
+- [x] Shared command metadata now offers `invokeDetailed()` beside its unchanged
+  legacy `invoke()` result. The view consumes all detailed controller routes;
+  no central reducer, command legality, RNG/reward policy or saved field changed.
+- [x] The host snapshots and attempts its existing save before any receipt
+  capture, action-record callback or combat playback. Successful save hashes
+  remain pinned by the prior atomic-completion tests. Storage quota failures
+  retain their existing session-only warning and do not rerun the phase.
+- [x] The existing status header shows the latest committed phase summary after
+  playback. The existing Journal has a separate recent-phase section with
+  actual ordered refresh/healing facts, including clamped/full-HP Fort effects.
+  No new modal is introduced. It retains only detached strings for 20 phases,
+  at most 100 detail lines each, and clears them on disposal/reload. Original
+  action-session history is separate; phase effects never enter saved logs or
+  any reducer a second time. Plain-tile zero heals are omitted as display noise.
+- [x] Added pure formatter and actual-view/host tests for End Turn/cancel,
+  automatic Wait/combat/promotion, staff board/menu inputs, nested Trade/Take/Give
+  Back, Canto movement/Back/Wait, separate empty-AI completion, explicit/AI/action
+  failure/recovery, save-before-display/playback, detached metadata, quota,
+  repeated rendering, duplicate/stale callbacks, disposal, reload and bounds.
+  Existing promotion pointer handling is unchanged.
+- [x] Focused checks pass: **53 tests / 7 files**, `maxWorkers=2`, TypeScript and
+  whitespace checks. Log: `/tmp/fe7-phase-ui-focused.log`. New test fixture name
+  assertions were corrected during development; the reported run is green.
+- [x] Added two native source/package acceptance definitions. Their helper uses
+  the unmodified first ten orders from the existing original release plan:
+  ordinary attacks wound Garron on his authored Fort, and automatic advancement
+  heals exactly **5 HP**. Two pure route/save tests pass; no gameplay state,
+  balance, RNG or receipts are injected into the browser definitions.
+- [ ] Full presentation-head units/builds and independent review remain next.
+  The new native definitions are typechecked only. They have not run on source,
+  extracted package, browser, mobile, Safari or physical devices here. Local
+  browser/emulator execution remains denied and was not attempted.
+
+Separately, the parent reports independent checks on the immutable earlier core
+checkpoint `1cf90c9228ac4b16c4e45d0409dfcb6ba6fc0ee9`: **1,763 tests / 110
+files**, all **203 report/gate tests**, TypeScript and the guarded **142-file**
+build passed; read-only core review found no blocker. Evidence is in
+`/tmp/fe7-receipts-1cf-{units,reports,build}.log`. Those checks do **not** validate
+this later presentation implementation or its native acceptance definitions.
+
+Restart: review the scoped presentation changes, run full pure checks/types and
+all guarded builds on its immutable commit, then assign native source/package
+acceptance through the authorized separate route. Preserve the frozen earlier
+PRs, prototype-only phase semantics, unsupported-condition guards and P1/P3
+blocks. The worker commits locally; parent owns every push and remote check.
