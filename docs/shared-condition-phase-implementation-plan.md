@@ -325,3 +325,14 @@ visibility change, credential creation or new reference input is authorized.
 - Local browser/emulator execution remains denied and is not attempted. The
   linked browser-harness skill remains absent. Browser/reference acceptance
   stays a separate parent-owned gate, not implied by in-process unit checks.
+
+P0a failing-first checkpoint: the new 42-case controller suite has **26 expected
+failures and 16 passes** against the unchanged controller. Failures reproduce
+unsupported entering-phase status and valid history-cap overflow for Wait,
+item, staff, selected-weapon combat, counter-kill, direct combat, committed
+Trade/Take/Give Back, foot Rescue/Drop and Canto Wait. Full own controller fields
+and battle bytes expose the premature commit; unrelated positive behavior,
+promotion and explicit phase paths pass. `npx tsc --noEmit` passes. The actual
+view/host dispatch suite additionally has three expected failures and three
+passes, with pre-repair successful save-byte hashes retained. These deliberately
+red regression checkpoints precede the fix, not a claimed acceptance pass.
