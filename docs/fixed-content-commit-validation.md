@@ -79,3 +79,21 @@ union type; there are no reported diagnostics in this change's owned files.
 This is not a passed TypeScript check. Additional direct path/authority tests,
 focused compatibility suites and independent review are next. Browser/package/
 reference acceptance remains unrun and mandatory.
+
+## Alternate-path and compatibility checks
+
+Expanded the new suite to **31 tests**. Additional cases cover direct movement,
+reversible Back, Canto movement/Back, direct equip and retained Trade; invalid
+1,001-character history lines cannot publish through those routes. Successful
+state/selection bytes match an unregistered canonical controller exactly.
+Restart rejects history or changed trusted content before changing state or
+selection, including after a successful restart. Repeated Canto restoration
+preserves the anchor/rescue state and keeps the guard. Tower Seize succeeds at
+exactly 5,000 lines without inventing a phase receipt.
+
+Focused validation passed **227/227 tests across 9 files**, with
+`--maxWorkers=2`: the new suite, controller completion/phase receipts, battle
+snapshot, original campaign/support plans/Take persistence, and tactical-tower
+persistence/route suites. No full suite, build, browser or emulator was launched.
+Independent production review has been requested. TypeScript will be rerun after
+the other worker's in-progress test typing is resolved.

@@ -20,12 +20,12 @@ function snapshot(control: BattleController) {
     inspectedId: control.inspectedId, weaponId: control.weaponId, targetId: control.targetId,
     tradeUnitSlot: control.tradeUnitSlot, tradeTargetSlot: control.tradeTargetSlot, dropPosition: control.dropPosition});
 }
-function assertRejected(control: BattleController, invoke: () => unknown) {
+function assertRejected(control: BattleController, invoke: () => unknown, message = "Invalid original battle history") {
   const before = snapshot(control), bytes = JSON.stringify(before), root = control.state;
   const units = root.units, items = root.itemInstances, log = root.log, activation = root.activation;
   const actor = control.selectedId ? units[control.selectedId] : undefined;
   let published: unknown;
-  expect(() => { published = invoke(); }).toThrow("Invalid original battle history");
+  expect(() => { published = invoke(); }).toThrow(message);
   expect(published).toBeUndefined(); expect(snapshot(control)).toEqual(before);
   expect(JSON.stringify(snapshot(control))).toBe(bytes); expect(control.state).toBe(root);
   expect(root.units).toBe(units); expect(root.itemInstances).toBe(items);
@@ -185,6 +185,76 @@ describe("fixed-content precommit snapshot validation", () => {
     expect(control.state).toBe(root); expect(control.state).toEqual(expected); expect(control.state.turn).toBe(2);
     const saved = updateCanonicalTower(loaded.state, control.state); expect(saveCanonicalSecrets(store, saved)).toEqual({ok: true});
     expect(loadCanonicalSecrets(store)).toEqual({status: "valid", state: saved});
+  });
+
+  for (const route of ["movement", "reversible Back", "Canto movement", "Canto Back", "equip", "retained Trade"] as const)
+    test(`${route}: validates before live state or selection publication, retaining normal bytes`, () => {
+      const control = fixture();
+      let invoke: () => unknown;
+      if (route.startsWith("Canto")) {
+        select(control, "cavalier"); control.beginSupport("rescue"); control.clickTile(control.state.units.lord.position); control.confirmSupport();
+        expect(control.mode).toBe("canto");
+        if (route === "Canto Back") { control.clickTile({x: 2, y: 0}); invoke = () => control.cancelDetailed(); }
+        else invoke = () => control.clickTileDetailed({x: 2, y: 0});
+      } else if (route === "movement") {
+        control.clickTile(control.state.units.knight.position); invoke = () => control.clickTileDetailed({x: 2, y: 2});
+      } else if (route === "reversible Back") {
+        control.clickTile(control.state.units.knight.position); control.clickTile({x: 2, y: 2}); invoke = () => control.cancelDetailed();
+      } else if (route === "equip") {
+        select(control, "knight"); control.mode = "weapons";
+        invoke = () => control.executeDetailed({type: "equip", unitId: "knight", itemInstanceId: "knight-steel-sword"});
+      } else {
+        select(control, "knight"); control.beginSupport("trade"); control.clickTile(control.state.units.cavalier.position);
+        control.chooseTradeSlot(3); control.chooseTradeSlot(1); invoke = () => control.confirmSupportDetailed();
+      }
+      // These paths do not append history. An invalid pending runtime value must
+      // still not escape through an unguarded alternate publication path.
+      const log = [...control.state.log]; control.state.log = ["x".repeat(1001)];
+      assertRejected(control, invoke); control.state.log = log;
+      const root = control.state, before = snapshot(control), legacy = new BattleController(createOriginalScenario);
+      Object.assign(legacy, structuredClone(before));
+      const expected = route === "movement" ? legacy.clickTileDetailed({x: 2, y: 2})
+        : route === "Canto movement" ? legacy.clickTileDetailed({x: 2, y: 0})
+        : route === "equip" ? legacy.executeDetailed({type: "equip", unitId: "knight", itemInstanceId: "knight-steel-sword"})
+        : route === "retained Trade" ? legacy.confirmSupportDetailed() : legacy.cancelDetailed();
+      expect(invoke()).toEqual(expected); expect(control.state).toBe(root);
+      expect(snapshot(control)).toEqual(snapshot(legacy)); expect(JSON.stringify(snapshot(control))).toBe(JSON.stringify(snapshot(legacy)));
+      expect(() => validateBattleSnapshot(control.state, createOriginalScenario())).not.toThrow();
+    });
+
+  test("restart validates before replacement and cannot redefine its captured trusted template", () => {
+    const source = createOriginalScenario(), control = restoreBattleController(source, () => source);
+    select(control, "knight"); const root = control.state;
+    source.log = history(5001); assertRejected(control, () => control.restart());
+    source.log = createOriginalScenario().log; source.units.knight.stats.str++;
+    assertRejected(control, () => control.restart(), "Original base stats changed");
+    source.units.knight.stats.str--; control.restart();
+    expect(control.state).not.toBe(root); expect(control.state).toBe(source);
+    expect(control.state).toEqual(createOriginalScenario()); expect(control.mode).toBe("idle"); expect(control.inspectedId).toBeUndefined();
+    // The successful restart root is still mutable gameplay state, not authority.
+    select(control, "knight"); control.state.units.knight.stats.str++;
+    assertRejected(control, () => control.executeDetailed({type: "wait", unitId: "knight"}), "Original base stats changed");
+  });
+
+  test("repeated restore keeps committed support and Canto anchors guarded without replaying effects", () => {
+    let control = fixture(); select(control, "cavalier"); control.beginSupport("rescue"); control.clickTile(control.state.units.lord.position); control.confirmSupport();
+    control.clickTile({x: 2, y: 0});
+    control = restoreBattleController(control.state, createOriginalScenario);
+    expect(control.mode).toBe("canto"); expect(control.state.units.cavalier.position).toEqual({x: 1, y: 0});
+    control = restoreBattleController(control.state, createOriginalScenario);
+    for (const unit of Object.values(control.state.units)) if (unit.faction === "player") unit.hasActed = unit.id !== "cavalier";
+    control.state.log = history(5000);
+    assertRejected(control, () => control.executeDetailed({type: "wait", unitId: "cavalier"}));
+    expect(control.state.units.cavalier.rescuedUnitId).toBe("lord"); expect(control.state.units.lord.carriedBy).toBe("cavalier");
+  });
+
+  test("tower Seize remains legal at the exact history limit and has no invented phase receipt", () => {
+    const state = createTacticalTowerScenario(); state.units.bran.position = {x: 6, y: 0};
+    state.log = history(5000); const control = restoreBattleController(state, createTacticalTowerScenario);
+    select(control, "bran"); const root = control.state, expected = structuredClone(root);
+    const result = performAction(expected, {type: "seize", unitId: "bran"});
+    expect(control.executeDetailed({type: "seize", unitId: "bran"})).toEqual({result, phaseReceipts: []});
+    expect(control.state).toBe(root); expect(control.state).toEqual(expected); expect(control.finished).toBe(true); expect(control.state.log).toHaveLength(5000);
   });
 
   test("unregistered controllers retain their existing unbounded history behavior", () => {
