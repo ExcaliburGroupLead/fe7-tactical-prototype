@@ -451,3 +451,87 @@ Next: obtain the specified FE7 progression observations and policy tables, then
 implement EXP/WEXP/growth/promotion through one atomic original transaction and
 versioned event contract. Browser/ROM execution, earned progression, gameplay
 rank changes and campaign integration were not performed by this checkpoint.
+
+## Opt-in canonical transaction implementation (2026-11-08)
+
+`progression/runtime.ts` now provides a working registered-catalog runtime, not
+only an envelope readiness check. It is explicitly opt-in: existing/default GoT
+factories, canonical fixed v1 saves, and legacy saves are unchanged. The original
+`performAction`/`performActionDetailed` draft resolves battle exactly once, then
+applies progression before its single commit. Controller commands, combat
+confirmation and enemy AI carry the same optional trusted context. Phase changes
+validate that context but do not mint rewards.
+
+A runtime catalog supplies the trusted profile/template, eight explicit WEXP
+category slots, growth tables and a detached-facts adapter. The adapter must
+supply source-verified eligibility, damage markers, class powers, post-resolution
+item WEXP and battle counters before a real campaign can use it. The two neutral
+synthetic test catalogs explicitly choose their own metadata; their adapter is
+not evidence for named-cast or ROM reward inputs. No policy code is loaded from a
+save. Unknown/mismatching catalogs and malformed data reject the transaction.
+
+The registered level application is `fe7-ordinary-v1`, using the source-derived
+level transition helper, including growth on entering level20 and EXP255. Both
+EXP awards happen before actor-then-target growth. Max-HP growth does not heal
+current HP. Numeric WEXP, rather than cached letter ranks, controls item use for
+registered units. Promotion execution, real initial character metadata, staff
+EXP, exceptional combat contexts and the real-campaign adapter remain pending.
+
+The explicit RNG edition is `prototype-mulberry32-u16-v1`: growth draws uint16
+values from the existing saved uint32 prototype stream. Each draw is counted in
+the returned growth event and committed in that same draft. This is NOT FE7's
+three-word RNG stream and is not claimed to produce ROM-identical random
+sequences. Selecting this edition for any live campaign remains a rollout
+choice; it is selected only by the opt-in synthetic catalogs today.
+
+`operationSequence` is a bounded safe integer counting successful original
+commands with facts stage `action`, including Wait, Trade, and Finish Command.
+It is not an activation count or a reward ledger. Move, equipment selection,
+Cancel and snapshot normalization do not increment it or invoke award adapters.
+Each valid Attack/Staff command may call the adapter once. A rejected command
+commits nothing, including no sequence, HP, items, EXP, WEXP or RNG changes.
+Events are detached return values, never inputs to a second reducer. An invalid
+later growth policy rolls back the whole already-resolved combat draft.
+
+The explicit `shared-progression-runtime` snapshot v2 contains the battle and
+its metadata, validates against the supplied trusted catalog, and normalizes a
+tentative move/Canto on a copy through the original Cancel behavior. It never
+silently converts fixed v1 or the older opt-in envelope. Serialization preserves
+live state and the sequence, and resumption validates dynamic stats, carrying
+links and bounded numeric progression. Tests cover both catalogs, single combat
+resolution, counted growth, current-HP preservation, late failure rollback,
+missing/duplicate/mismatched metadata, preview/Cancel/save behavior, dynamic
+ranks, AI and controller entry points. Local full suite: 814 tests passed across
+73 files; TypeScript passed. Browser proof and production-build reruns are
+separate release gates, not claimed by these unit results.
+
+Follow-up validation: opt-in `ActionResult.progressionEvents` exposes the same
+committed detached events through controller/AI results, without changing fixed
+result shapes. Five repeated forecast/target/preview queries leave live state
+byte-identical; confirmation advances once and cannot be confirmed twice.
+Entering level20 still grows and displays only EXP needed to reach the cap.
+Overflowing the operation sequence and invalid saved EXP reject atomically.
+Reward participant level/faction/liveness inputs are checked against the same
+pre-award progression and resolved combat facts, so the first unit's level-up
+cannot contaminate the second unit's EXP calculation. Updated full local suite:
+817 tests across73 files; production Vite build and TypeScript passed (existing
+large-bundle warning only). Exact-head browser validation remains external.
+
+Additional edge coverage: committed Rescue plus a tentative Canto move survives
+snapshot normalization with the passenger links and exactly one operation;
+neither support nor its preview invokes reward adapters. Enemy-initiated combat
+uses the same transaction and awards/grows the surviving player defender after
+the ineligible enemy actor. A mismatching adapter participant flag rejects the
+resolved draft without committing battle or RNG. Runtime integration tests now
+14/14; these are synthetic orchestration checks, not new ROM observations.
+
+Transaction-facts correction: award adapters receive the internal resolver-stage
+facts, but returned `ActionFactsV1` is recaptured after progression and before
+the sole commit. Its `rngAfter` and participant `after` snapshots therefore match
+the final committed battle, including growth. The original strike/item effects
+are retained exactly; they are not reconstructed from grown stats. The existing
+`randomSource` identifies the action resolver's random-input selection; counted
+growth draws are separately exposed in progression events under the explicitly
+registered RNG edition. Regression tests compare all returned participant states
+and RNG with committed state, preserve exact strike effects, verify detached
+facts/events, and reject a post-growth profile-cap failure without any commit.

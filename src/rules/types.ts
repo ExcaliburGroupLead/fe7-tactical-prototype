@@ -1,3 +1,4 @@
+import type { ProgressionRuntimeState } from "./progression/runtime";
 export type Faction = "player" | "enemy" | "npc" | "neutral";
 export type Phase = "player" | "enemy" | "npc";
 export type MovementType = "foot" | "armor" | "cavalry" | "flier" | "bandit" | "pirate" | "mage";
@@ -142,6 +143,7 @@ export type Objective =
   | { type: "defend"; turns: number; tile?: Position };
 
 export interface GameState {
+  progression?: ProgressionRuntimeState;
   turn: number;
   phase: Phase;
   map: BattleMap;

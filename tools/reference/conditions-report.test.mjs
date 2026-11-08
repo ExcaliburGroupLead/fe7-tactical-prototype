@@ -74,3 +74,14 @@ test('near-limit conditions report uses compact bytes including its final newlin
   assert(Buffer.byteLength(JSON.stringify(lastValid,null,2))>CONDITIONS_REPORT_LIMIT);
   assert.throws(()=>serializeConditionsReport(report));
 });
+
+test('v2 continuation candidates require locked next-player-phase evidence and exact replay', () => {
+  const r=fixture(); r.schemaVersion=2;
+  for (const c of r.cases) Object.assign(c,{failureStage:null,continuationInputs:[],replayContinuationInputs:[]});
+  const c=r.cases[0], state=clone(c.timeline[1].state); state.locked=1;
+  c.timeline.splice(1,0,{frame:500,stage:'settle',state}); c.replayTimeline=clone(c.timeline);
+  c.continuationInputs=[{frame:500,key:'A'}]; c.replayContinuationInputs=clone(c.continuationInputs);
+  validateConditionsReport(r);
+  for (const mutate of [v=>v.cases[0].continuationInputs[0].key='START',v=>v.cases[0].continuationInputs[0].frame=501,v=>v.cases[0].replayContinuationInputs=[],v=>v.cases[0].failureStage='raw exception bytes']) { const bad=clone(r); mutate(bad); assert.throws(()=>validateConditionsReport(bad)); }
+  r.status='partial'; c.status='probe-error'; c.failureStage='completion'; c.reachedNextPlayerPhase=false; validateConditionsReport(r);
+});

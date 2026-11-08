@@ -5,6 +5,18 @@ Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/
 
 **Current work: November 8 recovery and exact-artifact acceptance.** The owner rejected below-map menus and dialogue. Release is paused while all play controls move into the viewport: visible grid, blue player/red enemy/green NPC/yellow temporary support presentation, simple unit/destination/action selection, fast real movement with pre-commit Back rollback, turn banners and working End Turn. Dialogue advances forward on screen taps; history lives in Journal. Character speech uses a named face from existing character sheets where available; narration is visually distinct with no misattributed face. The unfinished phrase “lets also make the” supplies no additional requirement.
 
+## Latest checkpoint: shared progression and acceptance
+
+This summary supersedes the older chronological check results below.
+
+- `f683558` passed all seven private browser/build jobs: source and immutable-package tactics, story/tutorial and canonical tower, plus validation. Actual tower PNG review then found a corrupt-save recovery notice overlapping the upper grid despite green tests. The notice now participates in measured layout; strengthened upper-route hit tests require a new browser run.
+- `8500551` passed validation, source tactics, source tower and packaged tower. Story and the remaining package jobs are still running at this checkpoint. Do not apply that older head's results to the code below.
+- Shared opt-in progression now commits through the original action/controller/AI transaction, with explicit catalog metadata, source-derived EXP/WEXP/growth/level policies, distinct v2 persistence and detached committed events. Final action facts describe the actual post-growth state/RNG. Existing campaigns and fixed v1 saves are unchanged. The explicit prototype RNG edition is not a claim of ROM-identical randomness or a live campaign rollout.
+- Exact committed code through `cf2656c` passes 822 unit tests, TypeScript, 45 report tests and the guarded 142-file build. Independent private jobs now cover Take, combat progression, conditions, Trade-after-Take and isolated growth probes. New probe execution and browser/PNG acceptance of this checkpoint remain pending publication/CI.
+- Actual combat reference cases replay exactly (+10 normal EXP, +30 lethal EXP, +1/+2 WEXP and a level transition). Complete growth edge-case probes are authored, not executed. The initial condition timelines did not reach an unlocked next phase, so they prove no status timing; a bounded recorded-input continuation is prepared. No unsupported condition guard was removed.
+
+Continue the new exact-head browser and sanitized reference runs, inspect PNGs, fix failures, then complete staff/progression metadata, promotion, status/fog/weather, campaign/recruitment and remaining AI fidelity. The tutorial story choice, hosting/access approval and physical-device acceptance remain distinct open gates. No merge, deployment, new ROM or raw reference upload is authorized.
+
 ## Sources and integration choices
 - Visual/release baseline: `8ec0674e364794ac78a356e208b103043f18a627`; source release head `c0550f89ab1fe9cfd419ab5d96484e376c1719e6`.
 - Imported two later chapter sources, their tests, 53 selected runtime PNGs and source/adaptation metadata from story head `61166d2e9770228273de8074fe75c28184eb17e0`. The newer interactive prologue/tutorial/save contracts are retained, not replaced by the divergent story copy.

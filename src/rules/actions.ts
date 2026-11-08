@@ -1,3 +1,4 @@
+import { applyRuntimeProgression, validateRuntimeProgression, type ProgressionContext, type ProgressionEvent } from "./progression/runtime";
 import type { GameState, Position } from "./types";
 import { captureActionFacts, type ActionEffectFact, type ActionFactsV1 } from "./actionFacts";
 import { forecastCombat, resolveCombat, resolveCombatDetailed } from "./combat";
@@ -21,10 +22,10 @@ export type GameAction =
   | { type: "useItem"; unitId: string; itemInstanceId: string }
   | { type: "seize"; unitId: string };
 
-export type ActionResult =
+export type ActionResult = (
   | { kind: "none" }
   | { kind: "combat"; rounds: ReturnType<typeof resolveCombat>["rounds"] }
-  | { kind: "objective"; victory: "seize" };
+  | { kind: "objective"; victory: "seize" }) & { progressionEvents?: ProgressionEvent[] };
 
 function requireRule(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -212,7 +213,11 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
 }
 
 // Resolve on a draft so rejected commands cannot partially mutate a battle.
-export function performAction(state: GameState, action: GameAction): ActionResult {
+export function performAction(state: GameState, action: GameAction, context?: ProgressionContext): ActionResult {
+  if (state.progression) {
+    const {result, progressionEvents} = performActionDetailed(state, action, context);
+    return {...result, progressionEvents};
+  }
   const draft = structuredClone(state);
   const result = applyAction(draft, action);
   Object.assign(state, draft);
@@ -221,13 +226,18 @@ export function performAction(state: GameState, action: GameAction): ActionResul
 
 /** Additive successful-transaction facts. The result, draft and RNG commit once;
  * legacy performAction and query APIs retain their public shapes and semantics. */
-export function performActionDetailed(state: GameState, action: GameAction): { result: ActionResult; facts: ActionFactsV1 } {
+export function performActionDetailed(state: GameState, action: GameAction, context?: ProgressionContext): { result: ActionResult; facts: ActionFactsV1; progressionEvents: ProgressionEvent[] } {
+  validateRuntimeProgression(state, context);
   const draft = structuredClone(state);
   const effects: ActionEffectFact[] = [];
   const result = applyAction(draft, action, effects);
-  const facts = captureActionFacts(state, draft, action, effects);
+  const resolverFacts = captureActionFacts(state, draft, action, effects);
+  const progressionEvents = applyRuntimeProgression(draft, resolverFacts, context);
+  // Award adapters need pre-growth resolver facts; callers receive facts about
+  // the complete committed transaction. Strike effects remain resolver-exact.
+  const facts = draft.progression ? captureActionFacts(state, draft, action, effects) : resolverFacts;
   Object.assign(state, draft);
-  return { result, facts };
+  return { result, facts, progressionEvents };
 }
 
 export function actionError(state: GameState, action: GameAction): string | undefined {

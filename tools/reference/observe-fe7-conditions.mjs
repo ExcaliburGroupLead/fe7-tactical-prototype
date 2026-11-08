@@ -57,7 +57,7 @@ const prepare = async id => {
 };
 const openMenu = async downs => { stage = 'input'; await cursor(0, 0); await press('A', 40); for (let n = 0; n < downs; n++) await press('DOWN'); };
 const leftPlayer = state => state.chapter === 12 && (state.phase !== 0 || state.turn > 1);
-const report = {schemaVersion: 1, kind: 'fe7-conditions-exploratory', status: 'complete', capturedAt: new Date().toISOString(),
+const report = {schemaVersion: 2, kind: 'fe7-conditions-exploratory', status: 'complete', capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? '') ? process.env.GITHUB_SHA : null,
   reference: historical.reference, emulator: {version: ref.ready.version, sourceCommit: MGBA_COMMIT},
   provenance: {baselineSha256: hash(baseline), historicalManifestSha256: hash(historicalBytes), layout: CONDITION_PINS}, routeSearch: [], route: null, cases: []};
@@ -78,26 +78,33 @@ try {
   }
   assert(report.route, 'No phase-advancing map-menu candidate found');
   for (const id of CONDITION_CASES) {
-    const entry = {id, status: 'observed', setup: null, timeline: [], replayTimeline: [], reachedNextPlayerPhase: false, replayReachedNextPlayerPhase: false}; report.cases.push(entry);
+    const entry = {id, status: 'observed', setup: null, timeline: [], replayTimeline: [], reachedNextPlayerPhase: false, replayReachedNextPlayerPhase: false, failureStage: null, continuationInputs: [], replayContinuationInputs: []}; report.cases.push(entry);
+    let failureStage = 'setup';
     try {
-      const run = async values => {
-        timeline = null; const setup = await prepare(id); timeline = values; await sample(true);
-        stage = 'idle'; for (let n = 0; n < 60; n++) await frames(4); await sample(true);
-        await openMenu(report.route.menuDowns);
+      const run = async (values, continuationInputs) => {
+        failureStage = 'setup'; timeline = null; const setup = await prepare(id); entry.setup ??= setup; timeline = values; await sample(true);
+        failureStage = 'idle'; stage = 'idle'; for (let n = 0; n < 60; n++) await frames(4); await sample(true);
+        failureStage = 'menu'; await openMenu(report.route.menuDowns);
         for (let n = 0; n < report.route.confirmPresses; n++) { await press('A', 0); if (n + 1 < report.route.confirmPresses) await frames(300); }
-        stage = 'settle'; let stable = 0, reached = false;
-        for (let n = 0; n < 600; n++) {
+        failureStage = 'settle'; stage = 'settle'; let stable = 0, lockedPlayerFrames = 0, reached = false;
+        for (let n = 0; n < 1500; n++) {
           const current = await frames(4);
           if (current.chapter === 12 && current.phase === 0 && current.turn === 2 && current.locked === 0) stable += 4; else stable = 0;
+          // A is a bounded continuation candidate, not an asserted dialogue handler.
+          // Never send it in an unlocked player phase or during an enemy phase.
+          if (current.chapter === 12 && current.phase === 0 && current.turn === 2 && current.locked > 0) lockedPlayerFrames += 4; else lockedPlayerFrames = 0;
+          if (lockedPlayerFrames >= 240 && continuationInputs.length < 12) {
+            continuationInputs.push({frame, key: 'A'}); await sample(true); await press('A', 0); lockedPlayerFrames = 0;
+          }
           if (stable >= 120) { reached = true; break; }
         }
         await sample(true); timeline = null; return {setup, reached};
       };
-      const first = await run(entry.timeline); entry.setup = first.setup; entry.reachedNextPlayerPhase = first.reached;
-      const replay = await run(entry.replayTimeline); entry.replayReachedNextPlayerPhase = replay.reached;
-      assert(first.reached && replay.reached); assert.deepEqual(first.setup, replay.setup); assert.deepEqual(entry.timeline, entry.replayTimeline);
+      const first = await run(entry.timeline, entry.continuationInputs); entry.setup = first.setup; entry.reachedNextPlayerPhase = first.reached;
+      const replay = await run(entry.replayTimeline, entry.replayContinuationInputs); entry.replayReachedNextPlayerPhase = replay.reached;
+      failureStage = 'completion'; assert(first.reached && replay.reached); failureStage = 'replay'; assert.deepEqual(entry.continuationInputs, entry.replayContinuationInputs); assert.deepEqual(first.setup, replay.setup); assert.deepEqual(entry.timeline, entry.replayTimeline);
       console.log(`OBSERVED conditions ${id}: actual phase input and exact timeline replay`);
-    } catch { timeline = null; entry.status = 'probe-error'; report.status = 'partial'; console.error(`Conditions ${id} incomplete; no timing, damage or cure rule accepted.`); }
+    } catch { timeline = null; entry.status = 'probe-error'; entry.failureStage = failureStage; report.status = 'partial'; console.error(`Conditions ${id} incomplete; no timing, damage or cure rule accepted.`); }
   }
 } catch { report.status = 'partial'; console.error('Conditions phase route incomplete; no normal-input acceptance claimed.'); }
 finally {

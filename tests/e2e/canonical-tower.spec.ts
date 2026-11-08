@@ -379,6 +379,7 @@ test("a malformed canonical save survives real story and tower input until an ex
   await enterTower(frame);
   await expect(frame.locator("#canonical-tower-save")).toHaveAttribute("data-failed", "true");
   await capture(page, "protected-save-recovery");
+  await fittedBoard(frame, "idle");
   await preview(frame, [1, 6], [5, 5]);
   await activate(frame.locator("#original-wait"));
   await expect(frame.locator("#pov-phase")).toHaveText("Player Phase · Turn 2");
@@ -386,8 +387,24 @@ test("a malformed canonical save survives real story and tower input until an ex
   expect(await raw(page)).toBe(invalid);
   await unchanged();
 
+  // A protected save must not cover the upper route or require replacement to play.
+  for (const leg of [
+    { from: [5, 5], to: [4, 3], turn: 3 },
+    { from: [4, 3], to: [1, 1], turn: 4 },
+    { from: [1, 1], to: [6, 1], turn: 5 }
+  ] as const) {
+    await preview(frame, leg.from, leg.to);
+    await activate(frame.locator("#original-wait"));
+    await expect(frame.locator("#pov-phase")).toHaveText(`Player Phase · Turn ${leg.turn}`);
+    expect(await raw(page)).toBe(invalid);
+  }
+  await fittedBoard(frame, "idle");
+  await activate(frame.locator("#pause-open"));
   const replace = frame.getByRole("button", { name: "Replace saved chapter and restart", exact: true });
   await expect(replace).toBeVisible();
+  await replace.scrollIntoViewIfNeeded();
+  await fits(frame, ["#menu-dialog", "#story-save-status", "#panel-pause .story-checkpoint button:not([hidden])"]);
+  await capture(page, "protected-save-menu");
   const dismissed = page.waitForEvent("dialog").then(async dialog => {
     expect(dialog.type()).toBe("confirm");
     expect(dialog.message()).toContain("Other chapter and tactical saves will not change");
@@ -395,7 +412,7 @@ test("a malformed canonical save survives real story and tower input until an ex
   });
   await activate(replace);
   await dismissed;
-  await position(frame, 5, 5);
+  await position(frame, 6, 1);
   expect(await raw(page), "Cancel preserves the invalid checkpoint and current session").toBe(invalid);
 
   const confirmed = page.waitForEvent("dialog").then(async dialog => {

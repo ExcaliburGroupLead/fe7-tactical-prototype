@@ -42,7 +42,7 @@ export function mountTacticalTower(host: HTMLElement, options: TacticalTowerView
   function line(parent: HTMLElement, text: string) { const p = document.createElement("p"); p.textContent = text; parent.append(p); }
   function persist() {
     const result = options.commit(controller.state, events);
-    save.textContent = result.ok ? "Committed route and heard exchanges saved. Uncommitted movement returns to its starting square on reload." : result.message;
+    save.textContent = result.ok ? "Committed route and heard exchanges saved. Uncommitted movement returns to its starting square on reload." : `${result.message} Open Menu for saved-chapter recovery.`;
     save.dataset.failed = String(!result.ok);
   }
   function openJournal() {
@@ -116,7 +116,7 @@ export function mountTacticalTower(host: HTMLElement, options: TacticalTowerView
   // suppression survives the passage change caused by the pointer release.
   removeTap = installStoryTap(content, {canAdvance: () => !disposed && !options.paused() && !journal.open && tacticalTowerMode(controller.state, events) === "listening",
     revision: () => String(events.heard), advance: () => acknowledge(events.heard)});
-  save.textContent = options.initialSaveWarning ?? "Original grid movement · provisional character profile · committed route and heard exchanges resume after reload.";
+  save.textContent = options.initialSaveWarning ? `${options.initialSaveWarning} Open Menu for saved-chapter recovery.` : "Original grid movement · provisional character profile · committed route and heard exchanges resume after reload.";
   save.dataset.failed = String(Boolean(options.initialSaveWarning));
   renderMode();
   return {

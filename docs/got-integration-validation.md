@@ -1,5 +1,17 @@
 # Integration verification
 
+## Latest validation checkpoint
+
+Earlier chronological results below remain historical, not current-head acceptance.
+
+- All seven jobs at `f683558` succeeded in [run 42430257707](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430257707). Tower source/package each passed 4/4; actual PNG review identified an additional recovery-banner obstruction. Its layout fix and full upper-grid hit assertions are committed but not yet browser-validated.
+- At `8500551`, [run 42430912519](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430912519) has passed validation, source tactics and both tower jobs. Source story and packaged tactics/story are still running at this checkpoint.
+- Exact isolated committed code through `cf2656c`: **822/822 units across 73 files**, TypeScript, **45/45 report tests**, guarded production build **142 files**, all pass. This includes atomic opt-in progression, final-state action facts, cancel/forecast purity, enemy-counter rewards, Rescue/Canto snapshots, detached events and rollback after growth validation failure. Bundle-size warnings remain non-failing.
+- [Mechanics run 42430912304](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430912304) at `8500551`: Take and progression succeed; conditions observation fails its next-unlocked-phase condition and publishes only validated partial facts. Exact replay of unchanged status/duration under a lock is not status implementation evidence. A bounded input-continuation repair awaits a new run.
+- Added independent Trade and isolated growth jobs keep private same-repository execution, pinned existing inputs, no persistent credentials, exact one-file sanitized outputs, cleanup and non-cancelling active runs. Five-job YAML and artifact-boundary tests pass locally. New Trade/growth probes have **not executed** at this checkpoint.
+
+Fixed legacy/canonical save bytes are preserved. Live progression requires verified catalog/reward inputs and a deliberate RNG edition; no existing game silently gains new progression. Physical Mac/Safari and physical mobile, tutorial story choice and hosting/access authorization remain open. Local Chromium was not retried.
+
 ## Current checkpoint
 
 The primary browser entry `got-game.html` now opens the tactical release, a chapter menu, both imported authored chapters, and the visual workshop. Story scenes remain isolated in same-origin frames with source/content validation. Wolves continues to Secrets; Secrets returns to the existing tactical checkpoint. The tutorial also offers a story continuation from the first briefing. Named cast is used in authored scenes and visual review, not silently assigned tactical stats.

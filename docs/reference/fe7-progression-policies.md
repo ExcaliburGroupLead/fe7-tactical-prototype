@@ -104,3 +104,20 @@ inputs rather than reverse-solving from an EXP result; establish canonical
 item/category and strike-counter adapters; add runtime boundary cases for
 misses, multiple strikes, breakage and rank caps. Keep growth/RNG and promotion
 unimplemented until their complete policy and application order are verified.
+
+## Richer recorded-input checkpoint
+
+Actual sanitized v3 run42430912304, artifact13597432608, SHA256
+`3c08aa50cffc15589f02cac032e46b2c28370e480ca94a9b9b2c8574aae51cb6`
+records actor/target classPower3, both unpromoted and not thief/boss/assassin.
+`recordedProgression.test.ts` now calculates normal round EXP10 from the
+recorded values, replacing inference for that specific comparison. It also
+compares the matching level crossing and numeric WEXP rank mapping of the
+actual31→32/33 samples.
+
+Full WEXP award inputs (post-resolution item WEXP, counter and class-base
+ranks) are not in v3; no synthetic substitute was used to call the award
+calculator. Likewise uncaptured final-boss/resolver flags are not silently
+fabricated to label a full combat-EXP comparison runtime-proven. The observed
+lethal total30 remains evidence, with its complete input comparison pending.
+The observer has the precise additional capture request.

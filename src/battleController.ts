@@ -1,3 +1,4 @@
+import type { ProgressionContext } from "./rules/progression/runtime";
 import type { GameState, Position } from "./rules/types";
 import { actionError, performAction, type GameAction, type ActionResult } from "./rules/actions";
 import { forecastCombat } from "./rules/combat";
@@ -19,7 +20,7 @@ export class BattleController {
   tradeTargetSlot?: number;
   dropPosition?: Position;
 
-  constructor(private factory: () => GameState) { this.state = factory(); }
+  constructor(private factory: () => GameState, private progressionContext?: ProgressionContext) { this.state = factory(); }
 
   get finished(): boolean { return Object.keys(evaluateObjective(this.state)).length > 0; }
 
@@ -33,7 +34,7 @@ export class BattleController {
         this.mode = "move";
       }
     } else if ((this.mode === "move" || this.mode === "canto") && this.selectedId) {
-      performAction(this.state, { type: "move", unitId: this.selectedId, to: position });
+      performAction(this.state, { type: "move", unitId: this.selectedId, to: position }, this.progressionContext);
       this.mode = this.state.activation?.canto ? "canto-command" : "command";
     } else if (this.mode === "target" && unit && this.targets().includes(unit.id)) {
       this.targetId = unit.id;
@@ -140,7 +141,7 @@ export class BattleController {
   previewState(): GameState {
     const draft = structuredClone(this.state);
     if (this.selectedId && this.weaponId && getItemDefinition(draft, this.weaponId).itemType === "weapon") {
-      performAction(draft, { type: "equip", unitId: this.selectedId, itemInstanceId: this.weaponId });
+      performAction(draft, { type: "equip", unitId: this.selectedId, itemInstanceId: this.weaponId }, this.progressionContext);
     }
     return draft;
   }
@@ -166,14 +167,14 @@ export class BattleController {
   confirmCombat(): ActionResult {
     if (this.mode !== "forecast" || !this.targetId || !this.selectedId || !this.weaponId) throw new Error("No forecast to confirm");
     const draft = this.previewState();
-    const result = performAction(draft, { type: "attack", attackerId: this.selectedId, defenderId: this.targetId });
+    const result = performAction(draft, { type: "attack", attackerId: this.selectedId, defenderId: this.targetId }, this.progressionContext);
     this.state = draft;
     this.finishAction();
     return result;
   }
 
   execute(action: GameAction): ActionResult {
-    const result = performAction(this.state, action);
+    const result = performAction(this.state, action, this.progressionContext);
     this.clearSupportSelection();
     if (this.state.activation?.canto) {
       this.selectedId = this.state.activation.unitId;
@@ -203,13 +204,13 @@ export class BattleController {
       this.clearSupportSelection();
     }
     else if (this.mode === "canto-command" && this.selectedId) {
-      performAction(this.state, { type: "cancel", unitId: this.selectedId });
+      performAction(this.state, { type: "cancel", unitId: this.selectedId }, this.progressionContext);
       this.mode = "canto";
     }
     else if (this.mode === "command" && this.selectedId) {
       if (this.state.activation?.committed) this.execute({ type: "finish-command", unitId: this.selectedId });
       else {
-        performAction(this.state, { type: "cancel", unitId: this.selectedId });
+        performAction(this.state, { type: "cancel", unitId: this.selectedId }, this.progressionContext);
         this.mode = "move";
       }
     } else if (this.mode === "move") this.clearSelection();
@@ -217,15 +218,15 @@ export class BattleController {
 
   endPhase(): void {
     if (this.mode !== "idle" || this.state.phase !== "player") throw new Error("Finish or cancel the active unit first");
-    advancePhase(this.state);
+    advancePhase(this.state, this.progressionContext);
     this.clearSelection();
   }
 
   enemyStep(): ActionResult[] {
     if (this.finished || this.state.phase === "player") return [];
     const unit = availableUnits(this.state)[0];
-    if (unit) return runAiUnit(this.state, unit.id);
-    advancePhase(this.state);
+    if (unit) return runAiUnit(this.state, unit.id, this.progressionContext);
+    advancePhase(this.state, this.progressionContext);
     return [];
   }
 
@@ -244,6 +245,6 @@ export class BattleController {
 
   private finishAction(): void {
     this.clearSelection();
-    if (!this.finished && this.state.phase === "player" && !availableUnits(this.state).length) advancePhase(this.state);
+    if (!this.finished && this.state.phase === "player" && !availableUnits(this.state).length) advancePhase(this.state, this.progressionContext);
   }
 }

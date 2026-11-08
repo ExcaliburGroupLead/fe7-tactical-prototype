@@ -136,3 +136,30 @@ jobs and rejects additional uploads or paths. All three report suites pass
 **34/34** local tests, including conditions near-cap compact encoding with its
 newline. YAML parses and exposes exactly the intended three jobs. Actual reference
 execution and observation interpretation remain pending private CI publication.
+
+## First actual conditions run and bounded recovery
+
+Private run [42430912304](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430912304),
+head `8500551501fc8016fc1dc15aad599934dfa2c778`, job 128579378588,
+produced sanitized artifact 13596914957. Its single JSON was inspected, not raw
+emulator artifacts. Original baseline passed 23 checks. All four condition trials
+were partial because the final unlocked-player-phase gate failed, **not** because
+replay differed: all four timelines were identical on replay.
+
+Observed inputs Down four times then A advanced phases 0 → 128 → 64 → 0, reaching
+turn 2 at relative frame 1864. Lock remained one until the bound at frame 3376.
+No HP, status, or duration transition occurred in any trial. All began at unit 1
+position (15,11), HP 13/18. The selected terrain was ID 11, healing percentage
+10 and cure flag true. This verifies table selection, not application of healing
+or cure. There is no accepted poison or expiry timing result yet.
+
+The recovery observer retains the original complete-proof requirements and
+adds at most 12 recorded A continuation candidates, only after 240 sustained
+frames of locked chapter-12 player turn 2. It extends the bounded settle window
+to 6,000 frames. A possible phase event/dialogue wait is a hypothesis, not a
+verified diagnosis; no event flags or phase state are modified. The report v2
+records each candidate's frame/key and requires a matching locked-state sample,
+minimum spacing and exact replay. It also exposes only allowlisted failure-stage
+codes, never exception strings. V1 historical reports remain readable. Completion
+still requires unlocked player turn 2 stable for 120 frames and identical full
+replay. Eleven conditions tests pass; revised runtime execution remains pending.

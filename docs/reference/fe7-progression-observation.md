@@ -198,3 +198,106 @@ metadata, unknown-field rejection and old-schema boundaries. Both real prior
 reports validate with the new sanitizer. Node syntax and whitespace checks pass.
 Schema-v3 metadata requires the next actual private run before source-policy
 fixtures can use it; it was not retroactively added to the successful v2 report.
+
+### Rich metadata accepted on the private runner
+
+Run [42430912304](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430912304),
+progression job `128579378549`, succeeded at branch head `8500551501fc8016fc1dc15aad599934dfa2c778`.
+Artifact `13597432608` contains only the schema-v3 sanitized report. Its JSON
+SHA256 is `3c08aa50cffc15589f02cac032e46b2c28370e480ca94a9b9b2c8574aae51cb6`.
+The strict validator passes all four observed cases and exact replays. Actor3
+and target135 both have classPower3, and combined promoted/boss/thief/assassin
+flags are all false. The previously recorded EXP/WEXP/stat results are unchanged.
+These are actual sampled metadata, not a divisor inferred from the EXP result.
+Item-specific WEXP, class-base rank and further reward eligibility metadata
+remain outside this observation; full reward-policy acceptance is not implied.
+
+## Isolated growth/RNG checkpoint package (authored, not executed)
+
+The normal-input driver supports bounded frame stepping, memory reads/writes
+and isolated ROM calls. It has no PC breakpoint/trace command. Whole-battle RNG
+snapshots cannot isolate level-up draws. A separate observer therefore uses the
+existing isolated-call path and does **not** claim it traced normal play.
+
+New modules: `observe-fe7-progression-growth.mjs`,
+`progression-growth-report.mjs`, and `progression-growth-report.test.mjs`.
+They leave the ordinary four-case observer and game runtime unchanged.
+
+Verified sources at the same pinned commit:
+
+- `asm/code.s`, blob `3ea1de67022f380e37e78f1a588fd3cf1d47c8e3`: growth entry
+  `08029660`, one BattleUnit pointer argument; EXP9, level8, status0xc,
+  growth results0x73..0x79; cap helper `08029970` reads the actual `GetUnit(id)`
+  slot. `BattleApplyExpGains` establishes actor address `0203a3f0`.
+- `asm/code_1.s`, blob `5967caa0d4a332d30ff0f5daa096c95fc452fb00`:
+  `NextRN08000be0` reads three unsigned16 words at `03000000`,2,4;
+  `RandNext_10008000e04` scales its returned raw16 by100/65536.
+- The already verified unit/PInfo/JInfo layout supplies unit fields, seven
+  personal growth bytes and five class stat caps. HP60/player and LCK30 are
+  explicit constants in the cap helper, not imported FE8 defaults.
+
+Each of five probes reloads the original baseline. It copies unit3 to a
+zero-initialized battle record, sets EXP100 and controlled growth boost state,
+and points its PInfo to disposable RAM `0203f000` containing a private local
+copy with explicit replacement growth rates. This address is chosen scratch
+storage, not a claimed recovered game structure. ROM bytes are never modified
+or published. The capped probe changes the real unit3 stat fields too, because
+the cap helper reads that slot; all cases are discarded on the next reload.
+No normal input resumes after an isolated call.
+
+Cases: all-zero rates; all100 rates; all100 rates at every cap; an initial
+seven-roll failure followed by first retry HP success; zero base rates with
+boost active, where all first seven rolls fail even+5 and a later roll is below5.
+The latter distinguishes base-rate retries from incorrectly reapplying the boost.
+A bounded source-backed seed search picks explicit three-word states with those
+properties. It never converts the engine's synthetic uint32 RNG into FE7 state.
+
+Capture samples directly before/after the growth call, then reloads and repeats
+it for exact replay. A separate reload invokes the actual ROM NextRN21 times,
+recording only numeric returned raw16, scaled percent and three-word states.
+A unique stream state must match the post-growth state, proving bounded draw
+consumption independently from a guessed reward formula. All returned draws
+are also checked against the pinned recurrence. This observes isolated behavior;
+it is not an instruction-level trace assigning each internal call to a stat.
+
+The strict standalone report requires exact keys, provenance, seed/setup,
+replay, transition stream and unique count proof. It uses the same128KiB compact
+byte limit including newline and a fresh one-file directory. Partial errors
+retain only bounded stage enums; raw source, RAM, logs, screenshots and states
+are never artifact candidates. Synthetic tests cover recurrence, distinguishing
+seeds, rejection boundaries, partial handling and actual compact file publication.
+Twenty progression tests pass (14 ordinary +6 isolated); syntax checks pass.
+No isolated growth observation has executed yet.
+
+Parent-owned CI integration, after baseline generation, should run:
+
+```
+node --test tools/reference/progression*-report.test.mjs
+node tools/reference/observe-fe7-progression-growth.mjs reference-roms/fe7-us.gba
+node tools/reference/progression-growth-report.mjs .local-reference/fe7-us/progression-growth-observations.json progression-growth-report/fe7-progression-growth-observations.json
+```
+
+Upload only that one sanitized JSON in a separate private artifact. The next
+gate is a real successful runner report, review of each gain vector and unique
+draw count against source, then independent policy comparisons. Normal-input
+per-routine tracing, red-unit caps, level20 behavior and more growth-rate cases
+remain unclaimed. No campaign defaults or existing random engine changed here.
+
+### Isolated growth CI wiring
+
+The package is now wired as the fifth independent private mechanics job,
+`observe-progression-growth`. It recreates the pinned baseline, runs only the
+isolated probe, validates even a bounded partial capture, uploads only
+`progression-growth-report/fe7-progression-growth-observations.json` after
+sanitizer success, then removes ephemeral local inputs. No job depends on the
+others, and `cancel-in-progress: false` remains unchanged. The exact per-job
+artifact allowlist includes this one path/name pair, with no wildcard expansion.
+All45 reference report tests pass, and YAML parsing confirms five independent
+jobs with cancellation disabled. Runner execution is still pending.
+
+For actual combat WEXP comparison, the remaining source-backed capture inputs
+are the battle WEXP counter0x7b, post-resolution weapon0x48 and its item-table
+WEXP0x20, plus class base weapon ranks0x2c..0x33. Do not reverse-solve these from
+observed+1/+2. Full EXP comparisons additionally need finalBoss combined
+attribute0x01000000 and positive-damage battle flag0x7c. These metadata are not
+silently assumed by the isolated growth job and do not block its execution.

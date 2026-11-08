@@ -1,3 +1,4 @@
+import { fe7WeaponRank } from "./progression/weaponExperience";
 import type { GameState, ItemDefinition, Position, Stats, Unit, WeaponDefinition } from "./types";
 
 export function positionKey(position: Position): string {
@@ -28,7 +29,10 @@ export function canUseItem(state: GameState, unitId: string, itemId: string): bo
   if (!item) return false;
   if (item.itemType === "item") return true;
   if (unit.statuses.some((s) => s.type === "silence") && (item.itemType === "staff" || item.damageKind === "magical")) return false;
-  const rank = state.classes[unit.classId].weaponRanks?.[item.itemType === "staff" ? "staff" : item.weaponType];
+  const category = item.itemType === "staff" ? "staff" : item.weaponType;
+  const progression = state.progression?.units[unitId];
+  const rank = progression ? fe7WeaponRank(progression.weaponExperience[category] ?? 0) ?? undefined
+    : state.classes[unit.classId].weaponRanks?.[category];
   return rank !== undefined && "EDCBAS".indexOf(rank) >= "EDCBAS".indexOf(item.rank);
 }
 

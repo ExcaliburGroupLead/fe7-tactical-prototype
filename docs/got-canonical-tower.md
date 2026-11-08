@@ -309,3 +309,30 @@ The matching source tower job also closed: 2/4 passed (desktop and touch full
 routes), with only the two malformed-save cases failing at the same preservation
 warning. The mobile tile-center failure was specific to the immutable-package
 run; source success does not erase that package failure or the visibly tiny grid.
+
+### Exact-head acceptance and visual recovery follow-up (November 8)
+
+At `f683558634c4d634cbe38b8ab2e60c7ee650f404`, integrated run `42430257707`
+passed all four canonical source cases (job `128577778009`) and all four
+immutable-package cases (job `128577778049`). Package SHA-256 was
+`c5ed0153c68cc701a4631c4db035055cc98cb828382cd24ee7e8ff6fb3ceebb7`.
+The small packaged tower screenshot artifact `13597183834` contains persisted
+PNG captures. Reviewed desktop/mobile idle, mobile movement commands, portrait
+dialogue, protected-save recovery and the unchanged ending. The normal mobile
+board now has readable, distinct cells and the controls and dialogue fit.
+
+Pixel review nevertheless found that the malformed-save recovery banner covered
+upper map rows. The prior recovery test only exercised lower rows before reset,
+so those green gates did not establish that a protected-save session could finish
+the route. During the canonical climb the checkpoint controls now live in Menu,
+with an explicit recovery direction in the visible save warning. They return to
+the story playfield outside the climb. No invalid save is replaced implicitly.
+The regression now checks all tile centers during protected-save play, earns the
+upper route with real movement, verifies unchanged invalid bytes, and captures
+the recovery menu before testing cancel and explicit confirmed replacement.
+
+For this follow-up, 16 focused tests, TypeScript, the guarded 142-file build,
+four-case browser discovery and diff checks pass locally. Updated source/package
+browser execution and fresh recovery pixels remain pending. No local browser
+retry, deployment, physical Safari verification or wider-engine completion is
+claimed by this checkpoint.

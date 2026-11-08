@@ -405,6 +405,10 @@ function ensurePresentation(): void {
   const active = canonicalTower && model.state.stage === "climb";
   document.body.dataset.canonicalTowerActive = String(active);
   towerHost.hidden = !active;
+  // Recovery remains available in Menu without covering playable grid cells.
+  const checkpoint = $(".story-checkpoint");
+  const checkpointHost = active ? $("#panel-pause") : playfield;
+  if (checkpoint.parentElement !== checkpointHost) checkpointHost.append(checkpoint);
   if (active) {
     document.body.dataset.povRelease = "true";
     if (!towerView) {
