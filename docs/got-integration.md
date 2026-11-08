@@ -28,11 +28,13 @@ on `codex/phase-transaction-continuation`; earlier candidates stay frozen.
   settings change is pending. [Blocker](reference/pr5-browser-runner-blocker-2026-11-08.md).
 - **PR #6, shared-engine continuation:** atomic ordinary action/automatic-phase
   completion and save-first detached phase receipts are implemented and
-  independently reviewed. Published implementation `0124115397b4d4cc69735cfcef51fcfbc1bb6051`
-  (local `a089dae`) passes 1,786 isolated units / 113 files, 284 Node report/gate
-  tests, TypeScript and the guarded 142-file release build. The extra synthetic
+  independently reviewed. The latest accepted synthetic-model correction is
+  `9ec8914a4c9467b7e5a003e4be1836ab8a980189` (local `18b027e`): 1,786 isolated
+  units / 113 files, 319 Node report/gate tests, TypeScript and the guarded
+  142-file release build pass. The extra synthetic
   witness validator/kernel does not establish FE7 schedule timing or a full
-  real observer. Current work audits source anchors and process/queue boundaries.
+  real observer. The source-anchor audit and lifetime correction are reviewed;
+  the separately scoped timing-model correction is now in progress.
   Native/package and exact-head reference acceptance of this branch remain open.
 
 The next safe work and restart procedure are in the

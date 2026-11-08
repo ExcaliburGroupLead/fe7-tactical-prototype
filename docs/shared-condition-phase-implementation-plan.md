@@ -18,11 +18,15 @@ Its five complete report fixtures are validator tests; the kernel supports an
 execution/process/queue subset, not a complete five-case report producer or real
 core adapter. See the [current model record](reference/fe7-condition-schedule-implementation.md).
 
-The [source-anchor audit](reference/fe7-condition-anchor-audit.md) is now published
-and independently reviewed with no must-fix within its static scope. Next, plan
-and review two isolated model corrections: ended lifetimes with still-unwinding
-invocations, and resettable CPU cycles versus timing/event-return boundaries.
-These do not resolve the remaining real-reader, acquisition or schedule proof.
+The [source-anchor audit](reference/fe7-condition-anchor-audit.md) and the separate
+[model correction plan](reference/fe7-condition-model-correction-plan.md) are
+published and independently reviewed. Package A now retains ended lifetimes
+through actual matched unwind and prevalidates exception receipts before facts
+can publish. Corrected implementation `18b027e`, published as
+`9ec8914a4c9467b7e5a003e4be1836ab8a980189`, passes independent source review,
+319 Node tests, 1,786 units / 113 files, types and the guarded 142-file build.
+Package B's resettable-cycle versus timing/event-return correction is in
+progress. These do not resolve real-reader acquisition or FE7 schedule proof.
 Live conditions remain blocked on the evidence and versioned-state gates below.
 The [development/final CI plan](ci-development-final-acceptance-plan.md) is design
 only. Full frozen-head browser/package and all nine reference observers remain
