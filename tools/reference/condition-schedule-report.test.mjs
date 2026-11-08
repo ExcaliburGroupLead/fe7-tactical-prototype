@@ -247,3 +247,27 @@ test('timed pre-input projections cannot invent a sustained lock from an asserte
   run.inputs.postBuild={key:'START',frames:1,afterSequence:q.sequence,before:{frame:250,faction:0,turn:2,lockedFrames:240},slot:2,hp:1,duration:2,dead:false,rng:copy(states[1])};
   assert.throws(()=>validateConditionScheduleReport(r),e=>e.code==='phase-survival');
 });
+
+test('sparse arrays cannot conceal missing cases or facts behind compensating extra keys',()=>{
+  for(const get of [r=>r.cases,r=>r.cases[0].runs,r=>r.cases[0].runs[0].facts,r=>r.cases[1].runs[0].setup.assignments,r=>r.cases[0].runs[0].checkpoints])reject(r=>{const a=get(r);delete a[a.length-1];a.extra=true;});
+});
+test('comparison inputs reject overridden every, typed-array subclasses and active containers',()=>{
+  const arm=n=>({core:new Uint8Array([n]),savedata:new Uint8Array([1]),rtc:new Uint8Array([1])});
+  const make=()=>({checkpoint:{kind:'baseline',frame:0},original:arm(1),untraced:arm(2),traced:arm(2)}),required=[{kind:'baseline',frame:0}];
+  const r=make();r.original.core.every=()=>true;assert.throws(()=>compareSyntheticCheckpoints([r],required));
+  class FakeBytes extends Uint8Array {every(){return true;}};const s=make();s.original.core=new FakeBytes([1]);assert.throws(()=>compareSyntheticCheckpoints([s],required));
+  const records=[make()];delete records[0];records.extra=make();assert.throws(()=>compareSyntheticCheckpoints(records,required));
+});
+test('seed labels must match reconstructed unlocked player-turn-two state',()=>{
+  reject(r=>{const run=r.cases[1].runs[0];run.seed.afterSequence=run.facts.find(f=>f.kind==='phase-change'&&f.afterFaction===64).sequence;run.seed.frame=6;},'seed-window');
+  reject(r=>r.cases[1].runs[0].facts.find(f=>f.kind==='process-change'&&f.change==='lock').after=1,'seed-window');
+  reject(r=>r.cases[1].runs[0].facts.find(f=>f.kind==='process-change'&&f.change==='sleep').after=1,'seed-window');
+});
+
+test('tail transfer into a builder invalidates shared storage without fabricating another invocation',()=>{
+  const facts=[];const add=(kind,p)=>facts.push({sequence:facts.length+1,frame:0,kind,...p});
+  add('process-origin',{token:1,origin:'initial-census',parent:{kind:'root-tree',tree:0}});
+  add('invoke',{hook:'countdown',invocation:1,process:1,edge:'enter'});add('queue-built',{owner:'expiry',generation:1,entries:[]});add('invoke',{hook:'countdown',invocation:1,process:1,edge:'return'});add('queue-cursor',{owner:'expiry',generation:1,process:1,index:0});
+  add('invoke',{hook:'proc-call',invocation:2,process:1,edge:'enter'});add('invoke',{hook:'proc-call',invocation:2,process:1,edge:'tail-transfer',targetHook:'terrain-build'});
+  validateFactStream(facts);add('queue-cursor',{owner:'expiry',generation:1,process:1,index:0});assert.throws(()=>validateFactStream(facts),e=>e.code==='queue-mismatch');
+});

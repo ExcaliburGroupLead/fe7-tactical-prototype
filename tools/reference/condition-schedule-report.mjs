@@ -17,7 +17,7 @@ function plainData(value, seen=new Set(), depth=0) {
   if(typeof value==='number'){check(Number.isFinite(value));return;}
   check(typeof value==='object'&&!seen.has(value));seen.add(value);
   const list=Array.isArray(value);check(Object.getPrototypeOf(value)===(list?Array.prototype:Object.prototype));
-  const keys=Reflect.ownKeys(value);if(list)check(keys.length===value.length+1);
+  const keys=Reflect.ownKeys(value);if(list)check(keys.length===value.length+1&&Object.hasOwn(value,'length')&&Array.from({length:value.length},(_,n)=>String(n)).every(k=>Object.hasOwn(value,k)));
   for(const key of keys){check(typeof key==='string');if(list&&key==='length')continue;const d=Object.getOwnPropertyDescriptor(value,key);check(d&&d.enumerable&&Object.hasOwn(d,'value')&&!Object.hasOwn(d,'get')&&!Object.hasOwn(d,'set'));plainData(d.value,seen,depth+1);}
   seen.delete(value);
 }
@@ -27,7 +27,7 @@ const exact = (v, keys) => { check(v && Object.getPrototypeOf(v) === Object.prot
 const int = (v, max=255, min=0) => check(Number.isSafeInteger(v) && v>=min && v<=max);
 const bool = v => check(typeof v === 'boolean');
 const one = (v, values) => check(values.includes(v));
-const array = (v,max,fn) => { check(Array.isArray(v)&&v.length<=max && Reflect.ownKeys(v).length===v.length+1); v.forEach(fn); };
+const array = (v,max,fn) => { check(Array.isArray(v)&&Object.getPrototypeOf(v)===Array.prototype&&v.length<=max&&Reflect.ownKeys(v).length===v.length+1);for(let n=0;n<v.length;n++){const d=Object.getOwnPropertyDescriptor(v,String(n));check(d&&d.enumerable&&Object.hasOwn(d,'value'));fn(d.value,n);} };
 const eq = (a,b,code='schema-invalid') => check(JSON.stringify(a)===JSON.stringify(b),code);
 const rng = v => { array(v,3,n=>int(n,65535)); check(v.length===3); };
 const token = v => int(v,64,1);
@@ -124,6 +124,7 @@ function validateInputs(id,r) {
 }
 
 export function validateFactStream(facts,{initialUnits=null, complete=false}={}) {
+  plainData(facts);if(initialUnits!==null){plainData(initialUnits);units(initialUnits);}
   array(facts,256,validateFact);
   const state=initialUnits===null?null:clone(initialUnits), processes=new Map(), invocations=new Map(), stack=[], completed=[], built=[], committed=[], rngFacts=[], lossRecords=new Map();
   const origins=new Map();let lastToken=0;let censusClosed=false;
@@ -145,7 +146,7 @@ export function validateFactStream(facts,{initialUnits=null, complete=false}={})
       if(f.edge==='enter') {if(Object.values(ownerHook).includes(f.hook))activeQueue=null;check(f.invocation===++invocationCount && stack.length<8,'invocation-mismatch');invocations.set(f.invocation,{...f,enter:f.sequence});stack.push(f.invocation);}
       else {
         const a=invocations.get(f.invocation);check(a && stack.at(-1)===f.invocation && a.hook===f.hook&&a.process===f.process,'invocation-mismatch');
-        if(f.edge==='tail-transfer') {a.hook=f.targetHook;a.tail=true;} else {stack.pop();a.exit=f.edge;a.return=f.sequence;if(f.edge==='return')completed.push({...a});}
+        if(f.edge==='tail-transfer') {if(Object.values(ownerHook).includes(f.targetHook))activeQueue=null;a.hook=f.targetHook;a.tail=true;} else {stack.pop();a.exit=f.edge;a.return=f.sequence;if(f.edge==='return')completed.push({...a});}
       }
     } else if(f.kind==='queue-built') {
       check(hasHook(ownerHook[f.owner]),'queue-mismatch');check(f.generation===generations[f.owner]+1,'queue-mismatch');generations[f.owner]=f.generation;
@@ -364,15 +365,25 @@ export function expectedCheckpointCoverage(r) {
 // Only fake checkpoints are accepted here. No reads or serialization of these
 // private synthetic byte fixtures is performed. A later real comparator is a
 // separate review gate, including named-state extension presence and isolation.
+const typedArrayLength=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype),'length').get;
+const typedArrayBuffer=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype),'buffer').get;
+function inertBytes(bytes){
+  check(bytes&&Object.getPrototypeOf(bytes)===Uint8Array.prototype);
+  let length,buffer;try{length=typedArrayLength.call(bytes);buffer=typedArrayBuffer.call(bytes);}catch{fail();}
+  check(Object.getPrototypeOf(buffer)===ArrayBuffer.prototype&&buffer.resizable!==true);
+  check(length>0&&length<=1024&&Reflect.ownKeys(bytes).length===length);
+  for(let n=0;n<length;n++){const d=Object.getOwnPropertyDescriptor(bytes,String(n));check(d&&d.enumerable&&Object.hasOwn(d,'value')&&Number.isInteger(d.value)&&d.value>=0&&d.value<=255);}
+  return length;
+}
 export function compareSyntheticCheckpoints(records, requiredCoverage) {
   plainData(requiredCoverage);array(requiredCoverage,10120,checkpoint);
-  check(Array.isArray(records)&&records.length>0&&records.length<=10120);
+  array(records,10120,()=>{});check(records.length>0);
   const e={originalEqualsUntraced:true,originalEqualsTraced:true,untracedEqualsTraced:true,savedataCompared:true,rtcCompared:true,checkpointCount:records.length};
   const checkpoints=[];
   for(const record of records){exact(record,['checkpoint','original','untraced','traced']);plainData(record.checkpoint);checkpoint(record.checkpoint);checkpoints.push(clone(record.checkpoint));
-    for(const arm of ['original','untraced','traced']){exact(record[arm],['core','savedata','rtc']);for(const part of ['core','savedata','rtc'])check(record[arm][part] instanceof Uint8Array&&record[arm][part].length>0&&record[arm][part].length<=1024);}
+    for(const arm of ['original','untraced','traced']){exact(record[arm],['core','savedata','rtc']);for(const part of ['core','savedata','rtc'])inertBytes(record[arm][part]);}
     for(const part of ['core','savedata','rtc'])check(record.original[part].length===record.untraced[part].length&&record.original[part].length===record.traced[part].length,'equivalence-mismatch');
-    const equal=(a,b)=>['core','savedata','rtc'].every(part=>a[part].length===b[part].length&&a[part].every((v,n)=>v===b[part][n]));
+    const equal=(a,b)=>{for(const part of ['core','savedata','rtc']){if(a[part].length!==b[part].length)return false;for(let n=0;n<a[part].length;n++)if(a[part][n]!==b[part][n])return false;}return true;};
     e.originalEqualsUntraced&&=equal(record.original,record.untraced);e.originalEqualsTraced&&=equal(record.original,record.traced);e.untracedEqualsTraced&&=equal(record.untraced,record.traced);
   }
   eq(checkpoints,requiredCoverage,'equivalence-mismatch');return {equivalence:e,checkpoints};
@@ -396,7 +407,7 @@ export function validateRun(id,r) {
   const m=validateFactStream(r.facts,{initialUnits:r.setup.after,complete:r.status==='complete'});
   check(r.facts.every(f=>f.frame>=r.coverage.startFrame&&f.frame<=r.coverage.endFrame));
   exact(r.counters,['frames','instructions','events','lifetimes','invocations']);for(const k of Object.keys(r.counters))int(r.counters[k],LIMITS[k]);check(r.counters.frames>=r.coverage.endFrame&&r.counters.invocations===m.invocationCount&&r.counters.lifetimes>=Math.max(0,...m.processes.keys()));
-  if(r.seed) {int(r.seed.afterSequence,r.facts.length);const seedState=validateFactStream(r.facts.slice(0,r.seed.afterSequence),{initialUnits:r.setup.after}).state;eq(r.seed.unitsBefore,seedState,'seed-window');const before=r.facts[r.seed.afterSequence-1],after=r.facts[r.seed.afterSequence];check((!before||before.frame<=r.seed.frame)&&(!after||after.frame>=r.seed.frame),'seed-window');}
+  if(r.seed) {int(r.seed.afterSequence,r.facts.length);const seedModel=validateFactStream(r.facts.slice(0,r.seed.afterSequence),{initialUnits:r.setup.after});eq(r.seed.unitsBefore,seedModel.state,'seed-window');eq(seedModel.phase,[r.seed.faction,r.seed.turn],'seed-window');check(seedModel.stack.length===0&&(!seedModel.activeQueue||seedModel.activeQueue.drained)&&[...seedModel.processes.values()].every(p=>p.ended||(p.lock===0&&p.sleep===0)),'seed-window');const before=r.facts[r.seed.afterSequence-1],after=r.facts[r.seed.afterSequence];check((!before||before.frame<=r.seed.frame)&&(!after||after.frame>=r.seed.frame),'seed-window');}
   if(r.status==='complete') {
     check(r.coverage.continuous&&!r.coverage.dropped&&!r.coverage.fastForwarded&&!r.coverage.unknownBlockers,'terminal-incomplete');
     check(r.terminal!==null,'terminal-incomplete');validateMandatory(id,r,m);validateTerminal(id,r,m);validateFrozenStream(r);

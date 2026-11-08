@@ -135,3 +135,33 @@ parent publication/central-record reconciliation. Real-reader/anchor manifest,
 fixture feasibility, complete real command capture, source-justified empty-phase
 behavior, loss-attributed termination, repeat-capacity, three-arm private runtime
 comparison, publisher/wiring and exact-head acceptance remain separate gates.
+
+## Final model-boundary corrections
+
+Re-review found a sparse-array hole masked by an extra key, an overridable
+Uint8Array comparison method, an unverified seed phase/lock label, and a
+tail-transfer builder invalidation gap. All are corrected with negative tests.
+Array indices must be exactly contiguous own data properties. Private comparison
+bytes must be inert exact Uint8Arrays backed by non-shared, non-resizable
+ArrayBuffers; subclasses, own methods and active properties are rejected, and
+equality uses indexed bytes. Seed phase and known unlocked process state are
+reconstructed from the same prefix as its units. A tail transfer into a builder
+invalidates shared storage without inventing a new invocation.
+
+The package deliberately contains **independent synthetic models**, not a full
+five-case producer. Kernel `finished` means its finite fake instruction tape
+ended; it is not report `complete`. Five-case complete report fixtures are
+manually constructed validator tests. The kernel currently produces the
+execution/process/queue subset, not unit/phase/RNG/loss facts or report checkpoints.
+Five added full-stream integration tests validate the supported subset with
+proper census, balanced invocation, spawn-linked constructor/immediate child
+callback and empty builder/consumer context. Observe-only birth/build facts
+remain rejected by the full-stream validator rather than being promoted into
+positive ancestry/completion evidence. A full kernel-to-five-case-report producer
+remains unimplemented and is not authorized by this checkpoint.
+
+Current checks: **80/80 synthetic tests** (31 report, 49 kernel), **72/72** unchanged
+observation-gate tests, **13/13** unchanged release-package boundary tests, syntax
+and whitespace checks. No browser/emulator/real-driver/ROM/source execution or CI
+dispatch. Await independent review of this immutable follow-up; all previously
+listed real-reader/manifest/runtime/equivalence/publisher/acceptance gates remain.

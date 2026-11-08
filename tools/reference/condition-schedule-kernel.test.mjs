@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateFact } from './condition-schedule-report.mjs';
+import { validateFact, validateFactStream } from './condition-schedule-report.mjs';
 import {
   CONDITION_KERNEL_LIMITS, ConditionScheduleKernel, FakeConditionCore,
   runFakeConditionWitness,
@@ -488,4 +488,101 @@ test('public serialization contains symbolic facts and finite codes, never machi
   const kernel = new ConditionScheduleKernel({ core: new FakeConditionCore({ state: at(a), operations: [instruction(at(b)), instruction(state({ pc: 0x802 }))] }), anchors: [a, b] });
   kernel.runFrame(); const first = kernel.finish(); first.facts[0].hook = 'tampered';
   assert.equal(kernel.result().facts[0].hook, 'refresh');
+});
+
+// Integration boundary: these are bounded kernel-produced FACT STREAMS, not
+// five-case complete report fixtures, a full producer, or runtime evidence.
+// complete:true here checks closed stream scopes and positively known origins;
+// mandatory case/endpoint/equivalence validation belongs to the report layer.
+test('stream integration accepts initial census plus a balanced normal invocation', () => {
+  const process = ref(0);
+  const enter = anchor(1, 'proc-repeat', 'enter');
+  const leave = anchor(2, 'proc-repeat', 'return');
+  const result = sequence([{ a: enter, process }, { a: leave, process }], undefined,
+    { census: census(process), expectedAnchors: [1, 2] });
+  finished(result);
+  const model = validateFactStream(result.facts, { complete: true });
+  assert.equal(model.processes.size, 1);
+  assert.equal(model.processes.get(1).origin, 'initial-census');
+  assert.deepEqual(model.stack, []);
+  assert.deepEqual(model.completed.map(i => [i.hook, i.process, i.invocation]), [['proc-repeat', 1, 1]]);
+});
+
+test('stream integration accepts witnessed linked construction with immediate nested callback before spawn return', () => {
+  const parent = ref(0); const child = ref(1);
+  const spawnEnter = anchor(1, 'spawn-linked', 'enter');
+  const childEnter = anchor(2, 'proc-call', 'enter');
+  const childReturn = anchor(3, 'proc-call', 'return');
+  const spawnReturn = anchor(4, 'spawn-linked', 'return', { address: 0x900 });
+  const result = sequence([
+    { a: spawnEnter, process: parent, effects: [{ kind: 'create', ref: child, parent: { kind: 'process', ref: parent } }] },
+    { a: childEnter, process: child, state: { sp: 0x1ff0, lr: 0x901 } },
+    { a: childReturn, process: child, state: { sp: 0x1ff0 } },
+    { a: spawnReturn, process: parent, state: { sp: 0x1ff0 } },
+  ], state({ pc: 0x802, sp: 0x2000 }), { census: census(parent), expectedAnchors: [1, 2, 3, 4] });
+  finished(result);
+  const model = validateFactStream(result.facts, { complete: true });
+  assert.equal(model.processes.get(2).origin, 'witnessed');
+  assert.deepEqual(model.processes.get(2).parent, { kind: 'process', token: 1 });
+  assert.deepEqual(result.facts.map(f => f.kind), ['process-origin', 'invoke', 'process-origin', 'invoke', 'invoke', 'invoke']);
+  assert.deepEqual(model.completed.map(i => [i.hook, i.invocation]), [['proc-call', 2], ['spawn-linked', 1]]);
+  assert.deepEqual(model.stack, []);
+});
+
+test('stream integration accepts balanced terrain builder and classified empty-queue consumer', () => {
+  const process = ref(0);
+  const buildEnter = anchor(1, 'terrain-build', 'enter');
+  const buildReturn = anchor(2, 'terrain-build', 'return');
+  const consumeEnter = anchor(3, 'terrain-init', 'enter', { address: 0x900 });
+  const consumeReturn = anchor(4, 'terrain-init', 'return');
+  const result = sequence([
+    { a: buildEnter, process, state: { lr: 0x901 }, effects: [
+      { kind: 'classify', ref: process, classification: 'terrain' },
+      { kind: 'queue-built', owner: 'terrain', entries: [] },
+    ] },
+    { a: buildReturn, process },
+    { a: consumeEnter, process, effects: [{ kind: 'queue-cursor', owner: 'terrain', generation: 1, ref: process, index: 0 }] },
+    { a: consumeReturn, process },
+  ], state({ pc: 0x802, sp: 0x2000 }), { census: census(process), expectedAnchors: [1, 2, 3, 4] });
+  finished(result);
+  const model = validateFactStream(result.facts, { complete: true });
+  assert.deepEqual(model.completed.map(i => i.hook), ['terrain-build', 'terrain-init']);
+  assert.equal(model.built.length, 1);
+  assert.equal(model.activeQueue.owner, 'terrain');
+  assert.equal(model.activeQueue.generation, 1);
+  assert.equal(model.activeQueue.process, 1);
+  assert.equal(model.activeQueue.index, 0);
+  assert.equal(model.activeQueue.drained, true);
+  assert.deepEqual(model.stack, []);
+});
+
+test('stream integration rejects observe-only construction without an executed spawn invocation context', () => {
+  const parent = ref(0); const child = ref(1);
+  const birth = anchor(1, 'spawn-linked');
+  const enter = anchor(2, 'proc-call', 'enter'); const leave = anchor(3, 'proc-call', 'return');
+  const result = sequence([
+    { a: birth, effects: [{ kind: 'create', ref: child, parent: { kind: 'process', ref: parent } }] },
+    { a: enter, process: child }, { a: leave, process: child },
+  ], undefined, { census: census(parent) });
+  finished(result);
+  for (const complete of [false, true]) {
+    assert.throws(() => validateFactStream(result.facts, { complete }), error => error.code === 'origin-unresolved');
+  }
+});
+
+test('stream integration rejects observe-only queue output without an executed builder invocation context', () => {
+  const process = ref(0); const build = anchor(1, 'terrain-build');
+  const enter = anchor(2, 'terrain-init', 'enter'); const leave = anchor(3, 'terrain-init', 'return');
+  const result = sequence([
+    { a: build, effects: [
+      { kind: 'classify', ref: process, classification: 'terrain' },
+      { kind: 'queue-built', owner: 'terrain', entries: [] },
+    ] },
+    { a: enter, process, effects: [{ kind: 'queue-cursor', owner: 'terrain', generation: 1, ref: process, index: 0 }] },
+    { a: leave, process },
+  ], undefined, { census: census(process) });
+  finished(result);
+  for (const complete of [false, true]) {
+    assert.throws(() => validateFactStream(result.facts, { complete }), error => error.code === 'queue-mismatch');
+  }
 });
