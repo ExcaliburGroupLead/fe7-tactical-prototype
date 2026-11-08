@@ -49,7 +49,7 @@ test("publisher writes exactly one sanitized file and refuses extra files, symli
 test("each private observer uploads only its own validated artifact; the gate uploads nothing", async () => {
   const workflow = await readFile(".github/workflows/reference-mechanics.yml", "utf8");
   const jobs = workflow.slice(workflow.indexOf("jobs:\n") + 6).split(/^  (?=[a-z][\w-]*:\n)/m).filter(part => part.trim());
-  assert.equal(jobs.length, 9);
+  assert.equal(jobs.length, 10);
   const validation = jobs.find(job => job.startsWith("validate-reports:\n"));
   assert(validation, "The one additional job must be the report/gate validator");
   assert.match(validation, /github\.event\.repository\.private == true/);
@@ -59,9 +59,10 @@ test("each private observer uploads only its own validated artifact; the gate up
   assert.match(validation, /run: node tools\/reference\/ci-observation-gate\.mjs/);
   assert.doesNotMatch(validation, /upload-artifact|observe-fe7|run: rm|secrets\./);
   const observers = jobs.filter(job => job !== validation);
-  assert.equal(observers.length, 8);
+  assert.equal(observers.length, 9);
   assert.match(workflow, /cancel-in-progress: false/);
   const allowed = new Map([
+    ["observe-promotion", { sanitize: "sanitize-promotion", path: "promotion-report/fe7-promotion-observations.json", name: "fe7-promotion-sanitized-observations", tool: "promotion-report.mjs" }],
     ["observe-give", { sanitize: "sanitize-give", path: "give-report/fe7-give-observations.json", name: "fe7-give-sanitized-observations", tool: "give-report.mjs" }],
     ["observe-staff", { sanitize: "sanitize-staff", path: "staff-report/fe7-staff-observations.json", name: "fe7-staff-sanitized-observations", tool: "staff-report.mjs" }],
     ["observe", { sanitize: "sanitize", path: "reference-report/fe7-take-observations.json", name: "fe7-take-sanitized-observations", tool: "take-report.mjs" }],

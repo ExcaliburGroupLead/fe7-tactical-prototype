@@ -1,9 +1,11 @@
 # Bounded ordinary promotion observation: review plan
 
-Status: **proposal only**, November 8, 2026. No observer, validator, workflow,
-reference input or gameplay code changes are authorized by this document. The
-parent owns plan review, publication and any later ninth-job wiring. Existing
-eight-job acceptance is unchanged. No emulator/browser execution was attempted.
+Status: **reviewed package wired for private CI**, November 8, 2026. The parent
+approved the ninth observer after independent review cleared all five findings
+at `6946534`. The original plan and earlier checkpoints below remain historical.
+The latest wiring checkpoint is at the end. No local emulator/browser execution
+or actual promotion result is claimed; all baseline fields are reset to `null`
+until nine actual observers complete successfully on a verified head.
 
 Goal: observe ordinary inventory promotion through normal inputs, with exact
 replay, to resolve sampled final HP, one application of stats/ranks, item
@@ -483,3 +485,30 @@ hit the operating system's single-argument size limit in one test; passing that
 fixture through stdin corrected the harness without changing publication limits.
 No emulator/browser execution or workflow/baseline change occurred. Independent
 re-review remains the next gate before any ninth-job wiring.
+
+### Reviewed ninth-job wiring checkpoint
+
+The parent authorized the isolated workflow extension after independent review
+confirmed the chronology, transient HIDDEN handling, path/I/O consistency,
+finite CLI errors and genuine map-control witness fixes. `observe-promotion`
+now implements the exact job proposed above; the eight earlier observer job
+definitions remain unchanged. The gate and force-marker guidance now require
+nine actual successful observers for final reference acceptance. The old
+eight-job baseline is disabled by resetting all three accepted fields to `null`.
+
+The new job has only the existing private same-repository guard, read-only
+contents, non-persisted credentials, original pinned inputs/tools, one exact
+262144-byte sanitized JSON output, three-day retention and unconditional cleanup.
+Schema validation and publication still permit truthful bounded partial reports,
+while the observer's nonzero outcome remains a failed/incomplete job. Wiring does
+not widen setup writes, fixture predicates or input bounds. No game runtime,
+source read, instruction-order claim or actual game-save proof is added.
+
+Validation: **201/201 report/gate tests pass** (129 report and72 gate), no skips.
+The pre-existing artifact allowlist initially rejected the ninth job, then passed
+with the sole promotion entry and updated counts. Adversarial workflow checks
+cover security expansion, multi/raw-file outputs, cleanup and partial-error
+masking. Syntax, YAML parse and diff checks pass; all eight prior observer job
+blocks compare byte-for-byte unchanged. No local emulator/browser execution. The first private run may legitimately
+report a bounded fixture or input-stage blocker; preserve it without fabricating
+completion or adding new inputs. See [CI acceptance guidance](fe7-reference-ci.md).

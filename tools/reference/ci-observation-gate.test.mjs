@@ -52,7 +52,9 @@ test('a new baseline is permitted in cumulative parity, but its own event runs f
 });
 for (const path of ['src/engine.ts', 'tests/rules/engine.test.ts', '.github/workflows/reference-mechanics.yml',
   'tools/reference/observe-fe7.mjs', 'tools/reference/ci-observation-gate.mjs', 'tools/reference/ci-observation-gate.test.mjs',
-  'tools/reference/build.mjs', 'tools/reference/mgba-driver.c', 'tools/reference/give-report.mjs', 'tools/reference/observe-fe7-give.mjs', 'reference-roms/fe7-us.gba',
+  'tools/reference/build.mjs', 'tools/reference/mgba-driver.c',
+  'tools/reference/promotion-reference.mjs', 'tools/reference/promotion-report.mjs',
+  'tools/reference/promotion-report.test.mjs', 'tools/reference/observe-fe7-promotion.mjs', 'tools/reference/give-report.mjs', 'tools/reference/observe-fe7-give.mjs', 'reference-roms/fe7-us.gba',
   'package-lock.json', 'package.json', 'docs/reference/observations.json', 'docs/release/README.md',
   'assets/NOTICE.md', '.gitattributes', FORCE_PATH]) {
   test(`any change to ${path} requires full observations`, t => {
@@ -169,27 +171,27 @@ test('unreadable events and disabled baseline emit a visible full decision, not 
     GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary}});
   assert.match(readFileSync(output, 'utf8'), /^run-observations=true\nreason=event-or-baseline-unreadable\n$/);
   assert.match(readFileSync(summary, 'utf8'), /A skip is not reference acceptance/);
-  assert.match(readFileSync(summary, 'utf8'), /requires all eight observation jobs/);
+  assert.match(readFileSync(summary, 'utf8'), /requires all nine observation jobs/);
 });
-test('workflow keeps eight independent private jobs, read-only contents and active-run preservation', () => {
+test('workflow keeps nine independent private jobs, read-only contents and active-run preservation', () => {
   const workflow = readFileSync('.github/workflows/reference-mechanics.yml', 'utf8');
   assert.match(workflow, /permissions:\n  contents: read\n/);
   assert.match(workflow, /cancel-in-progress: false/);
   assert.match(workflow, /types: \[opened, synchronize, reopened, ready_for_review\]/);
   assert.doesNotMatch(workflow.split('permissions:')[0], /paths:/);
-  assert.equal((workflow.match(/    needs: validate-reports/g) ?? []).length, 8);
-  assert.equal((workflow.match(/needs\.validate-reports\.outputs\.run-observations != 'false'/g) ?? []).length, 8);
-  assert.equal((workflow.match(/github\.event\.repository\.private == true/g) ?? []).length, 9);
-  assert.equal((workflow.match(/persist-credentials: false/g) ?? []).length, 9);
-  assert.equal((workflow.match(/uses: actions\/upload-artifact@v4/g) ?? []).length, 8);
-  assert.equal((workflow.match(/if-no-files-found: error/g) ?? []).length, 8);
-  assert.equal((workflow.match(/retention-days: 3/g) ?? []).length, 8);
-  assert.equal((workflow.match(/run: rm -rf \.local-reference\/fe7-us/g) ?? []).length, 8);
-  assert.equal((workflow.match(/c735fdbb9e8abe19e0c6a44708df19acc962e204/g) ?? []).length, 8);
+  assert.equal((workflow.match(/    needs: validate-reports/g) ?? []).length, 9);
+  assert.equal((workflow.match(/needs\.validate-reports\.outputs\.run-observations != 'false'/g) ?? []).length, 9);
+  assert.equal((workflow.match(/github\.event\.repository\.private == true/g) ?? []).length, 10);
+  assert.equal((workflow.match(/persist-credentials: false/g) ?? []).length, 10);
+  assert.equal((workflow.match(/uses: actions\/upload-artifact@v4/g) ?? []).length, 9);
+  assert.equal((workflow.match(/if-no-files-found: error/g) ?? []).length, 9);
+  assert.equal((workflow.match(/retention-days: 3/g) ?? []).length, 9);
+  assert.equal((workflow.match(/run: rm -rf \.local-reference\/fe7-us/g) ?? []).length, 9);
+  assert.equal((workflow.match(/c735fdbb9e8abe19e0c6a44708df19acc962e204/g) ?? []).length, 9);
 });
 test('Give runs the documented pinned route and sanitizes only one bounded report, including partial output', async () => {
   const workflow = readFileSync('.github/workflows/reference-mechanics.yml', 'utf8');
-  const give = workflow.split('  observe-give:\n')[1];
+  const give = workflow.split('  observe-give:\n')[1]?.split(/(?=^  [a-z][a-z-]+:\n)/m)[0];
   assert(give);
   for (const command of [
     'node --test tools/reference/give-report.test.mjs',
@@ -203,5 +205,84 @@ test('Give runs the documented pinned route and sanitizes only one bounded repor
   ]) assert(give.includes(command), command);
   const {GIVE_MAX_REPORT_BYTES} = await import('./give-report.mjs');
   assert.equal(GIVE_MAX_REPORT_BYTES, 1024 * 1024);
-  assert.match(readFileSync(FORCE_PATH, 'utf8'), /all eight observations/);
+  assert.match(readFileSync(FORCE_PATH, 'utf8'), /all nine observations/);
+});
+
+const OBSERVER_JOBS = ['observe', 'observe-progression', 'observe-conditions', 'observe-trade',
+  'observe-progression-growth', 'observe-poison-boundaries', 'observe-staff', 'observe-give', 'observe-promotion'];
+function assertPromotionWorkflow(workflow) {
+  const jobs = workflow.split('\njobs:\n')[1]; assert(jobs);
+  assert.deepEqual([...jobs.matchAll(/^  ([a-z][a-z-]*):$/gm)].map(m => m[1]), ['validate-reports', ...OBSERVER_JOBS]);
+  assert.equal(workflow.split('\npermissions:\n')[1]?.split('\nconcurrency:')[0], '  contents: read');
+  assert.equal((workflow.match(/permissions:/g) ?? []).length, 1);
+  const promotion = jobs.split('  observe-promotion:\n')[1]; assert(promotion);
+  // Exact executable/configuration allowlist. Only human-readable step labels
+  // are ignored; any permission, command, condition, path or extra key fails.
+  const executable = promotion.replace(/^      - name: [^\n]*\n/gm, '').trimEnd();
+  assert.equal(executable, String.raw`    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+        run: |
+          node --test tools/reference/promotion-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+        run: node tools/reference/build.mjs
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+        run: node tools/reference/observe-fe7-promotion.mjs reference-roms/fe7-us.gba
+        id: sanitize-promotion
+        if: always() && hashFiles('.local-reference/fe7-us/promotion-observations.json') != ''
+        run: node tools/reference/promotion-report.mjs .local-reference/fe7-us/promotion-observations.json promotion-report/fe7-promotion-observations.json
+        if: always() && steps.sanitize-promotion.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-promotion-sanitized-observations
+          path: promotion-report/fe7-promotion-observations.json
+          retention-days: 3
+          if-no-files-found: error
+        if: always()
+        run: rm -rf .local-reference/fe7-us promotion-report`);
+}
+test('promotion ninth job exactly allowlists its private pinned route, partial sanitizer, one artifact and cleanup', async () => {
+  assertPromotionWorkflow(readFileSync('.github/workflows/reference-mechanics.yml', 'utf8'));
+  const {PROMOTION_MAX_REPORT_BYTES, PROMOTION_REPORT_NAME} = await import('./promotion-report.mjs');
+  assert.equal(PROMOTION_MAX_REPORT_BYTES, 262144);
+  assert.equal(PROMOTION_REPORT_NAME, 'fe7-promotion-observations.json');
+  assert.match(readFileSync('tools/reference/build.mjs', 'utf8'), /26b7884bc25a5933960f3cdcd98bac1ae14d42e2/);
+});
+test('promotion workflow contract rejects expanded access, unchecked outputs and partial-success masking', () => {
+  const workflow = readFileSync('.github/workflows/reference-mechanics.yml', 'utf8');
+  const marker = '  observe-promotion:\n', [prefix, job] = workflow.split(marker);
+  for (const [before, after] of [
+    ['needs: validate-reports', 'needs: observe-give'],
+    ['github.event.repository.private == true', 'true'],
+    ['github.event.pull_request.head.repo.full_name == github.repository', 'true'],
+    ['persist-credentials: false', 'persist-credentials: true'],
+    ["node-version: '22'", "node-version: '24'"],
+    ["hashFiles('.local-reference/fe7-us/promotion-observations.json') != ''", 'true'],
+    ["steps.sanitize-promotion.outcome == 'success'", "steps.sanitize-promotion.outcome != 'skipped'"],
+    ['path: promotion-report/fe7-promotion-observations.json', 'path: promotion-report/**'],
+    ['path: promotion-report/fe7-promotion-observations.json', 'path: |\n            promotion-report/fe7-promotion-observations.json\n            .local-reference/fe7-us'],
+    ['retention-days: 3', 'retention-days: 90'],
+    ['if-no-files-found: error', 'if-no-files-found: ignore'],
+    ['timeout-minutes: 30', 'timeout-minutes: 30\n    continue-on-error: true'],
+    ['steps:', 'permissions:\n      contents: write\n    steps:'],
+    ['steps:', 'env:\n      RAW_SOURCE: secret\n    steps:'],
+    ['steps:', 'steps:\n      - uses: actions/cache@v4'],
+    ['if: always()\n        run: rm -rf', 'if: success()\n        run: rm -rf'],
+    ['run: node tools/reference/observe-fe7-promotion.mjs reference-roms/fe7-us.gba', 'run: node tools/reference/observe-fe7-promotion.mjs reference-roms/fe7-us.gba || true'],
+  ]) {
+    assert(job.includes(before)); assert.throws(() => assertPromotionWorkflow(prefix + marker + job.replace(before, after)));
+  }
+  assert.throws(() => assertPromotionWorkflow(workflow.replace('contents: read', 'contents: write')));
+});
+test('resetting every accepted baseline field forces a full run even for otherwise proven docs', t => {
+  const f = fixture(t), a = f.eventAt(); a.baseline = {schemaVersion: 1, acceptedHead: null, acceptedBase: null, acceptedRun: null};
+  assert.deepEqual(observationDecision(a), {runObservations: true, reason: 'accepted-baseline-not-configured'});
 });

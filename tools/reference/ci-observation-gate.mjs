@@ -123,7 +123,7 @@ export function runGate(env = process.env) {
   if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, output);
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY,
     `Reference observations: **${result.runObservations ? 'FULL required' : 'SKIPPED: documentation only'}** (${result.reason}).\n\n`
-    + 'A skip is not reference acceptance for this head. Final acceptance requires all eight observation jobs to run successfully on the final target head.\n');
+    + 'A skip is not reference acceptance for this head. Final acceptance requires all nine observation jobs to run successfully on the final target head.\n');
   console.log(output.trim());
   return result;
 }
