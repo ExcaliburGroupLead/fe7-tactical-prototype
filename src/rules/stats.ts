@@ -1,3 +1,4 @@
+import type { WeaponExperienceCategory } from "./progression/types";
 import { fe7WeaponRank } from "./progression/weaponExperience";
 import type { GameState, ItemDefinition, Position, Stats, Unit, WeaponDefinition } from "./types";
 
@@ -21,7 +22,7 @@ export function canControl(unit: Unit): boolean {
   return isOnMap(unit) && !unit.hasActed && !unit.statuses.some((status) => status.type === "sleep" || status.type === "berserk");
 }
 
-export function canUseItem(state: GameState, unitId: string, itemId: string): boolean {
+export function canUseItem(state: GameState, unitId: string, itemId: string, validatedWeaponExperience?: Partial<Record<WeaponExperienceCategory, number>>): boolean {
   const unit = state.units[unitId];
   const instance = state.itemInstances[itemId];
   if (!unit || !instance || instance.uses <= 0 || !unit.inventory.includes(itemId)) return false;
@@ -30,8 +31,8 @@ export function canUseItem(state: GameState, unitId: string, itemId: string): bo
   if (item.itemType === "item") return true;
   if (unit.statuses.some((s) => s.type === "silence") && (item.itemType === "staff" || item.damageKind === "magical")) return false;
   const category = item.itemType === "staff" ? "staff" : item.weaponType;
-  const progression = state.progression?.units[unitId];
-  const rank = progression ? fe7WeaponRank(progression.weaponExperience[category] ?? 0) ?? undefined
+  const weaponExperience = validatedWeaponExperience ?? state.progression?.units[unitId]?.weaponExperience;
+  const rank = weaponExperience ? fe7WeaponRank(weaponExperience[category] ?? 0) ?? undefined
     : state.classes[unit.classId].weaponRanks?.[category];
   return rank !== undefined && "EDCBAS".indexOf(rank) >= "EDCBAS".indexOf(item.rank);
 }

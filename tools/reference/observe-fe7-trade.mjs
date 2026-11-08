@@ -43,7 +43,7 @@ const transferred = (state, entry) => {
   return byId(entry.receiverId).rescue === entry.passengerId && byId(entry.receiverId).carrying &&
     byId(entry.donorId).rescue === 0 && !byId(entry.donorId).carrying && byId(entry.passengerId).rescue === entry.receiverId && byId(entry.passengerId).carried;
 };
-const report = { schemaVersion: 1, kind: "fe7-trade-exploratory", status: "partial", capturedAt: new Date().toISOString(),
+const report = { schemaVersion: 2, kind: "fe7-trade-exploratory", status: "partial", capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : null,
   reference: previous.reference, emulator: { version: ref.ready.version, sourceCommit: MGBA_COMMIT },
   provenance: { baselineSha256: digest(baseline), historicalManifestSha256: digest(previousBytes) }, cases: [] };
@@ -58,7 +58,7 @@ try {
     const play = await ref.read(0x0202bbf8, 32);
     assert.deepEqual([play[14], play[15], play[16], play[20] & 64, play[27]], [12, 0, 1, 0, 2]);
     const entry = { id: spec.id, receiverId: spec.receiverId, donorId: 2, passengerId: spec.passengerId,
-      setupChanges: [], before: [], afterTake: [], takeMenuDowns: 0, trials: [] };
+      setupChanges: [], before: [], afterTake: [], takeMenuDowns: 0, trials: [], reopenAttempts: [] };
     const change = async (id, field, offset, value) => {
       const address = await addressOf(id), before = (await ref.read(address + offset, 1))[0];
       await ref.write8(address + offset, value & 255);
@@ -92,10 +92,24 @@ try {
       const open = ["DOWN", "DOWN", "A", ...(partnerCandidate === "down-once" ? ["DOWN"] : []), "A"];
       const first = [...open, "DOWN", "A", ...(cancel ? ["B", "B"] : ["DOWN", "A", "B"])];
       for (const input of first) await step(input);
-      // No reload: one bounded second sequential opening/swap attempt. If B has
-      // changed screen/command identity the facts remain exploratory, not a rule.
-      if (!cancel) for (const input of [...open, "DOWN", "A", "DOWN", "A", "B"]) await step(input);
+      if (!cancel && partnerCandidate === "default") await ref.save("trade-first-exit");
       await step("B");
+    }
+    // Independent bounded candidates all start AFTER the same first swap/B.
+    // Each attempted swap is sequential to that committed first swap, not a
+    // second exchange fabricated by resetting to the pre-Trade anchor.
+    if (spec.id === "mounted-remaining") for (let menuDowns = 0; menuDowns < 8; menuDowns++) {
+      const capture = async () => {
+        await ref.load("trade-first-exit");
+        const steps = [{ index: 0, input: "ANCHOR", units: await snapshot() }];
+        for (const input of [...Array(menuDowns).fill("DOWN"), "A", "A", "DOWN", "A", "DOWN", "A", "B", "B"]) {
+          await sequence([input]); steps.push({ index: steps.length, input, units: await snapshot() });
+        }
+        return steps;
+      };
+      const steps = await capture(), replaySteps = await capture();
+      assert.deepEqual(replaySteps, steps, "Post-first-swap replay differs");
+      entry.reopenAttempts.push({ menuDowns, steps, replaySteps });
     }
     console.log(`OBSERVED ${entry.id}: isolated Trade input snapshots`);
   }

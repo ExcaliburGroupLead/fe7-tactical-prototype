@@ -57,7 +57,7 @@ const prepare = async id => {
 };
 const openMenu = async downs => { stage = 'input'; await cursor(0, 0); await press('A', 40); for (let n = 0; n < downs; n++) await press('DOWN'); };
 const leftPlayer = state => state.chapter === 12 && (state.phase !== 0 || state.turn > 1);
-const report = {schemaVersion: 2, kind: 'fe7-conditions-exploratory', status: 'complete', capturedAt: new Date().toISOString(),
+const report = {schemaVersion: 3, kind: 'fe7-conditions-exploratory', status: 'complete', capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? '') ? process.env.GITHUB_SHA : null,
   reference: historical.reference, emulator: {version: ref.ready.version, sourceCommit: MGBA_COMMIT},
   provenance: {baselineSha256: hash(baseline), historicalManifestSha256: hash(historicalBytes), layout: CONDITION_PINS}, routeSearch: [], route: null, cases: []};
@@ -90,11 +90,12 @@ try {
         for (let n = 0; n < 1500; n++) {
           const current = await frames(4);
           if (current.chapter === 12 && current.phase === 0 && current.turn === 2 && current.locked === 0) stable += 4; else stable = 0;
-          // A is a bounded continuation candidate, not an asserted dialogue handler.
+          // A, then one START, are bounded continuation candidates, not asserted dialogue handlers.
           // Never send it in an unlocked player phase or during an enemy phase.
           if (current.chapter === 12 && current.phase === 0 && current.turn === 2 && current.locked > 0) lockedPlayerFrames += 4; else lockedPlayerFrames = 0;
-          if (lockedPlayerFrames >= 240 && continuationInputs.length < 12) {
-            continuationInputs.push({frame, key: 'A'}); await sample(true); await press('A', 0); lockedPlayerFrames = 0;
+          if (lockedPlayerFrames >= 240 && continuationInputs.length < 13) {
+            const key = continuationInputs.length === 12 ? 'START' : 'A';
+            continuationInputs.push({frame, key}); await sample(true); await press(key, 0); lockedPlayerFrames = 0;
           }
           if (stable >= 120) { reached = true; break; }
         }

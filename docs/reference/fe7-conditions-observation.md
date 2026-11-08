@@ -163,3 +163,24 @@ minimum spacing and exact replay. It also exposes only allowlisted failure-stage
 codes, never exception strings. V1 historical reports remain readable. Completion
 still requires unlocked player turn 2 stable for 120 frames and identical full
 replay. Eleven conditions tests pass; revised runtime execution remains pending.
+
+## Second actual run: A continuation rejected
+
+Private run [42432309864](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42432309864),
+head `6b4463260e231ac5f3a0e9f51c2dd4edc755229f`, conditions job
+128583682158, produced sanitized artifact 13598555408. All four trials again
+replayed identically but failed stage `completion`. Twelve A candidates at
+relative frames 2100, 2343, 2586, 2829, 3072, 3315, 3558, 3801, 4044, 4287,
+4530 and 4773 did not release the lock. Lock remained one at the final frame
+7012; HP, status and duration remained unchanged. Unlocked-phase claims are
+rejected. These observations do not establish condition timing or effect order.
+
+The next bounded candidate is one START press after the twelve unsuccessful A
+candidates, again requiring sustained locked chapter-12 player turn 2. Ordinary
+START is already used by the original baseline observer for story transitions;
+its applicability to this particular wait is unproved. V3 explicitly records
+START only as candidate 13; the sanitizer rejects START at earlier positions,
+additional inputs, or unmatched locked samples. V1/V2 historical reports remain
+readable. No wait bound or completion/replay gate is weakened, and no event flag
+or game state is injected. All 12 conditions tests and observer syntax checks
+pass locally. Actual START-candidate execution is pending private CI publication.

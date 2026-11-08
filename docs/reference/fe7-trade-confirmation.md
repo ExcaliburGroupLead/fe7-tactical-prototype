@@ -83,3 +83,42 @@ private/same-repository gating, pinned baseline/build, sanitizer-success-only
 upload, three-day retention and always-run ephemeral cleanup. Compact publication
 is byte-for-byte JSON.stringify output without an added newline; both physical
 input and compact output caps remain unchanged. Syntax and diff checks pass.
+
+## First private result: bounded evidence, not repeated-Trade acceptance
+
+Run `42432309864`, Trade job `128583681998`, sanitized artifact `13598121124`:
+workflow head `6b4463260e231ac5f3a0e9f51c2dd4edc755229f`; actual report merge-test
+source `0fdf9479fcf46bdda9df8e910d83e65f200cfe79`. Captured
+`2026-11-08T01:01:18.651Z`, schema 1, complete, 220,674 compact bytes. Exact report
+path is `fe7-trade-observations.json`; SHA-256 is
+`3ec7001bd5272dc2f5a6d0a94b603e9edd2dead6dde2a992c74128ead257c227`.
+Only this one sanitized ZIP member was downloaded; strict validation passed.
+
+All three receiver cases prove the first exchange with the carried passenger
+(default partner) and adjacent former donor (down-once). The first selection and
+cancel B/B leave every sampled field unchanged. Final Back then enters Canto for
+mounted remaining movement, or ends foot/exhausted receivers. In swap trials,
+only the two inventories change at A index 8 (default) or 9 (down-once), with
+exact item/use conservation. First B after the swap leaves unit snapshots intact.
+This does not expose an internal command commitment flag or RNG state.
+
+The attempted second opening reused offset 2, which is not a stable menu identity
+after the first exchange. Its next A ends the receiver, and later inputs reach
+other-unit state, even changing passenger ended flags. This polluted tail cannot
+establish a second exchange, a one-Trade limit, or legitimate actor continuation.
+No gameplay guard is changed. Next observer revision restores a clean saved
+post-first-swap/B anchor for each bounded reopen candidate and records every
+input, independently from ordinary final-Back trials. Exact replay and inventory
+conservation are required before interpreting a positive second exchange;
+no successful candidate remains only bounded negative evidence.
+
+Schema 2 observer preparation now separates successful first-swap final Back
+from reopening. Only mounted-remaining receives eight bounded reopen candidates,
+each restored from the identical saved post-first-swap/B anchor, with a second
+full replay of every input. Both step arrays are published and must match exactly;
+the anchor must match the initial trial's post-swap/B snapshot. Other two receiver
+cases retain first-swap/cancel/final-Back isolation without speculative reopening.
+The complete-path sanitizer enforces the precise sequence, candidate coverage and
+replay equality, and still accepts the historical schema 1 report. Five Trade
+report tests, observer syntax and diff checks pass. This preparation does not
+claim execution of the corrected observer or new repeated-Trade mechanics.

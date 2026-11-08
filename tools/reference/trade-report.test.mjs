@@ -23,3 +23,18 @@ test("publication has exact one-file compact boundary and rejects symlinks/overs
  await writeFile(input,bytes);await mkdir(join(root,"dirty"));await writeFile(join(root,"dirty","raw"),"x");await assert.rejects(publishTradeReport(input,join(root,"dirty",REPORT_NAME)));
  } finally {await rm(root,{recursive:true,force:true});}
 });
+const v2fixture = () => {
+ const r=fixture();r.schemaVersion=2;
+ for(const c of r.cases) {
+  for(const t of c.trials) if(!t.cancel) t.steps=t.steps.slice(0,t.partnerCandidate==="default"?10:11).concat([{index:t.partnerCandidate==="default"?10:11,input:"B",units:units()}]);
+  c.reopenAttempts=c.id==="mounted-remaining"?Array.from({length:8},(_,menuDowns)=>{
+   const steps=["ANCHOR",...Array(menuDowns).fill("DOWN"),"A","A","DOWN","A","DOWN","A","B","B"].map((input,index)=>({index,input,units:units()}));
+   return {menuDowns,steps,replaySteps:structuredClone(steps)};
+  }):[];
+ }
+ return r;
+};
+test("v2 separates final Back and bounded exact replay from post-swap anchor",()=>{
+ const r=v2fixture();validateTradeReport(r);const bytes=serializeTradeReport(r);assert(!bytes.endsWith("\n"));assert(Buffer.byteLength(bytes)<MAX_REPORT_BYTES);
+ for(const mutate of [r=>r.cases[0].reopenAttempts[0].replaySteps[1].units[0].hp--,r=>r.cases[0].reopenAttempts[0].steps[0].units[0].hp--,r=>r.cases[0].reopenAttempts.pop(),r=>r.cases[0].trials[1].steps.push(r.cases[0].trials[1].steps[0])]) {const bad=v2fixture();mutate(bad);assert.throws(()=>validateTradeReport(bad));}
+});

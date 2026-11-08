@@ -33,7 +33,7 @@ function timeline(value) {
 }
 export function validateConditionsReport(value) {
   exact(value, ['schemaVersion', 'kind', 'status', 'capturedAt', 'sourceCommit', 'reference', 'emulator', 'provenance', 'routeSearch', 'route', 'cases']);
-  assert([1, 2].includes(value.schemaVersion)); assert.equal(value.kind, 'fe7-conditions-exploratory'); assert(['complete', 'partial'].includes(value.status));
+  assert([1, 2, 3].includes(value.schemaVersion)); assert.equal(value.kind, 'fe7-conditions-exploratory'); assert(['complete', 'partial'].includes(value.status));
   assert.equal(new Date(value.capturedAt).toISOString(), value.capturedAt); if (value.sourceCommit !== null) hash(value.sourceCommit, 40);
   assert.deepEqual(value.reference, { game: 'FE7', region: 'US', route: 'Eliwood', difficulty: 'Normal', romSha1: ROM_SHA1 });
   exact(value.emulator, ['version', 'sourceCommit']); assert.equal(value.emulator.sourceCommit, MGBA_COMMIT); assert(/^0\.10\.5(?:[-+.][a-zA-Z0-9.-]+)?$/.test(value.emulator.version));
@@ -44,10 +44,10 @@ export function validateConditionsReport(value) {
     assert(value.routeSearch.some(candidate => candidate.leftPlayerPhase && candidate.menuDowns === value.route.menuDowns && candidate.confirmPresses === value.route.confirmPresses));
   }
   list(value.cases, 4, entry => {
-    exact(entry, ['id', 'status', 'setup', 'timeline', 'replayTimeline', 'reachedNextPlayerPhase', 'replayReachedNextPlayerPhase', ...(value.schemaVersion === 2 ? ['failureStage', 'continuationInputs', 'replayContinuationInputs'] : [])]);
-    if (value.schemaVersion === 2) {
+    exact(entry, ['id', 'status', 'setup', 'timeline', 'replayTimeline', 'reachedNextPlayerPhase', 'replayReachedNextPlayerPhase', ...(value.schemaVersion >= 2 ? ['failureStage', 'continuationInputs', 'replayContinuationInputs'] : [])]);
+    if (value.schemaVersion >= 2) {
       assert([null, 'setup', 'idle', 'menu', 'settle', 'completion', 'replay'].includes(entry.failureStage));
-      for (const inputs of [entry.continuationInputs, entry.replayContinuationInputs]) list(inputs, 12, input => { exact(input, ['frame', 'key']); integer(input.frame, 10000); assert.equal(input.key, 'A'); });
+      for (const inputs of [entry.continuationInputs, entry.replayContinuationInputs]) list(inputs, value.schemaVersion === 3 ? 13 : 12, (input, index) => { exact(input, ['frame', 'key']); integer(input.frame, 10000); assert.equal(input.key, value.schemaVersion === 3 && index === 12 ? 'START' : 'A'); });
       if (entry.status === 'observed') { assert.equal(entry.failureStage, null); assert.deepEqual(entry.continuationInputs, entry.replayContinuationInputs); }
       else assert.notEqual(entry.failureStage, null);
     }
@@ -62,7 +62,7 @@ export function validateConditionsReport(value) {
       if (entry.id !== 'healing-terrain-poison') assert.equal(entry.setup.terrainAfter, 1);
     }
     timeline(entry.timeline); timeline(entry.replayTimeline); boolean(entry.reachedNextPlayerPhase); boolean(entry.replayReachedNextPlayerPhase);
-    if (value.schemaVersion === 2) for (const [inputs, events] of [[entry.continuationInputs, entry.timeline], [entry.replayContinuationInputs, entry.replayTimeline]]) {
+    if (value.schemaVersion >= 2) for (const [inputs, events] of [[entry.continuationInputs, entry.timeline], [entry.replayContinuationInputs, entry.replayTimeline]]) {
       let last = -240;
       for (const input of inputs) {
         assert(input.frame >= last + 240); last = input.frame;

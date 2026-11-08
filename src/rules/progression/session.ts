@@ -7,7 +7,7 @@ import type { ProgressionProfileV1, ProgressionSessionV1, UnitProgressV1 } from 
 /** Opt-in envelope only. The caller supplies a trusted factory result/profile;
  * neither can be sourced from the session's own JSON. This checks legal data,
  * not proof that rewards were earned. It does not run any progression policy. */
-export function validateProgressionSession(value: unknown, profile: ProgressionProfileV1, template: GameState): asserts value is ProgressionSessionV1 {
+export function validateProgressionSession(value: unknown, profile: ProgressionProfileV1, template: GameState, equipmentPolicy: "fixed-class" | "numeric-wexp" = "fixed-class"): asserts value is ProgressionSessionV1 {
   validateProgressionProfile(profile);
   const session = record(value, "Progression session"); fields(session, ["schemaVersion", "kind", "profile", "battle", "units"]);
   requireProgression(session.schemaVersion === 1 && session.kind === "shared-progression-session", "Unsupported progression session schema");
@@ -38,27 +38,32 @@ export function validateProgressionSession(value: unknown, profile: ProgressionP
     adjustedTemplate.units[id].classId = unit.classId;
     adjustedTemplate.units[id].stats = structuredClone(unit.stats) as GameState["units"][string]["stats"];
   }
-  validateBattleSnapshot(session.battle, adjustedTemplate);
+  // Numeric equipment context is built only after every progression field above
+  // has passed profile bounds. Keep the strict fixed snapshot shape and all
+  // ownership, durability, silence and weapon-type checks unchanged.
+  const weaponExperience = equipmentPolicy === "numeric-wexp"
+    ? Object.fromEntries(Object.entries(progress).map(([id, value]) => [id, (value as UnitProgressV1).weaponExperience])) : undefined;
+  validateBattleSnapshot(session.battle, adjustedTemplate, weaponExperience);
   const validated = session.battle as GameState;
   for (const unit of Object.values(validated.units)) if (unit.rescuedUnitId) {
     requireProgression(calculateAid(validated, unit.id) >= validated.units[unit.rescuedUnitId].stats.con, "Progressed stats invalidate the existing carrying capacity");
   }
 }
 
-export function createProgressionSession(battle: GameState, units: Record<string, UnitProgressV1>, profile: ProgressionProfileV1, template: GameState): ProgressionSessionV1 {
+export function createProgressionSession(battle: GameState, units: Record<string, UnitProgressV1>, profile: ProgressionProfileV1, template: GameState, equipmentPolicy: "fixed-class" | "numeric-wexp" = "fixed-class"): ProgressionSessionV1 {
   validateProgressionProfile(profile);
   const session = structuredClone({ schemaVersion: 1 as const, kind: "shared-progression-session" as const,
     profile: { id: profile.id, version: profile.version, contentId: profile.contentId, contentVersion: profile.contentVersion }, battle, units });
-  validateProgressionSession(session, profile, template);
+  validateProgressionSession(session, profile, template, equipmentPolicy);
   return session;
 }
 
 /** Never writes storage or rewrites an old namespace. Tentative movement uses
  * the original rollback rule, while committed support/Canto is retained. */
-export function serializeProgressionSession(session: ProgressionSessionV1, profile: ProgressionProfileV1, template: GameState): string {
-  validateProgressionSession(session, profile, template);
+export function serializeProgressionSession(session: ProgressionSessionV1, profile: ProgressionProfileV1, template: GameState, equipmentPolicy: "fixed-class" | "numeric-wexp" = "fixed-class"): string {
+  validateProgressionSession(session, profile, template, equipmentPolicy);
   const saved = structuredClone(session); saved.battle = committedBattleSnapshot(session.battle);
-  validateProgressionSession(saved, profile, template);
+  validateProgressionSession(saved, profile, template, equipmentPolicy);
   const raw = JSON.stringify(saved);
   requireProgression(raw.length <= MAX_PROGRESSION_SESSION_CHARACTERS, "Progression session exceeds the supported size");
   return raw;
@@ -66,9 +71,9 @@ export function serializeProgressionSession(session: ProgressionSessionV1, profi
 
 export const MAX_PROGRESSION_SESSION_CHARACTERS = 1024 * 1024;
 
-export function parseProgressionSession(raw: string, profile: ProgressionProfileV1, template: GameState): ProgressionSessionV1 {
+export function parseProgressionSession(raw: string, profile: ProgressionProfileV1, template: GameState, equipmentPolicy: "fixed-class" | "numeric-wexp" = "fixed-class"): ProgressionSessionV1 {
   requireProgression(typeof raw === "string" && raw.length <= MAX_PROGRESSION_SESSION_CHARACTERS, "Progression session exceeds the supported size");
   const parsed: unknown = JSON.parse(raw);
-  validateProgressionSession(parsed, profile, template);
+  validateProgressionSession(parsed, profile, template, equipmentPolicy);
   return parsed;
 }

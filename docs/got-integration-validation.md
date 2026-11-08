@@ -2,6 +2,8 @@
 
 ## Latest validation checkpoint
 
+Numeric-rank and reference follow-up: isolated source `aa7d9b6` passes **850/850 units across 76 files**, **47/47 report tests**, TypeScript and the guarded **142-file build**. An independent four-case regression exposed dynamic weapon ranks being validated as fixed class letters on save/next action; the fix keeps per-unit numeric context in runtime v2 while preserving historical raw-v1 defaults and every strict snapshot invariant. Independent review passes 70 focused tests. Five recorded actual growth probes now match pure policy gains, draw counts and three-word RNG states. First Trade swaps are verified; second Trade remains unresolved, with a clean-anchor replay observer queued. Conditions remain locked/unproven after A candidates; one recorded START candidate is queued. All seven browser/build jobs at `8500551` now pass; the newer `a6e6ed0` browser run is active and must finish separately.
+
 Staff policy follow-up: source checkpoint `6d50f72` adds explicit ordinary staff EXP and WEXP helpers, keeping pre-use cost separate from post-use item WEXP. No staff metadata or live rewards are inferred. Exact isolated checks pass **837/837 unit tests across 74 files**, TypeScript and the guarded **142-file build**. The preceding progression/UI/probe checkpoint is remotely verified at `6b44632`; exact-head browser CI remains pending behind the active prior run. Promotion is still an evidence inventory, not an implemented system.
 
 Earlier chronological results below remain historical, not current-head acceptance.

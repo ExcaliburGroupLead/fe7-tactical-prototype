@@ -85,3 +85,14 @@ test('v2 continuation candidates require locked next-player-phase evidence and e
   for (const mutate of [v=>v.cases[0].continuationInputs[0].key='START',v=>v.cases[0].continuationInputs[0].frame=501,v=>v.cases[0].replayContinuationInputs=[],v=>v.cases[0].failureStage='raw exception bytes']) { const bad=clone(r); mutate(bad); assert.throws(()=>validateConditionsReport(bad)); }
   r.status='partial'; c.status='probe-error'; c.failureStage='completion'; c.reachedNextPlayerPhase=false; validateConditionsReport(r);
 });
+
+test('v3 permits one START only after twelve recorded A candidates', () => {
+ const r=fixture();r.schemaVersion=3;r.status='partial';
+ for(const c of r.cases) Object.assign(c,{failureStage:null,continuationInputs:[],replayContinuationInputs:[]});
+ const c=r.cases[0];c.status='probe-error';c.failureStage='completion';c.reachedNextPlayerPhase=false;c.replayReachedNextPlayerPhase=false;
+ const state=clone(c.timeline[1].state);state.locked=1;c.timeline=c.timeline.slice(0,1);
+ for(let i=0;i<13;i++){const frame=500+i*243;c.continuationInputs.push({frame,key:i===12?'START':'A'});c.timeline.push({frame,stage:'settle',state:clone(state)});}
+ c.replayTimeline=clone(c.timeline);c.replayContinuationInputs=clone(c.continuationInputs);validateConditionsReport(r);
+ const bad=clone(r);bad.cases[0].continuationInputs[0].key='START';assert.throws(()=>validateConditionsReport(bad));
+ r.schemaVersion=2;assert.throws(()=>validateConditionsReport(r));
+});

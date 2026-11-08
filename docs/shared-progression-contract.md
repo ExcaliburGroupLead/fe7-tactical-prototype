@@ -535,3 +535,20 @@ growth draws are separately exposed in progression events under the explicitly
 registered RNG edition. Regression tests compare all returned participant states
 and RNG with committed state, preserve exact strike effects, verify detached
 facts/events, and reject a post-growth profile-cap failure without any commit.
+
+Numeric-rank validation correction: runtime v2 now supplies validated per-unit
+WEXP to the original equipment legality check during snapshot/action validation.
+A D-rank numeric unit may equip a D weapon despite a fixed E class rank; a zero-
+rank unit cannot keep an E weapon equipped merely because its class allows E.
+The strict original snapshot schema and inventory, ownership, durability,
+silence and weapon-type checks remain intact. No class rank table is rewritten,
+so two units in the same class can retain different numeric ranks.
+
+Historical raw envelope v1 APIs retain their default fixed-class equipment
+semantics and byte-preserving round trips. Callers may explicitly select
+`numeric-wexp` on create/validate/parse/serialize; they must supply that same
+policy at every boundary. This selection is not inferred from old envelope
+bytes and performs no silent migration. Runtime v2 always selects numeric WEXP.
+Regression coverage includes both directions, legal equip followed by Wait,
+repeated restores, distinct same-class ranks, numeric raw-envelope symmetry and
+unchanged historical v1 behavior.

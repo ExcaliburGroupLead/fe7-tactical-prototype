@@ -334,3 +334,12 @@ input instruction trace, complete RNG equivalence across all seeds, red-unit
 caps, every retry position, or staff/promotion acceptance. Next: independent
 source-policy comparisons using these recorded inputs, and capture missing
 combat reward metadata without inferring values from observed totals.
+
+`tests/progression/recordedGrowth.test.ts` now compares the pure growth helper
+against all five actual sanitized gain vectors, recorded draw counts and exact
+post-growth three-word RNG states. Its test-only pinned recurrence independently
+reproduces all21 separately observed ROM NextRN returns. Six recorded-evidence
+tests and TypeScript checking pass. The fixture explicitly distinguishes target
+branch head`6b4463260e231ac5f3a0e9f51c2dd4edc755229f` from GitHub's executed
+synthetic PR merge`0fdf9479fcf46bdda9df8e910d83e65f200cfe79`; neither is substituted
+for the other. This test does not wire that RNG into any live campaign.

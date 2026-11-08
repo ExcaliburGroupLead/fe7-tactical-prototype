@@ -26,7 +26,7 @@ function snapshot(value, strict = false) {
 }
 export function validateTradeReport(report) {
   exact(report, ["schemaVersion", "kind", "status", "capturedAt", "sourceCommit", "reference", "emulator", "provenance", "cases"]);
-  assert.equal(report.schemaVersion, 1); assert.equal(report.kind, "fe7-trade-exploratory");
+  choice(report.schemaVersion, [1, 2]); assert.equal(report.kind, "fe7-trade-exploratory");
   choice(report.status, ["complete", "partial"]);
   assert.equal(new Date(report.capturedAt).toISOString(), report.capturedAt);
   if (report.sourceCommit !== null) hash(report.sourceCommit, 40);
@@ -37,7 +37,7 @@ export function validateTradeReport(report) {
   hash(report.provenance.baselineSha256); hash(report.provenance.historicalManifestSha256);
   const ids = [];
   array(report.cases, 3, entry => {
-    exact(entry, ["id", "receiverId", "donorId", "passengerId", "setupChanges", "before", "afterTake", "takeMenuDowns", "trials"]);
+    exact(entry, ["id", "receiverId", "donorId", "passengerId", "setupChanges", "before", "afterTake", "takeMenuDowns", "trials", ...(report.schemaVersion === 2 ? ["reopenAttempts"] : [])]);
     choice(entry.id, ["mounted-remaining", "foot-receiver", "mounted-exhausted"]); ids.push(entry.id);
     choice(entry.receiverId, [1, 3]); assert.equal(entry.donorId, 2); choice(entry.passengerId, [1, 4]);
     integer(entry.takeMenuDowns, 7);
@@ -56,10 +56,27 @@ export function validateTradeReport(report) {
       });
       assert(trial.steps.length > 0); trial.steps.forEach((step, index) => assert.equal(step.index, index));
       const open = ["DOWN", "DOWN", "A", ...(trial.partnerCandidate === "down-once" ? ["DOWN"] : []), "A"];
-      const expected = ["ANCHOR", ...open, "DOWN", "A", ...(trial.cancel ? ["B", "B"] : ["DOWN", "A", "B", ...open, "DOWN", "A", "DOWN", "A", "B"]), "B"];
+      const expected = ["ANCHOR", ...open, "DOWN", "A", ...(trial.cancel ? ["B", "B"] : ["DOWN", "A", "B", ...(report.schemaVersion === 1 ? [...open, "DOWN", "A", "DOWN", "A", "B"] : [])]), "B"];
       if (report.status === "complete") assert.deepEqual(trial.steps.map(step => step.input), expected);
       assert.equal(trial.steps[0].input, "ANCHOR"); assert.deepEqual(trial.steps[0].units, entry.afterTake);
     });
+    if (report.schemaVersion === 2) {
+      array(entry.reopenAttempts, 8, attempt => {
+        exact(attempt, ["menuDowns", "steps", "replaySteps"]); integer(attempt.menuDowns, 7);
+        array(attempt.steps, 16, step => {
+          exact(step, ["index", "input", "units"]); integer(step.index, 15);
+          choice(step.input, ["ANCHOR", "A", "B", "DOWN"]); units(step.units);
+        });
+        assert.deepEqual(attempt.replaySteps, attempt.steps);
+        const expected = ["ANCHOR", ...Array(attempt.menuDowns).fill("DOWN"), "A", "A", "DOWN", "A", "DOWN", "A", "B", "B"];
+        if (report.status === "complete") assert.deepEqual(attempt.steps.map(step => step.input), expected);
+        attempt.steps.forEach((step, index) => assert.equal(step.index, index));
+        assert.equal(attempt.steps[0].input, "ANCHOR");
+        const first = entry.trials.find(trial => trial.partnerCandidate === "default" && !trial.cancel);
+        assert(first); assert.deepEqual(attempt.steps[0].units, first.steps[9].units);
+      });
+      if (report.status === "complete") assert.deepEqual(entry.reopenAttempts.map(attempt => attempt.menuDowns), entry.id === "mounted-remaining" ? [0,1,2,3,4,5,6,7] : []);
+    }
     if (report.status === "complete") {
       assert.deepEqual(entry.trials.map(trial => `${trial.partnerCandidate}:${trial.cancel}`).sort(),
         ["default:false", "default:true", "down-once:false", "down-once:true"]);

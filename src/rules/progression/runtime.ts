@@ -65,7 +65,7 @@ export function validateRuntimeProgression(state: GameState, context?: Progressi
     planFe7LevelTransition({level: unit.level, experience: unit.experience, award: 0, eligible: true});
   const battle = structuredClone(state); delete battle.progression;
   validateProgressionSession({schemaVersion: 1, kind: 'shared-progression-session', profile: meta.profile,
-    battle, units: meta.units}, catalog.profile, catalog.template);
+    battle, units: meta.units}, catalog.profile, catalog.template, "numeric-wexp");
 }
 
 /** Runs only inside the original canonical action draft, before its sole commit.

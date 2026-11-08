@@ -1,3 +1,4 @@
+import type { WeaponExperienceCategory } from "./progression/types";
 import { performAction } from "./actions";
 import { movementCost } from "./movement";
 import { canControl, canUseItem, isOnMap, positionKey } from "./stats";
@@ -31,7 +32,7 @@ function validatePosition(value: unknown, battle: GameState): asserts value is P
  * Mutable combat/support state is validated; progression, recruitment and
  * changing statuses are deliberately unsupported until versioned contracts exist.
  * This validates shape/content, not authentication that local play was earned. */
-export function validateBattleSnapshot(value: unknown, template: GameState): asserts value is GameState {
+export function validateBattleSnapshot(value: unknown, template: GameState, validatedWeaponExperience?: Record<string, Partial<Record<WeaponExperienceCategory, number>>>): asserts value is GameState {
   const raw = object(value, "Original battle");
   fields(raw, ["turn", "phase", "map", "terrain", "classes", "itemDefinitions", "itemInstances", "units", "objective", "requiredUnitIds", "seizeUnitId", "rngState", "reference", "log"], ["fogOfWar", "weather", "victoryAchieved", "activation"]);
   for (const key of ["map", "terrain", "classes", "itemDefinitions", "objective", "requiredUnitIds", "seizeUnitId", "reference", "fogOfWar", "weather"] as const) requireOriginal(equal(raw[key], template[key]), `Original ${key} differs from the trial content.`);
@@ -64,7 +65,7 @@ export function validateBattleSnapshot(value: unknown, template: GameState): ass
       requireOriginal(typeof itemId === "string" && Object.hasOwn(items, itemId) && !owned.has(itemId) && battle.itemInstances[itemId].uses > 0, "Original inventory contains a duplicate, broken or unknown item.");
       owned.add(itemId);
     }
-    requireOriginal(unit.equippedItemId === undefined || (typeof unit.equippedItemId === "string" && unit.inventory.includes(unit.equippedItemId) && canUseItem(battle, id, unit.equippedItemId) && battle.itemDefinitions[battle.itemInstances[unit.equippedItemId].definitionId].itemType === "weapon"), "Invalid original equipped weapon.");
+    requireOriginal(unit.equippedItemId === undefined || (typeof unit.equippedItemId === "string" && unit.inventory.includes(unit.equippedItemId) && canUseItem(battle, id, unit.equippedItemId, validatedWeaponExperience?.[id]) && battle.itemDefinitions[battle.itemInstances[unit.equippedItemId].definitionId].itemType === "weapon"), "Invalid original equipped weapon.");
     for (const key of ["rescuedUnitId", "carriedBy"] as const) requireOriginal(unit[key] === undefined || (typeof unit[key] === "string" && Object.hasOwn(units, unit[key]) && unit[key] !== id), "Invalid original rescue link.");
     if (isOnMap(battle.units[id])) {
       const key = positionKey(battle.units[id].position); requireOriginal(!occupied.has(key), "Original living units overlap."); occupied.add(key);
