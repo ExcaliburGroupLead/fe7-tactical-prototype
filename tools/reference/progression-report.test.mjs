@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir, symlink, rm } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
-import { LAYOUT_COMMIT, LAYOUT_BLOB, REPORT_NAME, PROGRESSION_REPORT_MAX_BYTES, serializeProgressionReport, decodeProgressionUnit, validateProgressionReport, publishProgressionReport } from "./progression-report.mjs";
+import { LAYOUT_COMMIT, LAYOUT_BLOB, REPORT_NAME, PROGRESSION_REPORT_MAX_BYTES, serializeProgressionReport, readProgressionSlot, decodeProgressionUnit, validateProgressionReport, publishProgressionReport } from "./progression-report.mjs";
 const unit = id => {
   const bytes = Buffer.alloc(0x48), pinfo = Buffer.alloc(0x23), jinfo = Buffer.alloc(5);
   bytes[0x0b] = id; bytes[8] = 2; bytes[9] = 17; bytes[0x12] = 23; bytes[0x13] = 18;
@@ -115,4 +115,43 @@ test("observer uses the same validated compact writer as the publisher", async (
   const source = await readFile("tools/reference/observe-fe7-progression.mjs", "utf8");
   assert.match(source, /writeFile\([^;]*serializeProgressionReport\(report\)/);
   assert.doesNotMatch(source, /JSON\.stringify\(report/);
+});
+
+
+test("cleared enemy slots are explicit and never dereference an absent character pointer", async () => {
+  let reads = 0;
+  assert.deepEqual(await readProgressionSlot(135, Buffer.alloc(0x48), async () => { reads++; throw Error("must not read"); }), {id:135, vacant:true});
+  assert.equal(reads, 0);
+  const bytes = Buffer.alloc(0x48); bytes.writeUInt32LE(0x08001000, 0); bytes.writeUInt32LE(0x08002000, 4); bytes[0x0b] = 135;
+  const read = async (address, length) => { reads++; assert([0x08001000, 0x08002000].includes(address)); return Buffer.alloc(length); };
+  assert.equal((await readProgressionSlot(135, bytes, read)).id, 135); assert.equal(reads, 2);
+  await assert.rejects(() => readProgressionSlot(3, bytes, read));
+  bytes.writeUInt32LE(0, 4); await assert.rejects(() => readProgressionSlot(135, bytes, read));
+  bytes.writeUInt32LE(0x01000000, 0); await assert.rejects(() => readProgressionSlot(135, bytes, read));
+});
+const fixtureV2 = () => {
+  const report = fixture(); report.schemaVersion = 2;
+  for (const entry of report.cases) entry.failureStage = null;
+  return report;
+};
+test("v2 accepts a replayed vacant lethal target only with actual lethal strike facts", () => {
+  const report = fixtureV2(), entry = report.cases[2];
+  entry.before[1].stats.hp = 1; entry.forecast[1].stats.hp = 1;
+  entry.after[1] = {id:135, vacant:true}; entry.replayAfter[1] = {id:135, vacant:true};
+  validateProgressionReport(report);
+  for (const change of [
+    r => { r.cases[2].strikes[0].miss = true; },
+    r => { r.cases[2].strikes[0].damage = 0; },
+    r => { r.cases[2].strikes[0].defender = true; },
+    r => { r.cases[2].after[1].stats = {hp:0}; },
+    r => { r.cases[2].forecast[1] = {id:135, vacant:true}; },
+    r => { r.cases[2].replayAfter[1] = structuredClone(r.cases[2].before[1]); },
+  ]) { const invalid = structuredClone(report); change(invalid); assert.throws(() => validateProgressionReport(invalid)); }
+});
+test("v2 reports bounded failure stages, never arbitrary exception messages", () => {
+  const report = fixtureV2(); report.status = "partial";
+  const entry = report.cases[2]; entry.status = "probe-error"; entry.failureStage = "first-result";
+  entry.after = []; entry.replayAfter = []; validateProgressionReport(report);
+  entry.failureStage = "raw exception dump"; assert.throws(() => validateProgressionReport(report));
+  entry.failureStage = null; assert.throws(() => validateProgressionReport(report));
 });

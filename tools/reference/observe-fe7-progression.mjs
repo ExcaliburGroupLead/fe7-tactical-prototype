@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { startSession } from "./session.mjs";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
-import { LAYOUT_COMMIT, LAYOUT_BLOB, decodeProgressionUnit, serializeProgressionReport } from "./progression-report.mjs";
+import { LAYOUT_COMMIT, LAYOUT_BLOB, readProgressionSlot, serializeProgressionReport } from "./progression-report.mjs";
 const directory = ".local-reference/fe7-us";
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const baseline = await readFile(`${directory}/states/observed-baseline.state`);
@@ -18,10 +18,7 @@ const addressOf = async id => {
 };
 const unit = async id => {
   const bytes = Buffer.from(await ref.read(await addressOf(id), 0x48));
-  const pinfo = bytes.readUInt32LE(0), jinfo = bytes.readUInt32LE(4);
-  for (const pointer of [pinfo, jinfo]) assert(pointer >= 0x08000000 && pointer + 0x23 <= 0x0a000000);
-  const result = decodeProgressionUnit(bytes, Buffer.from(await ref.read(pinfo, 0x23)), Buffer.from(await ref.read(jinfo, 5)));
-  assert.equal(result.id, id); return result;
+  return readProgressionSlot(id, bytes, ref.read);
 };
 const snapshot = () => Promise.all([3, 135].map(unit));
 let entry;
@@ -41,45 +38,53 @@ const strikes = async () => {
   }
   return values;
 };
-const report = { schemaVersion: 1, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
+const report = { schemaVersion: 2, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : null,
   reference: previous.reference, emulator: { version: ref.ready.version, sourceCommit: MGBA_COMMIT },
   provenance: { baselineSha256: hash(baseline), historicalManifestSha256: hash(previousBytes), layoutCommit: LAYOUT_COMMIT, layoutBlob: LAYOUT_BLOB }, cases: [] };
 try {
   for (const id of ["melee", "cancel-melee", "lethal-target", "experience-99"]) {
-    entry = { id, status: "observed", setupChanges: [], inputs: [], before: [], forecast: [], after: [], replayAfter: [], strikes: [] };
+    entry = { id, status: "observed", failureStage: null, setupChanges: [], inputs: [], before: [], forecast: [], after: [], replayAfter: [], strikes: [] };
     report.cases.push(entry);
+    let stage = "baseline";
     try {
       await ref.load("observed-baseline");
       assert.equal(await addressOf(3), 0x0202bde0);
       const play = await ref.read(0x0202bbf8, 32);
       assert.deepEqual([play[14], play[15], play[16], play[20] & 64, play[27]], [12, 0, 1, 0, 2]);
+      stage = "setup";
       if (id === "experience-99" || id === "lethal-target") {
         const unitId = id === "experience-99" ? 3 : 135, field = unitId === 3 ? "experience" : "hp";
         const offset = unitId === 3 ? 9 : 0x13, after = unitId === 3 ? 99 : 1;
         const address = await addressOf(unitId), before = (await ref.read(address + offset, 1))[0];
         await ref.write8(address + offset, after); entry.setupChanges.push({ unitId, field, before, after });
       }
-      entry.before = await snapshot();
+      stage = "before"; entry.before = await snapshot();
+      stage = "forecast-input";
       await cursor(15, 9); await press("A", 45); await cursor(15, 6); await press("A", 80);
-      await press("A"); await press("A"); entry.forecast = await snapshot();
-      assert.deepEqual(entry.before, entry.forecast);
-      await ref.save("progression-confirm");
+      await press("A"); await press("A"); stage = "forecast-read"; entry.forecast = await snapshot();
+      stage = "forecast-purity"; assert.deepEqual(entry.before, entry.forecast);
+      stage = "save"; await ref.save("progression-confirm");
       const resolve = async () => {
-        await press(id === "cancel-melee" ? "B" : "A", id === "cancel-melee" ? 40 : 1800);
-        const first = await snapshot(); await ref.frames(240); const second = await snapshot();
-        assert.deepEqual(second, first, "Progression still changing after bounded settle"); return second;
+        stage = "confirm"; await press(id === "cancel-melee" ? "B" : "A", id === "cancel-melee" ? 40 : 1800);
+        stage = "first-result"; const first = await snapshot(); await ref.frames(240);
+        stage = "settled-result"; const second = await snapshot();
+        stage = "settle-proof"; assert.deepEqual(second, first, "Progression still changing after bounded settle"); return second;
       };
       entry.after = await resolve();
-      if (id !== "cancel-melee") entry.strikes = await strikes();
-      await ref.load("progression-confirm"); entry.replayAfter = await resolve();
-      assert.deepEqual(entry.after, entry.replayAfter);
+      stage = "strikes"; if (id !== "cancel-melee") entry.strikes = await strikes();
+      stage = "replay-load"; await ref.load("progression-confirm"); entry.replayAfter = await resolve();
+      stage = "replay-proof"; assert.deepEqual(entry.after, entry.replayAfter);
+      stage = "action-proof";
       if (id === "cancel-melee") assert.deepEqual(entry.after, entry.forecast);
-      else assert(entry.after[0].ended && entry.strikes.length > 0);
+      else {
+        assert(entry.after[0].ended && entry.strikes.length > 0);
+        if (entry.after[1].vacant) assert(id === "lethal-target" && entry.strikes.filter(strike => !strike.defender && !strike.miss).reduce((sum, strike) => sum + strike.damage, 0) >= entry.forecast[1].stats.hp);
+      }
       console.log(`OBSERVED progression ${id}: normal input and exact state replay recorded`);
     } catch {
-      entry.status = "probe-error"; report.status = "partial";
-      console.error(`Progression ${id} capture failed; no reward formula or threshold acceptance is claimed.`);
+      entry.status = "probe-error"; entry.failureStage = stage; report.status = "partial";
+      console.error(`Progression ${id} capture failed at ${stage}; no reward formula or threshold acceptance is claimed.`);
     }
   }
 } finally {

@@ -27,8 +27,20 @@ export function decodeProgressionUnit(bytes, pinfo, jinfo) {
     personalGrowth: Object.fromEntries(growth.map((key, index) => [key, pinfo[0x1c + index]])),
     inventory: Array.from({ length: 5 }, (_, index) => ({ itemId: bytes[0x1e + index * 2], uses: bytes[0x1f + index * 2] })) };
 }
-function snapshots(value) {
+/** A defeated enemy slot may be cleared by the game's unit lifecycle. Never
+ * invent post-death EXP/stats from its earlier record or dereference NULL. */
+export async function readProgressionSlot(id, bytes, read) {
+  assert(Buffer.isBuffer(bytes) && bytes.length === 0x48);
+  const pinfo = bytes.readUInt32LE(0), jinfo = bytes.readUInt32LE(4);
+  if (pinfo === 0) return { id, vacant: true };
+  for (const pointer of [pinfo, jinfo]) assert(pointer >= 0x08000000 && pointer + 0x23 <= 0x0a000000);
+  const result = decodeProgressionUnit(bytes, Buffer.from(await read(pinfo, 0x23)), Buffer.from(await read(jinfo, 5)));
+  assert.equal(result.id, id); return result;
+}
+export const PROGRESSION_FAILURE_STAGES = ["baseline", "setup", "before", "forecast-input", "forecast-read", "forecast-purity", "save", "confirm", "first-result", "settled-result", "settle-proof", "strikes", "replay-load", "replay-proof", "action-proof"];
+function snapshots(value, allowVacant = false) {
   list(value, 2, unit => {
+    if (allowVacant && unit.vacant === true) { exact(unit, ["id", "vacant"]); int(unit.id); return; }
     exact(unit, ["id", "characterId", "classId", "level", "experience", "ended", "dead", "stats", "weaponExperienceSlots", "personalGrowth", "inventory"]);
     for (const key of ["id", "characterId", "classId", "level", "experience"]) int(unit[key]);
     bool(unit.ended); bool(unit.dead); exact(unit.stats, stats); stats.forEach(key => int(unit.stats[key]));
@@ -40,7 +52,7 @@ function snapshots(value) {
 }
 export function validateProgressionReport(report) {
   exact(report, ["schemaVersion", "kind", "status", "capturedAt", "sourceCommit", "reference", "emulator", "provenance", "cases"]);
-  assert.equal(report.schemaVersion, 1); assert.equal(report.kind, "fe7-progression-exploratory");
+  assert([1, 2].includes(report.schemaVersion)); const v2 = report.schemaVersion === 2; assert.equal(report.kind, "fe7-progression-exploratory");
   assert(["complete", "partial"].includes(report.status)); assert.equal(new Date(report.capturedAt).toISOString(), report.capturedAt);
   if (report.sourceCommit !== null) hash(report.sourceCommit, 40);
   assert.deepEqual(report.reference, { game: "FE7", region: "US", route: "Eliwood", difficulty: "Normal", romSha1: ROM_SHA1 });
@@ -50,19 +62,23 @@ export function validateProgressionReport(report) {
   hash(report.provenance.baselineSha256); hash(report.provenance.historicalManifestSha256);
   assert.equal(report.provenance.layoutCommit, LAYOUT_COMMIT); assert.equal(report.provenance.layoutBlob, LAYOUT_BLOB);
   list(report.cases, 4, entry => {
-    exact(entry, ["id", "status", "setupChanges", "inputs", "before", "forecast", "after", "replayAfter", "strikes"]);
+    exact(entry, ["id", "status", "setupChanges", "inputs", "before", "forecast", "after", "replayAfter", "strikes", ...(v2 ? ["failureStage"] : [])]);
     assert(["melee", "cancel-melee", "lethal-target", "experience-99"].includes(entry.id));
     assert(["observed", "probe-error"].includes(entry.status));
+    if (v2) { if (entry.status === "observed") assert.equal(entry.failureStage, null); else assert(PROGRESSION_FAILURE_STAGES.includes(entry.failureStage)); }
     list(entry.setupChanges, 2, change => { exact(change, ["unitId", "field", "before", "after"]); assert([3, 135].includes(change.unitId)); assert(["experience", "hp"].includes(change.field)); int(change.before); int(change.after); });
     list(entry.inputs, 40, input => { exact(input, ["key", "settle"]); assert(["A", "B", "UP", "DOWN", "LEFT", "RIGHT"].includes(input.key)); int(input.settle, 2000); });
-    for (const key of ["before", "forecast", "after", "replayAfter"]) { snapshots(entry[key]); if (entry.status === "observed") assert.equal(entry[key].length, 2); }
+    for (const key of ["before", "forecast", "after", "replayAfter"]) { snapshots(entry[key], v2 && entry.id === "lethal-target" && ["after", "replayAfter"].includes(key)); if (entry.status === "observed") assert.equal(entry[key].length, 2); }
     list(entry.strikes, 7, strike => { exact(strike, ["defender", "miss", "damage"]); bool(strike.defender); bool(strike.miss); int(strike.damage); });
     if (entry.status === "observed") {
       assert.deepEqual(entry.after, entry.replayAfter);
       // Forecast and movement are not progression operations.
       assert.deepEqual(entry.before, entry.forecast);
       if (entry.id === "cancel-melee") { assert.deepEqual(entry.after, entry.forecast); assert.deepEqual(entry.strikes, []); }
-      else assert(entry.after[0].ended && entry.strikes.length > 0);
+      else {
+        assert(entry.after[0].ended && entry.strikes.length > 0);
+        if (entry.after[1].vacant) assert(entry.id === "lethal-target" && entry.strikes.filter(strike => !strike.defender && !strike.miss).reduce((sum, strike) => sum + strike.damage, 0) >= entry.forecast[1].stats.hp, "Vacant target requires actual lethal strike evidence");
+      }
     }
   });
   assert.equal(new Set(report.cases.map(entry => entry.id)).size, report.cases.length);

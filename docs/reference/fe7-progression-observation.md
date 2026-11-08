@@ -108,3 +108,53 @@ file bytes. Observer/validator syntax and whitespace checks pass. This correctio
 is not a fresh progression emulator result; the independent private progression
 job still supplies the actual execution evidence. No Take files, workflow or
 shared rules were edited in this follow-up.
+
+### First actual private run and lethal-reader correction
+
+Run [42429876293](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42429876293)
+at branch head `9a781d74ae39c61387a3abee33600a9b98d5e103` completed the original
+23-check baseline and produced a sanitized **partial** progression report.
+The report records PR merge source `b026eb14e2be50f49d73bc3407fe2cae09538ad2`;
+its SHA-256 is `40489094b938eebfc7973c5c58e8ec6d19262f6aeaf599ce530fa9e29a35d9bb`.
+[Sanitized artifact 13596743552](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42429876293/artifacts/13596743552)
+contains exactly that derived JSON, not raw emulator files.
+
+Three cases completed their exact state replay:
+
+- Normal melee: attacker unit 3, character 25, class 40, level 2, EXP 0→10;
+  WEXP slot 0 changes 31→32. Its item 1 goes from 46 to 45 uses. One hit deals
+  10; the defender counter deals 5. Attacker current HP ends at 18/23.
+- Cancel: the sampled level/EXP/WEXP/stats/inventory/flags remain unchanged.
+- Controlled 99 EXP: the same exchange changes level 2/EXP 99 to level 3/EXP 9.
+  Maximum HP changes 23→24, DEF 7→8, RES 0→1 and LCK 3→4. Current HP ends 18,
+  not automatically raised with maximum HP. WEXP slot 0 again changes 31→32.
+  These are that one replay's factual gains, not a guaranteed growth policy.
+
+The defender is unit 135, character 62, class 57, level 1, EXP 255, item 31.
+In the normal/threshold cases its counter uses decrease 45→44 while its WEXP
+slot 2 remains 31. No category interpretation or universal reward formula is
+established by these samples.
+
+The controlled lethal-target case reaches confirmation but fails before storing
+its completed result sample or replay. The old generic catch does not identify
+whether the first read or subsequent stability assertion failed. One concrete
+reader assumption is now corrected: `Unit.pinfo == NULL` denotes a vacant slot
+in the pinned source's unit iteration contract. A defeated enemy may no longer
+have a live character/class structure to dereference. Schema v2 therefore permits
+an explicit `{ id, vacant: true }` target after the lethal case; it never copies
+old EXP/stats forward or fabricates zero-valued progression. Live malformed
+pointers and mismatched unit IDs still fail. No prior report is rewritten.
+
+A vacant target is accepted only with actual nonmiss attacker strike damage
+covering its precombat HP, an ended live attacker, and byte-equivalent sampled
+replay. Before/forecast samples must contain both live units. The 240-frame
+stability comparison remains unchanged. Bounded named failure stages now locate
+any remaining failure without uploading exception strings, raw pointers or logs.
+This repair still requires a new private run; it does not claim the cleared-slot
+hypothesis is proven or that the lethal EXP/WEXP result is known.
+
+Twelve progression tests pass, including cleared-slot decoding without ROM
+reads, malformed-pointer rejection, vacant-target proof requirements, exact
+replay, named failure stages and unchanged validation of the actual historical
+partial report. Node syntax and whitespace checks pass. No local emulator retry,
+new source input, workflow change, shared formula or runtime-rule edit occurred.
