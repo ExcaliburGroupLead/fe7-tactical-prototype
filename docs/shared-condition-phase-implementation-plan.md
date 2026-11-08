@@ -2,12 +2,28 @@
 
 ## Decision and current boundary
 
-**P0a is implemented and passes the in-process checks recorded below:** controller
-action plus automatic phase completion is atomic for supported actions. This is
-a prerequisite repair, not permission to enable poison or a claim of complete
-browser acceptance. After P0a acceptance, P0b adds detached phase receipts while
-retaining the current phase rules. Live conditions remain blocked on the
-evidence and versioned-state gates below.
+**P0a and P0b are implemented and independently source-reviewed:** supported
+controller action plus automatic phase completion is atomic, and detached phase
+receipts reach the save-first presentation and Journal without changing current
+phase rules. Native browser/package acceptance is still unexecuted on this
+branch because the recorded CI jobs failed before runner allocation. These
+repairs do not authorize live poison or establish FE7 scheduler timing.
+
+The isolated synthetic condition-witness package at local
+`a089dae043b9fd07d0bbde9d171019357e582fcf`, published as
+`0124115397b4d4cc69735cfcef51fcfbc1bb6051`, passes **1,786 unit tests / 113 files**,
+**284 Node report/gate tests**, TypeScript and the guarded **142-file release
+build**. Independent source review clears only its implemented synthetic scope.
+Its five complete report fixtures are validator tests; the kernel supports an
+execution/process/queue subset, not a complete five-case report producer or real
+core adapter. See the [current model record](reference/fe7-condition-schedule-implementation.md).
+
+Next, audit the source anchors and unresolved process/queue/step boundaries,
+then review that evidence before selecting any real-reader implementation.
+Live conditions remain blocked on the evidence and versioned-state gates below.
+The [development/final CI plan](ci-development-final-acceptance-plan.md) is design
+only. Full frozen-head browser/package and all nine reference observers remain
+mandatory; no workflow, baseline or account setting has changed.
 
 This plan was prepared against private draft PR5, branch
 `codex/shared-engine-continuation`, stacked on frozen PR4. PR5 is now frozen for
@@ -606,7 +622,8 @@ for those gates or authorize settings changes, a merge or deployment.
   heals exactly **5 HP**. Two pure route/save tests pass; no gameplay state,
   balance, RNG or receipts are injected into the browser definitions.
 - [x] Full presentation production checks pass at the checkpoint below.
-- [ ] Independent presentation review and native acceptance remain pending.
+- [x] Independent immutable presentation source review found no must-fix issue.
+- [ ] Native acceptance remains pending.
   The new native definitions are typechecked/discovered only. They have not run on source,
   extracted package, browser, mobile, Safari or physical devices here. Local
   browser/emulator execution remains denied and was not attempted.
@@ -664,7 +681,7 @@ The screenshot/JSON are intended outputs of future acceptance, not artifacts
 already captured here. All native browser/package and physical-device execution
 remains pending; no browser or emulator was launched.
 
-Next: parent publishes and verifies this scoped checkpoint, obtains independent
-presentation review, then runs the selected native source/immutable-package
-cases through the separately authorized CI route. Preserve the unsupported
+The scoped checkpoint is published and independently reviewed. Next: recover
+the verified runner-allocation blocker before running the selected native
+source/immutable-package cases through the authorized CI route. Preserve the unsupported
 condition guards, FE7 evidence boundary, frozen earlier PRs and P1/P3 gates.
