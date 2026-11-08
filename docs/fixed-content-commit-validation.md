@@ -97,3 +97,8 @@ snapshot, original campaign/support plans/Take persistence, and tactical-tower
 persistence/route suites. No full suite, build, browser or emulator was launched.
 Independent production review has been requested. TypeScript will be rerun after
 the other worker's in-progress test typing is resolved.
+
+TypeScript was rerun on combined local head `57f6f3f` after the other worker's
+committed test correction: `npx tsc --noEmit` and `git diff --check` both pass.
+The earlier transient TypeScript failure remains recorded above. Independent
+review is still pending; these checks do not establish full release acceptance.
