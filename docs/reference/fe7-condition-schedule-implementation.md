@@ -29,11 +29,11 @@ checkpoint coverage. Sibling-only agreement cannot establish equivalence.
 - [x] Record scoped plan before implementation.
 - [x] Add exact finite event/error unions and bounded schema/semantic validation.
 - [x] Add fake-core execution, invocation/process and queue witness model.
-- [ ] Test negative facts/order, intervention/seed reconstruction, completion,
+- [x] Test negative facts/order, intervention/seed reconstruction, completion,
   loss attribution, raw/unsafe fields/paths and every independent budget.
-- [ ] Test pending/repeated events, IRQ/HALT/DMA/frame stops, ARM/Thumb predicates,
+- [x] Test pending/repeated events, IRQ/HALT/DMA/frame stops, ARM/Thumb predicates,
   nested/abnormal returns, construction, reuse and late process classification.
-- [ ] Run focused synthetic tests and applicable existing pure guard tests.
+- [x] Run focused synthetic tests and applicable existing pure guard tests.
 - [ ] Independent review and parent publication of the scoped package.
 
 ## Validation and remaining gates
@@ -95,3 +95,43 @@ typing, stable-interval reconstruction, consumer attribution, plain nested data
 and positive checkpoint coverage. Those corrections are in the working tree,
 with a combined 70 synthetic tests passing, but are not part of this kernel-only
 checkpoint. The next scoped commit will freeze them for re-review.
+
+## Independent-review corrections and current validation
+
+The report correction now passes 27 synthetic tests (71 combined with the
+44 kernel tests). It closes the reported data leak by unconditionally checking
+post-build sequence indices, validates plain nested records/arrays and every
+assignment field, binds HP/status commits to the active queue consumer, and
+binds early-death locking/child release/resumption to that same consumer.
+
+Stable state is replayed at the beginning of the claimed interval. Phase, queue,
+lock and sleep activity cannot be hidden by final labels. Harmless fully matched
+same-process callbacks remain counted within the interval. Each transition has
+a distinct witnessed dispatch interval; this does not establish a faction's
+gameplay opportunity or settle unresolved empty-phase script behavior.
+
+The frozen input model accounts for every requested frame and command hold,
+including idle waits. Timed intervention projections require replayed phase and
+continuous positive lock evidence, not an asserted waiting count. The synthetic
+comparison helper compares all supplied core/savedata/RTC buffers for each of
+three arms, rejects missing/empty/mismatched-length extensions, and derives the
+five boolean fields and count. Serialized checkpoints contain only exact finite
+`{kind, frame}` or command `{kind, frame, ordinal}` identities. Required coverage
+is reconstructed from the frozen stream, including each frame, setup, seed,
+command and terminal boundaries. Same-frame causal order is preserved; duplicate,
+wrong, missing or reordered identities fail even when counts match. No private
+comparison bytes are serialized. This models comparison, not actual driver
+equivalence or named-state/extension isolation.
+
+Actual local checks: 71/71 new synthetic Node tests; 72/72 unchanged observation
+gate tests; 13/13 unchanged release-package boundary tests; syntax/whitespace
+checks. Exact-cap serialization includes its newline; one extra byte fails.
+No emulator/browser, real driver, build, ROM input, upstream source input or CI
+dispatch occurred. All existing observer/workflow/session/baseline files and
+source/package guards remain unchanged.
+
+Pending: independent review of immutable kernel and report corrections, then
+parent publication/central-record reconciliation. Real-reader/anchor manifest,
+fixture feasibility, complete real command capture, source-justified empty-phase
+behavior, loss-attributed termination, repeat-capacity, three-arm private runtime
+comparison, publisher/wiring and exact-head acceptance remain separate gates.

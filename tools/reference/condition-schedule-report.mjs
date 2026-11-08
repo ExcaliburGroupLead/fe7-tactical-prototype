@@ -11,6 +11,16 @@ export const ERRORS = Object.freeze(['pin-mismatch','fixture-invalid','phase-sur
 export const LIMITS = Object.freeze({frames:10000,facts:256,processes:16,lifetimes:64,invocations:256,depth:8,queue:8,generations:8,instructions:500000000,events:10000000});
 export const SOURCE_MODEL = Object.freeze({design:'24283957b93c27ee365c03119e426f061d493c38',mgba:'26b7884bc25a5933960f3cdcd98bac1ae14d42e2',fe7:'5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b',originalDriverBlob:'9c08ae6421dbf576212fe9a7ad76a5c0f33b5f69'});
 export class WitnessValidationError extends Error { constructor(code) { super(ERRORS.includes(code) ? code : 'schema-invalid'); this.name='WitnessValidationError'; this.code=this.message; } }
+function plainData(value, seen=new Set(), depth=0) {
+  check(depth<=32);
+  if(value===null||typeof value==='boolean'||typeof value==='string')return;
+  if(typeof value==='number'){check(Number.isFinite(value));return;}
+  check(typeof value==='object'&&!seen.has(value));seen.add(value);
+  const list=Array.isArray(value);check(Object.getPrototypeOf(value)===(list?Array.prototype:Object.prototype));
+  const keys=Reflect.ownKeys(value);if(list)check(keys.length===value.length+1);
+  for(const key of keys){check(typeof key==='string');if(list&&key==='length')continue;const d=Object.getOwnPropertyDescriptor(value,key);check(d&&d.enumerable&&Object.hasOwn(d,'value')&&!Object.hasOwn(d,'get')&&!Object.hasOwn(d,'set'));plainData(d.value,seen,depth+1);}
+  seen.delete(value);
+}
 const fail = (code='schema-invalid') => { throw new WitnessValidationError(code); };
 const check = (v, code) => { if (!v) fail(code); };
 const exact = (v, keys) => { check(v && Object.getPrototypeOf(v) === Object.prototype); check(Reflect.ownKeys(v).length === keys.length && keys.every(k=>Object.hasOwn(v,k))); for(const k of keys) check(Object.getOwnPropertyDescriptor(v,k)?.get === undefined); };
@@ -28,6 +38,7 @@ const fields = {hp:[0,127],status:[0,15],duration:[0,15],ended:null,moved:null,d
 const owners = ['expiry','terrain','poison'];
 const ownerHook = {expiry:'countdown',terrain:'terrain-build',poison:'poison-build'};
 export function validateFact(f) {
+  plainData(f);
   int(f?.sequence,256,1); int(f?.frame,10000);
   let keys;
   switch(f.kind) {
@@ -92,6 +103,7 @@ export function expectedSetup(id,before,healing) {
 }
 function validateSetup(id,s) {
   exact(s,['before','after','healing','assignments']);units(s.before);units(s.after);
+  array(s.assignments,32,a=>{exact(a,['slot','field','before','after','written']);slot(a.slot);one(a.field,['hp','status','duration','terrain']);bool(a.written);for(const v of [a.before,a.after]){if(a.field==='terrain'){exact(v,['id','healPercent','curesStatus']);int(v.id,64);int(v.healPercent,100);bool(v.curesStatus);}else int(v,a.field==='hp'?127:15);}});
   const expected=expectedSetup(id,s.before,s.healing);eq(s.after,expected.after,'fixture-invalid');eq(s.assignments,expected.assignments,'fixture-invalid');
 }
 const seeded = id => ['mixed-order','early-lethal-later-survivor','required-lethal-later-target'].includes(id);
@@ -99,32 +111,38 @@ const SEED=[32,0,21846];
 const DRAW_STATES=[[43693,32,0],[1365,43693,32]];
 function inputProjection(v) {exact(v,['frame','faction','turn','lockedFrames']);int(v.frame,10000);faction(v.faction);int(v.turn,999,1);int(v.lockedFrames,10000);}
 function validateInputs(id,r) {
-  const i=r.inputs;exact(i,['cursor','route','continuations','postBuild']);eq(i.cursor,{x:0,y:0});
-  array(i.route,6,c=>{exact(c,['key','frames']);one(c.key,['A','DOWN']);int(c.frames,120,1);});eq(i.route.map(c=>c.key),['A','DOWN','DOWN','DOWN','DOWN','A']);
+  const i=r.inputs;exact(i,['cursor','route','continuations','postBuild','waits']);eq(i.cursor,{x:0,y:0});
+  array(i.route,6,c=>{exact(c,['key','frame','frames']);one(c.key,['A','DOWN']);int(c.frame,10000);int(c.frames,120,1);});eq(i.route.map(c=>c.key),['A','DOWN','DOWN','DOWN','DOWN','A']);
   let last=-240;
-  array(i.continuations,13,(c,n)=>{exact(c,['key','before']);check(c.key===(n===12?'START':'A'),'phase-survival');inputProjection(c.before);check(c.before.faction===0 && c.before.turn===2 && c.before.lockedFrames>=240 && c.before.frame>=last+240,'phase-survival');last=c.before.frame;});
+  array(i.continuations,13,(c,n)=>{exact(c,['key','frames','afterSequence','before']);int(c.frames,120,1);int(c.afterSequence,r.facts.length);check(c.key===(n===12?'START':'A'),'phase-survival');inputProjection(c.before);check(c.before.faction===0 && c.before.turn===2 && c.before.lockedFrames>=240 && c.before.frame>=last+240,'phase-survival');last=c.before.frame;});
   if(i.postBuild!==null) {
-    check(id.includes('lethal'),'fixture-invalid');exact(i.postBuild,['key','before','afterSequence','slot','hp','duration','dead','rng']);check(i.postBuild.key==='START');inputProjection(i.postBuild.before);
+    check(id.includes('lethal'),'fixture-invalid');exact(i.postBuild,['key','frames','before','afterSequence','slot','hp','duration','dead','rng']);int(i.postBuild.afterSequence,r.facts.length);check(i.postBuild.key==='START');int(i.postBuild.frames,120,1);inputProjection(i.postBuild.before);
     check(i.postBuild.before.faction===0 && i.postBuild.before.turn===2 && i.postBuild.before.lockedFrames>=240,'phase-survival');check(i.postBuild.slot===(id==='early-lethal-later-survivor'?2:1) && i.postBuild.hp===1 && i.postBuild.duration===2 && i.postBuild.dead===false,'phase-survival');eq(i.postBuild.rng,DRAW_STATES[1],'rng-mismatch');
   }
+  array(i.waits,32,w=>{exact(w,['frame','frames']);int(w.frame,10000);int(w.frames,10000);});
   if(r.seed!==null) {check(seeded(id),'seed-window');exact(r.seed,['frame','afterSequence','before','after','faction','turn','locked','unitsBefore','unitsAfter']);int(r.seed.frame,10000);rng(r.seed.before);eq(r.seed.after,SEED,'rng-mismatch');check(r.seed.faction===0&&r.seed.turn===2&&r.seed.locked===false,'seed-window');units(r.seed.unitsBefore);units(r.seed.unitsAfter);for(let n=0;n<4;n++)for(const field of ['hp','status','duration'])check(r.seed.unitsBefore[n][field]===r.setup.after[n][field],'phase-survival');eq(r.seed.unitsAfter,r.seed.unitsBefore,'seed-window');}
 }
 
 export function validateFactStream(facts,{initialUnits=null, complete=false}={}) {
   array(facts,256,validateFact);
   const state=initialUnits===null?null:clone(initialUnits), processes=new Map(), invocations=new Map(), stack=[], completed=[], built=[], committed=[], rngFacts=[], lossRecords=new Map();
+  const origins=new Map();let lastToken=0;let censusClosed=false;
+  for(const f of facts){if(f.kind!=='process-origin')censusClosed=true;else if(f.origin==='initial-census')check(!censusClosed,'origin-unresolved');}
+  for(const f of facts.filter(f=>f.kind==='process-origin')){check(f.token>lastToken&&!origins.has(f.token),'origin-unresolved');lastToken=f.token;origins.set(f.token,f);if(f.origin==='initial-census')check(f.frame===0,'origin-unresolved');}
+  for(const origin of origins.values()){const seen=new Set();let node=origin;while(node){check(!seen.has(node.token),'origin-unresolved');seen.add(node.token);if(node.parent.kind!=='process')break;node=origins.get(node.parent.token);check(node,'origin-unresolved');}}
   const generations={expiry:0,terrain:0,poison:0};let activeQueue=null, invocationCount=0, lastFrame=0, phase=null, flag=false, lossRequest=null;
   const hasHook=h=>stack.some(n=>invocations.get(n).hook===h);
   for(let n=0;n<facts.length;n++) {
     const f=facts[n];check(f.sequence===n+1 && f.frame>=lastFrame);lastFrame=f.frame;
     if(f.kind==='process-origin') {
       check(!processes.has(f.token) && processes.size<16,'process-budget');
-      if(f.parent.kind==='process')check(processes.has(f.parent.token) && !processes.get(f.parent.token).ended,'origin-unresolved');
+      if(f.parent.kind==='process')check((processes.has(f.parent.token)&&!processes.get(f.parent.token).ended)||(f.origin==='initial-census'&&origins.get(f.parent.token)?.origin==='initial-census'),'origin-unresolved');
+      if(f.origin==='witnessed')check(['spawn','spawn-linked','spawn-locking'].some(hasHook),'origin-unresolved');
       if(complete)check(f.origin!=='unresolved'&&f.parent.kind!=='unresolved','origin-unresolved');
       processes.set(f.token,{...f,ended:false,lock:null,sleep:null});
     } else if(f.kind==='invoke') {
       if(f.process!==null)check(processes.has(f.process)&&!processes.get(f.process).ended,'origin-unresolved');
-      if(f.edge==='enter') {check(f.invocation===++invocationCount && stack.length<8,'invocation-mismatch');invocations.set(f.invocation,{...f,enter:f.sequence});stack.push(f.invocation);}
+      if(f.edge==='enter') {if(Object.values(ownerHook).includes(f.hook))activeQueue=null;check(f.invocation===++invocationCount && stack.length<8,'invocation-mismatch');invocations.set(f.invocation,{...f,enter:f.sequence});stack.push(f.invocation);}
       else {
         const a=invocations.get(f.invocation);check(a && stack.at(-1)===f.invocation && a.hook===f.hook&&a.process===f.process,'invocation-mismatch');
         if(f.edge==='tail-transfer') {a.hook=f.targetHook;a.tail=true;} else {stack.pop();a.exit=f.edge;a.return=f.sequence;if(f.edge==='return')completed.push({...a});}
@@ -145,7 +163,7 @@ export function validateFactStream(facts,{initialUnits=null, complete=false}={})
       if(state){check(state[f.slot-1][f.field]===f.before,'fixture-invalid');state[f.slot-1][f.field]=f.after;}
       if(['hp','status'].includes(f.field) && f.before!==f.after) {
         if(f.field==='hp'||f.after===0){check(activeQueue && activeQueue.index!==null && activeQueue.index<activeQueue.entries.length,'queue-mismatch');const e=activeQueue.entries[activeQueue.index];check(e.slot===f.slot,'queue-mismatch');
-          const h=e.kind==='expiry'?'expiry-clear':e.kind==='poison'?'poison-commit':'terrain-commit';check(hasHook(h),'queue-mismatch');
+          const h=e.kind==='expiry'?'expiry-clear':e.kind==='poison'?'poison-commit':'terrain-commit';const consumer=[...stack].reverse().map(n=>invocations.get(n)).find(i=>i.hook===h);check(consumer&&consumer.process!==null&&consumer.process===activeQueue.process,'queue-mismatch');
           if(f.field==='hp'){check(e.kind==='heal'||e.kind==='poison','queue-mismatch');if(state)check(f.after===(e.kind==='heal'?Math.min(state[f.slot-1].maxHp,f.before+e.amount):Math.max(0,f.before-e.amount)),'queue-mismatch');}
           if(f.field==='status')check(e.kind==='expiry'||e.kind==='cure','queue-mismatch');activeQueue.changes.push(f);committed.push({...f,owner:activeQueue.owner,index:activeQueue.index});}
       }
@@ -168,7 +186,7 @@ export function validateFactStream(facts,{initialUnits=null, complete=false}={})
     else if(f.kind==='loss-request'){check(hasHook('request-event'),'invocation-mismatch');if(f.slot!==null)check(lossRecords.get(f.slot)==='flag65'&&flag,'terminal-incomplete');lossRequest=f;}
   }
   if(complete)check(stack.length===0,'invocation-mismatch');
-  return {state,processes,completed,built,committed,rngFacts,lossRecords,lossRequest,activeQueue,stack,invocationCount};
+  return {state,phase,processes,completed,built,committed,rngFacts,lossRecords,lossRequest,activeQueue,stack,invocationCount};
 }
 
 export function expectedQueues(after) {
@@ -182,8 +200,19 @@ export function expectedQueues(after) {
   return {expiry,terrain,poison};
 }
 function requireCompleted(model,hook,code='terminal-incomplete') {check(model.completed.some(i=>i.hook===hook && !i.tail),code);}
+function validateTimedLockedInput(r,input) {
+  const {before,afterSequence}=input;check(afterSequence>0&&before.frame>=before.lockedFrames,'phase-survival');
+  const facts=r.facts.slice(0,afterSequence),last=facts.at(-1),next=r.facts[afterSequence];
+  check(last.frame<=before.frame&&(!next||next.frame>=before.frame),'phase-survival');
+  const since=before.frame-before.lockedFrames;
+  const boundaries=[facts.filter(f=>f.frame<=since).length,...facts.map((f,n)=>f.frame>since?n+1:null).filter(n=>n!==null)];
+  for(const length of boundaries){const state=validateFactStream(facts.slice(0,length),{initialUnits:r.setup.after});eq(state.phase,[before.faction,before.turn],'phase-survival');check(before.faction===0&&before.turn===2&&[...state.processes.values()].some(p=>!p.ended&&p.lock>0),'phase-survival');}
+  return validateFactStream(facts,{initialUnits:r.setup.after});
+}
 function validateMandatory(id,r,m) {
   const facts=r.facts;
+  for(const input of r.inputs.continuations)validateTimedLockedInput(r,input);
+  if(r.inputs.postBuild){const model=validateTimedLockedInput(r,r.inputs.postBuild),u=model.state[r.inputs.postBuild.slot-1];check(u.hp===1&&u.status===1&&u.duration===2&&!u.dead,'phase-survival');eq(model.rngFacts.at(-1)?.after,DRAW_STATES[1],'rng-mismatch');}
   const invoked=h=>facts.filter(f=>f.kind==='invoke'&&f.edge==='enter'&&f.hook===h);
   for(const h of ['phase-finalize','refresh','phase-transition','phase-dispatch'])requireCompleted(m,h);
   const phase=facts.filter(f=>f.kind==='phase-change');
@@ -191,7 +220,7 @@ function validateMandatory(id,r,m) {
   // These are executed transition facts, not claims that every faction gets a
   // gameplay opportunity. Runtime surrounding-script scheduling remains open.
   eq(phase.map(f=>[f.beforeFaction,f.afterFaction,f.beforeTurn,f.afterTurn]),[[0,128,1,1],[128,64,1,1],[64,0,1,2]],'terminal-incomplete');
-  for(const p of phase){const transition=m.completed.find(i=>i.hook==='phase-transition'&&i.enter<p.sequence&&i.return>p.sequence);check(transition,'terminal-incomplete');check(m.completed.some(i=>i.hook==='phase-dispatch'&&i.enter>p.sequence),'terminal-incomplete');}
+  for(let n=0;n<phase.length;n++){const p=phase[n];const transition=m.completed.find(i=>i.hook==='phase-transition'&&i.enter<p.sequence&&i.return>p.sequence);check(transition,'terminal-incomplete');check(m.completed.some(i=>i.hook==='phase-dispatch'&&i.enter>transition.return&&i.return<(phase[n+1]?.sequence??Infinity)),'terminal-incomplete');}
   const finalize=m.completed.find(i=>i.hook==='phase-finalize'),refresh=m.completed.find(i=>i.hook==='refresh'&&i.enter>finalize.enter&&i.return<finalize.return);
   check(refresh && refresh.return<phase[0].sequence,'terminal-incomplete');
   const green=facts.find(f=>f.kind==='census'&&f.faction===64);check(green&&green.present===0&&green.eligible===0,'fixture-invalid');
@@ -227,13 +256,14 @@ function validateMandatory(id,r,m) {
     check(r.seed.afterSequence<first.sequence,'seed-window');
     const poison=m.built.find(q=>q.owner==='poison');check(poison&&m.rngFacts.every(f=>f.sequence<poison.sequence),'rng-mismatch');
     const rnCalls=invoked('next-rn');check(rnCalls.length===2&&m.rngFacts.every(f=>m.completed.some(i=>i.hook==='next-rn'&&i.invocation===f.invocation&&i.enter<f.sequence&&i.return>f.sequence&&i.return<poison.sequence)),'rng-mismatch');
-  } else check(r.seed===null&&m.rngFacts.length===0,'rng-mismatch');
+  } else check(r.seed===null&&m.rngFacts.length===0&&invoked('next-rn').length===0,'rng-mismatch');
   if(r.inputs.postBuild) {
     const input=r.inputs.postBuild, before=facts.slice(0,input.afterSequence);
     check(input.afterSequence<=facts.length&&before.some(f=>f.kind==='queue-built'&&f.owner==='poison'),'seed-window');
     check(!before.some(f=>f.kind==='unit-change'&&f.slot===input.slot&&['hp','dead'].includes(f.field)),'phase-survival');
     check(before.at(-1).frame<=input.before.frame,'phase-survival');
   }
+  for(const f of facts.filter(f=>f.kind==='unit-change'&&f.field==='hidden'))check([r.terminal?.control?.selectSequence,r.terminal?.control?.cancelSequence].includes(f.sequence)||m.completed.some(i=>i.hook==='kill-unit'&&i.enter<f.sequence&&i.return>f.sequence),'terminal-incomplete');
   const expectedFinal=clone(r.setup.after);
   for(const u of expectedFinal) {
     if(u.status===1){u.duration--;if(u.duration===0)u.status=0;}
@@ -251,7 +281,8 @@ function validateMandatory(id,r,m) {
     if(id==='early-lethal-later-survivor') {
       check(['none','other'].includes(m.lossRecords.get(deadSlot))&&!m.lossRequest,'terminal-incomplete');
       const locks=facts.filter(f=>f.kind==='process-change'&&f.change==='lock');
-      const locked=locks.find(f=>f.after>f.before), released=locks.find(f=>f.token===locked?.token&&f.before>0&&f.after===0&&f.sequence>death.sequence);
+      const poisonConsumer=m.built.find(q=>q.owner==='poison')?.process;
+      const locked=locks.find(f=>f.token===poisonConsumer&&f.after>f.before), released=locks.find(f=>f.token===locked?.token&&f.before>0&&f.after===0&&f.sequence>death.sequence);
       check(locked&&released,'unknown-blocker');
       const child=[...m.processes.values()].find(p=>p.parent.kind==='process'&&p.parent.token===locked.token&&p.origin==='witnessed'&&p.ended);
       check(child&&facts.some(f=>f.kind==='process-change'&&f.change==='ended'&&f.token===child.token&&f.sequence>death.sequence&&f.sequence<released.sequence),'unknown-blocker');
@@ -270,47 +301,110 @@ function validateTerminal(id,r,m) {
   check(!t.queueActive&&t.faction===0&&t.turn===2,'terminal-incomplete');
   if(seeded(id))eq(t.rng,DRAW_STATES[1],'rng-mismatch');
   check([...m.processes.values()].every(p=>p.ended||((p.lock===null||p.lock===0)&&(p.sleep===null||p.sleep===0))),'unknown-blocker');
+  const stable=r.facts.filter(f=>f.frame<t.stableFrom);const start=validateFactStream(stable,{initialUnits:r.setup.after,complete:true});
+  eq(start.phase,[0,2],'terminal-incomplete');check(!start.activeQueue||start.activeQueue.drained,'terminal-incomplete');
+  check([...start.processes.values()].every(p=>p.ended||(p.lock===0&&p.sleep===0)),'unknown-blocker');
+  eq(start.state,t.units,'terminal-incomplete');
+  // Harmless completed callbacks still count. They cannot hide a queue, phase,
+  // state mutation, open invocation or an unresolved blocker in this interval.
+  const harmless=['proc-traverse','proc-dispatch','proc-call','proc-repeat'];
+  for(const f of r.facts.filter(f=>f.frame>=t.stableFrom)){
+    if(f.kind==='census'||f.kind==='unit-change'&&f.field==='hidden')continue;
+    if(f.kind==='invoke'){check(harmless.includes(f.hook)&&['enter','return'].includes(f.edge)&&m.completed.some(i=>i.invocation===f.invocation&&!i.tail&&i.process!==null&&start.processes.has(i.process)&&!start.processes.get(i.process).ended&&r.facts[i.enter-1].frame>=t.stableFrom&&r.facts[i.return-1].frame<=t.frame),'terminal-incomplete');continue;}
+    if(f.kind==='process-change'&&['lock','sleep'].includes(f.change)&&f.before===0&&f.after===0)continue;
+    fail('terminal-incomplete');
+  }
   const changes=r.facts.filter(f=>f.kind==='unit-change'&&f.frame>=t.stableFrom);
   if(id==='required-lethal-later-target') {
     check(t.kind==='required-loss'&&t.control===null&&changes.length===0,'terminal-incomplete');
     check(t.units[0].hp===0&&t.units[0].dead&&r.facts.some(f=>f.kind==='unit-change'&&f.slot===1&&f.field==='dead'&&f.after&&f.frame<=t.stableFrom),'terminal-incomplete');
   } else {
     check(t.kind==='living'&&!t.locked,'terminal-incomplete');
-    exact(t.control,['slot','selectSequence','cancelSequence','selectKey','cancelKey','rngBefore','rngAfter']);slot(t.control.slot);int(t.control.selectSequence,256,1);int(t.control.cancelSequence,256,1);check(t.control.selectKey==='A'&&t.control.cancelKey==='B');rng(t.control.rngBefore);rng(t.control.rngAfter);eq(t.control.rngBefore,t.rng,'rng-mismatch');eq(t.control.rngAfter,t.rng,'rng-mismatch');
+    exact(t.control,['slot','selectSequence','cancelSequence','selectKey','cancelKey','selectFrame','selectFrames','cancelFrame','cancelFrames','rngBefore','rngAfter']);slot(t.control.slot);int(t.control.selectSequence,256,1);int(t.control.cancelSequence,256,1);check(t.control.selectKey==='A'&&t.control.cancelKey==='B');for(const k of ['selectFrame','cancelFrame'])int(t.control[k],10000);for(const k of ['selectFrames','cancelFrames'])int(t.control[k],120,1);rng(t.control.rngBefore);rng(t.control.rngAfter);eq(t.control.rngBefore,t.rng,'rng-mismatch');eq(t.control.rngAfter,t.rng,'rng-mismatch');
     const s=r.facts[t.control.selectSequence-1],c=r.facts[t.control.cancelSequence-1];
-    check(s&&c&&s.sequence<c.sequence&&s.frame>=t.stableFrom+120&&c.frame<=t.frame,'terminal-incomplete');
+    check(s&&c&&s.sequence<c.sequence&&t.control.selectFrame>=t.stableFrom+120&&s.frame===t.control.selectFrame+t.control.selectFrames&&c.frame===t.control.cancelFrame+t.control.cancelFrames&&c.frame<=t.frame,'terminal-incomplete');
     check(changes.length===2&&changes[0]===s&&changes[1]===c,'terminal-incomplete');
     for(const f of [s,c])check(f.kind==='unit-change'&&f.slot===t.control.slot&&f.field==='hidden','terminal-incomplete');
     check(!s.before&&s.after&&c.before&&!c.after&&!t.units[t.control.slot-1].dead&&t.units[t.control.slot-1].hp>0,'terminal-incomplete');
   }
 }
+// A frozen model stream accounts for every requested frame, including no-key
+// waits. Grouping is retained; a held command is not split into release edges.
+function validateFrozenStream(r) {
+  const commands=[...r.inputs.route,...r.inputs.waits,...r.inputs.continuations.map(c=>({frame:c.before.frame,frames:c.frames}))];
+  if(r.inputs.postBuild)commands.push({frame:r.inputs.postBuild.before.frame,frames:r.inputs.postBuild.frames});
+  const c=r.terminal.control;
+  if(c)commands.push({frame:c.selectFrame,frames:c.selectFrames},{frame:c.cancelFrame,frames:c.cancelFrames});
+  commands.sort((a,b)=>a.frame-b.frame);let cursor=0;
+  for(const command of commands){check(command.frame===cursor,'replay-mismatch');cursor+=command.frames;check(cursor<=10000,'frame-budget');}
+  check(cursor===r.counters.frames&&cursor===r.coverage.endFrame,'replay-mismatch');
+  if(r.seed)check(commands.some(c=>c.frame===r.seed.frame),'seed-window');
+}
+const CHECKPOINT_KINDS=['baseline','setup-before','setup-after','frame','command-before','command-after','seed-before','seed-after','terminal-before','terminal-after'];
+function checkpoint(c){one(c.kind,CHECKPOINT_KINDS);const command=c.kind.startsWith('command-');exact(c,command?['kind','frame','ordinal']:['kind','frame']);int(c.frame,10000);if(command)int(c.ordinal,54,1);}
+export function expectedCheckpointCoverage(r) {
+  const result=[{kind:'baseline',frame:0},{kind:'setup-before',frame:0},{kind:'setup-after',frame:0}];
+  const commands=[...r.inputs.route,...r.inputs.waits,...r.inputs.continuations.map(c=>({frame:c.before.frame,frames:c.frames}))];
+  if(r.inputs.postBuild)commands.push({frame:r.inputs.postBuild.before.frame,frames:r.inputs.postBuild.frames});
+  if(r.terminal?.control){const c=r.terminal.control;commands.push({frame:c.selectFrame,frames:c.selectFrames},{frame:c.cancelFrame,frames:c.cancelFrames});}
+  commands.sort((a,b)=>a.frame-b.frame);
+  let seeded=false;
+  for(let n=0;n<commands.length;n++){
+    const c=commands[n];
+    // A seed is a boundary intervention: after the prior command has released,
+    // before the next command presses keys. Same-frame order is not sorted away.
+    if(r.seed&&!seeded&&r.seed.frame===c.frame){result.push({kind:'seed-before',frame:c.frame},{kind:'seed-after',frame:c.frame});seeded=true;}
+    result.push({kind:'command-before',frame:c.frame,ordinal:n+1});
+    for(let frame=c.frame+1;frame<=c.frame+c.frames;frame++){result.push({kind:'frame',frame});if(r.terminal&&frame===r.terminal.stableFrom)result.push({kind:'terminal-before',frame});}
+    result.push({kind:'command-after',frame:c.frame+c.frames,ordinal:n+1});
+  }
+  if(r.terminal)result.push({kind:'terminal-after',frame:r.terminal.frame});
+  return result;
+}
+// Only fake checkpoints are accepted here. No reads or serialization of these
+// private synthetic byte fixtures is performed. A later real comparator is a
+// separate review gate, including named-state extension presence and isolation.
+export function compareSyntheticCheckpoints(records, requiredCoverage) {
+  plainData(requiredCoverage);array(requiredCoverage,10120,checkpoint);
+  check(Array.isArray(records)&&records.length>0&&records.length<=10120);
+  const e={originalEqualsUntraced:true,originalEqualsTraced:true,untracedEqualsTraced:true,savedataCompared:true,rtcCompared:true,checkpointCount:records.length};
+  const checkpoints=[];
+  for(const record of records){exact(record,['checkpoint','original','untraced','traced']);plainData(record.checkpoint);checkpoint(record.checkpoint);checkpoints.push(clone(record.checkpoint));
+    for(const arm of ['original','untraced','traced']){exact(record[arm],['core','savedata','rtc']);for(const part of ['core','savedata','rtc'])check(record[arm][part] instanceof Uint8Array&&record[arm][part].length>0&&record[arm][part].length<=1024);}
+    for(const part of ['core','savedata','rtc'])check(record.original[part].length===record.untraced[part].length&&record.original[part].length===record.traced[part].length,'equivalence-mismatch');
+    const equal=(a,b)=>['core','savedata','rtc'].every(part=>a[part].length===b[part].length&&a[part].every((v,n)=>v===b[part][n]));
+    e.originalEqualsUntraced&&=equal(record.original,record.untraced);e.originalEqualsTraced&&=equal(record.original,record.traced);e.untracedEqualsTraced&&=equal(record.untraced,record.traced);
+  }
+  eq(checkpoints,requiredCoverage,'equivalence-mismatch');return {equivalence:e,checkpoints};
+}
 function validateEquivalence(r) {
-  const e=r.equivalence; if(e===null){check(r.status!=='complete','equivalence-mismatch');return;}
+  array(r.checkpoints,10120,checkpoint);check(new Set(r.checkpoints.map(c=>`${c.kind}:${c.frame}:${c.ordinal??0}`)).size===r.checkpoints.length,'equivalence-mismatch');
+  const e=r.equivalence;if(e===null){check(r.status!=='complete'&&r.checkpoints.length===0,'equivalence-mismatch');return;}
   exact(e,['originalEqualsUntraced','originalEqualsTraced','untracedEqualsTraced','savedataCompared','rtcCompared','checkpointCount']);
-  for(const k of ['originalEqualsUntraced','originalEqualsTraced','untracedEqualsTraced','savedataCompared','rtcCompared'])bool(e[k]);int(e.checkpointCount,100000);
-  // Required coverage is independently reconstructed, never a caller label.
-  // Baseline, before/after setup; before/after every command and every held
-  // frame; seed pair; stable endpoint pair; select/cancel pair when applicable.
-  const required=3+r.inputs.route.reduce((n,c)=>n+2+c.frames,0)+r.inputs.continuations.length*3+(r.inputs.postBuild?3:0)+(r.seed?2:0)+2+(r.terminal?.control?2:0);
+  for(const k of ['originalEqualsUntraced','originalEqualsTraced','untracedEqualsTraced','savedataCompared','rtcCompared'])bool(e[k]);int(e.checkpointCount,10120);
+  check(e.checkpointCount===r.checkpoints.length,'equivalence-mismatch');
   if(r.status==='complete') {
-    check(e.originalEqualsUntraced&&e.originalEqualsTraced&&e.untracedEqualsTraced,'equivalence-mismatch');check(e.savedataCompared,'savedata-mismatch');check(e.rtcCompared,'rtc-mismatch');check(e.checkpointCount>=required&&e.checkpointCount>0,'equivalence-mismatch');
+    check(e.originalEqualsUntraced&&e.originalEqualsTraced&&e.untracedEqualsTraced,'equivalence-mismatch');check(e.savedataCompared,'savedata-mismatch');check(e.rtcCompared,'rtc-mismatch');
+    check(e.checkpointCount>0,'equivalence-mismatch');eq(r.checkpoints,expectedCheckpointCoverage(r),'equivalence-mismatch');
   }
 }
 export function validateRun(id,r) {
-  exact(r,['status','failure','setup','inputs','seed','coverage','facts','terminal','equivalence','counters']);one(r.status,['complete','partial']);if(r.status==='complete')check(r.failure===null);else one(r.failure,ERRORS);
+  plainData(r);
+  exact(r,['status','failure','setup','inputs','seed','coverage','facts','terminal','equivalence','checkpoints','counters']);one(r.status,['complete','partial']);if(r.status==='complete')check(r.failure===null);else one(r.failure,ERRORS);
   validateSetup(id,r.setup);validateInputs(id,r);
   exact(r.coverage,['startFrame','endFrame','continuous','dropped','fastForwarded','unknownBlockers']);int(r.coverage.startFrame,10000);int(r.coverage.endFrame,10000);check(r.coverage.endFrame>=r.coverage.startFrame);bool(r.coverage.continuous);int(r.coverage.dropped,256);bool(r.coverage.fastForwarded);int(r.coverage.unknownBlockers,16);
   const m=validateFactStream(r.facts,{initialUnits:r.setup.after,complete:r.status==='complete'});
   check(r.facts.every(f=>f.frame>=r.coverage.startFrame&&f.frame<=r.coverage.endFrame));
-  exact(r.counters,['frames','instructions','events','lifetimes','invocations']);for(const k of Object.keys(r.counters))int(r.counters[k],LIMITS[k]);check(r.counters.frames>=r.coverage.endFrame&&r.counters.invocations===m.invocationCount&&r.counters.lifetimes>=m.processes.size);
+  exact(r.counters,['frames','instructions','events','lifetimes','invocations']);for(const k of Object.keys(r.counters))int(r.counters[k],LIMITS[k]);check(r.counters.frames>=r.coverage.endFrame&&r.counters.invocations===m.invocationCount&&r.counters.lifetimes>=Math.max(0,...m.processes.keys()));
   if(r.seed) {int(r.seed.afterSequence,r.facts.length);const seedState=validateFactStream(r.facts.slice(0,r.seed.afterSequence),{initialUnits:r.setup.after}).state;eq(r.seed.unitsBefore,seedState,'seed-window');const before=r.facts[r.seed.afterSequence-1],after=r.facts[r.seed.afterSequence];check((!before||before.frame<=r.seed.frame)&&(!after||after.frame>=r.seed.frame),'seed-window');}
   if(r.status==='complete') {
     check(r.coverage.continuous&&!r.coverage.dropped&&!r.coverage.fastForwarded&&!r.coverage.unknownBlockers,'terminal-incomplete');
-    check(r.terminal!==null,'terminal-incomplete');validateMandatory(id,r,m);validateTerminal(id,r,m);
+    check(r.terminal!==null,'terminal-incomplete');validateMandatory(id,r,m);validateTerminal(id,r,m);validateFrozenStream(r);
   } else if(r.terminal!==null)validateTerminal(id,r,m);
   validateEquivalence(r);return r;
 }
 export function validateConditionScheduleReport(v) {
+  plainData(v);
   exact(v,['schemaVersion','kind','evidence','sourceModel','status','cases']);check(v.schemaVersion===1&&v.kind==='fe7-condition-schedule'&&v.evidence==='synthetic-only');exact(v.sourceModel,Object.keys(SOURCE_MODEL));eq(v.sourceModel,SOURCE_MODEL,'pin-mismatch');one(v.status,['complete','partial']);
   array(v.cases,5,c=>{exact(c,['id','runs']);one(c.id,CASES);array(c.runs,2,r=>validateRun(c.id,r));check(c.runs.length===2);if(c.runs.every(r=>r.status==='complete'))eq(c.runs[0],c.runs[1],'replay-mismatch');});
   check(new Set(v.cases.map(c=>c.id)).size===v.cases.length);

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,symlink,rm,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-import {CASES,ERRORS,HOOKS,SOURCE_MODEL,REPORT_LIMIT,REPORT_INPUT,REPORT_OUTPUT,expectedSetup,expectedQueues,validateFact,validateFactStream,validateRun,validateConditionScheduleReport,serializeConditionScheduleReport,parseConditionScheduleReport,inspectConditionScheduleReport,validateReportPaths} from './condition-schedule-report.mjs';
+import {CASES,ERRORS,HOOKS,SOURCE_MODEL,REPORT_LIMIT,REPORT_INPUT,REPORT_OUTPUT,expectedSetup,expectedQueues,validateFact,validateFactStream,validateRun,validateConditionScheduleReport,serializeConditionScheduleReport,parseConditionScheduleReport,inspectConditionScheduleReport,validateReportPaths,expectedCheckpointCoverage,compareSyntheticCheckpoints} from './condition-schedule-report.mjs';
 const copy=v=>structuredClone(v);
 const plain={id:1,healPercent:0,curesStatus:false}, healing={id:10,healPercent:10,curesStatus:true};
 const seed=[32,0,21846],states=[[43693,32,0],[1365,43693,32]];
 function baseline(){return [18,30,22,20].map((maxHp,i)=>({slot:i+1,character:i+1,class:i+1,item:1,x:i,y:0,maxHp,hpBonus:0,hp:maxHp,status:0,duration:0,terrain:copy(plain),ended:true,moved:true,dead:false,hidden:false,present:true,deployed:true,rescue:0,barrier:0,torch:0}));}
 function makeRun(id) {
   const before=baseline(),setup={before,...expectedSetup(id,before,healing),healing:copy(healing)};
-  const r={status:'complete',failure:null,setup,inputs:{cursor:{x:0,y:0},route:['A','DOWN','DOWN','DOWN','DOWN','A'].map(key=>({key,frames:1})),continuations:[],postBuild:null},seed:null,coverage:{startFrame:0,endFrame:123,continuous:true,dropped:0,fastForwarded:false,unknownBlockers:0},facts:[],terminal:null,equivalence:{originalEqualsUntraced:true,originalEqualsTraced:true,untracedEqualsTraced:true,savedataCompared:true,rtcCompared:true,checkpointCount:40},counters:{frames:123,instructions:1000,events:10,lifetimes:1,invocations:0}};
+  const r={status:'complete',failure:null,setup,inputs:{cursor:{x:0,y:0},route:['A','DOWN','DOWN','DOWN','DOWN','A'].map((key,frame)=>({key,frame,frames:1})),continuations:[],postBuild:null,waits:[{frame:6,frames:1},{frame:7,frames:id==='required-lethal-later-target'?123:121}]},seed:null,coverage:{startFrame:0,endFrame:130,continuous:true,dropped:0,fastForwarded:false,unknownBlockers:0},facts:[],terminal:null,equivalence:{originalEqualsUntraced:true,originalEqualsTraced:true,untracedEqualsTraced:true,savedataCompared:true,rtcCompared:true,checkpointCount:1000},checkpoints:[],counters:{frames:130,instructions:1000,events:10,lifetimes:1,invocations:0}};
   // Property order is irrelevant to schema, but normalized fixture/setup order
   // is retained when cloning to make independent replay visibly identical.
   let frame=0,invocation=0;const state=copy(setup.after);
@@ -18,10 +18,11 @@ function makeRun(id) {
   const call=(hook,body=()=>{},process=1)=>{const n=++invocation;emit('invoke',{hook,invocation:n,process,edge:'enter'});body(n);emit('invoke',{hook,invocation:n,process,edge:'return'});};
   const change=(n,field,after)=>{const before=state[n-1][field];state[n-1][field]=after;return emit('unit-change',{slot:n,field,before,after});};
   emit('process-origin',{token:1,origin:'initial-census',parent:{kind:'root-tree',tree:0}});
+  emit('process-change',{token:1,change:'lock',before:0,after:0});emit('process-change',{token:1,change:'sleep',before:0,after:0});
   for(const [faction,present,eligible]of [[0,4,4],[128,5,5],[64,0,0]])emit('census',{faction,present,eligible});
-  call('phase-finalize',()=>{call('refresh',()=>{for(const u of state){change(u.slot,'ended',false);change(u.slot,'moved',false);}});call('phase-transition',()=>emit('phase-change',{beforeFaction:0,afterFaction:128,beforeTurn:1,afterTurn:1}));});call('phase-dispatch');
+  frame=6;call('phase-finalize',()=>{call('refresh',()=>{for(const u of state){change(u.slot,'ended',false);change(u.slot,'moved',false);}});call('phase-transition',()=>emit('phase-change',{beforeFaction:0,afterFaction:128,beforeTurn:1,afterTurn:1}));});call('phase-dispatch');
   for(const [a,b,t]of [[128,64,1],[64,0,2]]){call('phase-transition',()=>emit('phase-change',{beforeFaction:a,afterFaction:b,beforeTurn:1,afterTurn:t}));call('phase-dispatch');}
-  frame=1;
+  frame=7;
   const poisonCase=['mixed-order','early-lethal-later-survivor','required-lethal-later-target'].includes(id);
   if(poisonCase)r.seed={frame,afterSequence:r.facts.length,before:[1,2,3],after:copy(seed),faction:0,turn:2,locked:false,unitsBefore:copy(state),unitsAfter:copy(state)};
   const queues=expectedQueues(setup.after);
@@ -38,7 +39,7 @@ function makeRun(id) {
           change(e.slot,'hp',Math.max(0,state[e.slot-1].hp-e.amount));
           if(state[e.slot-1].hp===0) {
             const early=id==='early-lethal-later-survivor';
-            if(early){emit('process-change',{token:1,change:'lock',before:0,after:1});emit('process-origin',{token:2,origin:'witnessed',parent:{kind:'process',token:1}});r.counters.lifetimes=2;}
+            if(early){emit('process-change',{token:1,change:'lock',before:0,after:1});call('spawn-linked',()=>emit('process-origin',{token:2,origin:'witnessed',parent:{kind:'process',token:1}}));r.counters.lifetimes=2;}
             call('kill-unit',()=>change(e.slot,'dead',true));
             call('death-event',()=>{emit('loss-record',{slot:e.slot,selection:early?'none':'flag65'});if(!early){call('set-loss-flag',()=>emit('loss-flag',{before:false,after:true}));call('request-event',()=>emit('loss-request',{event:'required-loss',slot:e.slot}));}});
             if(early){emit('process-change',{token:2,change:'ended'});emit('process-change',{token:1,change:'lock',before:1,after:0});emit('process-change',{token:1,change:'resumed',hook:'poison-commit'});}
@@ -55,14 +56,14 @@ function makeRun(id) {
   }
   const rng=poisonCase?copy(states[1]):[1,2,3];let control=null;
   if(id!=='required-lethal-later-target') {
-    frame=122;const selected=state.find(u=>!u.dead);const s=change(selected.slot,'hidden',true);frame=123;const c=change(selected.slot,'hidden',false);
-    control={slot:selected.slot,selectSequence:s.sequence,cancelSequence:c.sequence,selectKey:'A',cancelKey:'B',rngBefore:copy(rng),rngAfter:copy(rng)};
+    frame=129;const selected=state.find(u=>!u.dead);const s=change(selected.slot,'hidden',true);frame=130;const c=change(selected.slot,'hidden',false);
+    control={slot:selected.slot,selectSequence:s.sequence,cancelSequence:c.sequence,selectKey:'A',cancelKey:'B',selectFrame:128,selectFrames:1,cancelFrame:129,cancelFrames:1,rngBefore:copy(rng),rngAfter:copy(rng)};
   }
-  r.terminal={kind:id==='required-lethal-later-target'?'required-loss':'living',frame:123,stableFrom:2,units:copy(state),rng,faction:0,turn:2,locked:id==='required-lethal-later-target',queueActive:false,control};
-  r.counters.invocations=invocation;return r;
+  r.terminal={kind:id==='required-lethal-later-target'?'required-loss':'living',frame:130,stableFrom:8,units:copy(state),rng,faction:0,turn:2,locked:id==='required-lethal-later-target',queueActive:false,control};
+  r.counters.invocations=invocation;const bytes=()=>({core:new Uint8Array([1,2]),savedata:new Uint8Array([3]),rtc:new Uint8Array([4])});Object.assign(r,compareSyntheticCheckpoints(expectedCheckpointCoverage(r).map(checkpoint=>({checkpoint,original:bytes(),untraced:bytes(),traced:bytes()})),expectedCheckpointCoverage(r)));return r;
 }
 function fixture(){return {schemaVersion:1,kind:'fe7-condition-schedule',evidence:'synthetic-only',sourceModel:copy(SOURCE_MODEL),status:'complete',cases:CASES.map(id=>{const run=makeRun(id);return {id,runs:[run,copy(run)]};})};}
-function partial(){const r=fixture();r.status='partial';for(const c of r.cases)for(const run of c.runs){run.status='partial';run.failure='terminal-incomplete';run.terminal=null;run.equivalence=null;}return r;}
+function partial(){const r=fixture();r.status='partial';for(const c of r.cases)for(const run of c.runs){run.status='partial';run.failure='terminal-incomplete';run.terminal=null;run.equivalence=null;run.checkpoints=[];}return r;}
 const reject=(mutate,code)=>{const r=fixture();mutate(r);assert.throws(()=>validateConditionScheduleReport(r),e=>!code||e.code===code);};
 const eachRun=(r,fn)=>r.cases.forEach(c=>c.runs.forEach(run=>fn(run,c.id)));
 const resequence=f=>f.forEach((v,n)=>v.sequence=n+1);
@@ -90,20 +91,20 @@ test('complete requires original-arm comparison, savedata, RTC and nonempty suff
 });
 test('exact unions reject raw fields, pointers, unknown hooks, error text, NaN and sparse arrays',()=>{
   for(const get of [r=>r,r=>r.sourceModel,r=>r.cases[0],r=>r.cases[0].runs[0],r=>r.cases[0].runs[0].setup,r=>r.cases[0].runs[0].setup.before[0],r=>r.cases[0].runs[0].facts[0],r=>r.cases[0].runs[0].facts[0].parent,r=>r.cases[0].runs[0].inputs,r=>r.cases[0].runs[0].terminal,r=>r.cases[0].runs[0].coverage,r=>r.cases[0].runs[0].equivalence])reject(r=>get(r).rawBytes=[0,1]);
-  reject(r=>r.cases[0].runs[0].facts[4].hook='08018268');reject(r=>r.cases[0].runs[0].facts[0].token=0x02000000);reject(r=>r.cases[0].runs[0].coverage.endFrame=NaN);reject(r=>{delete r.cases[0].runs[0].facts[0];});
+  reject(r=>r.cases[0].runs[0].facts.find(f=>f.kind==='invoke').hook='08018268');reject(r=>r.cases[0].runs[0].facts[0].token=0x02000000);reject(r=>r.cases[0].runs[0].coverage.endFrame=NaN);reject(r=>{delete r.cases[0].runs[0].facts[0];});
   const r=partial();r.cases[0].runs[0].failure='/private/raw/state';assert.throws(()=>validateConditionScheduleReport(r));
   assert.deepEqual(inspectConditionScheduleReport('raw source or stack trace'),{status:'partial',error:'schema-invalid',exitCode:1});
   assert.equal(ERRORS.length,new Set(ERRORS).size);assert.equal(HOOKS.length,34);
 });
 test('setup is independently reconstructed including no-op assignments and unchanged anchors',()=>{
   for(const mutate of [r=>r.setup.after[0].class++,r=>r.setup.assignments.pop(),r=>r.setup.assignments[0].written=!r.setup.assignments[0].written,r=>r.setup.after[3].hp++,r=>r.setup.before[0].hpBonus=1,r=>r.setup.before[0].rescue=1,r=>r.setup.before[0].x=r.setup.before[1].x])reject(v=>mutate(v.cases[1].runs[0]));
-  reject(r=>r.cases[0].runs[0].setup.assignments.push({slot:1,field:'phase',before:0,after:64,written:true}),'fixture-invalid');
+  reject(r=>r.cases[0].runs[0].setup.assignments.push({slot:1,field:'phase',before:0,after:64,written:true}),'schema-invalid');
 });
 test('seed and input substitutions, moved window, extra draws and wrong allocation fail closed',()=>{
   for(const mutate of [r=>r.seed.after[0]++,r=>r.seed.unitsAfter[0].hp--,r=>r.seed.locked=true,r=>r.seed.afterSequence=r.facts.length,r=>r.seed.frame=100,r=>r.inputs.route[0].key='START',r=>r.facts.find(f=>f.kind==='poison-rng').returned++,r=>r.facts.find(f=>f.kind==='poison-rng').ordinal=2,r=>r.facts.find(f=>f.kind==='queue-built'&&f.owner==='poison').entries.reverse()])reject(v=>mutate(v.cases[1].runs[0]));
   reject(r=>r.cases[0].runs[0].seed=copy(r.cases[1].runs[0].seed),'seed-window');
-  reject(r=>r.cases[1].runs[0].inputs.continuations=[{key:'START',before:{frame:240,faction:0,turn:2,lockedFrames:240}}]);
-  reject(r=>r.cases[3].runs[0].inputs.postBuild={key:'START',before:{frame:240,faction:0,turn:2,lockedFrames:239},afterSequence:1,slot:2,hp:1,duration:2,dead:false,rng:copy(states[1])});
+  reject(r=>r.cases[1].runs[0].inputs.continuations=[{key:'START',frames:1,afterSequence:0,before:{frame:240,faction:0,turn:2,lockedFrames:240}}]);
+  reject(r=>r.cases[3].runs[0].inputs.postBuild={key:'START',frames:1,before:{frame:240,faction:0,turn:2,lockedFrames:239},afterSequence:1,slot:2,hp:1,duration:2,dead:false,rng:copy(states[1])});
 });
 test('omitted or reordered facts and incomplete invocation/queue cannot be positive evidence',()=>{
   for(const predicate of [f=>f.kind==='invoke'&&f.hook==='countdown'&&f.edge==='return',f=>f.kind==='unit-change'&&f.field==='duration',f=>f.kind==='unit-change'&&f.field==='status',f=>f.kind==='queue-cursor'&&f.owner==='poison'&&f.index===2,f=>f.kind==='invoke'&&f.hook==='poison-build'&&f.edge==='return']) {
@@ -118,7 +119,7 @@ test('loss co-occurrence or class/name never proves required-loss or queue termi
   reject(r=>r.cases[4].runs[0].facts.find(f=>f.kind==='loss-request').slot=null,'terminal-incomplete');
   reject(r=>{const run=r.cases[4].runs[0],f=run.facts.find(f=>f.kind==='queue-cursor'&&f.owner==='poison'&&f.index===2);Object.assign(f,{kind:'process-change',token:1,change:'ended'});for(const k of ['owner','generation','process','index'])delete f[k];},'terminal-incomplete');
   reject(r=>r.cases[3].runs[0].facts.find(f=>f.kind==='process-change'&&f.change==='resumed').hook='refresh','unknown-blocker');
-  reject(r=>r.cases[3].runs[0].terminal.stableFrom=10,'terminal-incomplete');
+  reject(r=>r.cases[3].runs[0].terminal.stableFrom=11,'terminal-incomplete');
   reject(r=>r.cases[0].runs[0].terminal.control.selectKey='NONE');
 });
 test('same-frame fact order is real order and shared physical queue invalidates every previous owner',()=>{
@@ -143,16 +144,20 @@ test('every finite fact variant validates only its exact keys and domains',()=>{
 test('independent byte cap includes newline and prevents oversized input/raw fallback',()=>{
   const r=partial();let last=copy(r),exceeded=false;
   outer:for(const c of r.cases)for(const run of c.runs)for(let n=run.facts.length;n<256;n++) {
-    run.facts.push({sequence:n+1,frame:123,kind:'census',faction:128,present:0,eligible:0});
+    run.facts.push({sequence:n+1,frame:130,kind:'census',faction:128,present:0,eligible:0});
     if(Buffer.byteLength(JSON.stringify(r))+1>REPORT_LIMIT){exceeded=true;break outer;}last=copy(r);
   }
-  assert(exceeded);const out=serializeConditionScheduleReport(last);assert(Buffer.byteLength(out)>REPORT_LIMIT*.98);assert.throws(()=>serializeConditionScheduleReport(r),e=>e.code==='byte-budget');
+  assert(exceeded);const out=serializeConditionScheduleReport(last);assert(Buffer.byteLength(out)>REPORT_LIMIT*.98);
+  const exact=copy(last);let gap=REPORT_LIMIT-Buffer.byteLength(out);
+  outer:for(const c of exact.cases)for(const run of c.runs)for(const [key,max]of [['instructions',500000000],['events',10000000]])while(run.counters[key]*10<=max&&gap>0){run.counters[key]*=10;gap--;}
+  assert.equal(gap,0);const atCap=serializeConditionScheduleReport(exact);assert.equal(Buffer.byteLength(atCap),REPORT_LIMIT);assert.equal(inspectConditionScheduleReport(atCap+'\n').error,'byte-budget');
+  assert.throws(()=>serializeConditionScheduleReport(r),e=>e.code==='byte-budget');
   assert.equal(inspectConditionScheduleReport(' '.repeat(REPORT_LIMIT+1)).error,'byte-budget');assert.equal(inspectConditionScheduleReport(out+'\n').error,'schema-invalid');
   assert.equal(inspectConditionScheduleReport(Buffer.from([0xff,0xfe])).error,'schema-invalid');assert.equal(inspectConditionScheduleReport(out.replace('"schemaVersion":1','"schemaVersion":1,"schemaVersion":1')).error,'schema-invalid');
 });
 test('bounds reject frame, instruction, event, fact, process and invocation overflow',()=>{
   for(const [key,value]of [['frames',10001],['instructions',500000001],['events',10000001],['lifetimes',65],['invocations',257]])reject(r=>r.cases[0].runs[0].counters[key]=value);
-  const r=partial();const run=r.cases[0].runs[0];while(run.facts.length<257)run.facts.push({sequence:run.facts.length+1,frame:123,kind:'census',faction:128,present:0,eligible:0});assert.throws(()=>validateConditionScheduleReport(r));
+  const r=partial();const run=r.cases[0].runs[0];while(run.facts.length<257)run.facts.push({sequence:run.facts.length+1,frame:130,kind:'census',faction:128,present:0,eligible:0});assert.throws(()=>validateConditionScheduleReport(r));
 });
 test('path preflight permits only exact paths and ordinary files without creating output',async()=>{
   const root=await mkdtemp(join(tmpdir(),'condition-model-'));
@@ -172,4 +177,73 @@ test('path preflight rejects file/component symlinks, directories, oversize and 
       await assert.rejects(validateReportPaths(root,input,output),e=>e.code===(mode==='oversize'?'byte-budget':'path-invalid'));
     } finally {await rm(root,{recursive:true,force:true});}
   }
+});
+
+test('origin graph rejects fake births, cycles, reversed lifetimes and late census labels',()=>{
+  reject(r=>r.cases[3].runs[0].facts.find(f=>f.kind==='process-origin'&&f.token===2).origin='initial-census','origin-unresolved');
+  reject(r=>r.cases[3].runs[0].facts.find(f=>f.kind==='process-origin'&&f.token===2).parent.token=2,'origin-unresolved');
+  reject(r=>r.cases[3].runs[0].counters.lifetimes=1);
+  const facts=[{sequence:1,frame:0,kind:'process-origin',token:1,origin:'initial-census',parent:{kind:'process',token:2}},{sequence:2,frame:0,kind:'process-origin',token:2,origin:'initial-census',parent:{kind:'root-tree',tree:0}}];
+  validateFactStream(facts,{complete:true});facts[1].parent={kind:'process',token:1};assert.throws(()=>validateFactStream(facts),e=>e.code==='origin-unresolved');
+});
+
+test('frozen command stream retains holds and accounts for every idle frame',()=>{
+  reject(r=>r.cases[0].runs[0].inputs.waits.pop(),'replay-mismatch');
+  reject(r=>r.cases[0].runs[0].inputs.route[1].frame++,'replay-mismatch');
+  reject(r=>r.cases[0].runs[0].terminal.control.selectFrames=2);
+  reject(r=>r.cases[0].runs[0].equivalence.checkpointCount=100,'equivalence-mismatch');
+});
+
+test('review regression: post-build sequence has unconditional finite type and bounds',()=>{
+  for(const value of [{raw:'/private/state'},'/private/state','12',null,-1,1000,NaN,Infinity])for(const status of ['complete','partial']){
+    const r=status==='complete'?fixture():partial(),run=r.cases[3].runs[0];
+    run.inputs.postBuild={key:'START',frames:1,before:{frame:250,faction:0,turn:2,lockedFrames:240},afterSequence:value,slot:2,hp:1,duration:2,dead:false,rng:copy(states[1])};
+    assert.throws(()=>validateConditionScheduleReport(r));
+  }
+});
+test('review regression: stable endpoint labels cannot move phase, queue or blockers into the interval',()=>{
+  reject(r=>{const run=r.cases[0].runs[0];for(const f of run.facts)if(f.frame===6&&!(f.kind==='invoke'&&['phase-finalize','refresh'].includes(f.hook))&&f.kind!=='unit-change')f.frame=127;run.facts.sort((a,b)=>a.frame-b.frame);resequence(run.facts);});
+  reject(r=>{const run=r.cases[0].runs[0],f=run.facts.find(f=>f.kind==='process-change'&&f.change==='sleep');f.after=2;},'unknown-blocker');
+  reject(r=>r.cases[1].runs[0].terminal.stableFrom=7);
+});
+test('review regression: commit and early-death locks belong to the actual poison consumer',()=>{
+  reject(r=>{for(const f of r.cases[1].runs[0].facts)if(f.kind==='invoke'&&f.hook==='poison-commit')f.process=null;},'queue-mismatch');
+  reject(r=>{const run=r.cases[3].runs[0];const unrelated={sequence:2,frame:0,kind:'process-origin',token:2,origin:'initial-census',parent:{kind:'root-tree',tree:1}};for(const f of run.facts){if(f.kind==='process-origin'&&f.token===2)f.token=3;if(f.kind==='process-change'&&f.token===2)f.token=3;if(f.kind==='process-change'&&['lock','resumed'].includes(f.change)&&f.frame===7)f.token=2;if(f.kind==='process-origin'&&f.token===3)f.parent.token=2;}run.facts.splice(1,0,unrelated);resequence(run.facts);run.counters.lifetimes=3;});
+});
+test('review regression: recursive plain records, arrays and assignment fields reject active properties',()=>{
+  for(const mutate of [r=>Object.setPrototypeOf(r.cases,{}),r=>Object.setPrototypeOf(r.cases[0].runs[0].inputs.route,Array.prototype.slice()),r=>Object.defineProperty(r.cases,'0',{get:()=>({}),enumerable:true}),r=>Object.setPrototypeOf(r.cases[1].runs[0].setup.assignments[0],{raw:'hidden'}),r=>r.cases[1].runs[0].setup.assignments[0].raw=undefined,r=>r.cases[1].runs[0].setup.assignments[0].before={toJSON:()=>1}])reject(mutate);
+  class RawArray extends Array{};reject(r=>r.cases=new RawArray(...r.cases));
+});
+test('checkpoint identities reject duplicate, omitted, reordered and relabelled boundaries with unchanged count',()=>{
+  reject(r=>r.cases[0].runs[0].checkpoints[1]=copy(r.cases[0].runs[0].checkpoints[0]),'equivalence-mismatch');
+  reject(r=>r.cases[0].runs[0].checkpoints.find(c=>c.kind==='command-before').ordinal=54,'equivalence-mismatch');
+  reject(r=>r.cases[1].runs[0].checkpoints.find(c=>c.kind==='seed-before').frame++,'equivalence-mismatch');
+  reject(r=>{const c=r.cases[0].runs[0].checkpoints;[c[0],c[1]]=[c[1],c[0]];},'equivalence-mismatch');
+  reject(r=>r.cases[0].runs[0].checkpoints.pop(),'equivalence-mismatch');
+});
+test('synthetic comparison derives three-arm equality from supplied core/savedata/RTC and rejects missing lengths',()=>{
+  const arm=()=>({core:new Uint8Array([1,2]),savedata:new Uint8Array([3]),rtc:new Uint8Array([4])});
+  const record=()=>({checkpoint:{kind:'baseline',frame:0},original:arm(),untraced:arm(),traced:arm()});
+  assert.deepEqual(compareSyntheticCheckpoints([record()],[{kind:'baseline',frame:0}]).equivalence,{originalEqualsUntraced:true,originalEqualsTraced:true,untracedEqualsTraced:true,savedataCompared:true,rtcCompared:true,checkpointCount:1});
+  for(const field of ['core','savedata','rtc']){const r=record();r.original[field][0]++;const e=compareSyntheticCheckpoints([r],[{kind:'baseline',frame:0}]).equivalence;assert.equal(e.originalEqualsUntraced,false);assert.equal(e.originalEqualsTraced,false);assert.equal(e.untracedEqualsTraced,true);assert(!JSON.stringify(compareSyntheticCheckpoints([r],[{kind:'baseline',frame:0}])).includes('core'));}
+  for(const field of ['core','savedata','rtc']){const r=record();r.traced[field]=new Uint8Array([1,2,3]);assert.throws(()=>compareSyntheticCheckpoints([r],[{kind:'baseline',frame:0}]));delete r.traced[field];assert.throws(()=>compareSyntheticCheckpoints([r],[{kind:'baseline',frame:0}]));}
+});
+
+test('harmless completed same-process callbacks remain counted inside stable frames',()=>{
+  const r=fixture();for(const run of r.cases[0].runs){const n=run.counters.invocations+1;const index=run.facts.length-2;run.facts.splice(index,0,{sequence:0,frame:50,kind:'invoke',hook:'proc-repeat',invocation:n,process:1,edge:'enter'},{sequence:0,frame:50,kind:'invoke',hook:'proc-repeat',invocation:n,process:1,edge:'return'});resequence(run.facts);run.terminal.control.selectSequence+=2;run.terminal.control.cancelSequence+=2;run.counters.invocations++;}validateConditionScheduleReport(r);
+  const bad=copy(r);for(const f of bad.cases[0].runs[0].facts)if(f.kind==='invoke'&&f.hook==='proc-repeat')f.process=null;assert.throws(()=>validateConditionScheduleReport(bad));
+});
+test('comparison helper preserves same-frame causal order instead of sorting permutations',()=>{
+  const required=[{kind:'command-after',frame:7,ordinal:1},{kind:'seed-before',frame:7},{kind:'seed-after',frame:7},{kind:'command-before',frame:7,ordinal:2}];
+  const arm=()=>({core:new Uint8Array([1]),savedata:new Uint8Array([1]),rtc:new Uint8Array([1])});
+  const records=required.map(checkpoint=>({checkpoint,original:arm(),untraced:arm(),traced:arm()}));compareSyntheticCheckpoints(records,required);
+  [records[0],records[1]]=[records[1],records[0]];assert.throws(()=>compareSyntheticCheckpoints(records,required),e=>e.code==='equivalence-mismatch');
+  const empty=copy(records);empty[0].original.rtc=new Uint8Array();assert.throws(()=>compareSyntheticCheckpoints(empty,required));
+});
+
+test('timed pre-input projections cannot invent a sustained lock from an asserted count',()=>{
+  const r=fixture(),run=r.cases[3].runs[0];
+  const q=run.facts.find(f=>f.kind==='queue-built'&&f.owner==='poison');
+  run.inputs.postBuild={key:'START',frames:1,afterSequence:q.sequence,before:{frame:250,faction:0,turn:2,lockedFrames:240},slot:2,hp:1,duration:2,dead:false,rng:copy(states[1])};
+  assert.throws(()=>validateConditionScheduleReport(r),e=>e.code==='phase-survival');
 });
