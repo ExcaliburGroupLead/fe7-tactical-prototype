@@ -98,7 +98,7 @@ describe("actual view dispatch to host atomic completion (Node adapter, not brow
     assertNoReceipts(host, root);
     c.state.log.pop(); intent.click();
     expect(storage.writes).toBe(writes + 1); expect(c.state.phase).toBe("enemy"); expect(c.state.log).toHaveLength(5000);
-    expect(c.state.progression!.operationSequence).toBe(action === "promotion" ? 1 : 0);
+    expect(c.state.progression!.operationSequence).toBe(1);
     if (action === "promotion") expect(root.querySelector("#original-promotion-receipt")).not.toBeNull();
     const saved = storage.values.get(PROMOTION_TRIALS_SAVE_KEY); intent.click(); expect(storage.writes).toBe(writes + 1);
     host.destroyView(); host.load(); host.save(); expect(storage.values.get(PROMOTION_TRIALS_SAVE_KEY)).toBe(saved);
