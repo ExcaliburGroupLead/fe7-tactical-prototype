@@ -61,3 +61,21 @@ validate final detached candidates, and also audit movement, reversible Back and
 restart so no alternate controller publication path bypasses this opt-in guard.
 No production change is present in this evidence checkpoint. Full browser,
 package and reference acceptance remain unrun and mandatory.
+
+## Initial implementation and focused checks
+
+`restoreBattleController` now opts into a detached copy of its already-trusted
+fixed-content template. `BattleController` reuses `validateBattleSnapshot` before
+publishing action/combat/promotion candidates, explicit phases and AI steps.
+Movement previews, reversible/Canto Back and restart also validate before state
+or selection changes. No validator rule, history limit or save schema changes.
+Ordinary actions, movement, explicit phase and AI retain the public state root;
+confirmed combat and restart retain their historical replacement behavior.
+
+The original focused regression command now passes **22/22**. `npx tsc --noEmit`
+was attempted and currently fails in another worker's in-progress
+`tests/got-pov/completion-persistence-copy.test.ts:121` due to a campaign-service
+union type; there are no reported diagnostics in this change's owned files.
+This is not a passed TypeScript check. Additional direct path/authority tests,
+focused compatibility suites and independent review are next. Browser/package/
+reference acceptance remains unrun and mandatory.

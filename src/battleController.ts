@@ -4,6 +4,7 @@ import type { PhaseReceiptV1 } from "./rules/phaseReceipt";
 import type { GameState, Position } from "./rules/types";
 import { actionError, performAction, promotionOptions, previewPromotion, type PromotionPreview, type GameAction, type ActionResult } from "./rules/actions";
 import { forecastCombat } from "./rules/combat";
+import { validateBattleSnapshot } from "./rules/battleSnapshot";
 import { evaluateObjective } from "./rules/objectives";
 import { advancePhaseDetailed, availableUnits, runAiUnit } from "./rules/phases";
 import { isOwnCarriedPassenger, canControl, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, unitAt } from "./rules/stats";
@@ -33,8 +34,15 @@ export class BattleController {
   tradeTargetSlot?: number;
   dropPosition?: Position;
   private promotionRequest?: PromoteRequest;
+  private readonly fixedContentTemplate?: GameState;
 
-  constructor(private factory: () => GameState, private progressionContext?: ProgressionContext) { this.state = factory(); }
+  /** Fixed-content validation is an explicit trusted-code opt-in. The template
+   * comes from authored content, never saved fields or the mutable live state. */
+  constructor(private factory: () => GameState, private progressionContext?: ProgressionContext, fixedContentTemplate?: GameState) {
+    this.fixedContentTemplate = fixedContentTemplate && structuredClone(fixedContentTemplate);
+    this.state = factory();
+    this.validateCommit(this.state);
+  }
 
   get finished(): boolean { return Object.keys(evaluateObjective(this.state)).length > 0; }
 
@@ -50,7 +58,7 @@ export class BattleController {
         this.mode = "move";
       }
     } else if ((this.mode === "move" || this.mode === "canto") && this.selectedId) {
-      performAction(this.state, { type: "move", unitId: this.selectedId, to: position }, this.progressionContext);
+      this.commitMovementPreview({ type: "move", unitId: this.selectedId, to: position });
       this.mode = this.state.activation?.canto ? "canto-command" : "command";
     } else if (this.mode === "target" && unit && this.targets().includes(unit.id)) {
       this.targetId = unit.id;
@@ -230,6 +238,7 @@ export class BattleController {
     // The previewed equip, combat and automatic phase must all succeed before
     // replacing live state or clearing the pending forecast.
     const phaseReceipts = this.advanceAfterAction(draft);
+    this.validateCommit(draft);
     this.state = draft;
     this.clearSelection();
     return completion(result, phaseReceipts);
@@ -241,6 +250,7 @@ export class BattleController {
     const draft = structuredClone(this.state);
     const result = performAction(draft, action, this.progressionContext);
     const phaseReceipts = this.advanceAfterAction(draft);
+    this.validateCommit(draft);
     return {draft, result, phaseReceipts};
   }
 
@@ -261,6 +271,7 @@ export class BattleController {
     // untouched if finalization rejects, including committed support Back.
     const phaseReceipts = !draft.activation?.canto && !retainsCommand && action.type !== "equip"
       ? this.advanceAfterAction(draft) : [];
+    this.validateCommit(draft);
     // Ordinary execute historically preserves the public state root, unlike
     // confirmCombat/promotion. Canonical actions already replace nested state.
     Object.assign(this.state, draft);
@@ -297,7 +308,7 @@ export class BattleController {
       this.clearSupportSelection();
     }
     else if (this.mode === "canto-command" && this.selectedId) {
-      performAction(this.state, { type: "cancel", unitId: this.selectedId }, this.progressionContext);
+      this.commitMovementPreview({ type: "cancel", unitId: this.selectedId });
       this.mode = "canto";
     }
     else if (this.mode === "command" && this.selectedId) {
@@ -306,7 +317,7 @@ export class BattleController {
         return completion(undefined, phaseReceipts);
       }
       else {
-        performAction(this.state, { type: "cancel", unitId: this.selectedId }, this.progressionContext);
+        this.commitMovementPreview({ type: "cancel", unitId: this.selectedId });
         this.mode = "move";
       }
     } else if (this.mode === "move") this.clearSelection();
@@ -317,7 +328,10 @@ export class BattleController {
 
   endPhaseDetailed(): ControllerCompletion<void> {
     if (this.mode !== "idle" || this.state.phase !== "player") throw new Error("Finish or cancel the active unit first");
-    const receipt = advancePhaseDetailed(this.state, this.progressionContext);
+    const draft = structuredClone(this.state);
+    const receipt = advancePhaseDetailed(draft, this.progressionContext);
+    this.validateCommit(draft);
+    Object.assign(this.state, draft);
     this.clearSelection();
     return completion(undefined, [receipt]);
   }
@@ -327,12 +341,31 @@ export class BattleController {
   enemyStepDetailed(): ControllerCompletion<ActionResult[]> {
     if (this.finished || this.state.phase === "player") return completion([]);
     const unit = availableUnits(this.state)[0];
-    if (unit) return completion(runAiUnit(this.state, unit.id, this.progressionContext));
-    const receipt = advancePhaseDetailed(this.state, this.progressionContext);
-    return completion([], [receipt]);
+    const draft = structuredClone(this.state);
+    const completed = unit ? completion(runAiUnit(draft, unit.id, this.progressionContext))
+      : completion<ActionResult[]>([], [advancePhaseDetailed(draft, this.progressionContext)]);
+    this.validateCommit(draft);
+    Object.assign(this.state, draft);
+    return completed;
   }
 
-  restart(): void { this.state = this.factory(); this.inspectedId = undefined; this.clearSelection(); }
+  restart(): void {
+    const draft = this.factory();
+    this.validateCommit(draft);
+    this.state = draft; this.inspectedId = undefined; this.clearSelection();
+  }
+
+  private validateCommit(state: GameState): void {
+    if (this.fixedContentTemplate) validateBattleSnapshot(state, this.fixedContentTemplate);
+  }
+
+  /** Movement/Back still preserve the state root and their existing UI flow. */
+  private commitMovementPreview(action: Extract<GameAction, {type: "move" | "cancel"}>): void {
+    const draft = structuredClone(this.state);
+    performAction(draft, action, this.progressionContext);
+    this.validateCommit(draft);
+    Object.assign(this.state, draft);
+  }
 
   private clearSelection(): void {
     this.mode = "idle";

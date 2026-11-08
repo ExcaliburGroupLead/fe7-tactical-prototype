@@ -250,7 +250,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
       this.lastProgression = []; this.campaign = this.service.next!(this.campaign); this.controller = this.service.controller(this.campaign); this.notifySave();
     }, "pov-next-encounter");
     if (result.victory && this.stage === this.stageCount - 1) {
-      const complete = this.text(panel, this.service.presentation?.completedText ?? "All three trials complete. Your final battle state is saved."); complete.id = "pov-campaign-complete";
+      const complete = this.text(panel, this.service.presentation?.completedText ?? "All three trials complete."); complete.id = "pov-campaign-complete";
     }
     this.button(panel, result.victory ? "Replay from checkpoint" : "Retry encounter", () => {
       const retry = () => { this.lastProgression = []; this.campaign = this.service.retry(this.campaign); this.controller = this.service.controller(this.campaign); this.notifySave(); this.options.onScreenChange(); };

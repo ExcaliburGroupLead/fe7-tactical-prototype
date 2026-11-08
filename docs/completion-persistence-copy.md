@@ -13,7 +13,7 @@ whether the save succeeded, failed, or remains protected.
   saved-state claim; the two legacy result variants also claim saving.
 - [x] Commit failing regressions using the existing Node DOM adapter and legal
   full-trial routes for fixed-v1 and Company Trials v2.
-- [ ] Correct only completion presentation in `originalHost.ts` and `main.ts`.
+- [x] Correct only completion presentation in `originalHost.ts` and `main.ts`.
 - [ ] Verify successful saves, final-write quota failure, invalid/unavailable
   save recovery, Home/Continue lifecycle, storage recovery, edition isolation
   and unchanged Promotion Practice completion text.
@@ -66,3 +66,16 @@ as the complete legacy shell. Existing fixed-v1 and progression native final
 victory tests now assert the neutral text. These definitions have not executed
 and do not constitute browser acceptance. Production files remain unchanged at
 this failing-test checkpoint.
+
+## Implementation checkpoint
+
+The shared host now says only **All three trials complete.** Its existing
+status remains the persistence authority. Both legacy variants retain their
+victory/replay wording but remove unconditional save claims; the release
+variant also removes the unconditional promise about Continue returning to the
+ending. The existing Promotion Practice override is unchanged.
+
+The production diff consists of two text-expression lines. No controller,
+campaign, save, status, recovery, lifecycle or receipt code changed. The failing
+regression checkpoint is local `5b5c04e`; post-fix focused verification is pending
+at this implementation checkpoint. Full exact-head acceptance remains pending.

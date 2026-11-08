@@ -9,7 +9,9 @@ export function restoreBattleController(snapshot: unknown, factory: () => GameSt
   validateBattleSnapshot(snapshot, template);
   const restored = committedBattleSnapshot(snapshot);
   validateBattleSnapshot(restored, template);
-  const controller = new BattleController(factory);
+  // Keep the same trusted profile for every later controller publication,
+  // including fresh/restarted play. It is detached again by the controller.
+  const controller = new BattleController(factory, undefined, template);
   controller.state = restored;
   const activation = restored.activation;
   if (activation?.committed) {
