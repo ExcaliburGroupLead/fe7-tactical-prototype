@@ -48,13 +48,22 @@ acceptance. Browser/build acceptance is unchanged.
 
 ### Remaining work and restart
 
-Publication is verified at `9135f61`; exact-head browser run42443683451 and
-mechanics run42443683448 are active. The latter passed its cheap gate and
-started all eight observers, including Give. No new browser/reference acceptance
-is claimed yet. The bounded [poison queue policy plan](reference/fe7-poison-queue-policy.md)
-continues separately: explicit source slots and supplied draws, nonmutating HP
-results and a death-required intent, without live scheduling or death effects.
-Implementation and tests are pending.
+Code publication is verified at `9135f61`; plan-only follow-up is `003fbf8`.
+Browser run42443683451 remains active. Mechanics run42443683448 passed the cheap
+gate and **all eight actual observers**, including Give. Executed merge
+`0e78cbb41bae8f31e7de0b80711562e327b6f655` has verified base `579d406` and
+head `9135f61`. The four Give cases have exact confirm/cancel replay and support
+bounded shared-action integration; repeated transfer and other edge cases are
+not newly runtime-proven. Sanitized evidence review is complete.
+
+The bounded [poison queue policy](reference/fe7-poison-queue-policy.md) is now
+implemented at `d6305cf`: explicit source slots and supplied draws, nonmutating
+HP results and death-required intent, without live scheduling or death effects.
+Its isolated verification passes **1,044 tests across86 files**, TypeScript,
+guarded142-file build and151 report/gate tests. Exact browser acceptance for
+later code remains separate. Baseline bookkeeping is being updated from the
+fully verified eight-observer run; changing it must itself force a full run.
+
 - Verify this exact published head's source/package progression, touch story,
   canonical tower and rendered screenshots; fix failures and push every update.
 - Inspect actual Give evidence before shared-action adoption. Continue promotion

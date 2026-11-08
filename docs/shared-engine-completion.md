@@ -30,6 +30,17 @@ not prove the GoT entry uses those rules.
 - Integration: remote checkpoints, strict build/asset boundary, immutable CI,
   screenshots and browser-access packaging.
 
+## Verified advancement checkpoint
+
+The separate authored-neutral Company Trials progression edition runs all three
+maps through original actions/controller, with carried EXP/levels/equipment/WEXP,
+RNG and protected v2 current/checkpoint saves. Fixed-v1 remains unchanged.
+Local full tests/build and independent adapter review pass; actual new-edition
+source/package browser acceptance at9135f61 is still active. All eight private
+reference observers pass on that exact head, including new bounded Give cases.
+Give live adoption, full promotion application and live condition/fog systems
+remain open. The isolated poison queue/HP-result helper is not a live scheduler.
+
 ## Shared mechanics inventory to resolve
 
 The detailed implemented/different behavior is in
@@ -76,8 +87,9 @@ restrictions require explicit treatment, not hidden removal.
 
 ## Working estimates, not commitments
 
-- Existing slice on the currently implemented original engine: roughly 4–8 hours
-  of continuous work, medium confidence, including integration and browser fixes.
+- Expanded current playable slice: roughly 2–4 focused hours including remaining
+  exact-head browser review/fix cycles, low-to-medium confidence. Publication
+  service stalls can add elapsed time without changing the code work estimate.
 - Complete reusable shared layer including unfinished categories above: initial
   3–7 day range, low confidence until feature/spec/evidence inventory is complete.
 - Polished current tutorial, two story chapters and three trials on that complete

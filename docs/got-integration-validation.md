@@ -2,6 +2,18 @@
 
 ## Latest validation checkpoint
 
+- Latest isolated code `d6305cf`: **1,044/1,044 units across86 files**,
+  **151/151 report/gate tests**, TypeScript and guarded142-file build pass.
+  New poison queue/HP helpers do not connect live scheduling, RNG or death effects.
+- `9135f61` mechanics run42443683448 passed **all eight actual observers** plus
+  the cheap gate. All compact sanitized reports validate complete, with executed
+  merge `0e78cbb41bae8f31e7de0b80711562e327b6f655` and verified base/head parents.
+  Give artifact13602732679 contains one268,161-byte JSON, SHA256
+  `d6a46da99497e5f28a8bc0711089c76666a1c698d7bf0715e65eda789217faf1`.
+  Its four scenarios prove bounded transfer/Back/cancel behavior with exact replay,
+  not every unsupported transfer/Canto/status edge. Browser run42443683451 is
+  still active. Baseline bookkeeping changes will force another full reference run.
+
 - Exact isolated committed code `4922dc2`: **1,014/1,014 unit tests across
   85 files**, **151/151 report/gate tests**, TypeScript and guarded **142-file
   production build** pass. Existing bundle-size warning is non-failing.

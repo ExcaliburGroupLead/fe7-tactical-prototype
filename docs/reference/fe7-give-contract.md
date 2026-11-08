@@ -339,3 +339,23 @@ No gameplay implementation, central type/stat/action/controller file, save
 schema, reference workflow or ROM input changed. No local emulator or browser
 execution occurred. Actual private CI baseline/observer execution and inspection
 of its sanitized result are still required before any live Give implementation.
+
+## Shared implementation checkpoint (November 8)
+
+Verified normal-input run `42443683448` at merge `0e78cbb41bae8f31e7de0b80711562e327b6f655`
+(head `9135f61`) now confirms the four initial cases. Sanitized report SHA-256:
+`d6a46da99497e5f28a8bc0711089c76666a1c698d7bf0715e65eda789217faf1`.
+Give is action `0x0A` at confirmation, then retained partial commands. Donor and
+receiver acted flags remain unchanged; own-phase passenger transfers, relocates
+and ends. Back retains the transfer and gives the mounted donor remaining Canto,
+or ends foot/exhausted donors. Pre-confirm cancellation preserves links and
+rolls movement back. Already-ended receiver stays ended.
+
+Implementation in progress: shared Give legality/action/controller/view; optional
+explicit transfer-history marker for new Take/Give activations, never inferred
+from legacy committed saves; strict persistence and atomicity tests. Separate
+post-Take Trade allowance stays independent. No repeated transfer permission,
+other-faction expansion, enclosed-Canto correction, new cast mapping or local
+browser/emulator execution is included. Source-derived boundary tests must remain
+distinct from the four runtime-observed cases. Actual-input browser cases will
+be authored for later private CI, not claimed passed locally.

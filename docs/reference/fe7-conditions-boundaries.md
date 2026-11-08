@@ -160,16 +160,18 @@ status guard or phase integration changed. Nine boundary report tests now pass,
 including the accepted terminal evidence; these checks validate retained data,
 not another emulator execution.
 
-### Proposed next bounded shared policy (not implemented)
+### Bounded shared policy checkpoint
 
-A pure explicit-input poison HP result can now distinguish surviving HP from
-zero HP with `deathRequired=true`, without executing death, support clearing,
-rescue release, chapter events or save effects. Keep the existing all-in-one
-step helper's lethal rejection until its return contract is intentionally changed.
-A separate queue planner can use the source-verified slot order and eligibility
-mask to allocate poison draws before any HP commits, but actual multi-unit replay
-should verify that contract before live use. Countdown decrement and expiry clear
-must be represented as distinct queue stages, not an assertion that the nibble
-clears immediately when decremented. Do not infer the full global terrain/expiry/
-poison scheduler from named callbacks; pinned process data remains a separate gate.
-The parent should choose and scope that next package before central integration.
+The new [pure poison queue/HP policy](fe7-poison-queue-policy.md) distinguishes
+surviving HP from zero HP with `deathRequired=true`, without executing death,
+support clearing, rescue release, chapter events or save effects. The existing
+all-in-one step helper's lethal rejection remains unchanged. Its separate queue
+planner uses source-verified slot order and eligibility to allocate an exact
+array of supplied 16-bit draws before any HP calculation. It has no generator
+or runtime integration. Actual multi-unit replay remains required before live use.
+
+Countdown decrement and expiry clear are distinct source operations, not an
+assertion that the nibble clears immediately when decremented. This package
+does not schedule them. Do not infer the full global terrain/expiry/poison
+scheduler from named callbacks; pinned process data remains a separate gate.
+The parent owns central integration and publication; this is a pure local policy.
