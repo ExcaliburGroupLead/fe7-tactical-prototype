@@ -40,9 +40,15 @@ test("normal motion samples PNG poses and skip ends the same clip", async ({ pag
 });
 
 test("missing PNG falls back to the neutral figure without locking playback", async ({page}) => {
-  await page.route("**/waymar_royce.png",route=>route.abort());
+  const aborted: string[] = [];
+  // Source uses the original name; Vite's immutable output adds a content hash.
+  // Match only this character's standing PNG, never all art or another pose.
+  await page.route(url => /\/waymar_royce(?:-[A-Za-z0-9_-]+)?\.png$/.test(url.pathname), route => {
+    aborted.push(route.request().url()); return route.abort("failed");
+  });
   await page.goto("/got-visual.html");
   await expect(page.locator("#pov-combat")).toHaveAttribute("data-busy","false");
+  await expect.poll(() => aborted.length, "the missing-art fault actually intercepted a runtime request").toBeGreaterThan(0);
   await expect(page.locator("#pov-combat-actor")).toHaveAttribute("data-sprite","false");
   await expect(page.locator("#pov-combat-actor .combat-pixel-figure")).toBeVisible();
   await expect(page.locator("#pov-combat-target-hp")).toHaveText("16/24 HP");

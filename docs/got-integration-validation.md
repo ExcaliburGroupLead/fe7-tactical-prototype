@@ -202,3 +202,40 @@ These are diagnoses from exact job logs and local source inspection, not fixes
 or rerun passes. No runtime code changed in this report. The accepted tactical
 screenshots were additionally inspected at 1280-by-1000 desktop, with the same
 complete essentials and choices visible.
+
+### Final source story result and artifact-aware fixture repair
+
+The source story job at the same `cc1bfda` head subsequently finished
+**23/28 passed, 5 failed**
+([job 128569729217](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42426545367/job/128569729217)).
+Failures are the two stale integrated-menu actions, two legacy-save edition
+mismatches and the desktop legacy listening count. Its tutorial and missing-art
+cases pass on source. This distinguishes source compatibility from the package's
+additional omitted-entry and hashed-resource fixture failures. The listening
+failure specifically concerns `#heard-lines li` (expected 1, observed 2), not
+canvas count; tutorial startup asserts `data-pov-screen`, not `data-stage`.
+
+The tutorial fixture now selects the shipped `got-game.html` host for package
+acceptance and enters/resumes the tutorial through its actual menu button.
+Source still exercises the old `got-pov.html` migration behavior. Each path reads
+its real separate tutorial/tactical namespace. Package checks explicitly verify
+that a legacy story checkpoint cannot unlock tutorial progress, while retaining
+all corrupt-save preservation, unsaved-play, retry, cancel/replacement, movement,
+Journal and reload assertions. The canonical tactical save is earned by real
+buttons and remains byte-equal throughout. No lesson-completion fixture or host
+state injection was added. Legacy fixed-XP assertions remain only with the old
+demo; the package checks the actual canonical battle/save instead.
+
+The workshop fault interceptor now matches the exact standing-art source name
+and its production-hashed form, and asserts at least one real request was
+aborted before accepting fallback. It does not intercept other poses or all
+art. Fallback visibility, unlocked playback and exact final HP checks remain.
+A direct matcher check passes for the actual built `waymar_royce-CXYDNLaZ.png`,
+the source name and four unrelated-name exclusions.
+
+Fresh local validation: TypeScript passes; both source and package modes discover
+all **12 tutorial/workshop desktop/touch cases**; **92 focused tutorial-save,
+tutorial-rule and packaged-runner unit tests pass**. No browser launch was
+retried. Actual input acceptance of these fixture repairs remains pending CI.
+The integrated-menu and legacy listening repairs belong to their separate
+coordinated test checkpoint; neither is claimed fixed by this change.

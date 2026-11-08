@@ -1,14 +1,22 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { test as base } from "./localChrome";
-import { LEGACY_STORY_KEY, TUTORIAL_KEY, tutorialCheckpoint } from "./prologueTutorial";
+import { LEGACY_STORY_KEY, TUTORIAL_KEY, tutorialCheckpoint as readTutorialCheckpoint } from "./prologueTutorial";
 
-const PROLOGUE_KEY = TUTORIAL_KEY;
-const TACTICAL_KEY = "got-pov:save:v1";
+import { RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
+import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
+
+// Source keeps the old demo's migration contract; the immutable package tests
+// its shipped canonical host and separate tutorial namespace through real UI.
+const packaged = process.env.GOT_RELEASE_PACKAGE === "1";
+const PROLOGUE_KEY = packaged ? RELEASE_TUTORIAL_SAVE_KEY : TUTORIAL_KEY;
+const TACTICAL_KEY = packaged ? ORIGINAL_SAVE_KEY : "got-pov:save:v1";
+const tutorialCheckpoint = (page: Page) => readTutorialCheckpoint(page, PROLOGUE_KEY);
 const test = base.extend<{ opening: Page }>({
   opening: async ({ page }, use) => {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto("/got-pov.html");
+    await page.goto(packaged ? "/got-game.html" : "/got-pov.html");
+    if (packaged) await openPackagedTutorial(page);
     await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
     if (test.info().project.use.hasTouch) expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
     await ready(page);
@@ -24,7 +32,26 @@ const story = (page: Page) => page.frameLocator("#pov-prologue-frame");
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const raw = (page: Page, key: string) => page.evaluate(name => localStorage.getItem(name), key);
 
+async function openPackagedTutorial(page: Page) {
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "home");
+  await activate(button(page, "The Others Return · tutorial"));
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
+}
+
+async function reloadBattle(page: Page) {
+  await page.reload();
+  if (packaged) {
+    await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "home");
+    await activate(button(page, "Continue"));
+  }
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "battle");
+}
+
 async function ready(page: Page) {
+  // A package reload deliberately opens its main menu. Resume the tutorial by
+  // the same public chapter button rather than injecting host or story state.
+  if (packaged && await page.locator("body").getAttribute("data-pov-screen") === "home")
+    await openPackagedTutorial(page);
   await expect(story(page).locator("#asset-state")).toHaveText("The patrol is ready.", { timeout: 20000 });
   await expect(story(page).locator("#resource-error")).not.toBeVisible();
   await expect(story(page).locator("#prologue-canvas canvas")).toBeVisible();
@@ -137,7 +164,7 @@ test("movement visibly walks before commitment and Back restores the turn-start 
 
 test("legacy and corrupt tutorial checkpoints preserve their raw data and the existing tactical save", async ({ opening: page }) => {
   test.setTimeout(90000);
-  await activate(button(page, "Open mechanics encounter"));
+  await activate(button(page, packaged ? "Go to trials" : "Open mechanics encounter"));
   await activate(button(page, "Start training encounter"));
   await activate(button(page, "Save game"));
   const tactical = await raw(page, TACTICAL_KEY);
@@ -148,19 +175,27 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
   await page.evaluate(({ key, value, tutorial }) => {
     localStorage.setItem(key, value);
     localStorage.removeItem(tutorial);
-  }, { key: LEGACY_STORY_KEY, value: legacy, tutorial: TUTORIAL_KEY });
-  await page.reload();
-  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "battle");
+  }, { key: LEGACY_STORY_KEY, value: legacy, tutorial: PROLOGUE_KEY });
+  await reloadBattle(page);
   await activate(button(page, "View prologue"));
   await ready(page);
-  await expect(story(page).locator("#checkpoint-recovery")).toBeVisible();
-  await expect(story(page).locator("#begin")).toBeDisabled();
-  await expect(story(page).locator("#checkpoint-replace")).toHaveText("Start tutorial");
-  expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
-  await activate(story(page).locator("#checkpoint-replace"));
-  await expect(story(page).locator("#title-overlay")).toBeVisible();
-  expect(await tutorialCheckpoint(page)).toMatchObject({ schemaVersion: 2, passageIndex: -1,
-    tutorialProgress: { approach: 0, clash: 0, endTurn: 0, escape: 0 } });
+  if (packaged) {
+    // The release explicitly does not consult the legacy story namespace.
+    // Its presence must neither unlock lessons nor overwrite those old bytes.
+    await expect(story(page).locator("#checkpoint-recovery")).not.toBeVisible();
+    await expect(story(page).locator("#begin")).toBeEnabled();
+    await expect(story(page).locator("#title-overlay")).toBeVisible();
+    expect(await raw(page, PROLOGUE_KEY)).toBeNull();
+  } else {
+    await expect(story(page).locator("#checkpoint-recovery")).toBeVisible();
+    await expect(story(page).locator("#begin")).toBeDisabled();
+    await expect(story(page).locator("#checkpoint-replace")).toHaveText("Start tutorial");
+    expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
+    await activate(story(page).locator("#checkpoint-replace"));
+    await expect(story(page).locator("#title-overlay")).toBeVisible();
+    expect(await tutorialCheckpoint(page)).toMatchObject({ schemaVersion: 2, passageIndex: -1,
+      tutorialProgress: { approach: 0, clash: 0, endTurn: 0, escape: 0 } });
+  }
   expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
   await activate(story(page).locator("#begin"));
   await next(page);
@@ -170,9 +205,8 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
   // an earned-progress state used to replace normal gameplay validation.
   const broken = "{unsupported opening checkpoint";
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: PROLOGUE_KEY, value: broken });
-  await page.reload();
-  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "battle");
-  await expect(page.locator("#pov-phase")).toHaveText("Player Phase · Turn 1/20");
+  await reloadBattle(page);
+  await expect(page.locator("#pov-phase")).toHaveText(packaged ? "Player Phase · Turn 1" : "Player Phase · Turn 1/20");
   expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
   await activate(button(page, "View prologue"));
   await ready(page);
@@ -189,8 +223,7 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
   await expect(story(page).locator("#prologue-save-status")).toContainText("without checkpoint saves");
   expect(await raw(page, PROLOGUE_KEY)).toBe(broken);
   expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
-  await page.reload();
-  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "battle");
+  await reloadBattle(page);
   await activate(button(page, "View prologue"));
   await ready(page);
   await activate(story(page).locator("#checkpoint-replace"));
@@ -205,8 +238,11 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
     tutorialProgress: { approach: 0, clash: 0, endTurn: 0, escape: 0 } });
   expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
   expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
-  await activate(button(page, "Return to encounter"));
+  await activate(button(page, packaged ? "Go to trials" : "Return to encounter"));
   await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "battle");
-  await expect(page.locator("#pov-phase")).toHaveText("Player Phase · Turn 1/20");
-  await expect(page.locator('#pov-party [data-unit-id="guard"] dd[data-stat="xp"]')).toHaveText("300");
+  await expect(page.locator("#pov-phase")).toHaveText(packaged ? "Player Phase · Turn 1" : "Player Phase · Turn 1/20");
+  if (packaged) {
+    expect(JSON.parse((await raw(page, TACTICAL_KEY))!)).toMatchObject({gameId: "got-original", screen: "battle"});
+    await expect(page.locator("#pov-board .pov-tile")).toHaveCount(56);
+  } else await expect(page.locator('#pov-party [data-unit-id="guard"] dd[data-stat="xp"]')).toHaveText("300");
 });

@@ -113,8 +113,9 @@ test("integrated menu opens tutorial, both chapters, workshop and trials without
   test.setTimeout(120000);
   await page.goto("/got-game.html?encounter=1&tower=legacy");
   await screen(page, "briefing");
-  await activate(page.getByRole("button", { name: "Continue story: Wolves of Winterfell", exact: true }));
-  await readyChapter(page, "wolves");
+  // Canonical briefing uses the shared host, not the retired GoT briefing CTA.
+  await home(page);
+  await openChapter(page, "wolves");
   await activate(page.getByRole("button", { name: "Go to trials", exact: true }));
   await screen(page, "briefing");
   const unchanged = await tacticalSentinel(page);
@@ -415,9 +416,14 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
     // Start in a new quiet interval, not an arbitrary late point in the initial interval.
     await expect(frame.locator("#listen-cue")).toHaveAttribute("data-cue", "footsteps", { timeout: 15000 });
     await expect(frame.locator("#listen-cue")).toHaveText(/Wind covers the tower/, { timeout: 15000 });
+    // Keep the same legitimate hold after hearing the first exchange. Its
+    // completion starts warning/danger itself, so this deliberately earns a
+    // retry without racing the end of an independently observed footsteps cue.
     await input.hold(["listen"], async () => {
       await expect(frame.locator("#heard-lines li")).toHaveCount(1, { timeout: 15000 });
+      await expect(frame.locator("#tower-notice")).toContainText("Someone turns toward the window", { timeout: 10000 });
     });
+    await expect(frame.locator("#heard-lines li")).toHaveCount(1);
     await expect(frame.locator("#advance")).toBeDisabled();
     await expect(frame.locator("#story-controls")).toHaveAttribute("data-kind", "speech");
     await expect(frame.locator("#speaker-name")).toHaveText("Cersei");
@@ -425,14 +431,8 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
     await fittedChapter(frame);
     expect((await checkpoint(page, "secrets")).passageIndex).toBe(CLIMB_INDEX);
 
-    // Deliberately keep listening during danger; only the current exchange retries.
-    await expect(frame.locator("#listen-cue")).toHaveAttribute("data-cue", "footsteps", { timeout: 15000 });
-    await input.hold(["listen"], async () => {
-      await expect(frame.locator("#tower-notice")).toContainText("Someone turns toward the window", { timeout: 10000 });
-    });
-    await expect(frame.locator("#heard-lines li")).toHaveCount(1);
-    await expect(frame.locator("#advance")).toBeDisabled();
     for (const heard of [2, 3]) {
+      await expect(frame.locator("#listen-cue")).toHaveAttribute("data-cue", "footsteps", { timeout: 15000 });
       await expect(frame.locator("#listen-cue")).toHaveText(/Wind covers the tower/, { timeout: 15000 });
       await input.hold(["listen"], async () => {
         await expect(frame.locator("#heard-lines li")).toHaveCount(heard, { timeout: 15000 });
@@ -517,7 +517,7 @@ test("standalone chapter Back and Forward restore a live scene and validated sav
     await expect(page).toHaveURL(url => url.pathname === other);
     await expect(page.locator("#asset-state")).toHaveText(chapter === "wolves" ? "The patrol is ready." : "The chapter is ready.", { timeout: 20000 });
     await page.goBack();
-    await expect(page).toHaveURL(url => url.pathname === entry);
+    await expect(page).toHaveURL(url => url.pathname + url.search === entry);
     await expect(page.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });
     await expect(page.locator("#passage-count")).toHaveText(`3 / ${count(chapter)}`);
     await expect(page.locator(`#${chapter}-canvas canvas`)).toBeVisible();
@@ -528,7 +528,7 @@ test("standalone chapter Back and Forward restore a live scene and validated sav
     await page.goForward();
     await expect(page).toHaveURL(url => url.pathname === other);
     await page.goBack();
-    await expect(page).toHaveURL(url => url.pathname === entry);
+    await expect(page).toHaveURL(url => url.pathname + url.search === entry);
     await expect(page.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });
     await expect(page.locator("#passage-count")).toHaveText(`4 / ${count(chapter)}`);
     await expect(page.locator("#advance")).toBeEnabled({ timeout: 15000 });
