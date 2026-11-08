@@ -336,3 +336,15 @@ promotion and explicit phase paths pass. `npx tsc --noEmit` passes. The actual
 view/host dispatch suite additionally has three expected failures and three
 passes, with pre-repair successful save-byte hashes retained. These deliberately
 red regression checkpoints precede the fix, not a claimed acceptance pass.
+
+P0a repair checkpoint: `BattleController` now stages ordinary `execute` and
+confirmed combat with automatic advancement before publishing state/selection.
+The existing promotion path is retained. Ordinary execution still preserves the
+state root; combat/promotion still replace it. All **42 controller regressions
+pass**, including the 26 failures above, same-intent recovery, exactly-once
+progression/RNG and reference contracts. TypeScript and whitespace checks pass.
+The combined view/host run is **5/6 passing**: its remaining failure is a new
+assertion expecting Wait to leave progression sequence at zero; the unchanged
+canonical Wait service increments it once. That test expectation is being
+corrected, not the production progression behavior. Full suites/builds remain
+pending. No browser or emulator has run.

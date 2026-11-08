@@ -206,8 +206,11 @@ export class BattleController {
     if (this.mode !== "forecast" || !this.targetId || !this.selectedId || !this.weaponId) throw new Error("No forecast to confirm");
     const draft = this.previewState();
     const result = performAction(draft, { type: "attack", attackerId: this.selectedId, defenderId: this.targetId }, this.progressionContext);
+    // The previewed equip, combat and automatic phase must all succeed before
+    // replacing live state or clearing the pending forecast.
+    this.advanceAfterAction(draft);
     this.state = draft;
-    this.finishAction();
+    this.clearSelection();
     return result;
   }
 
@@ -227,7 +230,16 @@ export class BattleController {
       this.clearSelection();
       return result;
     }
-    const result = performAction(this.state, action, this.progressionContext);
+    const draft = structuredClone(this.state);
+    const result = performAction(draft, action, this.progressionContext);
+    const retainsCommand = action.type === "trade" || action.type === "take" || action.type === "give";
+    // Determine completion on the same candidate as the action. Canto and
+    // retained support commands are not finished activations. Selection stays
+    // untouched if finalization rejects, including committed support Back.
+    if (!draft.activation?.canto && !retainsCommand && action.type !== "equip") this.advanceAfterAction(draft);
+    // Ordinary execute historically preserves the public state root, unlike
+    // confirmCombat/promotion. Canonical actions already replace nested state.
+    Object.assign(this.state, draft);
     this.clearSupportSelection();
     if (this.state.activation?.canto) {
       this.selectedId = this.state.activation.unitId;
@@ -237,7 +249,7 @@ export class BattleController {
       this.selectedId = action.unitId;
       this.weaponId = this.targetId = undefined;
       this.mode = "command";
-    } else if (action.type !== "equip") this.finishAction();
+    } else if (action.type !== "equip") this.clearSelection();
     return result;
   }
 
@@ -297,11 +309,6 @@ export class BattleController {
   private clearSupportSelection(): void {
     this.tradeUnitSlot = this.tradeTargetSlot = undefined;
     this.dropPosition = undefined;
-  }
-
-  private finishAction(): void {
-    this.clearSelection();
-    this.advanceAfterAction(this.state);
   }
 
   private advanceAfterAction(state: GameState): void {
