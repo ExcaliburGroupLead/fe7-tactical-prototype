@@ -9,12 +9,12 @@ not enable fog/weather, alter actions or saves, or invent campaign metadata.
 
 ## Active extension: ordered unit-flag refresh
 
-The next scoped package derives `RefreshUnitsOnMaps` iteration and raw flag
-writes from the pinned source, including phase, zero-vision, seal and torch
-interactions. It may add a pure explicit-input helper and synthetic boundary
-tests if the evidence is complete. Live GameState/controller/actions, saves,
-AI, targetability, workflow/probe changes and local browser/emulator execution
-remain excluded. No runtime validation is claimed at this planning checkpoint.
+`refreshFe7FogUnitFlags` now derives one ordered map-refresh pass from the
+pinned source, including phase, zero-vision, seal and torch interactions. It
+returns raw flag words and raw fog bytes, never a target/visibility boolean.
+Live GameState/controller/actions, occupancy, saves, AI, targetability,
+workflow/probe changes and local browser/emulator execution remain excluded.
+The completed source contract and synthetic validation are recorded below.
 
 ## Existing behavior, not complete FE7 support
 
@@ -282,3 +282,124 @@ map edges and seal subtraction, then separately observe per-unit flags and
 normal-input reveal/collision/action flows. Do not expose raw ROM/state/source
 artifacts. Keep all live fog guards until the larger contract is implemented
 and verified through the shared controller.
+
+
+## Implemented scoped package: ordered raw unit-flag refresh
+
+`refreshFe7FogUnitFlags` in `src/rules/fogGrid.ts` extends the bounded raw-grid
+inputs with an explicit unsigned `phaseFaction` byte. It returns final fog
+bytes plus `{ slot, unitFlags }` records in ascending lookup-slot order,
+including unchanged skipped entries. Flag words remain unsigned 32-bit values.
+The existing grid API still returns only its original two fields and needs no
+phase argument; both APIs share validation and byte-grid arithmetic.
+
+This is **source-derived policy with synthetic tests, not executed FE7 evidence**.
+It models the fog/flag subset of one fresh `RefreshEntityMaps` pass, not a call
+to `RefreshUnitsOnMaps` against arbitrary pre-existing maps. No original source
+routine, ROM table, raw reference state or sprite asset is embedded.
+
+### Exact pass order and bit meaning
+
+- `RefreshEntityMaps` first clears unit and hidden maps, fills fog with zero
+  for nonzero chapter vision (otherwise one), applies torchlight traps, then
+  calls `RefreshUnitsOnMaps`. Mines are processed afterwards on the separate
+  hidden map. [Source lines 17066–17171](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L17066-L17171).
+- The unit routine visits lookup slots **1 through 0x7f ascending**, then
+  **0x81 through 0xc5 ascending**. The input array's order is not source order.
+  `GetUnit` resolves an unsigned-byte lookup index, not an engine faction name;
+  omitted entries represent null units/null PInfo. The bounded API retains its
+  existing explicit independent-entry assumption and does not invent lookup
+  population or pointer-alias behavior. [GetUnit, lines 15335–15346](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L15335-L15346).
+- `unit.h` identifies ordinary `HIDDEN = 0x1`, `FOG_SEEN = 0x100`, and
+  `FOG_HIDDEN = 0x200`. Only ordinary HIDDEN skips processing. DEAD,
+  NOT_DEPLOYED and RESCUED alone do not. This is a raw branch fact, not a claim
+  that those artificial isolated-bit combinations arise in normal play.
+- Blue/green entries add light only when chapter vision is nonzero and never
+  change their own fog flags in this routine. Red/purple entries never add
+  ordinary vision. Their magic-seal attribute subtracts in radius ten **before
+  that entry's flag check**. Both attribute words are ORed, so two seal bits
+  still subtract once. Each later seal changes the grid but cannot revisit
+  flags already written. [Unit loop, lines 16830–17063](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L16830-L17063).
+
+### Phase-dependent flag rules
+
+`PlayStatus.faction` is the byte at offset 0x0f in `bm.h`. **Exactly 0x80**
+selects the red-phase branch; other raw bytes use the other branch. This helper
+accepts all byte values to express the source comparison without claiming that
+all are valid scheduled phases. For each processed red/purple unit:
+
+1. If phase is not 0x80 and chapter vision is nonzero and its **current** cell
+   is zero, set FOG_HIDDEN. Preserve FOG_SEEN and every other bit.
+2. Otherwise, in that same non-red branch, clear FOG_HIDDEN and set FOG_SEEN
+   **only if FOG_HIDDEN was previously set**. An already visible unit does not
+   gain FOG_SEEN merely by being lit. This path also runs with chapter vision
+   zero, regardless of the cell value. [Lines 16913–16974](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L16913-L16974).
+3. In phase 0x80 with nonzero chapter vision, set FOG_HIDDEN when the current
+   cell is zero, or clear it when the cell is nonzero. Never set or clear
+   FOG_SEEN on this path.
+4. In phase 0x80 with chapter vision zero, **preserve all previous fog flags**.
+   No-fog does not universally clear stale FOG_HIDDEN. [Lines 16979–17055](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L16979-L17055).
+
+No branch here clears FOG_SEEN, but this does not make it durable exploration
+history. Separate `func_080183F4` explicitly clears bit 8 for resolved entries
+in slots 1..0xbf. Its timing/consumers are outside this helper; it is not
+implicitly run. [Lines 14037–14068](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L14037-L14068).
+
+### Faction/map distinctions, not an AI or target policy
+
+The light grid stays blue/green-oriented in **both** phase branches. There is
+no reciprocal red sight radius or per-viewer faction grid in this routine.
+Torchlight traps illuminate before all units; unit torch increases only the
+blue/green nonzero-chapter vision contribution. Neither permits inventing red
+thief vision, red torch vision, terrain occlusion or an AI knowledge model.
+
+The source's separate occupancy writes explain why flags are not a complete
+visibility predicate. Processed blue/green entries always write their slot to
+`gMapUnit`. In non-red phases a fog-concealed red/purple entry ORs bit 0 into
+`gMapHidden` and does not write its slot to `gMapUnit`; a revealed entry does
+write it. Phase 0x80 writes every processed red/purple slot to `gMapUnit` even
+when FOG_HIDDEN is set and does not perform that hidden-map write. These are
+source map operations, not evidence that the AI can target every occupant.
+Overlapping artificial entries would also have ordered map writes; this helper
+intentionally returns neither occupancy nor a complete hidden map.
+
+Final fog bytes are insufficient even for these limited per-unit flags:
+
+- With one light contribution, an ordinary red unit checked before a seal can
+  remain not fog-hidden although that seal later leaves its final cell zero.
+- With no light, an early red unit is marked fog-hidden, but a later seal can
+  underflow its cell from zero to 255. That nonzero final byte does not clear
+  the earlier flag. The seal's own check sees 255.
+- A seal sees its own subtraction. With two light contributions and two seals,
+  the first sees one and the second sees zero, despite a shared final zero.
+
+Zero chapter vision still allows torch/seal changes and byte wrap in the raw
+grid, while the phase-specific flag gates above remain authoritative. Ordinary
+HIDDEN is never synthesized from FOG_HIDDEN, and no single engine `hidden`
+boolean, display predicate, target filter or collision rule is supplied.
+
+### Validation, limits and restart
+
+- `npx vitest run tests/rules/fogGrid.test.ts tests/rules/fogUnitFlags.test.ts
+  tests/rules/visibilityWeather.test.ts`: **114 passed**, including 34 new
+  ordered-flag cases and the unchanged 80 grid/arithmetic cases.
+- Cases cover all 256 phase bytes against prior bit8/bit9 combinations,
+  nonzero/zero vision and lit/dark cells; all unrelated flag bits including
+  bit31; lookup boundaries; hidden/off-map skips; source order; seal self-check,
+  later seal cancellation/underflow; torch termination/radius; byte wrap;
+  unchanged raw-grid output; frozen inputs and independent returned records.
+- The new API reuses the existing strict bounds and complete metadata checks.
+  Tests reject absent/coerced/fractional/out-of-range phase input, duplicates,
+  sparse arrays, active off-map coordinates, invalid words/nibbles and missing
+  trap termination. These are API rejections, not malformed-RAM emulation.
+- Independent strict TypeScript passed for `fogGrid.ts`, `fogGrid.test.ts` and
+  `fogUnitFlags.test.ts` with the compiler flags recorded above; `git diff
+  --check` passed. No local browser/emulator, live caller, save change,
+  workflow/probe change or full-suite acceptance is claimed by this package.
+
+Next: compare the ordered flag words and intermediate/final grid inputs using
+an authorized private reference path, then separately establish normal-input
+render/reveal/hidden-collision/remaining-action behavior, lifecycle scheduling,
+canonical metadata and save representation. Occupancy, targetability, AI and
+live GameState/controller integration require their own contract and approval;
+all existing unsupported fog guards stay in place.

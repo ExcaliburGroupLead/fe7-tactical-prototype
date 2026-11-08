@@ -40,7 +40,20 @@ export interface Fe7FogGrid {
   cells: number[][];
 }
 
+export interface Fe7FogFlagRefreshInput extends Fe7FogGridInput {
+  /** Explicit PlayStatus.faction byte. Exactly 0x80 takes the red-phase path. */
+  phaseFaction: number;
+}
+
+export interface Fe7FogFlagRefresh extends Fe7FogGrid {
+  /** New unsigned flag words in ascending lookup-slot order, including unchanged
+   * hidden/unscanned entries. Not visibility booleans or explored-tile history. */
+  unitFlags: { slot: number; unitFlags: number }[];
+}
+
 const HIDDEN_FLAG = 1;
+const FOG_SEEN_FLAG = 1 << 8;
+const FOG_HIDDEN_FLAG = 1 << 9;
 const MAGIC_SEAL_ATTRIBUTE = 1 << 26;
 
 function integer(value: unknown, minimum: number, maximum: number, field: string): void {
@@ -63,6 +76,32 @@ function onMap(input: Fe7FogGridInput, x: number, y: number): void {
  * reproduce occupancy, per-unit flag writes or gameplay. All inputs are decoded
  * metadata, not guessed faction/class names or canonical save fields. */
 export function buildFe7FogGrid(input: Fe7FogGridInput): Fe7FogGrid {
+  const { chapterFogEnabled, cells } = evaluateFogRefresh(input);
+  return { chapterFogEnabled, cells };
+}
+
+/** Source-derived single RefreshEntityMaps fog/flag pass. Preserves slot order
+ * and reads each red/purple unit's cell after its own seal subtraction, before
+ * later seals. Does not implement occupancy, mine maps, rendering or gameplay. */
+export function refreshFe7FogUnitFlags(input: Fe7FogFlagRefreshInput): Fe7FogFlagRefresh {
+  if (!input) throw new Error("Explicit FE7 fog flag-refresh inputs are required");
+  integer(input.phaseFaction, 0, 255, "phase faction");
+  return evaluateFogRefresh(input, input.phaseFaction);
+}
+
+function nextFogFlags(flags: number, chapterFogEnabled: boolean, cell: number, phaseFaction: number): number {
+  if (phaseFaction === 0x80) {
+    // Zero vision bypasses both fog-flag writes on the red-phase path.
+    if (!chapterFogEnabled) return flags;
+    return (cell === 0 ? flags | FOG_HIDDEN_FLAG : flags & ~FOG_HIDDEN_FLAG) >>> 0;
+  }
+  if (chapterFogEnabled && cell === 0) return (flags | FOG_HIDDEN_FLAG) >>> 0;
+  // FOG_SEEN marks a hidden-to-visible transition here, not every lit unit.
+  if ((flags & FOG_HIDDEN_FLAG) !== 0) return ((flags & ~FOG_HIDDEN_FLAG) | FOG_SEEN_FLAG) >>> 0;
+  return flags;
+}
+
+function evaluateFogRefresh(input: Fe7FogGridInput, phaseFaction?: number): Fe7FogFlagRefresh {
   if (!input) throw new Error("Explicit FE7 fog-grid inputs are required");
   integer(input.width, 1, 128, "map width");
   integer(input.height, 1, 128, "map height");
@@ -108,14 +147,22 @@ export function buildFe7FogGrid(input: Fe7FogGridInput): Fe7FogGrid {
     if (trap.type === 0) break;
     if (trap.type === 0x0a) addDiamond(trap.x, trap.y, trap.extra, 1);
   }
-  for (const unit of input.units) {
+  const orderedUnits = [...input.units].sort((left, right) => left.slot - right.slot);
+  const unitFlags = orderedUnits.map((unit) => ({ slot: unit.slot, unitFlags: unit.unitFlags }));
+  for (let index = 0; index < orderedUnits.length; index++) {
+    const unit = orderedUnits[index];
     if (!scannedSlot(unit.slot) || (unit.unitFlags & HIDDEN_FLAG) !== 0) continue;
     if (unit.slot <= 0x7f) {
       if (chapterFogEnabled) addDiamond(unit.x, unit.y, calculateFe7UnitVision({ ...unit, chapterVision: input.chapterVision }), 1);
-    } else if (((unit.characterAttributes | unit.classAttributes) & MAGIC_SEAL_ATTRIBUTE) !== 0) {
-      // Both phase branches perform this subtraction, even with vision zero.
-      addDiamond(unit.x, unit.y, 10, -1);
+    } else {
+      if (((unit.characterAttributes | unit.classAttributes) & MAGIC_SEAL_ATTRIBUTE) !== 0) {
+        // Both phase branches perform this subtraction, even with vision zero.
+        addDiamond(unit.x, unit.y, 10, -1);
+      }
+      if (phaseFaction !== undefined) {
+        unitFlags[index].unitFlags = nextFogFlags(unit.unitFlags, chapterFogEnabled, cells[unit.y][unit.x], phaseFaction);
+      }
     }
   }
-  return { chapterFogEnabled, cells };
+  return { chapterFogEnabled, cells, unitFlags };
 }

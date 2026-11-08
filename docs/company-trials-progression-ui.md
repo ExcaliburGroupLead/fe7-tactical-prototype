@@ -130,3 +130,45 @@ belong to later revisions. A passing older Give job cannot accept them. Local
 TypeScript and test discovery validate this screenshot addition; actual source
 and immutable-package visual proof awaits a run containing it. No local browser
 or emulator was launched.
+
+### Give fixture Canto input correction
+
+Source review found two missing native selections in the Give browser fixture:
+it tried to click Wait immediately in `canto` mode after Rescue, and again after
+cancelling a donor Canto preview. The canonical view exposes Wait only after a
+destination selection reaches `canto-command`. Existing accepted Rescue cases
+already follow that input sequence.
+
+The fixture now selects the current tile before both Wait actions. Two new
+view-model/controller regressions reproduce the absent Wait command at both
+old steps and execute the complete repaired route, including ready/ended
+receivers, Give confirmation, saved command restore and Canto cancellation.
+Both pass, along with TypeScript and four-case browser discovery. This is a
+fixture repair, not a runtime rule change or a browser acceptance claim. The
+older actual CI run remains under review; a newer run must execute the fix and
+produce its Give-specific screenshots.
+
+
+### Actual older Give-head results
+
+Run [42444572214](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42444572214)
+at `7247f5cae7eb98cc75d483b6ab13e5304431a128` finishes **44 passed / 4 failed** in
+source tactics and **42 passed / 4 failed** in immutable-package tactics. All
+four Give cases in each job time out at the initial `#original-wait` lookup in
+`canto` mode, before Give is reached. Both desktop/touch and ready/ended receiver
+fixtures fail at the same old line 18. The retrieved error contexts show the
+Canto destination-selection screen with Back and “Move, then Wait,” confirming
+the fixture diagnosis repaired in `af0377f`. Give is not browser-accepted here.
+
+All eight independent progression-v2 cases pass in each job. Nineteen of their
+twenty source/package PNGs match the previously inspected `9135f61` images;
+the remaining source touch final-results PNG was inspected and remains readable.
+There are no Give PNGs in the older archives. Screenshot capture commit `916e923`
+and fixture correction `af0377f` still require a newer actual run.
+
+The package's 146 successful HTTP hashes match its manifest and all six protected
+routes return 403, but browser exit is **1**, so this is not a passing complete
+package gate. The [sanitized failure report](reference/give-ui-validation-2026-11-08.json)
+retains exact job/artifact IDs, archive hashes, counts and the bounded diagnosis.
+No raw logs, traces, game snapshots or artifact ZIPs were committed. This older
+head cannot accept the later Trade/carried-terrain fixes or Canto correction.

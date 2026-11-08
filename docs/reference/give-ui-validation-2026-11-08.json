@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "date": "2026-11-08",
+  "head": "7247f5cae7eb98cc75d483b6ab13e5304431a128",
+  "runId": 42444572214,
+  "runUrl": "https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42444572214",
+  "source": {
+    "jobId": 128621489893,
+    "total": 48,
+    "passed": 44,
+    "failed": 4,
+    "givePassed": 0,
+    "giveFailed": 4,
+    "progressionPassed": 8,
+    "artifactId": 13603672684,
+    "artifactSha256": "a2c2c9e37b882c232fc72335c1c32b6650108107ec4b94c4ddc22969f38faefc"
+  },
+  "package": {
+    "jobId": 128621489912,
+    "total": 46,
+    "passed": 42,
+    "failed": 4,
+    "givePassed": 0,
+    "giveFailed": 4,
+    "progressionPassed": 8,
+    "artifactId": 13604006345,
+    "artifactSha256": "996640026141777fbc71fdbeca8661924fba312e08e670b071097288169c44b5",
+    "runtimeZipSha256": "2d5edadb8d4c7dd434b571ea8f268e29e23e0a0f9b3c75a01447bcfca9872a1d",
+    "runtimeZipBytes": 13126327,
+    "productionFiles": 142,
+    "servedFiles": 146,
+    "packagedFiles": 149,
+    "successfulHttpHashes": 146,
+    "protectedHttp403s": 6,
+    "browserExit": 1
+  },
+  "failure": {
+    "path": "tests/e2e/release-give.spec.ts",
+    "line": 18,
+    "selector": "#original-wait",
+    "timeoutMs": 180000,
+    "scope": "Both ready/ended receiver cases, Chromium desktop/touch, source/package.",
+    "stage": "Initial Rescue Canto, before Give is reached.",
+    "errorContext": "Canto remaining movement screen lists Back and instructs Move, then Wait; no Wait button until a destination is selected.",
+    "fixCommit": "af0377f",
+    "newScreenshotCommit": "916e923",
+    "runtimeChange": false
+  },
+  "visualReview": {
+    "givePngCount": 0,
+    "progressionSourcePngCount": 10,
+    "progressionPackagePngCount": 10,
+    "progressionImagesIdenticalToReviewed9135f61": 19,
+    "additionalProgressionImagesInspected": 1,
+    "finding": "Progression victory/level/EXP view remains readable. Give-specific confirmation/reload/Canto visual proof is unavailable because these cases stop earlier and this old spec has no success captures."
+  },
+  "limits": [
+    "Give browser acceptance failed; no Give confirmation/save/Canto pass is inferred.",
+    "The separate progression-v2 cases pass; Give fixtures use fixed-v1 only.",
+    "This old head does not validate later Trade/carried-terrain fixes, Canto correction, repaired fixture, or new screenshots."
+  ]
+}

@@ -24,9 +24,9 @@ function memoryFixture() {
   for (const a of [0x08c97edd, 0x08c97ee3, 0x08c97ee8, 0x08c97eed, 0x08c97ef1, 0x08c97efd, 0x08c97f16, 0x08c97f29, 0x08c97f24]) bytes(a, 2).set([40, 0]);
   bytes(0x08c97f21, 2).set([42, 0]);
   for (const id of [1, 2, ...PROMOTION_ITEMS]) { const a = 0x08be222c + id * 36; w8(a + 7, 9); w8(a + 0x14, 30); w8(a + 0x1e, 1); }
-  bytes(0x0202bbf8 + 0xf, 3).set([0, 1, 0]); w8(0x0202bbf8 + 0x1b, 2);
+  w8(0x0202bbf8 + 0xe, 12); bytes(0x0202bbf8 + 0xf, 3).set([0, 1, 0]); w8(0x0202bbf8 + 0x1b, 2);
   bytes(0x03000000, 6).set([1, 0, 2, 0, 3, 0]);
-  return {read: async (a, n) => Array.from(bytes(a, n)), bytes, w8, w32, klass, address};
+  return {read: async (a, n) => Array.from(bytes(a, n)), bytes, w8, w32, klass, address, snapshot: () => ({ram: Buffer.from(ram), iwram: Buffer.from(iwram)}), restore: s => { s.ram.copy(ram); s.iwram.copy(iwram); }};
 }
 
 test('bounded class list decoding rejects duplicate and unterminated metadata', () => {
@@ -82,4 +82,244 @@ test('setup exactly preserves unrelated units, ranks, flags and metadata while l
     const promoted = promotionCoreProjection(u, f); assert.equal(promoted.stats.hp, u.stats.hp); assert.equal(promoted.stats.maxHp, 25);
     assert.deepEqual(promoted.weaponExperience, [71, 31, 0, 0, 0, 0, 0, 0]);
   }
+});
+
+import {mkdtemp, mkdir, writeFile, readFile, readdir, rm, symlink} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {ROM_SHA1, MGBA_COMMIT} from './take-report.mjs';
+import {PROMOTION_REPORT_NAME, PROMOTION_MAX_REPORT_BYTES, validatePromotionReport, serializePromotionReport, publishPromotionReport, emptyPromotionBranch} from './promotion-report.mjs';
+const copy = structuredClone;
+const input = (key, settleFrames = 40) => ({key, holdFrames: key === 'NONE' ? 0 : 3, settleFrames});
+const ctx = id => ({activeUnitId: id, actorId: id, selectedSlot: 0, actionCode: 0, movementSpent: 0, phase: 0});
+const battleEmpty = () => [{slot: 'actor', unavailable: 'empty'}, {slot: 'comparison', unavailable: 'empty'}];
+function branchFixture(c, f, confirm) {
+  const after = copy(c.before), u = after.units.find(u => u.unitId === f.unitId);
+  if (confirm) {
+    Object.assign(u, promotionCoreProjection(u, f)); u.ended = true; u.hasMoved = true;
+    u.inventory.shift(); u.inventory.push({itemId: 0, uses: 0});
+  }
+  const inputs = [input(confirm ? 'A' : 'B'), input('NONE', 30), input('NONE', 240), input('A', 25), input('B')];
+  const actor = w => copy(w.units.find(u => u.unitId === f.unitId));
+  const commitContext = {...ctx(f.unitId), actionCode: confirm ? 0x17 : 0};
+  return {inputs, timeline: [{frame: 0, actor: actor(c.before), context: ctx(f.unitId)},
+    {frame: 1, actor: actor(after), context: commitContext}, {frame: 384, actor: actor(after), context: ctx(1)}],
+    beforeBattle: battleEmpty(), firstApplicationBattle: confirm ? battleEmpty() : null,
+    after, stableAfter: copy(after), settledFrame: 73, stableFrame: 313,
+    mapControl: {unitId: 1, selectionInputIndex: 3, cancelInputIndex: 4, selectionContext: ctx(1), after: copy(after)}};
+}
+async function reportFixture() {
+  const reader = await makePromotionReader(memoryFixture().read), fixture = await reader.selectFixture(), original = await reader.world();
+  const r = {schemaVersion: 1, kind: 'fe7-ordinary-promotion-exploratory', status: 'complete', failureStage: null,
+    capturedAt: '2026-11-08T00:00:00.000Z', sourceCommit: null,
+    reference: {game: 'FE7', region: 'US', route: 'Eliwood', difficulty: 'Normal', romSha1: ROM_SHA1},
+    emulator: {version: '0.10.5', sourceCommit: MGBA_COMMIT}, provenance: {baselineSha256: 'a'.repeat(64), historicalManifestSha256: 'b'.repeat(64), source: PROMOTION_SOURCE},
+    fixture, discovery: {attempts: [{menuDowns: 0, inputs: [input('A'), input('A'), input('A')], outcome: 'promotion'}], selectedMenuDowns: 0, preCommitInputs: [input('A'), input('A')]}, cases: []};
+  for (const id of ['wounded', 'full']) {
+    const setup = promotionSetup(original, fixture, id), c = {id, status: 'observed', failureStage: null, original: copy(original), ...setup,
+      preCommit: copy(setup.before), commandInputs: [input('A', 25), input('A', 60)], cancel: null, cancelReplay: null, confirm: null, confirmReplay: null};
+    c.cancel = branchFixture(c, fixture, false); c.cancelReplay = copy(c.cancel); c.confirm = branchFixture(c, fixture, true); c.confirmReplay = copy(c.confirm); r.cases.push(c);
+  }
+  return r;
+}
+
+test('exact two-case synthetic report validates without mutation', async () => {
+  const r = await reportFixture(), before = copy(r); assert.equal(validatePromotionReport(r), r); assert.deepEqual(r, before);
+  assert(serializePromotionReport(r).endsWith('\n')); assert(Buffer.byteLength(serializePromotionReport(r)) < PROMOTION_MAX_REPORT_BYTES);
+});
+test('unknown fields and raw-data channels fail at every nested projection', async () => {
+  const base = await reportFixture();
+  for (const mutate of [r => r.rom = [], r => r.fixture.classLists = [], r => r.fixture.item.address = 1,
+    r => r.provenance.source.text = 'source', r => r.cases[0].original.units[0].flags = 2,
+    r => r.cases[0].before.units[0].stats.bytes = [], r => r.cases[0].confirm.timeline[0].context.pointer = 2,
+    r => r.cases[0].confirm.beforeBattle[0].bytes = [], r => r.cases[0].confirm.mapControl.path = '/tmp',
+    r => r.cases[0].setupChanges[0].offset = 8, r => r.discovery.attempts[0].log = 'text',
+    r => r.cases[0].confirm.inputs[0].mask = 1, r => r.cases[0].before.rng.extra = 1,
+    r => r.reference.route = 'Hector', r => r.fixture.listVariant = 'scenario3']) {
+    const r = copy(base); mutate(r); assert.throws(() => validatePromotionReport(r));
+  }
+});
+test('setup reconstruction rejects extra writes, changed controls, ranks, and ignored metadata', async () => {
+  const base = await reportFixture();
+  for (const mutate of [r => r.cases[0].setupChanges.pop(), r => r.cases[0].setupChanges.reverse(),
+    r => r.cases[0].setupChanges[0].unitId = 1, r => r.cases[0].setupChanges[0].after = 20,
+    r => r.cases[0].before.units[0].stats.hp--, r => r.cases[0].before.units[2].weaponExperience[0]++,
+    r => r.cases[0].preCommit.rng[0]++, r => r.fixture.cantoCapable = false,
+    r => r.fixture.targetBonuses[0] = 0, r => r.fixture.item.unbreakable = true]) {
+    const r = copy(base); mutate(r); assert.throws(() => validatePromotionReport(r));
+  }
+});
+test('action, cancellation, replay, timing and map-control proof cannot be omitted or fabricated by stable HP alone', async () => {
+  const base = await reportFixture();
+  for (const mutate of [r => r.cases[0].confirm.timeline[1].context.actionCode = 3,
+    r => r.cases[0].confirm.timeline[1].context.selectedSlot = 1, r => r.cases[0].confirm.timeline[1].context.actorId = 1,
+    r => r.cases[0].confirm.timeline[1].frame = 0, r => r.cases[0].confirm.timeline.pop(),
+    r => r.cases[0].cancel.after.units[2].stats.hp--, r => r.cases[0].cancel.timeline[1].actor.experience++,
+    r => r.cases[0].confirmReplay.after.units[2].stats.hp++, r => r.cases[0].cancelReplay.beforeBattle[0].unavailable = 'class-null',
+    r => r.cases[0].confirm.stableFrame--, r => r.cases[0].confirm.mapControl = null,
+    r => r.cases[0].confirm.mapControl.selectionContext.activeUnitId = 3,
+    r => r.cases[0].confirm.mapControl.selectionInputIndex = 0,
+    r => r.cases[0].confirm.mapControl.after.units[0].ended = true,
+    r => r.cases[0].confirm.timeline[1].actor.classId = 42,
+    r => r.cases[0].confirm.after.units[2].stats.maxHp += 2,
+    r => r.cases[0].confirm.after.units[2].inventory[0] = {itemId: 0x63, uses: 1}]) {
+    const r = copy(base); mutate(r); assert.throws(() => validatePromotionReport(r));
+  }
+});
+test('settled HP and ended/HAS_MOVED are retained observations, not prescribed source outcomes', async () => {
+  const r = await reportFixture();
+  for (const c of r.cases) for (const key of ['confirm', 'confirmReplay']) {
+    const b = c[key]; for (const w of [b.after, b.stableAfter, b.mapControl.after]) { const u = w.units[2]; u.stats.hp = u.stats.maxHp; u.ended = false; u.hasMoved = false; }
+    for (const e of b.timeline.slice(1)) { e.actor.stats.hp = e.actor.stats.maxHp; e.actor.ended = false; e.actor.hasMoved = false; }
+  }
+  validatePromotionReport(r);
+});
+test('partial reports enforce completed stage prerequisites and never claim successful replay', async () => {
+  const r = await reportFixture(); r.status = 'partial'; r.failureStage = 'cases'; r.cases = [r.cases[0]];
+  const c = r.cases[0]; c.status = 'probe-error'; c.failureStage = 'confirm-replay'; c.confirmReplay = emptyPromotionBranch(); validatePromotionReport(r);
+  c.failureStage = 'cancel'; assert.throws(() => validatePromotionReport(r));
+  c.failureStage = 'confirm-replay'; r.status = 'complete'; r.failureStage = null; assert.throws(() => validatePromotionReport(r));
+  const early = await reportFixture(); Object.assign(early, {status: 'partial', failureStage: 'fixture', fixture: null, cases: [], discovery: {attempts: [], selectedMenuDowns: null, preCommitInputs: []}}); validatePromotionReport(early);
+  early.discovery.preCommitInputs.push(input('A')); assert.throws(() => validatePromotionReport(early));
+});
+test('finite enums, tuples, sparse arrays and frame budgets are enforced', async () => {
+  const base = await reportFixture();
+  for (const mutate of [r => r.cases[0].confirm.inputs[0].key = 'RESET', r => r.cases[0].confirm.inputs[0].holdFrames = 1,
+    r => r.cases[0].confirm.inputs[0].settleFrames = Infinity, r => r.cases[0].before.rng = [1, 2],
+    r => r.cases[0].before.units[0].weaponExperience[0] = 256, r => delete r.cases[0].before.units[0].weaponExperience[1],
+    r => r.cases[0].before.units[0].inventory[0].uses = 0, r => r.discovery.attempts[0].outcome = 'fine',
+    r => r.cases[0].confirm.timeline.push(...Array(33)), r => r.cases[0].confirm.inputs.push(input('NONE', 4800), input('NONE', 4800)),
+    r => r.emulator.version = '0.10.5+' + 'a'.repeat(33)]) {
+    const r = copy(base); mutate(r); assert.throws(() => validatePromotionReport(r));
+  }
+});
+test('publisher writes one exact compact file and rejects occupied paths and symlink ancestors', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-report-')); t.after(() => rm(root, {recursive: true, force: true}));
+  const r = await reportFixture(), source = join(root, 'input.json'), content = serializePromotionReport(r);
+  await writeFile(source, content); const output = join(root, 'out', PROMOTION_REPORT_NAME);
+  await publishPromotionReport(source, output); assert.equal(await readFile(output, 'utf8'), content); assert.deepEqual(await readdir(join(root, 'out')), [PROMOTION_REPORT_NAME]);
+  await assert.rejects(publishPromotionReport(source, output)); await assert.rejects(publishPromotionReport(source, join(root, 'bad', 'raw.json')));
+  await symlink(source, join(root, 'alias.json')); await assert.rejects(publishPromotionReport(join(root, 'alias.json'), join(root, 'symlink-input', PROMOTION_REPORT_NAME)));
+  await mkdir(join(root, 'real')); await symlink(join(root, 'real'), join(root, 'alias')); await assert.rejects(publishPromotionReport(source, join(root, 'alias', 'new', PROMOTION_REPORT_NAME)));
+  await mkdir(join(root, 'occupied')); await writeFile(join(root, 'occupied', 'extra'), 'x'); await assert.rejects(publishPromotionReport(source, join(root, 'occupied', PROMOTION_REPORT_NAME)));
+});
+test('exact input byte cap succeeds, one byte over fails, and compact output includes newline', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-size-')); t.after(() => rm(root, {recursive: true, force: true}));
+  const r = await reportFixture(), content = serializePromotionReport(r), source = join(root, 'input.json');
+  assert.equal(PROMOTION_MAX_REPORT_BYTES, 262144);
+  const atCap = content + ' '.repeat(PROMOTION_MAX_REPORT_BYTES - Buffer.byteLength(content));
+  await writeFile(source, atCap); await publishPromotionReport(source, join(root, 'exact', PROMOTION_REPORT_NAME));
+  assert.equal(await readFile(join(root, 'exact', PROMOTION_REPORT_NAME), 'utf8'), content);
+  await writeFile(source, atCap + ' '); await assert.rejects(publishPromotionReport(source, join(root, 'over', PROMOTION_REPORT_NAME)));
+  const huge = copy(r); huge.cases[0].confirm.timeline = Array(1000).fill(huge.cases[0].confirm.timeline[0]); assert.throws(() => serializePromotionReport(huge), /byte cap/);
+});
+
+import {createPromotionReport, runPromotionObservation} from './observe-fe7-promotion.mjs';
+async function syntheticSession(options = {}) {
+  const m = memoryFixture(); if (options.noMounted) m.w32(m.klass(40) + 0x28, 0);
+  const reader = await makePromotionReader(m.read);
+  let mode = 'map', held = 0, actor = 0, animation = 0, promoted = false, loads = 0, frameCount = 0, writes = 0;
+  const saves = new Map(), masks = {A: 1, B: 2, RIGHT: 16, LEFT: 32, UP: 64, DOWN: 128};
+  const cursor = () => [m.bytes(0x0202bbcc, 2).readInt16LE(), m.bytes(0x0202bbce, 2).readInt16LE()];
+  const save = name => saves.set(name, {memory: m.snapshot(), mode, held, actor, animation, promoted, frameCount});
+  save('observed-baseline');
+  const ref = {
+    read: m.read,
+    write8: async (a, v) => { writes++; m.w8(a, v); },
+    save: async name => { save(name); },
+    load: async name => { const s = saves.get(name); assert(s); m.restore(s.memory); ({mode, held, actor, animation, promoted, frameCount} = s); if (name === 'promotion-confirm') loads++; },
+    frames: async (count, mask = 0) => {
+      for (let n = 0; n < count; n++) {
+        frameCount++;
+        if (animation > 0) { animation++; if (animation > 60) { animation = 0; mode = 'map'; m.w8(0x0203a85c + 0x11, 0); } }
+        if (mask && !held) {
+          const [x, y] = cursor();
+          if ([16, 32, 64, 128].includes(mask)) {
+            if (mode === 'map') { m.bytes(0x0202bbcc, 2).writeInt16LE(x + (mask === 16 ? 1 : mask === 32 ? -1 : 0)); m.bytes(0x0202bbce, 2).writeInt16LE(y + (mask === 128 ? 1 : mask === 64 ? -1 : 0)); }
+          } else if (mask === 2) { if (options.cancelMutates && mode === 'use') m.w8(m.address(actor) + 0x13, m.bytes(m.address(actor) + 0x13, 1)[0] - 1); mode = 'map'; m.w8(0x0203a85c + 0x11, 0); }
+          else if (mask === 1 && mode === 'map') {
+            const id = [1, 2, 3, 4].find(id => m.bytes(m.address(id) + 0x10, 1)[0] === x && m.bytes(m.address(id) + 0x11, 1)[0] === y && !(m.bytes(m.address(id) + 0xc, 1)[0] & 2));
+            if (id && !(options.noMapControl && promoted && id !== 3)) {
+              actor = id; mode = 'selected'; m.w32(0x0202be80, m.address(id)); m.w8(0x0203a85c + 0xc, id); m.w8(0x0203a85c + 0x11, 0);
+            }
+          } else if (mask === 1 && mode === 'selected') mode = 'command';
+          else if (mask === 1 && mode === 'command') mode = 'items';
+          else if (mask === 1 && mode === 'items') mode = 'use';
+          else if (mask === 1 && mode === 'use') {
+            const a = m.address(actor); m.w32(a + 4, m.klass(41)); m.w8(a + 8, 1); m.w8(a + 9, 0);
+            for (const [offset, gain] of [[0x12, 2], [0x14, 1], [0x15, 1], [0x16, 1], [0x17, 1], [0x18, 1]]) m.w8(a + offset, m.bytes(a + offset, 1)[0] + gain);
+            m.bytes(a + 0x28, 8).set([71, 31, 0, 0, 0, 0, 0, 0]); const items = Buffer.from(m.bytes(a + 0x20, 8)); m.bytes(a + 0x1e, 8).set(items); m.bytes(a + 0x26, 2).fill(0);
+            m.w8(a + 0xc, 0x42); m.w8(0x0203a85c + 0x11, options.wrongIdentity ? 3 : 0x17);
+            if (options.replayDrift && loads % 4 === 0) m.w8(a + 0x13, m.bytes(a + 0x13, 1)[0] - 1);
+            mode = 'animation'; animation = 1; promoted = true;
+          }
+        }
+        held = mask;
+      }
+    },
+    press: async (key, settle, duration) => { await ref.frames(duration, masks[key]); await ref.frames(settle); }
+  };
+  return {ref, reader, writes: () => writes, frames: () => frameCount};
+}
+const newReport = () => createPromotionReport({baselineSha256: 'a'.repeat(64), historicalManifestSha256: 'b'.repeat(64), emulatorVersion: '0.10.5'});
+
+test('synthetic normal-input orchestration completes two cases, both replay branches, and map-control proof', async () => {
+  const session = await syntheticSession(), {ref, reader} = session, r = newReport(); await runPromotionObservation(ref, r, reader);
+  assert.equal(r.status, 'complete', JSON.stringify(r.cases.map(c => [c.id, c.failureStage]))); validatePromotionReport(r);
+  assert.equal(session.writes(), r.cases.flatMap(c => c.setupChanges).reduce((n, c) => n + (c.field.startsWith('inventory') ? 2 : 1), 0));
+  assert.equal(r.discovery.attempts.length, 1); assert.equal(r.discovery.preCommitInputs.length, 2);
+  for (const c of r.cases) {
+    assert.deepEqual(c.cancel, c.cancelReplay); assert.deepEqual(c.confirm, c.confirmReplay);
+    assert.deepEqual(c.cancel.after, c.preCommit); assert.equal(c.confirm.after.units[2].stats.hp, c.before.units[2].stats.hp);
+    assert.equal(c.confirm.stableFrame - c.confirm.settledFrame, 240);
+    assert(c.confirm.timeline.some(e => e.context.actionCode === 0x17));
+    assert.equal(c.confirm.mapControl.unitId, 1);
+  }
+  assert(Buffer.byteLength(serializePromotionReport(r)) <= PROMOTION_MAX_REPORT_BYTES);
+});
+test('no eligible mounted fixture produces a valid bounded partial without writes or input execution', async () => {
+  const s = await syntheticSession({noMounted: true}), r = newReport(); await runPromotionObservation(s.ref, r, s.reader);
+  assert.equal(r.failureStage, 'fixture'); assert.equal(r.fixture, null); assert.equal(s.writes(), 0); assert.equal(s.frames(), 0); validatePromotionReport(r);
+});
+test('synthetic failed map-control witness stays partial with the exact finite capture stage', async () => {
+  const s = await syntheticSession({noMapControl: true}), r = newReport(); await runPromotionObservation(s.ref, r, s.reader);
+  assert.equal(r.status, 'partial'); assert(r.cases.every(c => c.failureStage === 'confirm'));
+  assert(r.cases.every(c => c.confirm.after && c.confirm.stableAfter && c.confirm.mapControl === null)); validatePromotionReport(r);
+});
+test('synthetic replay drift is preserved as incomplete rather than overwritten or accepted', async () => {
+  const s = await syntheticSession({replayDrift: true}), r = newReport(); await runPromotionObservation(s.ref, r, s.reader);
+  assert.equal(r.status, 'partial'); assert(r.cases.every(c => c.failureStage === 'confirm-replay'));
+  assert(r.cases.every(c => c.confirm.after.units[2].stats.hp !== c.confirmReplay.after.units[2].stats.hp)); validatePromotionReport(r);
+});
+
+test('active globals may be source-backed IWRAM without exposing their address', async () => {
+  const m = memoryFixture(); for (const a of [0x08021938, 0x080218d0]) m.w32(a, 0x03004690);
+  m.w32(0x03004690, m.address(3)); m.w8(0x0203a868, 3);
+  const r = await makePromotionReader(m.read); assert.equal((await r.context()).activeUnitId, 3); assert.equal((await r.selectFixture()).unitId, 3);
+});
+test('stability needs an actual240-frame no-input interval and both cases share the original baseline', async () => {
+  const base = await reportFixture();
+  for (const mutate of [r => r.cases[0].confirm.inputs[2] = input('B', 237),
+    r => r.cases[0].confirm.settledFrame--,
+    r => { const c = r.cases[0]; c.status = 'probe-error'; c.failureStage = 'baseline'; r.status = 'partial'; r.failureStage = 'cases'; },
+    r => r.cases[1].original.rng[0]++]) {
+    const r = copy(base); mutate(r); assert.throws(() => validatePromotionReport(r));
+  }
+});
+
+test('normal input discovery rejects a class change lacking the source item-action identity', async () => {
+  const s = await syntheticSession({wrongIdentity: true}), r = newReport(); await runPromotionObservation(s.ref, r, s.reader);
+  assert.equal(r.status, 'partial'); assert.equal(r.discovery.selectedMenuDowns, null); assert.equal(r.discovery.attempts.length, 8);
+  assert(r.discovery.attempts.every(a => a.outcome === 'other-effect')); assert.equal(r.cases[0].failureStage, 'pre-commit'); validatePromotionReport(r);
+});
+test('a mutating cancellation remains an explicit failed branch and prevents confirmation', async () => {
+  const s = await syntheticSession({cancelMutates: true}), r = newReport(); await runPromotionObservation(s.ref, r, s.reader);
+  assert.equal(r.status, 'partial'); assert(r.cases.every(c => c.failureStage === 'cancel' && c.confirm === null));
+  assert(r.cases.every(c => c.cancel.after.units[2].stats.hp !== c.preCommit.units[2].stats.hp)); validatePromotionReport(r);
+});
+test('observer code has no isolated calls, raw capture/export or save-game route', async () => {
+  const source = await readFile(new URL('./observe-fe7-promotion.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /\bref\.(?:call|capture|send)\s*\(/);
+  assert.doesNotMatch(source, /export-save|import-save/);
+  assert.equal((source.match(/\bref\.write8\s*\(/g) ?? []).length, 1);
 });

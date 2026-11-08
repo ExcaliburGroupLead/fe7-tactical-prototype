@@ -17,7 +17,7 @@ const CLASS_TABLE = 0x08be015c, ITEM_TABLE = 0x08be222c;
 export const PROMOTION_STAT_KEYS = Object.freeze(['maxHp', 'hp', 'power', 'skill', 'speed', 'defense', 'resistance', 'luck']);
 const CORE_KEYS = ['maxHp', 'power', 'skill', 'speed', 'defense', 'resistance'];
 const rom = (a, n) => Number.isInteger(a) && a >= 0x08000000 && a + n <= 0x09000000;
-const ram = (a, n) => Number.isInteger(a) && a >= 0x02000000 && a + n <= 0x02040000;
+const ram = (a, n) => Number.isInteger(a) && ((a >= 0x02000000 && a + n <= 0x02040000) || (a >= 0x03000000 && a + n <= 0x03008000));
 const integer = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 export function decodePromotionClassList(bytes) {
@@ -73,7 +73,7 @@ export function promotionSetup(original, fixture, id) {
 }
 
 export async function makePromotionReader(read) {
-  const bytes = async (a, n) => { assert(ram(a, n) || rom(a, n) || (a === 0x03000000 && n === 6)); const b = Buffer.from(await read(a, n)); assert.equal(b.length, n); return b; };
+  const bytes = async (a, n) => { assert(ram(a, n) || rom(a, n)); const b = Buffer.from(await read(a, n)); assert.equal(b.length, n); return b; };
   const word = async a => (await bytes(a, 4)).readUInt32LE();
   assert.equal(await word(0x08018d30), CLASS_TABLE); assert.equal(await word(0x08017450), ITEM_TABLE);
   const active = await word(0x08021938), bm = await word(0x0802193c);
@@ -82,10 +82,12 @@ export async function makePromotionReader(read) {
   const addresses = new Map();
   for (const id of PROMOTION_UNITS) { const a = await word(0x08b92eb0 + id * 4); assert.equal(a, 0x0202bd50 + (id - 1) * 0x48); addresses.set(id, a); }
   const addressOf = id => { assert(addresses.has(id)); return addresses.get(id); };
+  const definitionCache = new Map();
   const definitions = async b => {
     const p = b.readUInt32LE(), j = b.readUInt32LE(4); assert(rom(p, 0x2c) && rom(j, 0x34));
+    const key = `${p}:${j}`; if (definitionCache.has(key)) return definitionCache.get(key);
     const pb = await bytes(p, 0x2c), jb = await bytes(j, 0x34); assert(pb[4] > 0 && jb[4] > 0); assert.equal(j, CLASS_TABLE + jb[4] * 0x54);
-    return {p: pb, j: jb};
+    const value = {p: pb, j: jb}; definitionCache.set(key, value); return value;
   };
   const unit = async id => { const b = await bytes(addressOf(id), 0x48), {p, j} = await definitions(b); assert.equal(b[0xb], id); return decodePromotionUnit(b, p, j); };
   const world = async () => {

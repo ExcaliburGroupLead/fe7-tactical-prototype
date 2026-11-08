@@ -2,7 +2,19 @@
 
 ## Latest validation checkpoint
 
-- Exact isolated916e923: **1,125/1,125 units across91 files**, **154/154 report/gate
+- Old7247f5c tactics: source44pass/4fail, package42pass/4fail. All failures are
+  initial Canto Wait fixture timeouts before Give. Repairaf0377f supplies the two
+  native destination selections, with two passing view-model/controller cases.
+  Its actual browser run and Give PNGs are pending; all eight progression cases
+  remained passing in each old job.
+- Promotion tooling has25 synthetic tests, no actual run or ninth-job wiring.
+  Independent review blocks wiring on chronology consistency, transient selected
+  HIDDEN state, normalized I/O paths and fixed finite CLI error output. Fixes and
+  adversarial checks are in progress; no safe completed-observation claim yet.
+- Pure ordered fog flag helper adds34 tests without live scheduling, occupancy,
+  targeting or AI changes. The new action contract is source evidence only.
+
+- Exact isolatedd97ba13: **1,161/1,161 units across93 files**, **179/179 report/gate
   tests**, TypeScript and guarded142-file build pass. Includes Give safety fixes,
   promotion eligibility, affordable-step Canto and native-touch target preparation.
 - Give fixes90d5764 resolve all three independently reproduced failures across

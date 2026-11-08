@@ -16,7 +16,8 @@ for(const endedReceiver of [false,true]) test(`Give retains commands, saves and 
  await activate(page.getByRole('button',{name:'Start training encounter',exact:true}));
  await activate(tile(page,3,6));await activate(tile(page,2,5));
  await activate(page.locator('#original-rescue'));await activate(page.locator('#original-rescue-archer'));
- await activate(page.locator('#original-confirm-rescue'));await mode(page,'canto');await activate(page.locator('#original-wait'));
+ await activate(page.locator('#original-confirm-rescue'));await mode(page,'canto');
+ await activate(tile(page,2,5));await mode(page,'canto-command');await activate(page.locator('#original-wait'));
  await activate(page.locator('#original-end-turn'));await activate(page.locator('#original-confirm-end-turn'));
  await expect.poll(async()=>{const s=await readSave(page);return `${s.battle.turn}:${s.battle.phase}`;}).toBe('2:player');
  await mode(page,'idle');
@@ -48,6 +49,7 @@ for(const endedReceiver of [false,true]) test(`Give retains commands, saves and 
  direct.clickTile({x:3,y:5});await activate(tile(page,3,5));await mode(page,'canto-command');
  direct.cancel();await activate(page.locator('#pov-back'));await mode(page,'canto');
  await expect.poll(()=>readSave(page)).toEqual(canto);
+ direct.clickTile({x:3,y:4});await activate(tile(page,3,4));await mode(page,'canto-command');
  direct.execute({type:'wait',unitId:'cavalier'});await activate(page.locator('#original-wait'));await mode(page,'idle');
  await expect.poll(()=>readSave(page)).toEqual(updateOriginalBattle(canto,direct.state));
  expect(errors).toEqual([]);await expect(page.locator('#original-error')).toBeEmpty();

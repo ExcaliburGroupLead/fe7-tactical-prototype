@@ -10,7 +10,7 @@ remaining gates are separated below; no older test pass accepts later code.
 
 ## Latest checkpoint
 
-Current local implementation checkpoint **916e923** includes the separate **Company Trials: Progression** edition and
+Current local implementation checkpoint **d97ba13** includes the separate **Company Trials: Progression** edition and
 bounded shared Give. Original GameState/BattleController owns all tactical rules.
 Explicit authored neutral balance supplies levels, growth, EXP and numeric ranks.
 All three existing maps carry progression, equipment/durability and RNG while
@@ -20,7 +20,7 @@ silent migration or ROM-identical prototype RNG claim is implied.
 
 ### Verified checks
 
-- Isolated `916e923`: **1,125 unit tests across 91 files**, **154 report/gate
+- Isolated `d97ba13`: **1,161 unit tests across 93 files**, **179 report/gate
   tests**, TypeScript and guarded **142-file build** pass.
 - Exact `9135f61`, browser run 42443683451: **44/44 source tactical** and
   **42/42 immutable-package tactical** cases pass, including eight new actual-input
@@ -74,15 +74,34 @@ silent migration or ROM-identical prototype RNG claim is implied.
   evidence remains open; a separate [two-case observer plan](reference/fe7-promotion-observation-plan.md)
   is approved for isolated reader/validator/observer implementation. A ninth
   workflow job is not yet wired or authorized by that document.
-- Ordered fog unit-flag refresh is being derived from pinned source in the
-  [isolated fog policy](reference/fe7-fog-weather-policy.md). The scope is raw
-  flags and iteration only; all live fog guards remain. Synthetic helper
-  validation is pending and is not FE7 runtime acceptance.
+- Ordered fog unit-flag refresh is an isolated source-backed helper in the
+  [fog policy](reference/fe7-fog-weather-policy.md): exact phase branches,
+  unsigned flags and mid-loop seal ordering have 34 new synthetic cases;
+  all 114 focused fog/weather cases pass. No live fog guard, occupancy, AI,
+  save or target policy changes; FE7 runtime comparison remains pending.
 - Reference CI baseline records fully observed9135f61. Bookkeeping edits,
   gameplay differences and final acceptance force full observers. Only proved
   documentation-only changes can skip; skips never establish new acceptance.
 
 ### Remaining work and restart
+
+New Give browser sequence repairaf0377f selects the current Canto destination
+before Wait, matching the controller/view model. The old7247f5c source/package
+runs had44/42 passing cases plus four Give fixture timeouts each, before reaching
+Give. Two new route regressions pass. The corrected native sequence and new Give
+PNG captures need fresh execution; progression's eight cases remain accepted.
+
+The promotion reader/validator/observer is implemented but **not wired or run**.
+Independent review found chronology/snapshot consistency, selected HIDDEN-state,
+normalized-path I/O and finite CLI-error issues. Required fixes are underway;
+synthetic passes do not close those review findings. No ninth reference job may
+run until the reviewed fixes and boundary tests pass. Current eight-job security
+and acceptance remain unchanged.
+
+Ordered pure fog flag refresh is implemented without live callers. The
+[fog action contract](reference/fe7-fog-action-contract.md) distinguishes hidden
+movement collision, irreversible bump/end, failed Drop and targeting/AI paths.
+Settled process timing and normalized live integration remain open.
 
 Independent Give review defects are repaired in90d5764. Direct Trade now honors
 the explicit post-Give scope while preserving first post-Take Trade. Carried
@@ -104,7 +123,7 @@ Mac/Safari/mobile checks remain separate gates. No merge/deployment, credentials
 new ROM or raw reference upload is authorized. See [progression UI](company-trials-progression-ui.md),
 [Give contract](reference/fe7-give-contract.md) and [validation](got-integration-validation.md).
 
-Working estimates: expanded playable slice 2–4 focused hours including remaining
+Working estimates: expanded playable slice 1–2 focused hours including remaining
 CI/fix cycles, low-to-medium confidence; complete reusable engine 3–7 focused days,
 low confidence. These are estimates, not deadlines. Earlier chronological results
 below are historical, not acceptance for later code.

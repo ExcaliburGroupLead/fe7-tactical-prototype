@@ -323,3 +323,68 @@ every scenario byte for item0x89, malformed lists/pointers, absent mounted pairs
 wrong membership, HP-bonus exclusion and unchanged non-setup fields. Node syntax
 and diff checks pass. There is still no promotion observer/validator execution,
 actual decoded pair, ninth job or actual promotion result at this checkpoint.
+
+### Exact schema and publisher checkpoint
+
+`promotion-report.mjs` now validates schema1 and exclusively publishes the named
+single JSON. The exact compact262144-byte cap includes the final newline. All
+records use exact keys, bounded enums/arrays/tuples and finite integers. Setup
+changes reconstruct both cases exactly from their original four-unit world.
+Partial cases enforce completed-stage prerequisites and prohibit future-stage
+results. Complete branches require action0x17 identity, cancellation purity,
+one core application, consumption/compaction, exact replay,240-frame stability
+and a different ally's normal A/B map-control witness. Current HP and ended/
+HAS_MOVED remain actual output values; they are not forced to a predicted result.
+
+Schema refinements needed for executable proof are explicit: each case has
+`original` and `commandInputs`; each branch has `settledFrame`/`stableFrame`;
+map-control records include the selection/cancellation input indices, selection
+context and final world. These are bounded derived proof fields, not a diagnostics
+escape hatch. The first application remains a frame sample, not a breakpoint.
+Immutable ROM definitions are cached internally to avoid redundant frame reads.
+
+Sixteen synthetic reader/schema/publisher tests pass. They include raw/unknown
+field rejection, source pins, malformed tuples and frame budgets, exact setup,
+wrong action/actor/slot, cancellation drift, double bonuses/restored items,
+replay/map-control gaps, partial-stage restrictions, unexpected retained HP/flags,
+symlink/occupied-path refusal, exact input-size success and one-byte-over failure.
+Published content is checked byte-for-byte against the compact serializer.
+Node syntax and diff checks pass. No emulator/browser run, workflow or baseline
+change occurred; observer implementation and synthetic execution remain next.
+
+### Authored normal-input observer checkpoint
+
+`observe-fe7-promotion.mjs` now implements the two-case package without workflow
+wiring. Discovery is part of the first case, so every controlled discovery setup
+write appears in that case's exact setup record. At most eight command offsets
+and four A presses per candidate are tried from restored private checkpoints.
+A changed class without sampled action0x17/actor/slot identity is rejected.
+The last pre-A anchor must reconstruct exactly through its recorded normal keys.
+Both cases independently reload the same original baseline and retain all
+cancellation/confirmation inputs, derived timelines and replay results.
+
+Only approved setup fields are written, before normal input. Confirmation sends
+one A, samples4800 released frames, then an actual240-frame no-input interval.
+Cancellation uses at most four B presses. Both branches require selecting a
+different unended ally and B-cancelling back to an unchanged persistent world.
+The observer has no isolated-call, screenshot, export/import-save or game-save
+path. Failed branches keep their exact finite stage and completed bounded facts;
+no missing result is filled in. A raw/oversized/invalid report is not published.
+
+Twenty-five promotion tests now pass, including a fully synthetic key-driven
+session completing both cases and all four branches each, direct-write accounting,
+missing mounted fixture, wrong action identity, mutating cancellation, failed map
+control and replay drift. This synthetic session is a test double, **not FE7
+execution evidence**. The complete existing report/gate suite passes179/179,
+with no skips. All four package modules pass Node syntax and diff checks.
+
+Review also corrected the reader to accept source-backed globals in either
+EWRAM or IWRAM, while the four unit slots remain individually pinned. Completed
+schema proofs now bind the240-frame interval to the actual NONE input and require
+both cases' original worlds to match. No schema size or fixture predicate was
+relaxed, and actual currentHP/ended/HAS_MOVED remain unprescribed observations.
+
+The package is ready for the parent's code/schema/security review. There is no
+actual decoded unit/item pair or promotion outcome yet. The ninth job, baseline
+invalidation, exact-head private run and artifact review remain parent-owned
+pending steps. All previously deferred cases and live promotion guards remain.
