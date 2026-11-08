@@ -207,12 +207,24 @@ Implemented recovery:
   Its first v2 observation succeeded but pretty JSON exceeded the unchanged
   1MiB artifact cap. Capture/publication now use the same bounded compact bytes.
   A near-limit regression protects that boundary; no raw artifact was retrieved.
+  The complete v2 report now proves own-phase passenger relocation/acted changes
+  happen only on confirmation. The shared Take transaction implements those
+  fields, with six failing-before/passing-after comparisons and old-save purity.
+  Unobserved other-phase NPC behavior remains explicitly provisional.
 - An independent private progression job uses verified pinned field layouts and
   the existing authorized ROM/baseline. Four bounded melee/cancel/lethal/99-EXP
   cases require exact replay and one sanitized derived-fact report under 128 KiB.
-  No reward formula, WEXP category/rank policy or growth RNG order is inferred.
+  All four cases now pass exact replay, including +10 normal EXP, +30 lethal EXP
+  and +1/+2 numeric WEXP. Source-derived pure EXP/WEXP calculators and 30 boundary
+  tests are added, but not wired to live rewards. Explicit class/item/strike
+  metadata is required; richer reference inputs are being captured. Growth/RNG,
+  promotion, staff and exceptional-context policies remain unfinished.
+- A third independent private job observes four controlled condition/phase cases
+  with exact replay, table-selected healing/curing terrain and strict one-file
+  output. Source findings are separate from pending actual observations; no
+  poison timing/default damage or live status support is assumed.
 
-Fresh integrated local checks: **731 unit tests**, TypeScript, **19 report tests**
+Fresh integrated local checks: **771 unit tests**, TypeScript, **34 report tests**
 and the guarded **142-file** production build pass. The existing bundle-size
 warning remains. These are not actual browser or new ROM-observation passes.
 
@@ -223,7 +235,9 @@ finished **23/28** and packaged story **15/28**; repairs await rerun. At `f5bd5b
 source tower passes **2/4** (both complete routes) and package tower **1/4**.
 The three distinct failures and repairs are documented in the
 [tower record](got-canonical-tower.md). Exact updated source/package acceptance,
-new PNG inspection and narrowed sanitized Take/progression reports remain next.
+new PNG inspection, richer progression metadata and sanitized condition reports
+remain next. The new Trade-after-Take observer is being prepared to settle exact
+first-swap/cancel/second-trade boundaries before changing commitment guards.
 Do not call the whole game accepted from the tactical package pass.
 
 Next work: finish those independent evidence gates, apply only proven shared

@@ -1,0 +1,138 @@
+# FE7 conditions: bounded private observation package
+
+## Current checkpoint
+
+Authored November 8, 2026. **Not executed against the reference ROM.** Ten
+synthetic report/decoder/safety tests and both module syntax checks pass locally.
+The original shared status guard remains unchanged. Parent must publish this
+checkpoint and inspect the independent private reference job’s sanitized
+report before considering a runtime rule change. No local emulator/browser retry,
+new ROM, source dump, screenshot, state, or raw log was generated for this work.
+
+## Verified source, not new runtime evidence
+
+Public source: [StanHash/fe7_us at the pinned commit](https://github.com/StanHash/fe7_us/tree/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b).
+Commit: `5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b`.
+Read and interpreted `include/unit.h` (blob
+`c5188e85f98e4b68c942ec41907662964a0d4e4d`), `include/bm.h`
+(`d7653a6ddd513832b938a1c7651c11fc2500ca0b`) and `asm/code.s`
+(`3ea1de67022f380e37e78f1a588fd3cf1d47c8e3`). No upstream
+source content is included in the artifact or application.
+
+- Unit status is the low nibble at offset 0x30; duration is the high nibble.
+  Poison is status 1. HP/max HP are offsets 0x13/0x12.
+- `SetUnitStatus` (080175E8) sets duration five for nonzero status and clears
+  both nibbles for zero. This is a source candidate, not observed application
+  of a poison weapon.
+- `func_08018300` decrements current-faction unit duration, enlisting expiry
+  when it becomes zero. Its flag filter is 0001002C.
+- `GetTerrainHealAmount` (08019B20) reads the signed-byte table at 08BE47C4;
+  `DoesTerrainHealStatus` (08019B30) reads the table at 08BE4805.
+- `func_080242E8` builds current-faction terrain targets, computes damaged-unit
+  healing using integer division of max HP times table percentage by 100,
+  and separately enlists status cure targets.
+- `func_080243BC` builds poison targets and uses `RandNext(3) + 1`.
+  `func_08032FB0` starts the poison effect path; `func_08033014` applies its
+  negative amount through `func_080327FC`. That shared commit path can invoke
+  KillUnit at nonpositive HP. Do not assume poison has a one-HP floor.
+- `func_080330A8`/`func_080330F4` process expired conditions. The source reading
+  has **not** established a complete process-order contract between terrain,
+  poison, and countdown. The observer measures transitions rather than calling
+  any of these functions directly.
+
+## Controlled setup and normal inputs
+
+Run only using the already authorized FE7 US ROM, pinned mGBA build, existing
+`startSession`, and a freshly produced `observed-baseline` state from the
+original observer. Baseline assertions require chapter 12, player phase, turn 1.
+The report binds baseline and historical-manifest SHA-256, ROM SHA-1, emulator
+pin, source-layout pins, and CI head when supplied through GITHUB_SHA.
+
+Each trial reloads the identical baseline and changes exactly three fields:
+unit 1 HP to max(1, max HP minus five), its packed status/duration byte, and its
+current map-cell terrain ID. Exported setup records old and new HP, status,
+duration, and terrain ID. No faction, phase, turn, RNG, victory, death, unit
+position, or engine function is injected.
+
+Four trials: plain/no condition, plain/poison duration three, plain/poison
+duration one, and table-selected healing-and-curing terrain/poison duration
+three. Plain ID 1 comes from the pinned terrain header. For the final trial,
+read 65 entries starting at each verified table (the first table spans 65 bytes
+to the second), select the lowest index with signed healing percentage 1–100 and
+nonzero signed cure flag, and record that ID/percentage/cure flag numerically.
+This is **not** a claim that the chosen terrain is a fort. No raw table is
+exported. Terrain identity/name, eligibility of every table index, and other
+terrain types remain unproved.
+
+A bounded map-menu search starts each candidate from the same plain/no-condition
+setup, moves the actual cursor to (0,0), opens with A, tries zero through seven
+Down presses and one or two A confirmations. It accepts a route only if actual
+phase/turn changes. Discovery attempts use the identical three-field plain
+setup described above; routeSearch records candidate counts and observed success.
+No menu label or fixed End Turn slot is asserted without observation.
+
+Each final trial first idles 240 frames, then follows the discovered normal-input
+route and waits at most 2,400 further frames for unlocked player turn 2 to remain
+stable for 120 frames. It repeats from baseline and requires an identical
+change-only numerical timeline, including frame numbers. Sampling is every four
+settle/idle frames and at input boundaries. Record chapter, phase, turn, lock,
+unit 1 position/HP/condition/duration/ended/dead, and current terrain summary.
+
+## Interpretation limits
+
+A complete report proves only bounded reproducibility and the observed sampled
+transitions. It does not automatically prove damage attribution, every possible
+roll, natural poison acquisition, lethality, or the complete status system.
+Enemy combat can also alter HP during a normal enemy phase. The plain control,
+phase/lock/HP/position changes help compare this, but no battle actor trace is
+claimed. If combat confounds attribution, do not implement a poison policy from
+that trial. Updates within the same four-frame window cannot be ordered by this
+report. A follow-up finer observer may be necessary. An unchanged synthetic
+fixture passing the report validator is not FE7 acceptance evidence.
+
+Partial/probe-error is explicit and exits nonzero; a partial report may preserve
+bounded observations but cannot be promoted to complete. Failure before report
+initialization (missing input or unreadable pinned interfaces) is a job failure
+with no claim of evidence.
+
+## Private CI integration and publication
+
+After the original baseline observer, run:
+
+```
+node --test tools/reference/conditions-report.test.mjs
+node tools/reference/observe-fe7-conditions.mjs "$REFERENCE_ROM"
+node tools/reference/conditions-report.mjs \
+  .local-reference/fe7-us/conditions-observations.json \
+  artifacts/conditions/fe7-conditions-observations.json
+```
+
+Use a fresh empty artifact directory and upload exactly that JSON path, never
+`.local-reference`, its parent, wildcard artifacts, raw stdout, screenshots,
+source files, or savestates. Publisher strictly checks all nested fields,
+provenance, case bounds, timeline bounds, deterministic replay and a 192 KiB cap;
+it rejects input symlinks, wrong filenames and nonempty output directories.
+As in the other reference jobs, pin and scope the runner dependencies, use a
+private artifact with short retention, and update the workflow artifact guard
+for the additional exact JSON path. Do not treat this package as permission to
+expose the ROM or change private CI secrets.
+
+## Next gate
+
+Publish this scoped checkpoint and run independent CI. Inspect route discovery,
+all four replayed timelines and the setup provenance. Resolve any ambiguous
+within-sample ordering or combat attribution before proposing a narrowly bounded
+status policy. Shared status gameplay stays unsupported meanwhile.
+
+## Independent workflow wiring checkpoint
+
+The workflow now has a third independent `observe-conditions` job, preserving
+Take and progression jobs unchanged. It uses the same private/same-repository
+guard, disabled checkout credentials, pinned emulator builder, verified existing
+ROM hash, regenerated baseline, 30-minute bound and three-day retention. Upload
+is gated on sanitizer success and names only the exact conditions JSON above;
+cleanup runs even on failure. The per-job upload allowlist includes all three
+jobs and rejects additional uploads or paths. All three report suites pass
+**34/34** local tests, including conditions near-cap compact encoding with its
+newline. YAML parses and exposes exactly the intended three jobs. Actual reference
+execution and observation interpretation remain pending private CI publication.

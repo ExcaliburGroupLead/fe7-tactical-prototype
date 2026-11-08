@@ -148,6 +148,13 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       unit.rescuedUnitId = passenger.id;
       donor.rescuedUnitId = undefined;
       passenger.carriedBy = unit.id;
+      // Narrow v2 Take confirmation observations: selection/cancel leave the
+      // passenger alone; confirmed transfer relocates and ends the own-phase ally.
+      // Other-phase passengers retain the provisional pre-observation behavior.
+      if (passenger.faction === state.phase) {
+        passenger.position = { ...unit.position };
+        passenger.hasActed = true;
+      }
       // EXT-TAKE-01/02: the transfer commits but retains ordinary commands.
       // Back uses the existing finish-command path, not Rescue's immediate finish.
       activation().committed = true;

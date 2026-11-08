@@ -51,6 +51,15 @@ describe("Take's positively observed transfer and continuation", () => {
     expect(control.mode).toBe("canto"); expect(control.state.units.lord.carriedBy).toBe("cavalier");
   });
 
+  test.each([false, true])("confirmed transfer preserves donor acted=%s and resources, but relocates and ends its passenger", acted => {
+    const control = movedReceiver();
+    control.state.units.knight.hasActed = acted; control.state.units.lord.hasActed = acted;
+    const donor = structuredClone(control.state.units.knight), passenger = structuredClone(control.state.units.lord);
+    confirmTake(control);
+    expect(control.state.units.knight).toEqual({ ...donor, rescuedUnitId: undefined });
+    expect(control.state.units.lord).toEqual({ ...passenger, carriedBy: "cavalier", position: { ...control.state.units.cavalier.position }, hasActed: true });
+  });
+
 });
 
 describe("Take shared-controller infrastructure", () => {
@@ -125,6 +134,21 @@ describe("Take shared-controller infrastructure", () => {
 // These are the approved bounded extension of existing Rescue/command rules.
 // They are regression specifications, not additional FE7 ROM observations.
 describe("Take's inherited provisional eligibility and continuation", () => {
+  test.each([false, true])("unobserved NPC passenger preserves position and acted=%s", acted => {
+    const control = movedReceiver();
+    control.state.units.lord.faction = "npc";
+    control.state.units.lord.hasActed = acted;
+    const passenger = structuredClone(control.state.units.lord);
+    const donor = structuredClone(control.state.units.knight);
+    const direct = structuredClone(control.state);
+    expect(canTake(control.state, "cavalier", "knight")).toBe(true);
+    performAction(direct, { type: "take", unitId: "cavalier", targetId: "knight" });
+    confirmTake(control);
+    expect(control.state).toEqual(direct);
+    expect(control.state.units.lord).toEqual({ ...passenger, carriedBy: "cavalier" });
+    expect(control.state.units.knight).toEqual({ ...donor, rescuedUnitId: undefined });
+  });
+
   test("receiver Aid exactly passenger CON is allowed and one below is rejected", () => {
     const control = movedReceiver();
     const aid = 25 - control.state.units.cavalier.stats.con;
@@ -176,14 +200,6 @@ describe("Take's inherited provisional eligibility and continuation", () => {
     expect(actionError(control.state, { type: "take", unitId: "cavalier", targetId: "knight" })).toMatch(/cannot act/);
   });
 
-  test.each([false, true])("transfer preserves donor/passenger acted=%s, position, stats and inventory", acted => {
-    const control = movedReceiver();
-    control.state.units.knight.hasActed = acted; control.state.units.lord.hasActed = acted;
-    const donor = structuredClone(control.state.units.knight), passenger = structuredClone(control.state.units.lord);
-    confirmTake(control);
-    expect(control.state.units.knight).toEqual({ ...donor, rescuedUnitId: undefined });
-    expect(control.state.units.lord).toEqual({ ...passenger, carriedBy: "cavalier" });
-  });
 
   test.each(["foot", "exhausted rider"])("%s retains commands until Back ends the action", kind => {
     const control = movedReceiver();

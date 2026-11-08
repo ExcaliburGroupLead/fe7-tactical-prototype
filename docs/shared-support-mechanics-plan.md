@@ -389,3 +389,93 @@ cancel/purity and exact remaining-budget boundaries, other alliances/conditions,
 Give, repeated/multi-partner Trade, carrier death and extra class Canto mapping.
 The current report remains exploratory, and the implementation remains bounded.
 No runtime reducer, reference input or gameplay schema changed in this review.
+
+
+## Confirmed Take passenger correction (November 8)
+
+The successful compact v2 report comes from private
+[run 42429876293](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42429876293),
+Take job `128576200257`, artifact `13596534898`. Artifact workflow head is
+`9a781d74ae39c61387a3abee33600a9b98d5e103`; the report's actual merge-test source
+is `b026eb14e2be50f49d73bc3407fe2cae09538ad2`. It was captured
+`2026-11-08T00:29:02.350Z`, is schema 2 / complete, contains seven bounded cases,
+and occupies 337,636 compact bytes. Its SHA-256 is
+`9b042adac417c25c81c102f9ce5fd042c64e5ecb17d64c296ec555fb4a64ddcb`.
+The strict sanitizer accepts these exact bytes. Only the sanitized one-file
+artifact was retrieved, not raw emulator inputs or captures.
+
+All six positive transfers isolate the change precisely. Immediately before
+selection and after the first A, all four sampled units are identical. B from
+that selection preserves the same snapshots, with no transfer; further Back
+returns the receiver to its original position. The second A confirms Take:
+reciprocal carry links transfer, the passenger's stored position becomes the
+receiver's destination, and an own-phase passenger is ended (an already-ended
+passenger stays ended). Receiver and donor acted flags, their positions, base
+capacity/movement, HP and inventory remain unchanged. This holds for mounted
+remaining movement, foot receiver, exhausted mounted receiver, Aid equality,
+ended donor and ended passenger. The below-Aid bounded candidate search still
+is not universal negative menu-eligibility proof.
+
+The shared successful Take transaction now copies the receiver position to an
+own-phase passenger and ends that passenger. Both corrections are limited to
+that observed faction scope. The existing Rescue reducer only establishes carry
+links and finishes the actor; it supplies no general passenger-coordinate update
+contract. Other-phase allied NPC passengers retain both their previous position
+and acted flag. Two explicit controller/direct-action tests preserve that
+provisional behavior for either initial acted flag; it is not claimed as FE7 parity. It does not mutate selection/preview,
+consume gameplay RNG, alter donor action state, spend inventory, replace movement
+anchors or finish the receiver's command. Existing command retention and Back
+Canto/foot completion stay shared. Other-phase acted behavior, Give, repeated
+Trade and carrier-death behavior are not newly established by this observation.
+The old provisional preservation assertion is superseded only for these newly
+proved passenger fields; unobserved eligibility remains explicitly provisional.
+
+Six recorded-outcome tests project the exact v2 snapshots onto abstract original
+fixtures and compare the original controller, detailed transaction facts and
+cancellation. They failed against the previous rule and pass after the correction.
+Both canonical trial fixtures check committed passenger state, unchanged RNG and
+inventory, Canto save anchors and repeated loading. Two additional fixtures
+reconstruct supported pre-correction v1 saves: loading/restoring them preserves
+their old passenger coordinates/acted flag and never rewrites their raw bytes.
+There is no silent save migration or schema relaxation. Only a future successful
+Take applies the corrected state transition.
+
+Validation for this package: 56 focused Take/confirmation/action-fact/save tests,
+all **739 unit tests**, TypeScript and the guarded **142-file** release build
+pass, along with diff checks. No fresh browser execution is implied by these
+rule tests. The next support
+package is separately evidenced Trade-after-Take/eligible partner behavior;
+Give, repeated Trade and carrier combat/death still need their own contracts.
+
+
+### Next bounded Trade observation contract
+
+The same v2 report proves a successful inventory exchange between receiver and
+its newly carried passenger in all six positive cases. `trade-candidate`
+menu offsets 2 and 6 produce the same exchange (wrapped menu candidates, not two
+sequential Trades). The recorded inputs end with B/B; mounted remaining movement
+then enters Canto, while foot/exhausted receivers end. It does **not** isolate
+first-Trade commitment from closing the trade screen, cancellation before the
+first swap, eligible adjacent donors versus the carried passenger, or a second
+Trade in the same activation. Thus it cannot establish a one-Trade limit or
+justify removing the existing guard that conflates Take commitment with Trade.
+No Trade gameplay or save-schema change is made from this report.
+
+Minimum next private observation: start from the confirmed Take anchor and
+record identified partner/slot choices and snapshots (including inventory,
+acted/carry links and position) before entering Trade, after partner selection,
+after first slot selection, after cancel without swapping, immediately after
+one swap, after leaving the exchange screen, after attempting to reopen Trade,
+and after Back to movement/finish. Replay independently for the carried passenger
+and adjacent former donor, with mounted remaining, foot and exhausted receivers.
+Verify item/uses conservation and exact exchanged identities; distinguish an
+exchange within one trade screen from reopening a second Trade. Capture attempted
+second partner/swap without asserting global unavailability from a menu-index
+search. Use the existing authorized input and sanitizer-only artifact boundary.
+Only then select a separate activation Trade marker/compatibility rule, preserving
+old saves, and implement shared controller/reducer parity plus two-campaign tests.
+
+Scope-review validation: 58 focused Take/action-fact/save tests and all 771 tests
+in the current parallel integration tree pass; TypeScript and diff checks pass.
+This follow-up does not claim a new production build or browser run. Publication
+must include this scope correction with the preceding passenger-state checkpoint.

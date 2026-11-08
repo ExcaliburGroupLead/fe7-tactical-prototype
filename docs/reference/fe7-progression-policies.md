@@ -1,0 +1,106 @@
+# Source-derived progression arithmetic
+
+## Scope and status
+
+The pure calculators in `src/rules/progression/experience.ts` and
+`weaponExperience.ts` are **not wired to actions, profiles, saves or RNG**.
+They describe the explicitly supported ordinary FE7 US Eliwood Normal arithmetic,
+not a completed progression system. No campaign-specific reward defaults were added.
+
+The source is StanHash/fe7_us at commit
+`5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b`:
+[asm/code.s](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s)
+(blob `3ea1de67022f380e37e78f1a588fd3cf1d47c8e3`) and
+[include/unit.h](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/include/unit.h)
+(blob `c5188e85f98e4b68c942ec41907662964a0d4e4d`).
+Functions below identify exact source addresses; no source routine or ROM data
+is redistributed with the calculators.
+
+## Combat EXP: source-derived
+
+- `GetUnitExpLevel` (08029D7C): effective level is level plus20 when promoted.
+- `GetUnitRoundExp` (08029D9C): truncate(max(0,31 + target effective level
+  minus actor effective level) / actor class power). Class power comes from
+  signed JInfo byte0x1a, not a guessed class-name multiplier.
+- `func_08029DCC`: kill value is level times class power, plus20 times the
+  linked class power for promoted units. Resolve the actual JInfo.jid_promote
+  link; the calculator deliberately does not infer what that link means.
+- `GetUnitKillExpBonus` (08029E74): zero for a surviving target. In the normal
+  branch, start with20 plus target kill value. Deduct half actor kill value,
+  truncated, if target value is no greater than actor value; otherwise deduct
+  the full actor value. Add20 for thief and40 for boss, then multiply by2
+  for an assassin with the recorded silencer flag. Clamp the result at zero.
+  Other scenario/hard-mode branches are deliberately unsupported.
+- `GetBattleUnitExpGain` (08029F10), `CanBattleUnitGainExp` (08029634) and
+  `BattleApplyExpGains` (0802956C): ordinary eligible living player units with
+  EXP other than255 gain1 when the resolver positive-damage flag is absent;
+  otherwise clamp round plus kill award to0..100. Friendly-only battles and
+  final-boss targets do not award ordinary combat EXP.
+- The damage marker is the resolver's field0x7c, set before HP-loss clamping
+  in `func_08029264`. It cannot safely be derived from the rendered strike,
+  weapon durability or final HP difference.
+
+Inputs require explicit promotion, linked-class, faction, alive, boss/thief,
+assassin and silencer facts. The calculator supports levels1..20 and positive
+class powers1..127 only. It rejects incomplete metadata and EXP outside0..99
+or the disabled sentinel255. Arena/link/special flags, staff rewards, applying
+levels, stat growths, growth RNG ordering and promotion remain outside scope.
+
+## Numeric WEXP: source-derived
+
+`GetWeaponLevelFromExp` (08016948):0 is no rank;1..30 E;31..70 D;
+71..120 C;121..180 B;181..250 A;251..255 S.
+
+`GetBattleUnitUpdatedWeaponExp` (08029AFC) adds item WEXP times the recorded
+battle counter to the current category. The item getter `func_08017494`
+reads item-table byte0x20 from the **post-resolution** weapon at battle offset0x48.
+A broken/changed weapon must not silently reuse its initial identity.
+
+`BattleGenerateHitEffects` (0802939C) increments the counter before the miss
+check. `func_080294D8` adds an extra terminal count when either combatant has
+zero HP. Thus this counter is neither successful hits nor durability spent.
+
+Another category above250 caps the candidate at250 unless that other category's
+class base is exactly251. Final cap is181 for unpromoted units,251 for promoted.
+The raw arithmetic can reduce an already over-cap value; tests preserve that
+behavior rather than silently normalizing corrupted/incompatible state.
+
+The pure arithmetic accepts eight explicit current and class-base numeric slots,
+a category index0..7, explicit item WEXP and counter0..127, promotion and eligibility.
+It does not assign names to numeric slots. Ineligible results stay unchanged.
+Eligibility must come from a future canonical adapter: ordinary source checks
+include player faction, positive HP, play/battle flags, usable-weapon metadata
+and weapon attributes. The source returns-1 for ineligibility; this API instead
+returns unchanged values with `eligible:false`. It never infers eligibility
+from current rank or treats a pending observation as a fallback.
+
+## Runtime evidence versus synthetic tests
+
+Actual sanitized run42430257719, artifact head f683558, replayed all four cases
+exactly. Report SHA256:
+`8d6ef9daebb8df33356e5d7fcd095e98db3baa08572a4b918b21e3b970560160`.
+
+- Normal melee: player EXP0→10 and numeric WEXP slot0 31→32.
+- Cancellation: unchanged progression.
+- Starting EXP99: level2→3 and EXP9, with observed stat growth.
+- Lethal target HP1: one recorded hit for1 damage, EXP0→30, slot0 31→33,
+  and the defeated target slot cleared.
+
+These are actual observations, not complete validation of all formulas. In
+particular the report did not yet capture class power/attribute inputs. The
+unit tests' classPower3 example produces10/30 but is explicitly synthetic,
+not an assertion that the runtime class table was observed as3. Thresholds,
+linked-class modifiers, caps, thief/boss/silencer and special cases remain
+source-derived and covered by synthetic boundary tests, not runtime-proven.
+
+## Validation and restart
+
+Local `npx vitest run tests/progression/rewardPolicies.test.ts`:30 passed.
+Local `npx tsc --noEmit`:passed. No browser or live progression integration was
+claimed by these checks.
+
+Next: consume the richer sanitized class/attribute observation; verify all
+inputs rather than reverse-solving from an EXP result; establish canonical
+item/category and strike-counter adapters; add runtime boundary cases for
+misses, multiple strikes, breakage and rank caps. Keep growth/RNG and promotion
+unimplemented until their complete policy and application order are verified.

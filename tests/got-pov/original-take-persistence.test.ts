@@ -12,7 +12,9 @@ function saveAndLoad(campaign: OriginalCampaign): OriginalCampaign {
   const values = new Map<string, string>();
   const storage: SaveStorage = { getItem: key => values.get(key) ?? null, setItem: (key, raw) => { values.set(key, raw); }, removeItem: key => { values.delete(key); } };
   expect(saveOriginalCampaign(storage, campaign)).toEqual({ ok: true });
+  const beforeRead = [...values.entries()];
   const loaded = loadOriginalCampaign(storage); expect(loaded.status).toBe("valid");
+  expect([...values.entries()], "loading cannot normalize or rewrite raw bytes").toEqual(beforeRead);
   if (loaded.status !== "valid") throw new Error("Expected valid canonical save");
   return loaded.state;
 }
@@ -46,6 +48,11 @@ describe("canonical Take snapshot infrastructure", () => {
     expect(committedSave.battle.units.knight.rescuedUnitId).toBeUndefined();
     expect(committedSave.battle.units.cavalier.rescuedUnitId).toBe("lord");
     expect(committedSave.battle.units.lord.carriedBy).toBe("cavalier");
+    expect(committedSave.battle.units.lord.position).toEqual(beforeTransfer.units.cavalier.position);
+    expect(committedSave.battle.units.lord.hasActed).toBe(true);
+    expect(committedSave.battle.units.knight.hasActed).toBe(beforeTransfer.units.knight.hasActed);
+    expect(committedSave.battle.rngState).toBe(beforeTransfer.rngState);
+    expect(committedSave.battle.itemInstances).toEqual(beforeTransfer.itemInstances);
     const restored = createOriginalController(committedSave);
     expect(restored.mode).toBe("command"); expect(restored.selectedId).toBe("cavalier");
     expect(restored.state).toEqual(wrapped.state);
@@ -56,6 +63,8 @@ describe("canonical Take snapshot infrastructure", () => {
     restored.clickTile({ x: 4, y: 5 });
     const cantoSave = saveAndLoad(updateOriginalBattle(committedSave, restored.state));
     expect(cantoSave.battle).toEqual(anchor);
+    expect(cantoSave.battle.units.lord.position).toEqual(committedSave.battle.units.lord.position);
+    expect(cantoSave.battle.units.lord.hasActed).toBe(true);
     expect(restored.state.units.cavalier.position).toEqual({ x: 4, y: 5 });
     const again = createOriginalController(cantoSave); expect(again.mode).toBe("canto");
     again.clickTile({ x: 4, y: 5 }); again.execute({ type: "wait", unitId: "cavalier" });
@@ -83,6 +92,24 @@ describe("canonical Take snapshot infrastructure", () => {
     again.execute({ type: "wait", unitId: "cavalier" });
     expect(again.state.units.cavalier.hasActed).toBe(true);
     expect(saveAndLoad(updateOriginalBattle(dropped, again.state)).battle).toEqual(again.state);
+  });
+
+  test.each([0, 1])("trial %i preserves existing pre-correction Take saves without a silent migration", stage => {
+    const campaign = campaignFixture(stage), control = createOriginalController(campaign);
+    prepareReceiver(control);
+    const previousPassenger = structuredClone(control.state.units.lord);
+    control.beginSupport("take"); control.clickTile(control.state.units.knight.position); control.confirmSupport();
+    // Reconstruct the old supported v1 representation, not a new gameplay claim.
+    const older = updateOriginalBattle(campaign, control.state);
+    older.battle.units.lord.position = previousPassenger.position;
+    older.battle.units.lord.hasActed = previousPassenger.hasActed;
+    const loaded = saveAndLoad(older);
+    expect(loaded).toEqual(older);
+    const restored = createOriginalController(loaded);
+    expect(restored.state).toEqual(older.battle);
+    expect(restored.state.units.lord.carriedBy).toBe("cavalier");
+    const bytes = JSON.stringify(loaded);
+    expect(JSON.stringify(saveAndLoad(loaded))).toBe(bytes);
   });
 
 });
