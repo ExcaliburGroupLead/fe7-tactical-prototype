@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {makePromotionReader, decodePromotionClassList, promotionListed, promotionSetup, promotionCoreProjection, PROMOTION_ITEMS, PROMOTION_SOURCE} from './promotion-reference.mjs';
+import {makePromotionReader, decodePromotionClassList, promotionListed, promotionSetup, promotionCoreProjection, assertPromotionSelectionWorld, PROMOTION_ITEMS, PROMOTION_SOURCE} from './promotion-reference.mjs';
 
 // Synthetic memory only. No ROM, emulator, browser or captured state is used.
 function memoryFixture() {
@@ -102,11 +102,14 @@ function branchFixture(c, f, confirm) {
   const inputs = [input(confirm ? 'A' : 'B'), input('NONE', 30), input('NONE', 240), input('A', 25), input('B')];
   const actor = w => copy(w.units.find(u => u.unitId === f.unitId));
   const commitContext = {...ctx(f.unitId), actionCode: confirm ? 0x17 : 0};
-  return {inputs, timeline: [{frame: 0, actor: actor(c.before), context: ctx(f.unitId)},
-    {frame: 1, actor: actor(after), context: commitContext}, {frame: 384, actor: actor(after), context: ctx(1)}],
-    beforeBattle: battleEmpty(), firstApplicationBattle: confirm ? battleEmpty() : null,
+  const selectionWorld = copy(after); selectionWorld.units[0].hidden = true;
+  return {inputs, timeline: [{frame: 0, actor: actor(c.preCommit), context: ctx(f.unitId)},
+    {frame: 1, actor: actor(after), context: commitContext},
+    {frame: 73, actor: actor(after), context: ctx(f.unitId)}, {frame: 313, actor: actor(after), context: ctx(f.unitId)},
+    {frame: 341, actor: actor(after), context: ctx(1)}, {frame: 384, actor: actor(after), context: ctx(1)}],
+    beforeBattle: battleEmpty(), firstApplicationBattle: confirm ? battleEmpty() : null, firstApplicationFrame: confirm ? 1 : null,
     after, stableAfter: copy(after), settledFrame: 73, stableFrame: 313,
-    mapControl: {unitId: 1, selectionInputIndex: 3, cancelInputIndex: 4, selectionContext: ctx(1), after: copy(after)}};
+    mapControl: {unitId: 1, selectionInputIndex: 3, cancelInputIndex: 4, selectionContext: ctx(1), beforeSelectionWorld: copy(after), selectionWorld, after: copy(after)}};
 }
 async function reportFixture() {
   const reader = await makePromotionReader(memoryFixture().read), fixture = await reader.selectFixture(), original = await reader.world();
@@ -117,7 +120,8 @@ async function reportFixture() {
     fixture, discovery: {attempts: [{menuDowns: 0, inputs: [input('A'), input('A'), input('A')], outcome: 'promotion'}], selectedMenuDowns: 0, preCommitInputs: [input('A'), input('A')]}, cases: []};
   for (const id of ['wounded', 'full']) {
     const setup = promotionSetup(original, fixture, id), c = {id, status: 'observed', failureStage: null, original: copy(original), ...setup,
-      preCommit: copy(setup.before), commandInputs: [input('A', 25), input('A', 60)], cancel: null, cancelReplay: null, confirm: null, confirmReplay: null};
+      commandWorld: copy(setup.before), preCommit: copy(setup.before), commandInputs: [input('A', 25), input('A', 60)], cancel: null, cancelReplay: null, confirm: null, confirmReplay: null};
+    c.commandWorld.units[2].hidden = true; c.preCommit.units[2].hidden = true;
     c.cancel = branchFixture(c, fixture, false); c.cancelReplay = copy(c.cancel); c.confirm = branchFixture(c, fixture, true); c.confirmReplay = copy(c.confirm); r.cases.push(c);
   }
   return r;
@@ -169,7 +173,7 @@ test('action, cancellation, replay, timing and map-control proof cannot be omitt
 test('settled HP and ended/HAS_MOVED are retained observations, not prescribed source outcomes', async () => {
   const r = await reportFixture();
   for (const c of r.cases) for (const key of ['confirm', 'confirmReplay']) {
-    const b = c[key]; for (const w of [b.after, b.stableAfter, b.mapControl.after]) { const u = w.units[2]; u.stats.hp = u.stats.maxHp; u.ended = false; u.hasMoved = false; }
+    const b = c[key]; for (const w of [b.after, b.stableAfter, b.mapControl.beforeSelectionWorld, b.mapControl.selectionWorld, b.mapControl.after]) { const u = w.units[2]; u.stats.hp = u.stats.maxHp; u.ended = false; u.hasMoved = false; }
     for (const e of b.timeline.slice(1)) { e.actor.stats.hp = e.actor.stats.maxHp; e.actor.ended = false; e.actor.hasMoved = false; }
   }
   validatePromotionReport(r);
@@ -218,29 +222,33 @@ import {createPromotionReport, runPromotionObservation} from './observe-fe7-prom
 async function syntheticSession(options = {}) {
   const m = memoryFixture(); if (options.noMounted) m.w32(m.klass(40) + 0x28, 0);
   const reader = await makePromotionReader(m.read);
-  let mode = 'map', held = 0, actor = 0, animation = 0, promoted = false, loads = 0, frameCount = 0, writes = 0;
+  let mode = 'map', held = 0, actor = 0, animation = 0, promoted = false, loads = 0, frameCount = 0, writes = 0, promotionAt = 0;
   const saves = new Map(), masks = {A: 1, B: 2, RIGHT: 16, LEFT: 32, UP: 64, DOWN: 128};
   const cursor = () => [m.bytes(0x0202bbcc, 2).readInt16LE(), m.bytes(0x0202bbce, 2).readInt16LE()];
-  const save = name => saves.set(name, {memory: m.snapshot(), mode, held, actor, animation, promoted, frameCount});
+  const save = name => saves.set(name, {memory: m.snapshot(), mode, held, actor, animation, promoted, frameCount, promotionAt});
   save('observed-baseline');
   const ref = {
     read: m.read,
     write8: async (a, v) => { writes++; m.w8(a, v); },
     save: async name => { save(name); },
-    load: async name => { const s = saves.get(name); assert(s); m.restore(s.memory); ({mode, held, actor, animation, promoted, frameCount} = s); if (name === 'promotion-confirm') loads++; },
+    load: async name => { const s = saves.get(name); assert(s); m.restore(s.memory); ({mode, held, actor, animation, promoted, frameCount, promotionAt} = s); if (name === 'promotion-confirm') loads++; },
     frames: async (count, mask = 0) => {
       for (let n = 0; n < count; n++) {
         frameCount++;
-        if (animation > 0) { animation++; if (animation > 60) { animation = 0; mode = 'map'; m.w8(0x0203a85c + 0x11, 0); } }
+        if (options.unstablePulse && promoted) {
+          const delta = frameCount - promotionAt;
+          if (delta === 4900 || delta === 5000) m.w8(m.address(actor) + 0x13, m.bytes(m.address(actor) + 0x13, 1)[0] + (delta === 4900 ? -1 : 1));
+        }
+        if (animation > 0) { animation++; if (animation > 60) { animation = 0; mode = 'map'; m.w8(0x0203a85c + 0x11, 0); if (options.noOpWitness) { m.w32(0x0202be80, m.address(1)); m.w8(0x0203a85c + 0xc, 1); } } }
         if (mask && !held) {
           const [x, y] = cursor();
           if ([16, 32, 64, 128].includes(mask)) {
             if (mode === 'map') { m.bytes(0x0202bbcc, 2).writeInt16LE(x + (mask === 16 ? 1 : mask === 32 ? -1 : 0)); m.bytes(0x0202bbce, 2).writeInt16LE(y + (mask === 128 ? 1 : mask === 64 ? -1 : 0)); }
-          } else if (mask === 2) { if (options.cancelMutates && mode === 'use') m.w8(m.address(actor) + 0x13, m.bytes(m.address(actor) + 0x13, 1)[0] - 1); mode = 'map'; m.w8(0x0203a85c + 0x11, 0); }
+          } else if (mask === 2) { if (options.cancelMutates && mode === 'use') m.w8(m.address(actor) + 0x13, m.bytes(m.address(actor) + 0x13, 1)[0] - 1); if (actor) m.w8(m.address(actor) + 0xc, m.bytes(m.address(actor) + 0xc, 1)[0] & ~1); mode = 'map'; m.w8(0x0203a85c + 0x11, 0); }
           else if (mask === 1 && mode === 'map') {
             const id = [1, 2, 3, 4].find(id => m.bytes(m.address(id) + 0x10, 1)[0] === x && m.bytes(m.address(id) + 0x11, 1)[0] === y && !(m.bytes(m.address(id) + 0xc, 1)[0] & 2));
-            if (id && !(options.noMapControl && promoted && id !== 3)) {
-              actor = id; mode = 'selected'; m.w32(0x0202be80, m.address(id)); m.w8(0x0203a85c + 0xc, id); m.w8(0x0203a85c + 0x11, 0);
+            if (id && !((options.noMapControl || options.noOpWitness) && promoted && id !== 3)) {
+              actor = id; mode = 'selected'; m.w8(m.address(id) + 0xc, m.bytes(m.address(id) + 0xc, 1)[0] | 1); m.w32(0x0202be80, m.address(id)); m.w8(0x0203a85c + 0xc, id); m.w8(0x0203a85c + 0x11, 0);
             }
           } else if (mask === 1 && mode === 'selected') mode = 'command';
           else if (mask === 1 && mode === 'command') mode = 'items';
@@ -251,7 +259,7 @@ async function syntheticSession(options = {}) {
             m.bytes(a + 0x28, 8).set([71, 31, 0, 0, 0, 0, 0, 0]); const items = Buffer.from(m.bytes(a + 0x20, 8)); m.bytes(a + 0x1e, 8).set(items); m.bytes(a + 0x26, 2).fill(0);
             m.w8(a + 0xc, 0x42); m.w8(0x0203a85c + 0x11, options.wrongIdentity ? 3 : 0x17);
             if (options.replayDrift && loads % 4 === 0) m.w8(a + 0x13, m.bytes(a + 0x13, 1)[0] - 1);
-            mode = 'animation'; animation = 1; promoted = true;
+            mode = 'animation'; animation = 1; promoted = true; promotionAt = frameCount;
           }
         }
         held = mask;
@@ -270,7 +278,7 @@ test('synthetic normal-input orchestration completes two cases, both replay bran
   assert.equal(r.discovery.attempts.length, 1); assert.equal(r.discovery.preCommitInputs.length, 2);
   for (const c of r.cases) {
     assert.deepEqual(c.cancel, c.cancelReplay); assert.deepEqual(c.confirm, c.confirmReplay);
-    assert.deepEqual(c.cancel.after, c.preCommit); assert.equal(c.confirm.after.units[2].stats.hp, c.before.units[2].stats.hp);
+    assert.deepEqual(c.cancel.after, c.before); assert.equal(c.commandWorld.units[2].hidden, true); assert.equal(c.preCommit.units[2].hidden, true); assert.equal(c.cancel.after.units[2].hidden, false); assert.equal(c.confirm.after.units[2].stats.hp, c.before.units[2].stats.hp);
     assert.equal(c.confirm.stableFrame - c.confirm.settledFrame, 240);
     assert(c.confirm.timeline.some(e => e.context.actionCode === 0x17));
     assert.equal(c.confirm.mapControl.unitId, 1);
@@ -322,4 +330,155 @@ test('observer code has no isolated calls, raw capture/export or save-game route
   assert.doesNotMatch(source, /\bref\.(?:call|capture|send)\s*\(/);
   assert.doesNotMatch(source, /export-save|import-save/);
   assert.equal((source.match(/\bref\.write8\s*\(/g) ?? []).length, 1);
+});
+
+test('review regression: a first promotion after the claimed stable interval is rejected', async () => {
+  const r = await reportFixture();
+  for (const key of ['confirm', 'confirmReplay']) r.cases[0][key].timeline[1].frame = 320;
+  assert.throws(() => validatePromotionReport(r));
+});
+
+test('review chronology reconciles every claimed boundary and rejects hidden interval reversions', async () => {
+  const base = await reportFixture();
+  for (const mutate of [
+    b => { const pulse = copy(b.timeline[2]); pulse.frame = 100; pulse.actor.stats.hp--; const restore = copy(b.timeline[2]); restore.frame = 200; b.timeline.splice(3, 0, pulse, restore); },
+    b => { b.timeline = b.timeline.filter(e => e.frame !== b.settledFrame); },
+    b => { b.timeline.find(e => e.frame === b.stableFrame).actor.stats.hp--; },
+    b => { b.mapControl.selectionContext.selectedSlot = 1; },
+    b => { b.firstApplicationFrame = 2; },
+    b => { const late = copy(b.timeline[4]); late.frame = 350; late.actor.experience = 1; b.timeline.splice(5, 0, late); }
+  ]) {
+    const r = copy(base); for (const k of ['confirm', 'confirmReplay']) mutate(r.cases[0][k]);
+    assert.throws(() => validatePromotionReport(r));
+  }
+});
+test('selection permits only the selected unit visibility difference and cancellation must restore it', async () => {
+  const base = await reportFixture(), c = base.cases[0];
+  assertPromotionSelectionWorld(c.commandWorld, c.before, 3); assertPromotionSelectionWorld(c.preCommit, c.before, 3);
+  assert.equal(c.preCommit.units[2].hidden, true); assert.equal(c.cancel.after.units[2].hidden, false);
+  for (const mutate of [r => r.cases[0].commandWorld.units[0].hidden = true,
+    r => r.cases[0].preCommit.units[2].hasMoved = true,
+    r => r.cases[0].confirm.mapControl.selectionWorld.units[2].hidden = true,
+    r => { for (const key of ['cancel', 'cancelReplay']) { const b = r.cases[0][key]; for (const w of [b.after, b.stableAfter, b.mapControl.beforeSelectionWorld, b.mapControl.selectionWorld, b.mapControl.after]) w.units[2].hidden = true; for (const e of b.timeline) e.actor.hidden = true; } }]) {
+    const r = copy(base); mutate(r); assert.throws(() => validatePromotionReport(r));
+  }
+});
+test('an actual synthetic change-and-revert during stability remains a valid partial, not a stable claim', async () => {
+  const s = await syntheticSession({unstablePulse: true}), r = newReport(); await runPromotionObservation(s.ref, r, s.reader);
+  assert.equal(r.status, 'partial');
+  for (const c of r.cases) {
+    assert.equal(c.failureStage, 'confirm'); assert(c.confirm.after); assert.equal(c.confirm.stableAfter, null); assert.equal(c.confirm.stableFrame, null);
+    assert(c.confirm.timeline.some(e => e.frame > c.confirm.settledFrame && e.actor.stats.hp !== c.confirm.after.units[2].stats.hp));
+  }
+  validatePromotionReport(r);
+});
+
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const publisherPath = fileURLToPath(new URL('./promotion-report.mjs', import.meta.url));
+const observerPath = fileURLToPath(new URL('./observe-fe7-promotion.mjs', import.meta.url));
+const SENTINEL = 'RAW_SENTINEL_PROMOTION_REJECTED_CONTENT';
+test('review security: publisher rejects input alias/../ traversal', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-input-traversal-')); t.after(() => rm(root, {recursive: true, force: true}));
+  await mkdir(join(root, 'trusted')); await mkdir(join(root, 'outside', 'nested'), {recursive: true});
+  await symlink(join(root, 'outside', 'nested'), join(root, 'trusted', 'alias'));
+  const content = serializePromotionReport(await reportFixture());
+  await writeFile(join(root, 'trusted', 'input.json'), content); await writeFile(join(root, 'outside', 'input.json'), content);
+  await assert.rejects(publishPromotionReport(`${root}/trusted/alias/../input.json`, join(root, 'result', PROMOTION_REPORT_NAME)));
+});
+test('review security: publisher rejects output alias/../ traversal', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-output-traversal-')); t.after(() => rm(root, {recursive: true, force: true}));
+  await mkdir(join(root, 'trusted')); await mkdir(join(root, 'outside', 'nested'), {recursive: true});
+  await symlink(join(root, 'outside', 'nested'), join(root, 'trusted', 'alias'));
+  const source = join(root, 'input.json'); await writeFile(source, serializePromotionReport(await reportFixture()));
+  await assert.rejects(publishPromotionReport(source, `${root}/trusted/alias/../result/${PROMOTION_REPORT_NAME}`));
+});
+test('review security: publisher CLI never echoes rejected fields or malformed JSON', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-cli-')); t.after(() => rm(root, {recursive: true, force: true}));
+  const r = await reportFixture(); r.reference.rawSource = SENTINEL;
+  for (const [index, content] of [JSON.stringify(r), `{"rawSource":"${SENTINEL}",}`].entries()) {
+    const source = join(root, `input-${index}.json`); await writeFile(source, content);
+    const child = spawnSync(process.execPath, [publisherPath, source, join(root, `out-${index}`, PROMOTION_REPORT_NAME)], {encoding: 'utf8'});
+    assert.notEqual(child.status, 0); assert.doesNotMatch(child.stdout + child.stderr, new RegExp(SENTINEL));
+    assert.equal(child.stderr, 'Promotion report publication failed. No unvalidated report was published.\n');
+  }
+});
+test('review security: observer CLI preflight never echoes rejected reference content', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-observer-cli-')); t.after(() => rm(root, {recursive: true, force: true}));
+  await mkdir(join(root, '.local-reference/fe7-us/states'), {recursive: true}); await mkdir(join(root, 'docs/reference'), {recursive: true});
+  await writeFile(join(root, '.local-reference/fe7-us/states/observed-baseline.state'), 'synthetic placeholder, never loaded');
+  const r = await reportFixture(); r.reference.rawSource = SENTINEL;
+  for (const content of [JSON.stringify({reference: r.reference}), `{"rawSource":"${SENTINEL}",}`]) {
+    await writeFile(join(root, 'docs/reference/fe7-us-observations.json'), content);
+    const child = spawnSync(process.execPath, [observerPath], {cwd: root, encoding: 'utf8'});
+    assert.notEqual(child.status, 0); assert.doesNotMatch(child.stdout + child.stderr, new RegExp(SENTINEL));
+    assert.equal(child.stderr, 'Promotion capture failed. No unvalidated report was published.\n');
+  }
+});
+
+test('observer CLI serialization failure uses the same finite nonzero boundary without rejected payloads', async () => {
+  const r = await reportFixture(); r.reference.rawSource = SENTINEL;
+  const script = `import {readFileSync} from 'node:fs';\nimport {runPromotionCli} from ${JSON.stringify(new URL('./observe-fe7-promotion.mjs', import.meta.url).href)};\nimport {serializePromotionReport} from ${JSON.stringify(new URL('./promotion-report.mjs', import.meta.url).href)};\nawait runPromotionCli(async () => { serializePromotionReport(JSON.parse(readFileSync(0, 'utf8'))); });`;
+  const child = spawnSync(process.execPath, ['--input-type=module', '-e', script], {encoding: 'utf8', input: JSON.stringify(r)});
+  assert.equal(child.status, 1); assert.equal(child.stdout, ''); assert.doesNotMatch(child.stderr, new RegExp(SENTINEL));
+  assert.equal(child.stderr, 'Promotion capture failed. No unvalidated report was published.\n');
+});
+test('finite CLI boundaries preserve valid bounded partial report publication', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-partial-cli-')); t.after(() => rm(root, {recursive: true, force: true}));
+  const source = join(root, 'partial.json'), output = join(root, 'out', PROMOTION_REPORT_NAME), partial = newReport();
+  const script = `import {writeFile} from 'node:fs/promises';\nimport {runPromotionCli} from ${JSON.stringify(new URL('./observe-fe7-promotion.mjs', import.meta.url).href)};\nimport {serializePromotionReport} from ${JSON.stringify(new URL('./promotion-report.mjs', import.meta.url).href)};\nawait runPromotionCli(async () => { await writeFile(process.argv[2], serializePromotionReport(JSON.parse(process.argv[1]))); process.exitCode = 1; });`;
+  const capture = spawnSync(process.execPath, ['--input-type=module', '-e', script, JSON.stringify(partial), source], {encoding: 'utf8'});
+  assert.equal(capture.status, 1); assert.equal(capture.stderr, ''); assert.equal(await readFile(source, 'utf8'), serializePromotionReport(partial));
+  const publish = spawnSync(process.execPath, [publisherPath, source, output], {encoding: 'utf8'});
+  assert.equal(publish.status, 0); assert.equal(publish.stderr, ''); assert.equal(await readFile(output, 'utf8'), serializePromotionReport(partial));
+});
+test('publisher uses one canonical path for checks and I/O and accepts harmless dot components', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'promotion-canonical-')); t.after(() => rm(root, {recursive: true, force: true}));
+  const content = serializePromotionReport(await reportFixture()); await writeFile(join(root, 'input.json'), content);
+  await publishPromotionReport(`${root}/./input.json`, `${root}/./out/${PROMOTION_REPORT_NAME}`);
+  assert.equal(await readFile(join(root, 'out', PROMOTION_REPORT_NAME), 'utf8'), content);
+});
+
+test('review witness regression: stale ally context and no-op A/B do not prove returned map control', async () => {
+  const r = await reportFixture();
+  for (const key of ['confirm', 'confirmReplay']) {
+    const b = r.cases[0][key]; b.mapControl.selectionWorld.units[0].hidden = false;
+    for (const frame of [73, 313]) b.timeline.find(e => e.frame === frame).context = ctx(1);
+  }
+  assert.throws(() => validatePromotionReport(r));
+});
+
+test('control witness requires immediate false-to-true visibility and exact B restoration', async () => {
+  const base = await reportFixture();
+  for (const mutate of [
+    b => { b.mapControl.beforeSelectionWorld.units[0].hidden = true; },
+    b => { b.mapControl.selectionWorld.units[0].hidden = false; },
+    b => { b.mapControl.after.units[0].hidden = true; },
+    b => { b.mapControl.beforeSelectionWorld.units[0].stats.hp--; },
+    b => { b.timeline = b.timeline.filter(e => e.frame !== 313); }
+  ]) {
+    const r = copy(base); for (const key of ['confirm', 'confirmReplay']) mutate(r.cases[0][key]);
+    assert.throws(() => validatePromotionReport(r));
+  }
+});
+test('a stale active pointer is not proof, but a fresh HIDDEN transition still proves selection', async () => {
+  const r = await reportFixture();
+  for (const key of ['confirm', 'confirmReplay']) {
+    const b = r.cases[0][key];
+    for (const frame of [73, 313]) b.timeline.find(e => e.frame === frame).context = ctx(1);
+    assert.equal(b.mapControl.beforeSelectionWorld.units[0].hidden, false);
+    assert.equal(b.mapControl.selectionWorld.units[0].hidden, true);
+    assert.equal(b.mapControl.after.units[0].hidden, false);
+  }
+  validatePromotionReport(r);
+});
+test('synthetic stale-pointer no-op selection cannot complete the map-control witness', async () => {
+  const s = await syntheticSession({noOpWitness: true}), r = newReport(); await runPromotionObservation(s.ref, r, s.reader);
+  assert.equal(r.status, 'partial');
+  for (const c of r.cases) {
+    assert.equal(c.failureStage, 'confirm'); assert(c.confirm.stableAfter); assert.equal(c.confirm.mapControl, null);
+    assert(c.confirm.timeline.some(e => e.frame >= c.confirm.stableFrame && e.context.activeUnitId === 1));
+    assert.equal(c.confirm.stableAfter.units[0].hidden, false);
+  }
+  validatePromotionReport(r);
 });

@@ -261,3 +261,41 @@ checks pass. Source/package browser execution and persisted ending pixels for
 this new helper remain pending CI. No runtime, physics, authored story or save
 format changed, and no local browser was launched. Publication is coordinated
 separately; this local checkpoint does not claim a push or deployment.
+
+## Repaired native-touch route accepted; ending pixel follow-up (November 8)
+
+At `7148ad1b0b1d6be2c3572ec467554aa952eb78e1`, [run 42446282361](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42446282361)
+passed all 28 source story cases (job `128626184252`, 13.9 minutes) and all
+28 immutable-package story cases (job `128626184382`, 16.5 minutes). Both desktop
+and native-touch completed the real climb, earned all exchanges with the retry,
+reached the authored ending, reloaded it and preserved the tactical checkpoint
+through repeated completion. This closes the earlier packaged-touch grip gate
+for this head; no runtime input handler or physics change was needed.
+
+Reviewed source evidence artifact `13604266661` and package evidence artifact
+`13604805169`, including the newly persisted Wolves/Secrets desktop and mobile
+endings, mobile Menu and earned-window PNGs. Secrets fills the viewport and all
+five controls remain on one row in both builds. Both native-touch logs contain
+20 trusted pointer-downs, 20 matching ups and 20 capture losses, with no remaining
+contact; each desktop log contains 11 trusted key-down/up pairs. The package
+report has browser exit 0, 146 successful runtime routes and six protected 403
+routes. Archive SHA-256:
+`677f4c974447bbacd4babe9dd56d3667aaac35d30fd2efec417aa56def648480`.
+
+The new Wolves ending PNGs revealed a separate production-only presentation
+issue despite green tests: on mobile, “CHAPTER I COMPLETE” overlaps the routine
+save-status banner. The source version has the intended separation. Generated
+HTML puts the chapter stylesheet after the shared story stylesheet, allowing
+obsolete 15 px/20 px ending padding to override the intended 58 px mobile top
+padding. An old start-alignment rule also shifts the desktop ending upward.
+Removed only those obsolete Wolves ending alignment/padding declarations; the
+shared story stylesheet now owns this layout in either order. Existing chapter
+layout checks additionally require the ending heading to sit at least 8 px
+below the save banner. No story text, mechanics, save rules or completion gates
+changed. This is a separate visual follow-up, not a failed native-touch route.
+
+TypeScript, guarded 142-file release build, 16-case story discovery and diff
+checks pass for the ending follow-up. The new production Wolves stylesheet no
+longer overrides ending padding/alignment. Actual updated source/package
+execution and fresh ending PNG review remain pending CI. No local browser,
+physical Safari test or deployment was performed.

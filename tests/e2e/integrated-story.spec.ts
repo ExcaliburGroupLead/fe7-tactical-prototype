@@ -628,6 +628,13 @@ async function fittedChapter(frame: FrameLocator) {
     const tops = await frame.locator(".touch-controls button").evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
     expect(Math.max(...tops) - Math.min(...tops), "all five tower controls share one visible row").toBeLessThanOrEqual(1);
   }
+  if (await frame.locator("#ending-overlay").isVisible()) {
+    const separation = await frame.locator("#ending-overlay > .eyebrow").evaluate(heading => {
+      const save = document.querySelector(".story-checkpoint")!.getBoundingClientRect();
+      return heading.getBoundingClientRect().top - save.bottom;
+    });
+    expect(separation, "ending heading remains below the visible save-status banner").toBeGreaterThanOrEqual(8);
+  }
   expect(bounds.scrollHeight).toBeLessThanOrEqual(bounds.height+1); expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.width+1);
   for (const selector of [".masthead", "#story-controls", "#tower-controls", "#menu-dialog"]) {
     const control = frame.locator(selector);

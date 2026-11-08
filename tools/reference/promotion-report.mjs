@@ -3,7 +3,7 @@ import {readFile, writeFile, mkdir, readdir, lstat} from 'node:fs/promises';
 import {basename, dirname, parse, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROM_SHA1, MGBA_COMMIT} from './take-report.mjs';
-import {PROMOTION_SOURCE, PROMOTION_ITEMS, PROMOTION_UNITS, PROMOTION_CASES, PROMOTION_STAT_KEYS, promotionSetup, promotionCoreProjection} from './promotion-reference.mjs';
+import {PROMOTION_SOURCE, PROMOTION_ITEMS, PROMOTION_UNITS, PROMOTION_CASES, PROMOTION_STAT_KEYS, promotionSetup, promotionCoreProjection, assertPromotionSelectionWorld, assertPromotionControlSelectionWorld} from './promotion-reference.mjs';
 export const PROMOTION_REPORT_NAME = 'fe7-promotion-observations.json';
 export const PROMOTION_MAX_REPORT_BYTES = 262144;
 export const PROMOTION_CASE_STAGES = Object.freeze(['baseline', 'original', 'setup', 'before', 'command', 'pre-commit', 'cancel', 'cancel-replay', 'confirm', 'confirm-replay', 'proof']);
@@ -75,8 +75,8 @@ function validateDiscovery(d, complete) {
     assert(d.attempts.slice(0, -1).every(a => a.outcome !== 'promotion' && a.outcome !== 'pending'));
   }
 }
-const BRANCH_KEYS = ['inputs', 'timeline', 'beforeBattle', 'firstApplicationBattle', 'after', 'stableAfter', 'settledFrame', 'stableFrame', 'mapControl'];
-export function emptyPromotionBranch() { return {inputs: [], timeline: [], beforeBattle: null, firstApplicationBattle: null, after: null, stableAfter: null, settledFrame: null, stableFrame: null, mapControl: null}; }
+const BRANCH_KEYS = ['inputs', 'timeline', 'beforeBattle', 'firstApplicationBattle', 'firstApplicationFrame', 'after', 'stableAfter', 'settledFrame', 'stableFrame', 'mapControl'];
+export function emptyPromotionBranch() { return {inputs: [], timeline: [], beforeBattle: null, firstApplicationBattle: null, firstApplicationFrame: null, after: null, stableAfter: null, settledFrame: null, stableFrame: null, mapControl: null}; }
 export function validatePromotionBranch(b, c, f, mode, complete = true) {
   exact(b, BRANCH_KEYS); inputs(b.inputs);
   const total = b.inputs.reduce((n, i) => n + i.holdFrames + i.settleFrames, 0);
@@ -86,12 +86,13 @@ export function validatePromotionBranch(b, c, f, mode, complete = true) {
   if (b.timeline.length) { assert.equal(b.timeline[0].frame, 0); assert.deepEqual(b.timeline[0].actor, get(c.preCommit, f.unitId)); }
   for (const k of ['beforeBattle', 'firstApplicationBattle']) if (b[k] !== null) battle(b[k]);
   for (const k of ['after', 'stableAfter']) if (b[k] !== null) validatePromotionWorld(b[k]);
-  for (const k of ['settledFrame', 'stableFrame']) if (b[k] !== null) int(b[k], 0, total);
+  for (const k of ['firstApplicationFrame', 'settledFrame', 'stableFrame']) if (b[k] !== null) int(b[k], 0, total);
+  assert.equal(b.firstApplicationBattle === null, b.firstApplicationFrame === null);
   assert.equal(b.after === null, b.settledFrame === null); assert.equal(b.stableAfter === null, b.stableFrame === null);
   if (b.stableAfter !== null) { assert(b.after); assert.equal(b.stableFrame - b.settledFrame, 240); assert.deepEqual(b.stableAfter, b.after); }
-  if (mode === 'cancel') { assert.equal(b.firstApplicationBattle, null); assert(b.inputs.slice(0, b.mapControl?.selectionInputIndex ?? b.inputs.length).every(i => ['B', 'NONE', 'LEFT', 'RIGHT', 'UP', 'DOWN'].includes(i.key))); }
+  if (mode === 'cancel') { assert.equal(b.firstApplicationBattle, null); assert.equal(b.firstApplicationFrame, null); assert(b.inputs.slice(0, b.mapControl?.selectionInputIndex ?? b.inputs.length).every(i => ['B', 'NONE', 'LEFT', 'RIGHT', 'UP', 'DOWN'].includes(i.key))); }
   if (b.mapControl !== null) {
-    const m = b.mapControl; exact(m, ['unitId', 'selectionInputIndex', 'cancelInputIndex', 'selectionContext', 'after']);
+    const m = b.mapControl; exact(m, ['unitId', 'selectionInputIndex', 'cancelInputIndex', 'selectionContext', 'beforeSelectionWorld', 'selectionWorld', 'after']);
     assert(PROMOTION_UNITS.includes(m.unitId) && m.unitId !== f.unitId); assert(b.stableAfter);
     int(m.selectionInputIndex, 0, b.inputs.length - 1); int(m.cancelInputIndex, m.selectionInputIndex + 1, b.inputs.length - 1);
     assert.equal(b.inputs[m.selectionInputIndex].key, 'A'); assert.equal(b.inputs[m.cancelInputIndex].key, 'B');
@@ -99,7 +100,34 @@ export function validatePromotionBranch(b, c, f, mode, complete = true) {
     assert.equal(m.cancelInputIndex, b.inputs.length - 1);
     const startFrame = b.inputs.slice(0, m.selectionInputIndex).reduce((n, i) => n + i.holdFrames + i.settleFrames, 0); assert(startFrame >= b.stableFrame);
     context(m.selectionContext); assert.equal(m.selectionContext.activeUnitId, m.unitId); assert.equal(m.selectionContext.actorId, m.unitId); assert.equal(m.selectionContext.phase, 0); assert.equal(m.selectionContext.movementSpent, 0); assert.equal(m.selectionContext.actionCode, 0);
+    validatePromotionWorld(m.beforeSelectionWorld); assert.deepEqual(m.beforeSelectionWorld, b.stableAfter);
+    validatePromotionWorld(m.selectionWorld); assertPromotionControlSelectionWorld(m.selectionWorld, m.beforeSelectionWorld, m.unitId);
     validatePromotionWorld(m.after); assert.deepEqual(m.after, b.stableAfter); assert(!get(b.stableAfter, m.unitId).ended);
+  }
+  // Boundary snapshots are real samples, not labels that may contradict the
+  // compressed change trace. Check any boundary already claimed in a partial
+  // branch too; an absent pending boundary is never synthesized.
+  const eventAt = frame => b.timeline.find(e => e.frame === frame);
+  for (const [frameKey, worldKey] of [['settledFrame', 'after'], ['stableFrame', 'stableAfter']]) {
+    if (b[worldKey] !== null) {
+      const e = eventAt(b[frameKey]); assert(e, 'Missing sampled boundary');
+      assert.deepEqual(e.actor, get(b[worldKey], f.unitId)); assert.equal(e.context.phase, b[worldKey].phase);
+    }
+  }
+  if (b.firstApplicationFrame !== null) {
+    const first = b.timeline.find(e => e.actor.classId !== f.classId);
+    assert(first && first.actor.classId === f.linkedClassId); assert.equal(first.frame, b.firstApplicationFrame);
+    if (b.settledFrame !== null) assert(first.frame <= b.settledFrame);
+  }
+  if (b.stableAfter !== null) for (const e of b.timeline.filter(e => e.frame >= b.settledFrame && e.frame <= b.stableFrame)) {
+    assert.deepEqual(e.actor, get(b.after, f.unitId), 'Actor changed inside claimed stable interval');
+  }
+  if (b.mapControl !== null) {
+    const m = b.mapControl, selectionFrame = b.inputs.slice(0, m.selectionInputIndex + 1).reduce((n, i) => n + i.holdFrames + i.settleFrames, 0);
+    const startFrame = b.inputs.slice(0, m.selectionInputIndex).reduce((n, i) => n + i.holdFrames + i.settleFrames, 0);
+    const before = eventAt(startFrame); assert(before, 'Missing pre-selection sample'); assert.deepEqual(before.actor, get(m.beforeSelectionWorld, f.unitId));
+    const e = eventAt(selectionFrame); assert(e, 'Missing map-selection sample');
+    assert.deepEqual(e.context, m.selectionContext); assert.deepEqual(e.actor, get(m.selectionWorld, f.unitId));
   }
   if (!complete) return;
   assert(b.timeline.length >= 2 && b.beforeBattle && b.after && b.stableAfter && b.mapControl);
@@ -110,17 +138,18 @@ export function validatePromotionBranch(b, c, f, mode, complete = true) {
   assert.equal(boundaries[settledIndex + 1], b.stableFrame);
   assert.equal(b.timeline.at(-1).frame, total); assert.deepEqual(b.timeline.at(-1).actor, get(b.mapControl.after, f.unitId));
   assert(b.timeline.every(e => e.context.phase === 0));
+  for (const e of b.timeline.filter(e => e.frame >= b.settledFrame)) assert.deepEqual(e.actor, get(b.after, f.unitId));
   assert.deepEqual([b.after.phase, b.after.turn, b.after.scenario], [c.preCommit.phase, c.preCommit.turn, c.preCommit.scenario]);
   assert.deepEqual(b.after.units.filter(u => u.unitId !== f.unitId), c.preCommit.units.filter(u => u.unitId !== f.unitId));
   if (mode === 'cancel') {
-    assert.equal(b.inputs[0].key, 'B'); assert.deepEqual(b.after, c.preCommit);
+    assert.equal(b.inputs[0].key, 'B'); assert.deepEqual(b.after, c.before);
     assert(b.timeline.every(e => RESOURCE_KEYS.every(k => equal(e.actor[k], get(c.preCommit, f.unitId)[k]))));
     assert(!b.timeline.some(e => e.context.actionCode === 0x17));
   } else {
     assert.equal(b.inputs[0].key, 'A'); assert.equal(b.inputs.filter(i => i.key === 'A').length, 2); // commit + other ally selection
     assert(b.firstApplicationBattle);
     const first = b.timeline.find(e => e.actor.classId !== f.classId); assert(first && first.actor.classId === f.linkedClassId);
-    assert(b.timeline.some(e => e.context.actionCode === 0x17 && e.context.actorId === f.unitId && e.context.activeUnitId === f.unitId && e.context.selectedSlot === 0));
+    assert(b.timeline.some(e => e.frame <= first.frame && e.context.actionCode === 0x17 && e.context.actorId === f.unitId && e.context.activeUnitId === f.unitId && e.context.selectedSlot === 0));
     const u = get(b.after, f.unitId), expected = promotionCoreProjection(get(c.preCommit, f.unitId), f);
     assert.deepEqual([u.classId, u.levelByte, u.experience], [expected.classId, 1, 0]);
     for (const k of STATS) assert.equal(u.stats[k], expected.stats[k]);
@@ -133,12 +162,12 @@ export function validatePromotionBranch(b, c, f, mode, complete = true) {
   }
 }
 function validateCase(c, f) {
-  exact(c, ['id', 'status', 'failureStage', 'setupChanges', 'original', 'before', 'preCommit', 'commandInputs', 'cancel', 'cancelReplay', 'confirm', 'confirmReplay']);
+  exact(c, ['id', 'status', 'failureStage', 'setupChanges', 'original', 'before', 'commandWorld', 'preCommit', 'commandInputs', 'cancel', 'cancelReplay', 'confirm', 'confirmReplay']);
   assert(PROMOTION_CASES.includes(c.id)); assert(['observed', 'probe-error'].includes(c.status));
   const done = c.status === 'observed', stage = done ? PROMOTION_CASE_STAGES.length : PROMOTION_CASE_STAGES.indexOf(c.failureStage);
   if (done) assert.equal(c.failureStage, null); else assert(stage >= 0);
   inputs(c.commandInputs, 40);
-  for (const k of ['original', 'before', 'preCommit']) if (c[k] !== null) validatePromotionWorld(c[k]);
+  for (const k of ['original', 'before', 'commandWorld', 'preCommit']) if (c[k] !== null) validatePromotionWorld(c[k]);
   array(c.setupChanges, 8, s => { exact(s, ['unitId', 'field', 'before', 'after']); assert.equal(s.unitId, f.unitId); assert(['levelByte', 'experience', 'hp', 'inventory0', 'inventory1', 'inventory2', 'inventory3', 'inventory4'].includes(s.field)); int(s.before, 0, s.field.startsWith('inventory') ? 65535 : 255); int(s.after, 0, s.field.startsWith('inventory') ? 65535 : 255); assert.notEqual(s.before, s.after); });
   if (c.original !== null) {
     assert.deepEqual([c.original.phase, c.original.turn, c.original.scenario], [0, 1, 2]);
@@ -150,7 +179,8 @@ function validateCase(c, f) {
     const setup = promotionSetup(c.original, f, c.id); assert.deepEqual(c.setupChanges, setup.setupChanges.slice(0, c.setupChanges.length));
     if (c.before !== null) { assert.deepEqual(c.setupChanges, setup.setupChanges); assert.deepEqual(c.before, setup.before); }
   } else { assert.equal(c.setupChanges.length, 0); assert.equal(c.before, null); }
-  if (c.preCommit !== null) { assert(c.before); assert.deepEqual(c.preCommit, c.before); }
+  if (c.commandWorld !== null) { assert(c.before); assertPromotionSelectionWorld(c.commandWorld, c.before, f.unitId); }
+  if (c.preCommit !== null) { assert(c.before && c.commandWorld); assertPromotionSelectionWorld(c.preCommit, c.before, f.unitId); }
   for (const [k, order, mode] of [['cancel', 6, 'cancel'], ['cancelReplay', 7, 'cancel'], ['confirm', 8, 'confirm'], ['confirmReplay', 9, 'confirm']]) {
     if (stage < order) assert.equal(c[k], null);
     if (stage > order) assert(c[k]);
@@ -163,7 +193,8 @@ function validateCase(c, f) {
   if (stage < 3) assert.equal(c.before, null);
   if (stage > 5) assert(c.preCommit);
   if (stage < 5) assert.equal(c.preCommit, null);
-  if (stage < 4) assert.equal(c.commandInputs.length, 0);
+  if (stage < 4) { assert.equal(c.commandInputs.length, 0); assert.equal(c.commandWorld, null); }
+  if (stage > 4) assert(c.commandWorld);
   if (stage > 7) assert.deepEqual(c.cancelReplay, c.cancel);
   if (stage > 9) assert.deepEqual(c.confirmReplay, c.confirm);
 }
@@ -191,14 +222,33 @@ async function noSymlinks(path) {
     try { assert(!(await lstat(p)).isSymbolicLink(), 'Symlink paths are not publication targets'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
 }
+function canonicalPublicationPath(value) {
+  assert(typeof value === 'string' && value.length > 0 && value.length <= 4096);
+  // Reject traversal before normalization. A symlink/../ path has different
+  // kernel traversal semantics than its lexical resolve() result.
+  assert(!value.split(/[\\/]/).includes('..'), 'Traversal components are not publication paths');
+  return resolve(value);
+}
 export async function publishPromotionReport(input, output) {
-  assert.equal(basename(output), PROMOTION_REPORT_NAME); await noSymlinks(input); await noSymlinks(output);
-  const st = await lstat(input); assert(st.isFile() && !st.isSymbolicLink() && st.size <= PROMOTION_MAX_REPORT_BYTES);
-  const content = serializePromotionReport(JSON.parse(await readFile(input, 'utf8')));
-  await mkdir(dirname(output), {recursive: true}); assert.deepEqual(await readdir(dirname(output)), []);
-  await writeFile(output, content, {flag: 'wx'}); assert.deepEqual(await readdir(dirname(output)), [PROMOTION_REPORT_NAME]); assert.equal(await readFile(output, 'utf8'), content);
+  const sourcePath = canonicalPublicationPath(input), destinationPath = canonicalPublicationPath(output);
+  assert.equal(basename(destinationPath), PROMOTION_REPORT_NAME); await noSymlinks(sourcePath); await noSymlinks(destinationPath);
+  const st = await lstat(sourcePath); assert(st.isFile() && !st.isSymbolicLink() && st.size <= PROMOTION_MAX_REPORT_BYTES);
+  const content = serializePromotionReport(JSON.parse(await readFile(sourcePath, 'utf8')));
+  await mkdir(dirname(destinationPath), {recursive: true}); await noSymlinks(destinationPath);
+  assert.deepEqual(await readdir(dirname(destinationPath)), []);
+  await writeFile(destinationPath, content, {flag: 'wx'});
+  assert.deepEqual(await readdir(dirname(destinationPath)), [PROMOTION_REPORT_NAME]); assert.equal(await readFile(destinationPath, 'utf8'), content);
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  await publishPromotionReport(process.argv[2], process.argv[3]);
-  console.log('Validated one compact bounded promotion report.');
+export async function runPromotionPublisherCli(args = process.argv.slice(2)) {
+  try {
+    assert(Array.isArray(args) && args.length === 2);
+    await publishPromotionReport(args[0], args[1]);
+    console.log('Validated one compact bounded promotion report.');
+  } catch {
+    // Rejected JSON/assertion values can contain raw material. Never expose the
+    // exception object, message, stack or input path to the runner's log.
+    console.error('Promotion report publication failed. No unvalidated report was published.');
+    process.exitCode = 1;
+  }
 }
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await runPromotionPublisherCli();

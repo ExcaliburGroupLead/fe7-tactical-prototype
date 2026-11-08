@@ -410,3 +410,18 @@ ending were inspected and show the same correct layout. No canonical defect was
 found. This does not establish physical-device Safari acceptance, deployment,
 completion of the separate legacy climb, or later-head acceptance. At this
 checkpoint the source/package story jobs in the same run are still active.
+
+### Rechecked alongside the repaired native-touch story route (November 8)
+
+At `7148ad1b0b1d6be2c3572ec467554aa952eb78e1`, [run 42446282361](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42446282361)
+passed all four source cases (job `128626184283`, 2.9 minutes) and four package
+cases (job `128626184353`, 4.4 minutes). Package SHA-256:
+`677f4c974447bbacd4babe9dd56d3667aaac35d30fd2efec417aa56def648480`.
+All 24 source PNGs in artifact `13602949733` are byte-identical to the reviewed
+`9135f61` source set. In package artifact `13604230127`, 23 of 24 are identical
+to that head's package set. Viewed the changed desktop initial grid: the same
+correct layout is captured after the transient turn banner has cleared. Also
+re-viewed the current mobile grid and ending. No new canonical issue was found.
+The separate legacy story passes 28/28 in source and package at this head; its
+new Wolves ending screenshot uncovered an unrelated CSS-order overlap recorded
+in the climb verification document. That follow-up still needs later-head CI.

@@ -113,8 +113,8 @@ that routine dispatches the selected numeric promotion item to0802CC68.
 This identifies a normal item action independently of a guessed menu label.
 
 1. Select the actor at its actual coordinates and confirm its current tile,
-   without movement. Require unchanged persistent unit projections and zero
-   movement spent. Save the private command-menu checkpoint.
+   without movement. Require unchanged persistent unit projections except the
+   selected actor's source-established HIDDEN transition, and zero movement spent. Save the private command-menu checkpoint.
 2. Try at most eight command-menu row offsets. Restore that exact checkpoint
    before each candidate, use normal DOWN/A only, and try at most four A presses.
    The promotion item is first in inventory; no arbitrary item-row search is
@@ -131,7 +131,7 @@ This identifies a normal item action independently of a guessed menu label.
    the same sampled anchor. Do not manufacture a separate confirmation screen
    or branch-choice menu. The discovered last action may simply be Use.
 5. From that anchor, B backs out; allow at most four B presses to return to the
-   map. Require the original persistent projection, including all four baseline
+   map. Require the post-setup, pre-selection projection, including all four baseline
    units, phase/turn/scenario and sampled reference RNG, to remain unchanged.
    Repeat the exact cancellation inputs from the same anchor. An unchanged
    actor alone does not establish cancellation. Transient cursor/menu/action
@@ -158,7 +158,8 @@ menu-availability or save routines directly in these normal-input cases.
 ## Distinct evidence stages and honest acceptance
 
 - **Pre-confirmation / transient presentation:** real units must still equal
-  the post-setup anchor. Sample the two battle comparison records separately
+  the post-setup anchor except the selected actor's HIDDEN flag, whose actual
+  value is retained. Sample the two battle comparison records separately
   when valid. Explicit empty/unavailable records are not real-unit results;
   never copy identity or stats from an earlier record to fill a missing one.
 - **First sampled real-unit application:** record actual linked class, stats,
@@ -213,7 +214,7 @@ arrays and no arbitrary strings/dictionaries. Proposed records for review:
 - `discovery`: at most8 ordered attempts, each with `menuDowns, inputs, outcome`;
   outcome is a finite enum. Also `selectedMenuDowns, preCommitInputs` identify
   the successful path. No table contents, arbitrary logs or memory addresses.
-- Each case: `id, status, failureStage, setupChanges, original, before, preCommit,
+- Each case: `id, status, failureStage, setupChanges, original, before, commandWorld, preCommit,
   cancel, cancelReplay, confirm, confirmReplay`. Exactly two ordered cases when
   complete. Setup changes use only the stated scalar/inventory fields and must
   reconstruct `before` from the captured original projection without extras.
@@ -223,7 +224,7 @@ arrays and no arbitrary strings/dictionaries. Proposed records for review:
   carried, rescue, status, statusTurns`. Stats have exact keys `maxHp, hp, power,
   skill, speed, defense, resistance, luck`; inventory is exactly five
   `{itemId, uses}` pairs; WEXP exactly8 bytes; RNG exactly3 unsigned16 values.
-- Branch: `inputs, timeline, beforeBattle, firstApplicationBattle, after,
+- Branch: `inputs, timeline, beforeBattle, firstApplicationBattle, firstApplicationFrame, after,
   stableAfter, mapControl`. Inputs have `key, holdFrames, settleFrames` with
   key from `A/B/UP/DOWN/LEFT/RIGHT/NONE`, held0 or3, at most64 inputs and total
   frames at most6000 per branch. Trace at most32 changed derived samples with
@@ -233,7 +234,7 @@ arrays and no arbitrary strings/dictionaries. Proposed records for review:
 - Battle projections are explicitly nullable or two fixed labeled comparison
   records containing only identity/class, level/EXP, HP/stats, ranks and inventory.
   They never substitute for a world projection. `mapControl` contains only the
-  chosen control-unit ID, selection context and post-cancel world projection.
+  chosen control-unit ID, selection context/world and post-cancel world projection.
   Cancellation has no first-application battle record. Partial fields may be
   null only where the named stage has not completed; no invented zero snapshots.
 
@@ -388,3 +389,97 @@ The package is ready for the parent's code/schema/security review. There is no
 actual decoded unit/item pair or promotion outcome yet. The ninth job, baseline
 invalidation, exact-head private run and artifact review remain parent-owned
 pending steps. All previously deferred cases and live promotion guards remain.
+
+### Pre-wiring review correction: chronology and selection visibility
+
+An independent review reproduced a real validator gap: moving both first changed-
+class timeline samples to frame320 still passed while snapshots claimed promotion
+at settledFrame73/stableFrame313. The regression first failed with a missing
+expected exception. It now passes. Capture emits explicit samples at settlement,
+stability and map-control selection; validation reconciles their actual actor/
+context values, binds `firstApplicationFrame` to the first changed-class sample,
+and requires item-action identity no later than that application. Every recorded
+actor value inside the claimed240-frame stable interval must agree, including
+change-and-revert pulses. Complete branches also prohibit later actor drift.
+
+The source independently establishes that HIDDEN is not caused by distance moved.
+[UnitBeginAction080180EC](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L13648)
+unconditionally sets flag0x01 while recording the origin and zero movement.
+PlayerPhase_IdleLoop's ordinary selection branch0801C394 calls it **before** a
+destination is selected. [Selection handling0801C6C8](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L22853)
+clears that bit on B at0801C7FC; command Back through0801CA38/0801C9BC may return
+to the hidden movement-selection state first. These local source facts do not
+claim an instruction-order trace or an actual zero-move runtime observation.
+
+The old whole-world command equality was therefore overrestrictive. New
+`commandWorld`, actual `preCommit` and `mapControl.selectionWorld` retain all
+observed flags. Only the selected unit's HIDDEN difference is permitted at those
+selection boundaries; stats, ranks, inventory, other flags, other units, phase,
+turn and RNG remain exact. Cancellation must restore the complete pre-selection
+`before` world, including HIDDEN=false. It is not enough to match a still-hidden
+pre-confirmation anchor. The synthetic key-driven session now models visibility
+set/clear instead of masking this source behavior.
+
+Twenty-nine promotion tests pass, including missing/contradictory boundary samples,
+inside-interval pulses, map-context mismatch, visibility restoration and protected
+non-selection flags. A simulated pulse remains a valid partial with captured facts
+and no claimed stable result. Actual HP/ended/HAS_MOVED remain unprescribed.
+Node syntax and diff checks pass. CLI/path review findings are still pending in
+this checkpoint; ninth-job wiring remains blocked, and no emulator was run.
+
+### Pre-wiring review correction: publication paths and CLI errors
+
+Four additional adversarial regressions first failed: input and output
+`alias/../` paths traversing symlink ancestors despite lexical path checks,
+rejected raw fields echoed by the publisher CLI, and rejected reference content
+echoed by observer preflight. All four now pass.
+
+The publisher rejects parent-traversal components before normalization and uses
+the same canonical paths for every check, read, mkdir and exclusive write. It
+rechecks symlinks after directory creation and retains the exact basename,
+empty-directory, one-file and262144-byte boundaries. Both CLI entry points now
+catch failures with a fixed message and nonzero exit status. Neither prints an
+exception object, message, stack or rejected path/payload. Valid bounded partial
+capture output remains publishable; the finite error boundary does not convert
+it to success or remove it.
+
+Subprocess tests verify unknown raw fields, malformed JSON, preflight and
+serialization failures using a harmless sentinel. No rejected sentinel reaches
+stdout/stderr. Additional tests verify valid partial capture/publication and
+canonical I/O with harmless dot components. All36 promotion tests and the entire
+report/gate suite190/190 pass with no skips; all four module syntax checks and
+diff checks pass. The subprocesses use synthetic files and injected serialization,
+not an emulator/browser. Workflow and accepted baseline remain unchanged.
+
+The three required review findings are fixed, and the separate source-established
+HIDDEN correction is retained above. Parent/reviewer acceptance is still required
+before ninth-job wiring; no actual promotion observation is claimed.
+
+### Pre-wiring witness correction: prove a new ally selection
+
+Re-review supplied a no-op witness that still passed: the ally was already the
+active/subject context at the settled and stable samples, selectionWorld kept
+HIDDEN=false, and A/B changed nothing. The exact regression was reproduced as a
+missing expected exception before this correction.
+
+Map-control proof now captures `beforeSelectionWorld` immediately before A and
+requires exact equality with the stable world. The selected control ally must
+then show the source-established HIDDEN=false→true change, with all other fields
+unchanged, followed by exact B restoration to the original stable world. Explicit
+pre-A and post-A timeline samples reconcile those boundary snapshots. A stale
+active pointer is not evidence; it is harmless only when this fresh, independently
+observed visibility transition proves that A actually selected the ally.
+
+The main promotion actor's command/pre-confirmation visibility still records its
+actual value under the narrow selection-only rule. No global flag normalization,
+fixture predicate, byte cap, CLI boundary or partial-stage rule was relaxed.
+A synthetic stale-pointer/no-op A now produces a valid partial at `confirm`, not
+completed map-control evidence. Adversarial tests also reject an already-hidden
+pre-A ally, absent visibility change, omitted boundary and failed B restoration.
+
+All40 promotion tests and194/194 aggregate report/gate tests pass, plus all four
+module syntax checks and diff checks. The larger synthetic serialization fixture
+hit the operating system's single-argument size limit in one test; passing that
+fixture through stdin corrected the harness without changing publication limits.
+No emulator/browser execution or workflow/baseline change occurred. Independent
+re-review remains the next gate before any ninth-job wiring.

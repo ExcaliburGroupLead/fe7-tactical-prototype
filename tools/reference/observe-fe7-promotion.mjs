@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {startSession} from './session.mjs';
 import {ROM_SHA1, MGBA_COMMIT} from './take-report.mjs';
-import {makePromotionReader, promotionSetup, PROMOTION_SOURCE, PROMOTION_CASES} from './promotion-reference.mjs';
+import {makePromotionReader, promotionSetup, PROMOTION_SOURCE, PROMOTION_CASES, assertPromotionSelectionWorld, assertPromotionControlSelectionWorld} from './promotion-reference.mjs';
 import {emptyPromotionBranch, validatePromotionInput, validatePromotionBranch, validatePromotionReport, serializePromotionReport} from './promotion-report.mjs';
 const MASKS = {NONE: 0, A: 1, B: 2, RIGHT: 16, LEFT: 32, UP: 64, DOWN: 128};
 const input = (key, settleFrames = 40) => ({key, holdFrames: key === 'NONE' ? 0 : 3, settleFrames});
@@ -42,7 +42,9 @@ function frameSampler(ref, reader, fixture, branch, confirm) {
       assert(branch.timeline.length < 32, 'Derived timeline exceeded bounded changes');
       branch.timeline.push({frame, ...value}); last = value;
     }
-    if (confirm && actor.classId !== fixture.classId && branch.firstApplicationBattle === null) branch.firstApplicationBattle = await reader.battle();
+    if (confirm && actor.classId !== fixture.classId && branch.firstApplicationBattle === null) {
+      branch.firstApplicationBattle = await reader.battle(); branch.firstApplicationFrame = frame;
+    }
     return value;
   };
   const press = async i => {
@@ -59,21 +61,24 @@ export async function capturePromotionBranch(ref, reader, c, fixture, mode, bran
   branch.beforeBattle = await reader.battle(); await trace.sample();
   if (mode === 'confirm') await trace.press(input('A', 4800));
   else for (let n = 0; n < 4; n++) await trace.press(input('B', 100));
-  const after = await reader.world(); branch.after = after; branch.settledFrame = trace.frame();
+  const after = await reader.world(); await trace.sample(true); branch.after = after; branch.settledFrame = trace.frame();
   await trace.press(input('NONE', 240));
   const stable = await reader.world(); assert.deepEqual(stable, after, 'Promotion has not settled');
-  branch.stableAfter = stable; branch.stableFrame = trace.frame();
+  for (const e of branch.timeline.filter(e => e.frame >= branch.settledFrame)) assert.deepEqual(e.actor, actorOf(after, fixture.unitId), 'Actor changed during settling interval');
+  await trace.sample(true); branch.stableAfter = stable; branch.stableFrame = trace.frame();
   const control = stable.units.find(u => u.unitId !== fixture.unitId && !u.ended && !u.dead && !u.hidden && !u.carried && u.stats.hp > 0);
   assert(control, 'No unended allied map-control witness');
   await cursorTo(ref, control.x, control.y, trace.press);
+  const beforeSelectionWorld = await reader.world(); assert.deepEqual(beforeSelectionWorld, stable); await trace.sample(true);
   const selectionInputIndex = branch.inputs.length;
   await trace.press(input('A', 25));
-  const selectionContext = await reader.context();
+  const selectionContext = await reader.context(), selectionWorld = await reader.world();
+  assertPromotionControlSelectionWorld(selectionWorld, beforeSelectionWorld, control.unitId); await trace.sample(true);
   assert.deepEqual([selectionContext.activeUnitId, selectionContext.actorId, selectionContext.movementSpent, selectionContext.actionCode, selectionContext.phase], [control.unitId, control.unitId, 0, 0, 0]);
   const cancelInputIndex = branch.inputs.length;
   await trace.press(input('B', 100));
   const world = await reader.world(); assert.deepEqual(world, stable, 'Map-control witness changed persistent fields');
-  branch.mapControl = {unitId: control.unitId, selectionInputIndex, cancelInputIndex, selectionContext, after: world};
+  branch.mapControl = {unitId: control.unitId, selectionInputIndex, cancelInputIndex, selectionContext, beforeSelectionWorld, selectionWorld, after: world};
   await trace.sample(true);
   validatePromotionBranch(branch, c, fixture, mode);
 }
@@ -92,7 +97,7 @@ async function applySetup(ref, reader, c, fixture) {
 }
 async function discover(ref, reader, c, fixture, discovery) {
   for (let downs = 0; downs < 8; downs++) {
-    await ref.load('promotion-command'); assert.deepEqual(await reader.world(), c.before);
+    await ref.load('promotion-command'); assert.deepEqual(await reader.world(), c.commandWorld);
     const attempt = {menuDowns: downs, inputs: [], outcome: 'pending'}; discovery.attempts.push(attempt);
     for (let n = 0; n < downs; n++) await ordinaryInput(ref, input('DOWN'), attempt.inputs);
     for (let n = 0; n < 4; n++) {
@@ -108,7 +113,7 @@ async function discover(ref, reader, c, fixture, discovery) {
       const after = await reader.world();
       if (identified && changedClass) {
         attempt.outcome = 'promotion'; discovery.selectedMenuDowns = downs; discovery.preCommitInputs = attempt.inputs.slice(0, -1).map(i => ({...i}));
-        await ref.load('promotion-prepress'); assert.deepEqual(await reader.world(), c.before);
+        await ref.load('promotion-prepress'); assertPromotionSelectionWorld(await reader.world(), c.before, fixture.unitId);
         const anchor = {world: await reader.world(), context: await reader.context(), battle: await reader.battle()};
         await ref.load('promotion-command'); const replay = [];
         for (const key of discovery.preCommitInputs) await ordinaryInput(ref, key, replay);
@@ -116,7 +121,7 @@ async function discover(ref, reader, c, fixture, discovery) {
         return;
       }
       if (after.phase !== 0) { attempt.outcome = 'phase-change'; break; }
-      if (!same(after.units, c.before.units)) { attempt.outcome = 'other-effect'; break; }
+      try { assertPromotionSelectionWorld(after, c.before, fixture.unitId); } catch { attempt.outcome = 'other-effect'; break; }
     }
     if (attempt.outcome === 'pending') attempt.outcome = 'no-promotion';
   }
@@ -135,7 +140,7 @@ export async function runPromotionObservation(ref, report, suppliedReader = null
   } catch { return report; }
   report.failureStage = 'cases';
   for (const id of PROMOTION_CASES) {
-    const c = {id, status: 'probe-error', failureStage: 'baseline', setupChanges: [], original: null, before: null, preCommit: null, commandInputs: [],
+    const c = {id, status: 'probe-error', failureStage: 'baseline', setupChanges: [], original: null, before: null, commandWorld: null, preCommit: null, commandInputs: [],
       cancel: null, cancelReplay: null, confirm: null, confirmReplay: null}; report.cases.push(c);
     try {
       await ref.load('observed-baseline'); assert.deepEqual(await reader.selectFixture(), fixture);
@@ -147,11 +152,12 @@ export async function runPromotionObservation(ref, report, suppliedReader = null
       c.failureStage = 'command';
       const actor = actorOf(before, fixture.unitId), press = i => ordinaryInput(ref, i, c.commandInputs);
       await cursorTo(ref, actor.x, actor.y, press); await press(input('A', 25)); await press(input('A', 60));
-      assert.deepEqual(await reader.world(), before); assert.equal((await reader.context()).movementSpent, 0); await ref.save('promotion-command');
+      const commandWorld = await reader.world(); assertPromotionSelectionWorld(commandWorld, before, fixture.unitId);
+      assert.equal((await reader.context()).movementSpent, 0); c.commandWorld = commandWorld; await ref.save('promotion-command');
       c.failureStage = 'pre-commit';
       if (report.discovery.selectedMenuDowns === null) await discover(ref, reader, c, fixture, report.discovery);
       else { const replay = []; for (const i of report.discovery.preCommitInputs) await ordinaryInput(ref, i, replay); }
-      const preCommit = await reader.world(); assert.deepEqual(preCommit, before);
+      const preCommit = await reader.world(); assertPromotionSelectionWorld(preCommit, before, fixture.unitId);
       assert.deepEqual(await reader.context(), {activeUnitId: fixture.unitId, actorId: fixture.unitId, selectedSlot: 0, actionCode: 0, movementSpent: 0, phase: 0});
       c.preCommit = preCommit; await ref.save('promotion-confirm');
       for (const [key, stage, mode, original] of [['cancel', 'cancel', 'cancel', null], ['cancelReplay', 'cancel-replay', 'cancel', 'cancel'], ['confirm', 'confirm', 'confirm', null], ['confirmReplay', 'confirm-replay', 'confirm', 'confirm']]) {
@@ -183,4 +189,13 @@ async function main() {
   console.log(`Promotion capture ${report.status}; only bounded derived facts were retained.`);
   if (report.status !== 'complete') process.exitCode = 1;
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await main();
+export async function runPromotionCli(execute = main) {
+  try { await execute(); }
+  catch {
+    // Preflight, serialization and close failures must not echo rejected raw
+    // values through Node's default assertion/JSON stack formatting.
+    console.error('Promotion capture failed. No unvalidated report was published.');
+    process.exitCode = 1;
+  }
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await runPromotionCli();

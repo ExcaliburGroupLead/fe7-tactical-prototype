@@ -49,6 +49,20 @@ export function decodePromotionUnit(b, p, j) {
     ended: !!(flags & 2), hasMoved: !!(flags & 64), dead: !!(flags & 4), hidden: !!(flags & 1), carrying: !!(flags & 16), carried: !!(flags & 32),
     rescue: b[0x1b], status: b[0x30] & 15, statusTurns: b[0x30] >>> 4};
 }
+/** UnitBeginAction sets HIDDEN before movement. Keep the captured flag; only
+ * that selected unit's visibility may differ at selection/menu boundaries. */
+export function assertPromotionSelectionWorld(actual, before, unitId) {
+  const expected = structuredClone(before), old = expected.units.find(u => u.unitId === unitId), selected = actual.units.find(u => u.unitId === unitId);
+  assert(old && selected && old.hidden === false && typeof selected.hidden === 'boolean');
+  old.hidden = selected.hidden;
+  assert.deepEqual(actual, expected);
+}
+/** A map-control witness must observe a fresh selection, not merely a stale
+ * active-unit pointer: UnitBeginAction changes this ally's HIDDEN false→true. */
+export function assertPromotionControlSelectionWorld(actual, before, unitId) {
+  assertPromotionSelectionWorld(actual, before, unitId);
+  assert.equal(actual.units.find(u => u.unitId === unitId).hidden, true);
+}
 export function promotionCoreProjection(unit, fixture) {
   const result = structuredClone(unit); result.classId = fixture.linkedClassId; result.levelByte = 1; result.experience = 0;
   CORE_KEYS.forEach((key, i) => { result.stats[key] = Math.min(unit.stats[key] + fixture.targetBonuses[i], fixture.targetCaps[i]); });
