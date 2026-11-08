@@ -61,7 +61,7 @@ const specs = [
   { id: "mounted-ended-donor", receiverId: 3, passengerId: 1, endedDonor: true },
   { id: "mounted-ended-passenger", receiverId: 3, passengerId: 1, endedPassenger: true },
 ];
-const report = { schemaVersion: 1, kind: "fe7-take-exploratory", status: "complete", capturedAt: new Date().toISOString(),
+const report = { schemaVersion: 2, kind: "fe7-take-exploratory", status: "complete", capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : null,
   reference: previous.reference, emulator: { version: ref.ready.version, sourceCommit: MGBA_COMMIT },
   provenance: { baselineSha256: digest(baseline), historicalManifestSha256: digest(previousBytes) }, cases: [] };
@@ -72,7 +72,7 @@ try {
   assert.deepEqual([play[14], play[15], play[16], play[20] & 64, play[27]], [12, 0, 1, 0, 2]);
   for (const spec of specs) {
     const entry = { id: spec.id, status: "observed", receiverId: spec.receiverId, donorId: 2, passengerId: spec.passengerId,
-      receiverAid: 0, setupChanges: [], before: [], takeAttempts: [], takeFound: false, afterTake: [], continuations: [] };
+      receiverAid: 0, setupChanges: [], before: [], beforeCommand: [], takeAttempts: [], takeFound: false, afterTake: [], cancelAttempt: null, continuations: [] };
     report.cases.push(entry);
     try {
       await ref.load("observed-baseline");
@@ -102,15 +102,39 @@ try {
       const actor = await unit(spec.receiverId);
       await cursor(actor.x, actor.y); await press("A", 25); await cursor(14, 10); await press("A", 60);
       await ref.save("take-command");
+      entry.beforeCommand = await snapshot();
       // Bounded normal-input menu candidates. A missing transfer is explicitly
       // not proof of universal ineligibility; no command names are guessed.
       for (let menuDowns = 0; menuDowns < 8; menuDowns++) {
         await ref.load("take-command");
-        const inputs = [...Array(menuDowns).fill("DOWN"), "A", "A"];
-        await sequence(inputs);
-        const after = await snapshot(), found = transferred(after, entry);
-        entry.takeAttempts.push({ menuDowns, inputs, transferred: found });
-        if (found) { entry.takeFound = true; entry.afterTake = after; await ref.save("take-committed"); break; }
+        const menuInputs = Array(menuDowns).fill("DOWN"), inputs = [...menuInputs, "A", "A"];
+        await sequence(menuInputs);
+        // Reads advance no frames: distinguish movement/menu effects, the first
+        // selection press and the second confirmation press without guessing
+        // which press actually performs the transfer.
+        const beforeSelection = await snapshot();
+        await press("A", 180); const afterSelection = await snapshot();
+        await press("A", 180); const after = await snapshot(), found = transferred(after, entry);
+        entry.takeAttempts.push({ menuDowns, inputs, beforeSelection, afterSelection, after, transferred: found });
+        if (found) {
+          entry.takeFound = true; entry.afterTake = after;
+          // Take must not silently heal, spend an item or change base capacity.
+          // Position/ended/visibility/link changes remain observations, not
+          // expectations copied from our provisional implementation.
+          const resources = units => units.map(({ id, hp, maxHp, con, mov, inventory }) => ({ id, hp, maxHp, con, mov, inventory }));
+          assert.deepEqual(resources(after), resources(beforeSelection));
+          await ref.save("take-committed");
+          await ref.load("take-command"); await sequence(menuInputs);
+          const cancelBefore = await snapshot();
+          await press("A", 180); const cancelSelection = await snapshot();
+          await press("B", 40); const afterCancel = await snapshot();
+          await press("B", 100); const afterBack = await snapshot();
+          entry.cancelAttempt = { inputs: [...menuInputs, "A", "B", "B"], beforeSelection: cancelBefore,
+            afterSelection: cancelSelection, afterCancel, afterBack, transferBeforeCancel: transferred(cancelSelection, entry) };
+          assert.deepEqual(cancelBefore, beforeSelection);
+          assert.deepEqual(cancelSelection, afterSelection);
+          break;
+        }
       }
       if (!entry.takeFound) { console.log(`OBSERVED ${entry.id}: no Take transfer in bounded candidate inputs`); continue; }
       for (const kind of ["back", "drop-candidate", "trade-candidate"]) {

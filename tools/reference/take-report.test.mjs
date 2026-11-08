@@ -65,3 +65,64 @@ test("Linux strict-C11 driver build exposes the POSIX path limit", { skip: proce
   });
   assert.equal(result.error, undefined); assert.equal(result.status, 0, result.stderr);
 });
+
+// Synthetic sanitizer fixtures only, not reference observations.
+const confirmation = () => {
+  const report = fixture(); report.schemaVersion = 2; report.status = "complete";
+  const before = [1, 2, 3, 4].map(id => ({ ...unit(), id, x: 12 + id, y: 10,
+    carrying: id === 2, carried: id === 1, hidden: id === 1, rescue: id === 1 ? 2 : id === 2 ? 1 : 0,
+    inventory: Array.from({ length: 5 }, (_, index) => ({ itemId: index === 0 ? 9 : 0, uses: index === 0 ? 40 : 0 })) }));
+  const command = structuredClone(before); command[2].x = 14;
+  const after = structuredClone(command);
+  Object.assign(after[0], { rescue: 3, ended: true, x: 14, y: 10 });
+  Object.assign(after[1], { rescue: 0, carrying: false });
+  Object.assign(after[2], { rescue: 1, carrying: true });
+  report.cases = [{ ...observed(), before, beforeCommand: command, afterTake: after,
+    takeAttempts: [{ menuDowns: 0, inputs: ["A", "A"], beforeSelection: structuredClone(command),
+      afterSelection: structuredClone(command), after: structuredClone(after), transferred: true }],
+    cancelAttempt: { inputs: ["A", "B", "B"], beforeSelection: structuredClone(command), afterSelection: structuredClone(command),
+      afterCancel: structuredClone(command), afterBack: structuredClone(before), transferBeforeCancel: false }, continuations: [] }];
+  return report;
+};
+test("v2 keeps command, selection, confirmation and cancellation facts separate", () => {
+  const report = confirmation(), before = JSON.stringify(report);
+  assert.equal(validateTakeReport(report), report); assert.equal(JSON.stringify(report), before);
+  assert.equal(report.cases[0].takeAttempts[0].beforeSelection[0].ended, false);
+  assert.equal(report.cases[0].afterTake[0].ended, true);
+  // A candidate may transfer on the first press: its cancellation flag must
+  // describe that fact, not automatically claim B was an uncommitted cancel.
+  const early = confirmation(), entry = early.cases[0];
+  entry.takeAttempts[0].afterSelection = structuredClone(entry.afterTake);
+  entry.cancelAttempt.afterSelection = structuredClone(entry.afterTake);
+  entry.cancelAttempt.transferBeforeCancel = true;
+  validateTakeReport(early);
+});
+test("v2 rejects missing snapshots, extra fields, inconsistent transfer flags and forged input paths", () => {
+  const mutations = [
+    entry => { delete entry.beforeCommand; },
+    entry => { entry.beforeCommand = []; },
+    entry => { entry.beforeCommand[0].rawBytes = [1, 2]; },
+    entry => { entry.takeAttempts[0].beforeSelection.pop(); },
+    entry => { entry.takeAttempts[0].afterSelection[1].id = 1; },
+    entry => { entry.takeAttempts[0].afterSelection[0].inventory.pop(); },
+    entry => { entry.takeAttempts[0].after[0].screenshot = "raw"; },
+    entry => { entry.takeAttempts[0].transferred = false; },
+    entry => { entry.takeAttempts[0].inputs = ["B", "A"]; },
+    entry => { entry.afterTake[0].hp--; },
+    entry => { entry.cancelAttempt = null; },
+    entry => { entry.cancelAttempt.afterCancel[0].log = "raw"; },
+    entry => { entry.cancelAttempt.inputs.push("A"); },
+    entry => { entry.cancelAttempt.transferBeforeCancel = true; },
+  ];
+  for (const mutate of mutations) { const report = confirmation(); mutate(report.cases[0]); assert.throws(() => validateTakeReport(report)); }
+});
+test("v2 distinguishes bounded negative search and partial capture from confirmation", () => {
+  const negative = confirmation(), entry = negative.cases[0];
+  entry.takeFound = false; entry.afterTake = []; entry.cancelAttempt = null;
+  entry.takeAttempts[0].after = structuredClone(entry.beforeCommand); entry.takeAttempts[0].transferred = false;
+  validateTakeReport(negative);
+  const partial = confirmation(); partial.status = "partial";
+  partial.cases[0].status = "probe-error"; partial.cases[0].cancelAttempt = null;
+  validateTakeReport(partial);
+  partial.status = "complete"; assert.throws(() => validateTakeReport(partial));
+});
