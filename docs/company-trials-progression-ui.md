@@ -13,7 +13,7 @@ presents committed facts and persists an independently versioned campaign.
 - [x] Menu, Continue, recovery/session-only, replacement and edition switching.
 - [x] Display committed level/EXP, numeric rank and level/rank results.
 - [x] Actual-controller plans, malformed saves and interruption/unit checks.
-- [ ] Author source/package browser input acceptance and obtain private CI results.
+- [x] Author source/package browser input acceptance and obtain private CI results.
 
 Authored class/growth balance and prototype RNG must remain labeled; no named GoT
 cast assignment, tutorial fate change, ROM-identical RNG claim or deployment.
@@ -77,3 +77,39 @@ fix any input/layout issue, then rerun affected source/package gates. Eight test
 list entries are not eight browser passes. Physical Safari/mobile and hosting
 permission remain separate gates. Full shared-engine completion, promotion and
 the pending tutorial fate choice are not claimed by this UI checkpoint.
+
+
+## Exact-head browser acceptance and visual review
+
+Private run [42443683451](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42443683451)
+at `9135f61cfd9d818cca9b34cd4344b5fe47c0ac81` passes **44/44 source tactics** and
+**42/42 immutable-package tactics**. Each includes all eight new progression
+cases on Chromium desktop and emulated touch. These are actual input runs, not
+discovery counts. No failures, skips or flaky results appear in either summary.
+
+The progression cases complete all three trials with carried advancement,
+item uses, RNG and operation sequence; reload/Continue and carried checkpoint
+replay remain exact. Forecast/cancel, repeated native confirmation, Skip,
+animation reload, edition switching and corrupt-save session-only/replacement
+flows pass. Older save bytes remain unchanged under the tested flows.
+
+Inspected ten source PNGs and the two differing package receipt PNGs. The other
+eight package PNGs match source bytes exactly. Results show each victory and
+carried levels/EXP, including Mara and Alder at level 3 after Beacon Road.
+Desktop/touch receipts show committed EXP/WEXP and growth without replaying
+awards. Neutral authored balance and disabled promotions remain labeled. The
+battle grid and controls remain usable; longer briefing text uses the existing
+scrolling panel on touch. No new progression UI defect was found.
+
+The immutable package has 142 production files, 146 served files and 149 total
+packaged files. All 146 successful HTTP hashes match its manifest; six protected
+routes return 403. Browser exit is zero. The 13,124,058-byte runtime ZIP hash is
+`d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17`.
+Artifact ZIP digests, job IDs and reviewed PNG hashes are retained in the
+[sanitized validation report](reference/company-trials-ui-validation-2026-11-08.json).
+No raw logs, game saves, reference inputs or artifact archives are committed.
+
+This documentation update does not rerun or extend the accepted revision.
+Later shared-engine/UI changes need their affected gates again. Physical devices,
+Safari, complete shared-engine scope, promotion, the tutorial fate choice and
+hosting permission remain outside this progression acceptance.

@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { startSession } from "./session.mjs";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
-import { GIVE_SOURCE, GIVE_SPECS, makeGiveReader, giveIdentityObserved, giveTransferObserved, giveInput, recordGiveStep } from "./give-reference.mjs";
+import { GIVE_SOURCE, GIVE_SPECS, readCantoGeometry, makeGiveReader, giveIdentityObserved, giveTransferObserved, giveInput, recordGiveStep } from "./give-reference.mjs";
 import { serializeGiveReport } from "./give-report.mjs";
 
 const directory = ".local-reference/fe7-us";
@@ -13,12 +13,14 @@ assert.deepEqual(previous.reference, { game: "FE7", region: "US", route: "Eliwoo
 assert(previous.checks.length === 23 && previous.checks.every(c => c.passed));
 const ref = await startSession({ rom: process.argv[2], directory, log: `give-${Date.now()}.jsonl` });
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
-const report = { schemaVersion: 1, kind: "fe7-give-exploratory", status: "partial", capturedAt: new Date().toISOString(),
+const report = { schemaVersion: 2, cantoGeometry: null, kind: "fe7-give-exploratory", status: "partial", capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : null,
   reference: previous.reference, emulator: { version: ref.ready.version, sourceCommit: MGBA_COMMIT },
   provenance: { baselineSha256: digest(baseline), historicalManifestSha256: digest(previousBytes), source: GIVE_SOURCE }, cases: [] };
 
 try {
+  // Same pinned reference session; only a finite derived geometry fact is published.
+  report.cantoGeometry = await readCantoGeometry(ref.read);
   for (const spec of GIVE_SPECS) {
     const c = { ...spec, status: "probe-error", failureStage: "baseline", setupChanges: [], before: null, afterActorSelection: null,
       commandInputs: [], beforeCommand: null, attempts: [], selectedMenuDowns: null,

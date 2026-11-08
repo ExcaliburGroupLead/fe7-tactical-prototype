@@ -135,8 +135,13 @@ function observedProof(c, spec) {
 }
 
 export function validateGiveReport(r) {
-  exact(r, ["schemaVersion", "kind", "status", "capturedAt", "sourceCommit", "reference", "emulator", "provenance", "cases"]);
-  assert.equal(r.schemaVersion, 1); assert.equal(r.kind, "fe7-give-exploratory"); assert(["complete", "partial"].includes(r.status));
+  assert(r && [1, 2].includes(r.schemaVersion), "Unsupported Give schema");
+  exact(r, ["schemaVersion", "kind", "status", "capturedAt", "sourceCommit", "reference", "emulator", "provenance", "cases", ...(r.schemaVersion === 2 ? ["cantoGeometry"] : [])]);
+  if (r.schemaVersion === 2) {
+    if (r.cantoGeometry === null) assert.equal(r.status, "partial", "Complete Give report requires geometry fact");
+    else { exact(r.cantoGeometry, ["orthogonalNeighborSet"]); bool(r.cantoGeometry.orthogonalNeighborSet); }
+  }
+  assert.equal(r.kind, "fe7-give-exploratory"); assert(["complete", "partial"].includes(r.status));
   assert.equal(new Date(r.capturedAt).toISOString(), r.capturedAt); if (r.sourceCommit !== null) hash(r.sourceCommit, 40);
   assert.deepEqual(r.reference, { game: "FE7", region: "US", route: "Eliwood", difficulty: "Normal", romSha1: ROM_SHA1 });
   exact(r.emulator, ["version", "sourceCommit"]); assert.equal(r.emulator.sourceCommit, MGBA_COMMIT);

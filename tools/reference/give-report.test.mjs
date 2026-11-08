@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, symlink } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
-import { GIVE_SOURCE, GIVE_SPECS, makeGiveReader, giveIdentityObserved, giveTransferObserved, giveInput, recordGiveStep } from "./give-reference.mjs";
+import { GIVE_SOURCE, GIVE_SPECS, readCantoGeometry, makeGiveReader, giveIdentityObserved, giveTransferObserved, giveInput, recordGiveStep } from "./give-reference.mjs";
 import { GIVE_REPORT_NAME, GIVE_MAX_REPORT_BYTES, validateGiveReport, serializeGiveReport, publishGiveReport } from "./give-report.mjs";
 
 // Entirely synthetic boundary fixtures. These are not FE7 observations.
@@ -220,4 +220,52 @@ test("observer never calls a transfer routine, captures raw artifacts or changes
   assert.match(s, /downs < 8/); assert.match(s, /recordGiveStep/); assert.match(s, /ref\.load\("give-command"\)/);
   assert.match(s, /serializeGiveReport\(report\)/); assert.match(s, /assert\.deepEqual\(c\.confirmReplay, c\.confirmTrace\)/);
   assert.match(s, /assert\.deepEqual\(c\.cancelReplay, c\.cancelTrace\)/);
+});
+
+
+test("Canto geometry projection returns only set equality, never table content", async () => {
+  const literal = Buffer.alloc(4); literal.writeUInt32LE(0x081c3b6c);
+  for (const [values, expected] of [
+    [[1,0,255,0,0,1,0,255], true], [[0,255,0,1,255,0,1,0], true],
+    [[1,1,255,255,1,255,255,1], false], [[1,0,1,0,0,1,0,255], false],
+    [[0,0,255,0,0,1,0,255], false], [[2,0,254,0,0,2,0,254], false]
+  ]) {
+    const calls = [];
+    const result = await readCantoGeometry(async (address, size) => {
+      calls.push([address, size]); return address === 0x080186ec ? literal : Buffer.from(values);
+    });
+    assert.deepEqual(calls, [[0x080186ec,4],[0x081c3b6c,8]]);
+    assert.deepEqual(result, {orthogonalNeighborSet: expected});
+    assert.equal(JSON.stringify(result), `{"orthogonalNeighborSet":${expected}}`);
+  }
+  await assert.rejects(readCantoGeometry(async () => Buffer.alloc(4)), /layout/);
+  await assert.rejects(readCantoGeometry(async address => address === 0x080186ec ? literal : Buffer.alloc(7)), /Incomplete/);
+});
+test("Give schema2 geometry is exact and schema1 stays unchanged", () => {
+  const legacy = fixture(), bytes = serializeGiveReport(legacy);
+  assert.equal(serializeGiveReport(JSON.parse(bytes)), bytes);
+  for (const observed of [true, false]) {
+    const r = {...fixture(), schemaVersion: 2, cantoGeometry: {orthogonalNeighborSet: observed}};
+    assert.deepEqual(JSON.parse(serializeGiveReport(r)), r);
+    for (const geometry of [null, {}, true, {orthogonalNeighborSet: 1},
+      {orthogonalNeighborSet: true, offsets: [[1,0]]}, {orthogonalNeighborSet: true, bytes: '0000'}]) {
+      assert.throws(() => validateGiveReport({...r, cantoGeometry: geometry}));
+    }
+    assert.throws(() => validateGiveReport({...r, schemaVersion: 1}));
+    assert.throws(() => validateGiveReport({...r, schemaVersion: 3}));
+  }
+  const partial = {...fixture(), schemaVersion: 2, status: 'partial', cases: [], cantoGeometry: null};
+  assert.equal(validateGiveReport(partial), partial);
+  assert.throws(() => validateGiveReport({...partial, status: 'complete'}));
+});
+test("Give schema2 publication preserves the existing single-file boundary", async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'give-geometry-'));
+  try {
+    const r = {...fixture(), schemaVersion: 2, cantoGeometry: {orthogonalNeighborSet: true}};
+    const source = join(dir, 'input.json'), target = join(dir, 'out', GIVE_REPORT_NAME);
+    await writeFile(source, serializeGiveReport(r)); await publishGiveReport(source, target);
+    assert.equal(await readFile(target, 'utf8'), serializeGiveReport(r));
+    assert.deepEqual(await readdir(join(dir, 'out')), [GIVE_REPORT_NAME]);
+    assert(Buffer.byteLength(await readFile(target)) <= GIVE_MAX_REPORT_BYTES);
+  } finally { await rm(dir, {recursive: true, force: true}); }
 });

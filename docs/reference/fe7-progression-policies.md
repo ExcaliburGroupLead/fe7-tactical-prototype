@@ -207,6 +207,14 @@ rank transfer and level1/EXP0 reset. There is no combat single-S scan in this
 routine. See `fe7-promotion-policy.md` for strict input bounds and outstanding
 final-action/HP/eligibility/item/cancel/save gates. This is not live promotion.
 
+Later [promotion application source review](fe7-promotion-application-contract.md)
+establishes signed level>=10 plus item/route-specific class-list membership,
+ordinary one-use update/compaction, HAS_MOVED (not a status effect), separate
+event callers and differing save-load HP behavior. Class-list contents and
+process scheduling remain incbin-only. Promotion already mutates the real unit
+before presentation, so generic battle application must not double its bonuses
+or restore stale pre-consumption inventory. No live promotion is enabled.
+
 ## Correction: battle offset0x52 is not an item rank
 
 Direct write-site tracing in the pinned source establishes this as a per-battle

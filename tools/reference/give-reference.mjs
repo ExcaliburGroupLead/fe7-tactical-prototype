@@ -107,3 +107,15 @@ export async function recordGiveStep(ref, reader, input) {
   }
   return { ...input, events, after: await reader.snapshot() };
 }
+
+/** Bounded derived fact only. Never return table bytes, offsets or addresses.
+ * The pinned session has already verified the authorized ROM hash. */
+export async function readCantoGeometry(read) {
+  const literal = Buffer.from(await read(0x080186ec, 4));
+  assert(literal.length === 4 && literal.readUInt32LE() === 0x081c3b6c, 'Unexpected pinned Canto geometry layout');
+  const table = Buffer.from(await read(0x081c3b6c, 8));
+  assert(table.length === 8, 'Incomplete pinned Canto geometry');
+  const pairs = Array.from({length: 4}, (_, i) => `${table.readInt8(i * 2)},${table.readInt8(i * 2 + 1)}`).sort();
+  const expected = ['1,0', '-1,0', '0,1', '0,-1'].sort();
+  return {orthogonalNeighborSet: pairs.every((pair, i) => pair === expected[i])};
+}

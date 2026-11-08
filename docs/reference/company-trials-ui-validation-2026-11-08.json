@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "date": "2026-11-08",
+  "head": "9135f61cfd9d818cca9b34cd4344b5fe47c0ac81",
+  "runId": 42443683451,
+  "runUrl": "https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42443683451",
+  "source": {
+    "jobId": 128618291890,
+    "tests": 44,
+    "passed": 44,
+    "newProgressionCases": 8,
+    "artifactId": 13602569442,
+    "artifactSha256": "253f760871cf8760472150147165a0a79eb7671a1dca98971f9427a94cdd59a4"
+  },
+  "package": {
+    "jobId": 128618291867,
+    "tests": 42,
+    "passed": 42,
+    "newProgressionCases": 8,
+    "artifactId": 13603370066,
+    "artifactSha256": "93e9379496349483919bee95bb11c018f983b18df5298708e20523ad2d81ee1a",
+    "runtimeZipSha256": "d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17",
+    "runtimeZipBytes": 13124058,
+    "productionFiles": 142,
+    "servedFiles": 146,
+    "packagedFiles": 149,
+    "successfulHttpHashes": 146,
+    "protectedHttp403s": 6,
+    "browserExit": 0
+  },
+  "visualReview": {
+    "sourceImagesInspected": 10,
+    "packageImagesInspected": 2,
+    "additionalIdenticalPackageImages": 8,
+    "findings": "Readable level/EXP and committed EXP/WEXP/growth receipts on desktop/touch; all three trials visibly complete; neutral authored balance and disabled promotions labeled; no new progression UI defect found. Long briefing text scrolls inside its panel on touch.",
+    "screenshots": [
+      {
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-1-results.png",
+        "width": 1280,
+        "height": 1000,
+        "sourceSha256": "f00ea33353cc3aaa14518b0aece38a50fe89fbf1dbcc602443801c8814d60b1a",
+        "packageSha256": "f00ea33353cc3aaa14518b0aece38a50fe89fbf1dbcc602443801c8814d60b1a",
+        "identical": true
+      },
+      {
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-2-results.png",
+        "width": 1280,
+        "height": 1000,
+        "sourceSha256": "a90262385c9aa3b4808f38d6c2736cf60caa2b47f1ef55c5ebfb1cde53458982",
+        "packageSha256": "a90262385c9aa3b4808f38d6c2736cf60caa2b47f1ef55c5ebfb1cde53458982",
+        "identical": true
+      },
+      {
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-3-results.png",
+        "width": 1280,
+        "height": 1000,
+        "sourceSha256": "1d9eba473aac0c0e25441bfe2235a33652279fdaf69b74458ac0408c0f4dcb91",
+        "packageSha256": "1d9eba473aac0c0e25441bfe2235a33652279fdaf69b74458ac0408c0f4dcb91",
+        "identical": true
+      },
+      {
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-1-results.png",
+        "width": 390,
+        "height": 844,
+        "sourceSha256": "4ff0b2cd4b272e055fe3ea20f3ec34aefb694fcebb5f9308e5f783496e5a9108",
+        "packageSha256": "4ff0b2cd4b272e055fe3ea20f3ec34aefb694fcebb5f9308e5f783496e5a9108",
+        "identical": true
+      },
+      {
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-2-results.png",
+        "width": 390,
+        "height": 844,
+        "sourceSha256": "1e8bb3823034175df4537ac8a78875ccc50ee08a4e816864231f1ad665a269bf",
+        "packageSha256": "1e8bb3823034175df4537ac8a78875ccc50ee08a4e816864231f1ad665a269bf",
+        "identical": true
+      },
+      {
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-3-results.png",
+        "width": 390,
+        "height": 844,
+        "sourceSha256": "9ffc03d62f109a4f3274d40151c4f9e3ad93f3f042b84526cf6e92b97e9db0cf",
+        "packageSha256": "9ffc03d62f109a4f3274d40151c4f9e3ad93f3f042b84526cf6e92b97e9db0cf",
+        "identical": true
+      },
+      {
+        "case": "release-progression-progre-c506b-avigation-never-award-twice-chromium-desktop",
+        "file": "progression-committed-receipt.png",
+        "width": 1280,
+        "height": 1000,
+        "sourceSha256": "6db227f7227d036b1f10e9ff16c9919eb67fb95eede4271a666b9fcd0ace13b0",
+        "packageSha256": "fe826f566c3f07edc57b378429ad80ae919fe5a03a21ecfe5e9bc0e2b12f1d00",
+        "identical": false
+      },
+      {
+        "case": "release-progression-progre-c506b-avigation-never-award-twice-chromium-touch",
+        "file": "progression-committed-receipt.png",
+        "width": 390,
+        "height": 844,
+        "sourceSha256": "c6568455af12d419e549ff4c8a7d96d74ba8af1bc66e9b97c45de1ea445fed85",
+        "packageSha256": "9ef2137881e2ff96ca9729639a52ea2c3a8d03d0e9dfe160f92638a70b0b0451",
+        "identical": false
+      },
+      {
+        "case": "release-progression-unknow-3f0ae-y-and-cancelled-replacement-chromium-desktop",
+        "file": "progression-explicit-recovery.png",
+        "width": 1280,
+        "height": 1000,
+        "sourceSha256": "4a2ec3c6ef29fb2771edd82177c6f72c2f0cd3fdf41568ccf11a7d5c2c87d717",
+        "packageSha256": "4a2ec3c6ef29fb2771edd82177c6f72c2f0cd3fdf41568ccf11a7d5c2c87d717",
+        "identical": true
+      },
+      {
+        "case": "release-progression-unknow-3f0ae-y-and-cancelled-replacement-chromium-touch",
+        "file": "progression-explicit-recovery.png",
+        "width": 390,
+        "height": 844,
+        "sourceSha256": "9e1c52d2820052d99a84791fcb979f5dbd27e763d7e5fee9a22d905b6f12e41c",
+        "packageSha256": "9e1c52d2820052d99a84791fcb979f5dbd27e763d7e5fee9a22d905b6f12e41c",
+        "identical": true
+      }
+    ]
+  },
+  "limits": [
+    "Chromium desktop and emulated touch only; not physical Safari/mobile.",
+    "No deployment or full shared-engine completion claimed.",
+    "Later code changes require affected checks again."
+  ]
+}

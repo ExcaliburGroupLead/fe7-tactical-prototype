@@ -2,59 +2,46 @@
 
 ## Latest validation checkpoint
 
-- Give implementation `13c6493`: **1,055/1,055 units across88 files**, TypeScript
-  and guarded142-file build pass. New normal-input browser cases are authored
-  and discovered, not executed. Remaining transfer/Canto caveats stay explicit.
-- Exact9135f61 canonical tower source/package each pass **4/4**; actual
-  desktop/touch grid, movement, command, portrait, journal/pause, recovery/menu
-  and ending PNGs are inspected with no new defect. Artifacts13602103598 and
-  13602543831; package SHA256
-  `d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17`.
-  Story/progression jobs remain active, so complete browser acceptance is not claimed.
+- Independent review of13c6493 reproduced two failing Give edge regressions:
+  direct API post-Give Trade bypass, and carried passenger terrain/save rejection.
+  Repairs and strict negative cases are in progress; no full Give acceptance claim.
+- Schema2 Give observation adds only a derived orthogonal geometry boolean,
+  preserving historical schema1 bytes and the same sanitized artifact boundary.
+  Execution of that new fact is pending; live Canto remains unchanged.
 
-- Latest isolated code `d6305cf`: **1,044/1,044 units across86 files**,
+- Published Give code7247f5c corresponds to locally checked13c6493 plus docs.
+  Exact isolated implementation: **1,055/1,055 units across 88 files**,
   **151/151 report/gate tests**, TypeScript and guarded142-file build pass.
-  New poison queue/HP helpers do not connect live scheduling, RNG or death effects.
-- `9135f61` mechanics run42443683448 passed **all eight actual observers** plus
-  the cheap gate. All compact sanitized reports validate complete, with executed
-  merge `0e78cbb41bae8f31e7de0b80711562e327b6f655` and verified base/head parents.
-  Give artifact13602732679 contains one268,161-byte JSON, SHA256
+- Exact9135f61 browser run 42443683451: **44/44 source tactics** and **42/42
+  package tactics** pass, including the eight progression desktop/touch cases.
+  Reviewed10 source PNGs and2 different package receipts;8 remaining package
+  PNGs are byte-identical. All 3 victories, readable carried levels/EXP/WEXP,
+  replay/next controls and usable grids verified with no new defect.
+- Same head: canonical source/package each **4/4** and actual desktop/touch
+  grid, movement/commands, portraits, Journal/pause, recovery/menu and endings
+  inspected. Artifacts13602103598 and13602543831.
+- Package receipt:142 production/146 served files;152HTTP checks,146×200 and
+  6private403; browserExit0. ZIP SHA256
+  `d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17`.
+- Story jobs remain active at9135f61; full source/package browser acceptance is
+  not claimed. Native-touch/Secrets CSS repairs still need their story result.
+- Newer Give normal-input browser cases are authored/discovered, not executed.
+  Current-head browser and full final reference acceptance remain required.
+- Exact9135f61 mechanics run 42443683448: gate + **all8 actual observers** pass,
+  no skips, all compact reports independently complete. Executed merge
+  `0e78cbb41bae8f31e7de0b80711562e327b6f655` has verified base579d406/head9135f61.
+  Complete job/artifact details: [reference acceptance](reference/fe7-reference-acceptance-2026-11-08.md).
+- Give artifact13602732679 contains268,161-byte sanitized JSON, SHA256
   `d6a46da99497e5f28a8bc0711089c76666a1c698d7bf0715e65eda789217faf1`.
-  Its four scenarios prove bounded transfer/Back/cancel behavior with exact replay,
-  not every unsupported transfer/Canto/status edge. Browser run42443683451 is
-  still active. Baseline bookkeeping changes will force another full reference run.
-
-- Exact isolated committed code `4922dc2`: **1,014/1,014 unit tests across
-  85 files**, **151/151 report/gate tests**, TypeScript and guarded **142-file
-  production build** pass. Existing bundle-size warning is non-failing.
-- New Company Trials progression UI, v2 namespace/checkpoint/recovery and
-  carried rewards/inventory/RNG have 22 dedicated UI/service unit cases and
-  eight authored real-input desktop/touch browser cases. Browser execution and
-  screenshot inspection are pending on the new head.
-- The new single-catalog release allowlist does not expose reference inputs,
-  broad source modules or arbitrary content. All other packaging guards remain.
-- `bd14909` mechanics [run 42435197933](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197933):
-  **all seven actual observers pass**. Staff is 3/3 exact replay. Poison
-  boundaries are 4/4 including HP1→0+DEAD after a bounded normal-input
-  continuation. This does not establish general death scheduling/Game Over.
-- `bd14909` browser [run 42435197945](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197945):
-  source/package tactics and package canonical tower pass. Source/package
-  stories each pass **27/28**, with full desktop Secrets flow green and
-  native-touch route failed. Source canonical tower is **3/4** with the
-  fourth failure during browser startup before page interaction.
-- Native-touch chord release fix `b391e65`, package/source CSS parity fix
-  `4922dc2` and narrow browser-startup budget fix `3f88dec` have local
-  checks, not new browser acceptance. Actual failed traces/PNGs were inspected.
-- The independent Give observer and conservative reference CI gate are new.
-  The first implementation run executed all eight observers. Baseline bookkeeping
-  now records that verified run; its own publication must execute all eight again. The final target
-  must force full acceptance. Cheap report/gate checks and browser/build checks
-  are not substitutes for actual reference/browser execution.
-- Local Chromium/emulator restrictions were respected. Physical Mac/Safari,
-  physical mobile, tutorial story choice and hosting/access authorization remain
-  open. No merge or deployment is implied.
-
-Earlier chronological results below remain historical, not current-head acceptance.
+  Four cases prove bounded transfer/Back/cancel exact replay, not all eligibility,
+  repeat-transfer, Canto or status edges. Source/runtime proof remains distinct.
+- Poison boundary4/4 includes HP1→0+DEAD, not general Game Over/SRAM behavior.
+  Pure poison queue/HP intent is not live scheduling, RNG or death handling.
+- CI baseline bookkeeping, gameplay changes and final force marker run full.
+  Cheap checks and permitted docs-only skips are not new actual acceptance.
+- Local browser/emulator restrictions respected. Physical Mac/Safari/mobile,
+  tutorial story choice and hosting/access authorization remain open. No merge
+  or deployment is implied. Earlier checks below remain historical.
 
 ## Current checkpoint
 
@@ -118,7 +105,7 @@ required pushes do not repeatedly cancel acceptance before screenshots are saved
 
 ## First revised viewport browser results
 
-CI run42422884202 at f622bd5 passed24 of28 story/tutorial/workshop cases.
+CI run 42422884202 at f622bd5 passed24 of28 story/tutorial/workshop cases.
 Four failures remain: Secrets full-climb path stalls before balcony2 on desktop
 and touch, and scenery taps do not advance on mobile in prologue/Wolves. These
 are active repair tasks, not accepted behavior. Tactical cases were skipped
@@ -153,7 +140,7 @@ Earlier Secrets climb timing failures have a rendered-position, continuous-input
 repair with seven frame-cadence/observation-delay regressions. These repairs do
 not erase failed-run evidence and do not establish browser acceptance by themselves.
 
-Actual CI screenshots from run42424142084 were inspected: desktop visible grid,
+Actual CI screenshots from run 42424142084 were inspected: desktop visible grid,
 on-screen lesson/Wait/Back, portrait-free narration and mobile named-speaker face
 layout are present. This is limited screenshot review of the old tutorial, not
 canonical tutorial acceptance, complete mobile usability or physical-device QA.
@@ -174,7 +161,7 @@ browser execution remains pending CI; source passes do not substitute for it.
 
 ## Canonical tactical browser pass
 
-The tactical job in [run42425207837](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42425207837)
+The tactical job in [run 42425207837](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42425207837)
 at immutable `3abcf15` passed **28/28** Chromium desktop/touch cases in7.3minutes.
 This closes the earlier forecast/Wait clipping failures and checks the three-trial
 completion, forecast confirmation/cancellation, short-landscape controls,

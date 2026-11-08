@@ -3,107 +3,92 @@
 ## Active goal
 Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/cast sprites in one browser app. Primary entry: `got-game.html`. Optional local packaging is a reproducibility fallback, not the intended browser-access handoff. No merge/deployment is authorized by this branch.
 
-**Current work: November 8 recovery and exact-artifact acceptance.** The owner rejected below-map menus and dialogue. Release is paused while all play controls move into the viewport: visible grid, blue player/red enemy/green NPC/yellow temporary support presentation, simple unit/destination/action selection, fast real movement with pre-commit Back rollback, turn banners and working End Turn. Dialogue advances forward on screen taps; history lives in Journal. Character speech uses a named face from existing character sheets where available; narration is visually distinct with no misattributed face. The unfinished phrase “lets also make the” supplies no additional requirement.
+**Current work: November 8 shared-engine completion and exact-artifact acceptance.**
+The viewport grid, direct movement, paired forecast, turns, on-screen dialogue,
+portraits, distinct narration and Journal are implemented. Accepted heads and
+remaining gates are separated below; no older test pass accepts later code.
 
-## Latest checkpoint: carried progression and actual-input acceptance
+## Latest checkpoint
 
-The separate **Company Trials: Progression** entry now runs all three existing
-neutral maps through the original GameState/BattleController. Explicit authored
-balance supplies levels, growth, EXP and numeric equipment ranks. A checked
-shared reward adapter uses captured action facts, including per-battle weapon
-availability rather than item rank. Committed progression, inventory/durability
-and RNG carry between maps; existing training regroup remains explicit.
-New v2 current/checkpoint saves and recovery are isolated from the preserved
-fixed-v1 entry and bytes. No named-cast stats or silent migration are implied.
-See [UI/save contract](company-trials-progression-ui.md).
+Published source checkpoint **7247f5c** (local implementation `13c6493` plus
+handoff docs) includes the separate **Company Trials: Progression** edition and
+bounded shared Give. Original GameState/BattleController owns all tactical rules.
+Explicit authored neutral balance supplies levels, growth, EXP and numeric ranks.
+All three existing maps carry progression, equipment/durability and RNG while
+retaining the explicit training regroup. Protected v2 current/checkpoint saves
+are isolated from fixed-v1 and all historical bytes. No named-cast assignment,
+silent migration or ROM-identical prototype RNG claim is implied.
 
-Latest isolated code checkpoint `4922dc2`: **1,014 unit tests across 85 files**,
-TypeScript, guarded **142-file production build** and **151 report/gate tests**
-pass. Eight new desktop/touch browser cases cover actual progression input,
-carry/reload/retry and recovery. Their execution remains pending on the newly
-published head, not accepted by unit tests or discovery.
+### Verified checks
 
-Verified older head `bd14909`: all seven private mechanics jobs passed in
-[run 42435197933](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197933).
-The exact combat/cancel, staff, growth, Trade, Take, condition and poison-boundary
-reports are separate from later implementation acceptance. The controlled HP1
-poison case now reaches HP0+DEAD with exact replay; this is not a Game Over/SRAM
-claim. Staff evidence confirms EXP255 still earns staff WEXP and final-charge
-staff use earns EXP but no WEXP from the empty post-use item.
+- Isolated `13c6493`: **1,055 unit tests across 88 files**, **151 report/gate
+  tests**, TypeScript and guarded **142-file build** pass.
+- Exact `9135f61`, browser run 42443683451: **44/44 source tactical** and
+  **42/42 immutable-package tactical** cases pass, including eight new actual-input
+  progression cases. All 3 maps reach victory, carried level/EXP/WEXP and receipts
+  are readable, and reload/retry/recovery/edition switching preserve saves.
+  Ten source PNGs and the two differing package receipts were inspected; the
+  other eight package PNGs are byte-identical. No progression defect found.
+- Same head: canonical tower source/package each pass **4/4**. Actual
+  desktop/touch grid, movement, commands, portraits, Journal/pause, protected-save
+  recovery/menu and endings were inspected without a new defect.
+- Immutable package:142 production/146 served files;152 HTTP checks
+  (146×200 and6 private403), browserExit0; ZIP SHA256
+  `d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17`.
+- Same head, mechanics run 42443683448: gate + **all eight actual observers**
+  pass with no skips; compact reports independently validate complete. Executed
+  merge/base/head are verified. See [reference acceptance](reference/fe7-reference-acceptance-2026-11-08.md).
+- Story jobs at9135f61 remain active. The native-touch/Secrets CSS fixes still
+  need that actual completion and screenshot review. Earlier bd14909 was27/28
+  per story job, with desktop complete and native touch failing.
+- Newer Give implementation and its authored real-input browser cases require
+  their own source/package run. Older progression/tower success does not accept it.
 
-At that older head, source/package tactical jobs passed and both story jobs
-passed 27/28: the full desktop Secrets route passed, native-touch contact release
-failed. The new helper ends and restarts native touch chords and checks pressed
-controls. Separate CSS fixes remove obsolete package viewport overrides.
-The canonical source tower's fourth case failed before page creation at the
-30-second browser-fixture startup limit; only cold-start budgets are now changed.
-All three repairs still require new source/package CI and screenshot review.
+### Current shared rules and limits
 
-An eighth independent private **Give** observer is wired, with no live Give
-adoption before evidence. The conservative [reference CI gate](reference/fe7-reference-ci.md)
-now records the fully observed9135f61 head/base/run. The bookkeeping change
-itself forces a full run; later gameplay changes fail parity and also run full.
-Only later proved documentation-only changes can skip repeated observations. A final
-acceptance head must force all eight actual observers; skips never count as new
-acceptance. Browser/build acceptance is unchanged.
-
-### Shared Give implementation checkpoint
-
-`13c6493` adds bounded Give through original actions/controller and both views:
-exact-faction receiver, inclusive capacity, explicit class/unit Supply metadata,
-reciprocal transfer, retained command and existing finish/Canto. New transfer
-history is independent of first-Trade allowance and does not infer historical
-save state. Move/Equip can precede transfer; committed Trade and ambiguous
-legacy committed states conservatively block Give/Take. Source-legal
-Trade→transfer is withheld pending a fuller command-history contract.
-No post-Give Trade entitlement is invented. Progression Give commits no reward
-or RNG draw. Existing source Canto gap (remaining movement versus affordable
-adjacent step) is being corrected separately; this checkpoint does not claim it.
-
-Full **1,055 tests across88 files**, types and guarded142-file build pass.
-Real-input Give cases are authored/discovered, not executed. Exact9135f61
-canonical tower acceptance is now **8/8** with actual desktop/touch source and
-package screenshots reviewed; no new defect found. Story and progression jobs
-remain active. See [Give contract](reference/fe7-give-contract.md) and
-[canonical verification](got-canonical-tower.md).
+- Bounded Give uses exact-faction/capacity/Supply eligibility, reciprocal
+  transfer and retained command before existing finish/Canto. Explicit new
+  transfer history is separate from first-Trade allowance; old bytes are not
+  inferred or migrated. Move/Equip can precede transfer. Committed Trade and
+  ambiguous legacy committed states conservatively block Give/Take; source-legal
+  Trade→transfer is withheld pending fuller command history. No post-Give Trade
+  entitlement is invented. Progression Give awards no EXP/WEXP or RNG draw.
+- First Trade after own-phase Take remains source/runtime-backed, with cancel
+  purity, confirmed saved consumption and existing Back/Canto/end behavior.
+  Repeated/multi-partner Trade remains guarded.
+- Pure poison queue and HP/death-required policies do not schedule live phases,
+  advance RNG or execute death. Recorded HP1 poison reaches HP0+DEAD, not a
+  general Game Over/SRAM proof. Fog/weather and promotion core remain bounded.
+- Canto's source affordable-step predicate is reviewed, but its incbin offset
+  geometry needs a bounded derived reference fact before live correction.
+  Promotion eligibility/application research keeps missing process data explicit.
+- Reference CI baseline records fully observed9135f61. Bookkeeping edits,
+  gameplay differences and final acceptance force full observers. Only proved
+  documentation-only changes can skip; skips never establish new acceptance.
 
 ### Remaining work and restart
 
-Code publication is verified at `9135f61`; plan-only follow-up is `003fbf8`.
-Browser run42443683451 remains active. Mechanics run42443683448 passed the cheap
-gate and **all eight actual observers**, including Give. Executed merge
-`0e78cbb41bae8f31e7de0b80711562e327b6f655` has verified base `579d406` and
-head `9135f61`. The four Give cases have exact confirm/cancel replay and support
-bounded shared-action integration; repeated transfer and other edge cases are
-not newly runtime-proven. Sanitized evidence review is complete.
+Independent review reproduced two newer Give defects: direct Trade API bypasses
+the conservative post-Give UI restriction, and a carried armor passenger on
+carrier-legal terrain can fail strict snapshot validation. Both are under repair
+with isolated regressions; do not treat Give as accepted. The earlier9135f61
+progression/tower acceptance is distinct. A bounded schema2 geometry observer
+reports only an orthogonal-neighbor-set boolean before any live Canto change.
 
-The bounded [poison queue policy](reference/fe7-poison-queue-policy.md) is now
-implemented at `d6305cf`: explicit source slots and supplied draws, nonmutating
-HP results and death-required intent, without live scheduling or death effects.
-Its isolated verification passes **1,044 tests across86 files**, TypeScript,
-guarded142-file build and151 report/gate tests. Exact browser acceptance for
-later code remains separate. Baseline bookkeeping is recorded in `9e063ea` from the
-fully verified eight-observer run; publication itself must force a full run.
-The poison implementation and Give plan are remotely verified at `67e2b44`.
-Both source/package canonical tower jobs at9135f61 now pass; screenshot review
-and the story/progression browser jobs remain pending.
+Finish the active story/PNG review, then latest-head Give/tactics/story/tower
+acceptance. Fix failures and push every update. Resolve Canto geometry, promotion
+application, condition/death scheduling, visibility/weather, recruitment/campaign
+persistence and AI fidelity without bypassing unsupported guards.
 
-- Verify this exact published head's source/package progression, touch story,
-  canonical tower and rendered screenshots; fix failures and push every update.
-- Inspect actual Give evidence before shared-action adoption. Continue promotion
-  application, condition/death scheduling, visibility/weather, recruitment,
-  campaign persistence and AI fidelity with source/runtime proof.
-- Original rules/controller remain authoritative. Repeated/multi-partner Trade,
-  live fog/weather and unsupported special progression paths remain guarded.
-- Tutorial story treatment, private hosting/access approval and physical
-  Mac/Safari/mobile checks are distinct open gates. No merge/deployment,
-  credentials, new ROM input or raw reference upload is authorized.
-- Estimated expanded playable slice: 2–4 focused hours including CI/fix cycles,
-  low-to-medium confidence; complete shared-engine work remains roughly 3–7
-  focused days, low confidence. These are working estimates, not deadlines.
+Tutorial story choice, private hosting/access authorization and physical
+Mac/Safari/mobile checks remain separate gates. No merge/deployment, credentials,
+new ROM or raw reference upload is authorized. See [progression UI](company-trials-progression-ui.md),
+[Give contract](reference/fe7-give-contract.md) and [validation](got-integration-validation.md).
 
-Earlier chronological results below are historical and do not establish current-head
-acceptance.
+Working estimates: expanded playable slice 2–4 focused hours including remaining
+CI/fix cycles, low-to-medium confidence; complete reusable engine 3–7 focused days,
+low confidence. These are estimates, not deadlines. Earlier chronological results
+below are historical, not acceptance for later code.
 
 ## Sources and integration choices
 - Visual/release baseline: `8ec0674e364794ac78a356e208b103043f18a627`; source release head `c0550f89ab1fe9cfd419ab5d96484e376c1719e6`.

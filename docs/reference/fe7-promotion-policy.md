@@ -43,7 +43,15 @@ can produce core currentHP greater than new maxHP. The helper does not invent
 healing/clipping to turn that intermediate result into a valid campaign save.
 A future final-application policy must resolve that domain before any rollout.
 
-## Caller/application evidence still required
+## Caller/application evidence
+
+The [application source contract](fe7-promotion-application-contract.md) now
+traces the exact signed-level/item/class-list predicate, ordinary item
+consumption, HAS_MOVED flag, fixed target link, distinct event callers, generic
+HP/turn/Canto finalizer and separate save formats. Actual list contents and
+process scheduling remain unavailable in public source text. It explicitly
+warns against applying generic battle deltas to the already-promoted real unit.
+These are source findings, not live promotion or a settled runtime HP result.
 
 Callers0802CBAC and0802CC88 record before/after battle units and comparative
 stat deltas; their item/status/presentation paths are not identical. Before
