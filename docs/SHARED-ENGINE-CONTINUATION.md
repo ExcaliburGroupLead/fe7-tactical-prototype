@@ -140,3 +140,36 @@ immutable-package configurations discover the same10 desktop/touch promotion
 cases. No runtime, timeout, workflow or permission change was needed, and no
 browser was executed locally. Actual screenshots and input acceptance remain
 pending in the existing private CI.
+
+### Proven native touch-repeat repair
+
+Intermediate run42453437016 (remote c8777f95, package tactics
+job128647800689) retained50 passes and two touch failures. Both failed the
+unchanged idle assertion after native double confirmation; exact committed save
+equality had passed. Trace JSON shows taps at(281.5,739), about53ms apart: the
+first committed once and returned idle, while the second selected the newly
+exposed Ally button and entered movement. The preserved trace frame confirms
+that selection. This is an input fall-through bug, not repeated promotion.
+
+The original view now arms a presentation-only pointer guard after a successful
+promotion receipt. It consumes same-position repeats within24px/400ms before
+underlying controls receive them. The first reducer/save/receipt/phase timing is
+unchanged. Different-position or keyboard input is accepted immediately; the
+window never extends, and explicit new intent, navigation and disposal clear it.
+No controller, progression, serialized state or workflow contract changed. Native
+taps, idle assertion and timeout values remain unchanged.
+
+Eight pure input regressions cover the observed coordinates, failed/unarmed
+paths, radius/time boundaries, keyboard, unrelated intent, original-point
+snapshots, disposal and single-handler behavior. TypeScript,24 focused promotion
+checks and whitespace checks pass; all10 native desktop/touch cases remain
+discoverable. These checks do not accept the repair in a browser. Existing
+run42453715666 continues without cancellation; its unrepaired result cannot
+accept the new candidate, which needs fresh complete exact-head acceptance.
+
+Failure artifacts remain in private CI: evidence13607380327
+(SHA256 c66fcbb89336b28d0f5dc94954ebc07d49c63dc043096fea740f60cb031ff443)
+and PNG-only13607405228
+(SHA256 27894b87a60701ee4d17c098723a68a8bb83efab2ba4cbe5c5db9e5569018d6e).
+Both downloaded archives matched those hashes; only promotion text, PNGs and
+trace records were inspected, without a browser or trace-viewer launch.

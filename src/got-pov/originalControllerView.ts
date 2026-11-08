@@ -1,3 +1,4 @@
+import { createPromotionPointerGuard, type PromotionPointerInput } from "./promotionPointerGuard";
 import { committedPromotionMessages, promotionDetails } from "./promotionPresentation";
 import { committedProgressionMessages, progressionSummary } from "./progressionPresentation";
 import "./originalControllerView.css";
@@ -53,6 +54,13 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   root.setAttribute("aria-label", "Original tactical mechanics");
   host.replaceChildren(root);
   const listeners = new AbortController();
+  const promotionPointerGuard = createPromotionPointerGuard();
+  let activePointerClick: PromotionPointerInput | undefined;
+  root.addEventListener("click", event => {
+    if (promotionPointerGuard.consume(event)) {
+      event.preventDefault(); event.stopImmediatePropagation(); return;
+    }
+  }, {capture: true, signal: listeners.signal});
   let destroyed = false, keyboard = false, busy = false;
   let reducedOverride: boolean | undefined;
   let aiTimer: ReturnType<typeof setTimeout> | undefined;
@@ -80,7 +88,11 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   function text(parent: HTMLElement, value: string, className?: string) { const p = document.createElement("p"); p.textContent = value; if (className) p.className = className; parent.append(p); return p; }
   function button(parent: HTMLElement, label: string, action: () => void, id: string, disabled = false) {
     const button = document.createElement("button"); button.type = "button"; button.id = id; button.textContent = label; button.disabled = disabled;
-    button.addEventListener("click", action); parent.append(button); return button;
+    button.addEventListener("click", event => {
+      const previous = activePointerClick;
+      activePointerClick = event.detail > 0 ? {detail: event.detail, clientX: event.clientX, clientY: event.clientY, timeStamp: event.timeStamp} : undefined;
+      try { action(); } finally { activePointerClick = previous; }
+    }); parent.append(button); return button;
   }
   function unitSummary(parent: HTMLElement, unit: Unit, expanded = false) {
     const details = document.createElement("details"); details.className = "original-unit-details"; details.open = expanded; details.dataset.unitId = unit.id;
@@ -146,6 +158,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
         sessionHistory.push(...progression);
         const promotions = results.flatMap(result => result.promotionEvents ?? []);
         if (promotions.length) {
+          promotionPointerGuard.arm(activePointerClick);
           const event = promotions.at(-1)!;
           lastPromotion = {summary: committedPromotionMessages(control.state, [{kind: "none", promotionEvents: [event]}])[0], details: promotionDetails(control.state, event)};
         }
@@ -361,11 +374,16 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     }
   }
   document.addEventListener("keydown", event => {
+    promotionPointerGuard.arm();
+    activePointerClick = undefined;
     keyboard = true;
     if (options.handleEscape === false || event.defaultPrevented || event.key !== "Escape" || destroyed || journal.open || confirmDialog.open || busy) return;
     if (control.state.phase === "player") { event.preventDefault(); back(); }
   }, { signal: listeners.signal });
-  document.addEventListener("pointerdown", () => { keyboard = false; }, { signal: listeners.signal });
+  document.addEventListener("pointerdown", event => {
+    keyboard = false;
+    if (!(event.target instanceof Node) || !root.contains(event.target)) promotionPointerGuard.arm();
+  }, { signal: listeners.signal });
   render();
   return {
     refresh: render,
@@ -373,7 +391,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     setReducedMotion(value) { reducedOverride = value; if (value) cancelWalk(); },
     destroy() {
       if (destroyed) return;
-      destroyed = true; listeners.abort(); stopTimer(); cancelWalk(); phaseAnimation?.cancel(); options.cancelPresentation?.();
+      destroyed = true; promotionPointerGuard.arm(); activePointerClick = undefined; listeners.abort(); stopTimer(); cancelWalk(); phaseAnimation?.cancel(); options.cancelPresentation?.();
       journal.close(); confirmDialog.close(); root.remove();
     }
   };
