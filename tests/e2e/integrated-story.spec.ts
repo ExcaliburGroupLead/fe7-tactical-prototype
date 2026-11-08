@@ -5,7 +5,7 @@ import { STORY_CONTENT } from "../../src/got-story/bridge";
 import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
 import { TIMELINE } from "../../src/got-wolves/model";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
-import { TOWER_CLIMB_ROUTE, towerRouteReached, type TowerControl } from "../helpers/towerRoute";
+import { TOWER_CLIMB_ROUTE, towerRouteReached, towerRouteTarget, type TowerControl, type TowerRouteStep } from "../helpers/towerRoute";
 import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 
 type Chapter = "wolves" | "secrets";
@@ -394,7 +394,7 @@ async function towerControls(page: Page, frame: FrameLocator) {
       }
     }
   }
-  async function set(controls: TowerControl[]) {
+  async function set(controls: TowerControl[], verify = true) {
     if (touch) {
       // touchMove with fewer contacts did not release omitted contacts in the
       // actual CI trace. Measure every visible target before holding any
@@ -429,7 +429,53 @@ async function towerControls(page: Page, frame: FrameLocator) {
         held.add(control);
       }
     }
-    await assertPressed(controls);
+    if (verify) await assertPressed(controls);
+  }
+  async function reach(step: TowerRouteStep) {
+    // Observe the painted DOM before pressing a moving chord. Sequential
+    // pressed/coordinate queries delayed the first desktop observation until
+    // Bran had already walked off balcony 1. This observer never changes
+    // input, game state, clocks, event propagation or rendering.
+    const watch = await frame.locator("#secrets-canvas canvas").evaluateHandle((canvas, { target, controls }) => {
+      const wanted = [...controls].sort();
+      const read = () => ({
+        x: Number(canvas.getAttribute("data-bran-x")), y: Number(canvas.getAttribute("data-bran-y")),
+        checkpoint: Number(document.querySelector("#checkpoint-note")?.textContent?.match(/Safe balcony (\d)/)?.[1] ?? 0),
+        pressed: [...document.querySelectorAll('[data-control][aria-pressed="true"]')].map(button => button.getAttribute("data-control")!).sort()
+      });
+      let observer: MutationObserver, timer: ReturnType<typeof setTimeout>;
+      const stop = () => { observer.disconnect(); clearTimeout(timer); };
+      const result = new Promise<ReturnType<typeof read> & { timedOut: boolean }>(resolve => {
+        const inspect = () => {
+          const observed = read();
+          if (JSON.stringify(observed.pressed) === JSON.stringify(wanted)
+            && observed.x >= target.minX && observed.x <= target.maxX
+            && observed.y >= target.minY && observed.y <= target.maxY && observed.checkpoint >= target.checkpoint) {
+            stop(); resolve({ ...observed, timedOut: false });
+          }
+        };
+        observer = new MutationObserver(inspect);
+        observer.observe(canvas, { attributes: true, attributeFilter: ["data-bran-x", "data-bran-y"] });
+        observer.observe(document.querySelector("#checkpoint-note")!, { childList: true, characterData: true, subtree: true });
+        observer.observe(document.querySelector(".touch-controls")!, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true });
+        timer = setTimeout(() => { stop(); resolve({ ...read(), timedOut: true }); }, 10000);
+        inspect();
+      });
+      return { result, stop };
+    }, { target: towerRouteTarget(step.goal), controls: step.controls });
+    try {
+      await set(step.controls, false);
+      const observed = await watch.evaluate(record => record.result);
+      // Stop horizontal input before any more observations or preparation.
+      // Native touch still uses complete end/start gestures, never fake ups.
+      if (step.controls.some(control => control !== "climb")) await set(["climb"], false);
+      expect(observed.pressed, "the real controls were held at the observed goal").toEqual([...step.controls].sort());
+      expect(observed.timedOut, `Real tower input reaches ${JSON.stringify(step.goal)}; last ${JSON.stringify(observed)}`).toBe(false);
+      expect(towerRouteReached(step.goal, observed)).toBe(true);
+    } finally {
+      await watch.evaluate(record => record.stop());
+      await watch.dispose();
+    }
   }
   async function release() {
     if (touch && held.size) {
@@ -443,7 +489,7 @@ async function towerControls(page: Page, frame: FrameLocator) {
     try { await set(controls); await until(); }
     finally { await release(); }
   }
-  return { set, release, hold, close: async () => {
+  return { reach, release, hold, close: async () => {
     try { await release(); }
     finally {
       const events = await recorder.evaluate(record => { record.stop(); return record.events; });
@@ -465,20 +511,7 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
   await expect(frame.locator("body")).toHaveAttribute("data-stage", "climb");
   const input = await towerControls(page, frame);
   try {
-    for (const step of TOWER_CLIMB_ROUTE) {
-      await input.set(step.controls);
-      await expect.poll(async () => {
-        // One read-only snapshot avoids combining an old x with a later label
-        // while the real movement keys remain held. A saved checkpoint alone
-        // does not prove Bran still occupies that balcony.
-        const observation = await frame.locator("#secrets-canvas canvas").evaluate(canvas => ({
-          x: Number(canvas.getAttribute("data-bran-x")),
-          y: Number(canvas.getAttribute("data-bran-y")),
-          checkpoint: Number(document.querySelector("#checkpoint-note")?.textContent?.match(/Safe balcony (\d)/)?.[1] ?? 0)
-        }));
-        return towerRouteReached(step.goal, observation);
-      }, { intervals: [16], timeout: 10000, message: `Real tower input reaches ${JSON.stringify(step.goal)}` }).toBe(true);
-    }
+    for (const step of TOWER_CLIMB_ROUTE) await input.reach(step);
     await input.release();
     await expect(frame.locator("#tower-objective")).toHaveText("Listen in the wind");
     await expect(frame.locator("#advance")).toBeDisabled();

@@ -68,12 +68,43 @@ describe("Secrets real-input climb route", () => {
     expect(prepared.state.falls).toBe(0);
   });
 
+  it("reproduces the desktop trace's delayed first observation and verifies observe-then-stop ordering", () => {
+    const old = new TowerController();
+    tick(old, 1.6, { climb: true });
+    // The pressed-control check plus first locator read returned only after
+    // the painted x had reached 320, already beyond balcony 1's support.
+    tick(old, 130 / 180, { right: true, climb: true });
+    expect(old.state.x).toBeCloseTo(320);
+    expect(towerRouteReached({ kind: "x", minimum: 225 }, old.state)).toBe(true);
+    tick(old, .17, { right: true, climb: true }); // Recorded key-up round trip.
+    tick(old, .10, { climb: true });
+    tick(old, .11, { right: true, climb: true }); // Right precedes Jump.
+    tick(old, 2, { right: true, jump: true, climb: true });
+    expect(old.state.checkpoint).toBe(1);
+    expect(old.state.falls).toBeGreaterThan(0);
+
+    const observed = new TowerController();
+    tick(observed, 1.6, { climb: true });
+    while (!towerRouteReached({ kind: "x", minimum: 225 }, observed.state))
+      tick(observed, 1 / 60, { right: true, climb: true });
+    tick(observed, .17, { right: true, climb: true });
+    tick(observed, 1.2, { climb: true }); // All later observation/preparation is stationary.
+    expect(observed.state.grounded).toBe(true);
+    tick(observed, .11, { right: true, climb: true });
+    tick(observed, 1.1, { right: true, jump: true, climb: true });
+    expect(towerRouteReached({ kind: "grip", number: 2 }, observed.state)).toBe(true);
+    tick(observed, 2, { climb: true });
+    expect(observed.state.checkpoint).toBe(2);
+    expect(observed.state.falls).toBe(0);
+  });
+
   it.each([12, 20, 30, 60, 144].flatMap(hz => [0, .2].flatMap(lift => [0, .42].map(delay => ({ hz, lift, delay })))))(
     "earns every balcony/window at $hz Hz with $delay second observation/release and $lift second native gesture gaps", ({ hz, lift, delay }) => {
     const game = new TowerController(), frame = 1 / hz;
     const checkpoints: number[] = [];
     for (const step of TOWER_CLIMB_ROUTE) {
       const input = Object.fromEntries(step.controls.map(control => [control, true]));
+      if (step.controls.includes("jump")) tick(game, .11, { right: true, climb: true }, frame);
       let frames = 0;
       while (!towerRouteReached(step.goal, game.state) && frames++ < hz * 15)
         tick(game, frame, input, frame);
@@ -85,6 +116,9 @@ describe("Secrets real-input climb route", () => {
       // its small real lift interval must not turn a grip observation into
       // an invented landing or require writing held/controller state.
       tick(game, lift, {}, frame);
+      // The actual helper restores native Climb before disposing the
+      // observer/preparing the next chord; this work cannot keep walking.
+      tick(game, 1.2, { climb: true }, frame);
       if (step.goal.kind === "balcony") checkpoints.push(game.state.checkpoint);
     }
     expect(checkpoints).toEqual([1, 2, 3, 4, 5]);

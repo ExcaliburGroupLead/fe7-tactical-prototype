@@ -299,3 +299,47 @@ checks pass for the ending follow-up. The new production Wolves stylesheet no
 longer overrides ending padding/alignment. Actual updated source/package
 execution and fresh ending PNG review remain pending CI. No local browser,
 physical Safari test or deployment was performed.
+
+## Later desktop observation gap reproduced (November 8, head e9db2545)
+
+[Source story job 128631006447](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42447602979/job/128631006447)
+at `e9db2545c390d3f1dfebcaedc71fb8bb9b73fc03` reports 27/28: desktop Secrets
+fails grip 2 while native-touch completes. This is not the Wolves ending overlap.
+The source failure PNG and private trace artifact `13605130795` were inspected
+(SHA-256 `3f34949a23bd79d27a6d229c92936830e995eeffd0f76499619697cf3a4747a5`).
+The failed image has only balcony 1 earned and Bran below the next grip.
+
+Timestamped trusted keyboard events and DOM snapshots identify a distinct
+observation-order problem. After Right starts, the pressed-control assertion
+and first locator read run sequentially while movement continues. The x225
+predicate returns at trace time 414704 ms with x320/y920 already painted.
+Right-up is delivered at x339/y932; Right-down then Space arrive separately,
+with x354/y968 painted at the jump action. Bran has already left support and
+lost the coyote window. Key-up/down pairs are delivered; no stuck runtime key
+handler or physics defect was established.
+
+Each moving chord now starts a read-only DOM observer before native input. The
+observer resolves only when the same painted snapshot satisfies the unchanged
+route rectangle/checkpoint and exact requested pressed controls. Shared target
+bounds preserve all prior grip/balcony predicates. On resolution, the helper
+stops horizontal movement and holds real Climb before disposing the observer
+or preparing the next step. Touch continues to send complete native end/start
+gestures; desktop continues real key events. The observer only reads public
+canvas attributes, checkpoint text and pressed-control attributes, and removes
+itself on completion or the unchanged 10-second timeout. It cannot mutate game
+state, alter clocks or manufacture input. Listening/ending/save assertions and
+failure/native-event artifacts remain intact.
+
+A deterministic regression reproduces the x320 late observation plus recorded
+170 ms release, 100 ms transition and 110 ms Right-before-Jump delay. The old
+ordering falls; observing the target before later preparation reaches grip 2
+and balcony 2 without a fall. The 20 existing rate/delay/lift combinations now
+also exercise the keyboard's 110 ms chord stagger and a 1.2-second real Climb
+preparation hold. All five balconies and the window remain earned.
+
+Validation: 61 Secrets tests across six files pass, including the ten prior
+untracked tests not staged; TypeScript, 16-case browser discovery and diff checks
+pass. This is test-helper/verification work only. Actual acceptance of the new
+observer requires a later containing CI head. The active `bf25acdc` run contains
+the Wolves CSS correction but the older sequential route queries, so its story
+result must be read independently. No local browser or emulator was launched.
