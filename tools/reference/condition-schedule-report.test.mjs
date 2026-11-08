@@ -271,3 +271,15 @@ test('tail transfer into a builder invalidates shared storage without fabricatin
   add('invoke',{hook:'proc-call',invocation:2,process:1,edge:'enter'});add('invoke',{hook:'proc-call',invocation:2,process:1,edge:'tail-transfer',targetHook:'terrain-build'});
   validateFactStream(facts);add('queue-cursor',{owner:'expiry',generation:1,process:1,index:0});assert.throws(()=>validateFactStream(facts),e=>e.code==='queue-mismatch');
 });
+
+test('backing buffers reject shadowed resizability and own accessors without invoking them',()=>{
+  const required=[{kind:'baseline',frame:0}],arm=()=>({core:new Uint8Array([1]),savedata:new Uint8Array([1]),rtc:new Uint8Array([1])});
+  const checkBuffer=buffer=>{const r={checkpoint:required[0],original:arm(),untraced:arm(),traced:arm()};r.original.core=new Uint8Array(buffer);assert.throws(()=>compareSyntheticCheckpoints([r],required),e=>e.code==='schema-invalid');};
+  let reads=0;const getter=new ArrayBuffer(1);Object.defineProperty(getter,'resizable',{get(){reads++;return false;}});checkBuffer(getter);assert.equal(reads,0);
+  const shadow=new ArrayBuffer(1);Object.defineProperty(shadow,'resizable',{value:false});checkBuffer(shadow);
+  const extra=new ArrayBuffer(1);Object.defineProperty(extra,Symbol('private'),{get(){reads++;return false;}});checkBuffer(extra);assert.equal(reads,0);
+  if(Object.getOwnPropertyDescriptor(ArrayBuffer.prototype,'resizable')?.get){
+    checkBuffer(new ArrayBuffer(1,{maxByteLength:2}));
+    const resizable=new ArrayBuffer(1,{maxByteLength:2});Object.defineProperty(resizable,'resizable',{value:false});checkBuffer(resizable);
+  }
+});

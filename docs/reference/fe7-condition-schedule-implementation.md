@@ -165,3 +165,10 @@ observation-gate tests, **13/13** unchanged release-package boundary tests, synt
 and whitespace checks. No browser/emulator/real-driver/ROM/source execution or CI
 dispatch. Await independent review of this immutable follow-up; all previously
 listed real-reader/manifest/runtime/equivalence/publisher/acceptance gates remain.
+
+Final inert-buffer hardening captures the native ArrayBuffer `resizable` getter
+and rejects all own backing-buffer properties before accessing it. A shadowed
+false value cannot disguise a resizable buffer, and hostile getters are never
+invoked. Fixed/resizable shadow and accessor regressions pass. The combined
+synthetic suite now passes **81/81** (32 report, 49 kernel); syntax/whitespace
+checks pass. This correction does not expand the model or runtime scope.

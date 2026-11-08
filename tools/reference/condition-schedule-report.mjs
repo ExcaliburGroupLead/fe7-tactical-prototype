@@ -367,10 +367,12 @@ export function expectedCheckpointCoverage(r) {
 // separate review gate, including named-state extension presence and isolation.
 const typedArrayLength=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype),'length').get;
 const typedArrayBuffer=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype),'buffer').get;
+const arrayBufferResizable=Object.getOwnPropertyDescriptor(ArrayBuffer.prototype,'resizable')?.get;
 function inertBytes(bytes){
   check(bytes&&Object.getPrototypeOf(bytes)===Uint8Array.prototype);
   let length,buffer;try{length=typedArrayLength.call(bytes);buffer=typedArrayBuffer.call(bytes);}catch{fail();}
-  check(Object.getPrototypeOf(buffer)===ArrayBuffer.prototype&&buffer.resizable!==true);
+  check(Object.getPrototypeOf(buffer)===ArrayBuffer.prototype&&Reflect.ownKeys(buffer).length===0);
+  try{check(arrayBufferResizable===undefined||arrayBufferResizable.call(buffer)===false);}catch{fail();}
   check(length>0&&length<=1024&&Reflect.ownKeys(bytes).length===length);
   for(let n=0;n<length;n++){const d=Object.getOwnPropertyDescriptor(bytes,String(n));check(d&&d.enumerable&&Object.hasOwn(d,'value')&&Number.isInteger(d.value)&&d.value>=0&&d.value<=255);}
   return length;
