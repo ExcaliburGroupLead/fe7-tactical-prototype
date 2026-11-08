@@ -38,3 +38,26 @@ progression-only guard does not validate fixed-content snapshots.
 Reproduce the failure with tests, commit that evidence, then implement and verify
 only the bounded precommit fix. Successful remote publication is reported by the
 parent, not inferred from a local commit.
+
+## Failing regression evidence
+
+Added `tests/rules/fixed-content-commit-validation.test.ts` using only existing
+controller and restore APIs. The focused command
+`npx vitest run tests/rules/fixed-content-commit-validation.test.ts --maxWorkers=2`
+ran before production edits: **21 failed, 1 passed**. Every failure is the
+expected missing history rejection, rather than fixture/setup failure.
+
+Coverage includes valid persisted fixed-v1 restoration; eleven last-unit
+ordinary/combat/support/Canto routes; four action-only overflows; explicit End
+Turn and empty enemy-step phase transitions; AI attack and move-plus-attack;
+and persisted tower Wait across skipped factions. The passing compatibility
+case keeps unregistered controllers' existing behavior. Each regression checks
+no published result/receipt, unchanged state bytes and retained selections/root
+and nested references on rejection, followed where applicable by exact canonical
+success state, result, receipt, root contract and round-trip persistence.
+
+The implementation will capture a detached trusted template through restore,
+validate final detached candidates, and also audit movement, reversible Back and
+restart so no alternate controller publication path bypasses this opt-in guard.
+No production change is present in this evidence checkpoint. Full browser,
+package and reference acceptance remain unrun and mandatory.
