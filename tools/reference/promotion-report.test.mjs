@@ -482,3 +482,49 @@ test('synthetic stale-pointer no-op selection cannot complete the map-control wi
   }
   validatePromotionReport(r);
 });
+
+// Accepted private CI data, not another synthetic memory/session fixture.
+async function actualPromotionReport() {
+  const bytes = await readFile(new URL('../../docs/reference/fe7-promotion-accepted-observations.json', import.meta.url));
+  const {createHash} = await import('node:crypto');
+  assert.equal(bytes.length, 154046);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), '37e3ccfbf7ca5bf822c935fb307e75755e99ea4f83bf77c75acbcdbe5aa40d93');
+  const r = JSON.parse(bytes); validatePromotionReport(r);
+  assert.equal(serializePromotionReport(r), bytes.toString('utf8'));
+  assert.equal(r.sourceCommit, 'c2afbe058e961e27c365dbe566ffc345ec87c062');
+  assert.equal(r.status, 'complete'); assert.equal(r.failureStage, null);
+  return r;
+}
+test('actual private promotion artifact preserves both HP cases, one application, consumption and exact replay', async () => {
+  const r = await actualPromotionReport(), get = w => w.units.find(u => u.unitId === 3);
+  assert.deepEqual([r.fixture.unitId, r.fixture.classId, r.fixture.linkedClassId, r.fixture.itemId, r.fixture.scenario], [3, 40, 42, 100, 2]);
+  for (const [index, c] of r.cases.entries()) {
+    const before = get(c.before), after = get(c.confirm.after);
+    assert.equal(c.status, 'observed'); assert.deepEqual(c.cancel.after, c.before);
+    assert.deepEqual(c.cancel, c.cancelReplay); assert.deepEqual(c.confirm, c.confirmReplay);
+    assert.deepEqual([before.stats.hp, after.stats.hp, before.stats.maxHp, after.stats.maxHp], [index ? 23 : 18, index ? 23 : 18, 23, 25]);
+    assert.deepEqual([after.classId, after.levelByte, after.experience], [42, 1, 0]);
+    assert.deepEqual(after.stats, {maxHp: 25, hp: index ? 23 : 18, power: 8, skill: 6, speed: 8, defense: 9, resistance: 1, luck: 3});
+    assert.deepEqual(before.weaponExperience, [31, 31, 0, 0, 0, 0, 0, 0]);
+    assert.deepEqual(after.weaponExperience, [61, 61, 1, 0, 0, 0, 0, 0]);
+    assert.deepEqual(after.inventory, [{itemId: 1, uses: 46}, {itemId: 28, uses: 20}, ...Array.from({length: 3}, () => ({itemId: 0, uses: 0}))]);
+    assert.deepEqual([after.ended, after.hasMoved, after.hidden], [true, true, false]);
+    assert.deepEqual(c.confirm.after.rng, c.before.rng);
+  }
+});
+test('actual promotion separates sampled real-unit mutation, battle copies and later action completion', async () => {
+  const r = await actualPromotionReport();
+  for (const c of r.cases) {
+    const b = c.confirm, at = n => b.timeline.find(e => e.frame === n);
+    assert.equal(at(1).context.actionCode, 0x17); assert.equal(b.firstApplicationFrame, 5);
+    assert.deepEqual([at(5).actor.classId, at(5).actor.ended, at(5).actor.hasMoved, at(5).actor.hidden], [42, false, true, true]);
+    assert.equal(at(5).actor.inventory[0].itemId, 1);
+    assert.deepEqual(b.firstApplicationBattle.map(u => [u.classId, u.inventory[0].itemId]), [[42, 100], [40, 100]]);
+    assert.deepEqual([at(1255).actor.ended, at(1255).actor.hasMoved, at(1255).actor.hidden], [true, true, false]);
+    assert.deepEqual([b.settledFrame, b.stableFrame], [4803, 5043]);
+    const m = b.mapControl, control = w => w.units.find(u => u.unitId === m.unitId);
+    assert.equal(m.unitId, 1);
+    assert.deepEqual([control(m.beforeSelectionWorld).hidden, control(m.selectionWorld).hidden, control(m.after).hidden], [false, true, false]);
+    assert.deepEqual(m.after, b.stableAfter);
+  }
+});

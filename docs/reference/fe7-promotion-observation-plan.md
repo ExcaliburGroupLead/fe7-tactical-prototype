@@ -3,9 +3,11 @@
 Status: **reviewed package wired for private CI**, November 8, 2026. The parent
 approved the ninth observer after independent review cleared all five findings
 at `6946534`. The original plan and earlier checkpoints below remain historical.
-The latest wiring checkpoint is at the end. No local emulator/browser execution
-or actual promotion result is claimed; all baseline fields are reset to `null`
-until nine actual observers complete successfully on a verified head.
+The latest checkpoints are at the end. The first actual private promotion job
+now completed both cases with exact replay; see the
+[bounded observation record](fe7-promotion-runtime-observations-2026-11-08.md).
+No local emulator/browser execution occurred. Baseline acceptance remains the
+coordinator's separate all-nine-job verification; this package does not set it.
 
 Goal: observe ordinary inventory promotion through normal inputs, with exact
 replay, to resolve sampled final HP, one application of stats/ranks, item
@@ -512,3 +514,20 @@ masking. Syntax, YAML parse and diff checks pass; all eight prior observer job
 blocks compare byte-for-byte unchanged. No local emulator/browser execution. The first private run may legitimately
 report a bounded fixture or input-stage blocker; preserve it without fabricating
 completion or adding new inputs. See [CI acceptance guidance](fe7-reference-ci.md).
+
+### First actual private promotion checkpoint
+
+Run42449482362, promotion job128635621640, completed both cases with exact
+cancellation/confirmation replay. The154046-byte single sanitized artifact is
+retained byte-identically with its provenance and sampled stages in the
+[actual observation record](fe7-promotion-runtime-observations-2026-11-08.md).
+CurrentHP stays18 and23 respectively as maxHP23→25. The real item is consumed
+once, ranks/stats apply once, and later settled flags are ended/HAS_MOVED true
+and HIDDEN false. Actual fresh ally selection and exact B restoration prove map
+control. No material observer change, widened bounds or local execution was needed.
+
+Validation:42 promotion checks and203 aggregate report/gate checks pass, with no
+skips. Two artifact-backed regressions separately pin the exact report identity,
+material effects and sampled real-unit versus battle-copy/finalization stages.
+All broader exception, event, game-save and live transaction gates remain named
+in the observation record. Next: reviewed shared atomic application design.

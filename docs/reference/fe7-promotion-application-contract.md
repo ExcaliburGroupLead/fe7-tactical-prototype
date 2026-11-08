@@ -1,10 +1,12 @@
 # FE7 promotion application: source contract and remaining gates
 
 Reviewed November 8, 2026. This extends the [bounded promotion core](fe7-promotion-policy.md)
-without enabling live promotion. **All findings below are source-derived, not
-an actual promotion observation.** No browser/emulator run or new ROM input was
-used. The reference remains FE7 US, Eliwood Normal. The shared prototype uint32
-RNG edition is not a ROM-identical stream; this review changes neither RNG.
+without enabling live promotion. The function contracts below remain
+**source-derived**. A later [actual bounded ordinary-promotion observation](fe7-promotion-runtime-observations-2026-11-08.md)
+now separately confirms two HP cases for one decoded class/item pair. No local
+browser/emulator run or new ROM input was used. The reference remains FE7 US,
+Eliwood Normal. The shared prototype uint32 RNG edition is not a ROM-identical
+stream; neither this review nor that sample changes the prototype RNG.
 
 Source: StanHash/fe7_us commit `5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b`,
 complete `asm/code.s` Git blob `3ea1de67022f380e37e78f1a588fd3cf1d47c8e3`.
@@ -113,12 +115,13 @@ HAS_MOVED flag blocks this Canto predicate if retained through completion.
 Do not extend this to the other promotion callers, which pass different flags.
 
 The missing process commands prevent proving the entire ordinary-promotion
-animation→completion chain from these functions alone. Final wounded/full/capped
-HP, exact TURN_ENDED/Canto timing, status/carry handling, cancellation and
-interruption still need normal-input replay or independently verified scripts.
-The safe local conclusion is unchanged currentHP in the synchronous promotion
-caller plus downward clipping in the separate generic finalizer, not a claimed
-runtime promotion healing result.
+animation→completion chain from these functions alone. The later actual sample
+confirms unchanged currentHP in wounded/full cases, cancellation and settled
+TURN_ENDED/HAS_MOVED for class40→42/item100. Capped HP, exact instruction-level
+TURN_ENDED/Canto timing, status/carry handling, other paths and interruption
+remain unresolved. The source conclusion is unchanged currentHP in the
+synchronous caller plus downward clipping in the separate generic finalizer;
+actual sample claims are bounded separately in the linked observation record.
 
 ## Event routes are separate contracts
 
@@ -180,14 +183,18 @@ every scenario byte for0x89, empty/default/alternative list behavior, supplied
 membership, invalid/missing metadata and frozen-input immutability. Together
 with the seven existing core tests, the focused promotion suite passes25/25.
 TypeScript and diff checks also pass. An initial test-file syntax failure was
-corrected before this successful rerun. No actual FE7 class list or runtime
-promotion capture is supplied, and no browser/emulator execution was attempted.
+corrected before this successful rerun. That helper checkpoint supplied no actual
+FE7 class list or runtime capture and attempted no browser/emulator execution.
+The later private CI sample retains only the selected decoded membership fact,
+not the raw class lists, and does not introduce runtime defaults.
 
-Live application still requires decoded authorized class/item/process/event
-data and normal-input evidence: ineligible level/class/route, cancellation,
-full/wounded/capped HP, item depletion/compaction, before/after caller and settled
-flags, mounted Canto, carrying/status restrictions, event-only routes and both
-save forms. The existing core and all live promotion guards remain unchanged.
+Live application still requires an explicit shared transaction and trusted
+class/item/eligibility metadata. The actual two-case sample now supplies
+cancellation, full/wounded final HP, item depletion/compaction and distinct
+application/settled flags for one pair. Ineligible level/class/route, capped HP,
+other items/classes, explicit mounted movement-mode behavior, carrying/status
+restrictions, event-only routes and both actual save forms remain separate gates.
+The existing core and all live promotion guards remain unchanged.
 The earlier contract-only checkpoint used source/header tracing and diff
 checks; the helper checkpoint adds the focused validation above. Parent owns
 publication, full integration acceptance and the active integration record.
