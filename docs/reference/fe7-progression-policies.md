@@ -206,3 +206,31 @@ six capped stat bonuses, unchanged core LCK/currentHP, byte-precise class-base
 rank transfer and level1/EXP0 reset. There is no combat single-S scan in this
 routine. See `fe7-promotion-policy.md` for strict input bounds and outstanding
 final-action/HP/eligibility/item/cancel/save gates. This is not live promotion.
+
+## Correction: battle offset0x52 is not an item rank
+
+Direct write-site tracing in the pinned source establishes this as a per-battle
+weapon availability/real-inventory flag. Historical observation fields named
+`usableWeaponLevel` retain their actual numeric bytes; that label must not be
+interpreted as the item's required rank or rewritten into invented values.
+
+`SetBattleUnitWeapon` (0802877C) initially writes1 and preserves it for ordinary
+inventory slots0..4. Missing/special slots, failed range and sleep checks clear
+it and the active battle weapon. `BattleInitTargetCanCounter` (0802A1F4) can
+clear the defender flag/weapon for counter restrictions. A usable defender
+killed before its response can have zero attempts but still retain this flag.
+`SetBattleUnitWeaponBallista` (0802896C) explicitly clears it, reinforcing that
+special weapon contexts require their own policy. `BattleInitItemEffect`
+(0802A4B4) explicitly writes1 for the selected staff/item action.
+
+`GetBattleUnitUpdatedWeaponExp` tests this signed byte for nonzero; it does not
+compare a numeric weapon rank. Item rank requirements live separately at item
+record offset0x1c. Ordinary availability must be recorded by the canonical
+resolver at setup, separately from item catalog data, and retained through
+breakage. A final-use staff can have availability1 and post-use item0/WEXP0.
+Never infer availability solely from attempt count or original item identity.
+
+The standard adapter owner received this correction before live activation.
+Observer schema naming needs explicit versioned clarification while preserving
+all already captured bytes. This source review adds no runtime implementation
+or new test claim; cached exact routines are review aids, not repository assets.

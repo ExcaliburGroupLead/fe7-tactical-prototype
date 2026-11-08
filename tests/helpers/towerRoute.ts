@@ -26,7 +26,7 @@ export const TOWER_CLIMB_ROUTE: readonly TowerRouteStep[] = [
 export function towerRouteReached(goal: TowerRouteGoal, observation: TowerRouteObservation): boolean {
   if (goal.kind === "grip") {
     const grip = GRIPS[goal.number - 1];
-    return Math.abs(observation.x - grip.x) <= 2 && observation.y <= grip.bottom - 8 && observation.y >= grip.top;
+    return Math.abs(observation.x - grip.x) <= 2 && observation.y <= grip.bottom - 40 && observation.y >= grip.top;
   }
   if (goal.kind === "balcony") {
     const platform = PLATFORMS[goal.number];

@@ -552,3 +552,83 @@ bytes and performs no silent migration. Runtime v2 always selects numeric WEXP.
 Regression coverage includes both directions, legal equip followed by Wait,
 repeated restores, distinct same-class ranks, numeric raw-envelope symmetry and
 unchanged historical v1 behavior.
+
+## Standard rewards and neutral Company Trials catalog
+
+`createFe7OrdinaryRewardAdapter(metadata, template)` now provides the shared
+ordinary combat/Heal reward adapter. Catalogs supply explicit checked class
+powers/promotion links/base ranks, unit levels and boss/thief/assassin/final-boss
+flags, item WEXP/cost/eligibility, and category order. Names never imply these
+values. Unknown/incomplete metadata rejects the action before its sole commit.
+Special battle EXP overrides, special battle configuration, silencer/devil/drain
+and non-Heal staff effects are not implemented by this adapter.
+
+Original resolver strike facts now record positive computed damage before the
+HP-loss clamp, and the source ordinary WEXP counter contribution: one attempted
+strike (including a miss), plus one to that same striker when either combatant
+ends at zero HP. This is not inferred from animation or durability. Pinned source
+trace confirms these rules in BattleGenerateHitEffects/func080294D8 and the
+positive-damage marker in08029264. The parent source policy review supplied the
+exact trace; existing actual combat and staff fixtures remain the runtime
+comparison evidence. No new emulator/browser observation is claimed here.
+
+Staff EXP uses the original staff's authored pre-use cost; WEXP uses its
+post-use depletion state. Final-use staff EXP11/WEXP0 therefore remains correct
+even when equipment normalizes to a different weapon. EXP255 independently
+blocks EXP but not eligible WEXP. Runtime applies staff EXP through the same
+level/growth transaction and exposes the same committed events. A category-order
+check prevents a catalog/adapter disagreement from silently awarding another
+slot. Existing custom adapters remain compatible.
+
+`src/content/companyTrials.ts` explicitly authors a neutral progression edition:
+class power3, unpromoted classes, authored numeric starting ranks, ordinary
+item reward values, growth rates70/40/45/40/25/20/35 and declared caps. These are
+campaign balance choices, not recovered FE7 character data or approved named
+story-cast assignments. It selects the documented prototype uint32 RNG edition.
+The original fixed campaign and all old save namespaces remain unchanged.
+
+API for the separate UI/save wrapper:
+- `createCompanyTrialsCatalog(stageIndex=0)` returns the trusted catalog.
+- `createCompanyTrialsState(stageIndex=0, catalog?)` returns opted-in GameState.
+- `createCompanyTrialsContext(stageIndex=0, catalog?)` returns controller context.
+- `advanceCompanyTrialsState(current, nextStageIndex)` requires prior-stage
+  victory and matching trusted profile, then returns the next battle.
+
+Stages0..2 reuse the original three trial maps, with distinct trusted content IDs.
+Advancement carries every player's level/EXP/WEXP/class/stats/inventory and item
+durability, plus RNG and operationSequence. Explicit training regroup restores
+HP, revives fallen trainees and clears temporary status/carry/action state;
+enemies and map reset. The next-stage checkpoint must be this actual carried
+state, not a fresh factory reset. UI must use matching per-stage context and the
+runtime v2 serializer for Save/Load/Continue/Retry. The new campaign wrapper,
+visible EXP/WEXP/growth presentation and actual browser acceptance are separate
+pending integration work. Unit checks cover all three stage transitions and
+round trips; full local suite982/982 across84 files and TypeScript passed.
+
+Further adapter regressions verify depleted-weapon WEXP0, the counterattacker's
+terminal extra count, no rewards for a dead actor, staff-triggered growth without
+healing the actor or replaying target healing, missing metadata rejection and
+atomic category-order mismatch rejection. Standard adapter tests9/9 and
+TypeScript pass; guarded release build passes with142 production files and
+verified selected runtime art. The existing large-bundle warning remains.
+
+### Corrected per-action weapon availability
+
+Source review clarified that battle byte0x52 is an initialized per-battle
+inventory/availability flag, not an item's required rank. The adapter metadata
+no longer accepts `usableWeaponLevel`. Detailed combat captures each side's
+availability at resolver setup from the original equipped-weapon/range path,
+with original item identity; successful staff initialization records true.
+These detached facts persist through breakage, death and replacement equipment.
+A defender killed before its counter retains true availability despite zero
+attempts; unarmed/out-of-range defenders record false. WEXP still separately
+requires living player, unsuppressed ordinary mode and allowed item attributes.
+
+Regression coverage includes unarmed/out-of-range defenders, death before
+counter, depleted weapon and last-use staff, original item identity, and atomic
+rejection of unsupported status input. Existing fixed trials already reject
+status effects; sleep/berserk special availability is also excluded by the
+standard adapter rather than guessed. No fixed combat behavior or save schema
+changed. Full local suite1008/1008 across85 files and TypeScript passed. Guarded
+release build currently stops on the new UI worker's unrecorded Company Trials
+import; its source allowlist update is pending, with boundary checks retained.

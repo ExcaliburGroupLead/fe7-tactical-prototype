@@ -45,3 +45,11 @@ test('v2 allows one explicit post-seed START only for a predicted-lethal locked 
  c.replayTimeline=clone(c.timeline);c.postSeedInputs=[{frame:550,key:'START'}];c.replayPostSeedInputs=clone(c.postSeedInputs);validateBoundaryReport(r);
  for(const mutate of [v=>v.cases[3].postSeedInputs.push({frame:551,key:'START'}),v=>v.cases[0].postSeedInputs.push({frame:550,key:'START'}),v=>v.cases[3].postSeedInputs[0].key='A',v=>v.cases[3].replayPostSeedInputs=[]]){const bad=clone(r);mutate(bad);assert.throws(()=>validateBoundaryReport(bad));}
 });
+
+test('accepted retained boundary run proves a blue-unit lethal commit without claiming settled Game Over',async()=>{
+ const r=JSON.parse(await readFile(new URL('../../docs/reference/fe7-poison-boundary-accepted-observations.json',import.meta.url),'utf8'));validateBoundaryReport(r);assert.equal(r.status,'complete');assert.equal(r.sourceCommit,'d86a3b917ea8282b680bbc129ba9a93687fa7ca4');
+ assert.deepEqual(r.cases.map(c=>c.timeline.at(-1).state.unit.hp),[3,2,1,0]);
+ const c=r.cases[3];assert.equal(c.termination,'dead');assert.deepEqual(c.postSeedInputs,[{frame:5359,key:'START'}]);
+ const firstDead=c.timeline.find(t=>t.state.unit.dead),final=c.timeline.at(-1);assert.equal(firstDead.frame,5434);assert.equal(firstDead.state.unit.hp,0);assert.equal(final.frame-firstDead.frame,120);assert.equal(final.state.locked,1);
+ assert.deepEqual(final.state.rng,[1,32,0]);assert.deepEqual(c.timeline,c.replayTimeline);
+});

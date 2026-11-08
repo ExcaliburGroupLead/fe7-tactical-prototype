@@ -46,12 +46,23 @@ test("publisher writes exactly one sanitized file and refuses extra files, symli
     await assert.rejects(() => publishTakeReport(source, join(temporary, "wrong.txt")));
   } finally { await rm(temporary, { recursive: true, force: true }); }
 });
-test("each private reference job uploads only its own validated one-file artifact", async () => {
+test("each private observer uploads only its own validated artifact; the gate uploads nothing", async () => {
   const workflow = await readFile(".github/workflows/reference-mechanics.yml", "utf8");
   const jobs = workflow.slice(workflow.indexOf("jobs:\n") + 6).split(/^  (?=[a-z][\w-]*:\n)/m).filter(part => part.trim());
-  assert.equal(jobs.length, 7);
+  assert.equal(jobs.length, 9);
+  const validation = jobs.find(job => job.startsWith("validate-reports:\n"));
+  assert(validation, "The one additional job must be the report/gate validator");
+  assert.match(validation, /github\.event\.repository\.private == true/);
+  assert.match(validation, /head\.repo\.full_name == github\.repository/);
+  assert.match(validation, /persist-credentials: false/);
+  assert.match(validation, /run: node --test tools\/reference\/\*report\.test\.mjs tools\/reference\/ci-observation-gate\.test\.mjs/);
+  assert.match(validation, /run: node tools\/reference\/ci-observation-gate\.mjs/);
+  assert.doesNotMatch(validation, /upload-artifact|observe-fe7|run: rm|secrets\./);
+  const observers = jobs.filter(job => job !== validation);
+  assert.equal(observers.length, 8);
   assert.match(workflow, /cancel-in-progress: false/);
   const allowed = new Map([
+    ["observe-give", { sanitize: "sanitize-give", path: "give-report/fe7-give-observations.json", name: "fe7-give-sanitized-observations", tool: "give-report.mjs" }],
     ["observe-staff", { sanitize: "sanitize-staff", path: "staff-report/fe7-staff-observations.json", name: "fe7-staff-sanitized-observations", tool: "staff-report.mjs" }],
     ["observe", { sanitize: "sanitize", path: "reference-report/fe7-take-observations.json", name: "fe7-take-sanitized-observations", tool: "take-report.mjs" }],
     ["observe-progression-growth", { sanitize: "sanitize-progression-growth", path: "progression-growth-report/fe7-progression-growth-observations.json", name: "fe7-progression-growth-sanitized-observations", tool: "progression-growth-report.mjs" }],
@@ -60,7 +71,7 @@ test("each private reference job uploads only its own validated one-file artifac
     ["observe-poison-boundaries", { sanitize: "sanitize-poison-boundaries", path: "artifacts/poison-boundaries/fe7-poison-boundaries.json", name: "fe7-poison-boundaries-sanitized-observations", tool: "conditions-boundaries-report.mjs" }],
     ["observe-conditions", { sanitize: "sanitize-conditions", path: "artifacts/conditions/fe7-conditions-observations.json", name: "fe7-conditions-sanitized-observations", tool: "conditions-report.mjs" }]
   ]);
-  for (const job of jobs) {
+  for (const job of observers) {
     const name = job.match(/^([\w-]+):/)[1], rule = allowed.get(name);
     assert(rule, `Unexpected reference job ${name}`); allowed.delete(name);
     assert.match(job, /github\.event\.repository\.private == true/);

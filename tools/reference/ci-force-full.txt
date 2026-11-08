@@ -1,0 +1,1 @@
+Initial force-full marker. Change this file in the final target commit to require all eight observations.

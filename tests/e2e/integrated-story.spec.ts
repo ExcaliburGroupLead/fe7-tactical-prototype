@@ -362,58 +362,86 @@ async function towerControls(page: Page, frame: FrameLocator) {
   const client = touch ? await page.context().newCDPSession(page) : undefined;
   const keys: Record<TowerControl, string> = { left: "a", right: "d", jump: "Space", climb: "w", listen: "e" };
   const held = new Set<TowerControl>();
-  const points = new Map<TowerControl, { id: number; x: number; y: number; radiusX: number; radiusY: number; force: number }>();
   const order = Object.keys(keys) as TowerControl[];
+  // Observe trusted browser input only. This log never changes controls,
+  // controller state, clocks or event propagation.
+  const recorder = await frame.locator("body").evaluateHandle(body => {
+    const events: { type: string; control: string | null; key: string | null; pointerId: number | null; trusted: boolean }[] = [];
+    const types = ["pointerdown", "pointerup", "pointercancel", "lostpointercapture", "keydown", "keyup"];
+    const record = (event: Event) => {
+      const control = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-control]")?.dataset.control ?? null : null;
+      if (control || event instanceof KeyboardEvent) events.push({
+        type: event.type, control, key: event instanceof KeyboardEvent ? event.key : null,
+        pointerId: event instanceof PointerEvent ? event.pointerId : null, trusted: event.isTrusted
+      });
+    };
+    types.forEach(type => body.addEventListener(type, record, true));
+    return { events, stop: () => types.forEach(type => body.removeEventListener(type, record, true)) };
+  });
+  async function assertPressed(controls: TowerControl[]) {
+    await expect.poll(() => frame.locator('[data-control][aria-pressed="true"]').evaluateAll(buttons =>
+      buttons.map(button => button.getAttribute("data-control")).sort()
+    ), { message: `Only real held controls remain pressed: ${controls.join(", ") || "none"}` }).toEqual([...controls].sort());
+  }
   async function releaseExcept(controls: TowerControl[]) {
-    let changed = false;
     for (const control of order) {
       if (held.has(control) && !controls.includes(control)) {
-        if (!touch) await page.keyboard.up(keys[control]);
+        await page.keyboard.up(keys[control]);
         held.delete(control);
-        changed = true;
       }
     }
-    if (touch && changed) await client!.send("Input.dispatchTouchEvent", {
-      // CDP diffs the active touch points, releasing omitted contacts while
-      // preserving Climb. touchEnd requires an entirely empty point list.
-      type: held.size ? "touchMove" : "touchEnd",
-      touchPoints: [...held].map(control => points.get(control)!)
-    });
   }
   async function set(controls: TowerControl[]) {
-    // Stop horizontal motion before preparing another chord. Keep the real
-    // Climb contact down between grip acquisition and the vertical ascent.
-    await releaseExcept(controls.filter(control => control !== "left" && control !== "right"));
-    const additions = controls.filter(control => !held.has(control));
-    if (!additions.length) return;
-    await frame.locator(".touch-controls").scrollIntoViewIfNeeded();
     if (touch) {
-      for (const control of additions) {
-        const button = frame.locator(`[data-control="${control}"]`);
-        await expect(button).toBeEnabled();
-        const box = await button.boundingBox();
+      // touchMove with fewer contacts did not release omitted contacts in the
+      // actual CI trace. Prepare the next visible targets, end the entire
+      // native gesture, then press the next chord. Never fabricate pointerup.
+      if (!held.size) await frame.locator(".touch-controls").scrollIntoViewIfNeeded();
+      const boxes = await Promise.all(controls.map(control => frame.locator(`[data-control="${control}"]`).boundingBox()));
+      const points = controls.map((control, index) => {
+        const box = boxes[index];
         if (!box) throw new Error(`The ${control} touch control has no visible bounds`);
-        points.set(control, { id: order.indexOf(control) + 1, x: box.x + box.width / 2, y: box.y + box.height / 2, radiusX: 2, radiusY: 2, force: 1 });
-      }
-      const continuing = held.size > 0;
-      additions.forEach(control => held.add(control));
-      await client!.send("Input.dispatchTouchEvent", {
-        type: continuing ? "touchMove" : "touchStart", touchPoints: [...held].map(control => points.get(control)!)
+        return { id: order.indexOf(control) + 1, x: box.x + box.width / 2, y: box.y + box.height / 2, radiusX: 2, radiusY: 2, force: 1 };
       });
+      if (held.size) await client!.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      held.clear();
+      if (points.length) {
+        await client!.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: points });
+        controls.forEach(control => held.add(control));
+      }
     } else {
-      if (!held.size) await frame.locator("#tower-objective").click();
+      // Stop horizontal motion before preparing another chord. Keyboard can
+      // retain Climb between grip acquisition and vertical ascent.
+      await releaseExcept(controls.filter(control => control !== "left" && control !== "right"));
+      const additions = controls.filter(control => !held.has(control));
+      if (additions.length && !held.size) await frame.locator("#tower-objective").click();
       for (const control of additions) {
         await page.keyboard.down(keys[control]);
         held.add(control);
       }
     }
+    await assertPressed(controls);
   }
-  async function release() { await releaseExcept([]); }
+  async function release() {
+    if (touch && held.size) {
+      await client!.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      held.clear();
+    } else if (!touch) await releaseExcept([]);
+    await assertPressed([]);
+  }
   async function hold(controls: TowerControl[], until: () => Promise<void>) {
     try { await set(controls); await until(); }
     finally { await release(); }
   }
-  return { set, release, hold, close: async () => { try { await release(); } finally { await client?.detach(); } } };
+  return { set, release, hold, close: async () => {
+    try { await release(); }
+    finally {
+      const events = await recorder.evaluate(record => { record.stop(); return record.events; });
+      await test.info().attach("legacy-tower-native-input", { body: Buffer.from(JSON.stringify(events, null, 2)), contentType: "application/json" });
+      await recorder.dispose();
+      await client?.detach();
+    }
+  } };
 }
 
 test("full Secrets climb, listening retry, surviving ending and repeated completion preserve the tactical checkpoint", async ({ game: page }) => {
@@ -583,6 +611,11 @@ async function fittedChapter(frame: FrameLocator) {
   });
   expect(bounds.top).toBeGreaterThanOrEqual(0); expect(bounds.left).toBeGreaterThanOrEqual(0);
   expect(bounds.right).toBeLessThanOrEqual(bounds.width+1); expect(bounds.bottom).toBeLessThanOrEqual(bounds.height+1);
+  if (await frame.locator(".touch-controls").isVisible()) {
+    expect(bounds.bottom - bounds.top, "tower playfield fills the actual iframe viewport").toBeGreaterThanOrEqual(bounds.height - 1);
+    const tops = await frame.locator(".touch-controls button").evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
+    expect(Math.max(...tops) - Math.min(...tops), "all five tower controls share one visible row").toBeLessThanOrEqual(1);
+  }
   expect(bounds.scrollHeight).toBeLessThanOrEqual(bounds.height+1); expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.width+1);
   for (const selector of [".masthead", "#story-controls", "#tower-controls", "#menu-dialog"]) {
     const control = frame.locator(selector);

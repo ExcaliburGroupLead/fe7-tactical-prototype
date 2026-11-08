@@ -1,3 +1,5 @@
+import { progressionSummary } from "./progressionPresentation";
+import { fe7WeaponRank } from "../rules/progression/weaponExperience";
 import type { BattleController } from "../battleController";
 import { actionError, type ActionResult, type GameAction } from "../rules/actions";
 import { availableUnits } from "../rules/phases";
@@ -43,6 +45,11 @@ export function originalUnitDetails(state: GameState, unit: Unit): Array<[string
     ...(["str", "mag", "skl", "spd", "lck", "def", "res", "con", "mov"] as const).map(key => [key.toUpperCase(), String(stats[key])] as [string, string]),
     ["AID", String(calculateAid(state, unit.id))]
   ];
+  const progress = state.progression?.units[unit.id];
+  if (progress) {
+    values.unshift(["Progression", progressionSummary(state, unit.id)]);
+    for (const [category, amount] of Object.entries(progress.weaponExperience)) if (amount > 0) values.push([`${category.toUpperCase()} rank`, `${fe7WeaponRank(amount)} · ${amount} WEXP`]);
+  }
   values.push(["Equipped", unit.equippedItemId ? getItemDefinition(state, unit.equippedItemId).name : "Unarmed"]);
   if (unit.rescuedUnitId) values.push(["Carrying", state.units[unit.rescuedUnitId].name]);
   if (unit.carriedBy) values.push(["Carried by", state.units[unit.carriedBy].name]);
@@ -77,7 +84,7 @@ export function originalCommands(control: BattleController): OriginalViewCommand
   if (mode === "idle") {
     for (const ally of Object.values(state.units).filter(candidate => candidate.faction === "player")) add(`select-${ally.id}`, ally.name, () => control.clickTile(ally.position), {
       unitId: ally.id, disabled: !isOnMap(ally) || state.phase !== "player" || control.finished,
-      detail: ally.carriedBy ? `Carried by ${state.units[ally.carriedBy].name}` : !isOnMap(ally) ? "Fallen" : `${ally.stats.hp}/${ally.stats.maxHp} HP${ally.hasActed ? " · Done" : ""}`
+      detail: ally.carriedBy ? `Carried by ${state.units[ally.carriedBy].name}` : !isOnMap(ally) ? "Fallen" : `${ally.stats.hp}/${ally.stats.maxHp} HP${state.progression ? ` · ${progressionSummary(state, ally.id)}` : ""}${ally.hasActed ? " · Done" : ""}`
     });
     return list;
   }

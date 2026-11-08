@@ -357,3 +357,33 @@ internally to the visible replacement button. No new tower defect was found.
 This closes the source/package recovery follow-up for the named head, not
 physical-device Safari testing, deployment, or completion of unrelated engine
 systems. Later code changes require their own exact-head validation.
+
+### Later source gate failure diagnosed before application startup (November 8)
+
+At `bd14909`, run `42435197945`, source job `128593180114` reports three
+passes and one failure. The desktop full-route case never created a page:
+its trace shows only `Launch browser` at `tests/e2e/localChrome.ts:17`, then
+`Fixture "browser" timeout of 30000ms exceeded during setup`. The failure
+artifact `13599122364` contains that trace/error context and no screenshot
+for this case. This is a browser-worker startup failure, not evidence of a
+tower hit-test, save or gameplay failure. Canonical source/UI and acceptance
+files have not changed since the accepted recovery fix.
+
+The independent immutable-package tower job `128593180127` passed all four
+cases in 4.3 minutes. Its package SHA-256 is
+`cb77a876c2114491a2aa5fe626d240451b0e94b8e9813370d7108c750fd69ebb`.
+This package pass does not erase the failed source gate. A later exact-head
+source run is still required; no canonical assertions or runtime behavior
+were changed to accommodate the setup failure, and local browser execution
+was not retried.
+
+The shared browser worker now has a 60-second fixture setup/teardown budget.
+Installed Playwright 1.64 defaults browser launch to 180 seconds, so the prior
+30-second fixture budget was the observed limiter. The default isolated launch
+is now explicitly bounded at 55 seconds, allowing five seconds of fixture
+cleanup margin; an explicitly configured launch timeout remains respected,
+while the fixture still caps setup at 60 seconds. CDP connection behavior is
+unchanged. Gameplay/test/assertion budgets and retries are unchanged. TypeScript,
+four-case canonical discovery and diff checks pass. This is an infrastructure
+budget correction, not a recovered source acceptance pass: exact-head CI must
+still execute the previously unstarted desktop flow. No local browser ran.

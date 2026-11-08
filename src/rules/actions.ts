@@ -1,7 +1,7 @@
 import { applyRuntimeProgression, validateRuntimeProgression, type ProgressionContext, type ProgressionEvent } from "./progression/runtime";
 import type { GameState, Position } from "./types";
 import { captureActionFacts, type ActionEffectFact, type ActionFactsV1 } from "./actionFacts";
-import { forecastCombat, resolveCombat, resolveCombatDetailed } from "./combat";
+import { forecastCombat, resolveCombat, resolveCombatDetailed, type WeaponAvailabilityFact } from "./combat";
 import { makeFixedRandom } from "./random";
 import { movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
@@ -53,7 +53,7 @@ function spendItemUse(state: GameState, id: string, itemId: string): void {
   }
 }
 
-function applyAction(state: GameState, action: GameAction, effects?: ActionEffectFact[]): ActionResult {
+function applyAction(state: GameState, action: GameAction, effects?: ActionEffectFact[], weaponAvailability?: WeaponAvailabilityFact[]): ActionResult {
   const id = action.type === "attack" ? action.attackerId : action.unitId;
   const unit = state.units[id];
   requireRule(!Object.keys(evaluateObjective(state)).length, "The battle is finished");
@@ -109,6 +109,7 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       let result: ReturnType<typeof resolveCombat>;
       if (effects) {
         const detailed = resolveCombatDetailed(state, id, target.id, random);
+        weaponAvailability?.push(...detailed.weaponAvailability);
         effects.push(...detailed.strikeFacts.map(strike => ({ kind: "combat-strike" as const, strike })));
         result = detailed;
       } else result = resolveCombat(state, id, target.id, random);
@@ -189,6 +190,7 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       const healed = Math.min(target.stats.maxHp - target.stats.hp, 80, (definition.power ?? 0) + unit.stats.mag);
       target.stats.hp += healed;
       spendItemUse(state, id, action.itemInstanceId);
+      weaponAvailability?.push({unitId: id, available: true, itemInstanceId: action.itemInstanceId, itemDefinitionId: definition.id});
       effects?.push({ kind: "staff", actorId: id, targetId: target.id, itemInstanceId: action.itemInstanceId,
         itemDefinitionId: definition.id, effect: "heal", hpBefore, hpAfter: target.stats.hp,
         effectiveHealing: target.stats.hp - hpBefore, usesBefore, usesAfter: state.itemInstances[action.itemInstanceId].uses });
@@ -237,12 +239,13 @@ export function performActionDetailed(state: GameState, action: GameAction, cont
   validateRuntimeProgression(state, context);
   const draft = structuredClone(state);
   const effects: ActionEffectFact[] = [];
-  const result = applyAction(draft, action, effects);
-  const resolverFacts = captureActionFacts(state, draft, action, effects);
+  const weaponAvailability: WeaponAvailabilityFact[] = [];
+  const result = applyAction(draft, action, effects, weaponAvailability);
+  const resolverFacts = captureActionFacts(state, draft, action, effects, weaponAvailability);
   const progressionEvents = applyRuntimeProgression(draft, resolverFacts, context);
   // Award adapters need pre-growth resolver facts; callers receive facts about
   // the complete committed transaction. Strike effects remain resolver-exact.
-  const facts = draft.progression ? captureActionFacts(state, draft, action, effects) : resolverFacts;
+  const facts = draft.progression ? captureActionFacts(state, draft, action, effects, weaponAvailability) : resolverFacts;
   Object.assign(state, draft);
   return { result, facts, progressionEvents };
 }

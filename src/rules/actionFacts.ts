@@ -1,5 +1,5 @@
 import type { GameAction } from "./actions";
-import type { CombatStrikeFact } from "./combat";
+import type { CombatStrikeFact, WeaponAvailabilityFact } from "./combat";
 import { evaluateObjective } from "./objectives";
 import type { GameState, Unit } from "./types";
 
@@ -36,13 +36,14 @@ export interface ActionFactsV1 {
   activationAfter: GameState["activation"];
   units: Record<string, { before: Unit; after: Unit }>;
   effects: ActionEffectFact[];
+  weaponAvailability?: WeaponAvailabilityFact[];
   outcomeBefore: ReturnType<typeof evaluateObjective>;
   outcomeAfter: ReturnType<typeof evaluateObjective>;
 }
 
 /** Called only inside the original successful draft transaction. Detached facts
  * never become fields on GameState, and there are no subscriber callbacks. */
-export function captureActionFacts(before: GameState, after: GameState, action: GameAction, effects: ActionEffectFact[]): ActionFactsV1 {
+export function captureActionFacts(before: GameState, after: GameState, action: GameAction, effects: ActionEffectFact[], weaponAvailability: WeaponAvailabilityFact[] = []): ActionFactsV1 {
   const actorId = action.type === "attack" ? action.attackerId : action.unitId;
   const participants = new Set([actorId]);
   if ("targetId" in action) participants.add(action.targetId);
@@ -67,6 +68,7 @@ export function captureActionFacts(before: GameState, after: GameState, action: 
     activationAfter: after.activation,
     units: Object.fromEntries([...participants].map(id => [id, { before: before.units[id], after: after.units[id] }])),
     effects,
+    ...(weaponAvailability.length ? {weaponAvailability} : {}),
     outcomeBefore: evaluateObjective(before),
     outcomeAfter: evaluateObjective(after)
   });

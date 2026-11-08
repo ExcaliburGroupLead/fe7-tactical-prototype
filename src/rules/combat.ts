@@ -32,6 +32,10 @@ export interface CombatStrike {
 
 /** Exact strike metadata captured before durability/equipment mutation. */
 export interface CombatStrikeFact extends CombatStrike {
+  /** Source ordinary hit-effects counter: attempt plus terminal extra to striker. */
+  weaponExperienceCount: number;
+  /** Landed positive computed damage before HP-loss clamp; not effective loss. */
+  positiveDamageRecorded: boolean;
   weaponInstanceId: string;
   weaponDefinitionId: string;
   weaponCategory: WeaponCategory;
@@ -41,7 +45,14 @@ export interface CombatStrikeFact extends CombatStrike {
   usesAfter: number;
 }
 
+export interface WeaponAvailabilityFact {
+  unitId: string;
+  available: boolean;
+  itemInstanceId?: string;
+  itemDefinitionId?: string;
+}
 export interface DetailedCombatResult extends CombatResult {
+  weaponAvailability: WeaponAvailabilityFact[];
   strikeFacts: CombatStrikeFact[];
 }
 
@@ -218,10 +229,16 @@ function resolveCombatInternal(
   attackerId: string,
   defenderId: string,
   random: RandomSource,
-  strikeFacts?: CombatStrikeFact[]
+  strikeFacts?: CombatStrikeFact[],
+  weaponAvailability?: WeaponAvailabilityFact[]
 ): CombatResult {
   const forecast = forecastCombat(state, attackerId, defenderId);
   const rounds: CombatStrike[] = [];
+  for (const [unitId, available] of [[attackerId, forecast.attacker.canCounter], [defenderId, forecast.defender.canCounter]] as const) {
+    const itemInstanceId = state.units[unitId].equippedItemId;
+    weaponAvailability?.push({unitId, available, itemInstanceId,
+      itemDefinitionId: itemInstanceId ? state.itemInstances[itemInstanceId].definitionId : undefined});
+  }
 
   if (!forecast.attacker.canCounter || !isOnMap(state.units[attackerId]) || !isOnMap(state.units[defenderId])) return { forecast, rounds };
   const strike = (actorId: string, targetId: string, side: StrikeForecast) => {
@@ -238,6 +255,8 @@ function resolveCombatInternal(
       rounds.push(round);
       strikeFacts?.push({ ...round, weaponInstanceId, weaponDefinitionId: weapon.id, weaponCategory: weapon.weaponType,
         targetHpBefore, effectiveDamage: targetHpBefore - round.targetHpAfter,
+        positiveDamageRecorded: round.hit && round.damage > 0,
+        weaponExperienceCount: 1 + Number(state.units[actorId].stats.hp === 0 || state.units[targetId].stats.hp === 0),
         usesBefore, usesAfter: state.itemInstances[weaponInstanceId].uses });
     }
   };
@@ -262,5 +281,6 @@ export function resolveCombat(state: GameState, attackerId: string, defenderId: 
 /** Additive observation API. This resolves once; it never replays an exchange. */
 export function resolveCombatDetailed(state: GameState, attackerId: string, defenderId: string, random: RandomSource = battleRandom(state)): DetailedCombatResult {
   const strikeFacts: CombatStrikeFact[] = [];
-  return { ...resolveCombatInternal(state, attackerId, defenderId, random, strikeFacts), strikeFacts };
+  const weaponAvailability: WeaponAvailabilityFact[] = [];
+  return { ...resolveCombatInternal(state, attackerId, defenderId, random, strikeFacts, weaponAvailability), strikeFacts, weaponAvailability };
 }

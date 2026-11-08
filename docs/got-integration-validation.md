@@ -2,30 +2,36 @@
 
 ## Latest validation checkpoint
 
-Support/reference acceptance: exact `cc0d734` now passes **36 source / 34 immutable-package tactical browser cases**, including first Trade passenger/donor flows on desktop/touch. Reviewed Take screenshots show the enabled action; subsequent help-text clarification and targeted inventory PNG assertions await rerun. Latest source/UI checks at `f1ee2c8`: **969 units**, types and guarded **142-file build** pass. Ordinary combat/cancellation reference capture is now **4/4 complete** with exact settled/replay proof at `121cd7d`. Poison damage1/2/3 cases pass paired RNG/HP replay; HP1 remains in a precommit wait, so no floor/death claim. One bounded continuation is authored. Seventh private staff-observation job is wired; **71 report tests pass**, but no staff runtime observation is claimed yet.
-
-Legacy-climb acceptance repair: exact isolated `a7ae345` passes **969/969 units across82 files**, TypeScript and guarded **142-file build**; latest report suite remains **63/63**. Actual failed trace frames showed desktop at(392,310), outside the window, and touch at(432,410), one balcony below despite a retained checkpoint. The test helper now observes x/y/checkpoint together, releases horizontal input before other waits, catches real grips and checks live landing. Two reproductions pass; runtime physics, authored story, saves and completion assertions are unchanged. The source/package browser rerun of this repair is pending. A source-backed independent ordinary staff observation plan is recorded, not yet an executed staff claim.
-
-Bounded fog/boundary checkpoint: exact isolated `bb791f5` passes **967/967 units across82 files**, **62/62 report tests**, TypeScript and guarded **142-file build**. Raw source-derived fog cells now cover clipped range diamonds, overlapping byte counts, torch traps and magic-seal subtraction, but cannot substitute for mid-loop unit visibility flags, AI or collision behavior. Live fog remains guarded. A sixth independent private job is wired for deterministic poison damage1/2/3 and HP1 lethality probes, with a separate HP0+DEAD terminal, not a Game Over claim; runtime execution remains pending. Private/same-repo guards, pinned inputs, exact sanitized artifact boundaries, cleanup and active-run preservation remain intact.
-
-Reference/acceptance follow-up: `5ef9cc8` retains the actual enriched conditions report and cancellation-reader diagnostics; **56 report tests pass**. In this paired sample, effective maxHP18 with zero equipment HP bonus gives exactly1 terrain healing, and control/expiry/curing terrain use zero RNG steps while surviving plain poison uses exactly one verified NextRN for1damage. This resolves the earlier sample ambiguity, not general ordering/lethality. New boundary probes remain planned. The `a6e6ed0` browser run ended6/7 jobs green: source story is26/28, with desktop/touch optional legacy Secrets climb failing to unlock listening after its route. Canonical Secrets source/package tower remain4/4 each. Exact failure repair is underway; full current-head browser acceptance is not claimed.
+- Exact isolated committed code `4922dc2`: **1,014/1,014 unit tests across
+  85 files**, **151/151 report/gate tests**, TypeScript and guarded **142-file
+  production build** pass. Existing bundle-size warning is non-failing.
+- New Company Trials progression UI, v2 namespace/checkpoint/recovery and
+  carried rewards/inventory/RNG have 22 dedicated UI/service unit cases and
+  eight authored real-input desktop/touch browser cases. Browser execution and
+  screenshot inspection are pending on the new head.
+- The new single-catalog release allowlist does not expose reference inputs,
+  broad source modules or arbitrary content. All other packaging guards remain.
+- `bd14909` mechanics [run 42435197933](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197933):
+  **all seven actual observers pass**. Staff is 3/3 exact replay. Poison
+  boundaries are 4/4 including HP1→0+DEAD after a bounded normal-input
+  continuation. This does not establish general death scheduling/Game Over.
+- `bd14909` browser [run 42435197945](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197945):
+  source/package tactics and package canonical tower pass. Source/package
+  stories each pass **27/28**, with full desktop Secrets flow green and
+  native-touch route failed. Source canonical tower is **3/4** with the
+  fourth failure during browser startup before page interaction.
+- Native-touch chord release fix `b391e65`, package/source CSS parity fix
+  `4922dc2` and narrow browser-startup budget fix `3f88dec` have local
+  checks, not new browser acceptance. Actual failed traces/PNGs were inspected.
+- The independent Give observer and conservative reference CI gate are new.
+  Baseline is disabled/null; all eight observers must execute. The final target
+  must force full acceptance. Cheap report/gate checks and browser/build checks
+  are not substitutes for actual reference/browser execution.
+- Local Chromium/emulator restrictions were respected. Physical Mac/Safari,
+  physical mobile, tutorial story choice and hosting/access authorization remain
+  open. No merge or deployment is implied.
 
 Earlier chronological results below remain historical, not current-head acceptance.
-
-- Exact isolated committed source `383e495`: **917/917 units across 81 files**, **54/54 report tests**, TypeScript and guarded **142-file production build** pass. Includes first Trade after own-phase Take, strict marker persistence, final progression facts, numeric-rank save repair, recorded growth/combat comparisons and pure condition/vision/weather policies. Existing bundle-size warning is non-failing.
-- [Run 42432545046](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42432545046) at `a6e6ed0`: source tower job128584794899 and package tower128584794854 each pass **4/4**. New desktop/touch recovery/menu PNGs are inspected, including upper route to G2, valid hit targets, protected bytes and confirmed replacement. Small visual artifact13597822852; package SHA256 `bc13e7f08421c6b47586044b219afe2ea58b539bed6ae69f7a67812bb82707cd`. Other latest story jobs were still active at this checkpoint.
-- All seven browser/build jobs at `8500551` pass in [run 42430912519](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430912519). Later rule changes require their own acceptance; a green older head does not validate a new one.
-- Five actual isolated growth probes in run42432309864 match pure policy gains, exact draw counts and separately recorded three-word RNG states. Three successful v4 combat cases in run42433023699 now capture full independent reward inputs and match EXP/WEXP helpers. Cancellation's vacant preview slot requires the committed narrow reader repair and another run; no complete v4 claim yet.
-- Clean-anchor Trade schema2 captures exact replay for first exchange/Back. No reopening candidate proves repeated Trade. Bounded first-exchange code has failing-before/passing-after controller/save regressions; new actual-input passenger/donor browser cases are authored and discovered; execution is pending.
-- Conditions at run42432871128 replay four complete unlocked phase timelines. Retained sanitized numerical evidence records base maxHP, not effective equipped maxHP, and no RNG. It establishes net HP/cure transitions but not terrain suppression or gross healing. The corrected interpretation explicitly retains those gaps. No live status/fog/weather guard is removed.
-
-Historical fixed/raw-v1 save bytes remain unchanged; runtime progression v2 explicitly
-uses numeric equipment ranks, with an independently reviewed per-unit context.
-
-The condition observer now has a schema-4 equipment-adjusted HP and exact three-word RNG reader, preserving the original base-HP field and normal-input route. Fifteen focused conditions/equipment tests pass; actual enriched capture and RNG attribution remain pending. No live ordering rule is inferred from its unexecuted reader.
-
-Physical Mac/Safari/mobile, tutorial story choice and hosting/access authorization
-remain open. Local Chromium was not retried. No merge or deployment is implied.
 
 ## Current checkpoint
 

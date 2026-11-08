@@ -1,0 +1,79 @@
+# Company Trials progression edition
+
+Active work, November 8, 2026. Add an explicitly labeled neutral progression
+edition to the existing release shell. The original GameState/BattleController
+owns battle actions and rewards. UI code only selects a trusted stage context,
+presents committed facts and persists an independently versioned campaign.
+
+## Planned acceptance
+
+- [x] Separate v2 campaign/save identity; never reinterpret or overwrite older saves.
+- [x] Carry earned advancement, stats, items/durability and RNG across all three trials.
+- [x] Restore the actual carried checkpoint for Retry, not a fresh level-one roster.
+- [x] Menu, Continue, recovery/session-only, replacement and edition switching.
+- [x] Display committed level/EXP, numeric rank and level/rank results.
+- [x] Actual-controller plans, malformed saves and interruption/unit checks.
+- [ ] Author source/package browser input acceptance and obtain private CI results.
+
+Authored class/growth balance and prototype RNG must remain labeled; no named GoT
+cast assignment, tutorial fate change, ROM-identical RNG claim or deployment.
+Local browser launch was previously denied. Browser cases will be authored and
+listed locally but actual input/screenshots must be supplied by private CI.
+
+## Implementation checkpoint
+
+The explicit progression menu now uses `got-company-trials:progression:v2` and
+runtime-v2 battle/checkpoint envelopes. It selects the matching trusted stage
+catalog for every controller and restore. The shared host is parameterized by
+campaign persistence; fixed-v1 retains its own unchanged schema and namespace.
+Continue, save/load, protected-save recovery, session-only play and explicit
+replacement are edition-specific. Failed writes retain the live committed run.
+
+Level/EXP and numeric ranks appear in unit details, with detached committed
+EXP/WEXP, level, growth and rank receipts in the action view/Journal. Rendering,
+animation, Skip and reload never apply awards. Results display the company’s
+current advancement. Authored growth/class balance, prototype RNG and disabled
+promotions are stated in the progression menu/briefing.
+
+Actual local validation: TypeScript, diff checks and **21 new campaign/UI-model
+unit tests pass**. All three maps complete using the actual progression-enabled
+controller, with unchanged shipped RNG and legal forecast-ranked player inputs.
+Each next-map checkpoint retains earned advancement/stats/supplies/durability,
+RNG and operation sequence; Retry restores that carried checkpoint. Negative
+cases preserve unknown/corrupt raw bytes, reject mismatched versions/contexts,
+and preserve single-commit behavior through cancellation, repeated save/load,
+Home/disposal, Canto and quota failure. **16 existing fixed host/view-model tests
+also pass.** These results do not establish browser input or viewport acceptance.
+
+Next: replay the captured legal plans through browser controls in source and
+immutable package, including reload, checkpoint replay, protected saves and
+animation interruption. Local browser execution remains unavailable/denied.
+
+## Acceptance candidate after availability correction
+
+Core dependency `47babf1` captures the per-action availability flag from the
+original resolver. The three legal input plans were regenerated against it and
+replayed with serialization/controller restoration after every command, then
+repeated from each carried checkpoint. No browser state/seed injection is used.
+The release source allowlist adds only `src/content/companyTrials.ts`; existing
+source/asset/package guards remain in force.
+
+Actual final local checks: **1,009 unit tests across 85 files pass**, including
+**22 progression-wrapper/presentation/route tests**. TypeScript, diff checks and
+the guarded **142-file** release build pass. The pre-existing large-chunk warning
+remains. No browser was launched locally.
+
+`tests/e2e/release-progression.spec.ts` adds **eight listed, not executed** Chromium
+desktop/touch cases (four workflows per project): all three carried trials plus
+Continue/reload/replay, forecast/cancel/repeated-confirm/Skip, byte-preserving
+unknown-save recovery/session-only/replacement, and animation reload/edition
+switching. The legal plans are in `tests/e2e/companyTrialsPlans.ts`. Both existing
+source tactics and immutable-package tactics jobs include this release spec;
+no workflow or provider change is required. PNG evidence is saved per trial,
+committed receipt and recovery screen for inspection after CI.
+
+Remaining: obtain exact-head private CI results and inspect desktop/touch PNGs,
+fix any input/layout issue, then rerun affected source/package gates. Eight test
+list entries are not eight browser passes. Physical Safari/mobile and hosting
+permission remain separate gates. Full shared-engine completion, promotion and
+the pending tutorial fate choice are not claimed by this UI checkpoint.

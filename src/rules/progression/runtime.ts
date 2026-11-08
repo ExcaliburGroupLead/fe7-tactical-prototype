@@ -1,3 +1,4 @@
+import { calculateFe7StaffExperience, calculateFe7StaffWeaponExperience, type Fe7StaffExperienceInput } from "./staffRewards";
 import type { GameState, Stats } from '../types';
 import type { ActionFactsV1 } from '../actionFacts';
 import type { ProgressionProfileV1, UnitProgressV1, WeaponExperienceCategory } from './types';
@@ -20,7 +21,8 @@ export interface ProgressionRuntimeState {
 export interface ProgressionAwardInput {
   unitId: string;
   experience?: Fe7NormalCombatExperience;
-  weaponExperience?: Omit<Fe7WeaponExperienceInput, 'current' | 'categoryIndex'> & { category: WeaponExperienceCategory };
+  staffExperience?: Fe7StaffExperienceInput;
+  weaponExperience?: Omit<Fe7WeaponExperienceInput, 'current' | 'categoryIndex'> & { category: WeaponExperienceCategory; categoryOrder?: readonly WeaponExperienceCategory[] };
 }
 export interface RegisteredProgressionCatalog {
   profile: ProgressionProfileV1;
@@ -101,6 +103,15 @@ export function applyRuntimeProgression(draft: GameState, facts: ActionFactsV1, 
         (!initialProgress[opponentId] || award.experience.target.level === initialProgress[opponentId].level),
         'Experience input does not match resolved participants');
       experienceAward = calculateFe7EliwoodNormalCombatExperience(award.experience).amount;
+    }
+    if (award.staffExperience) {
+      const actor = facts.units[award.unitId].after;
+      requireProgression(!award.experience && facts.action.type === 'staff' && award.unitId === facts.actorId &&
+        award.staffExperience.player === (actor.faction === 'player') && award.staffExperience.experience === progress.experience,
+        'Staff EXP input does not match canonical action/progression');
+      experienceAward = calculateFe7StaffExperience(award.staffExperience);
+    }
+    if (award.experience || award.staffExperience) {
       const next = planFe7LevelTransition({level: progress.level, experience: progress.experience, award: experienceAward, eligible: true});
       experienceAward = next.displayedAward;
       requireProgression(integer(next.level, progress.level, progress.level + 1) && integer(next.experience, 0, 255) &&
@@ -109,9 +120,12 @@ export function applyRuntimeProgression(draft: GameState, facts: ActionFactsV1, 
     }
     if (award.weaponExperience) {
       const input = award.weaponExperience, categoryIndex = catalog.categories.indexOf(input.category);
+      requireProgression(!input.categoryOrder || input.categoryOrder.length === catalog.categories.length && input.categoryOrder.every((c, i) => c === catalog.categories[i]), 'Reward adapter category ordering mismatch');
       requireProgression(categoryIndex >= 0 && Object.hasOwn(progress.weaponExperience, input.category), 'Unregistered WEXP category');
       const current = catalog.categories.map(c => progress.weaponExperience[c] ?? 0);
-      const result = calculateFe7WeaponExperience({...input, categoryIndex, current});
+      requireProgression(facts.action.type !== 'staff' || input.countedAttempts === 1, 'Ordinary staff requires one canonical WEXP count');
+      const result = facts.action.type === 'staff' ? calculateFe7StaffWeaponExperience({...input, categoryIndex, current})
+        : calculateFe7WeaponExperience({...input, categoryIndex, current});
       progress.weaponExperience[input.category] = result.after;
     }
     return {award, levelUp, event: {operationSequence: meta.operationSequence, unitId: award.unitId, experienceAward, before,

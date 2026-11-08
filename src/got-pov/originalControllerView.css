@@ -88,3 +88,12 @@ body[data-pov-release="true"] .original-battle .original-panel:not([data-mode="a
   .original-token-mark { font-size: 8px; min-width: 11px; }.original-battle .pov-coordinate { font-size: 8px; }
 }
 @media(prefers-reduced-motion:reduce) { .original-token[data-walking] svg { animation: none; } }
+
+.original-progression-results {
+  white-space: pre-line;
+  padding: .45rem .65rem;
+  border-left: 3px solid #d5b66b;
+  background: #d5b66b12;
+  font-size: .8rem;
+  line-height: 1.4;
+}

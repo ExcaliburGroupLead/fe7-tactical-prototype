@@ -551,3 +551,32 @@ reports but uploads only after sanitizer success, with the exact one-file path
 allowlist adds only this path/artifact pair, with no wildcard widening. All71
 reference report tests pass; YAML parsing confirms seven independent jobs,
 unchanged cancellation and explicit cleanup. Actual staff execution is pending.
+
+### Actual ordinary staff acceptance and recorded comparisons
+
+Run42435197933/job128592435701 succeeded3/3. Target branch head
+`bd14909fe520d2c3479dc6302ed496dbd9fca38a` executed synthetic PR merge
+`d86a3b917ea8282b680bbc129ba9a93687fa7ca4`. Artifact13598892168 contains only the
+sanitized staff report, JSON SHA256
+`a626cea5412aeb052488d59dcb53aed462214d6b18b599a5cc30d4196c99ad67`.
+Strict validation confirms actual actor3/target4/slot0, target healing, exact
+staff depletion, settled unit/reward states and full normal-input replay.
+All three selected menu candidate0 and then A/A/A; this is observed for these
+controlled setups, not a general menu-index rule.
+
+Actual Heal0x4a table fields: kind4, uses30, range0x11, cost-per-use20,
+required rank1, WEXP-per-count2. Actor remains unpromoted; miss/play-disable/
+bm-disable/excluded-weapon flags are false. Battle counter is1 in every case.
+
+- Normal Heal: EXP0→11, staff rank1→3, staff30→29 uses.
+- EXP255: EXP stays255, staff rank1→3, staff30→29 uses. EXP-disabled does not
+  suppress this separately observed WEXP path.
+- Last use: EXP0→11 but staff rank stays1. Actual post-use item is0, kind255,
+  WEXP-per-count0, while battle reward category remains4. The depleted staff's
+  former WEXP2 must not be silently reused.
+
+`tests/progression/recordedStaff.test.ts` compares these recorded inputs against
+the pure staff helpers. Seven comparisons pass and TypeScript checking passes.
+No observer repair was needed. These are actual ordinary Heal observations;
+promoted staff, miss-producing staff, other effects, repeated-use UI/persistence
+and full live-game staff integration remain separate acceptance packages.

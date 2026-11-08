@@ -1,3 +1,4 @@
+import type { ProgressionContext } from "../../src/rules/progression/runtime";
 import { BattleController } from "../../src/battleController";
 import { actionError, performAction } from "../../src/rules/actions";
 import { forecastCombat } from "../../src/rules/combat";
@@ -29,8 +30,8 @@ export function executeOriginalOrder(controller: BattleController, order: Origin
 /** Deterministic decision order, not deterministic combat. No RNG is inspected,
  * changed, rerolled or used to choose a move. Original forecasts rank choices;
  * only the original BattleController resolves the selected action and enemy AI. */
-export function deriveOriginalTrial(initial: GameState) {
-  const controller = new BattleController(() => structuredClone(initial));
+export function deriveOriginalTrial(initial: GameState, context?: ProgressionContext) {
+  const controller = new BattleController(() => structuredClone(initial), context);
   const orders: OriginalPlannedOrder[] = [];
   const snapshots: GameState[] = [];
   for (let safety = 0; !controller.finished && safety < 150; safety++) {
@@ -46,7 +47,7 @@ export function deriveOriginalTrial(initial: GameState) {
     const candidates: Array<{ order: OriginalPlannedOrder; score: number }> = [];
     for (const { position: to, cost } of reachableTiles(state, actor.id).values()) {
       const projected = structuredClone(state);
-      performAction(projected, { type: "move", unitId: actor.id, to });
+      performAction(projected, { type: "move", unitId: actor.id, to }, context);
       const nearest = enemies.reduce((best, enemy) => Math.min(best, distance(to, enemy.position)), 100);
       const healingItems = actor.inventory.filter(id => canUseItem(state, actor.id, id) && getItemDefinition(state, id).itemType === "staff");
       const goal = state.objective.type === "seize" ? state.objective.tile : state.objective.type === "defeat-boss" ? state.units[state.objective.bossId].position : enemies[0]?.position ?? actor.position;
@@ -82,7 +83,7 @@ export function deriveOriginalTrial(initial: GameState) {
         }
         if (item.itemType !== "weapon") continue;
         const equipped = structuredClone(projected);
-        performAction(equipped, { type: "equip", unitId: actor.id, itemInstanceId: itemId });
+        performAction(equipped, { type: "equip", unitId: actor.id, itemInstanceId: itemId }, context);
         for (const target of enemies) {
           if (actionError(equipped, { type: "attack", attackerId: actor.id, defenderId: target.id })) continue;
           const forecast = forecastCombat(equipped, actor.id, target.id);

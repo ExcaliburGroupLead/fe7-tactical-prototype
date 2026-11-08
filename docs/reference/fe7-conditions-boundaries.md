@@ -135,3 +135,41 @@ observed and stable for120frames before a death result is accepted. No relaxed
 completion, Game Over, save/SRAM restoration or one-HP-floor claim is allowed.
 Eight boundary tests now pass, including invalid continuation/replay rejection;
 syntax and diff checks pass. Revised runtime execution remains pending private CI.
+
+## Accepted lethal boundary execution
+
+Run [42435197933](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197933),
+head `bd14909fe520d2c3479dc6302ed496dbd9fca38a`, produced complete sanitized
+artifact13598948454. The retained [accepted boundary report](fe7-poison-boundary-accepted-observations.json)
+records checkout`d86a3b917ea8282b680bbc129ba9a93687fa7ca4`, verified as GitHub's
+merge-test of that head into base579d406. Earlier partial evidence is retained
+separately; it is not silently upgraded.
+
+All four complete timelines, seeds and continuation inputs replay exactly. The
+HP-four cases again terminate unlocked at HP3,2,1 for resolved poison1,2,3.
+In the HP-one case, the separately recorded START at frame5359 is followed by
+lock2→1 at5386, then HP1→0 and DEAD=false→true at5434. The latter state remains
+unchanged through5554, satisfying the full120-frame death observation. RNG stays
+[1,32,0], matching the single poison draw. Final lock remains1.
+
+This source-consistent, controlled blue-unit trial proves poison can reach zero
+and commit death; a universal one-HP floor is incorrect. It does **not** prove
+settled Game Over, return to a title screen, autosave/SRAM restoration, carried-unit
+release, support bookkeeping or every faction's deletion semantics. No live
+status guard or phase integration changed. Nine boundary report tests now pass,
+including the accepted terminal evidence; these checks validate retained data,
+not another emulator execution.
+
+### Proposed next bounded shared policy (not implemented)
+
+A pure explicit-input poison HP result can now distinguish surviving HP from
+zero HP with `deathRequired=true`, without executing death, support clearing,
+rescue release, chapter events or save effects. Keep the existing all-in-one
+step helper's lethal rejection until its return contract is intentionally changed.
+A separate queue planner can use the source-verified slot order and eligibility
+mask to allocate poison draws before any HP commits, but actual multi-unit replay
+should verify that contract before live use. Countdown decrement and expiry clear
+must be represented as distinct queue stages, not an assertion that the nibble
+clears immediately when decremented. Do not infer the full global terrain/expiry/
+poison scheduler from named callbacks; pinned process data remains a separate gate.
+The parent should choose and scope that next package before central integration.

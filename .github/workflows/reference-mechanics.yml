@@ -2,17 +2,36 @@ name: Private FE7 mechanics observations
 on:
   workflow_dispatch:
   pull_request:
-    paths:
-      - 'tools/reference/**'
-      - '.github/workflows/reference-mechanics.yml'
+    types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
 concurrency:
   group: reference-take-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 jobs:
-  observe:
+  validate-reports:
     if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run-observations: ${{ steps.gate.outputs.run-observations }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate every sanitized report boundary and conservative CI gate
+        run: node --test tools/reference/*report.test.mjs tools/reference/ci-observation-gate.test.mjs
+      - name: Decide whether this event requires all eight observations
+        id: gate
+        run: node tools/reference/ci-observation-gate.mjs
+
+  observe:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -51,7 +70,8 @@ jobs:
         run: rm -rf .local-reference/fe7-us reference-report
 
   observe-progression:
-    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -88,7 +108,8 @@ jobs:
         run: rm -rf .local-reference/fe7-us progression-report
 
   observe-conditions:
-    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -125,7 +146,8 @@ jobs:
         run: rm -rf .local-reference/fe7-us artifacts/conditions
 
   observe-trade:
-    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -162,7 +184,8 @@ jobs:
         run: rm -rf .local-reference/fe7-us trade-report
 
   observe-progression-growth:
-    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -199,7 +222,8 @@ jobs:
         run: rm -rf .local-reference/fe7-us progression-growth-report
 
   observe-poison-boundaries:
-    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -236,7 +260,8 @@ jobs:
         run: rm -rf .local-reference/fe7-us artifacts/poison-boundaries
 
   observe-staff:
-    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -271,3 +296,41 @@ jobs:
       - name: Remove ephemeral ordinary staff observation inputs
         if: always()
         run: rm -rf .local-reference/fe7-us staff-report
+
+  observe-give:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Give report boundary and existing private input
+        run: |
+          node --test tools/reference/give-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded normal-input Give confirmation and cancellation replay
+        run: node tools/reference/observe-fe7-give.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized Give facts
+        id: sanitize-give
+        if: always() && hashFiles('.local-reference/fe7-us/give-observations.json') != ''
+        run: node tools/reference/give-report.mjs .local-reference/fe7-us/give-observations.json give-report/fe7-give-observations.json
+      - name: Preserve only sanitized Give facts
+        if: always() && steps.sanitize-give.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-give-sanitized-observations
+          path: give-report/fe7-give-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral Give observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us give-report

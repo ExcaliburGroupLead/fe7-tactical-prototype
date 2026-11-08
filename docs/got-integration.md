@@ -5,33 +5,64 @@ Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/
 
 **Current work: November 8 recovery and exact-artifact acceptance.** The owner rejected below-map menus and dialogue. Release is paused while all play controls move into the viewport: visible grid, blue player/red enemy/green NPC/yellow temporary support presentation, simple unit/destination/action selection, fast real movement with pre-commit Back rollback, turn banners and working End Turn. Dialogue advances forward on screen taps; history lives in Journal. Character speech uses a named face from existing character sheets where available; narration is visually distinct with no misattributed face. The unfinished phrase “lets also make the” supplies no additional requirement.
 
-## Latest checkpoint: shared support and progression
+## Latest checkpoint: carried progression and actual-input acceptance
 
-Support/reference acceptance: exact `cc0d734` now passes **36 source / 34 immutable-package tactical browser cases**, including first Trade passenger/donor flows on desktop/touch. Reviewed Take screenshots show the enabled action; subsequent help-text clarification and targeted inventory PNG assertions await rerun. Latest source/UI checks at `f1ee2c8`: **969 units**, types and guarded **142-file build** pass. Ordinary combat/cancellation reference capture is now **4/4 complete** with exact settled/replay proof at `121cd7d`. Poison damage1/2/3 cases pass paired RNG/HP replay; HP1 remains in a precommit wait, so no floor/death claim. One bounded continuation is authored. Seventh private staff-observation job is wired; **71 report tests pass**, but no staff runtime observation is claimed yet.
+The separate **Company Trials: Progression** entry now runs all three existing
+neutral maps through the original GameState/BattleController. Explicit authored
+balance supplies levels, growth, EXP and numeric equipment ranks. A checked
+shared reward adapter uses captured action facts, including per-battle weapon
+availability rather than item rank. Committed progression, inventory/durability
+and RNG carry between maps; existing training regroup remains explicit.
+New v2 current/checkpoint saves and recovery are isolated from the preserved
+fixed-v1 entry and bytes. No named-cast stats or silent migration are implied.
+See [UI/save contract](company-trials-progression-ui.md).
 
-Legacy-climb acceptance repair: exact isolated `a7ae345` passes **969/969 units across82 files**, TypeScript and guarded **142-file build**; latest report suite remains **63/63**. Actual failed trace frames showed desktop at(392,310), outside the window, and touch at(432,410), one balcony below despite a retained checkpoint. The test helper now observes x/y/checkpoint together, releases horizontal input before other waits, catches real grips and checks live landing. Two reproductions pass; runtime physics, authored story, saves and completion assertions are unchanged. The source/package browser rerun of this repair is pending. A source-backed independent ordinary staff observation plan is recorded, not yet an executed staff claim.
+Latest isolated code checkpoint `4922dc2`: **1,014 unit tests across 85 files**,
+TypeScript, guarded **142-file production build** and **151 report/gate tests**
+pass. Eight new desktop/touch browser cases cover actual progression input,
+carry/reload/retry and recovery. Their execution remains pending on the newly
+published head, not accepted by unit tests or discovery.
 
-Bounded fog/boundary checkpoint: exact isolated `bb791f5` passes **967/967 units across82 files**, **62/62 report tests**, TypeScript and guarded **142-file build**. Raw source-derived fog cells now cover clipped range diamonds, overlapping byte counts, torch traps and magic-seal subtraction, but cannot substitute for mid-loop unit visibility flags, AI or collision behavior. Live fog remains guarded. A sixth independent private job is wired for deterministic poison damage1/2/3 and HP1 lethality probes, with a separate HP0+DEAD terminal, not a Game Over claim; runtime execution remains pending. Private/same-repo guards, pinned inputs, exact sanitized artifact boundaries, cleanup and active-run preservation remain intact.
+Verified older head `bd14909`: all seven private mechanics jobs passed in
+[run 42435197933](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197933).
+The exact combat/cancel, staff, growth, Trade, Take, condition and poison-boundary
+reports are separate from later implementation acceptance. The controlled HP1
+poison case now reaches HP0+DEAD with exact replay; this is not a Game Over/SRAM
+claim. Staff evidence confirms EXP255 still earns staff WEXP and final-charge
+staff use earns EXP but no WEXP from the empty post-use item.
 
-Reference/acceptance follow-up: `5ef9cc8` retains the actual enriched conditions report and cancellation-reader diagnostics; **56 report tests pass**. In this paired sample, effective maxHP18 with zero equipment HP bonus gives exactly1 terrain healing, and control/expiry/curing terrain use zero RNG steps while surviving plain poison uses exactly one verified NextRN for1damage. This resolves the earlier sample ambiguity, not general ordering/lethality. New boundary probes remain planned. The `a6e6ed0` browser run ended6/7 jobs green: source story is26/28, with desktop/touch optional legacy Secrets climb failing to unlock listening after its route. Canonical Secrets source/package tower remain4/4 each. Exact failure repair is underway; full current-head browser acceptance is not claimed.
+At that older head, source/package tactical jobs passed and both story jobs
+passed 27/28: the full desktop Secrets route passed, native-touch contact release
+failed. The new helper ends and restarts native touch chords and checks pressed
+controls. Separate CSS fixes remove obsolete package viewport overrides.
+The canonical source tower's fourth case failed before page creation at the
+30-second browser-fixture startup limit; only cold-start budgets are now changed.
+All three repairs still require new source/package CI and screenshot review.
 
-This summary supersedes older chronological check results below. Original
-`GameState`/`BattleController` still owns play. GoT remains content and presentation.
+An eighth independent private **Give** observer is wired, with no live Give
+adoption before evidence. The conservative [reference CI gate](reference/fe7-reference-ci.md)
+has a null baseline, so the first implementation run remains full. Only later
+proved documentation-only changes can skip repeated observations. A final
+acceptance head must force all eight actual observers; skips never count as new
+acceptance. Browser/build acceptance is unchanged.
 
-- Exact isolated source `383e495`: **917/917 unit tests across 81 files**, **54/54 report tests**, TypeScript and guarded **142-file build** pass. New actual-input acceptance remains required for later shared-rule changes.
-- Canonical recovery layout is accepted at `a6e6ed0`: source and immutable-package tower each pass **4/4**, with desktop/touch PNGs inspected. Protected-save notice no longer covers the upper grid, the route reaches G2 at turn5, and old invalid bytes survive until confirmed replacement. Full source/package tactics/story/build acceptance at earlier `8500551` is green; newer story gates remain separate.
-- Reference-backed first Trade after own-phase Take is now implemented through the original controller. The carried passenger or existing adjacent ally can exchange once; selection/cancel is pure, confirmation consumes a strictly validated saved allowance, and Back follows existing Canto/end rules. Legacy saves without the marker remain unchanged. Repeated/multi-partner Trade remains unresolved and guarded. Two authored normal-input passenger/donor browser cases now cover cancel, confirmation, available/used reload and Canto/end; discovery passes, execution is pending.
-- Opt-in shared progression is atomic through original actions/controller/AI, with detached final-state facts/events, per-unit numeric equipment validation and distinct v2 persistence. Source-derived EXP/WEXP/growth/level/staff helpers and bounded promotion core require explicit metadata. Five actual isolated growth probes and three complete combat reward inputs match pure policy tests. Existing campaigns/fixed-v1 saves do not silently gain progression; prototype RNG is not claimed ROM-identical.
-- Conditions now have exact replayed unlocked phase observations and isolated explicit-step helpers. The report proves countdown, expiry and net HP/cure transitions; equipment max-HP bonus and RNG were absent, so terrain suppression/gross-heal claims are withdrawn. Further capture must resolve them before live scheduling. [Fog/weather policy](reference/fe7-fog-weather-policy.md) adds only source-derived vision arithmetic/table selection; all unsupported live guards remain.
+### Remaining work and restart
+- Verify this exact published head's source/package progression, touch story,
+  canonical tower and rendered screenshots; fix failures and push every update.
+- Inspect actual Give evidence before shared-action adoption. Continue promotion
+  application, condition/death scheduling, visibility/weather, recruitment,
+  campaign persistence and AI fidelity with source/runtime proof.
+- Original rules/controller remain authoritative. Repeated/multi-partner Trade,
+  live fog/weather and unsupported special progression paths remain guarded.
+- Tutorial story treatment, private hosting/access approval and physical
+  Mac/Safari/mobile checks are distinct open gates. No merge/deployment,
+  credentials, new ROM input or raw reference upload is authorized.
+- Estimated expanded playable slice: 2–4 focused hours including CI/fix cycles,
+  low-to-medium confidence; complete shared-engine work remains roughly 3–7
+  focused days, low confidence. These are working estimates, not deadlines.
 
-Continue exact-head browser/PNG checks, repaired cancellation and richer staff/status
-observations, remaining support, promotion application, visibility/weather, campaign
-persistence/recruitment and AI fidelity. Tutorial story treatment, hosting/access
-approval and physical Mac/Safari/mobile acceptance remain distinct open gates.
-
-The condition observer now has a schema-4 equipment-adjusted HP and exact three-word RNG reader, preserving the original base-HP field and normal-input route. Fifteen focused conditions/equipment tests pass; actual enriched capture and RNG attribution remain pending. No live ordering rule is inferred from its unexecuted reader.
-
-No merge, deployment, new ROM or raw reference upload is authorized.
+Earlier chronological results below are historical and do not establish current-head
+acceptance.
 
 ## Sources and integration choices
 - Visual/release baseline: `8ec0674e364794ac78a356e208b103043f18a627`; source release head `c0550f89ab1fe9cfd419ab5d96484e376c1719e6`.
@@ -280,3 +311,9 @@ Inventory estimate: several further CI/fix cycles for the present slice, roughly
 physical-device checks. Complete shared mechanics remains a rough 3–7 focused-day
 range with low confidence until progression/conditions/campaign evidence closes.
 These are planning ranges, not a new deadline or a completion claim.
+
+### Company Trials progression UI work
+
+The separately versioned neutral progression edition and its acceptance checklist
+are tracked in [Company Trials progression UI](company-trials-progression-ui.md).
+Older fixed/legacy editions and their raw save namespaces remain unchanged.

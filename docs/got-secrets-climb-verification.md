@@ -148,3 +148,65 @@ pre-existing untracked tower tests, which are not staged). TypeScript passes;
 browser; diff checks pass. Actual source and immutable-package desktop/touch
 acceptance remains pending on the published repair. No local browser/emulator
 was launched, and this local checkpoint does not claim remote publication.
+
+## Native-touch gesture correction (November 8, head bd14909)
+
+The first published grip-route repair passed the complete desktop Secrets flow
+in both [source story](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197945/job/128593180099)
+and [immutable-package story](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42435197945/job/128593180112).
+Both jobs finished **27/28**, with only mobile-touch Secrets failing (source at
+grip3, package at grip2). The new small failure/window PNGs were inspected:
+desktop occupies the correct listening window; touch remains below it.
+
+The source trace identifies a helper contact-transition mistake, not a proven
+runtime touch-handler defect. After the helper's partial `touchMove` at trace
+time872755, Right still has `aria-pressed=true` at873283/873313. Jump becomes
+pressed, then Left is added while Right/Jump/Climb remain pressed. All clear
+only after the final native `touchEnd`. Omitting contacts from `touchMove`
+did not release them in this actual Chromium execution. The earlier statement
+that this helper preserved only Climb was an unaccepted implementation claim;
+it is superseded by these observed results.
+
+Touch transitions now end the complete native gesture and start the next real
+chord, using current visible button bounds gathered in parallel. Desktop keeps
+its accepted keyboard releases. Every chord and release verifies the actual
+pressed-control DOM, preventing a stale input combination from silently
+continuing to a later route assertion. Grip targets require40 pixels of ascent
+before release/repress. Ten route cases cover12/20/30/60/144Hz with delayed
+observation, both retained keyboard Climb and a200ms whole-gesture lift gap.
+The deterministic controller still earns every balcony and window without
+assigning state, forcing events or changing physics.
+
+A read-only observer records native pointer/key events, their target controls,
+pointer IDs and trusted status in a small test attachment. It never changes
+controls, state, clocks, propagation or defaults. Future failures can therefore
+separate native event delivery from runtime handlers and route observations.
+The full listening/retry/ending/save-preservation gates remain unchanged.
+
+Validation: **49 Secrets tests across six files pass**, including the same ten
+pre-existing untracked tests which are not staged. TypeScript,16-case browser
+discovery and diff checks pass. The revised native-touch gestures and final
+source/package acceptance require another private CI run. No local browser was
+launched and no runtime or save format was changed by this correction.
+
+## Source/package viewport parity follow-up
+
+Comparing the actual `bd14909` successful desktop window PNGs exposed a
+separate presentation defect: the source fills its iframe, but the immutable
+package retains the old 550 px Secrets playfield cap. Package touch controls
+also wrap into the earlier multi-row grid while source controls use one row.
+The generated HTML confirms that the Secrets stylesheet loads after the shared
+story stylesheet; obsolete equal-specificity rules therefore override the
+intended viewport presentation in production.
+
+Removed only the obsolete Secrets playfield cap and mobile column spans. The
+shared story stylesheet now owns viewport height and the five-column controls
+without depending on chunk order. Existing browser layout checks now require
+an active tower to fill the actual iframe height and keep all five control
+buttons on one visible row. This changes no mechanics or input semantics.
+
+TypeScript, the guarded 142-file release build, 16-case story discovery and
+diff checks pass. The actual generated Secrets CSS no longer contains the old
+height cap or column spans. Visual/source/package acceptance of this narrower
+presentation correction remains pending private CI; previous PNGs establish
+the defect, not acceptance of the fix.

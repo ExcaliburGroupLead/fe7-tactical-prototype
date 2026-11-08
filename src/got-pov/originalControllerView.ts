@@ -1,3 +1,4 @@
+import { committedProgressionMessages, progressionSummary } from "./progressionPresentation";
 import "./originalControllerView.css";
 import type { BattleController } from "../battleController";
 import type { ActionResult } from "../rules/actions";
@@ -10,7 +11,7 @@ import { originalCommands, originalCommandNote, originalCoordinate, originalMode
 
 export interface OriginalBattleViewOptions {
   controller: BattleController;
-  onCommit(state: GameState, metadata?: { presentationPending: boolean }): void;
+  onCommit(state: GameState, metadata?: { presentationPending: boolean; results: readonly ActionResult[] }): void;
   onExit(): void;
   reducedMotion: boolean | (() => boolean);
   /** Visual annotation only; only canonical player-faction units can be yellow. */
@@ -81,7 +82,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   }
   function unitSummary(parent: HTMLElement, unit: Unit, expanded = false) {
     const details = document.createElement("details"); details.className = "original-unit-details"; details.open = expanded; details.dataset.unitId = unit.id;
-    const summary = document.createElement("summary"); summary.textContent = `${unit.name} · ${unit.stats.hp}/${unit.stats.maxHp} HP${unit.hasActed ? " · Done" : ""}`;
+    const summary = document.createElement("summary"); summary.textContent = `${unit.name} · ${unit.stats.hp}/${unit.stats.maxHp} HP${control.state.progression ? ` · ${progressionSummary(control.state, unit.id)}` : ""}${unit.hasActed ? " · Done" : ""}`;
     details.append(summary);
     const stats = document.createElement("dl");
     for (const [label, value] of originalUnitDetails(control.state, unit)) {
@@ -119,6 +120,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   journal.addEventListener("close", () => { if (!destroyed) render(); });
   confirmDialog.addEventListener("close", () => { if (!destroyed) render(); });
 
+  let lastProgression: string[] = [];
   function dispatch(action: () => ControllerResult, label: string, walk?: Walk) {
     if (destroyed || busy) return;
     stopTimer();
@@ -136,11 +138,14 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
         if (pendingWalk) lastWalk = pendingWalk;
         const recorded = `${actor ? `${actor}: ` : ""}${label}`;
         sessionHistory.push(recorded); options.onActionRecorded?.(recorded);
+        const progression = committedProgressionMessages(control.state, results);
+        if (progression.length) lastProgression = progression;
+        sessionHistory.push(...progression);
         if (sessionHistory.length > 100) sessionHistory.shift();
         const hasCombat = results.some(result => result.kind === "combat" && result.rounds.length > 0);
         // State is committed before animation; callbacks never replay it.
         busy = Boolean(hasCombat && options.presentAction);
-        options.onCommit(control.state, { presentationPending: busy });
+        options.onCommit(control.state, { presentationPending: busy, results });
         if (destroyed) return;
         if (busy) {
           const started = options.presentAction!(before, structuredClone(control.state), results, () => {
@@ -279,6 +284,10 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       options.renderForecast(panel, control, back, () => dispatch(() => control.confirmCombat(), "Attack"));
       if (busy) panel.querySelectorAll<HTMLButtonElement>("button").forEach(button => { button.disabled = true; });
     } else {
+      if (lastProgression.length) {
+        const receipt = text(panel, lastProgression.join("\n"), "original-progression-results");
+        receipt.id = "original-progression-results"; receipt.setAttribute("role", "status");
+      }
       if (unit) unitSummary(panel, unit);
       const note = originalCommandNote(control); if (note) text(panel, note, "original-command-note");
       const list = document.createElement("div"); list.className = "original-command-list";

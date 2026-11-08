@@ -38,7 +38,8 @@ describe("Secrets real-input climb route", () => {
     expect(game.state.falls).toBe(1);
   });
 
-  it.each([12, 20, 30, 60, 144])("earns all five balconies and the window at %i Hz with real input and delayed observations", hz => {
+  it.each([12, 20, 30, 60, 144].flatMap(hz => [0, .2].map(lift => ({ hz, lift }))))(
+    "earns every balcony/window at $hz Hz with delayed observation and a $lift second native gesture gap", ({ hz, lift }) => {
     const game = new TowerController(), frame = 1 / hz;
     const checkpoints: number[] = [];
     for (const step of TOWER_CLIMB_ROUTE) {
@@ -50,8 +51,10 @@ describe("Secrets real-input climb route", () => {
       // UI notifications + automation can lag. The chord remains held until
       // observation, then only Climb stays held during the next interaction.
       tick(game, .35, input, frame);
-      // The browser releases horizontal motion first, retaining the existing
-      // native Climb contact while preparing the next chord.
+      // Keyboard retains Climb. Native touch ends/represses the whole chord;
+      // its small real lift interval must not turn a grip observation into
+      // an invented landing or require writing held/controller state.
+      tick(game, lift, {}, frame);
       tick(game, .7, { climb: true }, frame);
       if (step.goal.kind === "balcony") checkpoints.push(game.state.checkpoint);
     }
