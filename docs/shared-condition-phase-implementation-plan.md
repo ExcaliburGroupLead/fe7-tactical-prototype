@@ -523,3 +523,29 @@ No browser/emulator was launched. The core worker changed no view, host,
 protected guard, save schema, reward policy, runtime artwork or reference input,
 and made no push, merge or deployment. The parent owns publication, independent
 review, presentation integration and later exact-head acceptance.
+
+### P0b presentation plan (2026-11-08; in progress)
+
+The presentation worker owns the shared original view, additive command metadata,
+a detached phase-message formatter, focused view/host tests and narrow native
+acceptance definitions. Core/controller production ownership remains separate.
+The carried promotion pointer guard and all legacy command return values stay
+unchanged.
+
+- [ ] Consume all detailed completion envelopes, including nested support/Back,
+  staff tile clicks, explicit End Turn and the existing empty AI completion step.
+- [ ] Call the host's existing synchronous save boundary before capturing or
+  displaying action/phase facts. Keep phase receipt strings in a bounded,
+  view-local Journal section and a compact status summary, never a reducer,
+  saved receipt queue, durable identity or new modal.
+- [ ] Prove no phase capture/save on failed completion or previews; preserve
+  successful save bytes and action receipts. Cover ordered healing/refresh facts,
+  detached mutations, repeated rendering, stale callbacks, disposal and reload.
+- [ ] Define native source/package flows for later authorized acceptance; run
+  only pure tests, types and builds here with at most two workers. Browser,
+  emulator, physical device and packaged native-input acceptance remain pending.
+
+This plan is documentation only. No new runtime checks have run for presentation
+wiring. No live conditions, save changes, RNG/reward changes, inferred FE7 timing,
+new art, reference inputs, pushes, merges or deployment are part of this worker.
+Parent owns publication and remote verification for each scoped checkpoint.
