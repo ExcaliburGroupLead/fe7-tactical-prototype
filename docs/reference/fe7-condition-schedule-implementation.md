@@ -27,7 +27,7 @@ checkpoint coverage. Sibling-only agreement cannot establish equivalence.
 
 - [x] Read repository instructions/memory and exact revised design.
 - [x] Record scoped plan before implementation.
-- [ ] Add exact finite event/error unions and bounded schema/semantic validation.
+- [x] Add exact finite event/error unions and bounded schema/semantic validation.
 - [ ] Add fake-core execution, invocation/process and queue witness model.
 - [ ] Test negative facts/order, intervention/seed reconstruction, completion,
   loss attribution, raw/unsafe fields/paths and every independent budget.
@@ -38,7 +38,18 @@ checkpoint coverage. Sibling-only agreement cannot establish equivalence.
 
 ## Validation and remaining gates
 
-No code tests have run for this package yet. No emulator, browser, linked driver,
+The report module and its synthetic test file are implemented. Its 15 Node tests
+pass, including five complete **synthetic-only** fixtures/two replays, strict
+three-arm/savedata/RTC gates, independently reconstructed setup and queue order,
+shared queue invalidation, wrong/omitted facts and seeds, false loss attribution,
+compact input/output byte caps and read-only exact-path/symlink preflight. An
+initial test pass exposed two test-expectation mistakes (34 hooks, and a
+checkpoint boundary value); corrected expectations pass. No publisher or CLI
+was added. A positive queue drain is the only complete required-loss model path
+currently implemented; loss-attributed termination remains blocked on its
+reviewed real teardown/ancestry manifest.
+
+No emulator, browser, linked driver,
 ROM/source input, reference execution or CI dispatch is permitted by this scope.
 The absent `~/src/browser-harness/SKILL.md` does not block synthetic Node tests.
 All nine existing observers and the three null acceptance fields remain intact.
@@ -48,6 +59,11 @@ Real reader/driver/session/publisher implementation, full reviewed machine-ancho
 manifest, fixture feasibility, repeat-capacity, three-arm savedata/RTC equivalence,
 private pilot/deadline feasibility, separate workflow mapping and exact-head
 acceptance remain explicit later gates. No live conditions or P3 authorization.
+
+Remaining: finish the fake-core kernel and its tests, inspect integration between
+the normalized unions and kernel facts, run applicable existing pure guards,
+then independent review. The report model cannot establish real fixture
+identity, source-anchor validity or actual three-arm equality.
 
 Restart: inspect branch/status, read this record and the linked reviewed design,
 then run `node --test tools/reference/condition-schedule-*.test.mjs` once tests
