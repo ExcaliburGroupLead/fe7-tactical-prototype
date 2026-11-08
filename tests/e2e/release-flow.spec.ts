@@ -219,6 +219,7 @@ test("release completes the real tutorial and three original-controller trials, 
   await activate(button(page, "Start training encounter"));
   await playPlan(page, originalReleasePlans[2]);
   await expect(page.locator("#pov-campaign-complete")).toBeVisible();
+  await expect(page.locator("#pov-campaign-complete")).toHaveText("All three trials complete.");
   await expect(page.locator("#pov-next-encounter")).toHaveCount(0);
   const finished = await campaign(page);
   await activate(button(page, "Save game"));
@@ -229,6 +230,7 @@ test("release completes the real tutorial and three original-controller trials, 
     await activate(button(page, "Load saved game"));
     expect(await campaign(page)).toEqual(finished);
     await expect(page.locator("#pov-campaign-complete")).toBeVisible();
+    await expect(page.locator("#pov-campaign-complete")).toHaveText("All three trials complete.");
   }
   expect(await legacy(page)).toEqual(old);
   await page.screenshot({ path: test.info().outputPath("release-finished-original-company.png"), fullPage: true });
