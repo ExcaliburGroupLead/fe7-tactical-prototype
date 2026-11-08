@@ -328,3 +328,31 @@ change runs no unit suite, browser or emulator and claims no runtime acceptance.
 Next safe package is an independently reviewed pure occupancy/hidden-map helper
 and synthetic cases, followed by the private normal-input evidence plan. Live
 controller/action/save changes stay gated until those contracts are accepted.
+
+## Appendix A. Isolated movement resolver plan
+
+The next bounded package is a pure hidden-map movement resolver, not live fog
+integration. Proposed `resolveFe7HiddenMovement` accepts explicit map dimensions,
+origin, orthogonal directions, decoded hidden-map bytes, both attribute words and
+the prior action-type byte. It returns a clear/hidden-unit/mine outcome, resolved
+coordinate, entered-step count, normalized rewritten animation script and the
+resulting action type. It has no GameState adapter, terrain/cost/budget input,
+unit identity, preview query, action finish, reveal, RNG, controller or save effect.
+All input geometry is validated before resolving the committed hidden map.
+
+One additional source boundary matters: [0801A044 lines 17908–17985](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L17908-L17985)
+checks the hidden byte before recognizing terminator `4`. Thus an empty path
+checks its origin: mine or hidden-unit interruption is possible with no entered
+step in explicit synthetic input. Do not claim normal gameplay produces that
+input. Mine-first precedence and its attribute bypass still apply. The routine
+does not read signed terrain costs; that validation remains the future caller's
+separate responsibility, not guessed behavior in this helper.
+
+Planned acceptance covers every hidden-byte value and attribute bit; ordinary,
+first/middle/final/zero-step collisions; exact script/destination/action writes;
+full malformed-path rejection even after an earlier potential collision; bounded
+signed coordinates; frozen-input and returned-value isolation; and no unit/grid
+leaks. All cases are synthetic source-derived tests. Live process order and
+normal-input acceptance, including Drop, remain unresolved. Implementation is
+pending coordinator API review. Parent owns publication and the active shared
+integration record; this package owns only the new helper/tests and this appendix.

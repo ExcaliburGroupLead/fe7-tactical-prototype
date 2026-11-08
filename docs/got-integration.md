@@ -10,7 +10,7 @@ remaining gates are separated below; no older test pass accepts later code.
 
 ## Latest checkpoint
 
-Current local implementation checkpoint **d97ba13** includes the separate **Company Trials: Progression** edition and
+Current published implementation checkpoint **bf25acdc** (local **6946534**) includes the separate **Company Trials: Progression** edition and
 bounded shared Give. Original GameState/BattleController owns all tactical rules.
 Explicit authored neutral balance supplies levels, growth, EXP and numeric ranks.
 All three existing maps carry progression, equipment/durability and RNG while
@@ -20,8 +20,15 @@ silent migration or ROM-identical prototype RNG claim is implied.
 
 ### Verified checks
 
-- Isolated `d97ba13`: **1,161 unit tests across 93 files**, **179 report/gate
+- Isolated `6946534`: **1,161 unit tests across 93 files**, **194 report/gate
   tests**, TypeScript and guarded **142-file build** pass.
+- Actual e9db2545 tactical run42447602979 passes **48/48 source** and **46/46
+  package**, including all four repaired Give and eight progression cases per
+  job. Give PNG/package receipt review is underway.
+- At7148ad1, source and packaged story each pass **28/28**, with canonical tower
+  **4/4 +4/4**. Persisted ending/menu/tower images were inspected. A separate
+  mobile Wolves ending heading overlap was found; fix60c73d7 and its layout
+  assertion are now published, awaiting fresh actual screenshot acceptance.
 - Exact `9135f61`, browser run 42443683451: **44/44 source tactical** and
   **42/42 immutable-package tactical** cases pass, including eight new actual-input
   progression cases. All 3 maps reach victory, carried level/EXP/WEXP and receipts
@@ -41,10 +48,10 @@ silent migration or ROM-identical prototype RNG claim is implied.
   The remaining packaged touch trace proves Right stayed held during target
   preparation, walking off the platform before Jump. Repairb3d2db1 measures
   targets before movement and switches native chords immediately. Twenty
-  rate/delay/lift simulations pass without falls; actual new-head acceptance
-  and persisted ending screenshots remain pending.
-- Newer Give implementation and its authored real-input browser cases require
-  their own source/package run. Older progression/tower success does not accept it.
+  rate/delay/lift simulations pass without falls; actual7148ad1 source/package story acceptance and persisted ending screenshots
+  now pass. A later Wolves heading-spacing correction needs a fresh run.
+- Newer Give cases now pass at e9db2545 in source/package. PNG review is
+  underway; older progression/tower success does not accept later changes.
 
 ### Current shared rules and limits
 
@@ -85,18 +92,17 @@ silent migration or ROM-identical prototype RNG claim is implied.
 
 ### Remaining work and restart
 
-New Give browser sequence repairaf0377f selects the current Canto destination
-before Wait, matching the controller/view model. The old7247f5c source/package
-runs had44/42 passing cases plus four Give fixture timeouts each, before reaching
-Give. Two new route regressions pass. The corrected native sequence and new Give
-PNG captures need fresh execution; progression's eight cases remain accepted.
+Give fixture correctionaf0377f and PNG captures execute successfully at e9db2545.
+The old7247f5c failures remain recorded, not erased. Current-head Wolves ending
+layout and final all-suite acceptance remain pending.
 
-The promotion reader/validator/observer is implemented but **not wired or run**.
-Independent review found chronology/snapshot consistency, selected HIDDEN-state,
-normalized-path I/O and finite CLI-error issues. Required fixes are underway;
-synthetic passes do not close those review findings. No ninth reference job may
-run until the reviewed fixes and boundary tests pass. Current eight-job security
-and acceptance remain unchanged.
+The promotion reader/validator/observer is implemented but not yet run. All five
+independent findings are fixed through6946534: chronology, selected HIDDEN state,
+canonical I/O paths, finite CLI errors and an observed map-control selection.
+Forty promotion tests pass. Independent read-only review clears ninth-job wiring
+under the private pinned single-file plan; this is not runtime acceptance.
+Wiring is in progress and must reset the accepted eight-job baseline and require
+nine actual observers on the final head. Existing eight jobs remain intact.
 
 Ordered pure fog flag refresh is implemented without live callers. The
 [fog action contract](reference/fe7-fog-action-contract.md) distinguishes hidden
@@ -108,10 +114,9 @@ the explicit post-Give scope while preserving first post-Take Trade. Carried
 passengers retain strict living reciprocal/bounded state without incorrectly
 requiring independent carrier-terrain passability. Twenty safety cases include
 fixed/progression reload, unchanged rewards/RNG and strict negative checks.
-New-head browser acceptance is still required; earlier9135f61 acceptance is distinct.
-Give confirmation, post-reload command and donor-Canto PNG captures are now
-included for the next actual browser run. The prior963cf63 repair run is queued;
-active runs are not cancelled to make newer changes appear tested.
+Actual e9db2545 Give cases pass; its confirmation, restored-command and donor-Canto
+PNGs are under review. Latest-head browser acceptance is still required. Earlier
+9135f61 acceptance is distinct; superseded failures remain documented.
 
 Finish the repaired story/PNG and latest-head Give/tactics/story/tower
 acceptance. Fix failures and push every update. Resolve Canto geometry, promotion

@@ -7,7 +7,10 @@ const tile=(page:Page,x:number,y:number)=>page.locator(`.pov-tile[data-x="${x}"]
 const rawSave=(page:Page)=>page.evaluate(key=>localStorage.getItem(key),SAVE);
 const readSave=async(page:Page):Promise<OriginalCampaign>=>JSON.parse((await rawSave(page))!);
 const mode=(page:Page,value:string)=>expect(page.locator('body')).toHaveAttribute('data-pov-mode',value);
-const screenshot=(page:Page,name:string)=>page.screenshot({path:test.info().outputPath(`${name}.png`),fullPage:true});
+const screenshot=async(page:Page,name:string)=>{
+ await expect(page.locator('#original-turn-banner')).toBeHidden();
+ return page.screenshot({path:test.info().outputPath(`${name}.png`),fullPage:true});
+};
 
 // Authored map inputs only; expected controller never writes browser state.
 for(const endedReceiver of [false,true]) test(`Give retains commands, saves and donor Canto with receiver ended=${endedReceiver}`,async({page})=>{

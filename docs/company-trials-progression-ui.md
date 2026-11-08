@@ -172,3 +172,44 @@ package gate. The [sanitized failure report](reference/give-ui-validation-2026-1
 retains exact job/artifact IDs, archive hashes, counts and the bounded diagnosis.
 No raw logs, traces, game snapshots or artifact ZIPs were committed. This older
 head cannot accept the later Trade/carried-terrain fixes or Canto correction.
+
+### Corrected Give input acceptance at e9db254
+
+Run [42447602979](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42447602979)
+at `e9db2545c390d3f1dfebcaedc71fb8bb9b73fc03` includes the native Canto fixture
+correction and new captures. **48/48 source tactics** and **46/46 immutable-package
+tactics** pass, with no failures, skips or flaky results. Each job executes all
+four Give cases and all eight independent progression-v2 cases.
+
+Give now reaches confirmation, reversible preview cancellation, committed
+transfer, reload/Continue, remaining commands, donor Canto, cancellation and
+Wait. Both ready and already-ended receiver states are retained. The fixtures
+use fixed-v1 saves; the independent progression cases do not imply a separately
+tested progression-v2 Give interaction. All three progression trials and their
+carried checkpoint/reload/reward lifecycle cases remain passing.
+
+All 24 Give PNGs were inspected across source/package and desktop/touch. Give
+confirmation and Canto controls are readable, and ready/ended receiver styling
+and carried-unit markers agree with the assertions. Some post-reload captures
+catch the brief Player Turn banner, overlapping desktop commands or the touch
+board. The command panel retains its existing touch scrolling behavior. A
+test-only follow-up now waits for that banner to hide before taking each Give
+screenshot; later actual captures of that change remain pending. It changes no
+runtime behavior and does not replace the exact-head evidence above.
+Local follow-up validation passes TypeScript, both Give route unit cases and
+ten-case test discovery (four Chromium cases plus six newly configured
+Firefox/WebKit cases). Discovery does not execute those additional browsers.
+
+Eighteen of twenty progression PNGs match the previously inspected `9135f61`
+baseline. The two differing touch receipt/final-results PNGs were inspected and
+remain readable. Package browser exit is zero; all 146 successful HTTP hashes
+match the manifest and all six protected routes return 403. The package contains
+142 production, 146 served and 149 packaged files. Its 13,126,740-byte runtime
+ZIP has SHA-256 `677f4c974447bbacd4babe9dd56d3667aaac35d30fd2efec417aa56def648480`.
+
+The [sanitized acceptance record](reference/give-ui-acceptance-e9db254-2026-11-08.json)
+contains exact jobs, artifact digests, reviewed image hashes and bounded scope.
+The older failed run remains separately recorded. No raw logs, archives, traces
+or game saves were committed. Later Wolves CSS, reference/tool changes and
+other untested branches are not accepted by this run. Physical devices, Safari,
+full shared-engine completion and deployment remain outside this gate.

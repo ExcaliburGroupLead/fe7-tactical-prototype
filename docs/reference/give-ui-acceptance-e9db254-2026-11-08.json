@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "date": "2026-11-08",
+  "head": "e9db2545c390d3f1dfebcaedc71fb8bb9b73fc03",
+  "runId": 42447602979,
+  "runUrl": "https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42447602979",
+  "source": {
+    "jobId": 128631006445,
+    "total": 48,
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "givePassed": 4,
+    "progressionPassed": 8,
+    "artifactId": 13605085490,
+    "artifactSha256": "965d303cd8b02f7c097aac5c9211a0dc26b5f2f1a14def32b89c16332b72947b"
+  },
+  "package": {
+    "jobId": 128631006476,
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "givePassed": 4,
+    "progressionPassed": 8,
+    "artifactId": 13604627901,
+    "artifactSha256": "459657000f5f4909041c6eb0d257dc26c4223e598c8caeb401fa896b93674d46",
+    "runtimeZipSha256": "677f4c974447bbacd4babe9dd56d3667aaac35d30fd2efec417aa56def648480",
+    "runtimeZipBytes": 13126740,
+    "productionFiles": 142,
+    "servedFiles": 146,
+    "packagedFiles": 149,
+    "successfulHttpHashes": 146,
+    "protectedHttp403s": 6,
+    "browserExit": 0
+  },
+  "acceptedScope": [
+    "Native desktop clicks and emulated touch taps for Give to both ready and already-ended receivers.",
+    "Confirmation cancellation preserves saved state; committed transfer preserves receiver acted flag, ends passenger, and does not consume RNG.",
+    "Reload restores committed remaining commands; Take/Give disabled after transfer; donor Canto preserves spent movement and cancellation anchor; native current-tile selection reaches Wait.",
+    "Eight independent progression-v2 cases pass per job, including all three trials, carried checkpoint replay, reload, receipt lifecycle and corrupt-save preservation."
+  ],
+  "visualReview": {
+    "giveImagesInspected": 24,
+    "progressionImagesIdenticalToPriorReviewedHead": 18,
+    "additionalProgressionImagesInspected": 2,
+    "finding": "Give confirmation and Canto panels are readable at desktop and touch sizes; receiver ready/ended rendering and carried-unit markers match the tested state. Reload captures include the transient turn banner; desktop banner overlaps some commands, while touch commands use the existing scrolling panel. A follow-up test-only wait for the hidden banner improves later captures without changing runtime. The two differing progression images remain readable.",
+    "giveImages": [
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-desktop",
+        "file": "give-confirm.png",
+        "sha256": "7ab433802db4e81e625e82147841be1cd51d6ff379423e04b9da76069a0ee059"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-desktop",
+        "file": "give-donor-canto.png",
+        "sha256": "87cfd660e081692cdb1c24c872cbec46db25303d88695439fdc1a7ddb89a52f8"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-desktop",
+        "file": "give-reloaded-commands.png",
+        "sha256": "0b01df9f12811c125e44d5e70b3512446f24fdb632df166b861e845e5cda2044"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-touch",
+        "file": "give-confirm.png",
+        "sha256": "00aa0c0beeb88e87b8153e2211b2d599b11ee724270175e236fde69c2f6921c7"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-touch",
+        "file": "give-donor-canto.png",
+        "sha256": "61d415b026e871d3e0d0c17266a5537850b3866030691530dc7467bf3a37e2d2"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-touch",
+        "file": "give-reloaded-commands.png",
+        "sha256": "d8241508706b0b115208a611d114378e610aa65d53fced4ed1ea56cd06397892"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-desktop",
+        "file": "give-confirm.png",
+        "sha256": "88d0513e803e015f8bcd9e63e3675ce793d51c872d239006f27fbb0f9757c592"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-desktop",
+        "file": "give-donor-canto.png",
+        "sha256": "f0d6d3f181e3fffa64787520653001370de0d78ff9d716c0ad855ce46d4630c9"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-desktop",
+        "file": "give-reloaded-commands.png",
+        "sha256": "47ddc25b9575746fb98ce6538839794c28ae22efc78cdc59cd8e24fa32803094"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-touch",
+        "file": "give-confirm.png",
+        "sha256": "28f27d3bc06b2625d65c44d4c0fe7b2d15e94dd79aa8c743edbdd816f6c4d913"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-touch",
+        "file": "give-donor-canto.png",
+        "sha256": "ca06ab7c7fd80c8dc652301a43fe2f96e14454892e161395f1179e6674bc1e3c"
+      },
+      {
+        "suite": "source",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-touch",
+        "file": "give-reloaded-commands.png",
+        "sha256": "ba125180f1e79957c99186268c35185d5842a12b5a4e51ff8474f9286c22bc29"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-desktop",
+        "file": "give-confirm.png",
+        "sha256": "f2eff2cc7aeaacab6d3b60920345d7554c8a8f0130012b5eb9e22c75cf8b4c08"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-desktop",
+        "file": "give-donor-canto.png",
+        "sha256": "9511e2a8c8b3a4ad537b24c6a12a797689822bf6c789fe76603ab729cd54d90f"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-desktop",
+        "file": "give-reloaded-commands.png",
+        "sha256": "e6dda67dda43adb6af144155c80bc1667e67789759b93f4e99e38f45416b8844"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-touch",
+        "file": "give-confirm.png",
+        "sha256": "761429ce8a1ee5c84a82704385dcf094c79a673664b0d50b803d03b0acfcc802"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-touch",
+        "file": "give-donor-canto.png",
+        "sha256": "5302ccd98b594ca0c0b24d4d653275247129df301a258625ac041ccbf4ff44da"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--335df-o-with-receiver-ended-false-chromium-touch",
+        "file": "give-reloaded-commands.png",
+        "sha256": "dfca4bfd9a5a93b686e7b6e333728741a92d76e651d8de3bedd9658f3bf0c1ce"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-desktop",
+        "file": "give-confirm.png",
+        "sha256": "387f50c879b2084a4059add62ba8708a65dc2ba69b026c498398c2d59f56ca4f"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-desktop",
+        "file": "give-donor-canto.png",
+        "sha256": "db02e7546152cb226c55dd3dc4123b2e7acebdc9e4494afaa035eb1c95d50e6c"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-desktop",
+        "file": "give-reloaded-commands.png",
+        "sha256": "4b7e70e614ff52522e8143dcaa83fb729a4daefd476dccba2ac17103d75a2633"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-touch",
+        "file": "give-confirm.png",
+        "sha256": "9f5951abe3558865fc233e81eb9644c0594f8300ec1cbab972170dfc66ce513c"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-touch",
+        "file": "give-donor-canto.png",
+        "sha256": "e1d8056d1fa76de0efd1e03dee8cd476f5f34b05c19e5024c78d74a578968b2a"
+      },
+      {
+        "suite": "package",
+        "case": "release-give-Give-retains--f6b44-to-with-receiver-ended-true-chromium-touch",
+        "file": "give-reloaded-commands.png",
+        "sha256": "42a69f18370db922c00f78a5c493a7ebba794442ade5fae7cf3687859429b83b"
+      }
+    ],
+    "progressionImages": [
+      {
+        "suite": "source",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-1-results.png",
+        "sha256": "f00ea33353cc3aaa14518b0aece38a50fe89fbf1dbcc602443801c8814d60b1a",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-2-results.png",
+        "sha256": "a90262385c9aa3b4808f38d6c2736cf60caa2b47f1ef55c5ebfb1cde53458982",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-3-results.png",
+        "sha256": "1d9eba473aac0c0e25441bfe2235a33652279fdaf69b74458ac0408c0f4dcb91",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-1-results.png",
+        "sha256": "4ff0b2cd4b272e055fe3ea20f3ec34aefb694fcebb5f9308e5f783496e5a9108",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-2-results.png",
+        "sha256": "1e8bb3823034175df4537ac8a78875ccc50ee08a4e816864231f1ad665a269bf",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-3-results.png",
+        "sha256": "9ffc03d62f109a4f3274d40151c4f9e3ad93f3f042b84526cf6e92b97e9db0cf",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-progre-c506b-avigation-never-award-twice-chromium-desktop",
+        "file": "progression-committed-receipt.png",
+        "sha256": "6db227f7227d036b1f10e9ff16c9919eb67fb95eede4271a666b9fcd0ace13b0",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-progre-c506b-avigation-never-award-twice-chromium-touch",
+        "file": "progression-committed-receipt.png",
+        "sha256": "82927ef6deec41dd04edfc352533e22fcd3b462d718f4f0a6fad2975a61ff4d6",
+        "identicalToReviewed9135f61": false
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-unknow-3f0ae-y-and-cancelled-replacement-chromium-desktop",
+        "file": "progression-explicit-recovery.png",
+        "sha256": "4a2ec3c6ef29fb2771edd82177c6f72c2f0cd3fdf41568ccf11a7d5c2c87d717",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "source",
+        "case": "release-progression-unknow-3f0ae-y-and-cancelled-replacement-chromium-touch",
+        "file": "progression-explicit-recovery.png",
+        "sha256": "9e1c52d2820052d99a84791fcb979f5dbd27e763d7e5fee9a22d905b6f12e41c",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-1-results.png",
+        "sha256": "f00ea33353cc3aaa14518b0aece38a50fe89fbf1dbcc602443801c8814d60b1a",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-2-results.png",
+        "sha256": "a90262385c9aa3b4808f38d6c2736cf60caa2b47f1ef55c5ebfb1cde53458982",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-desktop",
+        "file": "progression-trial-3-results.png",
+        "sha256": "1d9eba473aac0c0e25441bfe2235a33652279fdaf69b74458ac0408c0f4dcb91",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-1-results.png",
+        "sha256": "4ff0b2cd4b272e055fe3ea20f3ec34aefb694fcebb5f9308e5f783496e5a9108",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-2-results.png",
+        "sha256": "1e8bb3823034175df4537ac8a78875ccc50ee08a4e816864231f1ad665a269bf",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-ad304-d-carried-checkpoint-replay-chromium-touch",
+        "file": "progression-trial-3-results.png",
+        "sha256": "d82d29b95cd832440c00d83b6de755cb885ec251842e88c91cc45ed4af861f0b",
+        "identicalToReviewed9135f61": false
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-c506b-avigation-never-award-twice-chromium-desktop",
+        "file": "progression-committed-receipt.png",
+        "sha256": "fe826f566c3f07edc57b378429ad80ae919fe5a03a21ecfe5e9bc0e2b12f1d00",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-progre-c506b-avigation-never-award-twice-chromium-touch",
+        "file": "progression-committed-receipt.png",
+        "sha256": "9ef2137881e2ff96ca9729639a52ea2c3a8d03d0e9dfe160f92638a70b0b0451",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-unknow-3f0ae-y-and-cancelled-replacement-chromium-desktop",
+        "file": "progression-explicit-recovery.png",
+        "sha256": "4a2ec3c6ef29fb2771edd82177c6f72c2f0cd3fdf41568ccf11a7d5c2c87d717",
+        "identicalToReviewed9135f61": true
+      },
+      {
+        "suite": "package",
+        "case": "release-progression-unknow-3f0ae-y-and-cancelled-replacement-chromium-touch",
+        "file": "progression-explicit-recovery.png",
+        "sha256": "9e1c52d2820052d99a84791fcb979f5dbd27e763d7e5fee9a22d905b6f12e41c",
+        "identicalToReviewed9135f61": true
+      }
+    ]
+  },
+  "limits": [
+    "Give browser fixtures use fixed-v1. Passing independent progression-v2 cases does not establish a specific progression-v2 Give interaction.",
+    "Transient turn banners are visible in some accepted screenshots; clearer follow-up captures are pending a run containing the screenshot-wait change.",
+    "This record accepts only the stated exact head and cases, not later Wolves CSS, later reference/tool changes, full shared-engine scope, physical devices, Safari, deployment or tutorial-fate decisions."
+  ]
+}

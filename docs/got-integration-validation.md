@@ -2,27 +2,29 @@
 
 ## Latest validation checkpoint
 
-- Old7247f5c tactics: source44pass/4fail, package42pass/4fail. All failures are
-  initial Canto Wait fixture timeouts before Give. Repairaf0377f supplies the two
-  native destination selections, with two passing view-model/controller cases.
-  Its actual browser run and Give PNGs are pending; all eight progression cases
-  remained passing in each old job.
-- Promotion tooling has25 synthetic tests, no actual run or ninth-job wiring.
-  Independent review blocks wiring on chronology consistency, transient selected
-  HIDDEN state, normalized I/O paths and fixed finite CLI error output. Fixes and
-  adversarial checks are in progress; no safe completed-observation claim yet.
+- Published bf25acdc maps to local6946534: all382 tracked blobs and intended
+  modes verified. Exact isolated snapshot passes **1,161 units across93 files**,
+  **194 report/gate tests**, TypeScript and guarded142-file release build.
+- Actual e9db2545 run42447602979 tactics pass **48/48 source** and **46/46
+  package**, including all4 Give and8 progression cases per job. PNG and package
+  receipt inspection is underway; test discovery is not used as acceptance.
+- Actual7148ad1 source/package story each pass **28/28** and canonical tower
+  each **4/4**. Native touch releases, ending/menu and tower PNGs are reviewed.
+  A mobile Wolves ending heading overlap was found and repaired in60c73d7;
+  this new CSS/layout assertion still requires actual current-head CI/images.
+- Promotion tooling passes40 synthetic tests and resolves all five independent
+  review findings through6946534. Review permits bounded ninth-job wiring, not
+  runtime acceptance. Wiring is in progress with the eight-job baseline reset;
+  no actual promotion observation exists yet. All nine will be required afterward.
 - Pure ordered fog flag helper adds34 tests without live scheduling, occupancy,
   targeting or AI changes. The new action contract is source evidence only.
 
-- Exact isolatedd97ba13: **1,161/1,161 units across93 files**, **179/179 report/gate
-  tests**, TypeScript and guarded142-file build pass. Includes Give safety fixes,
-  promotion eligibility, affordable-step Canto and native-touch target preparation.
 - Give fixes90d5764 resolve all three independently reproduced failures across
   direct Trade, fixed reload and progression Give;20 new safety cases preserve
   legacy bytes, first post-Take Trade, rewards/RNG and strict negative validation.
 - Touch repairb3d2db1 removes the measured moving-input preparation gap. Twenty
   rate/delay/lift simulations pass; no runtime physics/story/timeout weakening.
-  Persisted legacy ending screenshots and actual new-head input remain pending.
+  Actual7148ad1 source/package touch flow and persisted ending screenshots pass.
 - Schema2 Give geometry job128621742391/run42444888545 passes4/4 complete replay
   with orthogonalNeighborSet=true. Artifact13602884270, JSON SHA256
   `80ff635292bda90e6a238f97a91e425b04af04c54329e3e8a1e56213d5807641`.
