@@ -21,7 +21,7 @@ export const promotionTrialsService: TacticsCampaignService<PromotionTrialsCampa
     ],
     startLabel: "Start promotion practice",
     replacementDescription: "Replace only the unreadable Promotion Practice save with a new Wounded (18/23 HP) practice case? Other edition saves stay unchanged.",
-    completedText: "Practice complete. The committed case is saved; no next map or carryover follows.",
+    completedText: "Practice complete. No next map or carryover follows.",
     retryDescription: "Restore this case’s exact starting HP, class, level/EXP, ranks, inventory, uses and RNG? This explicitly undoes this practice run, including any committed promotion. Other editions stay unchanged."
   }
 };

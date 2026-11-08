@@ -21,6 +21,10 @@ function preview(host: ReturnType<typeof setup>["host"]) {
 }
 
 describe("independent promotion case host lifecycle", () => {
+  it("keeps completion copy independent of the persistence outcome", () => {
+    expect(promotionTrialsService.presentation!.completedText).not.toMatch(/saved|stored/i);
+    expect(promotionTrialsService.presentation!.completedText).toContain("No next map or carryover");
+  });
   for(const full of [false,true]) {
     it(`saves preview without promotion or serialized UI and resumes actual case ${full}`, () => {
       const {host,storage,initial}=setup(full); preview(host); const live=JSON.stringify(host.battle);

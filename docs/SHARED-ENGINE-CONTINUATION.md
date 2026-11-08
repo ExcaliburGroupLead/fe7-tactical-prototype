@@ -110,3 +110,14 @@ on the new content import. Its explicit mechanics allowlist now adds only
 positive and raw/unreviewed-import negative tests; all art/reference and security
 boundaries stay intact. A fresh guarded build/full exact-head suite and private
 CI source/package execution remain pending for this correction checkpoint.
+
+Read-only re-review clears the controller atomicity, ordered-inventory receipt
+and current-case label fixes. A final completion-copy correction removes a
+remaining “saved” claim from session-only/failed-write victories, with a direct
+regression. Fourteen promotion UI/host tests and TypeScript pass after that
+wording change. Immediately before it, the complete shared working-tree suite
+passed1,623 tests across104 files and the guarded release build passed with142
+verified production files (existing bundle-size warning). Concurrent core review
+changes mean this is working-tree evidence, not frozen exact-head acceptance.
+Native desktop/touch execution, image review and immutable-package acceptance
+remain pending in private CI; test discovery alone does not satisfy those gates.
