@@ -389,7 +389,7 @@ currentHP, multi-use/unbreakable items, carrying/status, event promotions, class
 abilities and actual FE7 game-save paths. This first shared implementation is a
 reusable bounded transaction, not completion of those contracts.
 
-Validation at the pure checkpoint: 101 focused tests passed (76 planner,
+Validation at the pure checkpoint: 102 focused tests passed (77 planner,
 7 core and 18 eligibility), TypeScript and diff/whitespace checks passed.
 Observed-vector tests use the retained compact artifact for HP, six stats, LCK
 and ranks; authored CON/MOV and catalog reward/growth values are explicitly
@@ -398,3 +398,8 @@ partial actions, repeated/stale requests, atomic failure and detached previews
 are tested. No local emulator/browser, new actual FE7 observation or live UI
 acceptance is claimed. Full-state action/save/controller/build gates remain for
 the next checkpoints.
+
+Independent pure-planner review found that JSON key order incorrectly affected
+fresh-activation position equality. The planner now validates exact origin keys
+and compares x/y values, with reordered-key acceptance and unknown-key rejection
+regressions. Canonical integration remains pending in the next scoped checkpoint.

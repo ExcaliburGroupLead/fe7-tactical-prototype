@@ -35,7 +35,6 @@ export interface PromotionMaterialPlan {
   after: { actor: Unit; progress: UnitProgressV1; item: ItemInstance };
   finalization: 'ordinary-end-turn';
 }
-const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 function validateActor(input: PromotionPlanningInput, catalog: PromotionPlanningCatalog): void {
   const u = record(input.actor, 'Promotion actor');
@@ -91,7 +90,8 @@ export function planOrdinaryPromotion(input: PromotionPlanningInput, catalog: Pr
   requireProgression(actor.classId === rule.fromClassId && !progress.classHistory.includes(rule.toClassId), 'Unsupported or repeated promotion target');
   if (input.activation !== undefined) {
     const a = record(input.activation, 'Promotion activation'); fields(a, ['unitId', 'origin', 'movementSpent', 'committed']);
-    requireProgression(a.unitId === actor.id && a.committed === false && a.movementSpent === 0 && equal(a.origin, actor.position), 'Promotion requires a fresh unmoved activation');
+    const origin = record(a.origin, 'Promotion origin'); fields(origin, ['x', 'y']);
+    requireProgression(a.unitId === actor.id && a.committed === false && a.movementSpent === 0 && origin.x === actor.position.x && origin.y === actor.position.y, 'Promotion requires a fresh unmoved activation');
   }
   const item = input.itemInstances[input.request.itemInstanceId];
   requireProgression(actor.inventory[0] === input.request.itemInstanceId && item && item.definitionId === rule.itemDefinitionId && item.uses === 1, 'Promotion requires its registered last-use item in slot zero');

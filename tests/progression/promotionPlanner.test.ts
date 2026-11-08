@@ -31,6 +31,14 @@ describe('isolated promotion material planner, not a live canonical action', () 
     result.after.actor.stats.hp = 1; result.after.progress.classHistory.push('caller-edit'); result.before.actor.inventory.length = 0;
     expect(JSON.stringify(f)).toBe(before); expect(run(f).after.actor.stats.hp).toBe(18);
   });
+  it('treats a strict position as coordinates, independent of JSON key order', () => {
+    const f = promotionMaterialFixture();
+    f.input.activation = {unitId: 'candidate', origin: {y: 1, x: 1}, movementSpent: 0, committed: false};
+    const before = JSON.stringify(f);
+    expect(run(f).after.actor.classId).toBe('trial-veteran'); expect(JSON.stringify(f)).toBe(before);
+    Object.assign(f.input.activation.origin, {untrusted: true});
+    expect(() => run(f)).toThrow();
+  });
   it('permits a same-tile uncommitted activation without mutating it', () => {
     const f = promotionMaterialFixture(); f.input.activation = {unitId: 'candidate', origin: {x: 1,y: 1}, movementSpent: 0, committed: false};
     const before = JSON.stringify(f.input); expect(run(f).after.actor.hasActed).toBe(true); expect(JSON.stringify(f.input)).toBe(before);
