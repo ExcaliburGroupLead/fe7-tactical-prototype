@@ -92,7 +92,16 @@ export interface ConsumableDefinition {
   power?: number;
 }
 
-export type ItemDefinition = WeaponDefinition | StaffDefinition | ConsumableDefinition;
+/** Explicit promotion item; never overloaded healing power. */
+export interface PromotionItemDefinition {
+  id: string;
+  name: string;
+  itemType: "item";
+  effect: "promote";
+  maxUses: 1;
+}
+
+export type ItemDefinition = WeaponDefinition | StaffDefinition | ConsumableDefinition | PromotionItemDefinition;
 
 export interface ItemInstance {
   id: string;

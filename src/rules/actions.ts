@@ -1,4 +1,5 @@
-import { applyRuntimeProgression, validateRuntimeProgression, type ProgressionContext, type ProgressionEvent } from "./progression/runtime";
+import { resolveRuntimeProgressionCatalog, applyRuntimeProgression, validateRuntimeProgression, type ProgressionContext, type ProgressionEvent } from "./progression/runtime";
+import { planOrdinaryPromotion, type PromoteRequest, type PromotionMaterialPlan } from "./progression/promotionPlanner";
 import type { GameState, Position } from "./types";
 import { captureActionFacts, type ActionEffectFact, type ActionFactsV1 } from "./actionFacts";
 import { forecastCombat, resolveCombat, resolveCombatDetailed, type WeaponAvailabilityFact } from "./combat";
@@ -8,6 +9,7 @@ import { evaluateObjective } from "./objectives";
 import { isOwnCarriedPassenger, canControl, canRescue, canGive, canTake, canTradeWith, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
 
 export type GameAction =
+  | PromoteRequest
   | { type: "equip"; unitId: string; itemInstanceId: string }
   | { type: "wait"; unitId: string }
   | { type: "move"; unitId: string; to: Position }
@@ -23,10 +25,14 @@ export type GameAction =
   | { type: "useItem"; unitId: string; itemInstanceId: string }
   | { type: "seize"; unitId: string };
 
+/** Display-only detached facts, never saved or consumed as another action. */
+export interface PromotionEvent extends PromotionMaterialPlan { unitId: string }
+export interface PromotionPreview extends PromotionMaterialPlan { request: PromoteRequest }
+
 export type ActionResult = (
   | { kind: "none" }
   | { kind: "combat"; rounds: ReturnType<typeof resolveCombat>["rounds"] }
-  | { kind: "objective"; victory: "seize" }) & { progressionEvents?: ProgressionEvent[] };
+  | { kind: "objective"; victory: "seize" }) & { progressionEvents?: ProgressionEvent[]; promotionEvents?: PromotionEvent[] };
 
 function requireRule(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -55,7 +61,7 @@ function spendItemUse(state: GameState, id: string, itemId: string): void {
   }
 }
 
-function applyAction(state: GameState, action: GameAction, effects?: ActionEffectFact[], weaponAvailability?: WeaponAvailabilityFact[]): ActionResult {
+function applyAction(state: GameState, action: GameAction, effects?: ActionEffectFact[], weaponAvailability?: WeaponAvailabilityFact[], context?: ProgressionContext): ActionResult {
   const id = action.type === "attack" ? action.attackerId : action.unitId;
   const unit = state.units[id];
   requireRule(!Object.keys(evaluateObjective(state)).length, "The battle is finished");
@@ -223,6 +229,25 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       endTurn(state, id);
       break;
     }
+    case "promote": {
+      const catalog = resolveRuntimeProgressionCatalog(state, context);
+      requireRule(catalog.promotion && state.progression, "This catalog does not support promotion");
+      const plan = planOrdinaryPromotion({request: action, actor: unit, progress: state.progression.units[id],
+        itemInstances: state.itemInstances, operationSequence: state.progression.operationSequence,
+        phase: state.phase, activation: state.activation, fogOfWar: !!state.fogOfWar,
+        weather: state.weather ?? 'clear', battleFinished: !!Object.keys(evaluateObjective(state)).length},
+      {profile: catalog.profile, categories: catalog.categories, classes: catalog.template.classes,
+        itemDefinitions: catalog.template.itemDefinitions, promotion: catalog.promotion});
+      state.units[id] = structuredClone(plan.after.actor);
+      state.progression.units[id] = structuredClone(plan.after.progress);
+      state.itemInstances[action.itemInstanceId] = structuredClone(plan.after.item);
+      // Canonical equipment parity, with numeric target ranks already applied.
+      normalizeEquipment(state, id);
+      requireRule(state.units[id].equippedItemId === plan.after.actor.equippedItemId, "Promotion equipment mismatch");
+      endTurn(state, id); // Ordinary promotion is not a Canto-producing item action.
+      state.log.push(`${unit.name} promoted to ${state.classes[plan.after.actor.classId].name}.`);
+      return {kind: "none", promotionEvents: [{...plan, unitId: id, operationSequence: plan.operationSequence + 1}]};
+    }
     case "useItem": {
       const definition = getItemDefinition(state, action.itemInstanceId);
       requireRule(canUseItem(state, id, action.itemInstanceId) && definition.itemType === "item" && definition.effect === "heal", "Unsupported or unusable item");
@@ -248,7 +273,7 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
 
 // Resolve on a draft so rejected commands cannot partially mutate a battle.
 export function performAction(state: GameState, action: GameAction, context?: ProgressionContext): ActionResult {
-  if (state.progression) {
+  if (state.progression || action.type === "promote") {
     const {result, progressionEvents} = performActionDetailed(state, action, context);
     return {...result, progressionEvents};
   }
@@ -261,22 +286,58 @@ export function performAction(state: GameState, action: GameAction, context?: Pr
 /** Additive successful-transaction facts. The result, draft and RNG commit once;
  * legacy performAction and query APIs retain their public shapes and semantics. */
 export function performActionDetailed(state: GameState, action: GameAction, context?: ProgressionContext): { result: ActionResult; facts: ActionFactsV1; progressionEvents: ProgressionEvent[] } {
+  const prepared = prepareActionDetailed(state, action, context);
+  Object.assign(state, prepared.draft);
+  return {result: prepared.result, facts: prepared.facts, progressionEvents: prepared.progressionEvents};
+}
+
+/** One detached evaluation path for commit, promotion preview and its dry run. */
+function prepareActionDetailed(state: GameState, action: GameAction, context?: ProgressionContext) {
   validateRuntimeProgression(state, context);
   const draft = structuredClone(state);
   const effects: ActionEffectFact[] = [];
   const weaponAvailability: WeaponAvailabilityFact[] = [];
-  const result = applyAction(draft, action, effects, weaponAvailability);
+  const result = applyAction(draft, action, effects, weaponAvailability, context);
   const resolverFacts = captureActionFacts(state, draft, action, effects, weaponAvailability);
   const progressionEvents = applyRuntimeProgression(draft, resolverFacts, context);
   // Award adapters need pre-growth resolver facts; callers receive facts about
   // the complete committed transaction. Strike effects remain resolver-exact.
   const facts = draft.progression ? captureActionFacts(state, draft, action, effects, weaponAvailability) : resolverFacts;
-  Object.assign(state, draft);
-  return { result, facts, progressionEvents };
+  if (action.type === 'promote') requireRule(draft.rngState === state.rngState &&
+    draft.progression!.operationSequence === state.progression!.operationSequence + 1 && progressionEvents.length === 0,
+    "Promotion changed RNG or progression unexpectedly");
+  return { draft, result, facts, progressionEvents };
 }
 
-export function actionError(state: GameState, action: GameAction): string | undefined {
-  try { applyAction(structuredClone(state), action); }
+/** Recomputes from current state and trusted context, never a cached preview. */
+export function previewPromotion(state: GameState, action: PromoteRequest, context?: ProgressionContext): PromotionPreview {
+  const {result} = prepareActionDetailed(state, action, context);
+  const event = result.promotionEvents![0];
+  return structuredClone({request: action, ruleId: event.ruleId,
+    operationSequence: action.expectedOperationSequence, before: event.before, after: event.after, finalization: event.finalization});
+}
+export function promotionOptions(state: GameState, unitId: string, context?: ProgressionContext): PromotionPreview[] {
+  if (!state.progression || !state.units[unitId]) return [];
+  try {
+    validateRuntimeProgression(state, context);
+    const catalog = resolveRuntimeProgressionCatalog(state, context);
+    if (!catalog.promotion) return [];
+    const actor = state.units[unitId], options: PromotionPreview[] = [];
+    for (const [ruleId, rule] of Object.entries(catalog.promotion.rules)) {
+      const itemInstanceId = actor.inventory[0];
+      if (rule.fromClassId !== actor.classId || !itemInstanceId) continue;
+      const action: PromoteRequest = {type: 'promote', unitId, itemInstanceId, ruleId,
+        expectedClassId: actor.classId, expectedOperationSequence: state.progression.operationSequence};
+      try { options.push(previewPromotion(state, action, context)); } catch { /* Unavailable, no state mutation. */ }
+    }
+    return options;
+  } catch { return []; }
+}
+export function actionError(state: GameState, action: GameAction, context?: ProgressionContext): string | undefined {
+  try {
+    if (action.type === 'promote') prepareActionDetailed(state, action, context);
+    else applyAction(structuredClone(state), action);
+  }
   catch (error) { return error instanceof Error ? error.message : String(error); }
   return undefined;
 }

@@ -31,6 +31,26 @@ describe('isolated promotion material planner, not a live canonical action', () 
     result.after.actor.stats.hp = 1; result.after.progress.classHistory.push('caller-edit'); result.before.actor.inventory.length = 0;
     expect(JSON.stringify(f)).toBe(before); expect(run(f).after.actor.stats.hp).toBe(18);
   });
+  it('accepts optional valid static rank metadata without using it over numeric WEXP', () => {
+    const f = promotionMaterialFixture();
+    f.catalog.classes['trial-rider'].weaponRanks = {sword: 'E', staff: 'S'};
+    expect(run(f).after.progress.weaponExperience.sword).toBe(61);
+    expect(run(f).after.progress.weaponExperience.staff).toBe(0);
+  });
+  it.each(['E','D','C','B','A','S'])('accepts rank %s for every known optional static category', rank => {
+    const f = promotionMaterialFixture();
+    f.catalog.classes['trial-rider'].weaponRanks = Object.fromEntries(['sword','lance','axe','bow','staff','anima','light','dark'].map(key => [key, rank]));
+    expect(() => run(f)).not.toThrow();
+    f.catalog.classes['trial-rider'].weaponRanks = {}; expect(() => run(f)).not.toThrow();
+  });
+  it.each([null, 1, 'S', new Date(0), new Map(), new Set()])('rejects non-record static rank metadata (%s)', value => {
+    const f = promotionMaterialFixture(); f.catalog.classes['trial-rider'].weaponRanks = value as never;
+    expect(() => run(f)).toThrow();
+  });
+  it.each([null, 1, true, {}, new String('S'), [], {toString: () => 'S'}])('rejects non-string static rank values (%s)', rank => {
+    const f = promotionMaterialFixture(); f.catalog.classes['trial-rider'].weaponRanks = {sword: rank} as never;
+    expect(() => run(f)).toThrow();
+  });
   it('treats a strict position as coordinates, independent of JSON key order', () => {
     const f = promotionMaterialFixture();
     f.input.activation = {unitId: 'candidate', origin: {y: 1, x: 1}, movementSpent: 0, committed: false};
@@ -88,6 +108,9 @@ describe('isolated promotion material planner, not a live canonical action', () 
     const before = JSON.stringify(f); expect(() => run(f)).toThrow(); expect(JSON.stringify(f)).toBe(before);
   });
   const metadataFailures: [string, (c: PromotionPlanningCatalog) => void][] = [
+    ['invalid class weapon rank', c => {c.classes['trial-rider'].weaponRanks = {sword: 'Z'} as never;}],
+    ['unknown class weapon category', c => {c.classes['trial-rider'].weaponRanks = {unknown: 'S'} as never;}],
+    ['non-object class weapon ranks', c => {c.classes['trial-rider'].weaponRanks = [] as never;}],
     ['missing target growth', c => {delete c.promotion.growthByClass['trial-veteran'];}],
     ['stale target caps', c => {c.promotion.growthByClass['trial-veteran']['trial-growth'].caps = [60,20,20,20,20,20,30];}],
     ['missing linked reward power', c => {c.promotion.classes['trial-veteran'].reward.linkedClassPower = null;}],

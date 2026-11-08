@@ -3,14 +3,7 @@ import type { Fe7GrowthVector } from './growth';
 import type { ProgressionProfileV1, WeaponExperienceCategory } from './types';
 import { fields, identifier, integer, record, requireProgression, validateProgressionProfile } from './profile';
 
-/** Only the supported promotion item, never a heal item with overloaded power. */
-export interface PromotionItemDefinition {
-  id: string;
-  name: string;
-  itemType: 'item';
-  effect: 'promote';
-  maxUses: 1;
-}
+export type { PromotionItemDefinition } from '../types';
 export interface PromotionGrowthPolicy {
   rates: Fe7GrowthVector;
   caps: Fe7GrowthVector;
@@ -52,7 +45,7 @@ export interface PromotionPlanningCatalog {
   profile: ProgressionProfileV1;
   categories: readonly WeaponExperienceCategory[];
   classes: Record<string, ClassDefinition>;
-  itemDefinitions: Record<string, ItemDefinition | PromotionItemDefinition>;
+  itemDefinitions: Record<string, ItemDefinition>;
   promotion: RegisteredPromotionPolicyV1;
 }
 export const PROMOTION_POLICY_ID = 'fe7-ordinary-item-promotion-v1';
@@ -125,6 +118,10 @@ export function validatePromotionPlanningCatalog(catalog: PromotionPlanningCatal
     const classDefinition = record(definition, 'Promotion class definition');
     fields(classDefinition, ['id', 'name', 'movementType', 'tags'], ['supply', 'mounted', 'canto', 'gender', 'classCritBonus', 'canSeize', 'weaponRanks']);
     requireProgression(identifier(definition.name) && ['foot', 'armor', 'cavalry', 'flier', 'bandit', 'pirate', 'mage'].includes(definition.movementType) && Array.isArray(definition.tags) && Object.keys(definition.tags).length === definition.tags.length && definition.tags.every(identifier), 'Malformed class definition');
+    if (definition.weaponRanks !== undefined) {
+      const ranks = record(definition.weaponRanks, 'Promotion class weapon ranks'); fields(ranks, [], PROMOTION_CATEGORY_ORDER);
+      requireProgression(Object.values(ranks).every(rank => typeof rank === 'string' && ['E', 'D', 'C', 'B', 'A', 'S'].includes(rank)), 'Invalid class weapon rank');
+    }
     requireProgression(definition.id === id && definition.mounted === true && definition.canto === true && ['male', 'female'].includes(String(definition.gender)), 'Explicit supported mounted class required');
     requireProgression((definition.supply === undefined || definition.supply === false) && (definition.classCritBonus === undefined || definition.classCritBonus === 0) && (definition.canSeize === undefined || definition.canSeize === false), 'Unsupported class ability');
     requireProgression(bounds.maxLevel === 20 && bounds.maxExperience === 255, 'Unsupported level/EXP bounds');

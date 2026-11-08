@@ -1,15 +1,15 @@
 # Shared ordinary promotion: implementation proposal
 
-Status: **approved design; bounded pure planner implemented**, November 8, 2026.
+Status: **canonical rules transaction implemented; host/save/UI pending**, November 8, 2026.
 Independent review cleared design `92ac880`; implementation is isolated in
 `/workspace/shared/fe7-shared-engine`, branch `codex/shared-engine-continuation`,
 private draft PR5. Frozen PR4 and `/workspace/shared/fe7-integration` are not
 implementation targets. Company Trials v2 remains unchanged. This is the next
 shared-engine package, not a GoT story implementation or completed promotion.
 
-The first checkpoint adds trusted policy types/validation and the pure material
-planner, with two neutral test fixtures. It does not yet expose a live action,
-controller, catalog factory, save namespace or UI. The Trade owner released
+The first checkpoints add trusted policy validation, the pure material planner
+and the canonical promote action/preview/dry run, with complete neutral test
+worlds. They do not yet expose a campaign catalog factory, save namespace or UI. The Trade owner released
 central actions/stats after `591d8c6`; the next checkpoint can integrate the
 canonical transaction without overlapping that correction.
 
@@ -370,7 +370,7 @@ part of this design. Preserve the reviewed artifact allowlist and all nine jobs.
 The API/metadata boundary, additive class-growth resolution, neutral fixtures,
 finite scope and exact namespace/header are approved. Implement in this order:
 pure planner/catalog tests (complete); one canonical action and context-aware
-preview; compatible save round trips; controller/UI/native CI acceptance.
+preview (complete); compatible save round trips; controller/UI/native CI acceptance.
 Commit/publish each scoped update and review material scope changes before
 widening eligibility or save behavior.
 
@@ -403,3 +403,39 @@ Independent pure-planner review found that JSON key order incorrectly affected
 fresh-activation position equality. The planner now validates exact origin keys
 and compares x/y values, with reordered-key acceptance and unknown-key rejection
 regressions. Canonical integration remains pending in the next scoped checkpoint.
+
+## Canonical transaction checkpoint
+
+`GameAction` now admits the guarded promote request and `ItemDefinition` has an
+explicit one-use promotion variant. `performActionDetailed` evaluates one draft
+through the shared path; preview and promotion `actionError` evaluate that same
+path without committing it. Confirm re-evaluates the request rather than taking
+a display clone. A successful promote replaces only the planned actor/progress/
+item material, normalizes equipment, ends the action with no Canto and appends
+one log line. Ordinary progression advances sequence once with no award callback,
+growth or RNG use. Full canonical input and resulting-state validation run before
+the sole live commit, including terrain, ownership and other-unit carry capacity.
+Detached `promotionEvents` are separate from EXP events and never saved.
+
+Promotion-enabled catalogs now require trusted `promotionRewards`, checked for
+complete class/unit/weapon coverage and exact source/target promoted flags,
+powers and class-base ranks. Ordinary combat/staff uses the adapter made from
+that validated metadata; a stale custom callback cannot override it. Growth
+uses the mandatory current-class map. Legacy catalogs keep their callback
+receiver, old growth resolution, factories and save bytes. This extra metadata
+exists only in trusted context, not GameState or any save header.
+
+Independent review's optional static `weaponRanks` gap is fixed by exact plain
+map/key/rank validation. Numeric WEXP still controls actual equipment. Tests
+cover valid optional maps and invalid shapes, categories and ranks.
+
+Validation: 195 focused planner/canonical/legacy runtime tests and the full
+1,528-test unit suite passed. The guarded release build passed (142 verified
+production files; existing bundle-size warning).
+TypeScript/diff checks passed. Canonical tests include both HP vectors, all
+preview/dry-run/commit rejection paths, final-only blocked terrain/CON/log-cap
+failures, unrelated carry capacity, retained depleted item ownership, no Canto,
+replay/load/next-turn rejection, no callback on promotion, detached receipts and
+post-promotion combat using promoted rewards and target growth caps. Existing
+runtime envelopes round-trip in tests, but campaign namespace/service/UI/native
+acceptance remains pending. No local emulator/browser was run.

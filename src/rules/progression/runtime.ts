@@ -9,6 +9,8 @@ import { calculateFe7WeaponExperience, type Fe7WeaponExperienceInput } from './w
 import { calculateFe7Growth, type Fe7GrowthVector, type Fe7GrowthResult } from './growth';
 import { planFe7LevelTransition } from './levelTransition';
 import { committedBattleSnapshot } from '../battleSnapshot';
+import { validatePromotionPlanningCatalog, type RegisteredPromotionPolicyV1 } from './promotionPolicy';
+import { createFe7OrdinaryRewardAdapter, validateFe7OrdinaryRewardMetadata, type Fe7OrdinaryRewardMetadata } from './rewardAdapter';
 import { battleRandom } from '../random';
 
 /** Opt-in metadata only. Policy implementations never come from a save. */
@@ -35,6 +37,9 @@ export interface RegisteredProgressionCatalog {
   deriveAwards(facts: ActionFactsV1, units: Record<string, UnitProgressV1>): ProgressionAwardInput[];
   /** Explicit registered level application policy; no default campaign policy. */
   levelPolicy: 'fe7-ordinary-v1';
+  /** Additive trusted capability; neither field is accepted from saved JSON. */
+  promotion?: RegisteredPromotionPolicyV1;
+  promotionRewards?: Fe7OrdinaryRewardMetadata;
   growth: Record<string, { rates: Fe7GrowthVector; caps: Fe7GrowthVector; powerStat: 'str' | 'mag'; growthBoost: boolean }>;
 }
 export interface ProgressionContext { catalogs: readonly RegisteredProgressionCatalog[] }
@@ -46,8 +51,9 @@ export interface ProgressionEvent {
   after: UnitProgressV1;
   growth?: Fe7GrowthResult;
 }
-function resolveCatalog(state: GameState, context?: ProgressionContext): RegisteredProgressionCatalog {
-  const meta = state.progression!;
+export function resolveRuntimeProgressionCatalog(state: GameState, context?: ProgressionContext): RegisteredProgressionCatalog {
+  requireProgression(state.progression, 'Promotion requires explicit runtime progression');
+  const meta = state.progression;
   const matches = context?.catalogs.filter(c => ['id', 'version', 'contentId', 'contentVersion'].every(k =>
     c.profile[k as keyof typeof meta.profile] === meta.profile[k as keyof typeof meta.profile]));
   requireProgression(matches?.length === 1, 'A unique trusted progression catalog is required');
@@ -55,6 +61,24 @@ function resolveCatalog(state: GameState, context?: ProgressionContext): Registe
   requireProgression(catalog.levelPolicy === 'fe7-ordinary-v1', 'Unsupported registered level policy');
   requireProgression(catalog.randomPolicy === 'prototype-mulberry32-u16-v1', 'Unsupported registered RNG policy');
   requireProgression(catalog.categories.length === 8 && new Set(catalog.categories).size === 8 && catalog.categories.every(c => weaponExperienceCategories.includes(c)), 'Eight explicit distinct WEXP categories required');
+  if (catalog.promotion) {
+    validatePromotionPlanningCatalog({profile: catalog.profile, categories: catalog.categories,
+      classes: catalog.template.classes, itemDefinitions: catalog.template.itemDefinitions, promotion: catalog.promotion});
+    validateFe7OrdinaryRewardMetadata(catalog.promotionRewards, catalog.template);
+    const rewards = catalog.promotionRewards!;
+    fields(rewards.classes, Object.keys(catalog.template.classes));
+    fields(rewards.units, Object.keys(catalog.template.units));
+    fields(rewards.items, Object.keys(catalog.template.itemDefinitions).filter(id => catalog.template.itemDefinitions[id].itemType !== 'item'));
+    requireProgression(JSON.stringify(rewards.categories) === JSON.stringify(catalog.categories), 'Promotion reward categories mismatch');
+    for (const [id, cls] of Object.entries(catalog.promotion.classes)) {
+      const r = rewards.classes[id];
+      requireProgression(r.promoted === cls.promoted && r.classPower === cls.reward.classPower && r.linkedClassPower === cls.reward.linkedClassPower &&
+        JSON.stringify(r.classBase) === JSON.stringify(cls.classBase), 'Promotion reward class mismatch');
+    }
+    // All class/growth combinations in this opt-in edition must be explicit.
+    for (const id of Object.keys(catalog.profile.classes))
+      requireProgression(catalog.promotion.growthByClass[id], 'Missing class-specific promotion growth');
+  } else requireProgression(catalog.promotionRewards === undefined, 'Promotion rewards require a registered promotion policy');
   return catalog;
 }
 export function validateRuntimeProgression(state: GameState, context?: ProgressionContext): void {
@@ -62,7 +86,7 @@ export function validateRuntimeProgression(state: GameState, context?: Progressi
   const meta = record(state.progression, 'Runtime progression');
   fields(meta, ['schemaVersion', 'profile', 'operationSequence', 'units']);
   requireProgression(meta.schemaVersion === 1 && integer(meta.operationSequence, 0), 'Invalid progression operation sequence');
-  const catalog = resolveCatalog(state, context);
+  const catalog = resolveRuntimeProgressionCatalog(state, context);
   for (const unit of Object.values(state.progression.units))
     planFe7LevelTransition({level: unit.level, experience: unit.experience, award: 0, eligible: true});
   const battle = structuredClone(state); delete battle.progression;
@@ -74,13 +98,15 @@ export function validateRuntimeProgression(state: GameState, context?: Progressi
  * No public reducer consumes these returned events to award anything again. */
 export function applyRuntimeProgression(draft: GameState, facts: ActionFactsV1, context?: ProgressionContext): ProgressionEvent[] {
   if (!draft.progression) return [];
-  const catalog = resolveCatalog(draft, context), meta = draft.progression;
+  const catalog = resolveRuntimeProgressionCatalog(draft, context), meta = draft.progression;
   if (facts.stage !== 'action') return [];
   requireProgression(meta.operationSequence < Number.MAX_SAFE_INTEGER, 'Progression sequence exhausted');
   meta.operationSequence++;
   // Adapter cannot mutate draft, facts or live RNG through its arguments.
   const awards = facts.action.type === 'attack' || facts.action.type === 'staff'
-    ? structuredClone(catalog.deriveAwards(structuredClone(facts), structuredClone(meta.units))) : [];
+    ? structuredClone(catalog.promotion
+      ? createFe7OrdinaryRewardAdapter(catalog.promotionRewards!, catalog.template)(structuredClone(facts), structuredClone(meta.units))
+      : catalog.deriveAwards(structuredClone(facts), structuredClone(meta.units))) : [];
   const order = facts.action.type === 'attack' ? [facts.action.attackerId, facts.action.defenderId] : [facts.actorId];
   requireProgression(new Set(awards.map(a => a.unitId)).size === awards.length, 'Duplicate progression award');
   requireProgression(awards.every(a => order.includes(a.unitId) && Object.hasOwn(meta.units, a.unitId)), 'Award for an unrelated or unregistered unit');
@@ -134,7 +160,10 @@ export function applyRuntimeProgression(draft: GameState, facts: ActionFactsV1, 
   // Both EXP awards precede actor then target growth. Max-HP growth does not heal.
   for (const {award, levelUp, event} of pending) {
     if (!levelUp) continue;
-    const progress = meta.units[award.unitId], policy = catalog.growth[progress.growthProfileId];
+    const progress = meta.units[award.unitId];
+    const policy = catalog.promotion
+      ? catalog.promotion.growthByClass[draft.units[award.unitId].classId]?.[progress.growthProfileId]
+      : catalog.growth[progress.growthProfileId];
     requireProgression(policy, 'Missing explicitly registered growth policy');
     const stats = draft.units[award.unitId].stats;
     const keys: (keyof Stats)[] = ['maxHp', policy.powerStat, 'skl', 'spd', 'def', 'res', 'lck'];
