@@ -492,3 +492,34 @@ before displaying receipt effects. Do not replay receipts into any reducer. The
 core worker runs unit/type/build checks while the integrator coordinates view
 ownership. Local browser/emulator restrictions and P1/P3 live-condition gates
 remain unchanged.
+
+### P0b core/controller validation at `1cf90c9` (2026-11-08)
+
+The complete working-checkout suite at
+`1cf90c9228ac4b16c4e45d0409dfcb6ba6fc0ee9` passes **1,763 tests / 110 files**
+with `maxWorkers=2`. Tracked files were clean before and after the run. This
+checkpoint includes the parent's carried PR5 touch repair and the 75 new
+receipt tests, but not later presentation wiring. Canonical remote-only
+`tests/got-secrets/tower.test.ts` was included and its Git blob reverified as
+`5d9d9adad4614aa56d1f28125e9daf5a16230397`; it was not changed or staged.
+
+`npx tsc --noEmit`, `npm run build`, `npm run build:release`,
+`npm run build:visual` and `git diff --check` pass. The guarded release build
+reports **142 production files** and verifies selected runtime art. Existing
+npm environment and large-chunk warnings remain; no dependency changed.
+
+Logs for this checkpoint:
+
+- `/tmp/fe7-phase-1cf90c9-units.log`
+- `/tmp/fe7-phase-1cf90c9-types.log`
+- `/tmp/fe7-phase-1cf90c9-build.log`
+- `/tmp/fe7-phase-1cf90c9-release.log`
+- `/tmp/fe7-phase-1cf90c9-visual.log`
+
+These are unit/type/build checks of core/controller infrastructure. They do not
+claim new FE7 evidence, a fresh report-gate rerun, browser/layout/native-input
+acceptance, packaged-release acceptance or completion of presentation wiring.
+No browser/emulator was launched. The core worker changed no view, host,
+protected guard, save schema, reward policy, runtime artwork or reference input,
+and made no push, merge or deployment. The parent owns publication, independent
+review, presentation integration and later exact-head acceptance.
