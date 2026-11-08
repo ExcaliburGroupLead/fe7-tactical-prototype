@@ -154,3 +154,22 @@ would still not validate the normal-input flows. Keep source-derived formulas,
 actual executed observations and proposed cases distinct. Any future live adapter
 requires a canonical content/visibility/save contract and shared controller tests
 before any current guard can be removed.
+
+## Next scoped package: raw fog-map generation
+
+The next bounded implementation will reconstruct only the raw byte grid written
+by `RefreshEntityMaps`, `RefreshTorchlightOnFogMap`, `RefreshUnitsOnMaps` and
+`MapAddInRange`, using explicit decoded inputs. It will not update unit flags,
+map occupancy, action commitment, target eligibility, saves or AI behavior.
+
+Source review confirms Manhattan-distance diamonds clipped to map bounds,
+additive byte overlap, blue/green unit sight gated by nonzero chapter vision,
+separate torchlight trap contributions and red/purple magic-seal subtraction.
+The no-fog initial fill is one, not a generated unit-sight union. The raw final
+grid alone cannot reproduce unit flag changes that occur partway through the
+source refresh loop. Accepted bounds and malformed-input rejection will be
+documented as this helper's limits, not inferred ROM limits.
+
+Implementation and focused synthetic boundary checks are pending. Existing
+30-case arithmetic/selector validation above is unchanged historical evidence;
+no additional reference execution is claimed for this planning checkpoint.

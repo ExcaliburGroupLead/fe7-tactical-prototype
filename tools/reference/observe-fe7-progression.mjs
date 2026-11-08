@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { startSession } from "./session.mjs";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
 import { LAYOUT_COMMIT, LAYOUT_BLOB, readProgressionSlot, serializeProgressionReport } from "./progression-report.mjs";
-import { REWARD_CODE_BLOB, readBattleRewardMetadata } from "./progression-reward-metadata.mjs";
+import { REWARD_CODE_BLOB, REWARD_READ_FAILURES, readBattleRewardMetadata } from "./progression-reward-metadata.mjs";
 const directory = ".local-reference/fe7-us";
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const baseline = await readFile(`${directory}/states/observed-baseline.state`);
@@ -94,7 +94,8 @@ try {
         if (entry.after[1].vacant) assert(id === "lethal-target" && entry.strikes.filter(strike => !strike.defender && !strike.miss).reduce((sum, strike) => sum + strike.damage, 0) >= entry.forecast[1].stats.hp);
       }
       console.log(`OBSERVED progression ${id}: normal input and exact state replay recorded`);
-    } catch {
+    } catch (error) {
+      if (REWARD_READ_FAILURES.includes(error?.rewardReadFailure)) stage = error.rewardReadFailure;
       entry.status = "probe-error"; entry.failureStage = stage; report.status = "partial";
       console.error(`Progression ${id} capture failed at ${stage}; no reward formula or threshold acceptance is claimed.`);
     }

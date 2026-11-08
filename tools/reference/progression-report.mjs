@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir, readdir, lstat } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
-import { REWARD_CODE_BLOB, validateRewardSnapshot } from "./progression-reward-metadata.mjs";
+import { REWARD_CODE_BLOB, REWARD_READ_FAILURES, validateRewardSnapshot } from "./progression-reward-metadata.mjs";
 export const LAYOUT_COMMIT = "5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b";
 export const LAYOUT_BLOB = "c5188e85f98e4b68c942ec41907662964a0d4e4d";
 export const REPORT_NAME = "fe7-progression-observations.json";
@@ -46,7 +46,7 @@ export async function readProgressionSlot(id, bytes, read) {
   const result = decodeProgressionUnit(bytes, Buffer.from(await read(pinfo, 0x2c)), Buffer.from(await read(jinfo, 0x2c)));
   assert.equal(result.id, id); return result;
 }
-export const PROGRESSION_FAILURE_STAGES = ["baseline", "setup", "before", "forecast-input", "forecast-read", "forecast-purity", "save", "confirm", "first-result", "settled-result", "settle-proof", "strikes", "replay-load", "replay-proof", "action-proof"];
+export const PROGRESSION_FAILURE_STAGES = ["baseline", "setup", "before", "forecast-input", "forecast-read", "forecast-purity", "save", "confirm", "first-result", "settled-result", "settle-proof", "strikes", "replay-load", "replay-proof", "action-proof", ...REWARD_READ_FAILURES];
 function snapshots(value, allowVacant = false, rewardMetadata = false) {
   list(value, 2, unit => {
     if (allowVacant && unit.vacant === true) { exact(unit, ["id", "vacant"]); int(unit.id); return; }

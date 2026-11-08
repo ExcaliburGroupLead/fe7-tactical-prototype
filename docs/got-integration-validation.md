@@ -2,6 +2,8 @@
 
 ## Latest validation checkpoint
 
+Reference/acceptance follow-up: `5ef9cc8` retains the actual enriched conditions report and cancellation-reader diagnostics; **56 report tests pass**. In this paired sample, effective maxHP18 with zero equipment HP bonus gives exactly1 terrain healing, and control/expiry/curing terrain use zero RNG steps while surviving plain poison uses exactly one verified NextRN for1damage. This resolves the earlier sample ambiguity, not general ordering/lethality. New boundary probes remain planned. The `a6e6ed0` browser run ended6/7 jobs green: source story is26/28, with desktop/touch optional legacy Secrets climb failing to unlock listening after its route. Canonical Secrets source/package tower remain4/4 each. Exact failure repair is underway; full current-head browser acceptance is not claimed.
+
 Earlier chronological results below remain historical, not current-head acceptance.
 
 - Exact isolated committed source `383e495`: **917/917 units across 81 files**, **54/54 report tests**, TypeScript and guarded **142-file production build** pass. Includes first Trade after own-phase Take, strict marker persistence, final progression facts, numeric-rank save repair, recorded growth/combat comparisons and pure condition/vision/weather policies. Existing bundle-size warning is non-failing.

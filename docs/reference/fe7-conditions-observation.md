@@ -295,3 +295,45 @@ expiry, poison and healing/cure timelines after execution; even a changed RNG
 state does not itself identify which process consumed it. Four-frame sampling
 can still combine multiple events. Do not integrate live scheduling without
 resolving those attribution limits.
+
+## Enriched run: equipment and RNG ambiguity resolved for this sample
+
+Private run [42433821263](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42433821263),
+head `cc0d7346575ef6918f78161439413500cab82c08`, conditions job
+128588295123 succeeded. Sanitized artifact 13598344321 is retained in
+[enriched numerical observations](fe7-conditions-enriched-observations.json).
+The checked-out PR merge-test commit is `228216e0107a4d598ea8758a8c40790df95abe7c`;
+GitHub confirms its parents are base 579d406 and the above cc0d734 head.
+All four trials reached unlocked player turn 2 and replayed exactly, including
+all equipment fields and all three RNG words.
+
+Every snapshot selects inventory slot zero, item ID 9, HP bonus zero, effective
+max HP 18. Thus the pinned terrain arithmetic is unambiguously floor(18 × 10/100)
+= 1 for this trial, not two. Observed net HP gain was also one.
+
+At START frame 5016 all four cases had RNG [63875,14936,49211]. Control, duration-one
+expiry and healing/cure cases retained exactly those words in every subsequent
+sample through completion. Only surviving plain poison advanced to
+[18362,63875,14936], sampled at frame 5119 alongside duration three → two.
+The pinned NextRN recurrence maps the former state to the latter in exactly one
+step; RandNext(3)+1 maps returned value 18362 to floor(18362 × 3/65536)+1 = 1.
+The later observed HP loss was one. A diagnostic search of zero through 4,096
+recurrence steps uniquely matches these endpoints at zero and one respectively.
+This is a bounded exact-state reconciliation, not a claim against every possible
+long RNG cycle or an instrumentation trace assigning all engine consumers.
+
+For these paired controlled cases, the evidence supports one poison RNG draw
+and one damage on surviving plain poison, versus no observed post-START RNG
+advance and no poison damage on expiry or the healing/cure terrain. The selected
+terrain's +1 HP matches its gross +1 heal, resolving the prior heal-two-minus-one
+hypothesis. Countdown precedes the separately sampled heal; heal precedes cure.
+The existing source poison target builder consumes RandNext for active poison,
+which is consistent with cure/expiry excluding this target before poison damage.
+This does not establish universal multi-unit process order, lethal behavior,
+all poison rolls or other terrain/conditions. Live guards remain unchanged.
+
+Sixteen report/equipment/frozen-evidence tests pass, including effective-HP
+arithmetic, one-step RNG recurrence, scaled poison amount and paired unchanged
+RNG comparisons. This is retained-evidence validation, not a new emulator run.
+Next: bounded low-HP and deterministic damage-range probes, plus independent
+source process-order evidence, before extending the live condition contract.

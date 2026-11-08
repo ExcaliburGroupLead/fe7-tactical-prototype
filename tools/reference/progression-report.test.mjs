@@ -259,3 +259,16 @@ test("v5 explicitly cleared cancel scratch slots do not weaken live-unit cancell
     r => { r.cases.find(c => c.id === "cancel-melee").after[0].experience++; },
   ]) { const copy = structuredClone(report); change(copy); assert.throws(() => validateProgressionReport(copy)); }
 });
+
+
+test("reward reader emits only bounded pointer-class failure codes, never raw addresses", async () => {
+  for (const [pointer, kind] of [[0, "null"], [0x02001000, "ram"], [0xffffffff, "other"]]) {
+    const f = rewardUnit(3); f.battle.writeUInt32LE(0x08001000, 0); f.battle.writeUInt32LE(pointer, 4);
+    await assert.rejects(readBattleRewardMetadata(0x0203a3f0, async () => f.battle, true), error => {
+      assert.equal(error.rewardReadFailure, `reward-actor-class-${kind}`);
+      assert(!error.message.includes(pointer.toString(16))); return true;
+    });
+  }
+  const report = fixtureV4(); report.status = "partial"; report.cases[0].status = "probe-error"; report.cases[0].failureStage = "reward-target-class-null";
+  validateProgressionReport(report); report.cases[0].failureStage = "reward-target-0xdeadbeef"; assert.throws(() => validateProgressionReport(report));
+});

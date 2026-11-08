@@ -127,3 +127,27 @@ test('source-pinned equipment resolver chooses first usable weapon and applies i
  assert.throws(()=>conditionWeaponUsable({...sword,attributes:0x10001},0,Array(8).fill(255),1));
  assert.throws(()=>conditionWeaponUsable(sword,0,Array(8).fill(255),3));
 });
+
+test('enriched retained evidence resolves effective HP and bounded exact RNG advances', async () => {
+ const r=JSON.parse(await readFile(new URL('../../docs/reference/fe7-conditions-enriched-observations.json',import.meta.url),'utf8'));
+ validateConditionsReport(r); assert.equal(r.schemaVersion,4); assert.equal(r.status,'complete');
+ assert.equal(r.sourceCommit,'228216e0107a4d598ea8758a8c40790df95abe7c');
+ // Pinned NextRN 08000BE0: halfword truncation, shift/XOR, then state rotation.
+ const next=([a,b,c])=>[(((b<<11)+(a>>>5))^((c<<1)+(b>>>15)))&65535,a,b];
+ const start=[63875,14936,49211], advanced=[18362,63875,14936];
+ assert.deepEqual(next(start),advanced); assert.equal(Math.floor(advanced[0]*3/65536)+1,1);
+ // Unique matches within a bounded diagnostic search, not blanket attribution
+ // of arbitrary concurrent engine draws or proof against an unbounded cycle.
+ const matches0=[],matches1=[];let cursor=start;
+ for(let n=0;n<=4096;n++){if(JSON.stringify(cursor)===JSON.stringify(start))matches0.push(n);if(JSON.stringify(cursor)===JSON.stringify(advanced))matches1.push(n);cursor=next(cursor);}
+ assert.deepEqual(matches0,[0]);assert.deepEqual(matches1,[1]);
+ for(const c of r.cases){
+  assert(c.timeline.every(t=>t.state.unit.maxHp===18));
+  assert(c.timeline.every(t=>JSON.stringify(t.state.equipment)===JSON.stringify({slot:0,itemId:9,hpBonus:0,effectiveMaxHp:18})));
+  const afterStart=c.timeline.filter(t=>t.frame>=5016);assert.deepEqual(afterStart[0].state.rng,start);
+  if(c.id!=='plain-poison-three')assert(afterStart.every(t=>JSON.stringify(t.state.rng)===JSON.stringify(start)));
+  else {assert.deepEqual(afterStart.at(-1).state.rng,advanced);assert.equal(afterStart.find(t=>t.state.rng[0]!==start[0]).frame,5119);}
+ }
+ const healing=r.cases[3];assert.equal(Math.floor(healing.timeline[0].state.equipment.effectiveMaxHp*healing.timeline[0].state.terrain.healPercent/100),1);
+ assert.equal(healing.timeline.at(-1).state.unit.hp-healing.timeline[0].state.unit.hp,1);
+});

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 export const REWARD_CODE_BLOB = '3ea1de67022f380e37e78f1a588fd3cf1d47c8e3';
+export const REWARD_READ_FAILURES = ['actor', 'target'].flatMap(slot => ['character', 'class'].flatMap(field => ['null', 'ram', 'other'].map(kind => `reward-${slot}-${field}-${kind}`)));
 export const ITEM_TABLE = 0x08be222c;
 export const ITEM_STRIDE = 36;
 /** Pinned code.s GetBattleUnitUpdatedWeaponExp/GetItemKind/func_08017494.
@@ -20,7 +21,13 @@ export async function readBattleRewardMetadata(address, read, allowVacant = fals
   // Cancel may clear a transient forecast battle record. Report NULL explicitly,
   // never dereference it or borrow identity/rewards from a previous snapshot.
   if (allowVacant && p === 0) return { battleSlot: address === 0x0203a3f0 ? "actor" : "target", vacant: true };
-  for (const [ptr, length] of [[p, 0x2c], [j, 0x34]]) assert(ptr >= 0x08000000 && ptr + length <= 0x0a000000);
+  for (const [field, ptr, length] of [['character', p, 0x2c], ['class', j, 0x34]]) {
+    if (ptr >= 0x08000000 && ptr + length <= 0x0a000000) continue;
+    const kind = ptr === 0 ? 'null' : ((ptr >= 0x02000000 && ptr < 0x02040000) || (ptr >= 0x03000000 && ptr < 0x03008000)) ? 'ram' : 'other';
+    const error = new Error('Battle reward metadata pointer is outside the verified source table');
+    error.rewardReadFailure = `reward-${address === 0x0203a3f0 ? 'actor' : 'target'}-${field}-${kind}`;
+    throw error;
+  }
   const weapon = battle.readUInt16LE(0x48);
   return decodeBattleRewardMetadata(battle, Buffer.from(await read(p, 0x2c)), Buffer.from(await read(j, 0x34)), Buffer.from(await read(ITEM_TABLE + (weapon & 255) * ITEM_STRIDE, 0x24)));
 }

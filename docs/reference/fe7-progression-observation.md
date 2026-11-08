@@ -418,3 +418,20 @@ counter is reverse-solved from totals. The fixture identifies the partial report
 failed cancellation exclusion, target head and executed synthetic PR merge.
 Six new comparisons pass; together with recorded growth,12 recorded tests pass,
 and TypeScript checking passes. No failed case is upgraded to acceptance.
+
+### Cancellation diagnosis remains open after v5 run
+
+Run42433821263 at target`cc0d7346575ef6918f78161439413500cab82c08`
+(executed PR merge`228216e0107a4d598ea8758a8c40790df95abe7c`) again records three
+successful combat cases and a cancellation first-result failure. Artifact
+13598663070 JSON SHA256`7165462642ca5c9469edf18a6ac2e2491ff83cdddc84ee14d1bda28b97d8c57c`.
+Allowing only NULL character-pointer cancellation scratch slots did not resolve
+it; no broader cancellation acceptance is claimed.
+
+The reader now emits exact bounded diagnostic stage codes naming actor/target,
+character/class and pointer classification null/RAM/other. No numeric pointer,
+exception text or raw memory enters the report. All prior validity and replay
+requirements are unchanged. Nineteen progression report tests pass, including
+these diagnostic boundaries. NextCI should identify the failing table boundary
+before any further reader handling; staff observation should not obscure this
+remaining cancellation acceptance gate.
