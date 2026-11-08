@@ -257,3 +257,25 @@ New browser assertions require every HP/DMG/HIT/CRIT value and both choices to b
 fully visible before scrolling and after expanding/scrolling secondary details.
 Eight forecast units, TypeScript and the 142-file guarded build pass. This new
 layout still requires its own private CI and actual screenshot review.
+
+### Bounded Take-to-first-Trade acceptance (November 8)
+
+Confirmed own-phase Take now relocates/ends the passenger only on confirmation
+and grants an explicit optional first-exchange allowance, separate from movement
+commitment. The original controller supports the own carried passenger through
+its carrier tile or named partner button, plus existing adjacent allies. Only
+confirmed first swap consumes the allowance; selection and layered cancel are
+pure. Back enters mounted Canto or ends foot/exhausted receivers. Unmarked old
+activation saves retain their historical behavior without inferred permission.
+Give, other-phase passenger correction, repeated/multi-partner Trade and full
+carrier combat remain unresolved. Exact evidence is recorded in
+[Trade confirmation](reference/fe7-trade-confirmation.md).
+
+`release-take.spec.ts` retains its ordinary Take/cancel/save/Canto coverage and
+adds two authored-training-encounter input cases for passenger and donor Trade.
+Both exercise cancel before commitment, available/consumed save reload, repeat
+button refusal, inventory/RNG preservation and final Canto/Wait, with direct
+controller expectations only as the oracle. No browser state is injected.
+Desktop uses clicks and touch projects use taps. TypeScript and discovery of
+15 cases across five release projects pass; actual execution awaits private CI.
+No local browser was launched or retried for this checkpoint.

@@ -4,15 +4,18 @@
 
 Earlier chronological results below remain historical, not current-head acceptance.
 
-- Exact isolated committed source `ba35239`: **917/917 units across 81 files**, **52/52 report tests**, TypeScript and guarded **142-file production build** pass. Includes first Trade after own-phase Take, strict marker persistence, final progression facts, numeric-rank save repair, recorded growth/combat comparisons and pure condition/vision/weather policies. Existing bundle-size warning is non-failing.
+- Exact isolated committed source `383e495`: **917/917 units across 81 files**, **54/54 report tests**, TypeScript and guarded **142-file production build** pass. Includes first Trade after own-phase Take, strict marker persistence, final progression facts, numeric-rank save repair, recorded growth/combat comparisons and pure condition/vision/weather policies. Existing bundle-size warning is non-failing.
 - [Run 42432545046](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42432545046) at `a6e6ed0`: source tower job128584794899 and package tower128584794854 each pass **4/4**. New desktop/touch recovery/menu PNGs are inspected, including upper route to G2, valid hit targets, protected bytes and confirmed replacement. Small visual artifact13597822852; package SHA256 `bc13e7f08421c6b47586044b219afe2ea58b539bed6ae69f7a67812bb82707cd`. Other latest story jobs were still active at this checkpoint.
 - All seven browser/build jobs at `8500551` pass in [run 42430912519](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430912519). Later rule changes require their own acceptance; a green older head does not validate a new one.
 - Five actual isolated growth probes in run42432309864 match pure policy gains, exact draw counts and separately recorded three-word RNG states. Three successful v4 combat cases in run42433023699 now capture full independent reward inputs and match EXP/WEXP helpers. Cancellation's vacant preview slot requires the committed narrow reader repair and another run; no complete v4 claim yet.
-- Clean-anchor Trade schema2 captures exact replay for first exchange/Back. No reopening candidate proves repeated Trade. Bounded first-exchange code has failing-before/passing-after controller/save regressions; actual-input browser cases are pending.
+- Clean-anchor Trade schema2 captures exact replay for first exchange/Back. No reopening candidate proves repeated Trade. Bounded first-exchange code has failing-before/passing-after controller/save regressions; new actual-input passenger/donor browser cases are authored and discovered; execution is pending.
 - Conditions at run42432871128 replay four complete unlocked phase timelines. Retained sanitized numerical evidence records base maxHP, not effective equipped maxHP, and no RNG. It establishes net HP/cure transitions but not terrain suppression or gross healing. The corrected interpretation explicitly retains those gaps. No live status/fog/weather guard is removed.
 
 Historical fixed/raw-v1 save bytes remain unchanged; runtime progression v2 explicitly
 uses numeric equipment ranks, with an independently reviewed per-unit context.
+
+The condition observer now has a schema-4 equipment-adjusted HP and exact three-word RNG reader, preserving the original base-HP field and normal-input route. Fifteen focused conditions/equipment tests pass; actual enriched capture and RNG attribution remain pending. No live ordering rule is inferred from its unexecuted reader.
+
 Physical Mac/Safari/mobile, tutorial story choice and hosting/access authorization
 remain open. Local Chromium was not retried. No merge or deployment is implied.
 

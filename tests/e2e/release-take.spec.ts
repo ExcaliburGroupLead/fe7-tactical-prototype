@@ -52,8 +52,8 @@ test("Take confirmation, layered cancel, reload and Canto preserve the canonical
   expect(taken.battle.units.knight.rescuedUnitId).toBeUndefined();
   expect(taken.battle.rngState).toBe(rescued.battle.rngState);
   expect(taken.battle.itemInstances).toEqual(rescued.battle.itemInstances);
-  // Known guarded gap, not a claim of original Trade-after-Take parity.
-  await expect(page.locator("#original-trade")).toBeDisabled();
+  // New own-phase Take retains exactly the bounded first exchange.
+  await expect(page.locator("#original-trade")).toBeEnabled();
   await page.screenshot({ path: test.info().outputPath("canonical-take-committed.png") });
   await page.reload(); await activate(page.locator("#pov-continue")); await mode(page, "command");
   expect(await readSave(page)).toEqual(taken);
@@ -71,4 +71,58 @@ test("Take confirmation, layered cancel, reload and Canto preserve the canonical
   await expect.poll(() => readSave(page)).toEqual(updateOriginalBattle(initial, direct.state));
   expect(errors).toEqual([]);
   await expect(page.locator("#original-error")).toBeEmpty();
+});
+
+
+for (const partner of ["lord", "knight"] as const) test(`first Trade after Take with ${partner} uses actual controls and persists consumption`, async ({ page }) => {
+  const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/got-game.html?encounter=1");
+  await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
+  await activate(tile(page, 2, 4)); await activate(tile(page, 2, 5));
+  await activate(page.locator("#original-rescue")); await activate(page.locator("#original-rescue-lord"));
+  await activate(page.locator("#original-confirm-rescue"));
+  await activate(tile(page, 3, 6)); await activate(tile(page, 3, 5));
+  await activate(page.locator("#original-take")); await activate(tile(page, 2, 5));
+  await activate(page.locator("#original-confirm-take")); await mode(page, "command");
+  const taken = await readSave(page), rawTaken = await rawSave(page);
+  expect(taken.battle.activation?.postTakeTrade).toBe(true);
+  await page.reload(); await activate(page.locator("#pov-continue")); await mode(page, "command");
+  expect(await rawSave(page)).toBe(rawTaken);
+  await activate(page.locator("#original-trade"));
+  await expect(page.locator("#original-trade-lord")).toBeEnabled();
+  await expect(page.locator("#original-trade-knight")).toBeEnabled();
+  // The passenger is not on the map. Its carrier tile is the real input target.
+  if (partner === "lord") await activate(tile(page, 3, 5));
+  else await activate(page.locator("#original-trade-knight"));
+  await mode(page, "trade-own"); await activate(page.locator("#original-trade-slot-0"));
+  await mode(page, "trade-other"); await activate(page.locator("#original-trade-slot-0"));
+  await mode(page, "trade-confirm"); expect(await rawSave(page)).toBe(rawTaken);
+  for (const next of ["trade-other", "trade-own", "trade-target", "command"]) {
+    await activate(page.locator("#pov-back")); await mode(page, next);
+    expect(await rawSave(page)).toBe(rawTaken);
+  }
+  await expect(page.locator("#original-trade")).toBeEnabled();
+  await activate(page.locator("#original-trade")); await activate(page.locator(`#original-trade-${partner}`));
+  await activate(page.locator("#original-trade-slot-0")); await activate(page.locator("#original-trade-slot-0"));
+  const direct = createOriginalController(taken);
+  direct.beginSupport("trade"); direct.clickTile(taken.battle.units[partner].position);
+  direct.chooseTradeSlot(0); direct.chooseTradeSlot(0); direct.confirmSupport();
+  await activate(page.locator("#original-confirm-trade")); await mode(page, "command");
+  const exchanged = updateOriginalBattle(taken, direct.state);
+  await expect.poll(() => readSave(page)).toEqual(exchanged);
+  expect(exchanged.battle.activation?.postTakeTrade).toBe(false);
+  expect(exchanged.battle.units.cavalier.inventory[0]).toBe(taken.battle.units[partner].inventory[0]);
+  expect(exchanged.battle.rngState).toBe(taken.battle.rngState);
+  expect(exchanged.battle.itemInstances).toEqual(taken.battle.itemInstances);
+  await expect(page.locator("#original-trade")).toBeDisabled();
+  await page.reload(); await activate(page.locator("#pov-continue")); await mode(page, "command");
+  expect(await readSave(page)).toEqual(exchanged); await expect(page.locator("#original-trade")).toBeDisabled();
+  direct.cancel(); await activate(page.locator("#pov-back")); await mode(page, "canto");
+  const anchor = updateOriginalBattle(exchanged, direct.state);
+  await expect.poll(() => readSave(page)).toEqual(anchor);
+  expect(anchor.battle.activation?.postTakeTrade).toBeUndefined();
+  await activate(tile(page, 4, 5)); await activate(page.locator("#original-wait"));
+  direct.clickTile({ x: 4, y: 5 }); direct.execute({ type: "wait", unitId: "cavalier" });
+  await mode(page, "idle"); await expect.poll(() => readSave(page)).toEqual(updateOriginalBattle(anchor, direct.state));
+  expect(errors).toEqual([]); await expect(page.locator("#original-error")).toBeEmpty();
 });

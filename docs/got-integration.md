@@ -10,9 +10,9 @@ Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/
 This summary supersedes older chronological check results below. Original
 `GameState`/`BattleController` still owns play. GoT remains content and presentation.
 
-- Exact isolated source `ba35239`: **917/917 unit tests across 81 files**, **52/52 report tests**, TypeScript and guarded **142-file build** pass. New actual-input acceptance remains required for later shared-rule changes.
+- Exact isolated source `383e495`: **917/917 unit tests across 81 files**, **54/54 report tests**, TypeScript and guarded **142-file build** pass. New actual-input acceptance remains required for later shared-rule changes.
 - Canonical recovery layout is accepted at `a6e6ed0`: source and immutable-package tower each pass **4/4**, with desktop/touch PNGs inspected. Protected-save notice no longer covers the upper grid, the route reaches G2 at turn5, and old invalid bytes survive until confirmed replacement. Full source/package tactics/story/build acceptance at earlier `8500551` is green; newer story gates remain separate.
-- Reference-backed first Trade after own-phase Take is now implemented through the original controller. The carried passenger or existing adjacent ally can exchange once; selection/cancel is pure, confirmation consumes a strictly validated saved allowance, and Back follows existing Canto/end rules. Legacy saves without the marker remain unchanged. Repeated/multi-partner Trade remains unresolved and guarded. New browser cases are being authored.
+- Reference-backed first Trade after own-phase Take is now implemented through the original controller. The carried passenger or existing adjacent ally can exchange once; selection/cancel is pure, confirmation consumes a strictly validated saved allowance, and Back follows existing Canto/end rules. Legacy saves without the marker remain unchanged. Repeated/multi-partner Trade remains unresolved and guarded. Two authored normal-input passenger/donor browser cases now cover cancel, confirmation, available/used reload and Canto/end; discovery passes, execution is pending.
 - Opt-in shared progression is atomic through original actions/controller/AI, with detached final-state facts/events, per-unit numeric equipment validation and distinct v2 persistence. Source-derived EXP/WEXP/growth/level/staff helpers and bounded promotion core require explicit metadata. Five actual isolated growth probes and three complete combat reward inputs match pure policy tests. Existing campaigns/fixed-v1 saves do not silently gain progression; prototype RNG is not claimed ROM-identical.
 - Conditions now have exact replayed unlocked phase observations and isolated explicit-step helpers. The report proves countdown, expiry and net HP/cure transitions; equipment max-HP bonus and RNG were absent, so terrain suppression/gross-heal claims are withdrawn. Further capture must resolve them before live scheduling. [Fog/weather policy](reference/fe7-fog-weather-policy.md) adds only source-derived vision arithmetic/table selection; all unsupported live guards remain.
 
@@ -20,6 +20,9 @@ Continue exact-head browser/PNG checks, repaired cancellation and richer staff/s
 observations, remaining support, promotion application, visibility/weather, campaign
 persistence/recruitment and AI fidelity. Tutorial story treatment, hosting/access
 approval and physical Mac/Safari/mobile acceptance remain distinct open gates.
+
+The condition observer now has a schema-4 equipment-adjusted HP and exact three-word RNG reader, preserving the original base-HP field and normal-input route. Fifteen focused conditions/equipment tests pass; actual enriched capture and RNG attribution remain pending. No live ordering rule is inferred from its unexecuted reader.
+
 No merge, deployment, new ROM or raw reference upload is authorized.
 
 ## Sources and integration choices

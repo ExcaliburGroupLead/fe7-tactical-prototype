@@ -256,3 +256,42 @@ A new isolated [explicit-stage helper](fe7-conditions-phase-steps.md) implements
 only individually supplied operations, not the uncertain schedule. It leaves
 live guards unchanged. Fourteen focused helper tests pass; the thirteen retained
 report tests still pass. These are pure policy/fixture tests, not fresh ROM runs.
+
+## Schema 4 diagnostic capture: effective HP and RNG (execution pending)
+
+The next observer preserves the same four setups, bounded A/START continuation,
+unlocked completion, exact replay, 160-event timeline bound and 192 KiB compact
+artifact cap. It adds only read-only derived fields to each snapshot:
+
+- Existing `unit.maxHp` remains the base unit field with its historical meaning.
+- `equipment`: selected inventory slot/item ID, signed HP bonus, and effective
+  maximum HP. No pointers, table bytes, item strings or inventory dumps leave CI.
+- `rng`: the exact three unsigned 16-bit words used by NextRN, not a hash or an
+  inferred count. RNG-only changes now also produce timeline events.
+
+Pinned `GetUnitEquippedWeapon` (08016764) selects the first item accepted by
+`CanUnitUseWeapon` (080161A4). The restricted numerical resolver checks weapon
+attributes, verified character/class lock bits, and the weapon-type rank against
+item-required rank. It supports only none/poison status. The item-specific
+08017178 eligibility path explicitly fails closed rather than guessing. Item
+table base 08BE222C, stride 0x24, attributes +8, bonus pointer +0x0C, type +7 and
+required rank +0x1C come from those pinned routines. `GetItemHpBonus` (08016040)
+reads the signed first byte of the bonus record, or zero for no item/record;
+`GetUnitMaxHp` adds that to the signed base field. The helper captures the first
+usable item's value, not the first nonempty inventory entry.
+
+NextRN (08000BE0) uses three words at 03000000, +2, +4. RandNext (08000E30)
+advances NextRN once before scaling its result. These interfaces were read from
+pinned `asm/code_1.s`, blob `5967caa0d4a332d30ff0f5daa096c95fc452fb00`, now included
+in schema-4 provenance. The observer never invokes these functions or writes RNG.
+Exact replay now includes equipment metadata and all three RNG words.
+
+Schema 1–3 historical reports remain readable without relabeling their base-HP
+field or retroactively inventing RNG. Schema 4 validates effective HP arithmetic,
+slot/item consistency, signed bonus bounds, exactly three RNG words and the new
+source pin. Fifteen report/equipment tests and syntax checks pass locally.
+Actual enriched capture is pending publication and private CI. Compare control,
+expiry, poison and healing/cure timelines after execution; even a changed RNG
+state does not itself identify which process consumed it. Four-frame sampling
+can still combine multiple events. Do not integrate live scheduling without
+resolving those attribution limits.

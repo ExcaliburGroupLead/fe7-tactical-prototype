@@ -107,3 +107,23 @@ test('retained sanitized CI evidence records replayed countdown, expiry and curi
  assert(countdown.frame<heal.frame && heal.frame<cure.frame);
  assert(r.cases.every(c=>c.continuationInputs.at(-1).key==='START'));
 });
+
+test('v4 requires item-adjusted effective HP, exact RNG words and diagnostic source pin', async () => {
+ const {CONDITION_DIAGNOSTIC_PINS}=await import('./conditions-report.mjs');
+ const r=fixture(); r.schemaVersion=4; r.provenance.layout={...CONDITION_DIAGNOSTIC_PINS};
+ for(const c of r.cases){Object.assign(c,{failureStage:null,continuationInputs:[],replayContinuationInputs:[]});for(const events of [c.timeline,c.replayTimeline])for(const e of events){e.state.equipment={slot:0,itemId:9,hpBonus:5,effectiveMaxHp:23};e.state.rng=[0,32768,65535];}}
+ validateConditionsReport(r);
+ for(const mutate of [v=>delete v.cases[0].timeline[0].state.rng,v=>v.cases[0].timeline[0].state.rng.push(0),v=>v.cases[0].timeline[0].state.rng[0]=-1,v=>v.cases[0].timeline[0].state.equipment.effectiveMaxHp=18,v=>v.cases[0].timeline[0].state.equipment.rawPointer=123,v=>v.provenance.layout.rngAssembly='0'.repeat(40)]){const bad=clone(r);mutate(bad);assert.throws(()=>validateConditionsReport(bad));}
+});
+test('source-pinned equipment resolver chooses first usable weapon and applies its signed HP bonus', async () => {
+ const {selectConditionEquipment,conditionWeaponUsable}=await import('./conditions-equipment.mjs');
+ const empty={id:0,attributes:0,type:0,requiredRank:0,hpBonus:0};
+ const sword={id:1,attributes:1,type:0,requiredRank:1,hpBonus:5};
+ { const items=[{...sword,requiredRank:30},sword,empty,empty,empty];assert.deepEqual(selectConditionEquipment(items,0,[10,0,0,0,0,0,0,0],1,18),{slot:1,itemId:1,hpBonus:5,effectiveMaxHp:23}); }
+ assert.deepEqual(selectConditionEquipment(Array(5).fill(empty),0,Array(8).fill(0),0,18),{slot:null,itemId:0,hpBonus:0,effectiveMaxHp:18});
+ assert(conditionWeaponUsable({...sword,attributes:0x401},0x40000,Array(8).fill(0),1));
+ assert(!conditionWeaponUsable({...sword,attributes:0x401},0,Array(8).fill(255),1));
+ for(const [i,u] of [[0x800,0x10000],[0x40000,0x10000000],[0x80000,0x20000000],[0x100000,0x40000000],[0x200000,0x80000000],[0x1000,0x20000]]) {assert(!conditionWeaponUsable({...sword,attributes:i|1},0,Array(8).fill(255),1));assert(conditionWeaponUsable({...sword,attributes:i|1},u,Array(8).fill(255),1));}
+ assert.throws(()=>conditionWeaponUsable({...sword,attributes:0x10001},0,Array(8).fill(255),1));
+ assert.throws(()=>conditionWeaponUsable(sword,0,Array(8).fill(255),3));
+});

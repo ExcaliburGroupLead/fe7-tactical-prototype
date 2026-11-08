@@ -3,7 +3,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { startSession, keys } from './session.mjs';
 import { ROM_SHA1, MGBA_COMMIT } from './take-report.mjs';
-import { CONDITION_PINS, CONDITION_CASES, decodeConditionUnit, serializeConditionsReport } from './conditions-report.mjs';
+import { CONDITION_DIAGNOSTIC_PINS, CONDITION_CASES, decodeConditionUnit, serializeConditionsReport } from './conditions-report.mjs';
+import { selectConditionEquipment } from './conditions-equipment.mjs';
 const directory = '.local-reference/fe7-us';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const baseline = await readFile(`${directory}/states/observed-baseline.state`);
@@ -19,11 +20,35 @@ const heal = Buffer.from(await ref.read(0x08be47c4, 65));
 const cures = Buffer.from(await ref.read(0x08be4805, 65));
 const terrainInfo = id => { assert(id >= 0 && id <= 64); const healPercent = heal.readInt8(id); assert(healPercent >= 0 && healPercent <= 100); return {id, healPercent, curesStatus: cures.readInt8(id) !== 0}; };
 const cellAddress = async (x, y) => ram(await word(ram(await word(0x0202e3e0)) + y * 4)) + x;
+const itemCache = new Map(), attributeCache = new Map();
+const rom = address => { assert(address >= 0x08000000 && address < 0x0a000000); return address; };
+const attributes = async pointer => {
+  if(!attributeCache.has(pointer)) attributeCache.set(pointer,await word(rom(pointer)+0x28));
+  return attributeCache.get(pointer);
+};
+const itemInfo = async id => {
+  if(!itemCache.has(id)) {
+    if(id === 0) itemCache.set(id,{id:0,attributes:0,type:0,requiredRank:0,hpBonus:0});
+    else {
+      const data = Buffer.from(await ref.read(0x08be222c + id * 0x24,0x24));
+      const bonusPointer = data.readUInt32LE(12);
+      const hpBonus = bonusPointer ? Buffer.from(await ref.read(rom(bonusPointer),1)).readInt8(0) : 0;
+      itemCache.set(id,{id,attributes:data.readUInt32LE(8),type:data[7],requiredRank:data[0x1c],hpBonus});
+    }
+  }
+  return itemCache.get(id);
+};
 const snapshot = async () => {
-  const unit = decodeConditionUnit(Buffer.from(await ref.read(unitAddress, 0x34))); assert.equal(unit.id, 1);
+  const bytes = Buffer.from(await ref.read(unitAddress, 0x34));
+  const unit = decodeConditionUnit(bytes); assert.equal(unit.id, 1);
+  const unitAttributes = ((await attributes(bytes.readUInt32LE(0))) | (await attributes(bytes.readUInt32LE(4)))) >>> 0;
+  const items = await Promise.all(Array.from({length:5},(_,slot)=>itemInfo(bytes.readUInt16LE(0x1e + slot*2) & 255)));
+  const equipment = selectConditionEquipment(items,unitAttributes,Array.from(bytes.subarray(0x28,0x30)),unit.status,unit.maxHp);
+  const rngBytes = Buffer.from(await ref.read(0x03000000,6));
+  const rng = [0,2,4].map(offset=>rngBytes.readUInt16LE(offset));
   const play = Buffer.from(await ref.read(0x0202bbf8, 0x1c));
   const terrainId = (await ref.read(await cellAddress(unit.x, unit.y), 1))[0];
-  return {chapter: play[14], phase: play[15], turn: play.readUInt16LE(16), locked: (await ref.read(0x0202bbb9, 1))[0], unit, terrain: terrainInfo(terrainId)};
+  return {chapter: play[14], phase: play[15], turn: play.readUInt16LE(16), locked: (await ref.read(0x0202bbb9, 1))[0], unit, terrain: terrainInfo(terrainId), equipment, rng};
 };
 let frame = 0, stage = 'setup', timeline = null;
 const sample = async (force = false) => {
@@ -57,10 +82,10 @@ const prepare = async id => {
 };
 const openMenu = async downs => { stage = 'input'; await cursor(0, 0); await press('A', 40); for (let n = 0; n < downs; n++) await press('DOWN'); };
 const leftPlayer = state => state.chapter === 12 && (state.phase !== 0 || state.turn > 1);
-const report = {schemaVersion: 3, kind: 'fe7-conditions-exploratory', status: 'complete', capturedAt: new Date().toISOString(),
+const report = {schemaVersion: 4, kind: 'fe7-conditions-exploratory', status: 'complete', capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? '') ? process.env.GITHUB_SHA : null,
   reference: historical.reference, emulator: {version: ref.ready.version, sourceCommit: MGBA_COMMIT},
-  provenance: {baselineSha256: hash(baseline), historicalManifestSha256: hash(historicalBytes), layout: CONDITION_PINS}, routeSearch: [], route: null, cases: []};
+  provenance: {baselineSha256: hash(baseline), historicalManifestSha256: hash(historicalBytes), layout: CONDITION_DIAGNOSTIC_PINS}, routeSearch: [], route: null, cases: []};
 try {
   // Discover only the normal map-menu input that actually advances phase. Each
   // bounded candidate starts from the same isolated baseline, never injected
