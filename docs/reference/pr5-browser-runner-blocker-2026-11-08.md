@@ -54,7 +54,8 @@ started. Physical devices/Safari and hosting/access remain separate gates.
 Independent work continues on PR #6. This record lives there so it does not
 move the promotion candidate. No merge, deployment, new credential or visibility
 change is authorized by these checks or by the retry.
-# Continued PR6 observation
+
+## Continued PR6 observation
 
 At published PR6 head `93a88873c46b4e483ce81486c604a90d6bb7296a`, automatic
 reference run `42459737178` and integrated-browser run `42459737257` again failed
@@ -64,3 +65,14 @@ runner ID 0 and zero steps, with downstream browser/package jobs skipped.
 This does not identify the service/account cause or establish a code failure.
 No retry or settings change was made. The separate PR6 ancestry repair restored
 mergeability, not runner allocation or acceptance.
+
+## Combined model implementation still has no runner
+
+At code head `491638f31c623ca12a411c73ea4eddff74a8bf05` (local `197356c`),
+automatic reference run `42462509523` and browser run `42462509526` also
+failed before steps. All ten reference jobs report runner ID 0 and zero steps.
+Browser verify job `128674631391` reports the same, with all downstream browser
+and package jobs skipped. The separate isolated 340-Node/1,786-unit/type/build
+checks and synthetic source reviews do not substitute for those unexecuted
+checks. No rerun, account setting or CI-policy change was attempted; the exact
+service/account reason remains unverified.
