@@ -1,11 +1,21 @@
 # Plan the two condition model corrections
 
-Status: **proposal only; implementation and its independent review are pending**.
+Status: **independently cleared for the isolated packages below; Package A is
+assigned, with implementation review pending. Package B has not started.**
 November 8, 2026, private PR6, `codex/phase-transaction-continuation`.
 Current goal: correct two source-incompatible assumptions in the isolated
 synthetic witness, without turning it into a real reader or full producer.
 This task owns this document only; the parent owns publication and central
 records. No implementation or runtime check is performed by this plan.
+
+Independent read-only plan review cleared immutable
+`70d43b37f2d170b4a530d83dba4705e02944b634` (plan blob
+`43eed73424989bf69eba7413f24f7702b8e228c5`) with no must-fix. In particular,
+effect authorization must use the invocation responsible for the executed
+edge before it is popped, including effect-bearing returns. Exposing a live
+outer frame cannot authorize effects from an ended frame's closing receipt.
+The parent has assigned Package A only; Package B awaits A's separate tests
+and independent implementation review.
 
 ## Starting evidence and scope
 
@@ -227,7 +237,7 @@ review before implementation and again before accepting the result.
 
 - [x] Inspect current guidance, source model, exact schemas and regression tests.
 - [x] Record the two bounded corrections, compatibility and focused acceptance.
-- [ ] Parent obtains independent review of this plan before implementation.
+- [x] Parent obtained independent review of this plan before implementation.
 - [ ] Implement Package A with failing-then-passing focused tests; review it.
 - [ ] Commit/test/review Package B separately without weakening Package A or
       report guarantees, then obtain combined independent checks.
