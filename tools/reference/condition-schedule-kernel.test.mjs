@@ -864,3 +864,47 @@ test('Package A: ending in a tail-transfer receipt cannot turn into a post-end t
   const r = runLifetime(p); assertError(r, 'origin-unresolved');
   assert.equal(r.facts.filter(f => f.edge === 'tail-transfer').length, 0);
 });
+
+function rejectedEndReceiptProgram(withRelease = false) {
+  const parent = ref(0), child = withRelease ? ref(1) : parent;
+  return lifetimeProgram([
+    { hook: 'teardown', edge: 'enter', process: child, effects: withRelease ? [lockLifetime(parent, 1, 1)] : [] },
+    { hook: 'teardown', process: child, effects: [endLifetime(child)] },
+    { hook: 'teardown', edge: 'return', process: child, receipt: { irq: 'return' }, effects: withRelease ? [lockLifetime(parent, 1, 0)] : [] },
+  ], withRelease ? [{ ref: parent, parent: root }, { ref: child, parent: { kind: 'process', ref: parent } }] : census(child));
+}
+for (const withRelease of [false, true]) test(`Package A review: rejected IRQ return publishes neither ended-frame close nor parent release=${withRelease}`, () => {
+  const r = runLifetime(rejectedEndReceiptProgram(withRelease)); assertError(r, 'invocation-mismatch');
+  const prefix = validateFactStream(r.facts);
+  assert.equal(prefix.completed.length, 0);
+  assert.deepEqual(prefix.stack, [1]);
+  assert.equal(r.facts.at(-1).change, 'ended');
+  if (withRelease) assert.equal(prefix.processes.get(1).lock, 1);
+  assert.throws(() => validateFactStream(r.facts, { complete: true }), e => e.code === 'invocation-mismatch');
+});
+
+test('Package A review: malformed or unmarked exception receipts cannot publish closing evidence', () => {
+  for (const irq of ['bogus', 7]) {
+    const p = rejectedEndReceiptProgram(); p.specs.at(-1).receipt = { irq };
+    const r = runLifetime(p); assertError(r, 'invocation-mismatch');
+    assert.deepEqual(validateFactStream(r.facts).stack, [1]);
+  }
+  const p = rejectedEndReceiptProgram(); p.specs.at(-1).a.edge = 'abnormal-exit'; p.specs.at(-1).receipt = {};
+  Object.assign(p.final, { bank: 'irq', context: 'irq' });
+  const r = runLifetime(p); assertError(r, 'invocation-mismatch');
+  assert.equal(r.facts.at(-1).change, 'ended');
+  assert.deepEqual(validateFactStream(r.facts).stack, [1]);
+});
+
+test('Package A review: invalid IRQ attribution on entry or observe cannot publish that receipt effects', () => {
+  for (const index of [0, 1]) {
+    const p = rejectedEndReceiptProgram(true); p.specs.at(-1).receipt = {}; p.specs[index].receipt = { irq: 'return' };
+    const r = runLifetime(p); assertError(r, 'invocation-mismatch');
+    assert.equal(r.facts.some(f => f.change === 'ended'), false);
+    if (index === 0) {
+      assert.equal(r.facts.some(f => f.kind === 'invoke' || f.kind === 'process-change'), false);
+    } else {
+      const m = validateFactStream(r.facts); assert.equal(m.processes.get(1).lock, 1); assert.deepEqual(m.stack, [1]);
+    }
+  }
+});

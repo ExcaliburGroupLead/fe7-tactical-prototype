@@ -76,6 +76,25 @@ parent's isolated full exact-head checks remain pending; no full unit or runtime
 checks were run by this worker. Package A stops at review handoff. Package B
 has not started. Validation in the historical section below is not new evidence.
 
+### Package A review correction: rejected receipt publication
+
+Independent review of `da2b909` found a must-fix: an ended teardown's return
+fact, and its otherwise eligible parent-lock decrement, could publish before
+that same receipt's invalid IRQ annotation was rejected. The kernel correctly
+returned partial, but the leaked facts could independently validate as a
+normally completed stream. Package A is not accepted while this remains open.
+
+Resumed from documentation-only `464b0ded9e2f5feca901439c8277f5034493dc46`.
+Four failing-first regressions cover the exact end-return with/without parent
+release, malformed/unmarked exception closings, and entry/observe publication.
+Before fixing code, **110 passed and 4 failed, 114 total** at
+`/tmp/fe7-package-a-irq-before-fix.log`. Preserve already accepted prefix facts;
+reject facts and effects from the invalid receipt before publication. Planned
+IRQ preflight uses the projected invocation depth while retaining the original
+exception stack during identity/return checks, then commits exception state
+only after the validated invocation/effects. No Package B or runtime expansion.
+Correction implementation and reruns are pending at this checkpoint.
+
 ## Implemented scope
 
 The package owns only these four new isolated files and this record:
