@@ -3,7 +3,7 @@
 ## Active goal
 Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/cast sprites in one browser app. Primary entry: `got-game.html`. Optional local packaging is a reproducibility fallback, not the intended browser-access handoff. No merge/deployment is authorized by this branch.
 
-**Current work: November 7 hands-on interface revision.** The owner rejected below-map menus and dialogue. Release is paused while all play controls move into the viewport: visible grid, blue player/red enemy/green NPC/yellow temporary support presentation, simple unit/destination/action selection, fast real movement with pre-commit Back rollback, turn banners and working End Turn. Dialogue advances forward on screen taps; history lives in Journal. Character speech uses a named face from existing character sheets where available; narration is visually distinct with no misattributed face. The unfinished phrase “lets also make the” supplies no additional requirement.
+**Current work: November 8 recovery and exact-artifact acceptance.** The owner rejected below-map menus and dialogue. Release is paused while all play controls move into the viewport: visible grid, blue player/red enemy/green NPC/yellow temporary support presentation, simple unit/destination/action selection, fast real movement with pre-commit Back rollback, turn banners and working End Turn. Dialogue advances forward on screen taps; history lives in Journal. Character speech uses a named face from existing character sheets where available; narration is visually distinct with no misattributed face. The unfinished phrase “lets also make the” supplies no additional requirement.
 
 ## Sources and integration choices
 - Visual/release baseline: `8ec0674e364794ac78a356e208b103043f18a627`; source release head `c0550f89ab1fe9cfd419ab5d96484e376c1719e6`.
@@ -45,9 +45,9 @@ pass for restored mechanics.
 - [x] Connect chapter navigation, independent strict story checkpoints and shared main menu.
 - [x] Extend allowlisted production build to five entry pages and verify 108 exact art/notice inputs.
 - [x] Baseline unit/type/build/package validation and initial Chromium desktop/touch release acceptance.
-- [ ] Revise tutorial interaction and remove the mandatory, unexplained Back gate.
+- [x] Remove the mandatory tutorial Back gate. Canonical tutorial story treatment remains a separate owner decision.
 - [ ] Fit tactical/story interfaces to viewport and replace separate below-map controls with overlays.
-- [ ] Add forward-only dialogue, Journal and correct face/narration distinction.
+- [x] Implement forward-only dialogue, Journal and mapped faces/narration distinction; final chapter acceptance remains pending.
 - [ ] Verify final revised code through actual-input desktop/touch browser cases, screenshot review and interruption/reload cases.
 - [ ] Obtain destination/access approval and deliver a verified browser URL. No site has been deployed by this integration task.
 
@@ -174,3 +174,33 @@ rules-driven duel with explicit retry/branching. Neither may force battle RNG or
 silently impersonate canonical mechanics. Progression, status/fog/weather,
 campaign events/recruitment and remaining AI/objective fidelity continue under
 the complete shared-engine inventory. Browser hosting is still not deployed.
+
+
+### November 8 recovery and next checkpoint
+
+Recovered the interrupted local working tree without discarding pending work.
+All 271 locally tracked HEAD files match their exact blob IDs at remote
+`cc1bfda207853d5d12f6983db73afd3147de6735`; different local commit hashes reflect
+connector publication, not divergent file content. Remote-only source/art stays
+preserved. Pending tower save/art/input tests and progression infrastructure are
+being reviewed before publication; untracked art/reference inputs are not new
+approved changes and must not be indiscriminately staged.
+
+At that exact remote head, run
+[42426545367](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42426545367)
+passes units/types/provenance/build, **32/32 source tactical** cases and **30/30
+immutable packaged tactical** cases. The latter verifies 142 production, 146
+served and 149 packaged files. Both story jobs were still running at this
+checkpoint. New canonical tower cases are not yet in those gates. Actual latest
+forecast screenshots and the successful sanitized Take observation report are
+under independent review; job success alone is not a fidelity conclusion.
+
+Active parallel packages are: finish canonical tower save/art and normal-input
+acceptance, validate the opt-in progression profile/session foundation, inspect
+exact-head browser/reference evidence, and publish scoped verified checkpoints.
+Progression scaffolding does not enable EXP/WEXP/growth/promotion yet. Shared
+conditions, campaign/recruitment and remaining support/AI fidelity remain open.
+Tutorial choice, private hosting approval and physical Safari/mobile acceptance
+remain external dependencies; no local Chromium retry, merge or deployment is
+being attempted. Resume from this record and the precise validation record,
+not the earlier 28/28 prior-head tactical checkpoint.
