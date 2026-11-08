@@ -1,7 +1,7 @@
 # Implement the finite condition witness model
 
-Status: **implemented, independently source-reviewed and validated within the
-synthetic-only scope below**. Branch `codex/phase-transaction-continuation`,
+Status: **original witness model independently reviewed; Package A lifetime
+correction implemented and locally tested, with independent review pending**. Branch `codex/phase-transaction-continuation`,
 private draft PR6. The reviewed design is the
 [observation plan](fe7-condition-schedule-observation-plan.md) at
 `24283957b93c27ee365c03119e426f061d493c38`.
@@ -12,7 +12,7 @@ The completed implementation is local commit
 blobs and modes between those revisions. This document finalizes the record;
 it does not change code or establish real FE7 acceptance.
 
-## Package A lifetime correction in progress (November 8, 2026)
+## Package A lifetime correction (November 8, 2026)
 
 The independently cleared [correction plan](fe7-condition-model-correction-plan.md)
 now authorizes **Package A only**. Starting model blobs match `a089dae`; the
@@ -26,8 +26,8 @@ frame before pop; allow only the witnessed one-time child-teardown decrement
 against its retained living parent. Kernel and report change together. Preserve
 all bounds, schemas, source pins, redaction, queue and completion guards.
 
-Next: capture failing focused regressions, implement and run focused plus broader
-Node checks, then hand the immutable scoped commit to independent review. The
+Next: hand the immutable scoped implementation to independent review, then
+record any review fixes and the parent's isolated exact-head validation. The
 parent owns publication, central records and isolated full exact-head checks.
 Package B timing, real readers/drivers/producers, new hooks, runtime/browser/
 emulator/CI, settings and reference inputs remain outside this package. Existing
@@ -37,8 +37,37 @@ Failing-first evidence: `node --test tools/reference/condition-schedule-*.test.m
 ran against unchanged model implementations with nine new Package A tests:
 **81 passed, 9 failed, 90 total**, all nine new regressions fail at the old
 open-invocation end rejection. Log: `/tmp/fe7-package-a-before-fix.log`.
-The pre-existing 81 synthetic tests passed. Implementation has not started at
-this test checkpoint; the validation section below remains historical.
+The pre-existing 81 synthetic tests passed. Failing test checkpoint:
+`55eb6271245379b91d8b6f3f70a6a1130106867f`. The subsequent first implementation
+run passed 89/90; its remaining assertion expected the identity error for an
+invalid lock release. It now correctly expects the existing `unknown-blocker`
+code for that prohibited lock effect; no guard was relaxed. That intermediate
+log remains `/tmp/fe7-package-a-first-implementation.log`.
+
+Implemented behavior:
+- End removes only the live slot occupant. Retained records, ancestry, budgets
+  and invocation identities survive all separately matched closing edges.
+- Return effects are authorized and emitted before their responsible frame's
+  closing fact/pop. Ended frames cannot borrow an exposed live outer frame.
+- Only the already-open ended child's teardown may release its known living
+  parent's continuous lock by exactly one, at most once. Resume still requires
+  its own living current hook and cleared lock/sleep blockers.
+- A reused-slot integration fixture creates the replacement from an already-open
+  living nested spawn frame and later returns the old identity correctly. This
+  is synthetic identity isolation, not a real allocator/exception permission.
+- Kernel and report preserve prefix versus closed-stream distinctions, normal
+  versus abnormal exits, queue drain requirements and all original bounded
+  schemas. Complete five-case report fixtures now include an ended child with
+  teardown return and separate parent decrement.
+
+Actual checks on this scoped implementation before its code checkpoint:
+**110/110 focused synthetic tests** (81 retained + 29 new) passed at
+`/tmp/fe7-package-a-focused.log`; **313/313 broader Node report/gate tests**
+passed at `/tmp/fe7-package-a-node.log`. Scoped syntax and whitespace checks
+passed. All original IRQ, ambiguous-return, budget, replay, redaction, terminal
+and equivalence regressions remain. TypeScript/build and independent review are
+pending at this checkpoint; no full unit or runtime checks were run by this
+worker. Validation in the historical section below is not new evidence.
 
 ## Implemented scope
 

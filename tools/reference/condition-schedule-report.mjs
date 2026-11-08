@@ -127,14 +127,24 @@ export function validateFactStream(facts,{initialUnits=null, complete=false}={})
   plainData(facts);if(initialUnits!==null){plainData(initialUnits);units(initialUnits);}
   array(facts,256,validateFact);
   const state=initialUnits===null?null:clone(initialUnits), processes=new Map(), invocations=new Map(), stack=[], completed=[], built=[], committed=[], rngFacts=[], lossRecords=new Map();
-  const origins=new Map();let lastToken=0;let censusClosed=false;
+  const origins=new Map(), parentReleased=new Set();let lastToken=0;let censusClosed=false;
   for(const f of facts){if(f.kind!=='process-origin')censusClosed=true;else if(f.origin==='initial-census')check(!censusClosed,'origin-unresolved');}
   for(const f of facts.filter(f=>f.kind==='process-origin')){check(f.token>lastToken&&!origins.has(f.token),'origin-unresolved');lastToken=f.token;origins.set(f.token,f);if(f.origin==='initial-census')check(f.frame===0,'origin-unresolved');}
   for(const origin of origins.values()){const seen=new Set();let node=origin;while(node){check(!seen.has(node.token),'origin-unresolved');seen.add(node.token);if(node.parent.kind!=='process')break;node=origins.get(node.parent.token);check(node,'origin-unresolved');}}
   const generations={expiry:0,terrain:0,poison:0};let activeQueue=null, invocationCount=0, lastFrame=0, phase=null, flag=false, lossRequest=null;
-  const hasHook=h=>stack.some(n=>invocations.get(n).hook===h);
+  const liveInvocation=a=>a && (a.process===null || !processes.get(a.process)?.ended);
+  const currentInvocation=()=>invocations.get(stack.at(-1));
+  const hasHook=h=>liveInvocation(currentInvocation()) && stack.some(n=>{const a=invocations.get(n);return a.hook===h && liveInvocation(a);});
   for(let n=0;n<facts.length;n++) {
     const f=facts[n];check(f.sequence===n+1 && f.frame>=lastFrame);lastFrame=f.frame;
+    const actor=currentInvocation(), ended=actor?.process===null?null:processes.get(actor?.process);
+    if(ended?.ended && !(f.kind==='invoke' && ['return','abnormal-exit'].includes(f.edge))) {
+      check(f.kind==='process-change' && f.change==='lock','origin-unresolved');
+      const parent=ended.parent.kind==='process'?processes.get(ended.parent.token):null;
+      check(actor.hook==='teardown' && parent && !parent.ended && f.token===parent.token && !parentReleased.has(ended.token) &&
+        parent.lock!==null && parent.lock===f.before && f.before>0 && f.after===f.before-1,'unknown-blocker');
+      parentReleased.add(ended.token);
+    }
     if(f.kind==='process-origin') {
       check(!processes.has(f.token) && processes.size<16,'process-budget');
       if(f.parent.kind==='process')check((processes.has(f.parent.token)&&!processes.get(f.parent.token).ended)||(f.origin==='initial-census'&&origins.get(f.parent.token)?.origin==='initial-census'),'origin-unresolved');
@@ -142,7 +152,8 @@ export function validateFactStream(facts,{initialUnits=null, complete=false}={})
       if(complete)check(f.origin!=='unresolved'&&f.parent.kind!=='unresolved','origin-unresolved');
       processes.set(f.token,{...f,ended:false,lock:null,sleep:null});
     } else if(f.kind==='invoke') {
-      if(f.process!==null)check(processes.has(f.process)&&!processes.get(f.process).ended,'origin-unresolved');
+      if(f.process!==null)check(processes.has(f.process),'origin-unresolved');
+      if(['enter','tail-transfer'].includes(f.edge) && f.process!==null)check(!processes.get(f.process).ended,'origin-unresolved');
       if(f.edge==='enter') {if(Object.values(ownerHook).includes(f.hook))activeQueue=null;check(f.invocation===++invocationCount && stack.length<8,'invocation-mismatch');invocations.set(f.invocation,{...f,enter:f.sequence});stack.push(f.invocation);}
       else {
         const a=invocations.get(f.invocation);check(a && stack.at(-1)===f.invocation && a.hook===f.hook&&a.process===f.process,'invocation-mismatch');
@@ -164,7 +175,7 @@ export function validateFactStream(facts,{initialUnits=null, complete=false}={})
       if(state){check(state[f.slot-1][f.field]===f.before,'fixture-invalid');state[f.slot-1][f.field]=f.after;}
       if(['hp','status'].includes(f.field) && f.before!==f.after) {
         if(f.field==='hp'||f.after===0){check(activeQueue && activeQueue.index!==null && activeQueue.index<activeQueue.entries.length,'queue-mismatch');const e=activeQueue.entries[activeQueue.index];check(e.slot===f.slot,'queue-mismatch');
-          const h=e.kind==='expiry'?'expiry-clear':e.kind==='poison'?'poison-commit':'terrain-commit';const consumer=[...stack].reverse().map(n=>invocations.get(n)).find(i=>i.hook===h);check(consumer&&consumer.process!==null&&consumer.process===activeQueue.process,'queue-mismatch');
+          const h=e.kind==='expiry'?'expiry-clear':e.kind==='poison'?'poison-commit':'terrain-commit';const consumer=[...stack].reverse().map(n=>invocations.get(n)).find(i=>i.hook===h&&liveInvocation(i));check(consumer&&consumer.process!==null&&consumer.process===activeQueue.process,'queue-mismatch');
           if(f.field==='hp'){check(e.kind==='heal'||e.kind==='poison','queue-mismatch');if(state)check(f.after===(e.kind==='heal'?Math.min(state[f.slot-1].maxHp,f.before+e.amount):Math.max(0,f.before-e.amount)),'queue-mismatch');}
           if(f.field==='status')check(e.kind==='expiry'||e.kind==='cure','queue-mismatch');activeQueue.changes.push(f);committed.push({...f,owner:activeQueue.owner,index:activeQueue.index});}
       }
@@ -177,9 +188,9 @@ export function validateFactStream(facts,{initialUnits=null, complete=false}={})
       check(f.ordinal===rngFacts.length+1 && f.ordinal<=2,'rng-mismatch');eq(f.before,f.ordinal===1?SEED:DRAW_STATES[0],'rng-mismatch');eq(f.after,DRAW_STATES[f.ordinal-1],'rng-mismatch');check(f.returned===f.after[0],'rng-mismatch');rngFacts.push(f);
     } else if(f.kind==='process-change') {
       const p=processes.get(f.token);check(p&&!p.ended,'origin-unresolved');
-      if(f.change==='ended'){p.ended=true;check(!stack.some(n=>invocations.get(n).process===f.token),'invocation-mismatch');}
+      if(f.change==='ended')p.ended=true;
       if(['lock','sleep'].includes(f.change)){if(p[f.change]!==null)check(p[f.change]===f.before,'unknown-blocker');p[f.change]=f.after;}
-      if(f.change==='resumed')check(p.lock===0 && hasHook(f.hook) && invocations.get(stack.at(-1)).process===f.token,'unknown-blocker');
+      if(f.change==='resumed')check(p.lock===0 && (p.sleep===null||p.sleep<=0) && hasHook(f.hook) && actor?.hook===f.hook && actor.process===f.token,'unknown-blocker');
     } else if(f.kind==='phase-change') {
       check(hasHook('phase-transition'),'invocation-mismatch');if(phase)eq([f.beforeFaction,f.beforeTurn],phase);phase=[f.afterFaction,f.afterTurn];
     } else if(f.kind==='loss-record'){check(hasHook('death-event'),'invocation-mismatch');lossRecords.set(f.slot,f.selection);}

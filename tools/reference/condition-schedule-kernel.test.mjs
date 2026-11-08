@@ -692,7 +692,175 @@ test('Package A: ended lifetime still requires each original return and cannot l
       { hook: 'terrain-init', edge: 'return', process: ended, effects: [effect] },
       { hook: 'terrain-init', edge: 'return', process: outer },
     ], census(ended, outer));
-    const r = runLifetime(fixture); assertError(r, 'origin-unresolved');
+    const r = runLifetime(fixture); assertError(r, effect.change === 'lock' ? 'unknown-blocker' : 'origin-unresolved');
     assert.equal(r.facts.filter(f => f.edge === 'return').length, 0);
   }
+});
+
+function reusedUnwindProgram() {
+  const old = ref(0), parent = ref(1), fresh = ref(0, 3);
+  return lifetimeProgram([
+    { hook: 'proc-call', edge: 'enter', process: old },
+    // Open while old is alive. After teardown closes, this living frame may
+    // supply a synthetic birth; this does not prove a real allocator path.
+    { hook: 'spawn', edge: 'enter', process: parent },
+    { hook: 'teardown', edge: 'enter', process: old, effects: [endLifetime(old)] },
+    { hook: 'teardown', edge: 'return', process: old },
+    { hook: 'spawn-linked', process: parent, effects: [{ kind: 'create', ref: fresh, parent: { kind: 'process', ref: parent } }] },
+    { hook: 'proc-call', edge: 'enter', process: fresh },
+    { hook: 'proc-call', edge: 'return', process: fresh },
+    { hook: 'spawn', edge: 'return', process: parent },
+    { hook: 'proc-call', edge: 'return', process: old },
+  ], census(old, parent));
+}
+test('Package A: live nested birth may reuse a slot without changing the older matching return', () => {
+  const r = runLifetime(reusedUnwindProgram()), m = assertClosedLifetime(r);
+  assert.deepEqual(r.facts.filter(f => f.kind === 'process-origin').map(f => [f.token, f.origin]), [[1, 'initial-census'], [2, 'initial-census'], [3, 'witnessed']]);
+  assert.deepEqual(m.processes.get(3).parent, { kind: 'process', token: 2 });
+  assert.deepEqual(m.completed.map(f => [f.invocation, f.process]), [[3, 1], [4, 3], [2, 2], [1, 1]]);
+  assert.equal(m.processes.get(1).ended, true); assert.equal(m.processes.get(3).ended, false);
+  assert.equal(r.counters.lifetimes, 3); assert.equal(r.counters.invocations, 4);
+});
+
+test('Package A: reused occupant, stale old lookup and null attribution cannot replace a retained return', () => {
+  for (const wrong of [ref(0, 3), ref(1), null]) {
+    const p = reusedUnwindProgram(); p.specs.at(-1).process = wrong;
+    assertError(runLifetime(p), 'invocation-mismatch');
+  }
+  for (const effect of [
+    { kind: 'classify', ref: ref(0), classification: 'poison' },
+    { kind: 'process-change', ref: ref(0), change: 'sleep', before: 0, after: 1 },
+    { kind: 'create', ref: ref(2, 4), parent: { kind: 'process', ref: ref(0) } },
+  ]) {
+    const p = reusedUnwindProgram(); p.specs[4].effects.push(effect);
+    if (effect.kind === 'classify') p.specs[4].a.hook = 'poison-init';
+    // Keep the original creation independently before the stale read.
+    if (effect.kind === 'classify') { p.specs[4].a.hook = 'spawn-linked'; p.specs[5].a.hook = 'poison-init'; p.specs[5].effects = [effect]; p.specs[4].effects.pop(); }
+    assertError(runLifetime(p), 'origin-unresolved');
+  }
+});
+
+test('Package A: ended normal returns preserve SP, bank, privilege, mode and exact continuation checks', () => {
+  for (const patch of [{ sp: 0x2004 }, { bank: 'irq', context: 'irq' }, { context: 'user' },
+    { mode: 'arm', cpsr: flags({ T: false }), pc: 0xf004, opcode: 0xe1a00000 }, { pc: 0xf012 }]) {
+    const p = selfEndProgram(); Object.assign(p.final, patch);
+    const r = runLifetime(p); assertError(r, 'invocation-mismatch');
+    assert.equal(r.facts.at(-1).hook, 'teardown'); assert.equal(r.facts.at(-1).edge, 'return');
+  }
+  const p = selfEndProgram(); p.specs[3].process = ref(0, 19);
+  assertError(runLifetime(p), 'invocation-mismatch');
+});
+
+test('Package A: missing, duplicated and reordered ended returns fail with end evidence retained', () => {
+  for (const mutate of [p => p.specs.pop(), p => p.specs.splice(3, 1), p => p.specs.splice(4, 0, p.specs[3]),
+    p => { [p.specs[3], p.specs[4]] = [p.specs[4], p.specs[3]]; }]) {
+    const p = selfEndProgram(); mutate(p); const r = runLifetime(p);
+    assertError(r, 'invocation-mismatch'); assert(r.facts.some(f => f.change === 'ended'));
+  }
+});
+
+test('Package A: CPU-only unwind and explicit abnormal exit do not invent normal completion', () => {
+  const p = selfEndProgram(); p.specs[3].a.edge = 'abnormal-exit';
+  const r = runLifetime(p), m = assertClosedLifetime(r);
+  assert.deepEqual(m.completed.map(f => f.hook), ['terrain-init']);
+  assert.equal(r.facts.find(f => f.edge === 'abnormal-exit').hook, 'teardown');
+  const cpu = selfEndProgram(); cpu.specs.splice(3, 0, { a: anchor(20, 'teardown'), effects: [] });
+  const c = runLifetime(cpu); assertClosedLifetime(c); assert.equal(c.counters.instructions, 6);
+  assert.deepEqual(c.facts, runLifetime(selfEndProgram()).facts);
+});
+
+test('Package A: new nested entries, null-process calls and tail transfers under ended frames fail', () => {
+  for (const process of [ref(0), ref(1), null]) {
+    const p = selfEndProgram(); p.options.census.push({ ref: ref(1), parent: root });
+    p.specs.splice(3, 0, { a: anchor(20, 'proc-repeat', 'enter'), process });
+    assertError(runLifetime(p), 'origin-unresolved');
+  }
+  const p = selfEndProgram(); p.specs[3].a = { ...p.specs[3].a, edge: 'tail-transfer', targetHook: 'terrain-init', targetAddress: p.specs[4].a.address, targetMode: 'thumb' };
+  assertError(runLifetime(p), 'origin-unresolved');
+});
+
+test('Package A: every ordinary effect is forbidden under ended frames including null-process observations', () => {
+  const effects = [
+    ['spawn-linked', { kind: 'create', ref: ref(2), parent: root }],
+    ['poison-init', { kind: 'classify', ref: ref(1), classification: 'poison' }],
+    ['teardown', endLifetime(ref(0))],
+    ['proc-repeat', { kind: 'process-change', ref: ref(1), change: 'sleep', before: 0, after: 0 }],
+    ['proc-repeat', { kind: 'process-change', ref: ref(1), change: 'resumed', hook: 'proc-repeat' }],
+    ['poison-build', { kind: 'queue-reset', owner: 'poison' }],
+    ['poison-build', { kind: 'queue-built', owner: 'poison', entries: [] }],
+    ['poison-init', { kind: 'queue-cursor', owner: 'poison', generation: 1, ref: ref(1), index: 0 }],
+  ];
+  for (const [hook, effect] of effects) for (const process of [null, ref(0)]) {
+    const p = selfEndProgram(); p.options.census.push({ ref: ref(1), parent: root });
+    p.specs.splice(3, 0, { a: anchor(20, hook), process, effects: [effect] });
+    assertError(runLifetime(p), 'origin-unresolved');
+  }
+  // A same-receipt end takes effect before the next effect, not after the loop.
+  const p = selfEndProgram(); p.specs[2].effects.push({ kind: 'classify', ref: ref(1), classification: 'poison' });
+  assertError(runLifetime(p), 'origin-unresolved');
+});
+
+test('Package A: teardown cannot fabricate, duplicate, increase or redirect its post-end release', () => {
+  const changes = [
+    p => { p.specs[0].effects = []; }, // No known initial parent lock.
+    p => { p.specs[6].effects = [lockLifetime(ref(0), 2, 1)]; },
+    p => { p.specs[6].effects = [lockLifetime(ref(0), 1, 1)]; },
+    p => { p.specs[6].effects = [lockLifetime(ref(0), 1, 2)]; },
+    p => { p.specs[6].effects = [lockLifetime(ref(2), 1, 0)]; },
+    p => { p.specs[6].effects = [lockLifetime(ref(0, 99), 1, 0)]; },
+    p => { p.specs[6].effects.push(lockLifetime(ref(0), 0, 0)); },
+    p => { p.specs[6].a.hook = 'proc-call'; },
+  ];
+  for (const mutate of changes) { const p = recursiveEndProgram(); mutate(p); assertError(runLifetime(p), 'unknown-blocker'); }
+  // Even a continuous second decrement is forbidden, including on return.
+  const p = recursiveEndProgram(); p.specs[0].effects = [lockLifetime(ref(0), 2, 2)];
+  p.specs[6].effects = [lockLifetime(ref(0), 2, 1)]; p.specs[7].effects = [lockLifetime(ref(0), 1, 0)];
+  assertError(runLifetime(p), 'unknown-blocker');
+});
+
+test('Package A: ended tombstones never free retained or relevant lifetime budgets', () => {
+  const create = anchor(1, 'spawn-linked'), end = anchor(2, 'teardown');
+  const records = Array.from({ length: 16 }, (_, n) => ref(0, n + 1));
+  const specs = records.flatMap(r => [{ a: create, effects: [{ kind: 'create', ref: r, parent: root }] }, { a: end, effects: [endLifetime(r)] }]);
+  const r = sequence(specs); finished(r); assert.equal(r.counters.relevant, 16); assert.equal(r.counters.lifetimes, 16);
+  const overflow = sequence([...specs, { a: create, effects: [{ kind: 'create', ref: ref(0, 17), parent: root }] }, { a: end, effects: [endLifetime(ref(0, 17))] }]);
+  assertError(overflow, 'process-budget'); assert.equal(overflow.counters.relevant, 16);
+  const refs = Array.from({ length: 64 }, (_, n) => ref(n));
+  const atCap = sequence([{ a: end, effects: [endLifetime(refs[0])] }], undefined, { census: census(...refs) });
+  finished(atCap); assert.equal(atCap.counters.lifetimes, 64);
+  assertError(sequence([{ a: end, effects: [endLifetime(refs[0])] }, { a: create, effects: [{ kind: 'create', ref: ref(0, 65), parent: root }] }], undefined, { census: census(...refs) }), 'process-budget');
+});
+
+test('Package A: every effect on an ended closing receipt is checked before popping its responsible frame', () => {
+  const old = ref(0), live = ref(1);
+  const attempts = [
+    ['spawn-linked', { kind: 'create', ref: ref(2), parent: { kind: 'process', ref: live } }],
+    ['poison-init', { kind: 'classify', ref: live, classification: 'poison' }],
+    ['teardown', endLifetime(old)],
+    ['proc-repeat', { kind: 'process-change', ref: live, change: 'sleep', before: 0, after: 0 }],
+    ['proc-repeat', { kind: 'process-change', ref: live, change: 'resumed', hook: 'proc-repeat' }],
+    ['poison-build', { kind: 'queue-reset', owner: 'poison' }],
+    ['poison-build', { kind: 'queue-built', owner: 'poison', entries: [] }],
+    ['poison-init', { kind: 'queue-cursor', owner: 'poison', generation: 1, ref: live, index: 0 }],
+  ];
+  for (const [hook, effect] of attempts) {
+    const p = lifetimeProgram([
+      { hook: 'proc-repeat', edge: 'enter', process: live },
+      { hook, edge: 'enter', process: old, effects: hook === 'poison-build' ? [{ kind: 'queue-built', owner: 'poison', entries: [] }] : [] },
+      { hook: 'teardown', process: old, effects: [endLifetime(old)] },
+      { hook, edge: 'return', process: old, effects: [effect] },
+      { hook: 'proc-repeat', edge: 'return', process: live },
+    ], census(old, live));
+    const r = runLifetime(p); assertError(r, 'origin-unresolved');
+    assert.equal(r.facts.filter(f => f.edge === 'return').length, 0);
+  }
+});
+
+test('Package A: ending in a tail-transfer receipt cannot turn into a post-end tail', () => {
+  const p = selfEndProgram('teardown');
+  // Only the outer call is needed; its tail receipt first ends the process.
+  p.specs = [p.specs[0], { a: anchor(20, 'teardown', 'tail-transfer', { targetHook: 'proc-call', targetAddress: 0x400, targetMode: 'thumb' }), process: ref(0), effects: [endLifetime(ref(0))] },
+    { a: anchor(21, 'proc-call', 'return', { address: 0x400 }), process: ref(0) }];
+  const r = runLifetime(p); assertError(r, 'origin-unresolved');
+  assert.equal(r.facts.filter(f => f.edge === 'tail-transfer').length, 0);
 });

@@ -216,7 +216,7 @@ export class ConditionScheduleKernel {
     check(!this.#live.has(slot) && !this.#identities.has(ref.identity), 'origin-unresolved');
     check(this.#records.length < this.#limits.lifetimes, 'process-budget');
     const record = { token: this.#records.length + 1, identity: ref.identity,
-      slot, origin, parent, frame, relevant: false, ended: false, classification: null, lock: null, sleep: null };
+      slot, origin, parent, frame, relevant: false, ended: false, classification: null, lock: null, sleep: null, parentReleased: false };
     this.#records.push(record); this.#live.set(slot, record); this.#identities.add(ref.identity);
     this.#counts.lifetimes += 1;
     this.#timeline.push({ origin: record });
@@ -332,7 +332,21 @@ export class ConditionScheduleKernel {
   }
   #invoke(a, receipt) {
     if (a.edge === 'observe') return;
-    const process = this.#process(receipt.process)?.token ?? null;
+    const current = this.#stack.at(-1);
+    const closing = ['return', 'abnormal-exit'].includes(a.edge);
+    // Closing edges belong to the retained invocation, never a reused slot.
+    let record;
+    if (closing) {
+      record = current?.record ?? null;
+      if (record) {
+        check(receipt.process !== null, 'invocation-mismatch');
+        check(this.#reference(receipt.process) === record.slot && receipt.process.identity === record.identity, 'invocation-mismatch');
+      } else check(receipt.process === null, 'invocation-mismatch');
+    } else {
+      check(!current?.record?.ended, 'origin-unresolved');
+      record = this.#process(receipt.process);
+    }
+    const process = record?.token ?? null;
     const minimum = this.#exceptions.at(-1)?.depth ?? 0;
     if (a.edge === 'enter') {
       const transferred = this.#stack.at(-1);
@@ -352,7 +366,7 @@ export class ConditionScheduleKernel {
       check(target.address % (target.mode === 'thumb' ? 2 : 4) === 0, 'invocation-mismatch');
       const token = this.#counts.invocations + 1;
       this.#emit({ kind: 'invoke', hook: a.hook, invocation: token, process, edge: a.edge });
-      const invocation = { token, hook: a.hook, process, target };
+      const invocation = { token, hook: a.hook, process, record, target };
       this.#stack.push(invocation);
       this.#counts.invocations += 1;
       if (Object.hasOwn(BUILDER_OWNERS, a.hook)) invocation.build = this.#startBuild(BUILDER_OWNERS[a.hook]);
@@ -368,16 +382,24 @@ export class ConditionScheduleKernel {
       check(candidates.length === 1 && candidates[0] === top, 'invocation-mismatch');
     }
     if (a.edge === 'tail-transfer') {
+      check(!top.record?.ended, 'origin-unresolved');
       check(receipt.after.mode === a.targetMode && address(receipt.after) === a.targetAddress, 'invocation-mismatch');
       check(receipt.before.bank === receipt.after.bank && receipt.before.context === receipt.after.context, 'invocation-mismatch');
       const target = [...this.#anchors.values()].find(target => target.hook === a.targetHook && target.mode === a.targetMode && target.address === a.targetAddress);
       check(target, 'source-anchor');
-      this.#emit({ kind: 'invoke', hook: a.hook, invocation: top.token, process, edge: a.edge, targetHook: a.targetHook });
-      top.hook = a.targetHook;
-      top.tailEntry = target.edge === 'enter' ? { address: target.address, mode: target.mode } : null;
+      return () => {
+        check(!top.record?.ended, 'origin-unresolved');
+        this.#emit({ kind: 'invoke', hook: a.hook, invocation: top.token, process, edge: a.edge, targetHook: a.targetHook });
+        top.hook = a.targetHook;
+        top.tailEntry = target.edge === 'enter' ? { address: target.address, mode: target.mode } : null;
+      };
     } else {
-      this.#emit({ kind: 'invoke', hook: a.hook, invocation: top.token, process, edge: a.edge });
-      this.#stack.pop();
+      // Effects on the executed closing instruction still belong to this
+      // frame. Publish them before its closing edge and only then expose outer.
+      return () => {
+        this.#emit({ kind: 'invoke', hook: a.hook, invocation: top.token, process, edge: a.edge });
+        this.#stack.pop();
+      };
     }
   }
   #startBuild(owner) {
@@ -392,6 +414,17 @@ export class ConditionScheduleKernel {
   }
   #effect(a, effect) {
     check(effect && typeof effect === 'object' && !Array.isArray(effect));
+    const actor = this.#stack.at(-1);
+    const ended = actor?.record?.ended ? actor.record : null;
+    if (ended) {
+      // Only this ended child's existing teardown may release its living
+      // parent's already-known lock. Nothing here infers a lock or resume.
+      check(effect.kind === 'process-change' && effect.change === 'lock', 'origin-unresolved');
+      const parent = ended.parent.kind === 'process' ? ended.parent.record : null;
+      check(actor.hook === 'teardown' && a.hook === 'teardown' && parent && !parent.ended &&
+        !ended.parentReleased && this.#reference(effect.ref) === parent.slot && effect.ref.identity === parent.identity &&
+        parent.lock !== null && parent.lock === effect.before && effect.before > 0 && effect.after === effect.before - 1, 'unknown-blocker');
+    }
     if (effect.kind === 'create') {
       exact(effect, ['kind', 'ref', 'parent']);
       check(a.hook === 'spawn-linked', 'source-anchor');
@@ -411,8 +444,9 @@ export class ConditionScheduleKernel {
       let payload = { kind: effect.kind, token: record.token, change: effect.change };
       if (effect.change === 'ended') {
         check(a.hook === 'teardown', 'source-anchor');
-        check(!this.#stack.some(i => i.process === record.token), 'invocation-mismatch');
-        record.ended = true; this.#live.delete(record.slot);
+        record.ended = true;
+        check(this.#live.get(record.slot) === record, 'origin-unresolved');
+        this.#live.delete(record.slot);
       } else if (effect.change === 'lock' || effect.change === 'sleep') {
         const range = effect.change === 'lock' ? [0, 255] : [-32768, 32767];
         check(integer(effect.before, ...range) && integer(effect.after, ...range), 'invalid-read');
@@ -427,6 +461,7 @@ export class ConditionScheduleKernel {
       } else fail('schema-invalid');
       this.#emit(payload);
       if (effect.change === 'lock' || effect.change === 'sleep') record[effect.change] = effect.after;
+      if (ended) ended.parentReleased = true;
     } else if (effect.kind === 'queue-reset') {
       exact(effect, ['kind', 'owner']);
       check(BUILDER_OWNERS[a.hook] === effect.owner || (effect.owner === 'expiry' && a.hook === 'expiry-init'), 'source-anchor');
@@ -514,8 +549,14 @@ export class ConditionScheduleKernel {
             check(this.#expected[this.#expectedIndex] === candidate.id, 'source-anchor');
             this.#expectedIndex += 1;
           }
-          this.#invoke(candidate, receipt);
+          const close = this.#invoke(candidate, receipt);
+          if (candidate.edge === 'observe' && receipt.effects.length && receipt.process !== null) {
+            const actor = this.#stack.at(-1)?.record;
+            if (actor?.ended) check(this.#reference(receipt.process) === actor.slot && receipt.process.identity === actor.identity, 'invocation-mismatch');
+            else this.#process(receipt.process);
+          }
           for (const effect of receipt.effects) this.#effect(candidate, effect);
+          close?.();
         } else check(receipt.effects.length === 0 && receipt.process === null, 'source-anchor');
         this.#irq(receipt);
         if (this.#endpoint(start.frame, start.cycles)) return this.result();

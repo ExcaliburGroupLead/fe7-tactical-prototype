@@ -42,7 +42,7 @@ function makeRun(id) {
             if(early){emit('process-change',{token:1,change:'lock',before:0,after:1});call('spawn-linked',()=>emit('process-origin',{token:2,origin:'witnessed',parent:{kind:'process',token:1}}));r.counters.lifetimes=2;}
             call('kill-unit',()=>change(e.slot,'dead',true));
             call('death-event',()=>{emit('loss-record',{slot:e.slot,selection:early?'none':'flag65'});if(!early){call('set-loss-flag',()=>emit('loss-flag',{before:false,after:true}));call('request-event',()=>emit('loss-request',{event:'required-loss',slot:e.slot}));}});
-            if(early){emit('process-change',{token:2,change:'ended'});emit('process-change',{token:1,change:'lock',before:1,after:0});emit('process-change',{token:1,change:'resumed',hook:'poison-commit'});}
+            if(early){call('teardown',()=>{emit('process-change',{token:2,change:'ended'});emit('process-change',{token:1,change:'lock',before:1,after:0});},2);emit('process-change',{token:1,change:'resumed',hook:'poison-commit'});}
           }
         }
       });cursor(owner,n+1);
@@ -315,4 +315,120 @@ test('Package A report: ended child teardown admits one separately witnessed par
   assert.equal(model.processes.get(1).lock, 1);
   for (const invalid of [appendLifetime(prefix, lifetimeLock(1, 2, 0)), appendLifetime(prefix, lifetimeLock(1, 2, 3)), appendLifetime(prefix, lifetimeLock(1, 2, 1), lifetimeLock(1, 1, 0))])
     assert.throws(() => validateFactStream(invalid), e => e.code === 'unknown-blocker');
+});
+
+test('Package A report: current ended frames reject entry, tail, null disguises and every semantic fact', () => {
+  const forbidden = [
+    lifetimeInvoke('proc-call', 2, 1, 'enter'), lifetimeInvoke('proc-call', 2, null, 'enter'),
+    { ...lifetimeInvoke('terrain-init', 1, 1, 'tail-transfer'), targetHook: 'proc-call' },
+    { kind: 'process-origin', token: 2, origin: 'witnessed', parent: { kind: 'root-tree', tree: 0 } },
+    lifetimeEnd(1), { kind: 'process-change', token: 1, change: 'resumed', hook: 'terrain-init' },
+    { kind: 'process-change', token: 1, change: 'sleep', before: 0, after: 0 },
+    { kind: 'queue-built', owner: 'terrain', generation: 1, entries: [] },
+    { kind: 'queue-cursor', owner: 'terrain', generation: 1, process: 1, index: 0 },
+    ...Object.entries({ hp: [1, 0], status: [1, 0], duration: [1, 0], dead: [false, true], present: [true, false], ended: [true, false], moved: [true, false], hidden: [false, true] }).map(([field, [before, after]]) => ({ kind: 'unit-change', slot: 1, field, before, after })),
+    { kind: 'phase-change', beforeFaction: 0, afterFaction: 128, beforeTurn: 1, afterTurn: 1 },
+    { kind: 'poison-rng', invocation: 1, ordinal: 1, before: seed, after: states[0], returned: states[0][0] },
+    { kind: 'loss-record', slot: 1, selection: 'flag65' }, { kind: 'loss-flag', before: false, after: true },
+    { kind: 'loss-request', event: 'required-loss', slot: 1 }, { kind: 'census', faction: 0, present: 4, eligible: 4 },
+  ];
+  for (const payload of forbidden) for (const complete of [false, true])
+    assert.throws(() => validateFactStream(appendLifetime(endedReportPrefix(), payload), { complete }), e => e.code === 'origin-unresolved');
+});
+
+test('Package A report: a live outer hook cannot lend its authorization to the ended current frame', () => {
+  for (const [hook, payload] of [
+    ['spawn', { kind: 'process-origin', token: 3, origin: 'witnessed', parent: { kind: 'process', token: 1 } }],
+    ['terrain-build', { kind: 'queue-built', owner: 'terrain', generation: 1, entries: [] }],
+    ['refresh', { kind: 'unit-change', slot: 1, field: 'ended', before: true, after: false }],
+    ['phase-transition', { kind: 'phase-change', beforeFaction: 0, afterFaction: 128, beforeTurn: 1, afterTurn: 1 }],
+    ['death-event', { kind: 'loss-record', slot: 1, selection: 'flag65' }],
+    ['set-loss-flag', { kind: 'loss-flag', before: false, after: true }],
+    ['request-event', { kind: 'loss-request', event: 'required-loss', slot: null }],
+  ]) {
+    const prefix = lifetimeFacts(lifetimeOrigin(1), lifetimeOrigin(2), lifetimeInvoke(hook, 1, 1, 'enter'), lifetimeInvoke('proc-call', 2, 2, 'enter'), lifetimeEnd(2));
+    assert.throws(() => validateFactStream(appendLifetime(prefix, payload)), e => e.code === 'origin-unresolved');
+  }
+});
+
+test('Package A report: ended outer hooks cannot authorize live already-open nested work', () => {
+  for (const [hook, payload, code] of [
+    ['terrain-build', { kind: 'queue-built', owner: 'terrain', generation: 1, entries: [] }, 'queue-mismatch'],
+    ['refresh', { kind: 'unit-change', slot: 1, field: 'ended', before: true, after: false }, 'invocation-mismatch'],
+    ['phase-transition', { kind: 'phase-change', beforeFaction: 0, afterFaction: 128, beforeTurn: 1, afterTurn: 1 }, 'invocation-mismatch'],
+    ['death-event', { kind: 'loss-record', slot: 1, selection: 'flag65' }, 'invocation-mismatch'],
+    ['set-loss-flag', { kind: 'loss-flag', before: false, after: true }, 'invocation-mismatch'],
+    ['request-event', { kind: 'loss-request', event: 'required-loss', slot: null }, 'invocation-mismatch'],
+    ['poison-build', { kind: 'poison-rng', invocation: 2, ordinal: 1, before: seed, after: states[0], returned: states[0][0] }, 'rng-mismatch'],
+  ]) {
+    const prefix = lifetimeFacts(lifetimeOrigin(1), lifetimeOrigin(2), lifetimeInvoke(hook, 1, 1, 'enter'), lifetimeInvoke(hook === 'poison-build' ? 'next-rn' : 'proc-call', 2, 2, 'enter'), lifetimeEnd(1));
+    validateFactStream(prefix);
+    assert.throws(() => validateFactStream(appendLifetime(prefix, payload)), e => e.code === code);
+  }
+});
+
+test('Package A report: retained child identity rejects missing, wrong, dead and duplicate parent releases', () => {
+  const prefix = lifetimeFacts(lifetimeOrigin(1), lifetimeOrigin(2, { kind: 'process', token: 1 }), lifetimeOrigin(3), lifetimeLock(1, 2, 2), lifetimeLock(3, 2, 2), lifetimeInvoke('teardown', 1, 2, 'enter'), lifetimeEnd(2));
+  for (const payloads of [[lifetimeLock(3, 2, 1)], [lifetimeLock(1, 1, 0)], [lifetimeLock(1, 2, 2)], [lifetimeLock(1, 2, 1), lifetimeLock(1, 1, 0)]])
+    assert.throws(() => validateFactStream(appendLifetime(prefix, ...payloads)), e => e.code === 'unknown-blocker');
+  const unknown = prefix.filter(f => !(f.kind === 'process-change' && f.token === 1)); resequence(unknown);
+  assert.throws(() => validateFactStream(appendLifetime(unknown, lifetimeLock(1, 2, 1))), e => e.code === 'unknown-blocker');
+  const dead = prefix.slice(); dead.splice(5, 0, { frame: 0, ...lifetimeEnd(1) }); resequence(dead);
+  assert.throws(() => validateFactStream(appendLifetime(dead, lifetimeLock(1, 2, 1))), e => e.code === 'unknown-blocker');
+  const notTeardown = copy(prefix); notTeardown.find(f => f.kind === 'invoke').hook = 'proc-call';
+  assert.throws(() => validateFactStream(appendLifetime(notTeardown, lifetimeLock(1, 2, 1))), e => e.code === 'unknown-blocker');
+});
+
+test('Package A report: end neither drains a queue nor supplies required-loss termination', () => {
+  const facts = lifetimeFacts(lifetimeOrigin(1), lifetimeInvoke('poison-build', 1, 1, 'enter'),
+    { kind: 'queue-built', owner: 'poison', generation: 1, entries: [{ slot: 1, kind: 'poison', amount: 1 }] },
+    lifetimeInvoke('poison-build', 1, 1, 'return'), { kind: 'queue-cursor', owner: 'poison', generation: 1, process: 1, index: 0 },
+    lifetimeInvoke('poison-init', 2, 1, 'enter'), lifetimeEnd(1), lifetimeInvoke('poison-init', 2, 1, 'return'));
+  const m = validateFactStream(facts, { complete: true });
+  assert.equal(m.activeQueue.drained, false); assert.equal(m.activeQueue.index, 0);
+  assert.equal(m.lossRequest, null);
+  assert.throws(() => validateFactStream(appendLifetime(facts, { kind: 'queue-cursor', owner: 'poison', generation: 1, process: 1, index: 1 })), e => e.code === 'origin-unresolved');
+  // Complete run validation still requires positive drain despite all CPU
+  // frames closing and a previously valid required-loss attribution.
+  reject(r => { const run = r.cases[4].runs[0]; const n = run.facts.findIndex(f => f.kind === 'queue-cursor' && f.owner === 'poison' && f.index === 2); run.facts[n] = { sequence: n + 1, frame: 7, ...lifetimeEnd(1) }; }, 'terminal-incomplete');
+});
+
+test('Package A report: a retained ended token never accepts new work after its last return', () => {
+  const closed = appendLifetime(endedReportPrefix(), lifetimeInvoke('terrain-init', 1, 1, 'return'));
+  for (const payload of [lifetimeInvoke('terrain-init', 2, 1, 'enter'), lifetimeEnd(1), lifetimeLock(1, 0, 1),
+    { kind: 'process-origin', token: 2, origin: 'witnessed', parent: { kind: 'process', token: 1 } }])
+    assert.throws(() => validateFactStream(appendLifetime(closed, payload)), e => e.code === 'origin-unresolved');
+  const abnormal = appendLifetime(endedReportPrefix(), lifetimeInvoke('terrain-init', 1, 1, 'abnormal-exit'));
+  assert.deepEqual(validateFactStream(abnormal, { complete: true }).completed, []);
+});
+
+test('Package A report: resumed work needs its own live hook and cleared sleep, not just zero lock', () => {
+  const prefix = lifetimeFacts(lifetimeOrigin(1), lifetimeLock(1, 0, 0), lifetimeInvoke('proc-repeat', 1, 1, 'enter'), lifetimeInvoke('proc-call', 2, 1, 'enter'));
+  assert.throws(() => validateFactStream(appendLifetime(prefix, { kind: 'process-change', token: 1, change: 'resumed', hook: 'proc-repeat' })), e => e.code === 'unknown-blocker');
+  const asleep = appendLifetime(prefix, { kind: 'process-change', token: 1, change: 'sleep', before: 0, after: 1 });
+  assert.throws(() => validateFactStream(appendLifetime(asleep, { kind: 'process-change', token: 1, change: 'resumed', hook: 'proc-call' })), e => e.code === 'unknown-blocker');
+});
+
+test('Package A report: sixteen ended process records remain charged after all invocations close', () => {
+  const origins = Array.from({ length: 16 }, (_, n) => lifetimeOrigin(n + 1));
+  const payloads = [...origins];
+  for (let token = 1; token <= 16; token++) payloads.push(lifetimeInvoke('teardown', token, token, 'enter'), lifetimeEnd(token), lifetimeInvoke('teardown', token, token, 'return'));
+  const facts = lifetimeFacts(...payloads); const m = validateFactStream(facts, { complete: true });
+  assert.equal(m.processes.size, 16); assert.equal(m.completed.length, 16); assert([...m.processes.values()].every(p => p.ended));
+  const extra = lifetimeFacts(...origins, lifetimeOrigin(17), ...payloads.slice(16));
+  assert.throws(() => validateFactStream(extra), e => e.code === 'process-budget');
+  assert.throws(() => validateFactStream(appendLifetime(facts, lifetimeInvoke('spawn', 17, null, 'enter'), { kind: 'process-origin', token: 17, origin: 'witnessed', parent: { kind: 'root-tree', tree: 0 } })), e => e.code === 'process-budget');
+});
+
+test('Package A report: end with pending unwind cannot cross seed or stable terminal boundaries', () => {
+  reject(r => {
+    const run = r.cases[1].runs[0]; const at = run.seed.afterSequence;
+    run.facts.splice(at, 0, { frame: 7, ...lifetimeInvoke('proc-call', run.counters.invocations + 1, 1, 'enter') }, { frame: 7, ...lifetimeEnd(1) });
+    resequence(run.facts); run.seed.afterSequence += 2; run.counters.invocations++;
+  });
+  reject(r => {
+    const run = r.cases[0].runs[0]; const at = run.facts.length - 2, invocation = run.counters.invocations + 1;
+    run.facts.splice(at, 0, { frame: 7, ...lifetimeInvoke('proc-repeat', invocation, 1, 'enter') }, { frame: 7, ...lifetimeEnd(1) });
+    run.counters.invocations++; resequence(run.facts); run.terminal.control.selectSequence += 2; run.terminal.control.cancelSequence += 2;
+  });
 });
