@@ -7,6 +7,7 @@ const tile=(page:Page,x:number,y:number)=>page.locator(`.pov-tile[data-x="${x}"]
 const rawSave=(page:Page)=>page.evaluate(key=>localStorage.getItem(key),SAVE);
 const readSave=async(page:Page):Promise<OriginalCampaign>=>JSON.parse((await rawSave(page))!);
 const mode=(page:Page,value:string)=>expect(page.locator('body')).toHaveAttribute('data-pov-mode',value);
+const screenshot=(page:Page,name:string)=>page.screenshot({path:test.info().outputPath(`${name}.png`),fullPage:true});
 
 // Authored map inputs only; expected controller never writes browser state.
 for(const endedReceiver of [false,true]) test(`Give retains commands, saves and donor Canto with receiver ended=${endedReceiver}`,async({page})=>{
@@ -27,6 +28,7 @@ for(const endedReceiver of [false,true]) test(`Give retains commands, saves and 
  await expect(tile(page,2,4)).toHaveClass(/targetable/);
  await activate(page.locator('#original-give-knight'));await mode(page,'give-confirm');
  await expect(page.locator('#original-confirm-give')).toBeInViewport({ratio:1});
+ await screenshot(page,'give-confirm');
  expect(await rawSave(page)).toBe(beforeRaw);
  for(const next of ['give-target','command','move']){await activate(page.locator('#pov-back'));await mode(page,next);expect(await rawSave(page)).toBe(beforeRaw);}
  await activate(tile(page,3,4));await activate(page.locator('#original-give'));await activate(tile(page,2,4));
@@ -38,9 +40,11 @@ for(const endedReceiver of [false,true]) test(`Give retains commands, saves and 
  expect(given.battle.units.archer.hasActed).toBe(true);expect(given.battle.rngState).toBe(before.battle.rngState);
  await page.reload();await activate(page.locator('#pov-continue'));await mode(page,'command');
  expect(await readSave(page)).toEqual(given);await expect(page.locator('#original-take')).toBeDisabled();await expect(page.locator('#original-give')).toBeDisabled();
+ await screenshot(page,'give-reloaded-commands');
  direct.cancel();await activate(page.locator('#pov-back'));await mode(page,'canto');
  const canto=updateOriginalBattle(given,direct.state);await expect.poll(()=>readSave(page)).toEqual(canto);
  expect(canto.battle.activation?.transferUsed).toBeUndefined();expect(canto.battle.activation?.movementSpent).toBe(4);
+ await screenshot(page,'give-donor-canto');
  direct.clickTile({x:3,y:5});await activate(tile(page,3,5));await mode(page,'canto-command');
  direct.cancel();await activate(page.locator('#pov-back'));await mode(page,'canto');
  await expect.poll(()=>readSave(page)).toEqual(canto);

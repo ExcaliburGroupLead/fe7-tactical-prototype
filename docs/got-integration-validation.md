@@ -2,9 +2,9 @@
 
 ## Latest validation checkpoint
 
-- Exact isolatedb3d2db1: **1,104/1,104 units across90 files**, **154/154 report/gate
+- Exact isolated916e923: **1,125/1,125 units across91 files**, **154/154 report/gate
   tests**, TypeScript and guarded142-file build pass. Includes Give safety fixes,
-  promotion eligibility and trace-backed native-touch target preparation.
+  promotion eligibility, affordable-step Canto and native-touch target preparation.
 - Give fixes90d5764 resolve all three independently reproduced failures across
   direct Trade, fixed reload and progression Give;20 new safety cases preserve
   legacy bytes, first post-Take Trade, rewards/RNG and strict negative validation.
@@ -14,7 +14,10 @@
 - Schema2 Give geometry job128621742391/run42444888545 passes4/4 complete replay
   with orthogonalNeighborSet=true. Artifact13602884270, JSON SHA256
   `80ff635292bda90e6a238f97a91e425b04af04c54329e3e8a1e56213d5807641`.
-  No raw table/offset/state output. Narrow live Canto correction is not in this head.
+  No raw table/offset/state output. Merge2692285d parents exactly match
+  base579d406/head292129d. Correction135cd39 covers all six finish callers and
+  preserves old enclosed Canto saves;21 new tests pass. Actual later-head browser
+  and enclosed-terrain reference input are not claimed.
 - Exact9135f61 browser run 42443683451: **44/44 source tactics** and **42/42
   package tactics** pass, including the eight progression desktop/touch cases.
   Reviewed10 source PNGs and2 different package receipts;8 remaining package

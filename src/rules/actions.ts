@@ -3,7 +3,7 @@ import type { GameState, Position } from "./types";
 import { captureActionFacts, type ActionEffectFact, type ActionFactsV1 } from "./actionFacts";
 import { forecastCombat, resolveCombat, resolveCombatDetailed, type WeaponAvailabilityFact } from "./combat";
 import { makeFixedRandom } from "./random";
-import { movementCost, reachableTiles } from "./movement";
+import { hasAffordableCantoStep, movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
 import { isOwnCarriedPassenger, canControl, canRescue, canGive, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
 
@@ -42,7 +42,7 @@ function finishNoncombatAction(state: GameState, id: string): void {
   const activation = state.activation ??= { unitId: id, origin: { ...unit.position }, movementSpent: 0, committed: false };
   delete activation.postTakeTrade;
   delete activation.transferUsed;
-  if (state.classes[unit.classId].canto && activation.movementSpent < unit.stats.mov) {
+  if (state.classes[unit.classId].canto && hasAffordableCantoStep(state, id, activation.movementSpent)) {
     activation.committed = true;
     activation.canto = { origin: { ...unit.position }, movementSpent: activation.movementSpent };
   } else endTurn(state, id);

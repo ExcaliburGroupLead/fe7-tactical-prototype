@@ -113,3 +113,20 @@ This documentation update does not rerun or extend the accepted revision.
 Later shared-engine/UI changes need their affected gates again. Physical devices,
 Safari, complete shared-engine scope, promotion, the tutorial fate choice and
 hosting permission remain outside this progression acceptance.
+
+
+## Give visual-evidence follow-up
+
+Run `42444572214` at `7247f5cae7eb98cc75d483b6ab13e5304431a128` is being reviewed
+separately from the progression checkpoint above. Its new Give cases exercise
+the fixed-v1 save/controller, not the progression-v2 wrapper. They previously
+emitted no successful Give-specific PNGs. A narrow test-only addition now
+captures Give confirmation, reloaded remaining commands and donor Canto for
+both ready/ended receivers, on both desktop and touch. This does not alter
+runtime behavior or claim those newly captured images exist in the older run.
+
+Give direct-API Trade/carried-terrain fixes and the subsequent Canto correction
+belong to later revisions. A passing older Give job cannot accept them. Local
+TypeScript and test discovery validate this screenshot addition; actual source
+and immutable-package visual proof awaits a run containing it. No local browser
+or emulator was launched.

@@ -82,3 +82,50 @@ table, boolean-vs-null semantics and rejection of raw output fields are covered
 with synthetic data only. The verified run42443683448 schema1 artifact still
 validates and serializes byte-for-byte. New private CI execution is pending;
 no geometry outcome or live Canto correction is claimed yet.
+
+## Geometry verified; shared correction implemented
+
+[Private run42444888545](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42444888545),
+Give job128621742391 succeeded. Sanitized artifact13602884270 is schema2,
+complete with all four Give cases observed and
+`cantoGeometry.orthogonalNeighborSet: true`. Only this derived fact was read;
+no raw table/state/capture was retrieved. ZIP SHA-256:
+`8125712c2c2020c68339a592b71e68283dcbe91d280cc9d0c41dd7eaa68f3676`.
+Report SHA-256 (268,208 bytes):
+`80ff635292bda90e6a238f97a91e425b04af04c54329e3e8a1e56213d5807641`.
+The exact strict validator passed on the downloaded report.
+
+Executed commit `2692285d4a1a98098405e42fdc181d151353e628` was verified through
+Git's commit endpoint to have exactly these parents:
+
+- Base `579d406960709f89bf8f4e47cb9ba03dbf2212e7`.
+- Published head `292129d4aa6cad6a96c8ec3d8147087b5cd8543e`.
+
+This closes the table-geometry gap above. The shared `hasAffordableCantoStep`
+now checks those orthogonal in-bounds neighbors with the established terrain
+cost resolver. A signed-negative/undefined cost is impassable; zero and costs
+within remaining MOV qualify. On-map enemy/red-side occupants block, while
+traversable player/NPC occupants qualify even when not legal stopping tiles.
+Existing class Canto, active-unit and remaining-MOV restrictions still apply.
+No pathfinding, actual move legality, class mappings, weather tables, status
+semantics or old saved anchors are changed. Give's independent exchange guard
+and carried-terrain save correction remain intact.
+
+Every existing shared noncombat completion path now uses the predicate:
+Rescue, Drop, consumable Item, and Trade/Take/Give finish-command. Enclosed or
+unaffordable cases end the actor instead of presenting unusable Canto. The
+source-derived tests cover all four directions, exact/below budgets, blocked
+terrain/negative cost/bounds/diagonals, red versus player/NPC occupancy, class/
+exhaustion limits, each completion caller, save/controller outcomes, read-only
+queries and unsupported weather/fog atomic rejection. Old enclosed Canto saves
+are still accepted and can Wait; no implicit migration occurs.
+
+The derived table proof is not a new normal-input observation of every enclosed
+or expensive-terrain situation. Those runtime boundary observations and actual
+browser acceptance at this corrected checkpoint remain pending. No local
+browser/emulator execution took place.
+
+Local validation at implementation handoff: **1125/1125 tests across 91 files**,
+including **21 focused Canto-step cases**, TypeScript, diff checks and guarded
+release build **142 production files** pass. Runtime files were unchanged after
+the build; the final additional assertion checks pure-query/RNG neutrality.

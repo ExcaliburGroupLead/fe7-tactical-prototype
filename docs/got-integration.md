@@ -10,7 +10,7 @@ remaining gates are separated below; no older test pass accepts later code.
 
 ## Latest checkpoint
 
-Current local implementation checkpoint **b3d2db1** includes the separate **Company Trials: Progression** edition and
+Current local implementation checkpoint **916e923** includes the separate **Company Trials: Progression** edition and
 bounded shared Give. Original GameState/BattleController owns all tactical rules.
 Explicit authored neutral balance supplies levels, growth, EXP and numeric ranks.
 All three existing maps carry progression, equipment/durability and RNG while
@@ -20,7 +20,7 @@ silent migration or ROM-identical prototype RNG claim is implied.
 
 ### Verified checks
 
-- Isolated `b3d2db1`: **1,104 unit tests across 90 files**, **154 report/gate
+- Isolated `916e923`: **1,125 unit tests across 91 files**, **154 report/gate
   tests**, TypeScript and guarded **142-file build** pass.
 - Exact `9135f61`, browser run 42443683451: **44/44 source tactical** and
   **42/42 immutable-package tactical** cases pass, including eight new actual-input
@@ -64,10 +64,16 @@ silent migration or ROM-identical prototype RNG claim is implied.
 - Canto's source affordable-step predicate and derived orthogonal geometry are
   now verified. Schema2 Give job128621742391/run42444888545 reports the bounded
   geometry boolean true with four complete exact-replay cases. The narrow live
-  correction is underway separately, not yet implemented here.
+  correction is implemented in135cd39: all six noncombat finish paths require
+  an affordable orthogonal non-red neighbor. Traversable player/NPC occupancy
+  qualifies without changing canStop. Old enclosed Canto saves stay loadable.
+  Twenty-one source/integration tests pass; later-head browser and controlled
+  enclosed-terrain reference input remain separate checks.
 - Promotion item eligibility is an isolated explicit-metadata helper, tested at
   signed-level/list/route boundaries. Missing ordinary process/settled application
-  evidence remains open; a separate minimal observer plan is being prepared.
+  evidence remains open; a separate [two-case observer plan](reference/fe7-promotion-observation-plan.md)
+  is approved for isolated reader/validator/observer implementation. A ninth
+  workflow job is not yet wired or authorized by that document.
 - Reference CI baseline records fully observed9135f61. Bookkeeping edits,
   gameplay differences and final acceptance force full observers. Only proved
   documentation-only changes can skip; skips never establish new acceptance.
@@ -80,6 +86,9 @@ passengers retain strict living reciprocal/bounded state without incorrectly
 requiring independent carrier-terrain passability. Twenty safety cases include
 fixed/progression reload, unchanged rewards/RNG and strict negative checks.
 New-head browser acceptance is still required; earlier9135f61 acceptance is distinct.
+Give confirmation, post-reload command and donor-Canto PNG captures are now
+included for the next actual browser run. The prior963cf63 repair run is queued;
+active runs are not cancelled to make newer changes appear tested.
 
 Finish the repaired story/PNG and latest-head Give/tactics/story/tower
 acceptance. Fix failures and push every update. Resolve Canto geometry, promotion
