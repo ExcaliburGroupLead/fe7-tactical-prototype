@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OriginalTacticsHost } from "../../src/got-pov/originalHost";
 import { createOriginalCampaign, ORIGINAL_SAVE_KEY, saveOriginalCampaign, startOriginalEncounter } from "../../src/got-pov/originalCampaign";
@@ -12,6 +13,12 @@ class Storage implements SaveStorage {
   setItem(key: string, value: string) { this.writes++; this.values.set(key, value); }
   removeItem(key: string) { this.values.delete(key); }
 }
+// Captured through the unchanged successful view/host route at 3b00ae59,
+// before the P0a controller implementation; pins the serialized v1 payload.
+const successHash = {
+  wait: "d2a79e9985775540a2fb3ea9c7cca390ee3e6283809984472ee879f0ea527ed5",
+  combat: "9f1f7ab03c1e13db52eeb15a0af0a2738de863dc082009aaab2b4c92e6f8938f"
+};
 let dom: ReturnType<typeof viewDocument>;
 const cleanup: Array<() => void> = [];
 beforeEach(() => { vi.useFakeTimers(); dom = viewDocument(); vi.stubGlobal("document", dom); });
@@ -35,6 +42,19 @@ function assertNoReceipts(host: OriginalTacticsHost<any>, root: ViewNode) {
 }
 
 describe("actual view dispatch to host atomic completion (Node adapter, not browser acceptance)", () => {
+  for (const action of ["wait", "combat"] as const) it(`preserves successful ${action} save bytes and save-before-playback ordering`, () => {
+    const storage = new Storage(); saveOriginalCampaign(storage, startOriginalEncounter(createOriginalCampaign()));
+    const opts = options(storage), host = new OriginalTacticsHost(opts), c = host.controller;
+    for (const unit of Object.values(c.state.units)) if (unit.faction === "player") unit.hasActed = unit.id !== "knight";
+    c.clickTile({x:2,y:4}); c.clickTile(action === "combat" ? {x:3,y:3} : {x:2,y:4});
+    if (action === "combat") { c.chooseWeapon("knight-armorslayer"); c.clickTile({x:4,y:3}); }
+    const writes = storage.writes;
+    opts.playClips.mockImplementation(() => { expect(storage.writes).toBe(writes + 1); });
+    const root = mount(host); button(root, action === "combat" ? "pov-confirm-attack" : "original-wait").click();
+    expect(root.querySelector("#original-error")!.textContent).toBe("");
+    expect(storage.writes).toBe(writes + 1); expect(c.state.phase).toBe("enemy");
+    expect(createHash("sha256").update(storage.values.get(ORIGINAL_SAVE_KEY)!).digest("hex")).toBe(successHash[action]);
+  });
   for (const action of ["wait", "combat"] as const) it(`does not publish failed last-ready ${action}; same rendered intent recovers once`, () => {
     const storage = new Storage(); saveOriginalCampaign(storage, startOriginalEncounter(createOriginalCampaign()));
     const opts = options(storage), host = new OriginalTacticsHost(opts), c = host.controller;
@@ -51,13 +71,8 @@ describe("actual view dispatch to host atomic completion (Node adapter, not brow
     expect(storage.writes).toBe(writes); expect(storage.values.get(ORIGINAL_SAVE_KEY)).toBe(bytes); expect(opts.playClips).not.toHaveBeenCalled();
     assertNoReceipts(host, root);
     c.state.units.bandit.statuses = [];
-    // Direct successful controller+host save is the byte-for-byte baseline.
-    const referenceStorage = new Storage(); referenceStorage.values = new Map(storage.values);
-    const reference = new OriginalTacticsHost(options(referenceStorage)); reference.controller = Object.assign(Object.create(Object.getPrototypeOf(c)), {...c, state: structuredClone(c.state)});
-    if (action === "combat") reference.controller.confirmCombat(); else reference.controller.execute({type:"wait",unitId:"knight"});
-    reference.save();
     intent.click(); expect(storage.writes).toBe(writes + 1); expect(c.state.phase).toBe("enemy");
-    expect(storage.values.get(ORIGINAL_SAVE_KEY)).toBe(referenceStorage.values.get(ORIGINAL_SAVE_KEY));
+    expect(createHash("sha256").update(storage.values.get(ORIGINAL_SAVE_KEY)!).digest("hex")).toBe(successHash[action]);
     expect(opts.playClips).toHaveBeenCalledTimes(action === "combat" ? 1 : 0);
     host.openJournal(); expect(root.querySelector("#original-session-log")!.children).toHaveLength(1);
     intent.click(); expect(storage.writes).toBe(writes + 1);
