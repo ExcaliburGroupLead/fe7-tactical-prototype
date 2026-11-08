@@ -46,7 +46,7 @@ pass for restored mechanics.
 - [x] Extend allowlisted production build to five entry pages and verify 108 exact art/notice inputs.
 - [x] Baseline unit/type/build/package validation and initial Chromium desktop/touch release acceptance.
 - [x] Remove the mandatory tutorial Back gate. Canonical tutorial story treatment remains a separate owner decision.
-- [ ] Fit tactical/story interfaces to viewport and replace separate below-map controls with overlays.
+- [x] Implement viewport tactical/story overlays; final chapter and device acceptance remains pending.
 - [x] Implement forward-only dialogue, Journal and mapped faces/narration distinction; final chapter acceptance remains pending.
 - [ ] Verify final revised code through actual-input desktop/touch browser cases, screenshot review and interruption/reload cases.
 - [ ] Obtain destination/access approval and deliver a verified browser URL. No site has been deployed by this integration task.
@@ -232,3 +232,30 @@ The sanitized Take report adds useful real input evidence but differs from our
 provisional passenger-position/ended invariant; immediate command-state
 observations are being added before any rules change. See the validation and
 support evidence records for precise limits and next checks.
+
+
+### Recovered tree verified and published
+
+All 279 tracked local files and all 193 local source/test files match their
+remote blob IDs at `d56b86491a6f0e07530e55e173842e29d4d36f24`. Fresh full local
+validation passes **730 unit tests**, TypeScript and the guarded **142-file**
+production build. The existing large-bundle warning remains; it is not a failed
+build. Scoped story repairs now use the shipped host, real menu navigation,
+production-hashed art interception and a continuous legitimate listening hold.
+Six timing regressions reproduce the old observation race and verify the repair
+at differing update rates. These checks do not replace actual browser execution.
+
+Source story at `cc1bfda` ended **23/28** and package story **15/28**; repaired
+exact-head CI is queued behind already-running acceptance. Canonical tower
+source/package jobs at `f5bd5bf` are running. The narrowed private Take observer
+is running at `d56b864`; only its sanitized report will be consumed. Progression
+reference work now verifies state layouts from the pinned upstream before
+writing bounded combat/level-threshold observations. No formula is inferred
+from a field offset or from synthetic progression fixtures.
+
+Inventory estimate: the present slice needs several further CI/fix cycles,
+roughly 2–4 engineering hours if no new runtime issue is uncovered, excluding
+hosting approval and physical-device checks. Completing the shared-mechanics
+inventory remains a rough 3–7 focused-day range with low confidence until the
+progression/condition/campaign evidence closes. These are planning ranges,
+not a new deadline or a claim that the unfinished shared layer is complete.
