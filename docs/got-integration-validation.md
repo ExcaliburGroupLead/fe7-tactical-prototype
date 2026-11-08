@@ -36,7 +36,8 @@
   `4922dc2` and narrow browser-startup budget fix `3f88dec` have local
   checks, not new browser acceptance. Actual failed traces/PNGs were inspected.
 - The independent Give observer and conservative reference CI gate are new.
-  Baseline is disabled/null; all eight observers must execute. The final target
+  The first implementation run executed all eight observers. Baseline bookkeeping
+  now records that verified run; its own publication must execute all eight again. The final target
   must force full acceptance. Cheap report/gate checks and browser/build checks
   are not substitutes for actual reference/browser execution.
 - Local Chromium/emulator restrictions were respected. Physical Mac/Safari,

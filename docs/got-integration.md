@@ -41,8 +41,9 @@ All three repairs still require new source/package CI and screenshot review.
 
 An eighth independent private **Give** observer is wired, with no live Give
 adoption before evidence. The conservative [reference CI gate](reference/fe7-reference-ci.md)
-has a null baseline, so the first implementation run remains full. Only later
-proved documentation-only changes can skip repeated observations. A final
+now records the fully observed9135f61 head/base/run. The bookkeeping change
+itself forces a full run; later gameplay changes fail parity and also run full.
+Only later proved documentation-only changes can skip repeated observations. A final
 acceptance head must force all eight actual observers; skips never count as new
 acceptance. Browser/build acceptance is unchanged.
 
@@ -61,8 +62,11 @@ implemented at `d6305cf`: explicit source slots and supplied draws, nonmutating
 HP results and death-required intent, without live scheduling or death effects.
 Its isolated verification passes **1,044 tests across86 files**, TypeScript,
 guarded142-file build and151 report/gate tests. Exact browser acceptance for
-later code remains separate. Baseline bookkeeping is being updated from the
-fully verified eight-observer run; changing it must itself force a full run.
+later code remains separate. Baseline bookkeeping is recorded in `9e063ea` from the
+fully verified eight-observer run; publication itself must force a full run.
+The poison implementation and Give plan are remotely verified at `67e2b44`.
+Both source/package canonical tower jobs at9135f61 now pass; screenshot review
+and the story/progression browser jobs remain pending.
 
 - Verify this exact published head's source/package progression, touch story,
   canonical tower and rendered screenshots; fix failures and push every update.

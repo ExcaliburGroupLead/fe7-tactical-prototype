@@ -14,11 +14,30 @@ observation jobs remain independent. The integrated source/browser and
 immutable-package workflow is unchanged. Active runs are still never canceled
 by a new push.
 
-The committed baseline starts **disabled** (`null` fields). The new workflow and
-gate must first receive their own successful full observation run. An older
+The committed baseline started **disabled** (`null` fields). The new workflow and
+gate had to receive their own successful full observation run. An older
 successful run cannot enable skips when the gate, workflow or any other relevant
 input differs from that run. No local emulator or browser run is part of this CI
-change.
+change. The first all-eight run is now verified and recorded below.
+
+## First verified eight-observer baseline
+
+[Run 42443683448](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42443683448)
+completed successfully on November 8, 2026, with the cheap gate and all eight
+actual observation jobs completed-success, none skipped. Its PR head is
+`9135f61cfd9d818cca9b34cd4344b5fe47c0ac81`, its base is
+`579d406960709f89bf8f4e47cb9ba03dbf2212e7`, and the executed synthetic merge
+`0e78cbb41bae8f31e7de0b80711562e327b6f655` has exactly those two parents.
+All eight single-file sanitized reports are complete and independently validate;
+the new Give report records four exact confirmation/cancellation replay cases.
+See the [acceptance record](fe7-reference-acceptance-2026-11-08.md) for job IDs,
+artifact checksums, findings and explicit observation limits.
+
+The baseline JSON now records this verified head/base/run. Its bookkeeping
+change itself forces a full run. Later source changes cannot reuse this baseline
+to skip observations; final acceptance still requires an actual full run on the
+chosen final head and the independent browser/package gates. No workflow,
+runtime rule, artifact boundary or final force-marker requirement changes here.
 
 ## Conditions required for a documentation-only skip
 
@@ -127,11 +146,10 @@ force controls; base movement; missing/shallow/nonlinear history; malformed even
 and path data; symlink/mode boundaries; manual/reopened/final requests; and all
 eight workflow guards/artifact/cleanup settings.
 
-Updated local validation is recorded below; the new Give job still requires
-actual private execution. The seven pre-existing observation jobs remain
-unchanged by this extension, as do permissions and concurrency. The required
-first full private run and final exact-head acceptance remain pending until
-separately verified.
+The initial extension validation is recorded below. The seven pre-existing
+observation jobs remain unchanged by this extension, as do permissions and
+concurrency. The first full private run has since been verified above; final
+exact-head acceptance of subsequent changes remains a separate required gate.
 
 ## Eighth independent observer: Give
 
@@ -150,8 +168,8 @@ retention. Both ephemeral reference inputs and `give-report` are always cleaned.
 The cheap gate publishes no artifact. No gameplay action or Give runtime result
 is implied by wiring this job.
 
-The baseline remains disabled until the exact eight-observer implementation
-receives a verified full run. A previous seven-job success is insufficient.
+The baseline was kept disabled until the exact eight-observer implementation
+received the verified full run above. A previous seven-job success is insufficient.
 Final acceptance, whether triggered by the force marker or another full-run
 mechanism, now requires all eight jobs to execute successfully on the chosen
 head, plus the unchanged integrated browser/package checks.
@@ -161,4 +179,5 @@ Extension validation: **151/151 report/gate checks pass** (86 report checks and
 parses successfully; comparison against the preceding workflow confirms all
 seven existing observer definitions are unchanged and the eighth retains the
 exact private guard, read-only contents, non-persisted credentials, one-file
-artifact and cleanup contract. The baseline is still null/disabled.
+artifact and cleanup contract. The baseline was null/disabled at that extension
+checkpoint; the verified baseline bookkeeping above supersedes that state.
