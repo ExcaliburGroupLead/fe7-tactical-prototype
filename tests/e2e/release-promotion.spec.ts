@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { test } from './localChrome';
+import { promotionVictoryRoute } from '../helpers/promotionVictoryRoute';
 import {
   createPromotionTrialsCampaign, createPromotionTrialsController, parsePromotionTrialsCampaign,
   PROMOTION_TRIALS_SAVE_KEY, startPromotionTrialsEncounter, updatePromotionTrialsBattle
@@ -52,6 +53,79 @@ async function doubleConfirm(page: Page) {
     await page.touchscreen.tap(x, y); await page.touchscreen.tap(x, y);
   } else await confirm.dblclick();
 }
+
+async function waitForPracticeState(page: Page, expected: ReturnType<typeof promotionVictoryRoute>['victory'], opaqueSave?: string) {
+  if (opaqueSave === undefined) await expect.poll(() => readSave(page)).toEqual(expected);
+  else expect(await rawSave(page)).toBe(opaqueSave);
+  await expect(page.locator('body')).toHaveAttribute('data-pov-playback', 'idle');
+  await expect(page.locator('body')).toHaveAttribute('data-pov-screen', expected.screen);
+  if (expected.screen === 'battle') {
+    await expect(page.locator('#pov-phase')).toHaveText(`Player Phase · Turn ${expected.battle.turn}`);
+    const rider = expected.battle.units.candidate;
+    await expect(tile(page, rider.position.x, rider.position.y)).toHaveAttribute('aria-label', new RegExp(`${rider.stats.hp}/${rider.stats.maxHp} HP`));
+  }
+  if (opaqueSave !== undefined) expect(await rawSave(page)).toBe(opaqueSave);
+}
+async function promoteLastReady(page: Page, route: ReturnType<typeof promotionVictoryRoute>, opaqueSave?: string) {
+  await activate(tile(page, 2, 1)); await activate(tile(page, 2, 1)); await activate(page.locator('#original-wait'));
+  await waitForPracticeState(page, route.lastReady, opaqueSave);
+  await expect(tile(page, 2, 1)).toHaveAttribute('aria-label', /Ally, .*player, acted/);
+  await openPreview(page); await activate(page.locator('#original-confirm-promotion'));
+  // No End Turn input occurs here. The actual last-ready confirmation must
+  // advance to enemy phase and return to turn 2 through the ordinary scheduler.
+  await waitForPracticeState(page, route.returned, opaqueSave);
+  await expect(page.locator('#original-promotion-receipt')).toContainText(`Operation ${route.promoted.battle.progression!.operationSequence}`);
+  await expect(page.locator('#original-promotion-receipt')).toContainText('Action ended, no Canto');
+  if (opaqueSave === undefined) expect((await readSave(page)).battle.log.filter(line => line === 'Turn 1: enemy phase.')).toHaveLength(1);
+}
+async function playPracticeVictory(page: Page, route: ReturnType<typeof promotionVictoryRoute>, opaqueSave?: string) {
+  let rider = route.returned.battle.units.candidate.position;
+  for (const round of route.rounds) {
+    await activate(tile(page, rider.x, rider.y)); await activate(tile(page, 4, 3));
+    await activate(page.locator('#original-attack')); await activate(page.locator('#original-weapon-sword'));
+    await activate(tile(page, 4, 4)); await mode(page, 'forecast');
+    await activate(page.locator('#pov-confirm-attack'));
+    await waitForPracticeState(page, round.afterAttack, opaqueSave);
+    if (round.afterAttack.screen === 'battle') {
+      // Historical receipt inventory must not change as the live sword is used.
+      await expect(page.locator('#original-promotion-receipt')).toContainText('1. Practice Sword (46 uses); 2. Practice Axe (20 uses)');
+    }
+    if (round.afterEnemy) {
+      await activate(page.locator('#original-end-turn')); await activate(page.locator('#original-confirm-end-turn'));
+      await waitForPracticeState(page, round.afterEnemy, opaqueSave);
+    }
+    rider = (round.afterEnemy ?? round.afterAttack).battle.units.candidate.position;
+  }
+  await expect(page.locator('#pov-original-result')).toHaveText('Victory');
+  await expect(page.locator('#pov-campaign-complete')).toHaveText('Practice complete. No next map or carryover follows.');
+  await expect(page.locator('#pov-campaign-complete')).not.toContainText('saved');
+  await expect(page.locator('#pov-next-encounter')).toHaveCount(0);
+  await expect(page.locator('.pov-original-overview')).not.toContainText('Trial 1 of 3');
+  await page.locator('#pov-campaign-complete').scrollIntoViewIfNeeded();
+  await bounds(page, ['#pov-campaign-complete']);
+}
+
+for (const caseId of ['wounded', 'full'] as const) test(`Promotion Practice ${caseId}: last-ready automatic phase, real victory and saved results reload`, async ({page}) => {
+  const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+  const route = promotionVictoryRoute(caseId);
+  await page.goto('/got-game.html'); await activate(page.locator(`#pov-start-promotion-${caseId}`));
+  await activate(page.getByRole('button', {name: 'Start promotion practice', exact: true}));
+  await promoteLastReady(page, route);
+  await screenshot(page, `promotion-${caseId}-last-ready-return`);
+  await playPracticeVictory(page, route);
+  await expect(page.locator('#pov-status')).toHaveText('Saved locally · Promotion Practice.');
+  const committed = await rawSave(page); expect(await readSave(page)).toEqual(route.victory);
+  await screenshot(page, `promotion-${caseId}-victory`);
+  await page.reload(); await activate(page.locator('#pov-continue-promotion'));
+  await waitForPracticeState(page, route.victory);
+  await expect(page.locator('#pov-status')).toHaveText('Loaded Promotion Practice campaign.');
+  await expect(page.locator('#pov-campaign-complete')).toHaveText('Practice complete. No next map or carryover follows.');
+  expect(await rawSave(page)).toBe(committed);
+  await activate(page.locator('#pov-home')); await activate(page.locator('#pov-continue-promotion'));
+  await waitForPracticeState(page, route.victory); expect(await rawSave(page)).toBe(committed);
+  await page.locator('#pov-campaign-complete').scrollIntoViewIfNeeded(); await screenshot(page, `promotion-${caseId}-victory-reloaded`);
+  expect(errors).toEqual([]);
+});
 
 for (const caseId of ['wounded', 'full'] as const) test(`Promotion Practice ${caseId}: pure preview, one native commit, resume, retry and edition isolation`, async ({page}) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
@@ -150,11 +224,15 @@ test('Promotion Practice preserves unknown bytes through recovery, session-only 
     await activate(page.getByRole('button', {name: 'Retry loading', exact: true})); expect(await rawSave(page)).toBe(unknown);
     await activate(page.getByRole('button', {name: 'Continue without saving', exact: true}));
     await activate(page.getByRole('button', {name: 'Start promotion practice', exact: true}));
-    await openPreview(page); await activate(page.locator('#original-confirm-promotion'));
+    const route = promotionVictoryRoute('wounded');
+    await promoteLastReady(page, route, unknown);
     await expect(page.locator('#original-promotion-receipt')).toContainText('HP 18/25');
+    await playPracticeVictory(page, route, unknown);
+    await screenshot(page, 'promotion-session-only-victory');
     await expect(page.locator('#pov-status')).toContainText('Playing without saving'); expect(await rawSave(page)).toBe(unknown);
     await activate(page.locator('#pov-home')); await activate(page.locator('#pov-continue-promotion'));
-    await expect(tile(page,1,1)).toHaveAttribute('aria-label', /18\/25 HP, player, acted/); expect(await rawSave(page)).toBe(unknown);
+    await expect(page.locator('#pov-original-result')).toHaveText('Victory');
+    await expect(page.locator('#pov-campaign-complete')).not.toContainText('saved'); expect(await rawSave(page)).toBe(unknown);
     await page.reload(); await activate(page.locator('#pov-recover-promotion')); expect(await rawSave(page)).toBe(unknown);
     await activate(page.getByRole('button', {name: 'Replace invalid save', exact: true}));
     await activate(page.locator('#pov-dialog-cancel')); expect(await rawSave(page)).toBe(unknown);

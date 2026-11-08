@@ -121,3 +121,22 @@ verified production files (existing bundle-size warning). Concurrent core review
 changes mean this is working-tree evidence, not frozen exact-head acceptance.
 Native desktop/touch execution, image review and immutable-package acceptance
 remain pending in private CI; test discovery alone does not satisfy those gates.
+
+### Native final-unit and victory coverage extension
+
+The promotion native definition now includes both authored cases becoming the
+last ready player through an actual Ally Wait, then confirming promotion and
+returning through the ordinary automatic enemy/player phase. It continues with
+real movement, weapon choice, attacks and End Turn to victory, asserting exact
+canonical saved results, neutral completion text, actual save status and reload/
+Home identity. The opaque recovery case now also reaches session-only victory,
+checks the truthful unsaved status and preserves unknown/historical bytes.
+Receipt inventory is checked after sword use to catch historical-display drift.
+
+An independent expected route runs only in the test process; it is never written
+to browser state. Two new pure route checks and fourteen existing promotion
+UI/host tests pass, as do TypeScript and whitespace checks. Both source and
+immutable-package configurations discover the same10 desktop/touch promotion
+cases. No runtime, timeout, workflow or permission change was needed, and no
+browser was executed locally. Actual screenshots and input acceptance remain
+pending in the existing private CI.
