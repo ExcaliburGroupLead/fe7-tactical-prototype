@@ -158,3 +158,43 @@ reads, malformed-pointer rejection, vacant-target proof requirements, exact
 replay, named failure stages and unchanged validation of the actual historical
 partial report. Node syntax and whitespace checks pass. No local emulator retry,
 new source input, workflow change, shared formula or runtime-rule edit occurred.
+
+### Four-case confirmation and source-policy inputs
+
+The corrected observer passes all four cases in private
+[run 42430257719](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430257719),
+progression job `128577361741`, branch head
+`f683558634c4d634cbe38b8ab2e60c7ee650f404`.
+The sanitized v2 report records PR merge source
+`a7835d0af1e64ade9f6aff099bc9d3adc006c7d1` and SHA-256
+`8d6ef9daebb8df33356e5d7fcd095e98db3baa08572a4b918b21e3b970560160`.
+[Artifact 13597018269](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430257719/artifacts/13597018269)
+contains only the derived JSON. All four final snapshots exactly match replay.
+
+The normal, cancel and 99-EXP results repeat the earlier three successful cases.
+The lethal sample now proves one nonmiss attacker hit for 1 against controlled
+1 HP; unit 135 becomes a vacant slot. The attacker remains level 2, gains
+EXP 0→30 and WEXP slot 0 from 31→33, spends one item-1 use (46→45), ends its
+turn and retains 23/23 HP. There is no counter strike. The absent defender is
+reported honestly, not replaced with invented post-death stats.
+
+These four sampled outcomes do not establish the general formula. In particular,
+source-based EXP calculation needs the class's power divisor and relevant
+attributes; deriving a convenient divisor backwards from the observed +10 would
+not be independent verification.
+
+The next schema-v3 capture therefore adds only fields explicitly defined by the
+same pinned `include/unit.h`: signed `JInfo.power_level` at `0x1a`, and promoted,
+boss, thief and assassin booleans from combined PInfo/JInfo attributes at
+`0x28` (bits 8, 15, 3 and 25 respectively). It does not export raw attribute words
+or assume any class power. The reader requests exactly `0x2c` bytes of each
+trusted definition solely to extract these facts. Zero/negative power remains
+an observed value; the observer does not turn it into a valid reward divisor.
+
+The same four input cases and exact replay/stability gates remain unchanged.
+Historical v1/v2 report validation is preserved. Fourteen progression tests pass,
+including signed metadata decoding, combined character/class flags, required
+metadata, unknown-field rejection and old-schema boundaries. Both real prior
+reports validate with the new sanitizer. Node syntax and whitespace checks pass.
+Schema-v3 metadata requires the next actual private run before source-policy
+fixtures can use it; it was not retroactively added to the successful v2 report.

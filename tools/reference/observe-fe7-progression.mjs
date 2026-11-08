@@ -38,7 +38,7 @@ const strikes = async () => {
   }
   return values;
 };
-const report = { schemaVersion: 2, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
+const report = { schemaVersion: 3, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : null,
   reference: previous.reference, emulator: { version: ref.ready.version, sourceCommit: MGBA_COMMIT },
   provenance: { baselineSha256: hash(baseline), historicalManifestSha256: hash(previousBytes), layoutCommit: LAYOUT_COMMIT, layoutBlob: LAYOUT_BLOB }, cases: [] };

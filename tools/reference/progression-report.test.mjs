@@ -155,3 +155,38 @@ test("v2 reports bounded failure stages, never arbitrary exception messages", ()
   entry.failureStage = "raw exception dump"; assert.throws(() => validateProgressionReport(report));
   entry.failureStage = null; assert.throws(() => validateProgressionReport(report));
 });
+
+test("v3 decodes signed class power and combined verified character/class attributes", async () => {
+  const bytes = Buffer.alloc(0x48), pinfo = Buffer.alloc(0x2c), jinfo = Buffer.alloc(0x2c);
+  bytes[0x0b] = 3; bytes.writeUInt32LE(0x08001000, 0); bytes.writeUInt32LE(0x08002000, 4);
+  pinfo.writeUInt32LE((1 << 15) | (1 << 3), 0x28);
+  jinfo.writeUInt32LE((1 << 8) | (1 << 25), 0x28); jinfo.writeInt8(-2, 0x1a);
+  const result = await readProgressionSlot(3, bytes, async (address, size) => {
+    assert.equal(size, 0x2c); return address === 0x08001000 ? pinfo : jinfo;
+  });
+  assert.equal(result.classPower, -2);
+  assert.deepEqual(result.attributes, {promoted:true, boss:true, thief:true, assassin:true});
+  assert(!Object.hasOwn(result, "rawAttributes"));
+});
+const fixtureV3 = () => {
+  const report = fixtureV2(); report.schemaVersion = 3;
+  for (const entry of report.cases) for (const key of ["before", "forecast", "after", "replayAfter"])
+    for (const unit of entry[key]) { unit.classPower = 3; unit.attributes = {promoted:false, boss:false, thief:false, assassin:false}; }
+  return report;
+};
+test("v3 requires exact derived reward metadata without inferring values or weakening old schemas", () => {
+  validateProgressionReport(fixtureV3());
+  for (const change of [
+    r => { delete r.cases[0].before[0].classPower; },
+    r => { r.cases[0].before[0].classPower = 128; },
+    r => { r.cases[0].before[0].classPower = 1.5; },
+    r => { r.cases[0].before[0].attributes.boss = 1; },
+    r => { r.cases[0].before[0].attributes.bytes = [1,2]; },
+    r => { r.schemaVersion = 2; },
+  ]) { const report = fixtureV3(); change(report); assert.throws(() => validateProgressionReport(report)); }
+  // Zero/negative class power is permitted as a fact, never silently corrected
+  // to a convenient formula divisor. Policy eligibility owns its interpretation.
+  const zero = fixtureV3(); for (const entry of zero.cases) for (const key of ["before", "forecast", "after", "replayAfter"])
+    for (const unit of entry[key]) unit.classPower = 0;
+  validateProgressionReport(zero);
+});
