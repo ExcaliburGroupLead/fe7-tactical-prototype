@@ -28,7 +28,7 @@ checkpoint coverage. Sibling-only agreement cannot establish equivalence.
 - [x] Read repository instructions/memory and exact revised design.
 - [x] Record scoped plan before implementation.
 - [x] Add exact finite event/error unions and bounded schema/semantic validation.
-- [ ] Add fake-core execution, invocation/process and queue witness model.
+- [x] Add fake-core execution, invocation/process and queue witness model.
 - [ ] Test negative facts/order, intervention/seed reconstruction, completion,
   loss attribution, raw/unsafe fields/paths and every independent budget.
 - [ ] Test pending/repeated events, IRQ/HALT/DMA/frame stops, ARM/Thumb predicates,
@@ -76,3 +76,22 @@ identity, source-anchor validity or actual three-arm equality.
 Restart: inspect branch/status, read this record and the linked reviewed design,
 then run `node --test tools/reference/condition-schedule-*.test.mjs` once tests
 exist. Do not widen caps or suppress repeats to turn partial evidence complete.
+
+## Fake-core checkpoint
+
+The two isolated kernel files now pass 44 synthetic Node tests. Coverage includes
+ARM condition truth tables and Thumb predicates; event-before-instruction
+execution and candidate invalidation; IRQ/return-bank/SP/interworking; frame and
+cycle endpoints after each event service; grouped keys including zero-frame
+commands; constructor-time callbacks, late classification, process reuse and
+ancestry; explicit tail/abnormal exits; every independent cap; repeated unchanged
+calls; and queue invalidation at builder entry/private reset before replacement
+output. Cursor ownership cannot change consumer midway. `finished` describes only
+a consumed fake tape, never a complete FE7 observation. No machine anchor
+manifest or real core is present.
+
+Independent review requested report corrections for finite post-build sequence
+typing, stable-interval reconstruction, consumer attribution, plain nested data
+and positive checkpoint coverage. Those corrections are in the working tree,
+with a combined 70 synthetic tests passing, but are not part of this kernel-only
+checkpoint. The next scoped commit will freeze them for re-review.

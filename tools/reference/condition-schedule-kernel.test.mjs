@@ -1,0 +1,491 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateFact } from './condition-schedule-report.mjs';
+import {
+  CONDITION_KERNEL_LIMITS, ConditionScheduleKernel, FakeConditionCore,
+  runFakeConditionWitness,
+} from './condition-schedule-kernel.mjs';
+
+// All addresses/opcodes below belong only to this fabricated test CPU. They do
+// not claim to identify any FE7 machine instruction or approved real anchor.
+const flags = (patch = {}) => ({ T: true, N: false, Z: false, C: false, V: false, ...patch });
+const state = (patch = {}) => ({ mode: 'thumb', cpsr: flags(), pc: 0x102,
+  opcode: 0x46c0, sp: 0x2000, lr: 0x801, bank: 'user', context: 'system',
+  frame: 0, cycles: 0, time: 0, halted: false, dma: false, earlyExit: false, ...patch });
+const anchor = (id, hook = 'proc-repeat', edge = 'observe', patch = {}) => ({
+  id, hook, edge, mode: 'thumb', address: 0x100 + (id - 1) * 0x10,
+  opcode: 0x46c0, predicate: 'always', requiresTaken: false, ...patch,
+});
+const at = (a, patch = {}) => state({ mode: a.mode, cpsr: flags({ T: a.mode === 'thumb' }),
+  pc: a.address + (a.mode === 'thumb' ? 2 : 4), opcode: a.opcode, ...patch });
+const ref = (slot, identity = slot + 1) => ({ address: 0x1000 + slot * 0x6c, identity });
+const root = { kind: 'root-tree', tree: 0 };
+const census = (...refs) => refs.map(r => ({ ref: r, parent: root }));
+const instruction = (after, extra = {}) => ({ type: 'instruction', after, ...extra });
+const event = (after = {}, extra = {}) => ({ type: 'event', after, ...extra });
+const run = (initial, operations, anchors = [], options = {}) => {
+  const result = runFakeConditionWitness({ core: new FakeConditionCore({ state: initial, operations }), anchors, ...options });
+  result.facts.forEach(validateFact);
+  return result;
+};
+const assertError = (result, error) => { assert.equal(result.status, 'partial'); assert.equal(result.error, error); };
+const finished = (result) => { assert.equal(result.error, null); assert.equal(result.status, 'finished'); };
+
+function sequence(specs, final = state({ pc: 0x802 }), options = {}) {
+  const anchors = [...new Map(specs.map(s => [s.a.id, s.a])).values()];
+  const states = specs.map(s => at(s.a, s.state));
+  const operations = specs.map((s, i) => instruction(states[i + 1] ?? final, {
+    effects: s.effects ?? [], process: s.process ?? null, ...(s.receipt ?? {}),
+  }));
+  return run(states[0], operations, anchors, options);
+}
+
+test('pinned model budgets cannot be raised and defaults stay distinct', () => {
+  assert.deepEqual(CONDITION_KERNEL_LIMITS, { events: 10_000_000, instructions: 500_000_000,
+    frames: 10_000, facts: 256, depth: 8, invocations: 256, lifetimes: 64, relevant: 16 });
+  for (const [key, value] of Object.entries(CONDITION_KERNEL_LIMITS)) {
+    assertError(run(state(), [], [], { limits: { [key]: value + 1 } }), 'schema-invalid');
+  }
+});
+
+test('empty synthetic tape is finished without claiming any observed runtime fact', () => {
+  const result = run(state(), []); finished(result); assert.deepEqual(result.facts, []);
+});
+
+test('address is unsigned PC minus ONE width, not in-instruction minus two', () => {
+  const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'refresh', 'return');
+  const result = sequence([{ a }, { a: b }], undefined, { expectedAnchors: [1, 2] });
+  finished(result);
+  assert.deepEqual(result.facts.map(f => [f.hook, f.edge, f.invocation]), [['refresh', 'enter', 1], ['refresh', 'return', 1]]);
+  assertError(run(state({ pc: 0x104 }), [instruction(state())], [a], { expectedAnchors: [1] }), 'source-anchor');
+  const arm = anchor(3, 'refresh', 'observe', { mode: 'arm', address: 0xfffffffc, opcode: 0xe1a00000 });
+  finished(run(at(arm, { pc: 0 }), [instruction(at(arm, { pc: 0 }))], [arm], { expectedAnchors: [3] }));
+});
+
+test('mode/CPSR.T disagreement, mode mismatch and exact opcode mismatch fail closed', () => {
+  assert.throws(() => new FakeConditionCore({ state: state({ cpsr: flags({ T: false }) }), operations: [] }), /source-anchor/);
+  const a = anchor(1);
+  assertError(run(state({ mode: 'arm', cpsr: flags({ T: false }), pc: 0x104, opcode: 0xe1a00000 }), [instruction({})], [a]), 'source-anchor');
+  assertError(run(state({ opcode: 0x46c1 }), [instruction({})], [a]), 'source-anchor');
+});
+
+test('ARM condition checks cover every condition over all sixteen flag combinations', () => {
+  for (let bits = 0; bits < 16; bits += 1) {
+    const [N, Z, C, V] = [8, 4, 2, 1].map(bit => Boolean(bits & bit));
+    const outcomes = [Z, !Z, C, !C, N, !N, V, !V, C && !Z, !C || Z,
+      N === V, N !== V, !Z && N === V, Z || N !== V, true, false];
+    for (let cond = 0; cond < 16; cond += 1) {
+      const a = anchor(1, 'refresh', 'observe', { mode: 'arm', opcode: ((cond << 28) | 0x1a00000) >>> 0 });
+      const result = run(at(a, { cpsr: flags({ T: false, N, Z, C, V }) }), [instruction({})], [a]);
+      if (outcomes[cond]) finished(result); else assertError(result, 'anchor-condition');
+    }
+  }
+});
+
+test('Thumb taken-edge and explicit symbolic predicates are checked, not guessed', () => {
+  const a = anchor(1, 'refresh', 'observe', { opcode: 0xd000, requiresTaken: true });
+  assertError(run(at(a), [instruction({})], [a]), 'anchor-condition');
+  finished(run(at(a, { cpsr: flags({ Z: true }) }), [instruction({})], [a]));
+  const b = anchor(1, 'refresh', 'observe', { predicate: 'ge' });
+  assertError(run(at(b, { cpsr: flags({ N: true, V: false }) }), [instruction({})], [b]), 'anchor-condition');
+  finished(run(at(b, { cpsr: flags({ N: true, V: true }) }), [instruction({})], [b]));
+  assertError(run(at(b), [], [{ ...b, predicate: 'anything' }]), 'source-anchor');
+});
+
+test('pending events redirect before capture and repeated event services precede execution', () => {
+  const stale = anchor(1, 'refresh', 'enter'); const a = anchor(2, 'phase-dispatch', 'enter'); const b = anchor(3, 'phase-dispatch', 'return');
+  const result = run(at(stale), [event({ cycles: 1 }), event(at(a, { cycles: 1 })), instruction(at(b, { cycles: 1 })), instruction(state({ pc: 0x802, cycles: 1 }))],
+    [stale, a, b], { expectedAnchors: [2, 3] });
+  finished(result); assert.equal(result.counters.events, 2);
+  assert.deepEqual(result.facts.map(f => f.hook), ['phase-dispatch', 'phase-dispatch']);
+});
+
+test('candidate invalidated after capture is discarded, even if its condition would fail', () => {
+  const stale = anchor(1, 'refresh', 'enter', { opcode: 0xd000, requiresTaken: true });
+  const a = anchor(2, 'phase-dispatch', 'enter'); const b = anchor(3, 'phase-dispatch', 'return');
+  const result = run(at(stale), [{ type: 'interpose' }, event(at(a)), instruction(at(b)), instruction(state({ pc: 0x802 }))],
+    [stale, a, b], { expectedAnchors: [2, 3] });
+  finished(result); assert.equal(result.counters.instructions, 2); assert.equal(result.facts.length, 2);
+});
+
+test('candidate emits only after exactly one execution, never on zero or double execution', () => {
+  const a = anchor(1, 'refresh', 'enter');
+  for (const executions of [0, 2, -1, NaN]) {
+    const result = run(at(a), [instruction({}, { executions })], [a]);
+    assertError(result, 'step-uncertain'); assert.deepEqual(result.facts, []);
+  }
+  assertError(run(at(a), [{ type: 'interpose' }], [a]), 'step-uncertain');
+});
+
+test('omitted and reordered symbolic witnesses cannot satisfy an expected tape', () => {
+  const a = anchor(1); const b = anchor(2);
+  assertError(run(at(a), [instruction({})], [a, b], { expectedAnchors: [1, 2] }), 'source-anchor');
+  assertError(run(at(b), [instruction(at(a)), instruction({})], [a, b], { expectedAnchors: [1, 2] }), 'source-anchor');
+});
+
+test('each returning event checks frame stop before another pending event', () => {
+  const core = new FakeConditionCore({ state: state(), operations: [event({ frame: 1 }), event({ frame: 2 }), instruction({})] });
+  const kernel = new ConditionScheduleKernel({ core, anchors: [] });
+  let result = kernel.runFrame(); assert.equal(result.counters.events, 1); assert.equal(result.counters.instructions, 0);
+  assert.equal(result.counters.frames, 1);
+  result = kernel.runFrame(); assert.equal(result.counters.events, 2); assert.equal(result.counters.instructions, 0);
+  assert.equal(result.counters.frames, 2);
+  kernel.runFrame(); finished(kernel.finish());
+});
+
+test('each event checks cycle watchdog and early-exit before another service', () => {
+  for (const first of [{ cycles: 10 }, { earlyExit: true }]) {
+    const core = new FakeConditionCore({ state: state(), operations: [event(first), event({ cycles: 11, earlyExit: false })] });
+    const kernel = new ConditionScheduleKernel({ core, anchors: [], cycleWatchdog: 10 });
+    const result = kernel.runFrame(); assert.equal(result.counters.events, 1); assert.equal(result.counters.instructions, 0);
+  }
+});
+
+test('grouped fake keys press once, hold across three frames, release once; zero frames still release', () => {
+  const core = new FakeConditionCore({ state: state(), operations: [event({ frame: 1 }), event({ frame: 2 }), event({ frame: 3 })] });
+  const kernel = new ConditionScheduleKernel({ core, anchors: [] });
+  kernel.runCommands([{ keys: ['A', 'RIGHT'], frames: 3 }, { keys: ['START'], frames: 0 }]);
+  finished(kernel.finish());
+  assert.deepEqual(core.keyHistory(), [{ frame: 0, keys: ['A', 'RIGHT'] }, { frame: 3, keys: [] },
+    { frame: 3, keys: ['START'] }, { frame: 3, keys: [] }]);
+  assert.equal(kernel.result().counters.frames, 3);
+});
+
+test('grouped fake command refuses missing frame endpoint, releases after failure and has exact keys', () => {
+  const core = new FakeConditionCore({ state: state(), operations: [event({ cycles: 10 }), event({ frame: 1 })] });
+  const kernel = new ConditionScheduleKernel({ core, anchors: [], cycleWatchdog: 10 });
+  assertError(kernel.runCommands([{ keys: ['A'], frames: 1 }]), 'step-uncertain');
+  assert.deepEqual(core.keyHistory(), [{ frame: 0, keys: ['A'] }, { frame: 0, keys: [] }]);
+  for (const command of [{ keys: ['UNKNOWN'], frames: 0 }, { keys: ['A', 'A'], frames: 0 }, { keys: ['A'], frames: 0, extra: true }]) {
+    const k = new ConditionScheduleKernel({ core: new FakeConditionCore({ state: state(), operations: [] }), anchors: [] });
+    assertError(k.runCommands([command]), 'schema-invalid');
+  }
+});
+
+test('HALT and DMA may be serviced, but instruction progress is never forced', () => {
+  for (const key of ['halted', 'dma']) {
+    finished(run(state(), [event({ [key]: true }), event({ [key]: false }), instruction({})]));
+    const result = run(state(), [event({ [key]: true }), instruction({})]);
+    assertError(result, 'step-uncertain'); assert.equal(result.counters.instructions, 0);
+    const core = new FakeConditionCore({ state: state(), operations: [event({ [key]: true, frame: 1 }), instruction({})] });
+    const kernel = new ConditionScheduleKernel({ core, anchors: [] });
+    assert.equal(kernel.runFrame().counters.instructions, 0);
+  }
+});
+
+test('independent event, instruction, frame and deadline exhaustion fail without borrowing budgets', () => {
+  const events = run(state(), [event(), event(), event()], [], { limits: { events: 2 } });
+  assertError(events, 'event-budget'); assert.equal(events.counters.events, 2); assert.equal(events.counters.instructions, 0);
+  const instructions = run(state(), [instruction({}), instruction({}), instruction({})], [], { limits: { instructions: 2 } });
+  assertError(instructions, 'instruction-budget'); assert.equal(instructions.counters.instructions, 2); assert.equal(instructions.counters.events, 0);
+  assertError(run(state(), [event({ frame: 2 })], [], { limits: { frames: 1 } }), 'frame-budget');
+  assertError(run(state(), [event({ frame: 10001 })]), 'frame-budget');
+  assertError(run(state(), [event({ time: 5 })], [], { deadline: 5 }), 'deadline');
+  assertError(run(state(), [event({}, { returns: false })]), 'deadline');
+  assertError(run(state(), [event({ frame: 2 })]), 'step-uncertain');
+});
+
+test('nested invocations return in order with original SP, bank, privilege and return mode', () => {
+  const a = anchor(1, 'poison-build', 'enter'); const b = anchor(2, 'next-rn', 'enter');
+  const c = anchor(3, 'next-rn', 'return'); const d = anchor(4, 'poison-build', 'return', { address: 0x900 });
+  const emptyBuild = [{ kind: 'queue-built', owner: 'poison', entries: [] }];
+  const result = sequence([{ a, effects: emptyBuild }, { a: b, state: { sp: 0x1ff0, lr: 0x901 } },
+    { a: c, state: { sp: 0x1ff0 } }, { a: d, state: { sp: 0x1ff0 } }]);
+  finished(result); assert.deepEqual(result.facts.filter(f => f.kind === 'invoke').map(f => f.invocation), [1, 2, 2, 1]);
+  for (const patch of [{ sp: 0x1ffc }, { context: 'user' }, { mode: 'arm', cpsr: flags({ T: false }), pc: 0x804, opcode: 0xe1a00000 },
+    { context: 'irq', bank: 'irq' }]) {
+    assertError(sequence([{ a, effects: emptyBuild }, { a: anchor(2, 'poison-build', 'return') }], state({ pc: 0x802, ...patch })), 'invocation-mismatch');
+  }
+});
+
+test('ARM/Thumb interworking matches return mode from the original link', () => {
+  const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'refresh', 'return');
+  const final = state({ mode: 'arm', cpsr: flags({ T: false }), pc: 0x804, opcode: 0xe1a00000 });
+  finished(sequence([{ a, state: { lr: 0x800 } }, { a: b }], final));
+});
+
+test('address equality alone, omitted returns, out-of-order returns and ambiguous matching fail', () => {
+  const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'phase-dispatch', 'enter');
+  assertError(sequence([{ a }]), 'invocation-mismatch');
+  assertError(sequence([{ a }, { a: b }, { a: anchor(3, 'refresh', 'return') }]), 'invocation-mismatch');
+  const same = anchor(2, 'refresh', 'enter'); const ret = anchor(3, 'refresh', 'return');
+  assertError(sequence([{ a }, { a: same }, { a: ret }]), 'invocation-mismatch');
+});
+
+test('tail transfer is explicit, keeps identity, and is not a fabricated call/return', () => {
+  const a = anchor(1, 'refresh', 'enter');
+  const b = anchor(2, 'refresh', 'tail-transfer', { targetHook: 'phase-dispatch', targetAddress: 0x120, targetMode: 'thumb' });
+  const c = anchor(3, 'phase-dispatch', 'return');
+  const result = sequence([{ a }, { a: b }, { a: c }]); finished(result);
+  assert.deepEqual(result.facts.map(f => f.edge), ['enter', 'tail-transfer', 'return']);
+  assert.equal(result.facts[1].targetHook, 'phase-dispatch'); assert.equal(result.counters.invocations, 1);
+  assertError(sequence([{ a }, { a: { ...b, targetAddress: 0x400 } }, { a: c }]), 'invocation-mismatch');
+});
+
+test('executing a reviewed tail target entry does not fabricate another invocation', () => {
+  const a = anchor(1, 'refresh', 'enter');
+  const b = anchor(2, 'refresh', 'tail-transfer', { targetHook: 'phase-dispatch', targetAddress: 0x120, targetMode: 'thumb' });
+  const c = anchor(3, 'phase-dispatch', 'enter'); const d = anchor(4, 'phase-dispatch', 'return');
+  const result = sequence([{ a }, { a: b }, { a: c }, { a: d }], undefined, { expectedAnchors: [1, 2, 3, 4] });
+  finished(result);
+  assert.deepEqual(result.facts.map(f => [f.edge, f.invocation]), [['enter', 1], ['tail-transfer', 1], ['return', 1]]);
+  assert.equal(result.counters.instructions, 4); assert.equal(result.counters.invocations, 1);
+});
+
+test('abnormal exit remains abnormal and does not pretend successful callback completion', () => {
+  const result = sequence([{ a: anchor(1, 'refresh', 'enter') }, { a: anchor(2, 'refresh', 'abnormal-exit') }]);
+  finished(result); assert.deepEqual(result.facts.map(f => f.edge), ['enter', 'abnormal-exit']);
+});
+
+function irqFixture(returnPatch = {}, missingHandlerReturn = false) {
+  const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'refresh', 'return');
+  const c = anchor(3, 'proc-call', 'enter'); const d = anchor(4, 'proc-call', 'return');
+  const interrupted = at(b);
+  const handler = at(c, { bank: 'irq', context: 'irq', sp: 0x4000, lr: 0x501 });
+  const handlerReturn = at(d, { bank: 'irq', context: 'irq', sp: 0x4000 });
+  const continuation = state({ pc: 0x502, bank: 'irq', context: 'irq', sp: 0x4000 });
+  const operations = [instruction(interrupted), event(handler, { irq: 'enter' }), instruction(handlerReturn)];
+  if (!missingHandlerReturn) operations.push(instruction(continuation));
+  operations.push(event({ ...interrupted, ...returnPatch }, { irq: 'return' }), instruction(state({ pc: 0x802 })));
+  return run(at(a), operations, [a, b, c, d]);
+}
+test('IRQ suspends outer invocation and resumes it only in matching bank/context/SP/mode/PC', () => {
+  const result = irqFixture(); finished(result); assert.deepEqual(result.facts.map(f => f.invocation), [1, 2, 2, 1]);
+  for (const patch of [{ sp: 0x2004 }, { context: 'user' }, { pc: 0x122 },
+    { mode: 'arm', cpsr: flags({ T: false }), pc: 0x114, opcode: 0xe1a00000 }]) {
+    assertError(irqFixture(patch), 'invocation-mismatch');
+  }
+  assertError(irqFixture({}, true), 'invocation-mismatch');
+});
+
+test('unmarked exception context changes and returning a suspended callback inside IRQ fail', () => {
+  assertError(run(state(), [event({ bank: 'irq', context: 'irq' })]), 'invocation-mismatch');
+  const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'refresh', 'return');
+  assertError(run(at(a), [instruction(at(b)), event(at(b, { bank: 'irq', context: 'irq' }), { irq: 'enter' }),
+    instruction(state({ pc: 0x802 }))], [a, b]), 'invocation-mismatch');
+});
+
+test('actual fake exception-return instruction restores the suspended boundary; unmarked context changes fail', () => {
+  const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'refresh', 'return');
+  const interrupted = at(b);
+  const irq = state({ pc: 0x302, bank: 'irq', context: 'irq', sp: 0x4000 });
+  const result = run(at(a), [instruction(interrupted), event(irq, { irq: 'enter' }),
+    instruction(interrupted, { irq: 'return' }), instruction(state({ pc: 0x802 }))], [a, b]);
+  finished(result); assert.deepEqual(result.facts.map(f => f.edge), ['enter', 'return']);
+  assertError(run(state(), [instruction({ bank: 'irq', context: 'irq' })]), 'invocation-mismatch');
+  assertError(run(state(), [instruction({ frame: 1 })]), 'step-uncertain');
+});
+
+test('depth eight and independently lowered invocation identity limits fail explicitly', () => {
+  const a = anchor(1, 'refresh', 'enter');
+  assertError(sequence(Array.from({ length: 9 }, () => ({ a }))), 'invocation-budget');
+  const b = anchor(2, 'refresh', 'return');
+  const specs = Array.from({ length: 3 }, () => [{ a, state: { lr: 0x101 } }, { a: b }]).flat();
+  assertError(sequence(specs, at(a), { limits: { invocations: 2 } }), 'invocation-budget');
+});
+
+test('constructor linkage precedes immediate callback, before any spawn return', () => {
+  const parent = ref(0); const child = ref(1);
+  const create = anchor(1, 'spawn-linked'); const entry = anchor(2, 'poison-init', 'enter'); const ret = anchor(3, 'poison-init', 'return');
+  const result = sequence([{ a: create, effects: [{ kind: 'create', ref: child, parent: { kind: 'process', ref: parent } }] },
+    { a: entry, process: child }, { a: ret, process: child }], undefined, { census: census(parent) });
+  finished(result);
+  assert.deepEqual(result.facts.map(f => f.kind), ['process-origin', 'process-origin', 'invoke', 'invoke']);
+  assert.deepEqual(result.facts[1].parent, { kind: 'process', token: 1 });
+  assert.equal(result.facts[1].origin, 'witnessed');
+  const bad = sequence([{ a: anchor(1, 'spawn'), effects: [{ kind: 'create', ref: child, parent: root }] }]);
+  assertError(bad, 'source-anchor');
+});
+
+test('late relevance preserves witnessed birth order and deterministic tokens, not recognition order', () => {
+  const a = anchor(1, 'spawn-linked'); const b = anchor(2, 'poison-init');
+  const first = ref(3, 1); const second = ref(0, 2);
+  const result = run(at(a), [instruction(at(a), { effects: [{ kind: 'create', ref: first, parent: root }] }),
+    event({ frame: 1 }), instruction(at(b, { frame: 1 }), { effects: [{ kind: 'create', ref: second, parent: root }] }),
+    instruction(at(b, { frame: 1 }), { effects: [{ kind: 'classify', ref: second, classification: 'poison' }] }),
+    instruction({}, { effects: [{ kind: 'classify', ref: first, classification: 'poison' }] })], [a, b]);
+  finished(result);
+  assert.deepEqual(result.facts.map(f => [f.sequence, f.frame, f.token, f.origin]), [[1, 0, 1, 'witnessed'], [2, 1, 2, 'witnessed']]);
+});
+
+test('initial census is positively observed, slot ordered, and distinct from unresolved late discovery', () => {
+  const a = anchor(1, 'poison-init');
+  const known = sequence([{ a, effects: [{ kind: 'classify', ref: ref(4), classification: 'poison' }] }], undefined,
+    { census: census(ref(4), ref(1)) });
+  finished(known); assert.equal(known.facts[0].token, 2); assert.equal(known.facts[0].origin, 'initial-census');
+  const late = sequence([{ a, effects: [{ kind: 'classify', ref: ref(4), classification: 'poison' }] }]);
+  assertError(late, 'origin-unresolved'); assert.equal(late.facts[0].origin, 'unresolved');
+  assert.deepEqual(late.facts[0].parent, { kind: 'unresolved' });
+});
+
+test('false/cyclic ancestry, tree confusion and unaligned/out-of-pool locations fail', () => {
+  const a = ref(0); const b = ref(1);
+  assertError(run(state(), [], [], { census: [{ ref: a, parent: { kind: 'process', ref: b } },
+    { ref: b, parent: { kind: 'process', ref: a } }] }), 'origin-unresolved');
+  assertError(run(state(), [], [], { census: [{ ref: a, parent: { kind: 'process', ref: b } }] }), 'origin-unresolved');
+  assertError(run(state(), [], [], { census: [{ ref: a, parent: { kind: 'root-tree', tree: 8 } }] }), 'origin-unresolved');
+  for (const address of [0x1001, 0xfff, 0x1000 + 64 * 0x6c]) {
+    assertError(run(state(), [], [], { census: census({ address, identity: 1 }) }), 'invalid-read');
+  }
+});
+
+test('simultaneous census with parent in a later pool slot exports ancestry in deterministic parent-first order', () => {
+  const child = ref(0); const parent = ref(5); const a = anchor(1, 'poison-init');
+  const result = sequence([{ a, effects: [{ kind: 'classify', ref: child, classification: 'poison' }] }], undefined,
+    { census: [{ ref: child, parent: { kind: 'process', ref: parent } }, { ref: parent, parent: root }] });
+  finished(result);
+  assert.deepEqual(result.facts.map(f => [f.token, f.parent]), [[1, root], [2, { kind: 'process', token: 1 }]]);
+});
+
+test('slot reuse requires observed teardown and gets a fresh lifetime, never recycled tokens', () => {
+  const old = ref(0, 1); const next = ref(0, 2);
+  const a = anchor(1, 'teardown'); const b = anchor(2, 'spawn-linked'); const c = anchor(3, 'poison-init');
+  const result = sequence([{ a, effects: [{ kind: 'process-change', ref: old, change: 'ended' }] },
+    { a: b, effects: [{ kind: 'create', ref: next, parent: root }] },
+    { a: c, effects: [{ kind: 'classify', ref: next, classification: 'poison' }] }], undefined, { census: census(old) });
+  finished(result); assert.deepEqual(result.facts.filter(f => f.kind === 'process-origin').map(f => f.token), [1, 2]);
+  assertError(sequence([{ a: b, effects: [{ kind: 'create', ref: next, parent: root }] }], undefined, { census: census(old) }), 'origin-unresolved');
+  assertError(sequence([{ a: c, effects: [{ kind: 'classify', ref: next, classification: 'poison' }] }], undefined, { census: census(old) }), 'origin-unresolved');
+});
+
+test('teardown cannot relabel an open invocation as normal completion', () => {
+  const r = ref(0); const entry = anchor(1, 'proc-repeat', 'enter'); const end = anchor(2, 'teardown');
+  assertError(sequence([{ a: entry, process: r }, { a: end, effects: [{ kind: 'process-change', ref: r, change: 'ended' }] }],
+    undefined, { census: census(r) }), 'invocation-mismatch');
+  const abnormal = anchor(3, 'proc-repeat', 'abnormal-exit');
+  finished(sequence([{ a: entry, process: r }, { a: abnormal, process: r },
+    { a: end, effects: [{ kind: 'process-change', ref: r, change: 'ended' }] }], undefined, { census: census(r) }));
+});
+
+test('retained lifetime cap64 and relevant instance cap16 are independent', () => {
+  const refs = Array.from({ length: 64 }, (_, i) => ref(i));
+  const a = anchor(1, 'teardown'); const b = anchor(2, 'spawn-linked');
+  assertError(sequence([{ a, effects: [{ kind: 'process-change', ref: refs[0], change: 'ended' }] },
+    { a: b, effects: [{ kind: 'create', ref: ref(0, 65), parent: root }] }], undefined, { census: census(...refs) }), 'process-budget');
+  const c = anchor(3, 'poison-init');
+  const result = sequence(refs.slice(0, 17).map(r => ({ a: c, effects: [{ kind: 'classify', ref: r, classification: 'poison' }] })),
+    undefined, { census: census(...refs) });
+  assertError(result, 'process-budget'); assert.equal(result.counters.relevant, 16); assert.equal(result.counters.lifetimes, 64);
+});
+
+test('lock and sleep deltas must be continuous; resume needs an executed active callback with cleared blockers', () => {
+  const r = ref(0); const a = anchor(1, 'proc-repeat', 'enter'); const b = anchor(2, 'proc-repeat', 'return');
+  const lock = (before, after) => ({ kind: 'process-change', ref: r, change: 'lock', before, after });
+  const sleep = (before, after) => ({ kind: 'process-change', ref: r, change: 'sleep', before, after });
+  const resume = { kind: 'process-change', ref: r, change: 'resumed', hook: 'proc-repeat' };
+  const options = { census: census(r) };
+  finished(sequence([{ a, process: r, effects: [lock(1, 0), sleep(1, 0), resume] }, { a: b, process: r }], undefined, options));
+  for (const effects of [[lock(1, 0), lock(1, 0)], [sleep(1, 0), sleep(2, 0)], [resume], [lock(1, 1), resume],
+    [lock(1, 0), sleep(0, 1), resume]]) {
+    assertError(sequence([{ a, process: r, effects }, { a: b, process: r }], undefined, options), 'unknown-blocker');
+  }
+  assertError(sequence([{ a: { ...a, edge: 'observe' }, effects: [lock(1, 0), resume] }], undefined, options), 'unknown-blocker');
+});
+
+test('repeated no-change callbacks are lossless and the 257th fact fails rather than coalescing', () => {
+  const a = anchor(1, 'proc-repeat', 'enter'); const b = anchor(2, 'proc-repeat', 'return');
+  const specs = Array.from({ length: 128 }, () => [{ a, state: { lr: 0x101 } }, { a: b }]).flat();
+  const exact = sequence(specs, at(a)); finished(exact); assert.equal(exact.facts.length, 256);
+  assert.deepEqual(exact.facts.map(f => f.sequence), Array.from({ length: 256 }, (_, i) => i + 1));
+  assert.equal(new Set(exact.facts.map(f => f.invocation)).size, 128);
+  const overflow = sequence([...specs, { a }]); assertError(overflow, 'fact-budget');
+  assert.equal(overflow.facts.length, 256); assert.equal(overflow.counters.invocations, 128);
+});
+
+test('one physical queue invalidates every prior owner even if old bytes/generation remain', () => {
+  const r = ref(0); const build = anchor(1, 'poison-build'); const other = anchor(2, 'terrain-build'); const cursor = anchor(3, 'poison-commit');
+  const result = sequence([
+    { a: build, effects: [{ kind: 'classify', ref: r, classification: 'poison' },
+      { kind: 'queue-built', owner: 'poison', entries: [{ slot: 1, kind: 'poison', amount: 3 }] }] },
+    { a: other, effects: [{ kind: 'queue-built', owner: 'terrain', entries: [] }] },
+    { a: cursor, effects: [{ kind: 'queue-cursor', owner: 'poison', generation: 1, ref: r, index: 0 }] },
+  ], undefined, { census: census(r) });
+  assertError(result, 'queue-mismatch');
+  assert.equal(result.facts.filter(f => f.kind === 'queue-cursor').length, 0);
+});
+
+test('builder entry invalidates the physical queue BEFORE queue-built output exists', () => {
+  const r = ref(0); const a = anchor(1, 'poison-build'); const b = anchor(2, 'terrain-build', 'enter');
+  const c = anchor(3, 'poison-commit');
+  const result = sequence([{ a, effects: [{ kind: 'classify', ref: r, classification: 'poison' },
+    { kind: 'queue-built', owner: 'poison', entries: [{ slot: 1, kind: 'poison', amount: 1 }] }] },
+  { a: b }, { a: c, effects: [{ kind: 'queue-cursor', owner: 'poison', generation: 1, ref: r, index: 0 }] }],
+  undefined, { census: census(r) });
+  assertError(result, 'queue-mismatch');
+  assert.equal(result.facts.filter(f => f.kind === 'queue-built').length, 1);
+  assert.equal(result.facts.filter(f => f.kind === 'queue-cursor').length, 0);
+});
+
+test('private reset advances generation once without extending the public fact union; unfinished builds fail', () => {
+  const a = anchor(1, 'terrain-build');
+  const reset = { kind: 'queue-reset', owner: 'terrain' };
+  const build = { kind: 'queue-built', owner: 'terrain', entries: [] };
+  const result = sequence([{ a, effects: [reset] }, { a, effects: [build] }]);
+  finished(result); assert.deepEqual(result.facts.map(f => [f.kind, f.generation]), [['queue-built', 1]]);
+  assertError(sequence([{ a, effects: [reset] }]), 'queue-mismatch');
+  const entry = anchor(1, 'terrain-build', 'enter'); const ret = anchor(2, 'terrain-build', 'return');
+  assertError(sequence([{ a: entry }, { a: ret }]), 'queue-mismatch');
+  const successful = sequence([{ a: entry, effects: [build] }, { a: ret }]); finished(successful);
+  assert.deepEqual(successful.facts.filter(f => f.kind === 'queue-built').map(f => f.generation), [1]);
+});
+
+test('same-owner reset invalidates old cursor before replacement output is known', () => {
+  const r = ref(0); const a = anchor(1, 'poison-build'); const b = anchor(2, 'poison-commit');
+  const result = sequence([{ a, effects: [{ kind: 'classify', ref: r, classification: 'poison' },
+    { kind: 'queue-built', owner: 'poison', entries: [{ slot: 1, kind: 'poison', amount: 1 }] }] },
+  { a, effects: [{ kind: 'queue-reset', owner: 'poison' }] },
+  { a: b, effects: [{ kind: 'queue-cursor', owner: 'poison', generation: 1, ref: r, index: 0 }] }],
+  undefined, { census: census(r) });
+  assertError(result, 'queue-mismatch');
+});
+
+test('generation resets are witnessed, owner-local, bounded1..8 and cursor never exceeds count', () => {
+  const r = ref(0); const a = anchor(1, 'poison-build'); const c = anchor(2, 'poison-commit');
+  const build = { a, effects: [{ kind: 'classify', ref: r, classification: 'poison' },
+    { kind: 'queue-built', owner: 'poison', entries: [{ slot: 1, kind: 'poison', amount: 3 }] }] };
+  const cursor = index => ({ a: c, effects: [{ kind: 'queue-cursor', owner: 'poison', generation: 1, ref: r, index }] });
+  finished(sequence([build, cursor(0), cursor(1), cursor(1)], undefined, { census: census(r) }));
+  for (const indices of [[0, 2], [1], [0, 1, 0]]) {
+    assertError(sequence([build, ...indices.map(cursor)], undefined, { census: census(r) }), 'queue-mismatch');
+  }
+  const resets = Array.from({ length: 8 }, () => ({ a, effects: [{ kind: 'queue-built', owner: 'poison', entries: [] }] }));
+  const exact = sequence(resets); finished(exact); assert.deepEqual(exact.facts.map(f => f.generation), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assertError(sequence([...resets, resets[0]]), 'queue-mismatch');
+  assertError(sequence([build, build, cursor(0)], undefined, { census: census(r) }), 'queue-mismatch');
+});
+
+test('shared generation cannot switch consumer process in the middle of a queue', () => {
+  const first = ref(0); const second = ref(1); const a = anchor(1, 'poison-build'); const b = anchor(2, 'poison-commit');
+  const result = sequence([{ a, effects: [
+    { kind: 'classify', ref: first, classification: 'poison' }, { kind: 'classify', ref: second, classification: 'poison' },
+    { kind: 'queue-built', owner: 'poison', entries: [{ slot: 1, kind: 'poison', amount: 1 }] },
+  ] }, { a: b, effects: [{ kind: 'queue-cursor', owner: 'poison', generation: 1, ref: first, index: 0 }] },
+  { a: b, effects: [{ kind: 'queue-cursor', owner: 'poison', generation: 1, ref: second, index: 1 }] }], undefined,
+  { census: census(first, second) });
+  assertError(result, 'queue-mismatch');
+});
+
+test('queue entries have exact bounded typed payloads; no arbitrary raw fields escape', () => {
+  const a = anchor(1, 'poison-build');
+  for (const entry of [{ slot: 1, kind: 'poison', amount: 4 }, { slot: 1, kind: 'heal', amount: 3 },
+    { slot: 5, kind: 'poison', amount: 3 }, { slot: 1, kind: 'poison', amount: 3, address: 0x1234 }]) {
+    assertError(sequence([{ a, effects: [{ kind: 'queue-built', owner: 'poison', entries: [entry] }] }]), 'queue-mismatch');
+  }
+  assertError(sequence([{ a, effects: [{ kind: 'queue-built', owner: 'poison', entries: Array.from({ length: 9 }, () => ({ slot: 1, kind: 'poison', amount: 3 })) }] }]), 'queue-mismatch');
+  assertError(sequence([{ a, effects: [{ kind: 'arbitrary', error: 'private bytes' }] }]), 'schema-invalid');
+});
+
+test('public serialization contains symbolic facts and finite codes, never machine details or exception text', () => {
+  const a = anchor(1, 'refresh', 'enter'); const b = anchor(2, 'refresh', 'return');
+  const result = sequence([{ a }, { a: b }]); finished(result);
+  const serialized = JSON.stringify(result);
+  for (const forbidden of ['address', 'opcode', 'cpsr', 'bank', 'context', '"pc"', '"sp"', '"lr"', 'private bytes']) assert.equal(serialized.includes(forbidden), false);
+  const core = new FakeConditionCore({ state: state(), operations: [instruction({})] });
+  core.execute = () => { throw new Error('private bytes /secret/path 0x1234'); };
+  const failed = runFakeConditionWitness({ core, anchors: [] }); assertError(failed, 'step-uncertain');
+  assert.equal(JSON.stringify(failed).includes('private bytes'), false);
+  result.facts[0].hook = 'tampered';
+  const kernel = new ConditionScheduleKernel({ core: new FakeConditionCore({ state: at(a), operations: [instruction(at(b)), instruction(state({ pc: 0x802 }))] }), anchors: [a, b] });
+  kernel.runFrame(); const first = kernel.finish(); first.facts[0].hook = 'tampered';
+  assert.equal(kernel.result().facts[0].hook, 'refresh');
+});
