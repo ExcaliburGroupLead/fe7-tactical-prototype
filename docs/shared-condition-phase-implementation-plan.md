@@ -25,8 +25,12 @@ through actual matched unwind and prevalidates exception receipts before facts
 can publish. Corrected implementation `18b027e`, published as
 `9ec8914a4c9467b7e5a003e4be1836ab8a980189`, passes independent source review,
 319 Node tests, 1,786 units / 113 files, types and the guarded 142-file build.
-Package B's resettable-cycle versus timing/event-return correction is in
-progress. These do not resolve real-reader acquisition or FE7 schedule proof.
+Package B's resettable-cycle versus timing/event-return correction is also
+review-cleared. Its combined implementation `197356c`, published as
+`491638f31c623ca12a411c73ea4eddff74a8bf05`, passes 340 Node tests, 1,786 units,
+types and the guarded build; the reviewer passed 62 additional timing probes.
+Next is a bounded static source-binding check, not real-reader implementation.
+These corrections do not establish real acquisition or FE7 schedule proof.
 Live conditions remain blocked on the evidence and versioned-state gates below.
 The [development/final CI plan](ci-development-final-acceptance-plan.md) is design
 only. Full frozen-head browser/package and all nine reference observers remain

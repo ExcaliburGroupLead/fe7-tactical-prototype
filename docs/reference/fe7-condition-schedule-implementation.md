@@ -1,8 +1,7 @@
 # Implement the finite condition witness model
 
-Status: **Package A lifetime correction independently verified and
-review-cleared within its synthetic scope; Package B implemented and locally
-validated, awaiting independent exact-head verification/review**. Branch `codex/phase-transaction-continuation`,
+Status: **both lifetime and timing corrections independently verified and
+review-cleared within their synthetic scope**. Branch `codex/phase-transaction-continuation`,
 private draft PR6. The reviewed design is the
 [observation plan](fe7-condition-schedule-observation-plan.md) at
 `24283957b93c27ee365c03119e426f061d493c38`.
@@ -12,6 +11,30 @@ The original baseline implementation is local commit
 `0124115397b4d4cc69735cfcef51fcfbc1bb6051`. The parent verified all 445 tracked
 blobs and modes between those revisions. This document finalizes the record;
 it does not change code or establish real FE7 acceptance.
+
+## Current combined verification
+
+Immutable implementation `197356c2822a991683c74f181cf8b5ec6d3ea39f` is published
+as `491638f31c623ca12a411c73ea4eddff74a8bf05`. All 448 tracked blobs and intended
+modes were verified. Independent isolated checks passed **340/340 Node
+report/gate tests**, **1,786/1,786 unit tests across 113 files**, TypeScript and
+the guarded **142-file release build**. Logs are
+`/tmp/fe7-package-b-197-reports.log`, `/tmp/fe7-package-b-197-units.log` and
+`/tmp/fe7-package-b-197-build.log`. The focused synthetic suite is **137/137**.
+The existing large-chunk warning remains.
+
+Independent Package B review found no must-fix and passed 62 additional pure
+Node probes of exact thresholds/wrap, attempt reset, HALT/DMA/IRQ, transient
+flags, service-return stopping, safety caps, tape exhaustion and grouped input.
+Changed older expectations were required private-contract migrations, not
+weakened assertions. Package A's exception preflight and lifetime guards remain
+unchanged; both report files are byte-identical to cleared `18b027e`.
+
+These are synthetic model checks, not actual FE7 execution, real timing
+acquisition or a complete producer. Next is a bounded static-source pass for
+the audit's unresolved process-pool and trampoline bindings. Real reader,
+manifest, fixture feasibility, runtime equivalence, publisher/workflow and
+full exact-head browser/reference acceptance remain separate gates.
 
 ## Package B timing correction (November 8, 2026)
 
@@ -77,8 +100,8 @@ build**, including selected runtime-art verification, at
 No tracked build/runtime file changed; this worker did not rerun the full unit
 suite or run any browser/emulator/reference/CI checks.
 
-Package B stops here for the parent's publication, independent implementation
-review and isolated combined exact-head suites. Restart from the implementation
+At the author handoff, Package B awaited the independent checks now recorded
+above. Restart from the implementation
 checkpoint above and its following docs-only validation record, inspect the
 three owned changed paths, and retain both historical failing logs. No real
 capture/manifest/dispatch/exception coverage, full producer, real adapter or
@@ -101,9 +124,9 @@ the guarded **142-file release build**. Logs are
 The existing large-chunk warning remains. Historical failures and earlier
 checks below are retained, not promoted to current acceptance.
 
-Package B timing implementation above now awaits independent verification and
-review. No real reader, full producer, native/browser/reference execution or
-live FE7 proof is accepted.
+Package B timing implementation is also independently verified and reviewed,
+as recorded above. No real reader, full producer, native/browser/reference
+execution or live FE7 proof is accepted.
 
 ## Package A lifetime correction (November 8, 2026)
 

@@ -29,12 +29,13 @@ on `codex/phase-transaction-continuation`; earlier candidates stay frozen.
 - **PR #6, shared-engine continuation:** atomic ordinary action/automatic-phase
   completion and save-first detached phase receipts are implemented and
   independently reviewed. The latest accepted synthetic-model correction is
-  `9ec8914a4c9467b7e5a003e4be1836ab8a980189` (local `18b027e`): 1,786 isolated
-  units / 113 files, 319 Node report/gate tests, TypeScript and the guarded
+  `491638f31c623ca12a411c73ea4eddff74a8bf05` (local `197356c`): 1,786 isolated
+  units / 113 files, 340 Node report/gate tests, TypeScript and the guarded
   142-file release build pass. The extra synthetic
   witness validator/kernel does not establish FE7 schedule timing or a full
   real observer. The source-anchor audit and lifetime correction are reviewed;
-  the separately scoped timing-model correction is now in progress.
+  the timing-model correction is also reviewed. A bounded static pass is
+  checking the remaining process-pool/trampoline source bindings.
   Native/package and exact-head reference acceptance of this branch remain open.
 
 The next safe work and restart procedure are in the

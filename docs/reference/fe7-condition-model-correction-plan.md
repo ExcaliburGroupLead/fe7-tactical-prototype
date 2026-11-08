@@ -1,7 +1,7 @@
 # Plan the two condition model corrections
 
-Status: **Package A is implemented, independently verified and review-cleared
-within its synthetic scope. Package B is ready for separate implementation.**
+Status: **both packages are implemented, independently verified and
+review-cleared within their synthetic scope. No real-reader gate is closed.**
 November 8, 2026, private PR6, `codex/phase-transaction-continuation`.
 Current goal: correct two source-incompatible assumptions in the isolated
 synthetic witness, without turning it into a real reader or full producer.
@@ -15,7 +15,11 @@ effect authorization must use the invocation responsible for the executed
 edge before it is popped, including effect-bearing returns. Exposing a live
 outer frame cannot authorize effects from an ended frame's closing receipt.
 Package A has completed its separate tests and independent implementation
-review. Package B may now proceed within the same reviewed synthetic scope.
+review. Package B subsequently passed its separate review and combined checks.
+At immutable `197356c`, independent verification passed **340 Node tests**,
+**1,786 unit tests / 113 files**, TypeScript and the **142-file release build**.
+The timing reviewer additionally ran 62 independent pure Node boundary probes;
+all passed. Both report files and all Package A guards are preserved.
 
 At implementation `da2b909`, independent isolated checks passed 313 Node tests,
 1,786 unit tests, types and the guarded build. Subsequent source review found
@@ -252,15 +256,15 @@ review before implementation and again before accepting the result.
 - [x] Record the two bounded corrections, compatibility and focused acceptance.
 - [x] Parent obtained independent review of this plan before implementation.
 - [x] Implement Package A with failing-then-passing focused tests; review it.
-- [ ] Commit/test/review Package B separately without weakening Package A or
+- [x] Commit/test/review Package B separately without weakening Package A or
       report guarantees, then obtain combined independent checks.
-- [ ] Run `node --test tools/reference/condition-schedule-*.test.mjs`, then the
+- [x] Run `node --test tools/reference/condition-schedule-*.test.mjs`, then the
       existing broader Node report/gate suite, unit suite, TypeScript and
       guarded release build. Record actual results and exact revision; do not
       copy the earlier counts as new validation or run emulator/browser/CI.
-- [ ] Review the combined source and diff for only approved paths, unchanged
+- [x] Review the combined source and diff for only approved paths, unchanged
       caps, public unions, source pins, redaction and existing protections.
-- [ ] Parent publishes the reviewed local commits and verifies remote identity.
+- [x] Parent publishes the reviewed local commits and verifies remote identity.
 
 Minimum acceptance is both models agreeing on these positive and negative
 streams, all existing unaffected synthetic regressions retained, and no
