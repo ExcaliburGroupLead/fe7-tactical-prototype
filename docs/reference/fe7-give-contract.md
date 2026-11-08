@@ -376,7 +376,9 @@ snapshot values. Historical saves retain their bytes and no new marker is
 invented. Because an already committed activation without transfer history is
 ambiguous, Take/Give are conservatively unavailable there (including after an
 ordinary Trade). This may withhold a source-legal Trade-then-transfer sequence;
-it does not invent repeat permission. Post-Give Trade remains guarded in the UI.
+it does not invent repeat permission. Post-Give Trade remains conservatively
+guarded in both the UI and the direct shared action when the new explicit
+transfer marker is present without the observed first-post-Take allowance.
 
 Give reuses the existing Canto completion predicate: class Canto plus positive
 remaining movement. The source also requires an actually traversable adjacent
@@ -408,3 +410,41 @@ reported with the implementation handoff. Browser discovery finds **10 cases**
 Final availability regression included: **1055/1055 tests across 88 files** and
 TypeScript pass. Guarded build remains the preceding tested 142-file runtime;
 only tests/documentation changed after that build.
+
+### Independent Give safety review and repairs
+
+Review of committed `13c6493` found two reproducible integration defects. These
+are authored safety regressions, not new ROM observations:
+
+- The UI withheld post-Give Trade, but the direct action accepted it because
+  it checked only `postTakeTrade`. The shared reducer now rejects an explicit
+  new transfer history without the independent first-post-Take allowance.
+  First post-Take Trade still succeeds once; the used allowance still rejects
+  another exchange. Historical absent transfer markers retain their old direct
+  behavior and are not inferred or written. This is a conservative application
+  scope guard, not a source claim that FE7 prohibits Give followed by Trade.
+- Give could place a carried armored passenger at a foot receiver's mountain
+  square, then the fixed save validator incorrectly required the passenger to
+  traverse that terrain independently. Fixed reload failed, and progression's
+  post-action validation rejected the same otherwise valid transaction.
+  Terrain occupancy now applies to non-carried units, including the carrier.
+  Carried positions remain integer/in-bounds, and reciprocal living same-faction
+  links, no nesting, strict hidden flags and ordinary non-carried passability
+  remain checked. Legacy stored passenger coordinates are not synchronized or
+  rewritten. Drop still independently checks passenger terrain passability.
+
+The new `give-safety.test.ts` covers both direct/controller rejection, the
+post-Take exception, legacy marker absence, fixed and progression reload, zero
+support reward/RNG effects, reciprocal/death/bounds checks and blocked Drop.
+Three regression tests failed before the changes and now pass. The older Take
+fixture labeled historical/unmarked now removes both new optional markers,
+rather than accidentally retaining `transferUsed` from a freshly executed Take.
+
+On the combined checkout including the separate promotion-item predicate:
+**1,093/1,093 unit tests across 90 files**, **154/154 report/gate tests**, TypeScript,
+whitespace checks and the guarded **142-file production build** pass. The
+20-case new safety suite is included. No browser/emulator was run, no artifact
+boundary or reference baseline changed, and no geometry/Canto behavior was
+modified by these repairs. Actual browser and full reference acceptance of the
+later published head remain required; older observation results do not validate
+these runtime edits.

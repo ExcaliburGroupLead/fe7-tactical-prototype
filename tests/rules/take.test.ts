@@ -234,6 +234,7 @@ describe("Take's inherited provisional eligibility and continuation", () => {
     const control = movedReceiver();
     expect(control.alliedTargets("trade")).toContain("knight"); confirmTake(control);
     delete control.state.activation!.postTakeTrade;
+    delete control.state.activation!.transferUsed;
     const before = structuredClone(control.state);
     expect(control.alliedTargets("trade")).toEqual([]);
     expect(() => control.beginSupport("trade")).toThrow(/No eligible trade/);

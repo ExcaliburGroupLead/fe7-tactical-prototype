@@ -38,8 +38,38 @@ describe("Secrets real-input climb route", () => {
     expect(game.state.falls).toBe(1);
   });
 
-  it.each([12, 20, 30, 60, 144].flatMap(hz => [0, .2].map(lift => ({ hz, lift }))))(
-    "earns every balcony/window at $hz Hz with delayed observation and a $lift second native gesture gap", ({ hz, lift }) => {
+  it("reproduces the packaged touch trace walking off while preparing the next chord", () => {
+    function approach() {
+      const game = new TowerController();
+      tick(game, 1.6, { climb: true });
+      tick(game, 83 / 180, { right: true, climb: true });
+      expect(game.state.x).toBeCloseTo(273);
+      expect(game.state.y).toBe(920);
+      return game;
+    }
+    const old = approach();
+    // Trace: x273 at 747998ms, 300ms of bounding-box work, then 70ms
+    // touchEnd and 60ms touchStart. Jump arrives beyond the coyote window.
+    tick(old, .37, { right: true, climb: true });
+    tick(old, .06);
+    tick(old, 2, { right: true, jump: true, climb: true });
+    expect(old.state.checkpoint).toBe(1);
+    expect(old.state.falls).toBeGreaterThan(0);
+
+    const prepared = approach();
+    // The same native dispatch latency with targets measured before movement.
+    tick(prepared, .07, { right: true, climb: true });
+    tick(prepared, .06);
+    tick(prepared, 1, { right: true, jump: true, climb: true });
+    expect(towerRouteReached({ kind: "grip", number: 2 }, prepared.state)).toBe(true);
+    tick(prepared, .06);
+    tick(prepared, 2, { climb: true });
+    expect(prepared.state.checkpoint).toBe(2);
+    expect(prepared.state.falls).toBe(0);
+  });
+
+  it.each([12, 20, 30, 60, 144].flatMap(hz => [0, .2].flatMap(lift => [0, .42].map(delay => ({ hz, lift, delay })))))(
+    "earns every balcony/window at $hz Hz with $delay second observation/release and $lift second native gesture gaps", ({ hz, lift, delay }) => {
     const game = new TowerController(), frame = 1 / hz;
     const checkpoints: number[] = [];
     for (const step of TOWER_CLIMB_ROUTE) {
@@ -48,14 +78,13 @@ describe("Secrets real-input climb route", () => {
       while (!towerRouteReached(step.goal, game.state) && frames++ < hz * 15)
         tick(game, frame, input, frame);
       expect(frames, `route step ${JSON.stringify(step)}`).toBeLessThan(hz * 15);
-      // UI notifications + automation can lag. The chord remains held until
-      // observation, then only Climb stays held during the next interaction.
-      tick(game, .35, input, frame);
+      // UI notifications + automation can lag. The old chord stays held
+      // until observation, with no extra bounds queries before its release.
+      tick(game, delay, input, frame); // Up to 350ms observation plus 70ms native release.
       // Keyboard retains Climb. Native touch ends/represses the whole chord;
       // its small real lift interval must not turn a grip observation into
       // an invented landing or require writing held/controller state.
       tick(game, lift, {}, frame);
-      tick(game, .7, { climb: true }, frame);
       if (step.goal.kind === "balcony") checkpoints.push(game.state.checkpoint);
     }
     expect(checkpoints).toEqual([1, 2, 3, 4, 5]);

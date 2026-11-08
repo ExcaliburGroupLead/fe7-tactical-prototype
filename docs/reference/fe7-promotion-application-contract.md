@@ -155,21 +155,39 @@ actual post-promotion save/reload observation or permission to rewrite the
 browser save schema. The shared runtime needs its own atomic, validated
 promotion event/class/history transition in the existing opt-in edition.
 
-## Bounded next implementation and acceptance
+## Bounded eligibility implementation and acceptance
 
-Approved scope is a separate pure eligibility helper for the fully established
-08027400 predicate. It must require all trusted decoded item class lists,
-including item0x89's scenario3 alternative, a raw level byte, class ID, numeric
-item ID and scenario byte. It must interpret the level byte as signed, reject
-malformed/missing metadata and unsupported item IDs, and neither choose the
-promotion target nor mutate inventory, HP, flags, RNG or campaign state.
-Synthetic fixtures will be labeled; no actual FE7 class list is being supplied.
-Implementation/testing are pending at this documentation checkpoint.
+`canUseFe7PromotionItem` in `src/rules/progression/promotionEligibility.ts` now
+implements only the fully established08027400 predicate. It requires a raw level
+byte, positive class ID, supported numeric item ID, scenario byte, all nine
+trusted decoded default item class lists and item0x89's separate scenario3 list.
+The default0x89 list is used for every scenario byte other than3; the lists are
+never merged or substituted. The level byte is interpreted as signed.
+
+The explicit metadata boundary represents decoded lists as unique positive
+class-ID sets (1..255), omitting the raw zero terminator. Empty sets are valid.
+Missing lists, unknown item-map keys, duplicate/zero/out-of-range entries,
+sparse arrays and malformed scalar values are rejected before evaluating
+eligibility, even when the level is too low. These input-validation choices
+are the helper's fail-closed contract, not additional source gameplay rules.
+The caller must establish provenance; supplying a synthetic set cannot make
+its memberships runtime-observed or source-decoded.
+
+The helper neither chooses a promotion target nor mutates inventory, HP, flags,
+RNG or campaign state. No runtime imports it. Eighteen new synthetic tests
+pass: every raw level byte, threshold/signed boundaries, all nine item paths,
+every scenario byte for0x89, empty/default/alternative list behavior, supplied
+membership, invalid/missing metadata and frozen-input immutability. Together
+with the seven existing core tests, the focused promotion suite passes25/25.
+TypeScript and diff checks also pass. An initial test-file syntax failure was
+corrected before this successful rerun. No actual FE7 class list or runtime
+promotion capture is supplied, and no browser/emulator execution was attempted.
 
 Live application still requires decoded authorized class/item/process/event
 data and normal-input evidence: ineligible level/class/route, cancellation,
 full/wounded/capped HP, item depletion/compaction, before/after caller and settled
 flags, mounted Canto, carrying/status restrictions, event-only routes and both
 save forms. The existing core and all live promotion guards remain unchanged.
-Validation for this checkpoint: pinned source/header tracing and diff checks
-only. Parent owns publication and the active integration record.
+The earlier contract-only checkpoint used source/header tracing and diff
+checks; the helper checkpoint adds the focused validation above. Parent owns
+publication, full integration acceptance and the active integration record.

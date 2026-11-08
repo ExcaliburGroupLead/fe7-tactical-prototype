@@ -61,7 +61,10 @@ export function validateBattleSnapshot(value: unknown, template: GameState, vali
     requireOriginal(!unit.defeated || stats.hp === 0, "A defeated unit cannot have HP.");
     requireOriginal(Array.isArray(unit.statuses) && unit.statuses.length === 0, "These original trials do not apply status effects.");
     validatePosition(unit.position, battle);
-    requireOriginal(movementCost(battle, battle.units[id], battle.units[id].position) !== undefined, "Original unit occupies blocked terrain.");
+    // A carried passenger is not an independent terrain occupant. Its stored
+    // position remains bounded, and the carrier must pass its own terrain and
+    // reciprocal living-link checks below. Do not synchronize legacy positions.
+    if (unit.carriedBy === undefined) requireOriginal(movementCost(battle, battle.units[id], battle.units[id].position) !== undefined, "Original unit occupies blocked terrain.");
     requireOriginal(Array.isArray(unit.inventory) && unit.inventory.length <= 5, "Invalid original inventory size.");
     for (const itemId of unit.inventory) {
       requireOriginal(typeof itemId === "string" && Object.hasOwn(items, itemId) && !owned.has(itemId) && battle.itemInstances[itemId].uses > 0, "Original inventory contains a duplicate, broken or unknown item.");

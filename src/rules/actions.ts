@@ -121,6 +121,11 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
     }
     case "trade": {
       requireRule(state.activation?.postTakeTrade !== false, "The post-Take exchange was already used");
+      // Keep the new Give path inside the same conservative scope as its UI.
+      // This is not a source claim that Give forbids Trade. Historical absent
+      // markers and the independently observed first post-Take exchange retain
+      // their existing behavior.
+      requireRule(state.activation?.transferUsed !== true || state.activation.postTakeTrade === true, "A post-Give exchange is not yet validated");
       if (state.activation?.postTakeTrade === true) requireRule(state.activation.committed &&
         !!unit.rescuedUnitId && isOwnCarriedPassenger(state, id, unit.rescuedUnitId), "Invalid post-Take exchange allowance");
       const carried = state.activation?.postTakeTrade === true && isOwnCarriedPassenger(state, id, action.targetId);

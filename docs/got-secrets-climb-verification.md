@@ -210,3 +210,54 @@ diff checks pass. The actual generated Secrets CSS no longer contains the old
 height cap or column spans. Visual/source/package acceptance of this narrower
 presentation correction remains pending private CI; previous PNGs establish
 the defect, not acceptance of the fix.
+
+## Source completion and packaged touch preparation gap (November 8)
+
+At `9135f61cfd9d818cca9b34cd4344b5fe47c0ac81`, [source story job
+128618291873](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42443683451/job/128618291873)
+passed all 28 cases, including desktop and native-touch full climb, listening
+retry, all three exchanges, authored ending and repeated save-preserving
+completion. [Packaged story job 128618291902](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42443683451/job/128618291902)
+passed 27/28; only native-touch Secrets failed, at grip 2. The separate canonical
+source/package routes passed all eight cases and do not replace this failed gate.
+
+Reviewed actual desktop/touch window PNGs from source artifact `13603206327`,
+and the desktop window/mobile failure PNGs from package artifact `13603345666`.
+The corrected playfield fills the iframe and all five controls occupy one row
+in source and package; the package no longer has the old 550 px cap. The failed
+mobile image shows Bran below the window with only balcony 1 earned. The prior
+in-memory ending captures were not persisted by successful tests, so these
+artifacts do not support a new visual ending-review claim. Ending/menu PNGs and
+timestamped native input JSON now write actual files for the next review.
+
+Private package trace artifact `13603151817` (SHA-256
+`c59073e6123c823d359cee6d5791b78bef48c3601693dfc75adba660c4c7a4cf`)
+proves the whole-gesture correction delivers matching trusted pointer-down,
+pointer-up and capture-loss events for all six contacts; pressed assertions
+pass. The remaining failure is the helper preparing the next chord while still
+walking. The x-goal completes at trace time 748016 ms; Bran is painted at
+x273/y920 just before it. Three parallel button-bound queries take 300 ms, with
+Right still held. He reaches x326/y921 during that work; native touchEnd and
+touchStart then take about 70 ms and 60 ms. Jump arrives after he has walked off
+balcony 1 and lost the coyote window. Holding Jump thereafter cannot create a
+new jump edge after the fall. No runtime touch-handler defect was established.
+
+The helper now measures all real control targets before the first hold, ends
+one native gesture and starts the next without querying bounds while moving.
+Explicit release invalidates those targets before the later listening UI.
+The initial jump approach starts at x225 rather than x240, retaining platform
+margin for observed input latency while still reaching the real grip. All
+pressed, balcony, window, listening, ending and save assertions remain intact.
+A deterministic regression reproduces the observed x273 preparation delay and
+proves the same controller catches grip 2 when preparation precedes movement.
+Twenty rate/delay/lift cases cover 12/20/30/60/144 Hz, zero or 420 ms combined
+observation/release delay, and zero or 200 ms native lift gaps, without the old
+extra 700 ms Climb-only preparation step. They earn all five balconies with no
+falls and no controller-state writes.
+
+Validation: 60 Secrets tests across six files pass (including ten pre-existing
+untracked tests, not staged); TypeScript, 16-case browser discovery and diff
+checks pass. Source/package browser execution and persisted ending pixels for
+this new helper remain pending CI. No runtime, physics, authored story or save
+format changed, and no local browser was launched. Publication is coordinated
+separately; this local checkpoint does not claim a push or deployment.

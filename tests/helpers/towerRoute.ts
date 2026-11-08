@@ -12,7 +12,9 @@ export interface TowerRouteObservation { x: number; y: number; checkpoint: numbe
  */
 export const TOWER_CLIMB_ROUTE: readonly TowerRouteStep[] = [
   { controls: ["climb"], goal: { kind: "balcony", number: 1 } },
-  { controls: ["right", "climb"], goal: { kind: "x", minimum: 240 } },
+  // Start the jump approach early enough to remain on balcony 1 through a
+  // delayed observation/release, while still reaching grip 2 at full speed.
+  { controls: ["right", "climb"], goal: { kind: "x", minimum: 225 } },
   { controls: ["right", "jump", "climb"], goal: { kind: "grip", number: 2 } },
   { controls: ["climb"], goal: { kind: "balcony", number: 2 } },
   { controls: ["left", "climb"], goal: { kind: "grip", number: 3 } },

@@ -52,6 +52,9 @@ HP/turn/Canto finalizer and separate save formats. Actual list contents and
 process scheduling remain unavailable in public source text. It explicitly
 warns against applying generic battle deltas to the already-promoted real unit.
 These are source findings, not live promotion or a settled runtime HP result.
+`promotionEligibility.ts` now separately exposes that source-local item
+predicate with required caller-supplied decoded lists and no named defaults.
+Its synthetic tests establish control flow, not actual FE7 list membership.
 
 Callers0802CBAC and0802CC88 record before/after battle units and comparative
 stat deltas; their item/status/presentation paths are not identical. Before

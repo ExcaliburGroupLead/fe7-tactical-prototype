@@ -1,4 +1,5 @@
 import { expect, type FrameLocator, type Locator, type Page } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
 import { test as base } from "./localChrome";
 import { STORY_CONTENT } from "../../src/got-story/bridge";
 import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
@@ -212,7 +213,7 @@ test("full Wolves playthrough reloads the ending, replays, then hands off to Sec
   await expect(frame.locator(".pup-pairings")).toContainText("Unnamed");
   await expect(frame.locator(".pup-pairings")).toContainText("later Summer");
   await test.info().attach(`wolves-ending-${test.info().project.name}`, {
-    body: await frame.locator("#scene-region").screenshot(), contentType: "image/png"
+    body: await frame.locator("#scene-region").screenshot({ path: test.info().outputPath("wolves-ending.png") }), contentType: "image/png"
   });
   await noOverflow(page, frame);
   await fittedChapter(frame);
@@ -363,15 +364,17 @@ async function towerControls(page: Page, frame: FrameLocator) {
   const keys: Record<TowerControl, string> = { left: "a", right: "d", jump: "Space", climb: "w", listen: "e" };
   const held = new Set<TowerControl>();
   const order = Object.keys(keys) as TowerControl[];
+  type TouchPoint = { id: number; x: number; y: number; radiusX: number; radiusY: number; force: number };
+  let touchPoints: Map<TowerControl, TouchPoint> | undefined;
   // Observe trusted browser input only. This log never changes controls,
   // controller state, clocks or event propagation.
   const recorder = await frame.locator("body").evaluateHandle(body => {
-    const events: { type: string; control: string | null; key: string | null; pointerId: number | null; trusted: boolean }[] = [];
+    const events: { time: number; type: string; control: string | null; key: string | null; pointerId: number | null; trusted: boolean }[] = [];
     const types = ["pointerdown", "pointerup", "pointercancel", "lostpointercapture", "keydown", "keyup"];
     const record = (event: Event) => {
       const control = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-control]")?.dataset.control ?? null : null;
       if (control || event instanceof KeyboardEvent) events.push({
-        type: event.type, control, key: event instanceof KeyboardEvent ? event.key : null,
+        time: event.timeStamp, type: event.type, control, key: event instanceof KeyboardEvent ? event.key : null,
         pointerId: event instanceof PointerEvent ? event.pointerId : null, trusted: event.isTrusted
       });
     };
@@ -394,15 +397,21 @@ async function towerControls(page: Page, frame: FrameLocator) {
   async function set(controls: TowerControl[]) {
     if (touch) {
       // touchMove with fewer contacts did not release omitted contacts in the
-      // actual CI trace. Prepare the next visible targets, end the entire
-      // native gesture, then press the next chord. Never fabricate pointerup.
-      if (!held.size) await frame.locator(".touch-controls").scrollIntoViewIfNeeded();
-      const boxes = await Promise.all(controls.map(control => frame.locator(`[data-control="${control}"]`).boundingBox()));
-      const points = controls.map((control, index) => {
-        const box = boxes[index];
-        if (!box) throw new Error(`The ${control} touch control has no visible bounds`);
-        return { id: order.indexOf(control) + 1, x: box.x + box.width / 2, y: box.y + box.height / 2, radiusX: 2, radiusY: 2, force: 1 };
-      });
+      // actual CI trace. Measure every visible target before holding any
+      // movement: preparing the next chord's bounds while Right was down
+      // walked off balcony 1 before Jump arrived. Controls stay fixed during
+      // the climb; an explicit release invalidates them for the listening UI.
+      if (!touchPoints) {
+        expect(held.size).toBe(0);
+        await frame.locator(".touch-controls").scrollIntoViewIfNeeded();
+        const boxes = await Promise.all(order.map(control => frame.locator(`[data-control="${control}"]`).boundingBox()));
+        touchPoints = new Map(order.map((control, index) => {
+          const box = boxes[index];
+          if (!box) throw new Error(`The ${control} touch control has no visible bounds`);
+          return [control, { id: index + 1, x: box.x + box.width / 2, y: box.y + box.height / 2, radiusX: 2, radiusY: 2, force: 1 }];
+        }));
+      }
+      const points = controls.map(control => touchPoints!.get(control)!);
       if (held.size) await client!.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       held.clear();
       if (points.length) {
@@ -427,6 +436,7 @@ async function towerControls(page: Page, frame: FrameLocator) {
       await client!.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       held.clear();
     } else if (!touch) await releaseExcept([]);
+    touchPoints = undefined;
     await assertPressed([]);
   }
   async function hold(controls: TowerControl[], until: () => Promise<void>) {
@@ -437,7 +447,9 @@ async function towerControls(page: Page, frame: FrameLocator) {
     try { await release(); }
     finally {
       const events = await recorder.evaluate(record => { record.stop(); return record.events; });
-      await test.info().attach("legacy-tower-native-input", { body: Buffer.from(JSON.stringify(events, null, 2)), contentType: "application/json" });
+      const path = test.info().outputPath("legacy-tower-native-input.json");
+      await writeFile(path, JSON.stringify(events, null, 2));
+      await test.info().attach("legacy-tower-native-input", { path, contentType: "application/json" });
       await recorder.dispose();
       await client?.detach();
     }
@@ -529,14 +541,14 @@ test("full Secrets climb, listening retry, surviving ending and repeated complet
   await noOverflow(page, frame);
   await fittedChapter(frame);
   await test.info().attach(`secrets-ending-${test.info().project.name}`, {
-    body: await frame.locator("#scene-region").screenshot(), contentType: "image/png"
+    body: await frame.locator("#scene-region").screenshot({ path: test.info().outputPath("secrets-ending.png") }), contentType: "image/png"
   });
   await activate(frame.locator("#pause-open"));
   await expect(frame.locator("#menu-dialog")).toBeVisible();
   await expect(frame.locator("#menu-dialog")).toBeInViewport();
   await fittedChapter(frame);
   if (test.info().project.use.hasTouch) await test.info().attach("secrets-mobile-chapter-menu", {
-    body: await page.screenshot(), contentType: "image/png"
+    body: await page.screenshot({ path: test.info().outputPath("secrets-mobile-chapter-menu.png") }), contentType: "image/png"
   });
   await activate(frame.locator("#resume"));
   const endingSave = await raw(page, STORY_SAVE_KEYS.secrets);

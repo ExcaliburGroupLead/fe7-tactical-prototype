@@ -2,16 +2,19 @@
 
 ## Latest validation checkpoint
 
-- Independent review of13c6493 reproduced two failing Give edge regressions:
-  direct API post-Give Trade bypass, and carried passenger terrain/save rejection.
-  Repairs and strict negative cases are in progress; no full Give acceptance claim.
-- Schema2 Give observation adds only a derived orthogonal geometry boolean,
-  preserving historical schema1 bytes and the same sanitized artifact boundary.
-  Execution of that new fact is pending; live Canto remains unchanged.
-
-- Published Give code7247f5c corresponds to locally checked13c6493 plus docs.
-  Exact isolated implementation: **1,055/1,055 units across 88 files**,
-  **151/151 report/gate tests**, TypeScript and guarded142-file build pass.
+- Exact isolatedb3d2db1: **1,104/1,104 units across90 files**, **154/154 report/gate
+  tests**, TypeScript and guarded142-file build pass. Includes Give safety fixes,
+  promotion eligibility and trace-backed native-touch target preparation.
+- Give fixes90d5764 resolve all three independently reproduced failures across
+  direct Trade, fixed reload and progression Give;20 new safety cases preserve
+  legacy bytes, first post-Take Trade, rewards/RNG and strict negative validation.
+- Touch repairb3d2db1 removes the measured moving-input preparation gap. Twenty
+  rate/delay/lift simulations pass; no runtime physics/story/timeout weakening.
+  Persisted legacy ending screenshots and actual new-head input remain pending.
+- Schema2 Give geometry job128621742391/run42444888545 passes4/4 complete replay
+  with orthogonalNeighborSet=true. Artifact13602884270, JSON SHA256
+  `80ff635292bda90e6a238f97a91e425b04af04c54329e3e8a1e56213d5807641`.
+  No raw table/offset/state output. Narrow live Canto correction is not in this head.
 - Exact9135f61 browser run 42443683451: **44/44 source tactics** and **42/42
   package tactics** pass, including the eight progression desktop/touch cases.
   Reviewed10 source PNGs and2 different package receipts;8 remaining package
@@ -23,8 +26,9 @@
 - Package receipt:142 production/146 served files;152HTTP checks,146×200 and
   6private403; browserExit0. ZIP SHA256
   `d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17`.
-- Story jobs remain active at9135f61; full source/package browser acceptance is
-  not claimed. Native-touch/Secrets CSS repairs still need their story result.
+- Story result at9135f61 is source28/28, package27/28. The remaining package
+  grip2 touch failure is trace-proven delayed gesture preparation; its repair
+  requires a fresh actual run. Full source/package browser acceptance is not claimed.
 - Newer Give normal-input browser cases are authored/discovered, not executed.
   Current-head browser and full final reference acceptance remain required.
 - Exact9135f61 mechanics run 42443683448: gate + **all8 actual observers** pass,

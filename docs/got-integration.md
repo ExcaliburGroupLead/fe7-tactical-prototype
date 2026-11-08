@@ -10,8 +10,7 @@ remaining gates are separated below; no older test pass accepts later code.
 
 ## Latest checkpoint
 
-Published source checkpoint **7247f5c** (local implementation `13c6493` plus
-handoff docs) includes the separate **Company Trials: Progression** edition and
+Current local implementation checkpoint **b3d2db1** includes the separate **Company Trials: Progression** edition and
 bounded shared Give. Original GameState/BattleController owns all tactical rules.
 Explicit authored neutral balance supplies levels, growth, EXP and numeric ranks.
 All three existing maps carry progression, equipment/durability and RNG while
@@ -21,7 +20,7 @@ silent migration or ROM-identical prototype RNG claim is implied.
 
 ### Verified checks
 
-- Isolated `13c6493`: **1,055 unit tests across 88 files**, **151 report/gate
+- Isolated `b3d2db1`: **1,104 unit tests across 90 files**, **154 report/gate
   tests**, TypeScript and guarded **142-file build** pass.
 - Exact `9135f61`, browser run 42443683451: **44/44 source tactical** and
   **42/42 immutable-package tactical** cases pass, including eight new actual-input
@@ -38,9 +37,12 @@ silent migration or ROM-identical prototype RNG claim is implied.
 - Same head, mechanics run 42443683448: gate + **all eight actual observers**
   pass with no skips; compact reports independently validate complete. Executed
   merge/base/head are verified. See [reference acceptance](reference/fe7-reference-acceptance-2026-11-08.md).
-- Story jobs at9135f61 remain active. The native-touch/Secrets CSS fixes still
-  need that actual completion and screenshot review. Earlier bd14909 was27/28
-  per story job, with desktop complete and native touch failing.
+- At9135f61, source story passes **28/28** and package story **27/28**.
+  The remaining packaged touch trace proves Right stayed held during target
+  preparation, walking off the platform before Jump. Repairb3d2db1 measures
+  targets before movement and switches native chords immediately. Twenty
+  rate/delay/lift simulations pass without falls; actual new-head acceptance
+  and persisted ending screenshots remain pending.
 - Newer Give implementation and its authored real-input browser cases require
   their own source/package run. Older progression/tower success does not accept it.
 
@@ -59,23 +61,27 @@ silent migration or ROM-identical prototype RNG claim is implied.
 - Pure poison queue and HP/death-required policies do not schedule live phases,
   advance RNG or execute death. Recorded HP1 poison reaches HP0+DEAD, not a
   general Game Over/SRAM proof. Fog/weather and promotion core remain bounded.
-- Canto's source affordable-step predicate is reviewed, but its incbin offset
-  geometry needs a bounded derived reference fact before live correction.
-  Promotion eligibility/application research keeps missing process data explicit.
+- Canto's source affordable-step predicate and derived orthogonal geometry are
+  now verified. Schema2 Give job128621742391/run42444888545 reports the bounded
+  geometry boolean true with four complete exact-replay cases. The narrow live
+  correction is underway separately, not yet implemented here.
+- Promotion item eligibility is an isolated explicit-metadata helper, tested at
+  signed-level/list/route boundaries. Missing ordinary process/settled application
+  evidence remains open; a separate minimal observer plan is being prepared.
 - Reference CI baseline records fully observed9135f61. Bookkeeping edits,
   gameplay differences and final acceptance force full observers. Only proved
   documentation-only changes can skip; skips never establish new acceptance.
 
 ### Remaining work and restart
 
-Independent review reproduced two newer Give defects: direct Trade API bypasses
-the conservative post-Give UI restriction, and a carried armor passenger on
-carrier-legal terrain can fail strict snapshot validation. Both are under repair
-with isolated regressions; do not treat Give as accepted. The earlier9135f61
-progression/tower acceptance is distinct. A bounded schema2 geometry observer
-reports only an orthogonal-neighbor-set boolean before any live Canto change.
+Independent Give review defects are repaired in90d5764. Direct Trade now honors
+the explicit post-Give scope while preserving first post-Take Trade. Carried
+passengers retain strict living reciprocal/bounded state without incorrectly
+requiring independent carrier-terrain passability. Twenty safety cases include
+fixed/progression reload, unchanged rewards/RNG and strict negative checks.
+New-head browser acceptance is still required; earlier9135f61 acceptance is distinct.
 
-Finish the active story/PNG review, then latest-head Give/tactics/story/tower
+Finish the repaired story/PNG and latest-head Give/tactics/story/tower
 acceptance. Fix failures and push every update. Resolve Canto geometry, promotion
 application, condition/death scheduling, visibility/weather, recruitment/campaign
 persistence and AI fidelity without bypassing unsupported guards.
