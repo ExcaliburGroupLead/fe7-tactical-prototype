@@ -257,6 +257,21 @@ describe("fixed-content precommit snapshot validation", () => {
     expect(control.state).toBe(root); expect(control.state).toEqual(expected); expect(control.finished).toBe(true); expect(control.state.log).toHaveLength(5000);
   });
 
+  test("valid carried-only terrain restores without validating discarded factory state, then remains guarded", () => {
+    const template = createOriginalScenario(); template.map.tiles[5][1].terrainId = "wall";
+    const saved = structuredClone(template); saved.units.cavalier.rescuedUnitId = "lord"; saved.units.lord.carriedBy = "cavalier";
+    for (const unit of Object.values(saved.units)) if (unit.faction === "player") unit.hasActed = unit.id !== "cavalier";
+    saved.log = history(5000); validateBattleSnapshot(saved, template);
+    const control = restoreBattleController(saved, () => template);
+    expect(control.state).toEqual(saved); expect(control.state.units.lord.position).toEqual({x: 1, y: 5});
+    select(control, "cavalier"); assertRejected(control, () => control.executeDetailed({type: "wait", unitId: "cavalier"}));
+    control.state.log.pop(); control.executeDetailed({type: "wait", unitId: "cavalier"});
+    expect(control.state.units.lord.position).toEqual({x: 1, y: 5}); validateBattleSnapshot(control.state, template);
+    // Unlike the temporary constructor state, restart would publish this fresh
+    // uncarried roster. Its blocked occupancy must still reject atomically.
+    assertRejected(control, () => control.restart(), "Original unit occupies blocked terrain");
+  });
+
   test("unregistered controllers retain their existing unbounded history behavior", () => {
     const control = new BattleController(createPlayableScenario); control.state.log = history(5000);
     expect(control.endPhaseDetailed().phaseReceipts).toHaveLength(1); expect(control.state.log).toHaveLength(5001);

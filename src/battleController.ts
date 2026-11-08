@@ -41,7 +41,6 @@ export class BattleController {
   constructor(private factory: () => GameState, private progressionContext?: ProgressionContext, fixedContentTemplate?: GameState) {
     this.fixedContentTemplate = fixedContentTemplate && structuredClone(fixedContentTemplate);
     this.state = factory();
-    this.validateCommit(this.state);
   }
 
   get finished(): boolean { return Object.keys(evaluateObjective(this.state)).length > 0; }

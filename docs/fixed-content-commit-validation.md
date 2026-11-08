@@ -124,3 +124,22 @@ state. Retain both existing actual-snapshot checks in restore, the detached
 trusted template, every final candidate guard and restart validation. Do not
 weaken the fixture or validator or normalize legacy passenger coordinates.
 This record captures the failing evidence before the production correction.
+
+## Restore correction and focused validation
+
+Removed only the constructor's validation of its temporary factory state.
+Restore still validates the actual saved snapshot before and after normalization;
+all candidate/restart checks and the detached authority capture remain intact.
+The existing allied-rescue fixture and validator were not edited.
+
+Added one regression showing that a valid carried-only snapshot restores with
+its stale blocked coordinate unchanged, still rejects final-Wait history
+overflow atomically, commits the fitting Wait normally, and rejects publishing
+the invalid fresh uncarried roster on restart.
+
+Validation after this correction: **280/280 tests across 10 focused files**
+passed with `--maxWorkers=2`, including all 52 allied-rescue persistence tests,
+all 32 new precommit tests and the previously listed compatibility suites.
+`npx tsc --noEmit` and `git diff --check` also pass. Independent re-review is
+requested on the corrected commit. No browser/package/reference acceptance has
+executed; those final gates remain mandatory.
