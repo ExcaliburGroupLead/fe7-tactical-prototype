@@ -65,9 +65,16 @@ Actual checks on this scoped implementation before its code checkpoint:
 `/tmp/fe7-package-a-focused.log`; **313/313 broader Node report/gate tests**
 passed at `/tmp/fe7-package-a-node.log`. Scoped syntax and whitespace checks
 passed. All original IRQ, ambiguous-return, budget, replay, redaction, terminal
-and equivalence regressions remain. TypeScript/build and independent review are
-pending at this checkpoint; no full unit or runtime checks were run by this
-worker. Validation in the historical section below is not new evidence.
+and equivalence regressions remain. Code checkpoint:
+`da2b909bceedb388be1f6ffccfd8b46fb2e80c7f`.
+
+On that exact code checkpoint, `npm run build:release` passed TypeScript and
+the guarded 142-file release build, including selected runtime-art verification.
+Log: `/tmp/fe7-package-a-build.log`. The existing large-chunk warning remains.
+No tracked build/runtime file changed. Independent source review and the
+parent's isolated full exact-head checks remain pending; no full unit or runtime
+checks were run by this worker. Package A stops at review handoff. Package B
+has not started. Validation in the historical section below is not new evidence.
 
 ## Implemented scope
 
