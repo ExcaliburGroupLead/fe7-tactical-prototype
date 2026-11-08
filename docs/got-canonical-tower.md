@@ -265,3 +265,47 @@ all four cases. Browser execution, screenshot review, physical Safari/mobile and
 hosting remain pending; discovery and local build are not a browser pass. The
 prior local Chromium socket denial was not retried. The coordinator publishes
 this scoped commit through the existing private PR #4 before further acceptance.
+
+
+### First dedicated browser results and repair (November 8)
+
+Run `42428988837` at `f5bd5bf` exercised the new dedicated gates. The immutable
+package's desktop full route passed, including earned movement, reload, all
+three exchanges and the unchanged ending. Three cases failed: both malformed
+save cases lost their specific preservation warning, and mobile initial-board
+hit testing failed. This is not a complete tower acceptance pass.
+
+The malformed-save failure exposed a real session-state bug. The chapter adapter
+intentionally does not invoke its save callback when protecting invalid data;
+that callback had also been the only place to advance the live canonical passage.
+The tower then tried to update a still-title envelope and rejected it before the
+writer. The shell now advances the validated in-memory passage before presentation,
+independent of persistence. A regression suppresses writer calls throughout the
+story, earns the entire route/exchanges, and checks the raw invalid save remains
+unchanged while live story progression continues. The write barrier is retained.
+
+Actual failing mobile trace pixels show an approximately 95-by-83px board with
+roughly 12px cells inside a 374-by-613px embedded viewport. The generic tactical
+layout reserved a fixed 302px below the map even though this one-unit scenario
+has far fewer commands. The tower-specific narrow layout now puts the measured
+command/footer rows below the remaining map row. No rule, movement or hit-test
+assertion was removed. The test additionally requires touch cells of at least
+20px and reports failing coordinates plus the intercepting element's tag/ID.
+The old boolean-only assertion did not record which element intercepted the tap;
+new exact-head browser evidence must confirm the layout correction.
+
+Screenshots now write actual PNG files before attaching them, including the
+initial grid and protected-save recovery. Failure screenshots are also enabled.
+The first small artifact was empty because prior captures used in-memory bodies
+only; failed trace pixels were inspected from the private full evidence artifact.
+
+Fresh local validation: 16 focused tower/persistence/package tests, TypeScript,
+142-file guarded build, four-case browser discovery and diff checks pass. Source
+and immutable-package reruns plus new real-pixel review remain pending. The local
+browser socket denial was not retried. No deployment or publication is claimed
+by this local checkpoint.
+
+The matching source tower job also closed: 2/4 passed (desktop and touch full
+routes), with only the two malformed-save cases failing at the same preservation
+warning. The mobile tile-center failure was specific to the immutable-package
+run; source success does not erase that package failure or the visibly tiny grid.

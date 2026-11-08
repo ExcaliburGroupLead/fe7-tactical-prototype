@@ -94,6 +94,32 @@ describe("atomic canonical Secrets saves", () => {
     expect(writer.save(createCanonicalSecrets()).ok).toBe(true);
     expect(loadCanonicalSecrets(store)).toEqual({status: "valid", state: createCanonicalSecrets()});
   });
+  it("advances the live chapter and tower while a protected raw save blocks every write", () => {
+    const store = storage(), invalid = "{incompatible";
+    store.data.set(CANONICAL_SECRETS_SAVE_KEY, invalid);
+    const writer = createCanonicalSecretsWriter(store, loadCanonicalSecrets(store));
+    let session = createCanonicalSecrets();
+    // Same in-memory projection performed by the shell before presentation,
+    // even while the story adapter deliberately suppresses persistence calls.
+    for (let index = 0; index <= CLIMB_INDEX; index++)
+      session = updateCanonicalSecretsPassage(session, index);
+    const control = restoreBattleController(session.battle, createTacticalTowerScenario);
+    for (const to of [{x: 5, y: 5}, {x: 4, y: 3}, {x: 1, y: 1}, {x: 6, y: 1}, {x: 6, y: 0}]) {
+      control.clickTile(control.state.units.bran.position); control.clickTile(to);
+      control.execute({type: to.y === 0 ? "seize" : "wait", unitId: "bran"});
+      session = updateCanonicalTower(session, control.state);
+      const result = writer.save(session);
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.message).toContain("It was preserved");
+    }
+    for (let index = 0; index < 3; index++)
+      session = updateCanonicalTower(session, control.state, acknowledgeTacticalTowerExchange(control.state, session.events, index));
+    session = updateCanonicalSecretsPassage(session, CLIMB_INDEX + 1);
+    expect(session.battle.victoryAchieved).toBe("seize");
+    expect(session.events.heard).toBe(3);
+    expect(writer.save(session).ok).toBe(false);
+    expect(store.data.get(CANONICAL_SECRETS_SAVE_KEY)).toBe(invalid);
+  });
   it("reports blocked reads/writes and failed verification without claiming durable progress", () => {
     const store = storage();
     expect(loadCanonicalSecrets({...store, getItem: () => {throw new Error("Denied");}}).status).toBe("unavailable");

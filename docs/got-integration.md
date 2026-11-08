@@ -176,86 +176,65 @@ campaign events/recruitment and remaining AI/objective fidelity continue under
 the complete shared-engine inventory. Browser hosting is still not deployed.
 
 
-### November 8 recovery and next checkpoint
+### November 8 recovered implementation and acceptance
 
-Recovered the interrupted local working tree without discarding pending work.
-All 271 locally tracked HEAD files match their exact blob IDs at remote
-`cc1bfda207853d5d12f6983db73afd3147de6735`; different local commit hashes reflect
-connector publication, not divergent file content. Remote-only source/art stays
-preserved. Pending tower save/art/input tests and progression infrastructure are
-being reviewed before publication; untracked art/reference inputs are not new
-approved changes and must not be indiscriminately staged.
+Recovered the interrupted tree without discarding work. All 279 locally tracked
+files and all 193 source/test files matched exact remote blob IDs at `d56b864`;
+different local hashes reflect connector publication, not lost changes. Preserve
+remote-only inputs and unrelated untracked art/reference material. Never stage
+those indiscriminately. Latest scoped changes are committed for publication to
+the same private integration branch and draft PR #4.
 
-At that exact remote head, run
-[42426545367](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42426545367)
-passes units/types/provenance/build, **32/32 source tactical** cases and **30/30
-immutable packaged tactical** cases. The latter verifies 142 production, 146
-served and 149 packaged files. Both story jobs were still running at this
-checkpoint. New canonical tower cases are not yet in those gates. Actual latest
-forecast screenshots and the successful sanitized Take observation report are
-under independent review; job success alone is not a fidelity conclusion.
+Implemented recovery:
 
-Active parallel packages are: finish canonical tower save/art and normal-input
-acceptance, validate the opt-in progression profile/session foundation, inspect
-exact-head browser/reference evidence, and publish scoped verified checkpoints.
-Progression scaffolding does not enable EXP/WEXP/growth/promotion yet. Shared
-conditions, campaign/recruitment and remaining support/AI fidelity remain open.
-Tutorial choice, private hosting approval and physical Safari/mobile acceptance
-remain external dependencies; no local Chromium retry, merge or deployment is
-being attempted. Resume from this record and the precise validation record,
-not the earlier 28/28 prior-head tactical checkpoint.
+- Canonical Secrets uses the existing Bran sprite and one atomic save load.
+  Journal Escape does not also open the outer menu. Independent source and
+  immutable-package tower gates cover actual route/Seize/exchange/reload input.
+- The first tower gate revealed protected-save session progression was tied to
+  skipped persistence callbacks. The live envelope now advances independently,
+  while the original invalid bytes remain untouched. Source full desktop/touch
+  routes passed; package touch exposed a tiny grid (about 12px cells), not a
+  proven specific overlay. Tower-specific measured layout replaces the fixed
+  command-area reserve. Hit assertions remain and now require 20px touch cells,
+  report intercepted coordinates/elements and persist actual PNG evidence.
+- Story fixtures use the shipped host, current menu/navigation/save contracts,
+  hashed missing-art interception and one continuous legitimate listening hold.
+  Six cadence regressions reproduce and prevent the old observation race.
+- Opt-in progression profiles/sessions have 28 tests plus 18 existing snapshot
+  tests across two synthetic catalogs. No live reward/growth/promotion policy
+  or old-save migration is enabled by that infrastructure.
+- Private Take capture now separates command/selection/confirmation/cancellation.
+  Its first v2 observation succeeded but pretty JSON exceeded the unchanged
+  1MiB artifact cap. Capture/publication now use the same bounded compact bytes.
+  A near-limit regression protects that boundary; no raw artifact was retrieved.
+- An independent private progression job uses verified pinned field layouts and
+  the existing authorized ROM/baseline. Four bounded melee/cancel/lethal/99-EXP
+  cases require exact replay and one sanitized derived-fact report under 128 KiB.
+  No reward formula, WEXP category/rank policy or growth RNG order is inferred.
 
+Fresh integrated local checks: **731 unit tests**, TypeScript, **19 report tests**
+and the guarded **142-file** production build pass. The existing bundle-size
+warning remains. These are not actual browser or new ROM-observation passes.
 
-Canonical tower recovery checkpoint: the existing Bran sprite adapter and atomic
-single-load save projection are finished; Journal Escape no longer opens the
-outer pause menu behind it. Fifteen focused tests, TypeScript and the guarded
-142-file build pass. Four desktop/touch cases are discoverable, not yet executed.
-Independent source and immutable-package tower CI gates now exercise the route,
-rollback, reload, three exchanges, unchanged ending and corrupted-save restart.
-See [tower contract and validation](got-canonical-tower.md). Hosting and the
-canonical tutorial decision remain separate. The old platforming route is still
-explicitly available and its unrelated save remains preserved.
+Actual prior-head acceptance: `cc1bfda` passes **32/32 source tactics** and
+**30/30 immutable-package tactics**. Inspected touch/landscape/scrolled-details
+screenshots show HP/DMG/HIT/CRIT and both choices together. Its source story
+finished **23/28** and packaged story **15/28**; repairs await rerun. At `f5bd5bf`,
+source tower passes **2/4** (both complete routes) and package tower **1/4**.
+The three distinct failures and repairs are documented in the
+[tower record](got-canonical-tower.md). Exact updated source/package acceptance,
+new PNG inspection and narrowed sanitized Take/progression reports remain next.
+Do not call the whole game accepted from the tactical package pass.
 
+Next work: finish those independent evidence gates, apply only proven shared
+support fixes, then complete progression policies, conditions/fog/weather,
+campaign/recruitment and remaining AI/objective fidelity. Tutorial fixed-fate
+narration versus rules-driven duel, private hosting approval and physical
+Safari/mobile acceptance remain external dependencies. No merge, deployment,
+new ROM, public artifact or local Chromium retry is authorized or claimed.
 
-Progression foundation checkpoint: strict opt-in profile/session serialization
-now has 28 new tests plus 18 existing snapshot tests passing. Two synthetic
-catalogs cover detached data, dynamic class bounds, rollback and committed
-Rescue/Canto. No live EXP/WEXP/growth/promotion policy is enabled or claimed;
-existing canonical save namespaces and battle rules are unchanged.
-
-Exact immutable story acceptance at `cc1bfda` finished **15/28**. Remaining
-failures involve the test-only legacy entry missing from production, stale menu
-and save assertions, production-hashed missing-art interception and a legacy
-listening timing assumption. These need diagnosis and fresh acceptance rather
-than weakened assertions. The tactical package pass is not a whole-game pass.
-The sanitized Take report adds useful real input evidence but differs from our
-provisional passenger-position/ended invariant; immediate command-state
-observations are being added before any rules change. See the validation and
-support evidence records for precise limits and next checks.
-
-
-### Recovered tree verified and published
-
-All 279 tracked local files and all 193 local source/test files match their
-remote blob IDs at `d56b86491a6f0e07530e55e173842e29d4d36f24`. Fresh full local
-validation passes **730 unit tests**, TypeScript and the guarded **142-file**
-production build. The existing large-bundle warning remains; it is not a failed
-build. Scoped story repairs now use the shipped host, real menu navigation,
-production-hashed art interception and a continuous legitimate listening hold.
-Six timing regressions reproduce the old observation race and verify the repair
-at differing update rates. These checks do not replace actual browser execution.
-
-Source story at `cc1bfda` ended **23/28** and package story **15/28**; repaired
-exact-head CI is queued behind already-running acceptance. Canonical tower
-source/package jobs at `f5bd5bf` are running. The narrowed private Take observer
-is running at `d56b864`; only its sanitized report will be consumed. Progression
-reference work now verifies state layouts from the pinned upstream before
-writing bounded combat/level-threshold observations. No formula is inferred
-from a field offset or from synthetic progression fixtures.
-
-Inventory estimate: the present slice needs several further CI/fix cycles,
-roughly 2–4 engineering hours if no new runtime issue is uncovered, excluding
-hosting approval and physical-device checks. Completing the shared-mechanics
-inventory remains a rough 3–7 focused-day range with low confidence until the
-progression/condition/campaign evidence closes. These are planning ranges,
-not a new deadline or a claim that the unfinished shared layer is complete.
+Inventory estimate: several further CI/fix cycles for the present slice, roughly
+2–4 engineering hours if no further runtime issue, excluding hosting approval and
+physical-device checks. Complete shared mechanics remains a rough 3–7 focused-day
+range with low confidence until progression/conditions/campaign evidence closes.
+These are planning ranges, not a new deadline or a completion claim.

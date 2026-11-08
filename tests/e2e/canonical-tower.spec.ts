@@ -52,17 +52,21 @@ async function fittedBoard(frame: FrameLocator, mode: "idle" | "move" | "command
     const panel = document.querySelector("#original-panel")!.getBoundingClientRect();
     return board.right <= panel.left + 1 || panel.right <= board.left + 1 || board.bottom <= panel.top + 1 || panel.bottom <= board.top + 1;
   }), "the command panel never covers the tactical grid").toBe(true);
-  expect(await frame.locator("#pov-board .pov-tile").evaluateAll(tiles => tiles.every(node => {
+  const tiles = await frame.locator("#pov-board .pov-tile").evaluateAll(nodes => nodes.map(node => {
     const r = node.getBoundingClientRect();
     const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    return r.width > 0 && r.height > 0 && top !== null && node.contains(top);
-  })), "every tile center is visible and receives real pointer input").toBe(true);
+    return {coordinate: `${(node as HTMLElement).dataset.x},${(node as HTMLElement).dataset.y}`, width: r.width, height: r.height,
+      target: top?.tagName + ":" + top?.id, receivesInput: r.width > 0 && r.height > 0 && top !== null && node.contains(top)};
+  }));
+  expect(tiles.filter(tile => !tile.receivesInput), "every tile center is visible and receives real pointer input").toEqual([]);
+  if (test.info().project.use.hasTouch)
+    expect(Math.min(...tiles.map(tile => Math.min(tile.width, tile.height))), "embedded touch route keeps readable, distinct grid cells").toBeGreaterThanOrEqual(20);
 }
 
 async function capture(page: Page, name: string) {
-  await test.info().attach(`canonical-tower-${name}-${test.info().project.name}`, {
-    body: await page.screenshot(), contentType: "image/png"
-  });
+  const path = test.info().outputPath(`canonical-tower-${name}.png`);
+  await page.screenshot({path});
+  await test.info().attach(`canonical-tower-${name}-${test.info().project.name}`, {path, contentType: "image/png"});
 }
 
 const test = base.extend<{ game: Page }>({
@@ -89,6 +93,9 @@ const test = base.extend<{ game: Page }>({
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }
 });
+
+// Persist failure pixels for the small private CI artifact, not only the trace.
+test.use({screenshot: "only-on-failure"});
 
 async function home(page: Page) {
   await activate(page.locator("#pov-home"));
@@ -210,6 +217,7 @@ test("canonical Secrets earns the whole route, resumes commits and acknowledges 
   const unchanged = await earnOtherSaves(page);
   let frame = await openSecrets(page);
   await enterTower(frame);
+  await capture(page, "initial-grid");
   await fittedBoard(frame, "idle");
   const branArt = frame.locator('#pov-board .tactical-bran-frame[data-frame="0"]');
   await expect(branArt).toBeVisible();
@@ -370,6 +378,7 @@ test("a malformed canonical save survives real story and tower input until an ex
   await expect(frame.locator("#story-save-status")).toContainText("damaged or incompatible");
   await enterTower(frame);
   await expect(frame.locator("#canonical-tower-save")).toHaveAttribute("data-failed", "true");
+  await capture(page, "protected-save-recovery");
   await preview(frame, [1, 6], [5, 5]);
   await activate(frame.locator("#original-wait"));
   await expect(frame.locator("#pov-phase")).toHaveText("Player Phase · Turn 2");

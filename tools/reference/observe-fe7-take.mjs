@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { startSession } from "./session.mjs";
-import { ROM_SHA1, MGBA_COMMIT, validateTakeReport } from "./take-report.mjs";
+import { ROM_SHA1, MGBA_COMMIT, serializeTakeReport } from "./take-report.mjs";
 
 const directory = ".local-reference/fe7-us";
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -159,7 +159,7 @@ try {
   process.exitCode = 1;
   console.error("Take baseline/profile verification failed; no mechanics acceptance is claimed.");
 } finally {
-  try { validateTakeReport(report); await writeFile(`${directory}/take-observations.json`, `${JSON.stringify(report, null, 2)}\n`); }
+  try { await writeFile(`${directory}/take-observations.json`, serializeTakeReport(report)); }
   finally { await ref.close(); }
 }
 if (report.status !== "complete") process.exitCode = 1;

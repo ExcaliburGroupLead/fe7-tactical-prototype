@@ -206,6 +206,11 @@ function renderTower():void {
 
 function render(): void {
   if (disposed) return;
+  // Session progression must not depend on storage availability. The adapter
+  // deliberately skips writes while an invalid/unreadable save is protected.
+  // Keep the live atomic envelope aligned before mounting the tower anyway.
+  if (canonicalTower && canonicalState.passageIndex !== model.index)
+    canonicalState = updateCanonicalSecretsPassage(canonicalState, model.index);
   ensurePresentation();
   const { stage, actor, paused } = model.state;
   const title = stage === "title";

@@ -1,4 +1,4 @@
-name: Private FE7 Take observations
+name: Private FE7 mechanics observations
 on:
   workflow_dispatch:
   pull_request:
@@ -49,3 +49,40 @@ jobs:
       - name: Remove ephemeral emulator saves, states and captures
         if: always()
         run: rm -rf .local-reference/fe7-us reference-report
+
+  observe-progression:
+    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify progression report boundary and existing private input
+        run: |
+          node --test tools/reference/progression-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded combat progression and cancellation
+        run: node tools/reference/observe-fe7-progression.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized progression facts
+        id: sanitize-progression
+        if: always() && hashFiles('.local-reference/fe7-us/progression-observations.json') != ''
+        run: node tools/reference/progression-report.mjs .local-reference/fe7-us/progression-observations.json progression-report/fe7-progression-observations.json
+      - name: Preserve only sanitized progression facts
+        if: always() && steps.sanitize-progression.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-progression-sanitized-observations
+          path: progression-report/fe7-progression-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral progression observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us progression-report

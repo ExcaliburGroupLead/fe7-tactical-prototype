@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, readdir, readFile, symlink, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MGBA_COMMIT, ROM_SHA1, REPORT_NAME, validateTakeReport, publishTakeReport } from "./take-report.mjs";
+import { MGBA_COMMIT, ROM_SHA1, REPORT_NAME, MAX_REPORT_BYTES, validateTakeReport, serializeTakeReport, publishTakeReport } from "./take-report.mjs";
 const fixture = () => ({ schemaVersion: 1, kind: "fe7-take-exploratory", status: "partial", capturedAt: "2026-11-07T00:00:00.000Z", sourceCommit: null,
   reference: { game: "FE7", region: "US", route: "Eliwood", difficulty: "Normal", romSha1: ROM_SHA1 },
   emulator: { version: "0.10.5", sourceCommit: MGBA_COMMIT }, provenance: { baselineSha256: "a".repeat(64), historicalManifestSha256: "b".repeat(64) }, cases: [] });
@@ -46,14 +46,29 @@ test("publisher writes exactly one sanitized file and refuses extra files, symli
     await assert.rejects(() => publishTakeReport(source, join(temporary, "wrong.txt")));
   } finally { await rm(temporary, { recursive: true, force: true }); }
 });
-test("workflow uploads the exact sanitized report only, guarded to private same-repository runs", async () => {
+test("each private reference job uploads only its own validated one-file artifact", async () => {
   const workflow = await readFile(".github/workflows/reference-mechanics.yml", "utf8");
-  assert.match(workflow, /github\.event\.repository\.private == true/);
-  assert.match(workflow, /head\.repo\.full_name == github\.repository/);
-  assert.match(workflow, /persist-credentials: false/);
-  assert.equal((workflow.match(/uses: actions\/upload-artifact/g) ?? []).length, 1);
-  assert.match(workflow, /path: reference-report\/fe7-take-observations\.json\n/);
-  assert.match(workflow, /steps\.sanitize\.outcome == 'success'/);
+  const jobs = workflow.slice(workflow.indexOf("jobs:\n") + 6).split(/^  (?=[a-z][\w-]*:\n)/m).filter(part => part.trim());
+  assert.equal(jobs.length, 2);
+  const allowed = new Map([
+    ["observe", { sanitize: "sanitize", path: "reference-report/fe7-take-observations.json", name: "fe7-take-sanitized-observations", tool: "take-report.mjs" }],
+    ["observe-progression", { sanitize: "sanitize-progression", path: "progression-report/fe7-progression-observations.json", name: "fe7-progression-sanitized-observations", tool: "progression-report.mjs" }]
+  ]);
+  for (const job of jobs) {
+    const name = job.match(/^([\w-]+):/)[1], rule = allowed.get(name);
+    assert(rule, `Unexpected reference job ${name}`); allowed.delete(name);
+    assert.match(job, /github\.event\.repository\.private == true/);
+    assert.match(job, /head\.repo\.full_name == github\.repository/);
+    assert.match(job, /persist-credentials: false/);
+    assert.equal((job.match(/uses: actions\/upload-artifact/g) ?? []).length, 1);
+    assert.deepEqual([...job.matchAll(/^          path: (.+)$/gm)].map(match => match[1]), [rule.path]);
+    const upload = job.slice(job.indexOf("uses: actions/upload-artifact"));
+    assert(upload.includes(`name: ${rule.name}\n`));
+    assert(job.includes(`if: always() && steps.${rule.sanitize}.outcome == 'success'\n        uses: actions/upload-artifact`));
+    assert(job.includes(`run: node tools/reference/${rule.tool} `));
+    assert(job.includes(` ${rule.path}\n`));
+  }
+  assert.equal(allowed.size, 0);
   assert.doesNotMatch(workflow, /pull_request_target|secrets\.|include-hidden-files: true/);
 });
 
@@ -125,4 +140,46 @@ test("v2 distinguishes bounded negative search and partial capture from confirma
   partial.cases[0].status = "probe-error"; partial.cases[0].cancelAttempt = null;
   validateTakeReport(partial);
   partial.status = "complete"; assert.throws(() => validateTakeReport(partial));
+});
+
+
+test("near-limit v2 observation and artifact use the same compact validated bytes", async () => {
+  const report = confirmation();
+  const example = report.cases[0];
+  example.takeAttempts = Array.from({ length: 8 }, (_, menuDowns) => ({ ...structuredClone(example.takeAttempts[0]),
+    menuDowns, inputs: [...Array(menuDowns).fill("DOWN"), "A", "A"], transferred: menuDowns === 7,
+    after: structuredClone(menuDowns === 7 ? example.afterTake : example.beforeCommand) }));
+  example.cancelAttempt.inputs = [...Array(7).fill("DOWN"), "A", "B", "B"];
+  report.cases = [];
+  const continuation = { kind: "drop-candidate", menuDowns: 0, inputs: ["A", "A", "B"],
+    after: structuredClone(example.afterTake), afterBack: structuredClone(example.afterTake), dropObserved: false, exchangedUnits: [] };
+  let lastValid = structuredClone(report);
+  outer: for (let index = 0; index < 16; index++) {
+    const entry = structuredClone(example); entry.id = `synthetic-size-boundary-${index}`;
+    report.cases.push(entry);
+    if (Buffer.byteLength(JSON.stringify(report)) > MAX_REPORT_BYTES) break;
+    lastValid = structuredClone(report);
+    for (let count = 0; count < 17; count++) {
+      entry.continuations.push(structuredClone(continuation));
+      if (Buffer.byteLength(JSON.stringify(report)) > MAX_REPORT_BYTES) break outer;
+      lastValid = structuredClone(report);
+    }
+  }
+  const compact = serializeTakeReport(lastValid);
+  assert(Buffer.byteLength(compact) > MAX_REPORT_BYTES * .95, "fixture exercises the actual size boundary");
+  assert(Buffer.byteLength(compact) <= MAX_REPORT_BYTES);
+  assert(Buffer.byteLength(JSON.stringify(lastValid, null, 2)) > MAX_REPORT_BYTES, "old pretty encoding reproduces the overflow");
+  assert.throws(() => serializeTakeReport(report), /bounded derived-fact limit/);
+  const temporary = await mkdtemp(join(tmpdir(), "fe7-take-limit-"));
+  try {
+    const source = join(temporary, "observed.json"), target = join(temporary, "clean", REPORT_NAME);
+    await writeFile(source, compact); await publishTakeReport(source, target);
+    const artifact = await readFile(target, "utf8");
+    assert.equal(artifact, compact); assert(Buffer.byteLength(artifact) <= MAX_REPORT_BYTES);
+    // Oversized physical input is still rejected even if whitespace could be stripped.
+    await writeFile(source, JSON.stringify(lastValid, null, 2));
+    await assert.rejects(() => publishTakeReport(source, join(temporary, "second", REPORT_NAME)));
+    const observer = await readFile("tools/reference/observe-fe7-take.mjs", "utf8");
+    assert.match(observer, /writeFile\(`\$\{directory\}\/take-observations\.json`, serializeTakeReport\(report\)\)/);
+  } finally { await rm(temporary, { recursive: true, force: true }); }
 });

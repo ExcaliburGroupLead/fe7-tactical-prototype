@@ -35,3 +35,20 @@ body[data-canonical-tower-active=true] .story-checkpoint:has(button:not([hidden]
 .tactical-bran-art[data-missing-art] img { display:none; }
 .tactical-bran-art-fallback { position:absolute; inset:25% 0; color:white; background:#1669b7; border:1px solid #a4d4ff; font:700 9px/1.5 system-ui,sans-serif; text-align:center; }
 @media(prefers-reduced-motion:reduce) { .original-token[data-walking] .tactical-bran-frame { animation:none!important; } }
+
+/* A single-unit route needs only the commands actually shown. Reserve their
+   measured grid rows rather than the full tactical roster's fixed 302px gap,
+   which reduced the embedded phone map to about 12px per tile. */
+@media(max-width:760px) {
+  .tactical-tower .original-playfield { display:grid; grid-template-rows:minmax(0,1fr) auto auto; gap:6px; padding:6px; }
+  body[data-pov-release="true"] .tactical-tower .original-battle #pov-board {
+    position:relative; grid-row:1; top:auto; left:auto; transform:none; margin:0;
+    width:auto; height:100%; max-width:100%; max-height:100%; min-height:0; min-width:0;
+    justify-self:center; align-self:center;
+  }
+  body[data-pov-release="true"] .tactical-tower .original-battle .original-panel:not([data-mode="attack-confirm"]) {
+    position:static; grid-row:2; width:100%; max-height:min(180px,40cqh); margin:0; padding:7px;
+  }
+  .tactical-tower .original-field-controls { position:static; grid-row:3; min-height:56px; padding:5px; }
+  .tactical-tower .pov-coordinate { max-width:calc(100% - 3px); overflow:hidden; pointer-events:none; }
+}

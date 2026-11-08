@@ -1,0 +1,110 @@
+# Bounded FE7 progression observation
+
+## Verified layout and next executable package
+
+The original progression contract listed field recovery as unfinished. The exact
+pinned [include/unit.h](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/include/unit.h)
+was inspected on November 8. Its Git blob is
+`c5188e85f98e4b68c942ec41907662964a0d4e4d`.
+
+Its explicit structure annotations establish:
+
+- `Unit`: level at `0x08`, EXP at `0x09`, unit ID at `0x0b`, flags at `0x0c`,
+  maximum/current HP at `0x12`/`0x13`, POW/SKL/SPD/DEF/RES/LCK at `0x14..0x19`,
+  five inventory words at `0x1e`, and eight unsigned WEXP slots at `0x28..0x2f`.
+- `PInfo`: character ID at `0x04`; HP/POW/SKL/SPD/DEF/RES/LCK growth fields at
+  `0x1c..0x22`. These are personal static growth data, not effective-growth
+  policy, class contribution, roll order, caps or RNG-consumption evidence.
+- `JInfo`: class ID at `0x04`; declared cap/growth/promotion fields also exist,
+  but this bounded observer does not extract or apply them.
+
+No offset is inferred from an FE8 layout. WEXP stays an eight-slot numeric array:
+the header does not establish weapon-category order, rank thresholds or reward
+formulas. POW is one field; the observer does not manufacture separate STR/MAG
+rolls. The existing verified unit lookup, cursor and battle-hit readers supply
+addresses already used by the original 23-check and 30-check observers. There
+are no new ROM-function calls or copied game routines.
+
+## Authored observer, not executed evidence
+
+`tools/reference/observe-fe7-progression.mjs` runs four bounded cases from the
+existing generated `observed-baseline` state:
+
+1. Normal melee using the original demonstrated attacker/defender input route.
+2. Cancel the same forecast with B; progression and inventory must be unchanged.
+3. The same melee after explicitly setting only the defender's current HP to 1.
+4. The same melee after explicitly setting only the attacker's current EXP to 99.
+
+Controlled setup records field, unit, old and new numeric value. All subsequent
+movement, command selection, weapon selection and confirmation use normal key
+input. Reports include each key and settling interval. `before`, `forecast`,
+`after` and `replayAfter` snapshots preserve unit/character/class identity,
+level, EXP, all numeric WEXP slots, HP/core stats, personal growth data, ended/dead
+flags and the five inventory slots. Actual sampled strike miss/damage facts
+remain separate from EXP/WEXP observations. No reward formula is assumed.
+
+The decoder intentionally excludes coordinates from progression snapshots;
+ordinary movement must leave these selected fields unchanged. Forecasts are
+compared against `before`. Confirmation settles for 1800 frames, then checks a
+second sample after 240 more frames. Normal combat must have ended the actor
+and left actual strike facts. Replaying from the same pre-confirmation state
+must reproduce the exact final progression snapshot. The 99-EXP case is a
+threshold candidate whose observed values require review, not an assertion that
+an unverified formula awards a particular amount or guarantees a level-up.
+
+Runtime assertions fail the case as `probe-error` and make the report partial.
+A failed or pending run is not progression acceptance. Full miss/zero-damage,
+staff, class/level/boss modifiers, growth/cap/RNG policies, WEXP rank/category
+interpretation, promotion and campaign persistence remain separate packages.
+
+## Publication boundary and CI commands
+
+The standalone `progression-report.mjs` validator accepts only exact derived
+fields, bounded arrays and the exact ROM/emulator/layout pins. It rejects raw
+state, byte buffers, source, screenshots, logs, unknown fields, mismatched replay,
+changed forecasts and incomplete runs labeled complete. Output is one sanitized
+`fe7-progression-observations.json`, at most 128 KiB, in a fresh empty nonsymlink
+directory. Existing observation manifests and Take modules are unchanged.
+
+After the existing private runner builds the pinned driver and runs the original
+observer to regenerate its verified baseline:
+
+```
+node --test tools/reference/progression-report.test.mjs
+node tools/reference/observe-fe7-progression.mjs reference-roms/fe7-us.gba
+node tools/reference/progression-report.mjs .local-reference/fe7-us/progression-observations.json progression-report/fe7-progression-observations.json
+```
+
+The private same-repository reference workflow now has an independent progression
+job with these commands and the exact one-file artifact path. It uploads only
+the sanitized report, never the raw `.local-reference` tree, states, screenshots
+or ROMs. Take and progression failures do not skip one another.
+A later consumer should inspect `status`, per-case failures, provenance and real
+before/after facts before deriving policies or creating reference comparisons.
+
+## Actual validation
+
+Seven new synthetic decoder/sanitizer/publisher tests pass, including numeric
+field mapping, original single-POW growth, nested raw-data rejection, provenance
+pins, cancellation/replay consistency, partial reports and safe one-file output.
+Both new JavaScript modules pass Node syntax checks; whitespace checks pass.
+No local emulator/browser run was attempted. The workspace lacks the generated
+baseline/ROM/driver; the already authorized private CI runner owns execution.
+The private workflow is wired, but no actual progression run is claimed yet.
+Shared game rules, old saves and runtime assets are unchanged.
+
+
+### Exact serialized-size correction
+
+Both observation capture and artifact publication now call the same validated
+compact serializer. The unchanged 128 KiB limit includes the trailing newline.
+This prevents pretty-printing from expanding an accepted compact report beyond
+the publisher's input limit, as occurred in the separate Take v2 pipeline.
+
+Nine progression tests now pass, including a synthetic report exactly at the
+byte cap that is actually published and reread unchanged, plus a one-byte-over
+rejection. Normal publication also asserts exact compact content and bounded
+file bytes. Observer/validator syntax and whitespace checks pass. This correction
+is not a fresh progression emulator result; the independent private progression
+job still supplies the actual execution evidence. No Take files, workflow or
+shared rules were edited in this follow-up.

@@ -1,0 +1,118 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, writeFile, readFile, readdir, symlink, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { ROM_SHA1, MGBA_COMMIT } from "./take-report.mjs";
+import { LAYOUT_COMMIT, LAYOUT_BLOB, REPORT_NAME, PROGRESSION_REPORT_MAX_BYTES, serializeProgressionReport, decodeProgressionUnit, validateProgressionReport, publishProgressionReport } from "./progression-report.mjs";
+const unit = id => {
+  const bytes = Buffer.alloc(0x48), pinfo = Buffer.alloc(0x23), jinfo = Buffer.alloc(5);
+  bytes[0x0b] = id; bytes[8] = 2; bytes[9] = 17; bytes[0x12] = 23; bytes[0x13] = 18;
+  for (let index = 0; index < 6; index++) bytes[0x14 + index] = 5 + index;
+  bytes[0x1e] = 20; bytes[0x1f] = 46;
+  for (let index = 0; index < 8; index++) bytes[0x28 + index] = index + 1;
+  pinfo[4] = 11; jinfo[4] = 7;
+  for (let index = 0; index < 7; index++) pinfo[0x1c + index] = 10 + index;
+  return decodeProgressionUnit(bytes, pinfo, jinfo);
+};
+const fixture = () => ({ schemaVersion: 1, kind: "fe7-progression-exploratory", status: "complete", capturedAt: "2026-11-08T00:00:00.000Z", sourceCommit: null,
+  reference: { game: "FE7", region: "US", route: "Eliwood", difficulty: "Normal", romSha1: ROM_SHA1 },
+  emulator: { version: "0.10.5", sourceCommit: MGBA_COMMIT },
+  provenance: { baselineSha256: "a".repeat(64), historicalManifestSha256: "b".repeat(64), layoutCommit: LAYOUT_COMMIT, layoutBlob: LAYOUT_BLOB },
+  cases: ["melee", "cancel-melee", "lethal-target", "experience-99"].map(id => {
+    const before = [unit(3), unit(135)], after = structuredClone(before);
+    if (id !== "cancel-melee") { after[0].ended = true; after[0].experience = 18; after[0].weaponExperienceSlots[0]++; }
+    return { id, status: "observed", setupChanges: [], inputs: [{ key: id === "cancel-melee" ? "B" : "A", settle: 1800 }],
+      before, forecast: structuredClone(before), after, replayAfter: structuredClone(after),
+      strikes: id === "cancel-melee" ? [] : [{ defender: false, miss: false, damage: 10 }] };
+  }) });
+test("decoder uses verified numeric level EXP WEXP and single-POW growth fields only", () => {
+  const value = unit(3);
+  assert.equal(value.id, 3); assert.equal(value.characterId, 11); assert.equal(value.classId, 7);
+  assert.equal(value.level, 2); assert.equal(value.experience, 17);
+  assert.deepEqual(value.weaponExperienceSlots, [1,2,3,4,5,6,7,8]);
+  assert.deepEqual(value.stats, { hp:18, maxHp:23, pow:5, skl:6, spd:7, def:8, res:9, lck:10 });
+  assert.deepEqual(value.personalGrowth, { hp:10, pow:11, skl:12, spd:13, def:14, res:15, lck:16 });
+  assert.equal(value.inventory.length, 5); assert.deepEqual(value.inventory[0], { itemId:20, uses:46 });
+  assert.throws(() => decodeProgressionUnit(Buffer.alloc(0x49), Buffer.alloc(0x23), Buffer.alloc(5)));
+});
+test("strict sanitizer accepts synthetic derived facts without mutating them", () => {
+  const report = fixture(), before = JSON.stringify(report);
+  assert.equal(validateProgressionReport(report), report); assert.equal(JSON.stringify(report), before);
+});
+test("rejects raw fields at every permitted nested observation boundary", () => {
+  for (const key of ["rom", "bytes", "state", "screenshot", "log", "source"]) for (const location of [
+    report => report, report => report.provenance, report => report.cases[0], report => report.cases[0].before[0],
+    report => report.cases[0].forecast[0].stats, report => report.cases[0].after[0].personalGrowth,
+    report => report.cases[0].after[0].inventory[0], report => report.cases[0].strikes[0], report => report.cases[0].inputs[0]
+  ]) { const report = fixture(); location(report)[key] = [1,2,3]; assert.throws(() => validateProgressionReport(report)); }
+});
+test("rejects altered source pins, unsupported cases, missing slots and false replay or forecast claims", () => {
+  const changes = [
+    r => { r.provenance.layoutBlob = "c".repeat(40); }, r => { r.reference.romSha1 = "d".repeat(40); },
+    r => { r.emulator.sourceCommit = "e".repeat(40); }, r => { r.cases[0].id = "promotion"; },
+    r => { r.cases[0].before[0].weaponExperienceSlots.pop(); }, r => { r.cases[0].before[0].inventory.pop(); },
+    r => { r.cases[0].forecast[0].experience++; }, r => { r.cases[0].replayAfter[0].experience++; },
+    r => { r.cases[1].strikes = [{defender:false, miss:false, damage:0}]; },
+    r => { r.cases[0].inputs[0].key = "write8"; }, r => { r.cases[0].inputs[0].settle = 999999; },
+    r => { r.cases.push(r.cases[0]); }, r => { r.cases[0].before[1].id = 3; },
+  ];
+  for (const change of changes) { const report = fixture(); change(report); assert.throws(() => validateProgressionReport(report)); }
+});
+test("partial failures retain bounded earlier data but cannot become a complete run", () => {
+  const report = fixture(); report.status = "partial"; report.cases[3].status = "probe-error";
+  report.cases[3].after = []; report.cases[3].replayAfter = []; validateProgressionReport(report);
+  report.status = "complete"; assert.throws(() => validateProgressionReport(report));
+});
+test("publisher writes one safe file and refuses raw siblings, symlinks and re-publication", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "fe7-progression-report-"));
+  try {
+    const source = join(temporary, "input.json"), target = join(temporary, "safe", REPORT_NAME);
+    await writeFile(source, JSON.stringify(fixture())); await publishProgressionReport(source, target);
+    assert.deepEqual(await readdir(join(temporary, "safe")), [REPORT_NAME]);
+    const output = await readFile(target, "utf8");
+    assert.equal(output, serializeProgressionReport(fixture()));
+    assert(Buffer.byteLength(output) <= PROGRESSION_REPORT_MAX_BYTES);
+    assert.equal(output.split("\n").length, 2);
+    assert.deepEqual(JSON.parse(output), fixture());
+    await assert.rejects(() => publishProgressionReport(source, target));
+    await mkdir(join(temporary, "unsafe")); await writeFile(join(temporary, "unsafe", "raw.state"), "fixture");
+    await assert.rejects(() => publishProgressionReport(source, join(temporary, "unsafe", REPORT_NAME)));
+    await symlink(source, join(temporary, "link.json"));
+    await assert.rejects(() => publishProgressionReport(join(temporary, "link.json"), join(temporary, "other", REPORT_NAME)));
+    await assert.rejects(() => publishProgressionReport(source, join(temporary, "wrong.json")));
+  } finally { await rm(temporary, { recursive: true, force: true }); }
+});
+test("observer keeps its bounded controlled setup separate from ordinary A/B inputs", async () => {
+  const source = await readFile("tools/reference/observe-fe7-progression.mjs", "utf8");
+  assert.match(source, /"experience-99"/); assert.match(source, /entry\.setupChanges\.push/);
+  assert.match(source, /entry\.inputs\.push/); assert.match(source, /entry\.replayAfter = await resolve/);
+  assert.doesNotMatch(source, /ref\.call\(|ref\.capture\(/);
+});
+
+
+test("exact compact byte cap includes the newline and rejects expansion beyond it", async () => {
+  // Synthetic permitted version suffix fills the limit without adding raw or
+  // unknown fields. It is not an emulator identity observed in a real run.
+  const report = fixture(); report.emulator.version = "0.10.5+";
+  const room = PROGRESSION_REPORT_MAX_BYTES - Buffer.byteLength(`${JSON.stringify(report)}\n`);
+  report.emulator.version += "x".repeat(room);
+  const output = serializeProgressionReport(report);
+  assert.equal(Buffer.byteLength(output), PROGRESSION_REPORT_MAX_BYTES);
+  assert(Buffer.byteLength(`${JSON.stringify(report, null, 2)}\n`) > PROGRESSION_REPORT_MAX_BYTES);
+  const temporary = await mkdtemp(join(tmpdir(), "fe7-progression-limit-"));
+  try {
+    const source = join(temporary, "input.json"), target = join(temporary, "safe", REPORT_NAME);
+    await writeFile(source, output); await publishProgressionReport(source, target);
+    assert.equal((await readFile(target)).byteLength, PROGRESSION_REPORT_MAX_BYTES);
+    assert.equal(await readFile(target, "utf8"), output);
+  } finally { await rm(temporary, { recursive: true, force: true }); }
+  report.emulator.version += "x";
+  assert.throws(() => serializeProgressionReport(report), /serialized byte limit/);
+});
+
+test("observer uses the same validated compact writer as the publisher", async () => {
+  const source = await readFile("tools/reference/observe-fe7-progression.mjs", "utf8");
+  assert.match(source, /writeFile\([^;]*serializeProgressionReport\(report\)/);
+  assert.doesNotMatch(source, /JSON\.stringify\(report/);
+});

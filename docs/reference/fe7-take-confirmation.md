@@ -64,3 +64,30 @@ changing passenger coordinate/ended rules or adding recorded-outcome comparisons
 The next report must distinguish verified changes from unresolved selection,
 capacity, donor/passenger and action-economy variants; it must not declare all
 Take/Give/repeated Trade/carrier behavior complete.
+
+## First v2 run and compact-file repair
+
+[Run 42429226910](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42429226910)
+at `d56b864` completed all seven bounded observations, then failed the sanitizer's
+physical input-file limit. No derived report was uploaded, and the ephemeral
+reference directory was cleaned. This is a failed evidence publication gate,
+not a usable new observation artifact or confirmed shared-rule discrepancy.
+
+The writer checked compact JSON against 1 MiB, then expanded it with indentation.
+The observer and publisher now both use `serializeTakeReport`, which validates
+and writes the same compact JSON bytes. The 1 MiB physical input and validated
+output limit is unchanged. A synthetic v2 fixture above 95% of that limit proves
+that compact observation bytes publish unchanged while their old indented form
+exceeds the cap and is rejected. A genuinely oversized compact report remains
+rejected. No raw state, unexpected field, symlink or extra output file is allowed.
+
+The reference workflow now has independent Take and progression jobs. Its
+boundary test checks both exact job IDs, each private/same-repository guard,
+each non-persisted checkout, one sanitized upload per job and the two exact
+known single-file artifact paths. It does not authorize arbitrary uploads.
+
+Local validation: **10 Take report tests** pass, including the near-limit
+reproduction, plus **9 progression report tests** in the combined run. Observer
+and sanitizer syntax/diff checks pass. Existing Take/rules/save fixtures still
+pass **59 tests**; no gameplay rule was changed. Publish this repair and inspect
+a fresh sanitized v2 report before changing passenger position or acted flags.

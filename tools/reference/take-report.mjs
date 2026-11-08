@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 export const ROM_SHA1 = "c735fdbb9e8abe19e0c6a44708df19acc962e204";
 export const MGBA_COMMIT = "26b7884bc25a5933960f3cdcd98bac1ae14d42e2";
 export const REPORT_NAME = "fe7-take-observations.json";
+export const MAX_REPORT_BYTES = 1024 * 1024;
 const exact = (value, keys) => { assert(value && typeof value === "object" && !Array.isArray(value)); assert.deepEqual(Object.keys(value).sort(), [...keys].sort()); };
 const integer = (value, max = 255) => assert(Number.isInteger(value) && value >= 0 && value <= max);
 const bool = value => assert.equal(typeof value, "boolean");
@@ -91,18 +92,24 @@ export function validateTakeReport(report) {
     });
   });
   if (report.status === "complete") assert(report.cases.length > 0 && report.cases.every(entry => entry.status === "observed"));
-  assert(Buffer.byteLength(JSON.stringify(report)) <= 1024 * 1024, "Report exceeds the bounded derived-fact limit");
+  assert(Buffer.byteLength(JSON.stringify(report)) <= MAX_REPORT_BYTES, "Report exceeds the bounded derived-fact limit");
   return report;
+}
+/** Use the same bounded bytes for observation output and artifact publication.
+ * Pretty-printing can expand a valid compact report beyond the file-size cap. */
+export function serializeTakeReport(report) {
+  validateTakeReport(report);
+  return JSON.stringify(report);
 }
 export async function publishTakeReport(input, output) {
   assert.equal(basename(output), REPORT_NAME);
   const inputStat = await lstat(input);
-  assert(inputStat.isFile() && !inputStat.isSymbolicLink() && inputStat.size <= 1024 * 1024);
+  assert(inputStat.isFile() && !inputStat.isSymbolicLink() && inputStat.size <= MAX_REPORT_BYTES);
   const report = validateTakeReport(JSON.parse(await readFile(input, "utf8")));
   await mkdir(dirname(output), { recursive: true });
   assert(!(await lstat(dirname(output))).isSymbolicLink());
   assert.deepEqual(await readdir(dirname(output)), [], "Refuse a report directory containing any other files");
-  await writeFile(output, `${JSON.stringify(report, null, 2)}\n`, { flag: "wx" });
+  await writeFile(output, serializeTakeReport(report), { flag: "wx" });
   assert.deepEqual(await readdir(dirname(output)), [REPORT_NAME]);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
