@@ -1,7 +1,7 @@
 # Plan the two condition model corrections
 
-Status: **plan independently cleared; Package A is implemented but needs a
-review correction. Package B has not started.**
+Status: **Package A is implemented, independently verified and review-cleared
+within its synthetic scope. Package B is ready for separate implementation.**
 November 8, 2026, private PR6, `codex/phase-transaction-continuation`.
 Current goal: correct two source-incompatible assumptions in the isolated
 synthetic witness, without turning it into a real reader or full producer.
@@ -14,15 +14,21 @@ Independent read-only plan review cleared immutable
 effect authorization must use the invocation responsible for the executed
 edge before it is popped, including effect-bearing returns. Exposing a live
 outer frame cannot authorize effects from an ended frame's closing receipt.
-The parent has assigned Package A only; Package B awaits A's separate tests
-and independent implementation review.
+Package A has completed its separate tests and independent implementation
+review. Package B may now proceed within the same reviewed synthetic scope.
 
 At implementation `da2b909`, independent isolated checks passed 313 Node tests,
 1,786 unit tests, types and the guarded build. Subsequent source review found
 a rejected-receipt ordering defect: an invalid interrupt return can leave a
 normal invocation-completion fact before the same receipt's exception validation
-fails. This must be reproduced and corrected before Package A is cleared.
-Passing suites do not close the review finding or authorize Package B.
+fails. Four failing regressions preserved that defect. Correction `18b027e`
+validates the prospective exception transition before publishing receipt facts.
+Independent re-review reproduced both original leaks as fixed, checked six
+additional malformed/context cases and compatibility paths, and found no
+remaining must-fix. Independent isolated verification on that exact correction
+passed **319 Node tests**, **1,786 unit tests / 113 files**, TypeScript and the
+guarded **142-file release build**. These checks clear Package A's synthetic
+scope only, not any real reader, observer or live gameplay.
 
 ## Starting evidence and scope
 
@@ -245,7 +251,7 @@ review before implementation and again before accepting the result.
 - [x] Inspect current guidance, source model, exact schemas and regression tests.
 - [x] Record the two bounded corrections, compatibility and focused acceptance.
 - [x] Parent obtained independent review of this plan before implementation.
-- [ ] Implement Package A with failing-then-passing focused tests; review it.
+- [x] Implement Package A with failing-then-passing focused tests; review it.
 - [ ] Commit/test/review Package B separately without weakening Package A or
       report guarantees, then obtain combined independent checks.
 - [ ] Run `node --test tools/reference/condition-schedule-*.test.mjs`, then the

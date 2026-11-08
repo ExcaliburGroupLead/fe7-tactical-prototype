@@ -1,16 +1,36 @@
 # Implement the finite condition witness model
 
-Status: **original witness model independently reviewed; Package A lifetime
-correction implemented and locally tested, with independent review pending**. Branch `codex/phase-transaction-continuation`,
+Status: **Package A lifetime correction independently verified and
+review-cleared within its synthetic scope; Package B is next**. Branch `codex/phase-transaction-continuation`,
 private draft PR6. The reviewed design is the
 [observation plan](fe7-condition-schedule-observation-plan.md) at
 `24283957b93c27ee365c03119e426f061d493c38`.
 
-The completed implementation is local commit
+The original baseline implementation is local commit
 `a089dae043b9fd07d0bbde9d171019357e582fcf`, published by the parent as
 `0124115397b4d4cc69735cfcef51fcfbc1bb6051`. The parent verified all 445 tracked
 blobs and modes between those revisions. This document finalizes the record;
 it does not change code or establish real FE7 acceptance.
+
+## Latest Package A acceptance within the synthetic scope
+
+Corrected local implementation `18b027e90b81dbb9954d11e7d5a249f9df45693a` is
+published as `9ec8914a4c9467b7e5a003e4be1836ab8a980189`. Independent re-review
+found no remaining must-fix. Both rejected-return reproductions preserve the
+open invocation and prior parent lock; six additional malformed/context cases
+publish no invalid receipt facts. Compatibility checks preserve existing valid
+IRQ/unwind behavior without approving new exception paths.
+
+Independent isolated checks at that exact implementation passed **319/319 Node
+report/gate tests**, **1,786/1,786 unit tests across 113 files**, TypeScript and
+the guarded **142-file release build**. Logs are
+`/tmp/fe7-package-a-18b-reports.log`, `/tmp/fe7-package-a-18b-units.log` and
+`/tmp/fe7-package-a-18b-build.log`. The focused synthetic suite is **116/116**.
+The existing large-chunk warning remains. Historical failures and earlier
+checks below are retained, not promoted to current acceptance.
+
+Next is the separately reviewed Package B timing correction. No real reader,
+full producer, native/browser/reference execution or live FE7 proof is accepted.
 
 ## Package A lifetime correction (November 8, 2026)
 
@@ -205,10 +225,10 @@ observe-only evidence rather than weakening ancestry or completion rules.
 
 ## Remaining gates and restart
 
-The machine-anchor audit is underway. It must resolve source-supported entries,
-returns, branches, event/frame semantics and teardown relationships before a
-real adapter is considered. No guessed anchor manifest or runtime schedule is
-approved here.
+The machine-anchor audit is published and independently source-reviewed. It
+identifies supported entries/returns and concrete unresolved acquisition,
+dispatch, queue and loss bindings. A complete manifest and real adapter are
+still unapproved; no guessed runtime schedule is accepted here.
 
 Still unimplemented or unaccepted: the full five-case kernel-to-report producer;
 real reader/driver/session integration; fixture identity and feasibility; complete
@@ -234,6 +254,7 @@ isolated verifier. All **313 Node report/gate tests**, **1,786 unit tests across
 Logs: `/tmp/fe7-package-a-da2-reports.log`, `/tmp/fe7-package-a-da2-units.log`
 and `/tmp/fe7-package-a-da2-build.log`. The existing large-chunk warning remains.
 The implementation and subsequent docs-only validation record are published;
-all 448 tracked blobs and intended modes were verified. Independent Package A
-source review is still in progress. Package B has not started, and none of
-these checks is native/browser/reference execution or actual FE7 proof.
+all 448 tracked blobs and intended modes were verified. Source review at this
+earlier checkpoint subsequently found the rejected-receipt defect. The current
+corrected acceptance is recorded at the top; these earlier checks are not
+native/browser/reference execution or actual FE7 proof.
