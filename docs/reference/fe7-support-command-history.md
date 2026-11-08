@@ -1,5 +1,20 @@
 # FE7 support command history: source contract and staged proposal
 
+## Active PR5 continuation
+
+The confirmed Trade eligibility correction is now assigned on
+`codex/shared-engine-continuation`, draft PR5, starting at `452039a` in the
+separate shared-engine worktree. PR4's playable candidate is frozen and is not
+edited by this work. Planned changes are one shared actor/target eligibility
+predicate, its canonical Trade call site, and focused source-derived regressions.
+Reproduce the six wrong ordinary-target cases before changing the rules, then
+check direct/controller and stale-target atomicity, sleeping/ended positives,
+the existing first post-Take own-passenger path, fixed/progression saves and
+unchanged inventory/history behavior. The pinned availability/target routines
+were re-read in full for this continuation. No new session history or adjacent
+carrier-passenger target is authorized. Tests, TypeScript and guarded build are
+pending for the new correction; no browser/emulator run is planned.
+
 Reviewed November 8, 2026, on `codex/got-integrated-build`. Initial history
 contract `553a857` and defect report `9d2b95f` were documentation only. The later
 scoped Take donor correction below changes `canTake` and its focused tests, but
