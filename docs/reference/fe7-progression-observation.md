@@ -301,3 +301,36 @@ WEXP0x20, plus class base weapon ranks0x2c..0x33. Do not reverse-solve these fro
 observed+1/+2. Full EXP comparisons additionally need finalBoss combined
 attribute0x01000000 and positive-damage battle flag0x7c. These metadata are not
 silently assumed by the isolated growth job and do not block its execution.
+
+### Actual isolated growth execution accepted
+
+Run [42432309864](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42432309864),
+job `128583682222`, succeeded at branch head
+`6b4463260e231ac5f3a0e9f51c2dd4edc755229f` (report PR merge source
+`0fdf9479fcf46bdda9df8e910d83e65f200cfe79`). Artifact `13598091186` contains only
+the sanitized growth report. JSON SHA256:
+`5897ff7976ffeb17c7f38d27d7dbe3d0bcdf4a8dffb83cf8a46a3d393e14e9c2`.
+All five probes pass the strict validator, exact growth replay and unique RNG
+state-match proof. Each separately sampled21-return NextRN stream matches the
+pinned three-word recurrence. Actual results, in HP/POW/SKL/SPD/DEF/RES/LCK order:
+
+- Zero rates:21 draws, gains `[0,0,0,0,0,0,0]`.
+- All100:7 draws, gains `[1,1,1,1,1,1,1]`.
+- All100 at caps:7 draws, gains `[0,0,0,0,0,0,0]`.
+- First-retry success:8 draws, gains `[1,0,0,0,0,0,0]`.
+- Boosted zero base rates:21 draws, gains `[0,0,0,0,0,0,0]`.
+
+The common controlled initial state is `[1,9029,43981]`. Its first seven
+percent draws are49,30,82,28,81,60,59; the eighth is11, and the fourteenth is4.
+Thus the retry-HP case terminates after the eighth draw, while boosted-zero
+continues through21 despite a retry draw below5. All records advance level2→3
+and EXP100→0. The isolated routine leaves HP/maxHP fields unchanged and writes
+separate gain fields; normal combat's actual HP/maxHP application remains the
+separate already recorded99-EXP case.
+
+This establishes the sampled isolated cap/retry/consumption behavior with actual
+ROM execution, not merely an authored expectation. It does not imply a normal
+input instruction trace, complete RNG equivalence across all seeds, red-unit
+caps, every retry position, or staff/promotion acceptance. Next: independent
+source-policy comparisons using these recorded inputs, and capture missing
+combat reward metadata without inferring values from observed totals.

@@ -2,6 +2,8 @@
 
 ## Latest validation checkpoint
 
+Staff policy follow-up: source checkpoint `6d50f72` adds explicit ordinary staff EXP and WEXP helpers, keeping pre-use cost separate from post-use item WEXP. No staff metadata or live rewards are inferred. Exact isolated checks pass **837/837 unit tests across 74 files**, TypeScript and the guarded **142-file build**. The preceding progression/UI/probe checkpoint is remotely verified at `6b44632`; exact-head browser CI remains pending behind the active prior run. Promotion is still an evidence inventory, not an implemented system.
+
 Earlier chronological results below remain historical, not current-head acceptance.
 
 - All seven jobs at `f683558` succeeded in [run 42430257707](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42430257707). Tower source/package each passed 4/4; actual PNG review identified an additional recovery-banner obstruction. Its layout fix and full upper-grid hit assertions are committed but not yet browser-validated.

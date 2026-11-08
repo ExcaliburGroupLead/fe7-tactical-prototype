@@ -7,6 +7,8 @@ Combine PR #2 tactical gameplay, PR #1 visual overhaul and PR #3 authored story/
 
 ## Latest checkpoint: shared progression and acceptance
 
+Staff policy follow-up: source checkpoint `6d50f72` adds explicit ordinary staff EXP and WEXP helpers, keeping pre-use cost separate from post-use item WEXP. No staff metadata or live rewards are inferred. Exact isolated checks pass **837/837 unit tests across 74 files**, TypeScript and the guarded **142-file build**. The preceding progression/UI/probe checkpoint is remotely verified at `6b44632`; exact-head browser CI remains pending behind the active prior run. Promotion is still an evidence inventory, not an implemented system.
+
 This summary supersedes the older chronological check results below.
 
 - `f683558` passed all seven private browser/build jobs: source and immutable-package tactics, story/tutorial and canonical tower, plus validation. Actual tower PNG review then found a corrupt-save recovery notice overlapping the upper grid despite green tests. The notice now participates in measured layout; strengthened upper-route hit tests require a new browser run.

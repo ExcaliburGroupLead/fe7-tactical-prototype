@@ -121,3 +121,79 @@ calculator. Likewise uncaptured final-boss/resolver flags are not silently
 fabricated to label a full combat-EXP comparison runtime-proven. The observed
 lethal total30 remains evidence, with its complete input comparison pending.
 The observer has the precise additional capture request.
+
+## Ordinary staff rewards: source-derived, not runtime-observed
+
+New `staffRewards.ts` stays disconnected from live actions and catalog defaults.
+Source routines in the same pinned asm/code.s:
+
+- `func_08029FF8` (08029FF8) checks `CanBattleUnitGainExp`; ordinary player
+  EXP255 is disabled. A first battle-hit flag bit2 yields1. Otherwise it uses
+  `GetItemCostPerUse` (08017454), truncates cost/20 and adds10; promoted units
+  halve that result with truncation; final cap100. Halving precedes the cap.
+  The item cost is an unsigned16-bit table field at item offset0x1a.
+- `func_08029F7C` (08029F7C) suppresses processing when play flag0x80 is set.
+  Its staff-attribute branch increments the player's WEXP counter exactly
+  once before computing staff EXP, updating the EXP byte and invoking the
+  same level-growth routine. The counter increment does not depend on staff
+  success or non-disabled EXP. Its separate category12 non-staff20EXP branch
+  is not covered by these helpers.
+- `InitBattleUnit` (080285D4) zeroes both battle WEXP counters. Thus an ordinary
+  initialized staff branch contributes one count, not a successful-hit count
+  and not the terminal combat-hit extra count.
+- `func_0802A5EC` (0802A5EC) calls the staff reward routine **before** invoking
+  `GetItemAfterUse` and writing the depleted item to battle offset0x48 and
+  inventory. Later `GetBattleUnitUpdatedWeaponExp` reads the post-use item.
+  Consequently pre-use staff cost and post-use WEXP item value are different
+  metadata stages. A broken staff must not be silently assigned its former
+  item's WEXP value. Final-use behavior needs an actual reference capture.
+
+`calculateFe7StaffExperience` requires player status, committed EXP, promotion,
+recorded miss flag, explicit play suppression and pre-use cost. Special bm
+flag0x40 behavior is excluded, not guessed from mode labels. The function does
+not validate staff usability, targets, remaining uses, effect or category.
+`calculateFe7StaffWeaponExperience` reuses the common rank arithmetic with
+one source-derived staff count; callers must separately establish ordinary
+staff processing and WEXP eligibility and provide post-use item WEXP and
+class/current ranks. EXP255 does not itself disable this WEXP branch.
+
+15 tests pass, including every65536 unsigned cost for promoted/unpromoted
+inputs, ordering at cap thresholds, miss precedence, separate eligibility,
+explicit post-use WEXP, validation and no mutation. Typecheck passes. These
+are source-derived synthetic checks, **not runtime staff validation**.
+
+Smallest actual capture: ordinary successful staff with multiple uses, miss,
+EXP255 actor, promoted actor, and last-use staff. Capture pre-use cost/identity,
+post-use identity/WEXP, actor/class flags, class-base/current ranks, counter,
+miss and suppression flags, EXP/display award and resulting level. Keep
+ordinary interaction captures separate from any isolated direct-call tests.
+No guessed named staff costs or character classes are fixtures.
+
+## Promotion inventory: not an implemented policy
+
+Inspection identifies `UnitPromote` (08029818) and callers `func_0802CBAC`
+(0802CBAC) and `func_0802CC88` (0802CC88). These establish a starting contract,
+not authority to enable promotion or infer its eligibility:
+
+- Resolve the actual class link JInfo.jid_promote through GetJobInfo. A missing
+  link, inferred class-name relationship or arbitrary GoT class is insufficient.
+- The core routine adds promoted-class bonuses to HP/POW/SKL/SPD/DEF/RES from
+  JInfo0x22..0x27 and clips against the promoted-class corresponding caps.
+  LCK is not among those bonus additions. No separate STR/MAG axis exists.
+- Each weapon slot subtracts old class base, switches class, then adds new
+  class base and caps at251. The subtraction is stored as a byte before the
+  addition, so malformed below-base inputs must not be normalized silently.
+- Level becomes1 and EXP0. This routine itself does not add an equivalent
+  currentHP increment. That is not yet a verified final promotion HP policy.
+- Caller0802CBAC takes an optional inventory slot, records before/after battle
+  units and comparative deltas, optionally sets status0x40, and consumes the
+  selected promotion item. Caller0802CC88 follows another presentation path.
+  These paths must be reconciled with final unit application before rollout.
+
+Remaining evidence: ordinary item/menu eligibility and required-level rules;
+class/item/route-specific restrictions; actual old/new class tables, bonuses,
+caps and base ranks; single-S behavior across promotion; final currentHP and
+status/inventory effects for injured/full/capped units; level/EXP reset;
+failed/cancelled action atomicity; save/load and campaign profile mapping.
+No default level10 rule, promotion choice, item consumption, healing or class
+transition has been implemented from this inventory.
