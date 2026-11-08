@@ -2,6 +2,16 @@
 
 ## Latest validation checkpoint
 
+- Give implementation `13c6493`: **1,055/1,055 units across88 files**, TypeScript
+  and guarded142-file build pass. New normal-input browser cases are authored
+  and discovered, not executed. Remaining transfer/Canto caveats stay explicit.
+- Exact9135f61 canonical tower source/package each pass **4/4**; actual
+  desktop/touch grid, movement, command, portrait, journal/pause, recovery/menu
+  and ending PNGs are inspected with no new defect. Artifacts13602103598 and
+  13602543831; package SHA256
+  `d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17`.
+  Story/progression jobs remain active, so complete browser acceptance is not claimed.
+
 - Latest isolated code `d6305cf`: **1,044/1,044 units across86 files**,
   **151/151 report/gate tests**, TypeScript and guarded142-file build pass.
   New poison queue/HP helpers do not connect live scheduling, RNG or death effects.

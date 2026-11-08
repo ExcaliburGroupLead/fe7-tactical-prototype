@@ -160,3 +160,17 @@ export function isOwnCarriedPassenger(state: GameState, actorId: string, targetI
     target.carriedBy === actorId && !target.rescuedUnitId && target.stats.hp > 0 && !target.defeated &&
     actor.faction === state.phase && target.faction === state.phase);
 }
+
+/** Source Give receiver filter, restricted to supported own-phase passengers.
+ * Does not require an unacted receiver. Action layer checks adjacency/phase. */
+export function canGive(state: GameState, donorId: string, receiverId: string): boolean {
+  const donor = state.units[donorId], receiver = state.units[receiverId];
+  const passenger = donor?.rescuedUnitId ? state.units[donor.rescuedUnitId] : undefined;
+  return Boolean(donor && receiver && passenger && donorId !== receiverId && receiverId !== passenger.id &&
+    isOnMap(donor) && isOnMap(receiver) && !donor.hidden && !receiver.hidden && isAlive(passenger) &&
+    donor.faction === receiver.faction && passenger.faction === state.phase &&
+    passenger.carriedBy === donorId && !passenger.rescuedUnitId && !receiver.rescuedUnitId &&
+    !receiver.statuses.some(s => s.type === 'sleep' || s.type === 'berserk') &&
+    !receiver.supply && !state.classes[receiver.classId].supply &&
+    calculateAid(state, receiverId) >= passenger.stats.con);
+}

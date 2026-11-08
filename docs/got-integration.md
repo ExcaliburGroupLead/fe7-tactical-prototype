@@ -47,6 +47,26 @@ Only later proved documentation-only changes can skip repeated observations. A f
 acceptance head must force all eight actual observers; skips never count as new
 acceptance. Browser/build acceptance is unchanged.
 
+### Shared Give implementation checkpoint
+
+`13c6493` adds bounded Give through original actions/controller and both views:
+exact-faction receiver, inclusive capacity, explicit class/unit Supply metadata,
+reciprocal transfer, retained command and existing finish/Canto. New transfer
+history is independent of first-Trade allowance and does not infer historical
+save state. Move/Equip can precede transfer; committed Trade and ambiguous
+legacy committed states conservatively block Give/Take. Source-legal
+Trade→transfer is withheld pending a fuller command-history contract.
+No post-Give Trade entitlement is invented. Progression Give commits no reward
+or RNG draw. Existing source Canto gap (remaining movement versus affordable
+adjacent step) is being corrected separately; this checkpoint does not claim it.
+
+Full **1,055 tests across88 files**, types and guarded142-file build pass.
+Real-input Give cases are authored/discovered, not executed. Exact9135f61
+canonical tower acceptance is now **8/8** with actual desktop/touch source and
+package screenshots reviewed; no new defect found. Story and progression jobs
+remain active. See [Give contract](reference/fe7-give-contract.md) and
+[canonical verification](got-canonical-tower.md).
+
 ### Remaining work and restart
 
 Code publication is verified at `9135f61`; plan-only follow-up is `003fbf8`.

@@ -387,3 +387,26 @@ unchanged. Gameplay/test/assertion budgets and retries are unchanged. TypeScript
 four-case canonical discovery and diff checks pass. This is an infrastructure
 budget correction, not a recovered source acceptance pass: exact-head CI must
 still execute the previously unstarted desktop flow. No local browser ran.
+
+### Source startup recovery and exact-head visual acceptance (November 8)
+
+At `9135f61cfd9d818cca9b34cd4344b5fe47c0ac81`, [integrated run
+42443683451](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42443683451)
+passed all four source canonical cases (job `128618291899`, 3.7 minutes) and
+all four immutable-package cases (job `128618291933`, 3.0 minutes). The source
+desktop route actually executed, closing the earlier browser-startup gate for
+this head. No gameplay budget, assertion, retry or runtime rule was weakened.
+The verified package has 142 production files and 149 packaged files; SHA-256:
+`d63d03a42a55f6957b89552859801aa16fc2c2988fe65eb75490b92d2d9b1e17`.
+
+Reviewed actual desktop and native-touch PNGs from small source artifact
+`13602103598` and package artifact `13602543831`: initial grid, movement preview,
+window command, portrait exchange, completed listening, journal, pause,
+protected-save warning/recovery menu and unchanged ending. The board and controls
+fit, the save warning stays below the tactical controls, and recovery remains
+reachable in the bounded Menu. Twenty-three of the 24 corresponding source and
+package PNG files are byte-identical; both versions of the remaining mobile
+ending were inspected and show the same correct layout. No canonical defect was
+found. This does not establish physical-device Safari acceptance, deployment,
+completion of the separate legacy climb, or later-head acceptance. At this
+checkpoint the source/package story jobs in the same run are still active.

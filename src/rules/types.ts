@@ -42,6 +42,8 @@ export interface ClassDefinition {
   name: string;
   movementType: MovementType;
   tags: string[];
+  /** Explicit authored combined-attribute component; no class-name inference. */
+  supply?: boolean;
   mounted?: boolean;
   canto?: boolean;
   gender?: "male" | "female";
@@ -121,6 +123,7 @@ export interface Unit {
   rescuedUnitId?: string;
   carriedBy?: string;
   statuses: Status[];
+  supply?: boolean;
   ai?: AiConfig;
   hidden?: boolean;
   defeated?: boolean;
@@ -167,6 +170,8 @@ export interface GameState {
     committed: boolean;
     /** Explicit new Take exchange allowance; absent on historical activations. */
     postTakeTrade?: boolean;
+    /** New Take/Give partial-action history; absent on historical saves. */
+    transferUsed?: true;
     canto?: { origin: Position; movementSpent: number };
   };
   log: string[];

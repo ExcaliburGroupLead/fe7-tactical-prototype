@@ -25,7 +25,7 @@ export const originalModeTitles: Record<BattleController["mode"], string> = {
   "trade-target": "Trade partner", "trade-own": "Offer an item", "trade-other": "Receive an item",
   "trade-confirm": "Confirm trade", "rescue-target": "Rescue an ally", "rescue-confirm": "Confirm rescue",
   "drop-target": "Choose a drop tile", "drop-confirm": "Confirm drop",
-  "take-target": "Choose a carrier", "take-confirm": "Confirm Take"
+  "take-target": "Choose a carrier", "take-confirm": "Confirm Take", "give-target": "Choose a receiver", "give-confirm": "Confirm Give"
 };
 
 export function originalObjectiveText(state: GameState): string {
@@ -67,6 +67,7 @@ export function originalCommandNote(control: BattleController): string {
     return `${unit.name}: ${name(unit, control.tradeUnitSlot!)} ↔ ${other.name}: ${name(other, control.tradeTargetSlot!)}. Confirm commits this exchange and movement; commands remain available.`;
   }
   if (mode === "rescue-confirm" && targetId) return `Carry ${state.units[targetId].name}? The passenger leaves the map. Skill and Speed are halved while carrying. ${state.classes[unit.classId].canto ? "Remaining movement can be used for Canto." : "This ends the unit's action."}`;
+  if (mode === "give-confirm" && targetId) return `Give ${state.units[unit.rescuedUnitId!].name} to ${state.units[targetId].name}? Confirm commits the transfer and movement; commands remain available.`;
   if (mode === "take-confirm" && targetId) return `Take ${state.units[state.units[targetId].rescuedUnitId!].name} from ${state.units[targetId].name}? Confirm commits the transfer and movement; commands remain available.`;
   if (mode === "drop-confirm" && control.dropPosition) return `Drop ${state.units[unit.rescuedUnitId!].name} at ${originalCoordinate(control.dropPosition)}? A passenger of the current faction ends its action.`;
   if (mode === "command" && state.activation?.postTakeTrade === true) return "Take committed. One first Trade is available with an eligible ally or the carried passenger. Back finishes commands without undoing Take.";
@@ -99,6 +100,7 @@ export function originalCommands(control: BattleController): OriginalViewCommand
     add("inventory", "Items", () => { control.mode = "items"; }, { disabled: !unit.inventory.length });
     add("trade", "Trade", () => control.beginSupport("trade"), { disabled: !control.alliedTargets("trade").length });
     add("rescue", "Rescue", () => control.beginSupport("rescue"), { disabled: !control.alliedTargets("rescue").length });
+    add("give", "Give", () => control.beginSupport("give"), { disabled: !control.alliedTargets("give").length });
     add("take", "Take", () => control.beginSupport("take"), { disabled: !control.alliedTargets("take").length });
     if (unit.rescuedUnitId) add("drop", "Drop", () => control.beginSupport("drop"), { disabled: !control.dropTargets().length });
     const seize: GameAction = { type: "seize", unitId: unit.id };
@@ -112,9 +114,9 @@ export function originalCommands(control: BattleController): OriginalViewCommand
       const action: GameAction = item.itemType === "weapon" ? { type: "equip", unitId: unit.id, itemInstanceId: id } : { type: "useItem", unitId: unit.id, itemInstanceId: id };
       add(`item-${id}`, `${item.itemType === "weapon" ? "Equip" : "Use"} ${item.name}`, execute(action), { itemId: id, detail: `${state.itemInstances[id].uses}/${item.maxUses}`, disabled: Boolean(actionError(state, action)) });
     }
-  } else if (mode === "trade-target" || mode === "rescue-target" || mode === "take-target") {
-    const kind = mode === "trade-target" ? "trade" : mode === "take-target" ? "take" : "rescue";
-    for (const id of control.alliedTargets(kind)) add(`${kind}-${id}`, `${kind === "trade" ? "Trade with" : kind === "take" ? "Take from" : "Rescue"} ${state.units[id].name}`, () => control.clickTile(state.units[id].position), { unitId: id });
+  } else if (mode === "trade-target" || mode === "rescue-target" || mode === "take-target" || mode === "give-target") {
+    const kind = mode === "trade-target" ? "trade" : mode === "take-target" ? "take" : mode === "give-target" ? "give" : "rescue";
+    for (const id of control.alliedTargets(kind)) add(`${kind}-${id}`, `${kind === "trade" ? "Trade with" : kind === "take" ? "Take from" : kind === "give" ? "Give to" : "Rescue"} ${state.units[id].name}`, () => control.clickTile(state.units[id].position), { unitId: id });
   } else if (mode === "trade-own" || mode === "trade-other") {
     const owner = mode === "trade-own" ? unit : state.units[control.targetId!];
     for (const slot of control.inventorySlots(owner.id)) {
@@ -123,7 +125,7 @@ export function originalCommands(control: BattleController): OriginalViewCommand
       const eligible = action ? !actionError(state, action) : control.inventorySlots(control.targetId!).some(targetSlot => !actionError(state, { type: "trade", unitId: unit.id, targetId: control.targetId!, unitSlot: slot, targetSlot }));
       add(`trade-slot-${slot}`, `${owner.name}: ${id ? getItemDefinition(state, id).name : "Empty slot"}`, () => control.chooseTradeSlot(slot), { itemId: id, disabled: !eligible, detail: id ? `${state.itemInstances[id].uses} uses` : "Receive an item" });
     }
-  } else if (["trade-confirm", "rescue-confirm", "drop-confirm", "take-confirm"].includes(mode)) {
+  } else if (["trade-confirm", "rescue-confirm", "drop-confirm", "take-confirm", "give-confirm"].includes(mode)) {
     const kind = mode.split("-")[0];
     add(`confirm-${kind}`, `Confirm ${kind[0].toUpperCase()}${kind.slice(1)}`, () => control.confirmSupport());
   } else if (mode === "drop-target") {

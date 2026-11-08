@@ -42,6 +42,7 @@ export function validateBattleSnapshot(value: unknown, template: GameState, vali
   const units = object(raw.units, "Original roster"), items = object(raw.itemInstances, "Original inventory instances");
   fields(units, Object.keys(template.units)); fields(items, Object.keys(template.itemInstances));
   const battle = value as GameState;
+  for (const cls of Object.values(battle.classes)) requireOriginal(cls.supply === undefined || typeof cls.supply === "boolean", "Invalid class Supply attribute.");
   for (const [id, expected] of Object.entries(template.itemInstances)) {
     const item = object(items[id], "Original item"); fields(item, ["id", "definitionId", "uses"]);
     requireOriginal(item.id === id && item.definitionId === expected.definitionId && integer(item.uses, 0, expected.uses), "Invalid original item identity or durability.");
@@ -49,8 +50,9 @@ export function validateBattleSnapshot(value: unknown, template: GameState, vali
   const occupied = new Set<string>(), owned = new Set<string>();
   for (const [id, expected] of Object.entries(template.units)) {
     const unit = object(units[id], "Original unit");
-    fields(unit, ["id", "name", "faction", "classId", "stats", "position", "inventory", "hasActed", "statuses"], ["equippedItemId", "rescuedUnitId", "carriedBy", "ai", "hidden", "defeated"]);
+    fields(unit, ["id", "name", "faction", "classId", "stats", "position", "inventory", "hasActed", "statuses"], ["equippedItemId", "rescuedUnitId", "carriedBy", "ai", "hidden", "defeated", "supply"]);
     for (const key of ["id", "name", "faction", "classId", "ai"] as const) requireOriginal(equal(unit[key], expected[key]), "Original roster identity or AI changed.");
+    requireOriginal(unit.supply === expected.supply && (unit.supply === undefined || typeof unit.supply === "boolean"), "Original Supply attribute changed.");
     const stats = object(unit.stats, "Original stats"); fields(stats, Object.keys(expected.stats));
     for (const key of Object.keys(expected.stats) as Array<keyof typeof expected.stats>) if (key !== "hp") requireOriginal(stats[key] === expected.stats[key], "Original base stats changed.");
     requireOriginal(integer(stats.hp, 0, expected.stats.maxHp) && typeof unit.hasActed === "boolean", "Invalid original HP or activation flag.");
@@ -86,10 +88,11 @@ export function validateBattleSnapshot(value: unknown, template: GameState, vali
       actor.hasActed && !battle.activation, "Invalid canonical Seize completion.");
   }
   if (raw.activation !== undefined) {
-    const activation = object(raw.activation, "Original activation"); fields(activation, ["unitId", "origin", "movementSpent", "committed"], ["canto", "postTakeTrade"]);
+    const activation = object(raw.activation, "Original activation"); fields(activation, ["unitId", "origin", "movementSpent", "committed"], ["canto", "postTakeTrade", "transferUsed"]);
     requireOriginal(typeof activation.unitId === "string" && Object.hasOwn(units, activation.unitId), "Original activation unit is unknown.");
     const actor = battle.units[activation.unitId];
     requireOriginal(canControl(actor) && actor.faction === battle.phase && typeof activation.committed === "boolean" && integer(activation.movementSpent, 0, actor.stats.mov), "Invalid original active-unit state.");
+    if (activation.transferUsed !== undefined) requireOriginal(activation.transferUsed === true && activation.committed === true && activation.canto === undefined, "Invalid transfer history.");
     if (activation.postTakeTrade !== undefined) {
       requireOriginal(typeof activation.postTakeTrade === "boolean" && activation.committed === true && activation.canto === undefined &&
         !!actor.rescuedUnitId && isOwnCarriedPassenger(battle, actor.id, actor.rescuedUnitId), "Invalid post-Take exchange allowance.");

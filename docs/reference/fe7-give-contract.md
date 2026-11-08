@@ -359,3 +359,52 @@ other-faction expansion, enclosed-Canto correction, new cast mapping or local
 browser/emulator execution is included. Source-derived boundary tests must remain
 distinct from the four runtime-observed cases. Actual-input browser cases will
 be authored for later private CI, not claimed passed locally.
+
+### Implemented shared scope
+
+Give now uses the canonical action transaction, controller target/confirm modes
+and both existing UI adapters. Own-phase passenger transfers are enabled; other-
+phase passenger Give remains explicitly unsupported despite the low-level source
+position rule. Same-faction receiver, inclusive Aid, living/on-map reciprocity,
+receiver sleep/berserk and optional authored unit/class `supply` are checked.
+Supply is an explicit boolean, never inferred from names/tags; absent legacy
+fields are not rewritten as false. Existing authored factories set no new flags.
+
+New Take/Give writes optional `activation.transferUsed: true`. It is distinct
+from first-post-Take Trade, clears at finish/Canto/end and rejects malformed
+snapshot values. Historical saves retain their bytes and no new marker is
+invented. Because an already committed activation without transfer history is
+ambiguous, Take/Give are conservatively unavailable there (including after an
+ordinary Trade). This may withhold a source-legal Trade-then-transfer sequence;
+it does not invent repeat permission. Post-Give Trade remains guarded in the UI.
+
+Give reuses the existing Canto completion predicate: class Canto plus positive
+remaining movement. The source also requires an actually traversable adjacent
+step; enclosed-Canto remains an existing unsupported edge, not validated by this
+package. No broader carrier-coordinate synchronization was changed. Give itself
+sets passenger coordinates to the receiver; the observed cancellation fixture
+returns donor and passenger to their original position without a transfer.
+
+Focused rule coverage includes the four reference-equivalent cases, strict
+legacy/new saves, conservative repeat guards, Supply/status/faction/capacity
+boundaries, resources/penalties and detached three-unit action facts. A complete
+original authored-map Rescue → enemy phase → Give route is rehearsed through
+ordinary controller inputs, with a separate progression-edition reward/RNG/save
+check. Browser desktop/touch cases use the same real map route, including an
+ended receiver, layered Back, reload, Canto cancel and Wait. They are authored
+and discoverable but require actual private CI execution.
+
+Availability detail: an ordinary fresh move or Equip does not commit transfer
+history and still permits Give; an actual new Trade commits the activation and
+is conservatively blocked just like an ambiguous legacy commit. A focused test
+covers both, rather than treating any equipped unit as previously transferred.
+
+Validation for this implementation: full local suite **1054/1054**, TypeScript
+and guarded release build **142 production files** passed before the final
+availability regression; that added regression and final full recount are
+reported with the implementation handoff. Browser discovery finds **10 cases**
+(two receiver states across five configured projects); no browser was launched.
+
+Final availability regression included: **1055/1055 tests across 88 files** and
+TypeScript pass. Guarded build remains the preceding tested 142-file runtime;
+only tests/documentation changed after that build.

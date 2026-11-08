@@ -5,7 +5,7 @@ import { forecastCombat, resolveCombat, resolveCombatDetailed, type WeaponAvaila
 import { makeFixedRandom } from "./random";
 import { movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
-import { isOwnCarriedPassenger, canControl, canRescue, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
+import { isOwnCarriedPassenger, canControl, canRescue, canGive, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
 
 export type GameAction =
   | { type: "equip"; unitId: string; itemInstanceId: string }
@@ -17,6 +17,7 @@ export type GameAction =
   | { type: "staff"; unitId: string; targetId: string; itemInstanceId: string }
   | { type: "trade"; unitId: string; targetId: string; unitSlot: number; targetSlot: number }
   | { type: "rescue"; unitId: string; targetId: string }
+  | { type: "give"; unitId: string; targetId: string }
   | { type: "take"; unitId: string; targetId: string }
   | { type: "drop"; unitId: string; to: Position }
   | { type: "useItem"; unitId: string; itemInstanceId: string }
@@ -40,6 +41,7 @@ function finishNoncombatAction(state: GameState, id: string): void {
   const unit = state.units[id];
   const activation = state.activation ??= { unitId: id, origin: { ...unit.position }, movementSpent: 0, committed: false };
   delete activation.postTakeTrade;
+  delete activation.transferUsed;
   if (state.classes[unit.classId].canto && activation.movementSpent < unit.stats.mov) {
     activation.committed = true;
     activation.canto = { origin: { ...unit.position }, movementSpent: activation.movementSpent };
@@ -149,10 +151,27 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
       finishNoncombatAction(state, id);
       break;
     }
+    case "give": {
+      // Legacy committed activations have no reliable transfer provenance.
+      requireRule(!state.activation?.committed && !state.activation?.transferUsed && state.activation?.postTakeTrade === undefined, "Transfer already used or historical command provenance is unknown");
+      const receiver = alliedTarget(action.targetId);
+      requireRule(canGive(state, id, receiver.id), "This unit cannot give that passenger");
+      const passenger = state.units[unit.rescuedUnitId!];
+      unit.rescuedUnitId = undefined;
+      receiver.rescuedUnitId = passenger.id;
+      passenger.carriedBy = receiver.id;
+      passenger.position = {...receiver.position};
+      passenger.hasActed = true;
+      activation().transferUsed = true;
+      activation().committed = true;
+      break;
+    }
     case "take": {
+      requireRule(!state.activation?.committed && !state.activation?.transferUsed && state.activation?.postTakeTrade === undefined, "Transfer already used or historical command provenance is unknown");
       const donor = alliedTarget(action.targetId);
       requireRule(canTake(state, id, donor.id), "This unit cannot take that passenger");
       const passenger = state.units[donor.rescuedUnitId!];
+      activation().transferUsed = true;
       unit.rescuedUnitId = passenger.id;
       donor.rescuedUnitId = undefined;
       passenger.carriedBy = unit.id;
