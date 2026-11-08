@@ -1,7 +1,7 @@
 # Implement the finite condition witness model
 
 Status: **Package A lifetime correction independently verified and
-review-cleared within its synthetic scope; Package B is next**. Branch `codex/phase-transaction-continuation`,
+review-cleared within its synthetic scope; Package B implementation in progress**. Branch `codex/phase-transaction-continuation`,
 private draft PR6. The reviewed design is the
 [observation plan](fe7-condition-schedule-observation-plan.md) at
 `24283957b93c27ee365c03119e426f061d493c38`.
@@ -11,6 +11,26 @@ The original baseline implementation is local commit
 `0124115397b4d4cc69735cfcef51fcfbc1bb6051`. The parent verified all 445 tracked
 blobs and modes between those revisions. This document finalizes the record;
 it does not change code or establish real FE7 acceptance.
+
+## Package B timing correction (November 8, 2026)
+
+Starting from `0e62bff7c58283b4e3912b44857775405d757679`, implement only
+Package B of the independently cleared [correction plan](fe7-condition-model-correction-plan.md).
+Keep signed resettable raw CPU `cycles`, required private uint32 `timingClock`
+and monotonic synthetic deadline `time` distinct. Successful frame/watchdog
+endpoints belong only after each returning event service. Transient `earlyExit`
+must clear and never proves completion. Preserve strict grouped-command frame
+coverage, every Package A receipt/return guard, public schema, finite errors and
+all caps. Migrate fake fixtures together; missing timing clocks fail closed.
+
+This checkpoint records intent only. Next: failing-first timing regressions,
+scoped implementation, focused/broader Node checks and guarded build, followed
+by independent exact-head verification/review owned by the parent. No new
+validation is claimed. The linked browser harness is unavailable and unnecessary
+for these pure models. No real adapter, producer, new hook, live runtime,
+browser/emulator/CI, dependencies, settings or reference inputs are in scope.
+The parent owns central records and publication; existing untracked artwork,
+scene/session and tower inputs remain untouched. Stop at Package B review handoff.
 
 ## Latest Package A acceptance within the synthetic scope
 
