@@ -143,3 +143,62 @@ implemented. New tower input/reload/ending acceptance is being prepared. Local
 coordinated action-facts checkpoint905ec30 passed694 units, TypeScript and the
 142-file guarded release build. These are local checks, not browser acceptance
 of the new tower or complete shared progression.
+
+## Exact-head tactical and immutable package acceptance (November 8)
+
+At remote `cc1bfda207853d5d12f6983db73afd3147de6735`, private
+[run 42426545367](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42426545367)
+passes **695 unit tests**, exact original-sheet portrait provenance, TypeScript
+and the **142-file** guarded production build. The source tactical job passes
+**32/32** Chromium desktop/touch cases; the immutable packaged tactical job passes
+**30/30**. The two-case difference is deliberate: package configuration excludes
+the old demo/save bridge, whose entry is not shipped, while source checks it.
+
+The package contains **146 served / 149 packaged files**. Its downloaded
+`browser-tactics.json` reports exit 0, all 146 runtime HTTP hashes verified and
+six protected source/reference/master/manifest routes returning 403. The archive
+hash remains `af5fbac4d9da189e3b9dc4123551ce2dd28c20fbbd73e05d40a107ae61353eed`
+after the browser run. This verifies the exact package rather than substituting
+source-server evidence.
+
+Actual screenshots from private artifact `13595849691` were inspected at touch
+portrait and 844-by-390 landscape, including expanded/scrolled secondary details.
+Both units' HP/DMG/HIT/CRIT, weapons and Cancel/Confirm remain visible together.
+This closes the previously recorded essential-value visual gap for this head.
+Screenshot artifact SHA-256:
+`6b1452a7eeb194590074459c7540b55581fc71385167f817294aaf9530112e46`.
+
+At this review, the same run's source and immutable-package **story jobs remain
+in progress**. Dedicated canonical tower tests are not in this head's workflow;
+their new independent gate is being prepared. Later tower/profile changes require
+new acceptance. Physical Mac/Safari/mobile, complete shared mechanics, tutorial
+story choice and hosting approval remain separate open gates. No deployment or
+local browser execution occurred in this evidence review.
+
+### Story package result and actionable failures
+
+The same immutable story job completed afterward: **15/28 passed, 13 failed**
+([job 128569729294](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42426545367/job/128569729294)).
+This prevents calling the complete package accepted. The source story job is
+still running at this checkpoint. The failure log identifies these groups:
+
+- Six tutorial cases navigate `/got-pov.html`, an intentionally unshipped old
+  demo entry, then fail to find `data-pov-screen="prologue"`. Adapt the package
+  fixture to the shipped host/tutorial route without weakening gameplay checks.
+- Two integrated-menu cases wait for the unavailable briefing button
+  `Continue story: Wolves of Winterfell`; reconcile the test with canonical
+  menu navigation and keep the cross-chapter/save-isolation assertions.
+- The desktop legacy Secrets danger/retry case sees two acknowledged lines
+  rather than one at `integrated-story.spec.ts:433`. Investigate actual input
+  timing and release; do not force event state or discard its retry assertion.
+- Two standalone Back/Forward cases read a null legacy Secrets save after
+  navigating to the new canonical default. The pending explicit legacy query
+  repair addresses the test edition mismatch; browser rerun is still required.
+- Both workshop missing-art cases keep `data-sprite="true"`. Their abort glob
+  targets `**/waymar_royce.png`; check production-hashed asset interception before
+  attributing this to runtime fallback logic.
+
+These are diagnoses from exact job logs and local source inspection, not fixes
+or rerun passes. No runtime code changed in this report. The accepted tactical
+screenshots were additionally inspected at 1280-by-1000 desktop, with the same
+complete essentials and choices visible.

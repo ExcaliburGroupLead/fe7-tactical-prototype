@@ -410,3 +410,44 @@ passes **694 unit tests**, TypeScript and guarded release build (**142 files**),
 plus diff checks. No browser or fresh progression ROM check was performed.
 Opt-in progression profile/session infrastructure is the next implementation
 step; these facts alone do not implement EXP/WEXP/growth/promotion policies.
+
+## 11. Opt-in profile/session foundation checkpoint
+
+Recovered and completed November 8, 2026. `src/rules/progression/{types,profile,session}.ts`
+now defines a separate opt-in envelope with explicit trusted profile/content
+versions, bounded personal level/EXP/WEXP, growth identity, acyclic class paths
+and dynamic class/stat limits. Every referenced runtime policy is reported as
+**disabled/pending** by `progressionReadiness`; an ID is not executable code.
+No profile is registered with the game, and no existing save namespace, rule,
+controller or fixed-content validator changes.
+
+The session validator validates declared dynamic fields, then reuses the original
+battle validator against a detached trusted template. Inventory, equipment,
+terrain, roster identity, RNG, occupancy and activation checks remain original.
+Unregistered units remain fixed. Carrying capacity is checked again after dynamic
+stat changes. This establishes bounded legal data, not proof that a level,
+promotion or item cost was earned. Numeric WEXP is retained metadata only; it
+does not yet change static weapon ranks or eligibility. There is no reward,
+growth-roll, promotion-cost or cross-load event-id implementation here.
+
+Creation detaches inputs. Serialization applies original Cancel to a clone so
+uncommitted movement rolls back while committed Rescue/Canto survives; it never
+writes storage or changes live state/RNG. Both serialization and parsing reject
+records exceeding 1,048,576 UTF-16 code units; identifiers are trimmed, nonempty,
+at most 128 code units and exclude object-prototype names. Invalid input throws
+without deleting or rewriting any prior data.
+
+Actual validation: **28 new progression tests** pass across two distinct
+synthetic scenario/profile catalogs, covering round trips, mutation isolation,
+original fixed-save rejection of dynamic stats, declared class paths, cap/version/
+roster/item/RNG rejection, malformed/oversized input, movement rollback, committed
+Wait and Rescue/Canto with carrying-capacity rejection. Together with the existing
+battle-snapshot suite, **46 tests pass**. TypeScript and diff checks pass. Initial
+reference-fixture tests rejected its unnormalized equipped staff; the fixture now
+uses original `normalizeEquipment`, matching playable initialization. No core
+validation was weakened to accommodate it.
+
+Next: obtain the specified FE7 progression observations and policy tables, then
+implement EXP/WEXP/growth/promotion through one atomic original transaction and
+versioned event contract. Browser/ROM execution, earned progression, gameplay
+rank changes and campaign integration were not performed by this checkpoint.

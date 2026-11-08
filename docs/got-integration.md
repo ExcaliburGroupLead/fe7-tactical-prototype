@@ -215,3 +215,20 @@ rollback, reload, three exchanges, unchanged ending and corrupted-save restart.
 See [tower contract and validation](got-canonical-tower.md). Hosting and the
 canonical tutorial decision remain separate. The old platforming route is still
 explicitly available and its unrelated save remains preserved.
+
+
+Progression foundation checkpoint: strict opt-in profile/session serialization
+now has 28 new tests plus 18 existing snapshot tests passing. Two synthetic
+catalogs cover detached data, dynamic class bounds, rollback and committed
+Rescue/Canto. No live EXP/WEXP/growth/promotion policy is enabled or claimed;
+existing canonical save namespaces and battle rules are unchanged.
+
+Exact immutable story acceptance at `cc1bfda` finished **15/28**. Remaining
+failures involve the test-only legacy entry missing from production, stale menu
+and save assertions, production-hashed missing-art interception and a legacy
+listening timing assumption. These need diagnosis and fresh acceptance rather
+than weakened assertions. The tactical package pass is not a whole-game pass.
+The sanitized Take report adds useful real input evidence but differs from our
+provisional passenger-position/ended invariant; immediate command-state
+observations are being added before any rules change. See the validation and
+support evidence records for precise limits and next checks.

@@ -338,3 +338,54 @@ focused Take/reference/save files pass **59 tests** (30 Take, 4 two-trial save,
 TypeScript, guarded release build (**139 runtime files**) and diff checks.
 No new ROM observation, local browser run, push, merge or deploy was performed. Next: recover the exact reference inputs above and resolve the
 unobserved eligibility/transfer/Trade matrix before broadening parity claims.
+
+## Fresh bounded reference evidence (November 8)
+
+Private [run 42426545384](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42426545384)
+at PR head `cc1bfda207853d5d12f6983db73afd3147de6735` completed the pinned reference
+runner. The sanitized report records merge-test source
+`31bf94707d47df5d90bb30b77302a3dd4fae87d6`, FE7 US Eliwood Normal and mGBA 0.10.5
+at the existing pinned source commit. Only derived JSON artifact `13595279844`
+was retrieved; no ROM, raw memory, save state or emulator capture was retrieved.
+Report SHA-256: `5f1f0da29e566451d59d3e86dfb784c752e4dabc46f4d898d3f4355cc0d582b7`.
+The strict report validator accepts it; all six sanitizer/harness-boundary tests
+pass locally. A successful workflow is not a declaration of full mechanics parity.
+
+Seven exploratory cases completed without probe errors. Six positive transfers
+were found: mounted remaining movement, foot receiver, mounted exhausted movement,
+Aid equality, ended donor and ended passenger. The Aid-below case found no transfer
+among eight bounded menu candidates; this is not universal negative eligibility
+proof. These are normal button-input sequences after explicitly logged controlled
+carrier/stat setup, not an unmodified campaign playthrough.
+
+The positive snapshots support these bounded facts:
+
+- Mounted remaining-movement Take retains an unended receiver; Back starts Canto.
+  Foot and exhausted mounted receivers remain unended immediately after Take,
+  then end without Canto on Back.
+- A subsequent Drop succeeds. The foot/exhausted receiver ends; the remaining-
+  movement rider enters Canto. The passenger is no longer carried and is ended.
+- Follow-up candidate inputs exchange inventory between receiver and its carried
+  passenger, preserving the combined item/use multiset. The receiver remains
+  unended; subsequent Back follows the same foot/exhausted/Canto distinction.
+  This provides a concrete Take-to-Trade observation, but not repeated Trade,
+  every trade partner, Give or arbitrary transfer-chain coverage.
+- The ended donor remains ended; the unended donor remains unended. Recorded HP
+  and inventory stay unchanged by the transfer itself.
+
+**Potential rule mismatch requiring a narrower observation:** in all five
+positive cases whose passenger began unended, the after-Take passenger is ended
+and its stored coordinates equal the receiver's destination. The prior bounded
+implementation deliberately preserves the passenger's acted flag and position.
+The report's `before` snapshot is taken before receiver movement/menu entry,
+not immediately before Take confirmation. Therefore it does not isolate whether
+those passenger changes happen during movement/setup normalization or on Take.
+Do not silently change shared rules or label the old provisional behavior as FE7
+parity. Add immediate pre-command and post-confirm snapshots, cancellation and
+stable menu-identity checks, then compare the smallest failing shared fixture.
+
+Still unresolved: empty/nonadjacent donors, occupied/carried receivers, full
+cancel/purity and exact remaining-budget boundaries, other alliances/conditions,
+Give, repeated/multi-partner Trade, carrier death and extra class Canto mapping.
+The current report remains exploratory, and the implementation remains bounded.
+No runtime reducer, reference input or gameplay schema changed in this review.
