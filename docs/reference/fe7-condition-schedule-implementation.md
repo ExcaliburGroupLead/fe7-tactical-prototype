@@ -1,7 +1,8 @@
 # Implement the finite condition witness model
 
 Status: **Package A lifetime correction independently verified and
-review-cleared within its synthetic scope; Package B implementation in progress**. Branch `codex/phase-transaction-continuation`,
+review-cleared within its synthetic scope; Package B implemented and locally
+validated, awaiting independent exact-head verification/review**. Branch `codex/phase-transaction-continuation`,
 private draft PR6. The reviewed design is the
 [observation plan](fe7-condition-schedule-observation-plan.md) at
 `24283957b93c27ee365c03119e426f061d493c38`.
@@ -66,8 +67,22 @@ limit follows. Ordinary below-threshold tape completion remains synthetic only.
 Grouped commands still require exactly one actual video-frame advance per call
 and release keys on failure. Deadline time, all budgets, public result/counter
 keys, redaction, source pins and report coverage remain distinct and unchanged.
-Broader Node suites, scoped syntax/whitespace and guarded build are next;
-independent exact-head verification/review remains parent-owned and pending.
+Implementation checkpoint: `197356c2822a991683c74f181cf8b5ec6d3ea39f`.
+At that exact code checkpoint, **340/340 broader Node report/gate tests** passed
+at `/tmp/fe7-package-b-node.log`; the final focused run is **137/137** at
+`/tmp/fe7-package-b-focused.log`. Scoped syntax and whitespace checks passed.
+`npm run build:release` passed TypeScript and the guarded **142-file release
+build**, including selected runtime-art verification, at
+`/tmp/fe7-package-b-build.log`. The existing large-chunk warning remains.
+No tracked build/runtime file changed; this worker did not rerun the full unit
+suite or run any browser/emulator/reference/CI checks.
+
+Package B stops here for the parent's publication, independent implementation
+review and isolated combined exact-head suites. Restart from the implementation
+checkpoint above and its following docs-only validation record, inspect the
+three owned changed paths, and retain both historical failing logs. No real
+capture/manifest/dispatch/exception coverage, full producer, real adapter or
+three-arm runtime equivalence has been proved. No P3/live-condition gate closes.
 
 ## Latest Package A acceptance within the synthetic scope
 
@@ -86,8 +101,9 @@ the guarded **142-file release build**. Logs are
 The existing large-chunk warning remains. Historical failures and earlier
 checks below are retained, not promoted to current acceptance.
 
-Next is the separately reviewed Package B timing correction. No real reader,
-full producer, native/browser/reference execution or live FE7 proof is accepted.
+Package B timing implementation above now awaits independent verification and
+review. No real reader, full producer, native/browser/reference execution or
+live FE7 proof is accepted.
 
 ## Package A lifetime correction (November 8, 2026)
 
