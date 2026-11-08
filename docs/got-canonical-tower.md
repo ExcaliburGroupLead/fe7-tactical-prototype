@@ -425,3 +425,15 @@ re-viewed the current mobile grid and ending. No new canonical issue was found.
 The separate legacy story passes 28/28 in source and package at this head; its
 new Wolves ending screenshot uncovered an unrelated CSS-order overlap recorded
 in the climb verification document. That follow-up still needs later-head CI.
+
+### Rechecked with the Wolves layout correction (November 8)
+
+At `bf25acdc19b744ac22d61fe5afb5365aeaa90dfd`, run `42449138786` passes
+4/4 source canonical cases (job `128634956694`, 5.5 minutes) and 4/4 package
+cases (job `128634956673`, 3.8 minutes). Package SHA-256 is
+`b6bca06a8acafdd2801539130f541f766a2debc942e64a8dde083d54e67e7349`.
+All 24 source PNGs in artifact `13604878959` and all 24 package PNGs in artifact
+`13604813916` are byte-identical to their respective fully reviewed `9135f61`
+sets. Re-viewed both current mobile endings. No new canonical issue was found;
+this remains exact-head automated Chromium evidence, not physical Safari or
+deployment acceptance.

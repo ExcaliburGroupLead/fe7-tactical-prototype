@@ -8,6 +8,32 @@ The viewport grid, direct movement, paired forecast, turns, on-screen dialogue,
 portraits, distinct narration and Journal are implemented. Accepted heads and
 remaining gates are separated below; no older test pass accepts later code.
 
+## Frozen playable-slice candidate
+
+After Take eligibility correction758e8e3, freeze this PR4 candidate for full
+exact-head browser and nine-observer acceptance. The verified candidate SHA and
+run links live in PR4 metadata. Only a proven acceptance failure should change
+this branch now; each such repair requires another exact-head gate.
+
+The narrow Take correction enforces donor exact-faction and explicit unit/class
+Supply exclusions across direct actions and controller targets. Thirty new
+regressions reproduce fourteen earlier failures. The author's full1304-unit run,
+types and guarded142-file build pass. Final isolated candidate checks and actual
+CI remain required. Rescue alliance, provisional passengers and old saves/history
+remain unchanged.
+
+Independent shared-engine implementation continues in a separate feature branch
+and draft PR, based on this candidate. Live promotion design is committed in
+[the implementation plan](shared-promotion-implementation-plan.md); Company Trials
+v2 stays frozen. Confirmed Trade faction/Supply/Berserk gaps, wider command history,
+condition/fog/death and campaign systems remain explicit continuation work. This
+bounded slice is not complete shared-engine or full-campaign acceptance.
+
+Wolves ending spacing is now accepted atbf25acdc: source/package story28/28 and
+canonical4/4 each, actual fresh desktop/touch endings and >=8px banner gap reviewed.
+The later desktop-observation and Continue-status fixes require current-head
+acceptance. See [candidate handoff](release/PLAYABLE-SLICE-CANDIDATE.md).
+
 ## Latest checkpoint
 
 Current published implementation checkpoint **bb2dc573** (local **9070a0d**) includes the separate **Company Trials: Progression** edition and

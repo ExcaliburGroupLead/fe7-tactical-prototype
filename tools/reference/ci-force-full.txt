@@ -1,1 +1,2 @@
-Initial force-full marker. Change this file in the final target commit to require all nine observations.
+Playable-slice acceptance candidate after the Take donor correction, 2026-11-08.
+Require all nine actual observers; no documentation-only waiver for this candidate.

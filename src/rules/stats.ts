@@ -112,16 +112,18 @@ export function canRescue(state: GameState, rescuerId: string, targetId: string)
   );
 }
 
-/** Take capability reuses the shared Rescue capacity/alliance invariants.
+/** Take donor eligibility uses exact faction and excludes donor Supply,
+ * matching FE7 08023EF8. Passenger safety/capacity bounds remain independent.
  * Adjacency, acting phase and action economy are checked by the action layer.
  * Only the positive transfer/retained-command path is directly FE7-observed;
- * the inherited eligibility bounds are recorded separately in the ledger. */
+ * source-derived and provisional bounds remain separately documented. */
 export function canTake(state: GameState, receiverId: string, donorId: string): boolean {
   const receiver = state.units[receiverId], donor = state.units[donorId];
   const passenger = donor?.rescuedUnitId ? state.units[donor.rescuedUnitId] : undefined;
   return Boolean(receiver && donor && passenger && receiver.id !== donor.id && passenger.id !== receiver.id &&
     isOnMap(receiver) && isOnMap(donor) && isAlive(passenger) &&
-    !isEnemy(receiver, donor) && !isEnemy(receiver, passenger) && donor.faction !== "neutral" && passenger.faction !== "neutral" &&
+    receiver.faction === donor.faction && !isEnemy(receiver, passenger) && donor.faction !== "neutral" && passenger.faction !== "neutral" &&
+    !donor.supply && !state.classes[donor.classId].supply &&
     !receiver.rescuedUnitId && !passenger.rescuedUnitId && passenger.carriedBy === donor.id &&
     calculateAid(state, receiverId) >= passenger.stats.con);
 }

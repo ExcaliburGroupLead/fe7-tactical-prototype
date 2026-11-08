@@ -343,3 +343,25 @@ pass. This is test-helper/verification work only. Actual acceptance of the new
 observer requires a later containing CI head. The active `bf25acdc` run contains
 the Wolves CSS correction but the older sequential route queries, so its story
 result must be read independently. No local browser or emulator was launched.
+
+## Wolves ending correction accepted (November 8, head bf25acdc)
+
+At `bf25acdc19b744ac22d61fe5afb5365aeaa90dfd`, [run 42449138786](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42449138786)
+passed 28/28 source story cases (job `128634956644`, 11.0 minutes) and 28/28
+package cases (job `128634956682`, 11.5 minutes). Reviewed actual source/package
+Wolves desktop and mobile endings from artifacts `13604899337` and `13604929248`:
+the ending heading now sits visibly below the save banner, and the new 8 px gap
+assertion passes. The production desktop ending is centered as intended. Also
+reviewed current package Secrets window/ending PNGs; viewport/controls and the
+authored ending remain correct. Both touch logs have 20 matched trusted
+pointer-down/up/capture-loss triples; both desktop logs have 11 trusted key pairs.
+The package's 146 served hashes match its manifest, with six protected 403s and
+browser exit 0. Package SHA-256:
+`b6bca06a8acafdd2801539130f541f766a2debc942e64a8dde083d54e67e7349`.
+
+This accepts the Wolves layout correction for this head. It neither erases the
+recorded `e9db2545` desktop failure nor validates the subsequent read-only
+observer repair: `bf25acdc` still used sequential route queries. The observer
+is present in `bb2dc573f2d479958621b79f087a75634fd4afef` (story test blob
+`40874f438ff55df4dc867d61413d7ee85ea8a447`), whose browser run `42449994459`
+is active and requires independent source/package results and pixel review.

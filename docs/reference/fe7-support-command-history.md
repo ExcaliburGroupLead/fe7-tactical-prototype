@@ -1,8 +1,9 @@
 # FE7 support command history: source contract and staged proposal
 
-Reviewed November 8, 2026, on `codex/got-integrated-build`, with implementation
-inspection through `1ced9c1`. This checkpoint is **documentation only**. It does
-not enable a command, migrate a save, modify a reference observer or run a ROM.
+Reviewed November 8, 2026, on `codex/got-integrated-build`. Initial history
+contract `553a857` and defect report `9d2b95f` were documentation only. The later
+scoped Take donor correction below changes `canTake` and its focused tests, but
+does not enable new sequencing, migrate saves, modify an observer or run a ROM.
 The coordinator owns publication and the active [integration record](../got-integration.md).
 
 ## Finding and completion boundary
@@ -108,8 +109,45 @@ without any links, movement, inventory, history or RNG mutation. Include a valid
 NPC-donor/NPC-passenger pre-action save and unchanged raw bytes after rejection.
 Retain the existing provisional NPC-passenger test with a same-faction donor;
 it is a distinct unresolved rule, not authorization to accept a different-faction
-donor. Run support, fixed/progression save and full unit/build gates. No live
-patch has been made by this contract checkpoint.
+donor. Run support, fixed/progression save and full unit/build gates.
+
+**Implemented after coordinator review:** `canTake` now requires exact
+receiver/donor faction equality and excludes donor unit/class Supply. All other
+passenger, phase, adjacency, history and Rescue behavior remains unchanged.
+The new 30-case `tests/rules/take-legality.test.ts` first reproduced 14 failures
+and now passes all 30. It covers both faction directions through the direct
+API, player-controller target/stale-confirmation parity, all required negatives,
+source-positive exclusions kept narrow, no RNG/rewards, fixed/progression save
+roundtrips and unchanged legacy marker bytes. Existing provisional NPC-passenger
+tests still pass. This is a source-legality correction, not additional reference
+observation acceptance.
+
+### Separate confirmed Trade target gap, not changed here
+
+The Trade reducer at `actions.ts:122–148` still obtains ordinary targets through
+the broad `alliedTarget` predicate at lines 66–69, with no actor/target Supply
+or target BERSERK filter. Controller lines 73–79 delegate to that same reducer
+after a broad ally filter. Inline canonical API checks reproduced all six
+source-invalid ordinary-target cases in both direct/controller execution:
+player actor with NPC target, actor unit Supply, actor class Supply, target unit
+Supply, target class Supply and target BERSERK. They all remained listed and
+executed; no Trade code was edited in this pass.
+
+The actor Supply gate is at [08021E10][trade], lines 34017–34026. Target exact
+faction, BERSERK and Supply gates are at [08023CC0][trade-targets], lines
+38118–38152. This same direct-candidate filter is also called for the actor's
+own passenger by `ListTradeTargets`; broader adjacent-carrier passenger listing
+uses a distinct branch and should not be guessed from the ordinary filter.
+
+Already matching ordinary-target behavior includes adjacency, nonempty exchange,
+capacity/dense inventories, and accepting a sleeping or already-ended target.
+The two latter positive controls also executed in the inline check; this local
+source filter rejects BERSERK, not SLEEP, and has no TURN_ENDED test. Keep these
+distinct from Give's receiver constraints. Actor control/status, valid carried
+targets, process identity and the source-only chain/session gaps remain separate
+questions. A future narrow Trade-legality package should share one predicate
+between query/reducer/controller and preserve legacy history rather than changing
+global alliance or all hidden-target behavior.
 
 ## Gap matrix
 
@@ -298,16 +336,21 @@ and browser behavior cannot substitute for the missing FE7 input evidence.
 
 ## Validation and restart
 
-This documentation pass inspected the pinned routines, existing actions/types,
+The initial documentation pass inspected the pinned routines, existing actions/types,
 controller, snapshot/progression validation, action facts and support/save tests.
 All three accepted sanitized reports passed their current strict validators.
-`git diff --check` is the documentation gate; no unit/build/browser/emulator pass
-is claimed for unchanged runtime code. The AGENTS-referenced external browser
-harness skill was absent locally; no browser operation was needed or attempted.
+The subsequent narrow Take correction passed **240/240** tests across 14 focused
+support/Canto/fixed/progression-save files, TypeScript, then **1304/1304** tests
+across 96 files on the combined checkout based on `a10e6c1`. The guarded release
+build passes with **142 production files** and the existing large-chunk warning;
+whitespace checks pass. No local browser/emulator run or later-head CI acceptance
+is claimed. The AGENTS-referenced external browser harness skill was absent
+locally; no browser operation was needed or attempted.
 
-Next safe package: implement and test the isolated fresh-history policy after
-coordinator review, then obtain the targeted normal-input proof before enabling
-the withheld chains. Preserve all existing guards in the meantime. The broader
+Next safe packages: review the separately confirmed Trade target correction and
+implement/test the isolated fresh-history policy after coordinator review. Obtain
+the targeted normal-input proof before enabling the withheld chains. Preserve
+all sequencing guards in the meantime. The broader
 [shared completion inventory](../shared-engine-completion.md), carrier/death and
 campaign work remain separate. Parent coordinates the scoped commit/push and
 links this contract from the active integration record.
