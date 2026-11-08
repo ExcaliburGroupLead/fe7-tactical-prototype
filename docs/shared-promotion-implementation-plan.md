@@ -1,6 +1,6 @@
 # Shared ordinary promotion: implementation proposal
 
-Status: **canonical rules transaction implemented; host/save/UI pending**, November 8, 2026.
+Status: **canonical transaction and separate catalog/save implemented; UI/native pending**, November 8, 2026.
 Independent review cleared design `92ac880`; implementation is isolated in
 `/workspace/shared/fe7-shared-engine`, branch `codex/shared-engine-continuation`,
 private draft PR5. Frozen PR4 and `/workspace/shared/fe7-integration` are not
@@ -9,7 +9,8 @@ shared-engine package, not a GoT story implementation or completed promotion.
 
 The first checkpoints add trusted policy validation, the pure material planner
 and the canonical promote action/preview/dry run, with complete neutral test
-worlds. They do not yet expose a campaign catalog factory, save namespace or UI. The Trade owner released
+worlds. The following checkpoint adds the separate campaign catalog and save boundary;
+the native host/UI flow is still being implemented independently. The Trade owner released
 central actions/stats after `591d8c6`; the next checkpoint can integrate the
 canonical transaction without overlapping that correction.
 
@@ -47,7 +48,7 @@ The first live policy should intentionally admit only:
 This permits a useful neutral mounted promotion slice without treating one
 observation as coverage of every class, item, event or action history.
 
-## Current code constraints
+## Baseline constraints considered during design
 
 - `src/rules/actions.ts`: `performActionDetailed` owns the detached draft, action
   facts, progression sequence and sole `Object.assign` commit. `applyAction`
@@ -370,7 +371,8 @@ part of this design. Preserve the reviewed artifact allowlist and all nine jobs.
 The API/metadata boundary, additive class-growth resolution, neutral fixtures,
 finite scope and exact namespace/header are approved. Implement in this order:
 pure planner/catalog tests (complete); one canonical action and context-aware
-preview (complete); compatible save round trips; controller/UI/native CI acceptance.
+preview (complete); compatible save round trips (complete); controller/UI/native
+CI acceptance (pending).
 Commit/publish each scoped update and review material scope changes before
 widening eligibility or save behavior.
 
@@ -439,3 +441,47 @@ replay/load/next-turn rejection, no callback on promotion, detached receipts and
 post-promotion combat using promoted rewards and target growth caps. Existing
 runtime envelopes round-trip in tests, but campaign namespace/service/UI/native
 acceptance remains pending. No local emulator/browser was run.
+
+## Separate authored catalog and save checkpoint
+
+`src/content/promotionTrialInputs.ts` supplies the explicit authored full/wounded
+material inputs; `promotionTrials.ts` builds their detached complete trusted
+catalogs, reward adapters and states. The unit tests now consume those same
+registered factory outputs, retaining independent expected vectors from the
+sanitized FE7 artifact. The map and three units are authored neutral fixtures;
+no named-cast assignment or decoded CON/MOV/reward/growth claim is introduced.
+
+`promotionTrialsCampaign.ts` implements the approved six-field campaign header,
+namespace and runtime-v2 envelopes, with selected-case-only context resolution.
+The full checkpoint must equal the exact selected starting state, including HP,
+RNG, inventory, level, history and sequence. A legally promoted checkpoint is
+rejected. Byte accounting is UTF-8 with a 2 MiB ceiling, not JavaScript character
+count. No policy, receipt, preview or new schema field is persisted. Existing
+Company Trials v2 and all older factories/namespaces remain unchanged.
+
+Save preparation snapshots tentative movement on a detached copy through the
+existing canonical rollback. Parsing itself performs no Cancel, reward, RNG or
+healing. It rejects uncommitted activation on disk because the writer never
+emits it, rather than silently repairing it. Committed support/Canto is retained
+and restored. Retry is an explicit reset to the fixed starting case; Continue
+loads whichever finite case was saved. There is no next-stage carryover. The
+shared host's existing recovery gate is responsible for blocking writes after
+invalid/unavailable reads until the user explicitly replaces that save.
+
+Validation: 48 new campaign/save tests, the combined 265-test focused suite
+and a 1,576-test full working-tree run passed. TypeScript and guarded release
+build passed; isolated committed-head validation remains the publication gate
+while the UI worker edits independently. Tests include exact keys and
+versions, both material outcomes, repeated load/no replay, UTF-8 oversize limits,
+unknown/mismatched case data, invalid checkpoint, ownership/equipment/terrain/
+capacity, preserved old bytes, immutable input, write/read errors and support
+activation. Controller/host/menu/presentation integration and real native-input
+CI acceptance are assigned separately and still pending; no browser or emulator
+was executed locally. All nine reference jobs and artifact boundaries are unchanged.
+
+Open review finding: trusted same-ID catalog mutation after a preview currently
+recomputes the new valid result rather than rejecting a changed context. Unit,
+item, class and sequence guards remain enforced. The parent is reviewing an
+immutable-registration boundary before any request/API expansion. No save schema
+change is proposed. Complete promotion acceptance waits for that review/fix and
+the independent controller/host/native UI work.

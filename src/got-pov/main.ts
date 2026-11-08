@@ -8,6 +8,9 @@ import { previewWalkDuration, previewWalkPath } from "./tacticalPresentation";
 import { buildPrecombatForecast } from "./combatForecast";
 import { renderForecastPanel } from "./forecastPanel";
 import { OriginalTacticsHost, type HostOptions } from "./originalHost";
+import { promotionTrialsService } from "./promotionTrialsService";
+import { createPromotionTrialsCampaign } from "./promotionTrialsCampaign";
+import type { PromotionTrialCaseId } from "../content/promotionTrials";
 import { companyTrialsService } from "./companyTrialsService";
 import { buildCombatClips } from "./combatPresentation";
 import { createCombatPlayer, figureMarkup } from "./combatPlayer";
@@ -111,7 +114,7 @@ root.innerHTML = `
   <div id="pov-turn-banner" role="status" aria-live="polite" hidden></div>
   <dialog id="pov-journal-dialog" aria-labelledby="pov-journal-title"><div class="pov-journal-heading"><h2 id="pov-journal-title">Journal</h2><button id="pov-journal-close">Close journal</button></div><div id="pov-journal-content"></div></dialog>
   <dialog id="pov-dialog"><h2 id="pov-dialog-title"></h2><p id="pov-dialog-description"></p><div class="pov-actions"><button id="pov-dialog-cancel">Cancel</button><button id="pov-dialog-confirm">Confirm</button></div></dialog>`;
-if (isRelease) root.insertAdjacentHTML("beforeend", `<dialog id="pov-help-dialog" aria-labelledby="pov-help-title"><h2 id="pov-help-title">How to play</h2><p>New games use the original grid game's mechanics. Select a blue unit, choose a reachable tile, then choose an action. Back cancels an uncommitted move. A confirmed action spends it; Trade cannot be undone by going Back.</p><p>Read both sides of HP, DMG, HIT and CRIT before Confirm attack. Cancel attack or Escape spends nothing. Hit uses the original two-roll check, critical hits multiply damage by three, and forecasts do not promise final HP. A living defender counters in weapon range; four more attack speed can grant a follow-up while weapon uses remain. Weight beyond constitution reduces attack speed.</p><p>Movement and terrain costs depend on class. Terrain also affects combat defense and avoidance. Weapon ranges, rank eligibility, triangle advantages, effectiveness and remaining uses come from the original rules. Bows cannot attack adjacent targets.</p><p>Use Items to equip a weapon or use a consumable. The cleric's Heal command uses a finite staff, not care charges. Trade exchanges inventory with an eligible adjacent ally. Rescue and Drop carry eligible allies. Eligible mounted support actions can leave remaining-movement Canto, with only movement or Wait available.</p><p>Defeat each trial's commander and protect the required unit. The progression edition carries earned levels, EXP, weapon experience, stats and supplies across trials. Training regroup restores HP and clears status/carry links. The fixed-v1 edition instead restores its base company each map. Retry restores the active edition’s actual starting checkpoint. Progression balance is authored, its RNG is the prototype stream, and promotions are not enabled.</p><p>Keyboard: Tab to controls, arrow keys across the map, Enter or Space to select, Escape to go Back or skip combat. On touch screens, tap units, destinations and commands. Reduced motion and Skip preserve every already-committed result. Journal contains action history.</p><p>Saves stay in this browser and local server address. Pending movement is not saved; committed inventory, support actions, RNG and remaining Canto are preserved. Older edition saves remain separate and keep their original rules.</p><button id="pov-help-close">Return to game</button></dialog>`);
+if (isRelease) root.insertAdjacentHTML("beforeend", `<dialog id="pov-help-dialog" aria-labelledby="pov-help-title"><h2 id="pov-help-title">How to play</h2><p>New games use the original grid game's mechanics. Select a blue unit, choose a reachable tile, then choose an action. Back cancels an uncommitted move. A confirmed action spends it; Trade cannot be undone by going Back.</p><p>Read both sides of HP, DMG, HIT and CRIT before Confirm attack. Cancel attack or Escape spends nothing. Hit uses the original two-roll check, critical hits multiply damage by three, and forecasts do not promise final HP. A living defender counters in weapon range; four more attack speed can grant a follow-up while weapon uses remain. Weight beyond constitution reduces attack speed.</p><p>Movement and terrain costs depend on class. Terrain also affects combat defense and avoidance. Weapon ranges, rank eligibility, triangle advantages, effectiveness and remaining uses come from the original rules. Bows cannot attack adjacent targets.</p><p>Use Items to equip a weapon or use a consumable. The cleric's Heal command uses a finite staff, not care charges. Trade exchanges inventory with an eligible adjacent ally. Rescue and Drop carry eligible allies. Eligible mounted support actions can leave remaining-movement Canto, with only movement or Wait available.</p><p>Defeat each trial's commander and protect the required unit. The progression edition carries earned levels, EXP, weapon experience, stats and supplies across trials. Training regroup restores HP and clears status/carry links. The fixed-v1 edition instead restores its base company each map. Retry restores the active edition’s actual starting checkpoint. Progression balance is authored, its RNG is the prototype stream, and promotions are not enabled in Company Trials. The separate Promotion Practice menu offers independent wounded/full-HP fixtures with a fixed promotion target; no progress carries between those cases.</p><p>Keyboard: Tab to controls, arrow keys across the map, Enter or Space to select, Escape to go Back or skip combat. On touch screens, tap units, destinations and commands. Reduced motion and Skip preserve every already-committed result. Journal contains action history.</p><p>Saves stay in this browser and local server address. Pending movement is not saved; committed inventory, support actions, RNG and remaining Canto are preserved. Older edition saves remain separate and keep their original rules.</p><button id="pov-help-close">Return to game</button></dialog>`);
 const view = root.querySelector<HTMLElement>("#pov-view")!;
 const dialog = root.querySelector<HTMLDialogElement>("#pov-dialog")!;
 const helpDialog = root.querySelector<HTMLDialogElement>("#pov-help-dialog");
@@ -138,7 +141,8 @@ const originalHostOptions: HostOptions = {
 };
 const fixedOriginalHost = isRelease ? new OriginalTacticsHost(originalHostOptions) : undefined;
 const progressionHost = isRelease ? new OriginalTacticsHost({ ...originalHostOptions }, companyTrialsService) : undefined;
-let originalHost: typeof fixedOriginalHost | typeof progressionHost = fixedOriginalHost;
+const promotionHost = isRelease ? new OriginalTacticsHost({ ...originalHostOptions }, promotionTrialsService) : undefined;
+let originalHost: typeof fixedOriginalHost | typeof progressionHost | typeof promotionHost = fixedOriginalHost;
 if (originalHost?.hasResume && (originalHost.stage > 0 || originalHost.screen !== "briefing")) opening = false;
 root.querySelector("#pov-journal")!.addEventListener("click", () => { if (canonicalMode && originalHost?.openJournal()) return; renderJournal(); journalDialog.showModal(); });
 root.querySelector("#pov-journal-close")!.addEventListener("click", () => journalDialog.close());
@@ -308,7 +312,21 @@ function newProgression() {
     confirm("Start a new progression campaign?", "Replace only the Company Trials progression save? Fixed, legacy and tutorial saves remain unchanged.", () => openProgression(true));
   } else openProgression(true);
 }
+function openPromotion(caseId?: PromotionTrialCaseId) {
+  if (!promotionHost) return;
+  originalHost?.leave(); originalHost = promotionHost; originalHost.setReducedMotion(reducedMotion);
+  leaveStory(); clearAI(); cancelPlayback(); clearControl();
+  canonicalMode = true; home = false; opening = false; recovery = false; autosaveBlocked = false;
+  if (caseId) promotionHost.reset(createPromotionTrialsCampaign(caseId));
+  else promotionHost.announceStatus();
+}
+function newPromotion(caseId: PromotionTrialCaseId) {
+  if (promotionHost?.hasResume || promotionHost?.loadError) {
+    confirm("Replace Promotion Practice?", `Start an independent ${caseId === "full" ? "Full HP" : "Wounded"} case and replace only the Promotion Practice save? No progress carries between cases. Company Trials, fixed-v1 and historical saves remain unchanged.`, () => openPromotion(caseId));
+  } else openPromotion(caseId);
+}
 root.querySelector("#pov-new")!.addEventListener("click", () => {
+  if (canonicalMode && originalHost === promotionHost && promotionHost) { safely(() => newPromotion(promotionHost.campaign.caseId)); return; }
   if (canonicalMode && originalHost?.progression) { safely(newProgression); return; }
   confirm("Start a new campaign?", isRelease ? "Start a fixed-v1 mechanics campaign and reset its tutorial and fixed-v1 save? Progression and all other edition saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign);
 });
@@ -674,6 +692,19 @@ function renderRecovery() {
 
 function renderHome() {
   originalHost?.destroyView();
+  const practice = card(view, "Promotion Practice"); practice.id = "pov-promotion-menu";
+  paragraph(practice, "Two independent neutral fixtures: Wounded (18/23 HP) and Full HP (23/23 HP). Preview one fixed promotion with the original controller. Current HP stays unchanged; a Promotion Seal is consumed and the action ends without Canto.");
+  paragraph(practice, "Authored map, class balance, growth and CON/MOV bases; prototype RNG. No named GoT cast assignment. This separate save never imports Company Trials or historical progress, and no progress carries between the two practice cases.", "pov-muted");
+  if (promotionHost?.hasResume) {
+    paragraph(practice, `Saved case: ${promotionHost.name}.`);
+    button(practice, "Continue promotion practice", () => openPromotion()).id = "pov-continue-promotion";
+  }
+  if (promotionHost?.loadError) {
+    paragraph(practice, promotionHost.loadError, "pov-muted");
+    button(practice, "Recover promotion save", () => { openPromotion(); promotionHost.load(); }).id = "pov-recover-promotion";
+  }
+  button(practice, "Start Wounded practice", () => newPromotion("wounded")).id = "pov-start-promotion-wounded";
+  button(practice, "Start Full HP practice", () => newPromotion("full")).id = "pov-start-promotion-full";
   const progression = card(view, "Company Trials · progression edition"); progression.id = "pov-progression-menu";
   paragraph(progression, "Three connected neutral trials using the original battle controller. Earn levels, EXP and weapon experience; carry stats, equipment and remaining uses to the next map.");
   paragraph(progression, "Authored campaign growth/class balance and prototype RNG, not ROM character data or approved GoT cast. Promotions are not enabled. This edition has its own save; fixed-v1, legacy and tutorial saves stay untouched.", "pov-muted");
@@ -744,7 +775,7 @@ function render() {
   cancelWalk();
   const playing = combatPlayer.isPlaying();
   document.body.dataset.povPlayback = playing ? "playing" : "idle";
-  document.body.dataset.povEdition = canonicalMode && originalHost?.progression ? "company-trials-v2" : canonicalMode ? "fixed-v1" : "legacy";
+  document.body.dataset.povEdition = canonicalMode ? originalHost?.editionId ?? "fixed-v1" : "legacy";
   document.body.dataset.povCombatModel = canonicalMode ? "original" : state.battle.combatModel ?? "legacy";
   root.querySelector("#pov-status")!.textContent = saveStatus;
   root.querySelector("#pov-save-error")!.textContent = saveError;
@@ -763,7 +794,9 @@ function render() {
   progress.hidden = home || opening || !!storyChapter || recovery || (isRelease && state.screen === "battle");
   if (isRelease) {
     (root.querySelector(".pov-toolbar") as HTMLElement).hidden = home;
-    (root.querySelector(".pov-content-note") as HTMLElement).hidden = home;
+    const practiceActive = canonicalMode && originalHost === promotionHost && !home && !opening && !storyChapter;
+    root.querySelector<HTMLElement>(".pov-header > p:not(.pov-eyebrow)")!.textContent = practiceActive ? promotionHost!.name : "Company Trials · three encounters, one company";
+    (root.querySelector(".pov-content-note") as HTMLElement).hidden = home || practiceActive;
     root.querySelector<HTMLElement>(".pov-save-status")!.hidden = home && !saveError;
     (root.querySelector("#pov-home") as HTMLButtonElement).disabled = recovery;
   }

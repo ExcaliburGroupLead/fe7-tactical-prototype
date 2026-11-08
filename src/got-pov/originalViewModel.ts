@@ -22,6 +22,7 @@ export const originalModeTitles: Record<BattleController["mode"], string> = {
   idle: "Company", move: "Choose a destination", command: "Actions", weapons: "Choose a weapon",
   target: "Choose an enemy", forecast: "Combat forecast", items: "Inventory", staff: "Choose an ally",
   canto: "Canto · remaining movement", "canto-command": "Canto · Wait",
+  "promotion-confirm": "Confirm promotion",
   "trade-target": "Trade partner", "trade-own": "Offer an item", "trade-other": "Receive an item",
   "trade-confirm": "Confirm trade", "rescue-target": "Rescue an ally", "rescue-confirm": "Confirm rescue",
   "drop-target": "Choose a drop tile", "drop-confirm": "Confirm drop",
@@ -111,9 +112,16 @@ export function originalCommands(control: BattleController): OriginalViewCommand
   } else if (mode === "items") {
     for (const id of unit.inventory) {
       const item = getItemDefinition(state, id);
+      if (item.itemType === "item" && item.effect === "promote") {
+        const eligible = control.promotionChoices().filter(choice => choice.request.itemInstanceId === id);
+        add(`item-${id}`, `Use ${item.name}`, () => control.beginPromotion(id), { itemId: id, detail: `${state.itemInstances[id].uses}/${item.maxUses} · Ends action`, disabled: eligible.length !== 1 });
+        continue;
+      }
       const action: GameAction = item.itemType === "weapon" ? { type: "equip", unitId: unit.id, itemInstanceId: id } : { type: "useItem", unitId: unit.id, itemInstanceId: id };
       add(`item-${id}`, `${item.itemType === "weapon" ? "Equip" : "Use"} ${item.name}`, execute(action), { itemId: id, detail: `${state.itemInstances[id].uses}/${item.maxUses}`, disabled: Boolean(actionError(state, action)) });
     }
+  } else if (mode === "promotion-confirm") {
+    add("confirm-promotion", "Confirm promotion", () => control.confirmPromotion(), { disabled: !control.promotionPreview() });
   } else if (mode === "trade-target" || mode === "rescue-target" || mode === "take-target" || mode === "give-target") {
     const kind = mode === "trade-target" ? "trade" : mode === "take-target" ? "take" : mode === "give-target" ? "give" : "rescue";
     for (const id of control.alliedTargets(kind)) add(`${kind}-${id}`, `${kind === "trade" ? "Trade with" : kind === "take" ? "Take from" : kind === "give" ? "Give to" : "Rescue"} ${state.units[id].name}`, () => control.clickTile(state.units[id].position), { unitId: id });

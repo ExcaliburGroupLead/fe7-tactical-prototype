@@ -49,3 +49,27 @@ bounded isolated reruns passed. This caps parallel worker processes only. Test
 selection, isolation, assertions, timeout, retry settings and all downstream
 browser/reference/package/security gates are unchanged. PR4's frozen workflow
 is not edited. Future acceptance still requires the exact committed candidate.
+
+## Promotion presentation checkpoint
+
+The shared BattleController now exposes a fixed-target `promotion-confirm` mode
+through Items, using only canonical promotion options/preview and one guarded
+intent. Back is pure; stale or duplicate confirmation cannot spend the item or
+reapply the result. The original view renders actual HP, level/EXP, all stats and
+ordered ranks, equipment, cost and ended/no-Canto outcome. Detached committed
+receipts and Journal entries display facts, never apply them. The confirmation
+keeps its action row visible while detailed material facts scroll.
+
+Eleven new controller/presentation/host-lifecycle tests plus sixteen existing
+original-view/host tests pass; TypeScript and whitespace checks pass. An initial expected rank assertion
+incorrectly called 61 WEXP rank C; it now correctly expects the existing canonical
+rank D threshold. No browser was launched. The explicit Promotion Practice menu now selects independent wounded/full cases
+through the shared host. Optional presentation metadata preserves all legacy
+labels, while the practice has no three-map label, next map or carryover. Continue
+loads the actual saved case, starting a replacement requires confirmation and
+checkpoint replay explicitly restores that case. Preview save/Home/reload,
+committed-state identity, unknown/future bytes, unavailable reads and quota
+failures have pure lifecycle coverage. Native desktop/touch layout is untested.
+Next: author and run source/package native acceptance only in existing private CI. The linked
+browser-harness skill path is absent in this executor; the no-local-browser rule
+remains in force.

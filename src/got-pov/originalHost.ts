@@ -27,7 +27,7 @@ export interface HostOptions {
 
 /** A campaign owns its versioned save boundary; this host shares only UI/lifecycle. */
 export interface TacticsCampaignShape {
-  stageIndex: number;
+  stageIndex?: number;
   screen: "briefing" | "battle" | "results";
   battle: GameState;
   checkpoint: GameState;
@@ -41,7 +41,20 @@ export interface TacticsCampaignService<T extends TacticsCampaignShape> {
   save(storage: SaveStorage, campaign: T): SaveResult;
   update(campaign: T, battle: GameState): T;
   start(campaign: T): T;
-  next(campaign: T): T;
+  next?(campaign: T): T;
+  /** Optional presentation metadata. Legacy services retain their original text. */
+  presentation?: {
+    editionId: string;
+    name(campaign: T): string;
+    description: string;
+    briefing: readonly string[];
+    profileNote: string;
+    startLabel: string;
+    completedText: string;
+    retryDescription: string;
+    stageCount: number;
+    allowBattleRetry?: boolean;
+  };
   retry(campaign: T): T;
 }
 export const originalCampaignService: TacticsCampaignService<OriginalCampaign> = {
@@ -83,8 +96,10 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
   get progression() { return this.service.progression; }
   get label() { return this.service.label; }
   get screen() { return this.recovery ? "recovery" : this.campaign.screen; }
-  get stage() { return this.campaign.stageIndex; }
-  get name() { return originalEncounterName(this.stage); }
+  get stage() { return this.campaign.stageIndex ?? 0; }
+  get name() { return this.service.presentation?.name(this.campaign) ?? originalEncounterName(this.stage); }
+  get editionId() { return this.service.presentation?.editionId ?? (this.progression ? "company-trials-v2" : "fixed-v1"); }
+  get stageCount() { return this.service.presentation?.stageCount ?? 3; }
   get battle() { return this.controller.state; }
 
   /** Re-announce only this edition's known status; Continue never rereads or writes storage. */
@@ -118,9 +133,16 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
       this.reportStatus("The current run has not been replaced.", loaded.message);
     }
   }
-  reset() {
-    this.destroyView(); this.lastProgression = []; this.campaign = this.service.create(); this.controller = this.service.controller(this.campaign);
+  reset(campaign: T = this.service.create()) {
+    this.destroyView(); this.lastProgression = []; this.campaign = campaign; this.controller = this.service.controller(this.campaign);
     this.recovery = this.savingBlocked = false; this.loadError = ""; this.notifySave();
+  }
+  retry() {
+    this.options.confirm("Replay from checkpoint?", this.service.presentation?.retryDescription ??
+      (this.progression ? "Restore this trial’s carried starting levels, EXP, stats, inventory, uses and RNG? Progress earned during this trial will be undone." : "Restore this encounter's original starting company, supplies and RNG checkpoint?"), () => {
+      this.destroyView(); this.lastProgression = []; this.campaign = this.service.retry(this.campaign);
+      this.controller = this.service.controller(this.campaign); this.notifySave(); this.options.onScreenChange();
+    });
   }
   /** Leave after snapshotting the original rollback anchor, not a UI preview. */
   leave() {
@@ -153,7 +175,8 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
       const element = document.createElement("div"); element.id = "pov-original-battle"; host.append(element); this.mountedElement = element;
       this.mountedOptions = {
         controller: this.controller, reducedMotion: this.options.reducedMotion,
-        profileNote: this.progression ? "Progression edition · authored neutral balance · prototype RNG" : undefined,
+        profileNote: this.service.presentation?.profileNote ?? (this.progression ? "Progression edition · authored neutral balance · prototype RNG" : undefined),
+        retryCheckpoint: this.service.presentation?.allowBattleRetry ? () => this.retry() : undefined,
         onCommit: (state, metadata) => {
           const progression = committedProgressionMessages(state, metadata?.results ?? []);
           if (progression.length) this.lastProgression = progression;
@@ -184,23 +207,28 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
     this.destroyView(); host.replaceChildren();
     const panel = document.createElement("section"); panel.className = "pov-card pov-original-overview"; host.append(panel);
     if (this.recovery) {
-      this.text(panel, `${this.progression ? "Progression" : "Original-rules"} save needs recovery`, "h2");
+      this.text(panel, `${this.service.presentation ? this.label : this.progression ? "Progression" : "Original-rules"} save needs recovery`, "h2");
       this.text(panel, "The saved data could not be read or validated and has not been changed. Older editions also remain untouched.");
       this.button(panel, "Retry loading", () => this.load());
       this.button(panel, "Continue without saving", () => { this.recovery = false; this.hasResume = true; this.reportStatus("Playing without saving; unreadable data preserved."); });
       this.button(panel, "Replace invalid save", () => this.options.confirm("Replace invalid save?", `Replace only the unreadable ${this.label} campaign with a new one? Other edition saves stay unchanged.`, () => { this.reset(); this.options.onScreenChange(); }));
       return;
     }
-    this.text(panel, `${this.name} · Trial ${this.stage + 1} of 3`, "h2");
-    if (this.progression) this.text(panel, "Progression edition · authored neutral campaign balance. Prototype RNG; not ROM character metadata or named GoT cast. Promotions are not enabled.");
+    this.text(panel, this.stageCount === 1 ? this.name : `${this.name} · Trial ${this.stage + 1} of ${this.stageCount}`, "h2");
+    if (this.service.presentation) this.text(panel, this.service.presentation.description);
+    else if (this.progression) this.text(panel, "Progression edition · authored neutral campaign balance. Prototype RNG; not ROM character metadata or named GoT cast. Promotions are not enabled.");
     if (this.campaign.screen === "briefing") {
+      if (this.service.presentation) {
+        for (const line of this.service.presentation.briefing) this.text(panel, line);
+      } else {
       const boss = this.battle.objective.type === "defeat-boss" ? this.battle.units[this.battle.objective.bossId].name : "the opposition";
       const required = this.battle.requiredUnitIds.map(id => this.battle.units[id].name).join(", ");
       this.text(panel, `Defeat ${boss}. Protect ${required}. The original movement, equipment, combat, support actions and phase rules control this encounter.`);
       this.text(panel, "Select a unit, choose a reachable tile, then choose an action. Back cancels an uncommitted move. Review both sides of the combat forecast before confirming.");
       this.text(panel, "The original company brings swords, bows, healing staves, items and a mounted ally. Inventory, Trade, Rescue, Drop and remaining-movement Canto use the same rules as the grid prototype.");
       this.text(panel, this.progression ? "All three trials carry earned levels, EXP, weapon experience, stats, inventory and remaining uses. Training regroup restores HP, revives allies and clears temporary status/carry links. Retry restores this trial’s carried starting checkpoint, including RNG." : "These three trials use the original prototype roster and rules. Each new trial restores its starting company and supplies. The earlier GoT XP and promotion experiment remains in legacy saves; it is not part of the original mechanics.");
-      this.button(panel, "Start training encounter", () => {
+      }
+      this.button(panel, this.service.presentation?.startLabel ?? "Start training encounter", () => {
         this.campaign = this.service.start(this.campaign); this.controller = this.service.controller(this.campaign); this.notifySave();
       }, "pov-start-original-encounter");
       return;
@@ -217,15 +245,15 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
     const result = evaluateObjective(this.battle);
     const outcome = this.text(panel, result.victory ? "Victory" : "Defeat", "h2"); outcome.id = "pov-original-result";
     this.text(panel, result.victory ? "The company completed the original encounter objective." : "A required company member has fallen.");
-    if (result.victory && this.stage < 2) this.button(panel, `Continue to ${originalEncounterName(this.stage + 1)}`, () => {
-      this.lastProgression = []; this.campaign = this.service.next(this.campaign); this.controller = this.service.controller(this.campaign); this.notifySave();
+    if (result.victory && this.stage < this.stageCount - 1 && this.service.next) this.button(panel, `Continue to ${originalEncounterName(this.stage + 1)}`, () => {
+      this.lastProgression = []; this.campaign = this.service.next!(this.campaign); this.controller = this.service.controller(this.campaign); this.notifySave();
     }, "pov-next-encounter");
-    if (result.victory && this.stage === 2) {
-      const complete = this.text(panel, "All three trials complete. Your final battle state is saved."); complete.id = "pov-campaign-complete";
+    if (result.victory && this.stage === this.stageCount - 1) {
+      const complete = this.text(panel, this.service.presentation?.completedText ?? "All three trials complete. Your final battle state is saved."); complete.id = "pov-campaign-complete";
     }
     this.button(panel, result.victory ? "Replay from checkpoint" : "Retry encounter", () => {
       const retry = () => { this.lastProgression = []; this.campaign = this.service.retry(this.campaign); this.controller = this.service.controller(this.campaign); this.notifySave(); this.options.onScreenChange(); };
-      if (result.victory) this.options.confirm("Replay from checkpoint?", this.progression ? "Restore this trial’s carried starting levels, EXP, stats, inventory, uses and RNG? Progress earned during this trial will be undone." : "Restore this encounter's original starting company, supplies and RNG checkpoint?", retry);
+      if (result.victory) this.retry();
       else retry();
     });
     this.button(panel, "Return to main menu", () => this.options.onExit());

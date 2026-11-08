@@ -1,7 +1,8 @@
+import { committedPromotionMessages, promotionDetails } from "./promotionPresentation";
 import { committedProgressionMessages, progressionSummary } from "./progressionPresentation";
 import "./originalControllerView.css";
 import type { BattleController } from "../battleController";
-import type { ActionResult } from "../rules/actions";
+import type { ActionResult, PromotionEvent } from "../rules/actions";
 import { attackableTilesFromReach, reachableTiles } from "../rules/movement";
 import { evaluateObjective } from "../rules/objectives";
 import { getEquippedWeapon, getItemDefinition, isOnMap, positionKey, terrainAt, unitAt } from "../rules/stats";
@@ -26,6 +27,7 @@ export interface OriginalBattleViewOptions {
   commandLabels?: Readonly<Record<string, string>>;
   objectiveLabel?: string;
   profileNote?: string;
+  retryCheckpoint?(): void;
   showJournal?(): void;
   handleEscape?: boolean;
   onActionRecorded?(entry: string): void;
@@ -121,6 +123,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   confirmDialog.addEventListener("close", () => { if (!destroyed) render(); });
 
   let lastProgression: string[] = [];
+  let lastPromotion: PromotionEvent | undefined;
   function dispatch(action: () => ControllerResult, label: string, walk?: Walk) {
     if (destroyed || busy) return;
     stopTimer();
@@ -141,6 +144,9 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
         const progression = committedProgressionMessages(control.state, results);
         if (progression.length) lastProgression = progression;
         sessionHistory.push(...progression);
+        const promotions = results.flatMap(result => result.promotionEvents ?? []);
+        if (promotions.length) lastPromotion = structuredClone(promotions.at(-1)!);
+        sessionHistory.push(...committedPromotionMessages(control.state, results));
         if (sessionHistory.length > 100) sessionHistory.shift();
         const hasCombat = results.some(result => result.kind === "combat" && result.rounds.length > 0);
         // State is committed before animation; callbacks never replay it.
@@ -274,6 +280,14 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     if (command.unitId) b.dataset.unitId = command.unitId;
     if (command.detail) { const small = document.createElement("small"); small.textContent = command.detail; b.append(small); }
   }
+  function renderPromotionDetails(parent: HTMLElement, material: Parameters<typeof promotionDetails>[1]) {
+    const list = document.createElement("dl"); list.className = "original-promotion-details";
+    for (const [label, value] of promotionDetails(control.state, material)) {
+      const row = document.createElement("div"), key = document.createElement("dt"), detail = document.createElement("dd");
+      key.textContent = label; detail.textContent = value; row.append(key, detail); list.append(row);
+    }
+    parent.append(list);
+  }
   function renderPanel() {
     const panel = document.createElement("section"); panel.className = "original-panel";
     panel.id = control.mode === "forecast" ? "pov-panel" : "original-panel";
@@ -284,14 +298,30 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       options.renderForecast(panel, control, back, () => dispatch(() => control.confirmCombat(), "Attack"));
       if (busy) panel.querySelectorAll<HTMLButtonElement>("button").forEach(button => { button.disabled = true; });
     } else {
+      if (control.mode === "promotion-confirm") {
+        const content = document.createElement("div"); content.className = "original-promotion-content";
+        const preview = control.promotionPreview();
+        if (preview) {
+          text(content, `${preview.before.actor.name} → ${control.state.classes[preview.after.actor.classId].name}. Fixed target; nothing is committed until Confirm.`);
+          renderPromotionDetails(content, preview);
+        } else text(content, "This preview is no longer eligible. Back returns to Items without applying it.");
+        panel.append(content);
+      }
+      if (lastPromotion && control.mode !== "promotion-confirm") {
+        const receipt = document.createElement("details"); receipt.id = "original-promotion-receipt"; receipt.className = "original-promotion-receipt";
+        const summary = document.createElement("summary");
+        summary.textContent = committedPromotionMessages(control.state, [{ kind: "none", promotionEvents: [lastPromotion] }])[0];
+        receipt.append(summary); renderPromotionDetails(receipt, lastPromotion); panel.append(receipt);
+      }
       if (lastProgression.length) {
         const receipt = text(panel, lastProgression.join("\n"), "original-progression-results");
         receipt.id = "original-progression-results"; receipt.setAttribute("role", "status");
       }
-      if (unit) unitSummary(panel, unit);
+      if (unit && control.mode !== "promotion-confirm") unitSummary(panel, unit);
       const note = originalCommandNote(control); if (note) text(panel, note, "original-command-note");
       const list = document.createElement("div"); list.className = "original-command-list";
       for (const command of originalCommands(control)) if (!options.hideUnavailableCommands || !command.disabled) paintCommand(list, command);
+      if (control.mode === "idle" && options.retryCheckpoint) button(list, "Replay from checkpoint", options.retryCheckpoint, "original-retry-checkpoint", busy);
       panel.append(list);
       if (["target", "staff"].includes(control.mode) && !control.targets().length) text(panel, "No eligible targets in range.");
     }
