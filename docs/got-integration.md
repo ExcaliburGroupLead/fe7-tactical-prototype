@@ -47,6 +47,14 @@ acceptance head must force all eight actual observers; skips never count as new
 acceptance. Browser/build acceptance is unchanged.
 
 ### Remaining work and restart
+
+Publication is verified at `9135f61`; exact-head browser run42443683451 and
+mechanics run42443683448 are active. The latter passed its cheap gate and
+started all eight observers, including Give. No new browser/reference acceptance
+is claimed yet. The bounded [poison queue policy plan](reference/fe7-poison-queue-policy.md)
+continues separately: explicit source slots and supplied draws, nonmutating HP
+results and a death-required intent, without live scheduling or death effects.
+Implementation and tests are pending.
 - Verify this exact published head's source/package progression, touch story,
   canonical tower and rendered screenshots; fix failures and push every update.
 - Inspect actual Give evidence before shared-action adoption. Continue promotion
