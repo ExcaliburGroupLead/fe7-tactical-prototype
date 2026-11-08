@@ -54,3 +54,13 @@ started. Physical devices/Safari and hosting/access remain separate gates.
 Independent work continues on PR #6. This record lives there so it does not
 move the promotion candidate. No merge, deployment, new credential or visibility
 change is authorized by these checks or by the retry.
+# Continued PR6 observation
+
+At published PR6 head `93a88873c46b4e483ce81486c604a90d6bb7296a`, automatic
+reference run `42459737178` and integrated-browser run `42459737257` again failed
+before executing steps. Direct job inspection shows all ten reference jobs
+with runner ID 0 and zero steps; browser verify job `128666247012` likewise has
+runner ID 0 and zero steps, with downstream browser/package jobs skipped.
+This does not identify the service/account cause or establish a code failure.
+No retry or settings change was made. The separate PR6 ancestry repair restored
+mergeability, not runner allocation or acceptance.

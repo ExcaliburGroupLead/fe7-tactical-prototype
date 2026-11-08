@@ -18,8 +18,11 @@ Its five complete report fixtures are validator tests; the kernel supports an
 execution/process/queue subset, not a complete five-case report producer or real
 core adapter. See the [current model record](reference/fe7-condition-schedule-implementation.md).
 
-Next, audit the source anchors and unresolved process/queue/step boundaries,
-then review that evidence before selecting any real-reader implementation.
+The [source-anchor audit](reference/fe7-condition-anchor-audit.md) is now published
+and independently reviewed with no must-fix within its static scope. Next, plan
+and review two isolated model corrections: ended lifetimes with still-unwinding
+invocations, and resettable CPU cycles versus timing/event-return boundaries.
+These do not resolve the remaining real-reader, acquisition or schedule proof.
 Live conditions remain blocked on the evidence and versioned-state gates below.
 The [development/final CI plan](ci-development-final-acceptance-plan.md) is design
 only. Full frozen-head browser/package and all nine reference observers remain

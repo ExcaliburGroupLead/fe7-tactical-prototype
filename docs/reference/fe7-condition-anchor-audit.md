@@ -18,6 +18,14 @@ investigation was performed.
 
 ## Findings that change the next implementation step
 
+Independent read-only review of immutable `67ba979cad4b56728d9c3ed95ad2632e9463113a`
+(document blob `cf1c14be6845d8afc4e7e794c034ecbbea632434`) found no must-fix
+within this static audit's scope. All 34 entry/return rows and the cited
+constructor, teardown, queue, selected-record and flag-store addresses were
+checked against the pinned sources. Both proposed synthetic corrections below
+are supported, subject to their coordinated model/test plan and independent
+implementation review. This is not clearance for a real reader or runtime proof.
+
 1. Function entries and ordinary return instructions below are source-verified.
    They are not a complete execution witness. Literal opcode checks, dynamic
    dispatch/trampoline edges, selected command bindings and relevant exception
