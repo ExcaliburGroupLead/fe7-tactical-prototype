@@ -5,7 +5,7 @@ import { forecastCombat, resolveCombat, resolveCombatDetailed, type WeaponAvaila
 import { makeFixedRandom } from "./random";
 import { hasAffordableCantoStep, movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
-import { isOwnCarriedPassenger, canControl, canRescue, canGive, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
+import { isOwnCarriedPassenger, canControl, canRescue, canGive, canTake, canTradeWith, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
 
 export type GameAction =
   | { type: "equip"; unitId: string; itemInstanceId: string }
@@ -130,6 +130,7 @@ function applyAction(state: GameState, action: GameAction, effects?: ActionEffec
         !!unit.rescuedUnitId && isOwnCarriedPassenger(state, id, unit.rescuedUnitId), "Invalid post-Take exchange allowance");
       const carried = state.activation?.postTakeTrade === true && isOwnCarriedPassenger(state, id, action.targetId);
       const target = carried ? state.units[action.targetId] : alliedTarget(action.targetId);
+      requireRule(canTradeWith(state, id, target.id), "This unit cannot trade with that target");
       requireRule([action.unitSlot, action.targetSlot].every((slot) => Number.isInteger(slot) && slot >= 0 && slot < 5), "Invalid inventory slot");
       requireRule(action.unitSlot <= unit.inventory.length && action.targetSlot <= target.inventory.length, "Invalid empty inventory slot");
       const held = unit.inventory[action.unitSlot];

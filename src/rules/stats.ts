@@ -128,6 +128,18 @@ export function canTake(state: GameState, receiverId: string, donorId: string): 
     calculateAid(state, receiverId) >= passenger.stats.con);
 }
 
+/** FE7 08021E10 actor Supply and 08023CC0 direct-target eligibility.
+ * Applies also to the already-supported own passenger, not a different
+ * carrier's passenger. Phase, adjacency/passenger access, slots and history
+ * remain action-layer checks. Sleeping and ended targets are not excluded. */
+export function canTradeWith(state: GameState, actorId: string, targetId: string): boolean {
+  const actor = state.units[actorId], target = state.units[targetId];
+  return Boolean(actor && target && actorId !== targetId && actor.faction === target.faction &&
+    !actor.supply && !state.classes[actor.classId].supply &&
+    !target.supply && !state.classes[target.classId].supply &&
+    !target.statuses.some(status => status.type === 'berserk'));
+}
+
 export function terrainAt(state: GameState, position: Position) {
   const tile = state.map.tiles[position.y]?.[position.x];
   if (!tile) {
