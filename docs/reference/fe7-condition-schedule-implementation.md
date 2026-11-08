@@ -32,6 +32,16 @@ browser/emulator/CI, dependencies, settings or reference inputs are in scope.
 The parent owns central records and publication; existing untracked artwork,
 scene/session and tower inputs remain untouched. Stop at Package B review handoff.
 
+Failing-first Package B tests were added without changing either model or the
+existing fixtures. All **116 existing tests passed**; **21 new timing tests
+failed**, 137 total, at `/tmp/fe7-package-b-before-fix.log`. Most new paths
+stop at the intentionally unsupported `timingClock` schema; the missing-clock
+negative also confirms that the old schema accepts the legacy fixture. These
+are contract failures, not yet isolated timing-behavior reproductions. The
+next checkpoint migrates every shared fake-state fixture with the schema and
+rechecks behavioral expectations, including the two old source-incompatible
+watchdog/early-exit tests. No report fields or coverage checks change.
+
 ## Latest Package A acceptance within the synthetic scope
 
 Corrected local implementation `18b027e90b81dbb9954d11e7d5a249f9df45693a` is

@@ -939,3 +939,223 @@ test('Package A review: projected-depth preflight cannot substitute for actual n
     const prefix = validateFactStream(invalid.facts); assert.equal(prefix.processes.get(1).lock, 1); assert.deepEqual(prefix.stack, [1, 2]);
   }
 });
+
+// Package B failing-first contract. Existing fixtures migrate atomically with
+// the implementation; these explicit timing states exercise the new contract.
+const timedState = (patch = {}) => state({ timingClock: 0, ...patch });
+const timingKernel = (operations, { initial = {}, ...options } = {}) => {
+  const core = new FakeConditionCore({ state: timedState(initial), operations });
+  return { core, kernel: new ConditionScheduleKernel({ core, anchors: [], ...options }) };
+};
+
+test('timing: raw signed cycles reset independently of elapsed clock and deadline time', () => {
+  const { core, kernel } = timingKernel([
+    event({ cycles: -0x80000000, timingClock: 103, time: 21 }),
+    instruction({ cycles: 0x7fffffff, timingClock: 106, time: 22 }),
+    event({ cycles: -7, timingClock: 110, time: 23 }),
+    event({ frame: 1 }),
+  ], { initial: { cycles: 0x7fffffff, timingClock: 100, time: 20 }, cycleWatchdog: 10 });
+  const result = kernel.runFrame();
+  assert.equal(result.error, null); assert.equal(result.status, 'running');
+  assert.deepEqual(result.counters, { events: 2, instructions: 1, frames: 0, invocations: 0, lifetimes: 0, relevant: 0 });
+  assert.equal(core.snapshot().cycles, -7); assert.equal(core.snapshot().time, 23); assert.equal(core.done(), false);
+  assert.equal(kernel.runFrame().counters.frames, 1); finished(kernel.finish());
+});
+
+test('timing: elapsed watchdog uses unsigned subtraction across uint32 wrap', () => {
+  const { core, kernel } = timingKernel([
+    event({ timingClock: 0xfffffffc }), event({ timingClock: 1 }),
+    event({ timingClock: 3 }), instruction({}),
+  ], { initial: { timingClock: 0xfffffff9 }, cycleWatchdog: 10 });
+  const result = kernel.runFrame();
+  assert.equal(result.error, null); assert.equal(result.counters.events, 3);
+  assert.equal(result.counters.instructions, 0); assert.equal(result.counters.frames, 0);
+  assert.equal(core.snapshot().timingClock, 3); assert.equal(core.done(), false);
+});
+
+test('timing: consecutive services stop at the first elapsed endpoint before later service or instruction', () => {
+  const { core, kernel } = timingKernel([
+    event({ timingClock: 4 }), event({ timingClock: 9 }), event({ timingClock: 10 }),
+    event({ timingClock: 11, frame: 1 }), instruction({}),
+  ], { cycleWatchdog: 10 });
+  const result = kernel.runFrame();
+  assert.equal(result.error, null); assert.equal(result.counters.events, 3);
+  assert.equal(result.counters.instructions, 0); assert.equal(result.counters.frames, 0);
+  assert.equal(core.snapshot().timingClock, 10); assert.equal(core.done(), false);
+  assert.equal(kernel.runFrame().counters.events, 4); assert.equal(kernel.result().counters.instructions, 0);
+});
+
+test('timing: transient earlyExit at event entry clears without creating an endpoint', () => {
+  const { kernel } = timingKernel([
+    event({ earlyExit: false }), instruction({ timingClock: 2 }),
+    event({ timingClock: 3 }), instruction({ timingClock: 4 }), event({ frame: 1 }),
+  ], { initial: { earlyExit: true }, cycleWatchdog: 10 });
+  const result = kernel.runFrame();
+  assert.equal(result.error, null); assert.equal(result.counters.events, 3);
+  assert.equal(result.counters.instructions, 2); assert.equal(result.counters.frames, 1);
+});
+
+test('timing: instruction watchdog crossing waits for later service return, preserving next operations', () => {
+  const { core, kernel } = timingKernel([
+    instruction({ cycles: 10, timingClock: 10 }), instruction({ cycles: 11, timingClock: 11 }),
+    event({ cycles: 0, timingClock: 12 }), event({ frame: 1 }), instruction({}),
+  ], { cycleWatchdog: 10 });
+  const result = kernel.runFrame();
+  assert.equal(result.error, null); assert.equal(result.counters.instructions, 2);
+  assert.equal(result.counters.events, 1); assert.equal(result.counters.frames, 0);
+  assert.equal(core.snapshot().timingClock, 12); assert.equal(core.done(), false);
+});
+
+test('timing: instruction crossing can reach a real grouped-command video endpoint', () => {
+  const { core, kernel } = timingKernel([
+    instruction({ cycles: 10, timingClock: 10 }), instruction({ cycles: 11, timingClock: 11 }),
+    event({ cycles: -2, timingClock: 12, frame: 1 }), event({ frame: 2 }),
+  ], { cycleWatchdog: 10 });
+  const result = kernel.runCommands([{ keys: ['A', 'RIGHT'], frames: 1 }]);
+  assert.equal(result.error, null); assert.equal(result.counters.instructions, 2);
+  assert.equal(result.counters.events, 1); assert.equal(result.counters.frames, 1);
+  assert.equal(core.done(), false);
+  assert.deepEqual(core.keyHistory(), [{ frame: 0, keys: ['A', 'RIGHT'] }, { frame: 1, keys: [] }]);
+});
+
+test('timing: large raw cycle movement alone never ends a frame attempt', () => {
+  const { kernel } = timingKernel([
+    instruction({ cycles: 0x7fffffff, timingClock: 1 }),
+    event({ cycles: 0, timingClock: 2 }), instruction({ cycles: 10, timingClock: 3 }),
+    event({ frame: 1, timingClock: 4 }),
+  ], { cycleWatchdog: 10 });
+  const result = kernel.runFrame();
+  assert.equal(result.error, null); assert.equal(result.counters.instructions, 2);
+  assert.equal(result.counters.events, 2); assert.equal(result.counters.frames, 1);
+});
+
+test('timing: private clock and raw CPU counters require exact scalar domains with no fallback', () => {
+  const legacy = state(); delete legacy.timingClock;
+  assert.throws(() => new FakeConditionCore({ state: legacy, operations: [] }), /invalid-read/);
+  for (const field of ['timingClock', 'cycles']) {
+    const invalid = field === 'timingClock' ? [-1, 0x100000000, 1.5, NaN, Infinity, undefined] :
+      [-0x80000001, 0x80000000, 1.5, NaN, Infinity, undefined];
+    for (const value of invalid) {
+      assert.throws(() => new FakeConditionCore({ state: timedState({ [field]: value }), operations: [] }), /invalid-read/);
+      assertError(run(timedState(), [event({ [field]: value })]), 'invalid-read');
+    }
+  }
+  for (const cycles of [-0x80000000, -1, 0, 0x7fffffff]) {
+    for (const timingClock of [0, 0xffffffff]) finished(run(timedState({ cycles, timingClock }), []));
+  }
+});
+
+test('timing: cycleWatchdog remains a bounded uint32 elapsed threshold', () => {
+  for (const cycleWatchdog of [0, -1, 1.5, 0x100000000, Number.MAX_SAFE_INTEGER]) {
+    assertError(run(timedState(), [], [], { cycleWatchdog }), 'schema-invalid');
+  }
+  for (const cycleWatchdog of [1, 0xffffffff]) finished(run(timedState(), [], [], { cycleWatchdog }));
+});
+
+test('timing: earlyExit left true at a returning service cannot claim frame or watchdog success', () => {
+  for (const after of [{ earlyExit: true }, { earlyExit: true, frame: 1 }, { earlyExit: true, timingClock: 10 }]) {
+    const { core, kernel } = timingKernel([event(after), instruction({})], { cycleWatchdog: 10 });
+    const result = kernel.runFrame(); assertError(result, 'step-uncertain');
+    assert.equal(result.counters.events, 1); assert.equal(result.counters.instructions, 0); assert.equal(core.done(), false);
+  }
+});
+
+test('timing: an instruction cannot publish a closing fact from a transient earlyExit boundary', () => {
+  const enter = anchor(1, 'refresh', 'enter'), leave = anchor(2, 'refresh', 'return');
+  const result = run(timedState(at(enter)), [instruction(timedState(at(leave))),
+    instruction(timedState({ pc: 0x802, earlyExit: true }))], [enter, leave]);
+  assertError(result, 'step-uncertain');
+  assert.deepEqual(result.facts.map(f => f.edge), ['enter']);
+  assert.throws(() => validateFactStream(result.facts, { complete: true }), /invocation-mismatch/);
+});
+
+test('timing: earlyExit without a clearing due service fails at instruction or empty tape boundary', () => {
+  for (const operations of [[], [instruction({})]]) {
+    assertError(run(timedState({ earlyExit: true }), operations), 'step-uncertain');
+  }
+});
+
+test('timing: tape exhaustion after an instruction crossing cannot substitute for service return', () => {
+  const result = run(timedState(), [instruction({ cycles: 10, timingClock: 10 })], [], { cycleWatchdog: 10 });
+  assertError(result, 'step-uncertain'); assert.equal(result.counters.instructions, 1); assert.equal(result.counters.frames, 0);
+  const { kernel } = timingKernel([instruction({ timingClock: 9 })], { cycleWatchdog: 10 });
+  assert.equal(kernel.runFrame().status, 'running'); finished(kernel.finish());
+});
+
+test('timing: requested video frame without a service endpoint fails and releases keys', () => {
+  for (const operations of [[], [instruction({ timingClock: 9 })], [instruction({ timingClock: 10 })]]) {
+    const { core, kernel } = timingKernel(operations, { cycleWatchdog: 10 });
+    assertError(kernel.runCommands([{ keys: ['A'], frames: 1 }]), 'step-uncertain');
+    assert.equal(kernel.result().counters.frames, 0);
+    assert.deepEqual(core.keyHistory(), [{ frame: 0, keys: ['A'] }, { frame: 0, keys: [] }]);
+  }
+});
+
+test('timing: watchdog-only grouped commands never consume a later frame as the requested frame', () => {
+  const { core, kernel } = timingKernel([
+    instruction({ timingClock: 10 }), event({ timingClock: 11 }), event({ frame: 1 }),
+  ], { cycleWatchdog: 10 });
+  const result = kernel.runCommands([{ keys: ['A'], frames: 1 }]);
+  assertError(result, 'step-uncertain'); assert.equal(result.counters.instructions, 1);
+  assert.equal(result.counters.events, 1); assert.equal(result.counters.frames, 0);
+  assert.equal(core.snapshot().timingClock, 11); assert.equal(core.done(), false);
+  assert.deepEqual(core.keyHistory(), [{ frame: 0, keys: ['A'] }, { frame: 0, keys: [] }]);
+});
+
+test('timing: independent safety limits still fail after an instruction watchdog crossing', () => {
+  const cases = [
+    { operations: [instruction({ timingClock: 10 }), instruction({}), event({ frame: 1 })], options: { limits: { instructions: 1 } }, error: 'instruction-budget', events: 0 },
+    { operations: [instruction({ timingClock: 10 }), event({ frame: 1 })], options: { limits: { events: 0 } }, error: 'event-budget', events: 0 },
+    { operations: [instruction({ timingClock: 10 }), event({ frame: 1 })], options: { limits: { frames: 0 } }, error: 'frame-budget', events: 1 },
+    { operations: [instruction({ timingClock: 10, time: 4 }), instruction({ time: 5 }), event({ frame: 1 })], options: { deadline: 5 }, error: 'deadline', events: 0 },
+    { operations: [instruction({ timingClock: 10 }), event({ time: 5, frame: 1 })], options: { deadline: 5 }, error: 'deadline', events: 1 },
+    { operations: [instruction({ timingClock: 10 }), event({ frame: 1 }, { returns: false })], options: {}, error: 'deadline', events: 1 },
+  ];
+  for (const c of cases) {
+    const { kernel } = timingKernel(c.operations, { cycleWatchdog: 10, ...c.options });
+    const result = kernel.runFrame(); assertError(result, c.error); assert.equal(result.counters.events, c.events);
+  }
+});
+
+test('timing: synthetic deadline clock is independently monotonic and cannot use raw cycles', () => {
+  assertError(run(timedState({ time: 5 }), [event({ cycles: -3, timingClock: 0xffffffff, time: 4 })]), 'step-uncertain');
+  for (const time of [-1, 0.5, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(() => new FakeConditionCore({ state: timedState({ time }), operations: [] }), /invalid-read/);
+    assertError(run(timedState(), [instruction({ time })]), 'invalid-read');
+  }
+  assertError(run(timedState(), [event({ cycles: -10, timingClock: 0, time: 5 })], [], { deadline: 5 }), 'deadline');
+});
+
+test('timing: instruction video changes and service video jumps never become valid endpoints', () => {
+  for (const operations of [[instruction({ frame: 1, timingClock: 10 })], [event({ frame: 2, timingClock: 10 })]]) {
+    assertError(run(timedState(), operations, [], { cycleWatchdog: 10 }), 'step-uncertain');
+  }
+});
+
+test('timing: invalidated candidates still service events after the instruction budget is reached', () => {
+  const stale = anchor(1, 'refresh', 'enter', { opcode: 0xd000, requiresTaken: true });
+  const core = new FakeConditionCore({ state: timedState(at(stale)), operations: [
+    { type: 'interpose' }, event({ frame: 1, timingClock: 10 }), instruction({}),
+  ] });
+  const kernel = new ConditionScheduleKernel({ core, anchors: [stale], limits: { instructions: 0 }, cycleWatchdog: 10 });
+  const result = kernel.runFrame(); assert.equal(result.error, null); assert.deepEqual(result.facts, []);
+  assert.equal(result.counters.events, 1); assert.equal(result.counters.instructions, 0); assert.equal(core.done(), false);
+});
+
+test('timing: unsupported exception receipt cannot become a watchdog endpoint', () => {
+  const { kernel } = timingKernel([event({ timingClock: 10, bank: 'irq', context: 'irq' })], { cycleWatchdog: 10 });
+  assertError(kernel.runFrame(), 'invocation-mismatch');
+});
+
+test('timing: public result and fact fields never expose private timing, flags or machine scalars', () => {
+  const result = run(timedState({ cycles: 0x1234567, timingClock: 0xfffffffe }), [
+    instruction({ cycles: 0x1234568, timingClock: 0 }), event({ cycles: -123, timingClock: 2, frame: 1 }),
+  ]);
+  finished(result);
+  assert.deepEqual(Object.keys(result).sort(), ['counters', 'error', 'facts', 'status']);
+  assert.deepEqual(Object.keys(result.counters).sort(), ['events', 'frames', 'instructions', 'invocations', 'lifetimes', 'relevant']);
+  const serialized = JSON.stringify(result);
+  for (const forbidden of ['cycles', 'timingClock', 'time', 'earlyExit', 'halted', 'dma', 'address', 'opcode', 'cpsr', '"pc"', '"sp"', '"lr"']) {
+    assert.equal(serialized.includes(`"${forbidden}"`), false);
+  }
+});
