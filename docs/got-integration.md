@@ -40,8 +40,10 @@ on `codex/condition-evidence-continuation`; PRs #4–#6 remain frozen.
   The constructor compatibility regression found during review is corrected
   without changing the existing fixture or validator. Independent review passes
   499 focused guard/compatibility tests and 25 isolated completion-copy cases.
-  Complete isolated aggregate checks are next; actual CI/browser/reference
-  acceptance remains blocked. No alternative permitted browser route exists.
+  Complete isolated checks at `c5728517` pass 1,829 units, 340 Node gates,
+  TypeScript, all three builds and portrait checks. Actual CI/browser/reference
+  acceptance remains blocked. No alternative permitted browser route has been
+  established.
 
 Use [the continuation record](CONDITION-EVIDENCE-CONTINUATION.md) for current
 scope, blockers and restart steps. Full exact-head source/package native-input,

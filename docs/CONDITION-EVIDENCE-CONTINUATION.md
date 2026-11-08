@@ -167,3 +167,55 @@ continuation, then read actual exact-head CI evidence. These local checks cannot
 replace source/package native-input/PNG/security or all-nine reference gates.
 The remaining major feature areas still require missing source/runtime evidence
 or explicit versioned contracts; do not fill that gap with speculative rules.
+
+## Complete isolated validation and current handoff
+
+Exact local `4e250f586a89f03fd369b9ca6e4eb2bbc02ec327`, remotely verified as
+`c57285178ab22b90c2bdbf8eae7231a40bf37c69`, passes:
+
+- 340/340 Node report/gate tests, no failures, skips or TODOs.
+- 1,829/1,829 unit tests across 115 files, maxWorkers=2.
+- TypeScript and normal/release/visual builds; only existing large-chunk warning.
+- Ten existing-sheet portraits verified unchanged; five extraction tests pass.
+- Guarded release inventory of 142 production files and a verified immutable
+  package with 146 served and 149 packaged files. Package size: 13,172,350 bytes;
+  SHA256 `5cb235831f7c88ecd079ab18dae5ef927c2efa5e43575f31f188cd195e7d64cf`.
+- Source native-test discovery: 62 cases / 11 files; package discovery: 60 / 10.
+  Discovery did not start a browser/server or execute any native case.
+
+The exact reviewed-head automatic browser run
+[42465229859](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42465229859)
+failed in verify job `128683093227` before allocation (runner ID 0, zero steps);
+all downstream native/package/story/tower jobs skipped. Reference run
+[42465229853](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42465229853)
+failed in validation `128683093223` and all nine observers before allocation,
+with runner ID 0 and zero steps in every job. Both were automatic attempt 1,
+not a manual retry. No service/account cause is established.
+
+This documentation handoff is followed by the same isolated checks against its
+published head. The PR metadata records the resulting exact SHA and verdict;
+that does not replace missing CI acceptance. Neither an inventory/package nor
+synthetic/pure tests establish native input, screenshots, HTTP serving, protected
+routes, physical devices or observed FE7 runtime equivalence.
+
+### Remaining work and safe restart
+
+Both bounded correctness fixes are implemented and independently review-cleared.
+Do not call the full engine or current native release accepted. PRs #4–#6 remain
+frozen, and no backport/merge/deployment was performed. If a frozen-candidate
+repair is chosen, reconcile the exact narrow changes deliberately and repeat
+all candidate acceptance; do not assume PR7 results accept another branch.
+
+The next actionable blocker is authenticated CI failure-annotation access or a
+supported execution diagnostic. Do not infer a cause, blindly rerun, change
+account/security/payment settings, or substitute a denied local browser route.
+Once legitimately resolved, run the full current source/package/native/PNG/hash
+and protected-route checks plus all nine reference observers on the exact head.
+
+Major remaining condition/fog, expanded support history/carrier-death, recovery
+AI/location-defense and campaign/recruitment features still need missing
+source/runtime evidence or explicit versioned contracts. Existing helpers do
+not authorize their live adoption. The bounded source binding pass remains
+blocked by linked layout and compiler/archive provenance. Tutorial/story choices,
+private hosting/rights/access and physical-platform checks remain separate.
+Do not create more synthetic infrastructure solely to conceal these blockers.
