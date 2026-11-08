@@ -94,7 +94,10 @@ for (const partner of ["lord", "knight"] as const) test(`first Trade after Take 
   // The passenger is not on the map. Its carrier tile is the real input target.
   if (partner === "lord") await activate(tile(page, 3, 5));
   else await activate(page.locator("#original-trade-knight"));
-  await mode(page, "trade-own"); await activate(page.locator("#original-trade-slot-0"));
+  await mode(page, "trade-own");
+  await expect(page.locator("#original-trade-slot-0")).toBeInViewport({ ratio: 1 });
+  await page.screenshot({ path: test.info().outputPath(`take-trade-${partner}-inventory.png`) });
+  await activate(page.locator("#original-trade-slot-0"));
   await mode(page, "trade-other"); await activate(page.locator("#original-trade-slot-0"));
   await mode(page, "trade-confirm"); expect(await rawSave(page)).toBe(rawTaken);
   for (const next of ["trade-other", "trade-own", "trade-target", "command"]) {
@@ -111,6 +114,7 @@ for (const partner of ["lord", "knight"] as const) test(`first Trade after Take 
   const exchanged = updateOriginalBattle(taken, direct.state);
   await expect.poll(() => readSave(page)).toEqual(exchanged);
   expect(exchanged.battle.activation?.postTakeTrade).toBe(false);
+  await page.screenshot({ path: test.info().outputPath(`take-trade-${partner}-committed.png`) });
   expect(exchanged.battle.units.cavalier.inventory[0]).toBe(taken.battle.units[partner].inventory[0]);
   expect(exchanged.battle.rngState).toBe(taken.battle.rngState);
   expect(exchanged.battle.itemInstances).toEqual(taken.battle.itemInstances);

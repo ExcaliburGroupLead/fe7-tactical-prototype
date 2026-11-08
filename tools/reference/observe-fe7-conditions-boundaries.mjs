@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { startSession, keys } from './session.mjs';
 import { ROM_SHA1, MGBA_COMMIT } from './take-report.mjs';
 import { CONDITION_DIAGNOSTIC_PINS, decodeConditionUnit } from './conditions-report.mjs';
-import {BOUNDARY_CASES,serializeBoundaryReport,validateBoundaryReport} from './conditions-boundaries-report.mjs';
+import {BOUNDARY_CASES,serializeBoundaryReport,validateBoundaryReport,nextConditionRng} from './conditions-boundaries-report.mjs';
 import { selectConditionEquipment } from './conditions-equipment.mjs';
 const directory = '.local-reference/fe7-us';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -67,10 +67,10 @@ const cursor = async (x, y) => {
     for (let n = 0; n < Math.abs(distance); n++) await press(distance > 0 ? positive : negative);
   const after = Buffer.from(await ref.read(0x0202bbcc, 4)); assert.deepEqual([after.readInt16LE(0), after.readInt16LE(2)], [x, y]);
 };
-const report={schemaVersion:1,kind:'fe7-poison-boundaries',status:'complete',capturedAt:new Date().toISOString(),sourceCommit:/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA??'')?process.env.GITHUB_SHA:null,reference:historical.reference,emulator:{version:ref.ready.version,sourceCommit:MGBA_COMMIT},provenance:{baselineSha256:hash(baseline),historicalManifestSha256:hash(historicalBytes),layout:CONDITION_DIAGNOSTIC_PINS},cases:[]};
+const report={schemaVersion:2,kind:'fe7-poison-boundaries',status:'complete',capturedAt:new Date().toISOString(),sourceCommit:/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA??'')?process.env.GITHUB_SHA:null,reference:historical.reference,emulator:{version:ref.ready.version,sourceCommit:MGBA_COMMIT},provenance:{baselineSha256:hash(baseline),historicalManifestSha256:hash(historicalBytes),layout:CONDITION_DIAGNOSTIC_PINS},cases:[]};
 try {
  for(const spec of BOUNDARY_CASES){
-  const entry={id:spec.id,status:'observed',setup:null,seed:null,replaySeed:null,timeline:[],replayTimeline:[],termination:'timeout',replayTermination:'timeout',failureStage:null,continuationInputs:[],replayContinuationInputs:[]};report.cases.push(entry);
+  const entry={id:spec.id,status:'observed',setup:null,seed:null,replaySeed:null,timeline:[],replayTimeline:[],termination:'timeout',replayTermination:'timeout',failureStage:null,continuationInputs:[],replayContinuationInputs:[],postSeedInputs:[],replayPostSeedInputs:[]};report.cases.push(entry);
   let failureStage='setup';
   try {
    const run=async(replay)=>{
@@ -78,10 +78,10 @@ try {
     const before=await snapshot();assert.deepEqual([before.chapter,before.phase,before.turn],[12,0,1]);
     await ref.write8(unitAddress+0x13,spec.hp);await ref.write8(unitAddress+0x30,0x31);await ref.write8(await cellAddress(before.unit.x,before.unit.y),1);
     const setup={hpBefore:before.unit.hp,hpAfter:spec.hp,statusBefore:before.unit.status,durationBefore:before.unit.duration,statusAfter:1,durationAfter:3,terrainBefore:before.terrain.id,terrainAfter:1};if(entry.setup===null)entry.setup=setup;else assert.deepEqual(entry.setup,setup);
-    timeline=replay?entry.replayTimeline:entry.timeline;const inputs=replay?entry.replayContinuationInputs:entry.continuationInputs;await sample(true);
+    timeline=replay?entry.replayTimeline:entry.timeline;const inputs=replay?entry.replayContinuationInputs:entry.continuationInputs;const postSeedInputs=replay?entry.replayPostSeedInputs:entry.postSeedInputs;await sample(true);
     stage='idle';for(let n=0;n<60;n++)await frames(4);await sample(true);
     failureStage='input';stage='input';await cursor(0,0);await press('A',40);for(let n=0;n<4;n++)await press('DOWN');await press('A',0);
-    failureStage='settle';stage='settle';let seeded=false,locked=0,stable=0,deadStable=0,termination='timeout';
+    failureStage='settle';stage='settle';let seeded=false,locked=0,stable=0,deadStable=0,deathWaitFrames=0,termination='timeout';
     for(let n=0;n<1500;n++){
      const state=await frames(4);
      if(!seeded&&state.phase===0&&state.turn===2&&state.locked===0){
@@ -91,6 +91,10 @@ try {
      }
      if(!seeded&&state.phase===0&&state.turn===2&&state.locked>0)locked+=4;else locked=0;
      if(!seeded&&locked>=240&&inputs.length<13){const key=inputs.length===12?'START':'A';inputs.push({frame,key});await sample(true);await press(key,0);locked=0;}
+     // One separate normal-input hypothesis for the unresolved precommit wait.
+     // Never infer death from the predicted amount or from an unchanged HP value.
+     if(seeded&&spec.hp<=spec.damage&&state.phase===0&&state.turn===2&&state.locked>0&&state.unit.hp===spec.hp&&!state.unit.dead&&state.unit.status===1&&state.unit.duration===2&&JSON.stringify(state.rng)===JSON.stringify(nextConditionRng(spec.seed)))deathWaitFrames+=4;else deathWaitFrames=0;
+     if(deathWaitFrames>=240&&postSeedInputs.length===0){postSeedInputs.push({frame,key:'START'});await sample(true);await press('START',0);}
      const resolved=seeded&&state.unit.duration===2&&state.unit.hp!==spec.hp;
      if(resolved&&state.unit.hp===0&&state.unit.dead)deadStable+=4;else deadStable=0;
      if(resolved&&state.phase===0&&state.turn===2&&state.locked===0&&!state.unit.dead)stable+=4;else stable=0;

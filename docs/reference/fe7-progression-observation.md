@@ -494,3 +494,60 @@ Use a separate bounded compact sanitizer/artifact so unfinished staff discovery
 cannot weaken or hide the four-case combat/cancellation acceptance. Existing
 private runner inputs and ordinary normal-input execution remain the only path;
 no local emulator/browser retry, new ROM, raw-state artifact or live rule change.
+
+### Complete ordinary progression/cancellation acceptance
+
+Run42434606931, artifact13598403825, is complete4/4 with schema6. Target head
+`121cd7d2bfd017abb1a2e3c6931ca958665219a7` differs from executed synthetic PR
+merge`10e87694281418e8e59ff40bdb66228e9c030868`. Sanitized JSON SHA256:
+`21f0a62ce525176b8cfdc3aa84b0ba148bcbc5d8b190bfeae8a4753d268ead0f`.
+Strict validation confirms ordinary combat and cancellation settled states,
+full reward replay and unchanged live-unit cancellation. The exact unavailable
+target scratch-class representation closes the reader gate without changing rules.
+
+### Ordinary staff package authored, no execution yet
+
+`observe-fe7-staff.mjs`, `staff-report.mjs` and `staff-report.test.mjs` implement
+the separate three-case plan: Heal, EXP255 and last-use Heal. All item table
+values are read from the pinned ROM. The observer verifies the baseline adjacent
+actor3/target4 positions and full-HP other allies. It records every controlled
+inventory/rank/HP/EXP change, preserving character/class identity. It selects
+zero movement and explores at most eight menu indices, at most three A presses
+each, saving exact key/settle input records. Every candidate reloads its anchor.
+
+Selection alone is insufficient: actual action actor3/target4/slot0, effective
+healing and exact item depletion must all hold. A selected route must preserve
+identity/position and pass a240-frame settled check plus exact unit/action/reward
+replay. Mounted Canto is permitted instead of demanding endedtrue. Pre-use cost
+and actual post-use item WEXP are separate fields. Counter, class/current ranks,
+miss and eligibility flags are recorded, not inferred from EXP/WEXP totals.
+
+The new sanitizer accepts only bounded derived facts and explicit failure stages,
+uses compact128KiB including newline, and writes exactly one fresh-directory
+file. Six staff-specific synthetic tests pass; no local emulator/browser or
+raw artifact capture was attempted. Existing combat/growth workflows and core
+are unchanged. Parent-owned independent job should use the existing pinned
+build/baseline, then:
+
+```
+node --test tools/reference/staff-report.test.mjs
+node tools/reference/observe-fe7-staff.mjs reference-roms/fe7-us.gba
+node tools/reference/staff-report.mjs .local-reference/fe7-us/staff-observations.json staff-report/fe7-staff-observations.json
+```
+
+Upload only that sanitized JSON after successful sanitizer, even when capture
+is partial, and clean ephemeral input/output directories. Actual command-menu
+route and first staff evidence await this private runner. No promoted/miss
+fixture, staff formula acceptance or live runtime integration is implied.
+
+### Staff private CI wiring
+
+`observe-staff` is now the seventh independent private mechanics job. It retains
+private/same-repository gating, contents-read permission, nonpersisted checkout
+credentials, existing ROM SHA verification, exact pinned build and baseline.
+Cancellation of earlier runs stays disabled. The job sanitizes bounded partial
+reports but uploads only after sanitizer success, with the exact one-file path
+`staff-report/fe7-staff-observations.json`; cleanup runs always. The exact per-job
+allowlist adds only this path/artifact pair, with no wildcard widening. All71
+reference report tests pass; YAML parsing confirms seven independent jobs,
+unchanged cancellation and explicit cleanup. Actual staff execution is pending.

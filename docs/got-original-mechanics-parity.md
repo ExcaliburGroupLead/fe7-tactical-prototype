@@ -279,3 +279,17 @@ controller expectations only as the oracle. No browser state is injected.
 Desktop uses clicks and touch projects use taps. TypeScript and discovery of
 15 cases across five release projects pass; actual execution awaits private CI.
 No local browser was launched or retried for this checkpoint.
+
+Exact-head acceptance: private `cc0d7346575ef6918f78161439413500cab82c08`, run
+`42433821255`, source tactical job `128589106241` passed 36 desktop/touch cases;
+immutable tactics job `128589106372` passed 34. These include the new passenger
+and donor first-Trade flows. Package evidence artifact `13599460704` reports
+browser exit 0 for archive SHA-256
+`898a2b2d3153862f7ee31a5fde18dbfbbfba8c47c3b21ea82cace75ece56ac08`.
+Desktop/touch Take screenshots were inspected: Trade is visibly enabled and the
+carrier remains selected. They exposed stale help saying further trades await
+validation before this first exchange. The shared original view-model and
+standalone prototype now describe the available first Trade explicitly; no rule
+changed. Ten view-model tests, TypeScript and 15-case discovery pass. New targeted
+inventory/committed Trade screenshots and an inventory-slot viewport assertion
+are prepared for the next CI run, not claimed already inspected or passed.

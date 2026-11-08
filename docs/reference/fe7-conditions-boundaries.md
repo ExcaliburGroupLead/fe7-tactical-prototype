@@ -93,3 +93,45 @@ sanitizer/name/path mappings; it additionally checks contents-read and disabled
 cancellation. All 62 standalone report tests pass. YAML parsing verifies six jobs,
 the permission and concurrency settings. This is workflow validation only;
 actual poison boundary acceptance remains pending publication and private CI.
+
+## First boundary execution: damage range accepted, death unresolved
+
+Run [42434606931](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42434606931),
+head 121cd7d2bfd017abb1a2e3c6931ca958665219a7, boundary job128590661619
+produced sanitized artifact13599530692. The retained [partial report](fe7-poison-boundary-observations.json)
+identifies checkout10e87694281418e8e59ff40bdb66228e9c030868, verified as GitHub's
+merge-test of that head into base579d406. Do not call the entire job accepted.
+
+All three HP-four cases passed full replay, seed and unlocked terminal proof:
+seeds were injected at frame5047; returned RNG values1/21847/43693 appeared with
+countdown at5119; HP became3/2/1 at5283 and remained unlocked through5403.
+These controlled cases establish poison amounts1,2,3 with the exact source-scaled
+RNG transitions, separately from any natural-seed probability claim.
+
+The HP-one case replayed identically but timed out: countdown and RNG advanced
+at5119, HP remained1, lock became1 at5123 then2 at5275, remaining2 through7015.
+This is not proof of a one-HP floor, death, settled Game Over or SRAM restoration.
+The source review identifies event/presentation paths before/around death commit;
+a wait there is a hypothesis, not a diagnosed process identity. The next narrow
+probe is one explicitly recorded START candidate after sustained lock in this
+post-seed predicted-lethal state, retaining the unchanged HP0+DEAD proof gate.
+Seven boundary report tests pass, including retained partial-evidence comparison.
+
+## One bounded post-seed continuation candidate (execution pending)
+
+Boundary schema2 preserves schema1 evidence and every original terminal/RNG/
+replay gate. It adds at most one separately recorded START after 240 sustained
+frames in the predicted-lethal case only: player turn2, lock positive, original
+HP still1, not dead, poison duration2 and the exact expected advanced RNG state.
+The before-input snapshot must prove that state. Living probes receive no extra
+inputs. This is a normal-input hypothesis for the observed wait, not a claimed
+process diagnosis. The seed, frame bound, artifact cap and six-byte intervention
+are unchanged; no additional memory writes or engine calls are introduced.
+
+The original statement that all frames after seeding have no additional inputs
+applies to schema1. Schema2's single START is explicit in postSeedInputs and its
+exact replay counterpart. A timeout remains failure. HP0+DEAD must still be
+observed and stable for120frames before a death result is accepted. No relaxed
+completion, Game Over, save/SRAM restoration or one-HP-floor claim is allowed.
+Eight boundary tests now pass, including invalid continuation/replay rejection;
+syntax and diff checks pass. Revised runtime execution remains pending private CI.

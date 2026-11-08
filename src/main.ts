@@ -141,7 +141,7 @@ function renderPanel() {
     command("Trade", () => control.beginSupport("trade"), { icon: "bag", disabled: !control.alliedTargets("trade").length });
     if (state.activation?.committed) {
       const limit = document.createElement("p"); limit.className = "support-status";
-      limit.textContent = "Support action committed. Further trades this activation await validation. Back finishes commands without undoing the action.";
+      limit.textContent = state.activation?.postTakeTrade === true ? "Take committed. One first Trade is available with an eligible ally or the carried passenger. Back finishes commands without undoing Take." : "Support action committed. Further trades this activation await validation. Back finishes commands without undoing the action.";
       panel.append(limit);
     }
     command("Rescue", () => control.beginSupport("rescue"), { icon: "shield", disabled: !control.alliedTargets("rescue").length });

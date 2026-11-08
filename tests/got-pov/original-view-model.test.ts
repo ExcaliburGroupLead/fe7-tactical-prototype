@@ -150,7 +150,7 @@ describe("original controller command presentation", () => {
     direct.beginSupport("take"); direct.clickTile(direct.state.units.knight.position);
     expect(result).toEqual(direct.confirmSupport()); expect(ui.state).toEqual(direct.state);
     expect(ui.mode).toBe("command");
-    expect(originalCommandNote(ui)).toContain("Support action committed");
+    expect(originalCommandNote(ui)).toContain("Take committed. One first Trade is available");
     expect(originalCommandNote(ui)).not.toContain("Trade is committed");
     invoke(ui, "back"); expect(ui.mode).toBe("canto");
     expect(ui.state.units.lord.carriedBy).toBe("cavalier");

@@ -234,3 +234,40 @@ jobs:
       - name: Remove ephemeral poison boundary observation inputs
         if: always()
         run: rm -rf .local-reference/fe7-us artifacts/poison-boundaries
+
+  observe-staff:
+    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify ordinary staff report boundary and existing private input
+        run: |
+          node --test tools/reference/staff-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Discover bounded ordinary staff input and exact effect replay
+        run: node tools/reference/observe-fe7-staff.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized ordinary staff facts
+        id: sanitize-staff
+        if: always() && hashFiles('.local-reference/fe7-us/staff-observations.json') != ''
+        run: node tools/reference/staff-report.mjs .local-reference/fe7-us/staff-observations.json staff-report/fe7-staff-observations.json
+      - name: Preserve only sanitized ordinary staff facts
+        if: always() && steps.sanitize-staff.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-staff-sanitized-observations
+          path: staff-report/fe7-staff-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral ordinary staff observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us staff-report

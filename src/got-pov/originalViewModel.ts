@@ -62,6 +62,7 @@ export function originalCommandNote(control: BattleController): string {
   if (mode === "rescue-confirm" && targetId) return `Carry ${state.units[targetId].name}? The passenger leaves the map. Skill and Speed are halved while carrying. ${state.classes[unit.classId].canto ? "Remaining movement can be used for Canto." : "This ends the unit's action."}`;
   if (mode === "take-confirm" && targetId) return `Take ${state.units[state.units[targetId].rescuedUnitId!].name} from ${state.units[targetId].name}? Confirm commits the transfer and movement; commands remain available.`;
   if (mode === "drop-confirm" && control.dropPosition) return `Drop ${state.units[unit.rescuedUnitId!].name} at ${originalCoordinate(control.dropPosition)}? A passenger of the current faction ends its action.`;
+  if (mode === "command" && state.activation?.postTakeTrade === true) return "Take committed. One first Trade is available with an eligible ally or the carried passenger. Back finishes commands without undoing Take.";
   if (mode === "command" && state.activation?.committed) return "Support action committed. Further trades this activation await validation. Back finishes commands without undoing the action.";
   if (unit.rescuedUnitId) return `Carrying ${state.units[unit.rescuedUnitId].name}. Carrier combat remains unavailable pending validation.`;
   return "";
