@@ -66,9 +66,9 @@ function validateItemDefinitions(definitions: PromotionPlanningCatalog['itemDefi
     requireProgression(integer(item.maxUses, 1, 255), 'Invalid item maximum uses');
     if (item.itemType === 'weapon') {
       fields(item, ['id', 'name', 'itemType', 'weaponType', 'damageKind', 'rank', 'range', 'might', 'hit', 'crit', 'weight', 'maxUses'], ['effectiveAgainst', 'brave', 'reaver', 'unbreakable', 'consumeOnMiss']);
-      requireProgression(['sword', 'lance', 'axe', 'bow', 'anima', 'light', 'dark'].includes(String(item.weaponType)), 'Unknown weapon category');
-      requireProgression(['physical', 'magical'].includes(String(item.damageKind)), 'Unknown weapon damage kind');
-      requireProgression(['E', 'D', 'C', 'B', 'A', 'S'].includes(String(item.rank)), 'Invalid weapon rank');
+      requireProgression(typeof item.weaponType === 'string' && ['sword', 'lance', 'axe', 'bow', 'anima', 'light', 'dark'].includes(item.weaponType), 'Unknown weapon category');
+      requireProgression(typeof item.damageKind === 'string' && ['physical', 'magical'].includes(item.damageKind), 'Unknown weapon damage kind');
+      requireProgression(typeof item.rank === 'string' && ['E', 'D', 'C', 'B', 'A', 'S'].includes(item.rank), 'Invalid weapon rank');
       requireProgression(Array.isArray(item.range) && item.range.length > 0 && item.range.length <= 10 && Object.keys(item.range).length === item.range.length && item.range.every(n => integer(n, 1, 10)), 'Invalid weapon range');
       for (const field of ['might', 'hit', 'crit', 'weight']) requireProgression(integer(item[field], 0, 255), 'Invalid weapon parameter');
       for (const field of ['brave', 'reaver', 'unbreakable', 'consumeOnMiss']) requireProgression(item[field] === undefined || typeof item[field] === 'boolean', 'Invalid weapon flag');
@@ -76,7 +76,7 @@ function validateItemDefinitions(definitions: PromotionPlanningCatalog['itemDefi
     } else if (item.itemType === 'staff') {
       fields(item, ['id', 'name', 'itemType', 'rank', 'range', 'maxUses', 'effect'], ['power']);
       requireProgression(item.effect === 'heal', 'Unsupported staff in promotion catalog');
-      requireProgression(['E', 'D', 'C', 'B', 'A', 'S'].includes(String(item.rank)), 'Invalid staff rank');
+      requireProgression(typeof item.rank === 'string' && ['E', 'D', 'C', 'B', 'A', 'S'].includes(item.rank), 'Invalid staff rank');
       requireProgression(Array.isArray(item.range) && item.range.length > 0 && item.range.length <= 10 && Object.keys(item.range).length === item.range.length && item.range.every(n => integer(n, 1, 10)), 'Invalid staff range');
       requireProgression(item.power === undefined || integer(item.power, 0, 255), 'Invalid staff power');
     } else {
@@ -122,7 +122,7 @@ export function validatePromotionPlanningCatalog(catalog: PromotionPlanningCatal
       const ranks = record(definition.weaponRanks, 'Promotion class weapon ranks'); fields(ranks, [], PROMOTION_CATEGORY_ORDER);
       requireProgression(Object.values(ranks).every(rank => typeof rank === 'string' && ['E', 'D', 'C', 'B', 'A', 'S'].includes(rank)), 'Invalid class weapon rank');
     }
-    requireProgression(definition.id === id && definition.mounted === true && definition.canto === true && ['male', 'female'].includes(String(definition.gender)), 'Explicit supported mounted class required');
+    requireProgression(definition.id === id && definition.mounted === true && definition.canto === true && typeof definition.gender === 'string' && ['male', 'female'].includes(definition.gender), 'Explicit supported mounted class required');
     requireProgression((definition.supply === undefined || definition.supply === false) && (definition.classCritBonus === undefined || definition.classCritBonus === 0) && (definition.canSeize === undefined || definition.canSeize === false), 'Unsupported class ability');
     requireProgression(bounds.maxLevel === 20 && bounds.maxExperience === 255, 'Unsupported level/EXP bounds');
     requireProgression(PROMOTION_CORE_STATS.every((key, i) => bounds.statCaps[key] === (cls.caps as number[])[i]) && bounds.statCaps.lck === 30 && bounds.statCaps.mag === 0, 'Promotion stat/profile bounds mismatch');

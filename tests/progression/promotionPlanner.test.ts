@@ -108,6 +108,12 @@ describe('isolated promotion material planner, not a live canonical action', () 
     const before = JSON.stringify(f); expect(() => run(f)).toThrow(); expect(JSON.stringify(f)).toBe(before);
   });
   const metadataFailures: [string, (c: PromotionPlanningCatalog) => void][] = [
+    ['coercible item rank', c => {Object.assign(c.itemDefinitions['practice-sword'], {rank: {toString: () => 'D'}});}],
+    ['boxed item rank', c => {Object.assign(c.itemDefinitions['practice-sword'], {rank: new String('D')});}],
+    ['coercible weapon category', c => {Object.assign(c.itemDefinitions['practice-sword'], {weaponType: {toString: () => 'sword'}});}],
+    ['coercible damage kind', c => {Object.assign(c.itemDefinitions['practice-sword'], {damageKind: {toString: () => 'physical'}});}],
+    ['boxed gender', c => {const gender = new String('male'); Object.assign(c.classes['trial-rider'], {gender}); Object.assign(c.classes['trial-veteran'], {gender});}],
+    ['coercible staff rank', c => {Object.assign(c.itemDefinitions, {staff: {id: 'staff', name: 'Staff', itemType: 'staff', effect: 'heal', rank: {toString: () => 'E'}, range: [1], maxUses: 10, power: 5}});}],
     ['invalid class weapon rank', c => {c.classes['trial-rider'].weaponRanks = {sword: 'Z'} as never;}],
     ['unknown class weapon category', c => {c.classes['trial-rider'].weaponRanks = {unknown: 'S'} as never;}],
     ['non-object class weapon ranks', c => {c.classes['trial-rider'].weaponRanks = [] as never;}],

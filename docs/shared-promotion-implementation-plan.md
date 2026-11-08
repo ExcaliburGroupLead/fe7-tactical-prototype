@@ -265,6 +265,13 @@ Common authored candidate `trial-rider`, target `trial-veteran`, item `trial-sea
 
 Fixture A `promotion-trials-wounded`: HP18. Expected final18/25.
 Fixture B `promotion-trials-full`: HP23. Expected final23/25.
+The published v1 factories also give Ally and Training Opponent HP18 in the
+wounded case and HP23 in the full case; their base stats share the authored
+starting vector. This is explicit neutral practice balance, not an FE7 observation
+about those units. Do not describe candidate HP as the only case difference or
+silently alter these existing catalog-v1/checkpoint bytes. The source/runtime
+proof below applies to the candidate's promotion only.
+
 Both expect target class, level1/EXP0, stats8/6/8/9/1/LCK3, ranks61/61/1/0…,
 seal instance uses0 and absent from inventory, unchanged retained uses/order,
 normalized equipment, one history edge, hasActed true, no activation and unchanged
@@ -520,3 +527,8 @@ release build failed closed at the independently added live UI import boundary:
 `Unrecorded release import: src/content/promotionTrials.ts`. The UI/package owner
 is reviewing explicit new source-module allowlist entries; no guard was bypassed.
 This build failure is not a local browser/emulator run or a mechanics failure.
+
+Final pure-metadata tightening: weapon/staff rank, weapon category, damage kind
+and class gender must be actual allowed strings, not objects or boxed values
+accepted through String coercion. Six focused regressions close that material-
+only validator gap; no catalog, fixture, save or supported action data changed.
