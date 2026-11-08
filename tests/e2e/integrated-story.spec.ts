@@ -499,7 +499,7 @@ test("standalone chapter Back and Forward restore a live scene and validated sav
   test.setTimeout(120000);
   const unchanged = await tacticalSentinel(page);
   for (const chapter of ["wolves", "secrets"] as const) {
-    const entry = chapter === "wolves" ? "/wolves-of-winterfell.html" : "/winterfell-secrets.html";
+    const entry = chapter === "wolves" ? "/wolves-of-winterfell.html" : "/winterfell-secrets.html?tower=legacy";
     const other = chapter === "wolves" ? "/the-others-return.html" : "/wolves-of-winterfell.html";
     await page.goto(entry);
     await expect(page.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });

@@ -204,3 +204,14 @@ Tutorial choice, private hosting approval and physical Safari/mobile acceptance
 remain external dependencies; no local Chromium retry, merge or deployment is
 being attempted. Resume from this record and the precise validation record,
 not the earlier 28/28 prior-head tactical checkpoint.
+
+
+Canonical tower recovery checkpoint: the existing Bran sprite adapter and atomic
+single-load save projection are finished; Journal Escape no longer opens the
+outer pause menu behind it. Fifteen focused tests, TypeScript and the guarded
+142-file build pass. Four desktop/touch cases are discoverable, not yet executed.
+Independent source and immutable-package tower CI gates now exercise the route,
+rollback, reload, three exchanges, unchanged ending and corrupted-save restart.
+See [tower contract and validation](got-canonical-tower.md). Hosting and the
+canonical tutorial decision remain separate. The old platforming route is still
+explicitly available and its unrelated save remains preserved.

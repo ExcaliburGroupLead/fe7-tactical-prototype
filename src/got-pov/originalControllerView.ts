@@ -28,6 +28,7 @@ export interface OriginalBattleViewOptions {
   showJournal?(): void;
   handleEscape?: boolean;
   onActionRecorded?(entry: string): void;
+  unitToken?(unit: Readonly<Unit>): HTMLElement | undefined;
 }
 export interface OriginalBattleView {
   destroy(): void;
@@ -207,6 +208,8 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     const token = document.createElement("span"); token.className = `original-token faction-${unit.faction}${unit.hasActed ? " spent" : ""}`;
     token.dataset.unitId = unit.id; token.setAttribute("aria-hidden", "true");
     if (unit.faction === "player" && options.temporarySupportIds?.includes(unit.id)) token.classList.add("presentation-support");
+    const artwork = options.unitToken?.(unit);
+    if (artwork) { token.classList.add("has-art"); token.append(artwork); parent.append(token); return; }
     // Original geometric placeholder, never a named GoT cast assignment.
     const weapon = getEquippedWeapon(control.state, unit.id);
     const hasStaff = unit.inventory.some(id => getItemDefinition(control.state, id).itemType === "staff");

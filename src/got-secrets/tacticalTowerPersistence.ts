@@ -1,6 +1,6 @@
 import { committedBattleSnapshot, validateBattleSnapshot } from "../rules/battleSnapshot";
 import type { GameState } from "../rules/types";
-import { assertStoryPassage, type StorySaveResult, type StorySaveStorage } from "../got-story/persistence";
+import { assertStoryPassage, createStoryCheckpoint, type StoryLoadResult, type StorySaveResult, type StorySaveStorage } from "../got-story/persistence";
 import { CLIMB_INDEX } from "./story";
 import { createTacticalTowerScenario, tacticalTowerMode, validateTacticalTowerEvents, TACTICAL_TOWER_CONTENT_ID, type TacticalTowerEvents } from "./tacticalTower";
 
@@ -14,6 +14,11 @@ export interface CanonicalSecretsState {
   events: TacticalTowerEvents;
 }
 export type CanonicalSecretsLoad = {status: "missing"} | {status: "valid"; state: CanonicalSecretsState} | {status: "invalid" | "unavailable"; message: string};
+/** The chapter index is projected from the same validated load used for the
+ * battle/events. It must not be read separately and combined with another save. */
+export function canonicalSecretsStoryCheckpoint(loaded: CanonicalSecretsLoad): StoryLoadResult {
+  return loaded.status === "valid" ? {status: "valid", checkpoint: createStoryCheckpoint("secrets", loaded.state.passageIndex)} : loaded;
+}
 export function createCanonicalSecrets(): CanonicalSecretsState {
   return {schemaVersion: 1, contentId: TACTICAL_TOWER_CONTENT_ID, passageIndex: -1, battle: createTacticalTowerScenario(), events: {heard: 0}};
 }

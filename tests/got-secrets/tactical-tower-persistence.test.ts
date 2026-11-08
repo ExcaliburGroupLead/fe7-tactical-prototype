@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { restoreBattleController } from "../../src/battleSnapshotController";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
 import { acknowledgeTacticalTowerExchange, createTacticalTowerScenario } from "../../src/got-secrets/tacticalTower";
-import { CANONICAL_SECRETS_SAVE_KEY, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, saveCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, validateCanonicalSecrets } from "../../src/got-secrets/tacticalTowerPersistence";
+import { CANONICAL_SECRETS_SAVE_KEY, canonicalSecretsStoryCheckpoint, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, saveCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, validateCanonicalSecrets } from "../../src/got-secrets/tacticalTowerPersistence";
 function storage() {
   const data = new Map<string, string>([["got-story:secrets:save:v1", "legacy-sentinel"], ["got-original:save:v1", "trial-sentinel"]]);
   return {data, getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => { data.set(key, value); }, removeItem: (key: string) => { data.delete(key); }};
@@ -25,6 +25,18 @@ describe("atomic canonical Secrets saves", () => {
     expect(loadCanonicalSecrets(store)).toEqual({status: "valid", state});
     expect(store.data.get("got-story:secrets:save:v1")).toBe("legacy-sentinel");
     expect(store.data.get("got-original:save:v1")).toBe("trial-sentinel");
+  });
+  it("projects the chapter index from the same validated snapshot rather than a second read", () => {
+    const store = storage(), state = atWindow(); saveCanonicalSecrets(store, state);
+    const loaded = loadCanonicalSecrets(store);
+    // Another tab can change storage after the first load. The current restore
+    // still uses one coherent chapter+battle+events snapshot.
+    saveCanonicalSecrets(store, createCanonicalSecrets());
+    const checkpoint = canonicalSecretsStoryCheckpoint(loaded);
+    expect(checkpoint.status).toBe("valid");
+    if (checkpoint.status === "valid") expect(checkpoint.checkpoint.passageIndex).toBe(CLIMB_INDEX);
+    if (loaded.status === "valid") expect(loaded.state.battle.victoryAchieved).toBe("seize");
+    expect(canonicalSecretsStoryCheckpoint({status: "unavailable", message: "Retry by reload"})).toEqual({status: "unavailable", message: "Retry by reload"});
   });
   it("projects uncommitted movement to its real anchor without changing the live controller", () => {
     const state = atClimb(), control = restoreBattleController(state.battle, createTacticalTowerScenario);

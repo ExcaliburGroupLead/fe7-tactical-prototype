@@ -1,5 +1,4 @@
-import { createStoryCheckpoint } from "../got-story/persistence";
-import { createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower } from "./tacticalTowerPersistence";
+import { canonicalSecretsStoryCheckpoint, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, type CanonicalSecretsLoad } from "./tacticalTowerPersistence";
 import { mountTacticalTower, type TacticalTowerView } from "./tacticalTowerView";
 import { tacticalTowerMode, tacticalTowerHistory } from "./tacticalTower";
 import { installStoryTap } from "../got-story/storyTap";
@@ -18,6 +17,7 @@ const canonicalTower = new URLSearchParams(location.search).get("tower") !== "le
 document.body.dataset.towerEdition = canonicalTower ? "canonical" : "legacy";
 const canonicalStorage = { getItem: (key: string) => localStorage.getItem(key), setItem: (key: string, value: string) => localStorage.setItem(key, value), removeItem: (key: string) => localStorage.removeItem(key) };
 const firstCanonicalLoad = canonicalTower ? loadCanonicalSecrets(canonicalStorage) : {status: "missing" as const};
+let initialAdapterLoad: CanonicalSecretsLoad | undefined = firstCanonicalLoad;
 const canonicalWriter = createCanonicalSecretsWriter(canonicalStorage, firstCanonicalLoad);
 let canonicalState = firstCanonicalLoad.status === "valid" ? firstCanonicalLoad.state : createCanonicalSecrets();
 let towerView: TacticalTowerView | null = null;
@@ -117,8 +117,9 @@ playfield.append($("#tower-controls"));
 const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: () => restart(false),
   persistence: canonicalTower ? {
     load() {
-      const loaded = loadCanonicalSecrets(canonicalStorage);
-      return loaded.status === "valid" ? {status: "valid", checkpoint: createStoryCheckpoint("secrets", loaded.state.passageIndex)} : loaded;
+      const loaded = initialAdapterLoad ?? loadCanonicalSecrets(canonicalStorage);
+      initialAdapterLoad = undefined;
+      return canonicalSecretsStoryCheckpoint(loaded);
     },
     save(index, options) {
       try { canonicalState = updateCanonicalSecretsPassage(canonicalState, index); return canonicalWriter.save(canonicalState, options); }
@@ -373,6 +374,8 @@ document.querySelectorAll<HTMLButtonElement>("[data-control]").forEach(button=>{
 });
 window.addEventListener("keydown",event=>{
   if(event.altKey||event.ctrlKey||event.metaKey)return;
+  // Let an already-open native tower Journal/confirmation consume Escape.
+  if(event.key==="Escape" && !menu.open && document.querySelector("dialog[open]")) return;
   if(event.key==="Escape"){if(!menu.open){event.preventDefault();openMenu();}return;}
   if(menu.open)return;
   if(canonicalTower && model.state.stage === "climb") return;

@@ -4,7 +4,8 @@
 
 The coordinator approved this bounded reversible design. This is the contract for replacing the integrated Secrets
 platforming gate with a scenario running the original `GameState` and
-`BattleController`. It is not implemented or browser-accepted yet. The existing
+`BattleController`. The scenario, persistence, shell and view are implemented. Dedicated browser
+acceptance and screenshot review remain pending. The existing
 `tower.ts`, `scene.ts`, legacy model tests and actual-input climb route remain a
 preserved prototype. No shared movement, action, phase, combat or AI formula is
 changed for this chapter.
@@ -24,7 +25,7 @@ changed for this chapter.
 
 ## Exact boundary
 
-The chapter has 25 existing passages and three existing overheard exchanges in
+The chapter has 23 existing passages and three existing overheard exchanges in
 `src/got-secrets/story.ts`. Its fixed ending is unchanged: Bran hears the secret,
 is seen, slips, is pulled up and pushed, and survives unconscious. The later
 loss of the use of his legs remains authored aftermath text, not a combat injury
@@ -168,12 +169,13 @@ Before calling this complete:
 - Actual-input desktop/touch tests complete the route and three exchanges, reload
   mid-route/listening, cancel movement and navigate away. All controls, Journal
   and dialogue fit the viewport. Capture real pixels in private CI.
-- The 25-passage story, existing exchange wording and final outcome are unchanged.
+- The 23-passage story, existing exchange wording and final outcome are unchanged.
   The canonical chapter gate cannot be bypassed by scene taps or old platforming
   controls.
 
-Current next action: implement the approved scenario/events and unit tests while
-the shared save API is extracted, then complete shell/browser integration.
+Current next action: publish the recovered canonical tower checkpoint, run its
+independent source and immutable-package browser gates, then inspect their real
+desktop/touch screenshots and fix any failed behavior.
 Local Chromium remains unavailable after the recorded socket denial; no launch
 retry or local browser pass is claimed. Physical mobile/Safari and deployment
 remain separate gates. Every checkpoint is committed for central publication;
@@ -224,3 +226,42 @@ latched write barrier even if later reads succeed; only reload or explicit resta
 resolves it. Eight persistence cases and TypeScript pass. The guarded production
 build passes with 142 runtime files. Dedicated actual-input canonical acceptance
 and real pixel inspection remain pending; no browser pass is claimed.
+
+
+### Recovered canonical tower acceptance checkpoint (November 8)
+
+Recovered the pending view/art/save/test changes without replacing unrelated art,
+reference inputs or progression work. Restoring a chapter now projects its passage
+from the same validated atomic snapshot as battle/events, rather than performing
+a second potentially different storage read. A focused regression changes stored
+bytes between reads and verifies the original coherent snapshot remains in use.
+The original unreadable/invalid-save write barrier is retained.
+
+The tower uses Bran's four existing, already allowlisted 64-by-64 walking frames
+through a presentation-only unit-token callback. The first frame was visually
+inspected; no new cast image, class, stats or rule was introduced. Missing frames
+retain a labeled fallback. The blue team marker remains visible. Escape from the
+native tower Journal now closes that dialog without opening the outer pause menu.
+The preserved legacy history-navigation case explicitly selects `tower=legacy`.
+
+Four dedicated normal-input browser cases (two desktop, two emulated touch) are
+now discoverable. They earn the complete route, commit/cancel/reload movement,
+pause, inspect Journal, acknowledge each exchange exactly once, resume listening,
+finish every unchanged story line and preserve independently earned legacy and
+tactical saves. Invalid-save play, canceled replacement and explicit confirmed
+restart have their own case. Tests assert viewport bounds, unobstructed tile
+centers, the actual Bran sprite, exact portrait identity and no runtime errors.
+No valid progress is injected into storage.
+
+The workflow runs canonical tower acceptance in an independent source job and an
+independent immutable-package matrix job (`tower`). The package argument test
+checks that this target runs the actual canonical suite. This prevents an earlier
+legacy story failure from hiding the canonical result.
+
+Actual local validation: 15 focused tower/persistence/package tests pass;
+TypeScript, runner syntax and diff checks pass; the guarded release build passes
+with 142 production files and verified existing runtime artwork. Playwright lists
+all four cases. Browser execution, screenshot review, physical Safari/mobile and
+hosting remain pending; discovery and local build are not a browser pass. The
+prior local Chromium socket denial was not retried. The coordinator publishes
+this scoped commit through the existing private PR #4 before further acceptance.

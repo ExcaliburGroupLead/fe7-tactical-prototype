@@ -104,6 +104,37 @@ jobs:
           path: test-results/**/*.png
           retention-days: 3
           if-no-files-found: ignore
+  tower-browser:
+    name: Canonical tower browser acceptance
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/canonical-tower.spec.ts
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tower-browser-evidence
+          path: test-results/
+          retention-days: 3
+      - name: Preserve small visual review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tower-browser-screenshots
+          path: test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore
   tactics-browser:
     name: Original tactical browser acceptance
     needs: verify
@@ -143,7 +174,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [story, tactics]
+        suite: [story, tower, tactics]
     steps:
       - uses: actions/checkout@v4
         with:

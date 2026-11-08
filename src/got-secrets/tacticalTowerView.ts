@@ -5,6 +5,7 @@ import type { StorySaveResult } from "../got-story/persistence";
 import { installStoryTap } from "../got-story/storyTap";
 import { EXCHANGES } from "./story";
 import { acknowledgeTacticalTowerExchange, createTacticalTowerScenario, tacticalTowerHistory, tacticalTowerMode, TACTICAL_TOWER_PROFILE_NOTE, type TacticalTowerEvents } from "./tacticalTower";
+import { tacticalTowerUnitToken } from "./tacticalTowerArt";
 import "./tacticalTowerView.css";
 
 export interface TacticalTowerViewOptions {
@@ -73,7 +74,7 @@ export function mountTacticalTower(host: HTMLElement, options: TacticalTowerView
       if (view) { view.setReducedMotion(options.reducedMotion()); return; }
       content.replaceChildren();
       view = mountOriginalBattle(content, {
-        controller, reducedMotion: options.reducedMotion, handleEscape: false,
+        controller, reducedMotion: options.reducedMotion, handleEscape: false, unitToken: tacticalTowerUnitToken,
         hideUnavailableCommands: true, commandLabels: {seize: "Listen at window"},
         objectiveLabel: "Reach G1, then Listen at window · Original movement and turns",
         profileNote: TACTICAL_TOWER_PROFILE_NOTE, showJournal: openJournal,

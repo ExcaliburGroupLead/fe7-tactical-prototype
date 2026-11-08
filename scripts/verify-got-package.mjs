@@ -6,8 +6,9 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 
 export function packagedBrowserArgs(suite) {
   if (suite === "tactics") return ["test", "--config=playwright.release.config.ts", "--project=chromium-desktop", "--project=chromium-touch"];
+  if (suite === "tower") return ["test", "tests/e2e/canonical-tower.spec.ts"];
   if (suite === "story") return ["test", "tests/e2e/integrated-story.spec.ts", "tests/e2e/visual-workshop.spec.ts", "tests/e2e/got-prologue.spec.ts"];
-  throw new Error("Choose the story or tactics packaged acceptance suite.");
+  throw new Error("Choose the story, tower or tactics packaged acceptance suite.");
 }
 
 /** Verify and serve only the produced immutable package, never the checkout. */
@@ -50,6 +51,6 @@ export async function verifyGotPackage(directory, suite) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [directory, suite, ...extra] = process.argv.slice(2);
-  if (!directory || !suite || extra.length) throw new Error("Usage: node scripts/verify-got-package.mjs PACKAGE_DIRECTORY story|tactics");
+  if (!directory || !suite || extra.length) throw new Error("Usage: node scripts/verify-got-package.mjs PACKAGE_DIRECTORY story|tower|tactics");
   await verifyGotPackage(directory, suite);
 }
