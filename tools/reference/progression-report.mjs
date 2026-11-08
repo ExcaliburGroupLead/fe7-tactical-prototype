@@ -65,7 +65,7 @@ function snapshots(value, allowVacant = false, rewardMetadata = false) {
 }
 export function validateProgressionReport(report) {
   exact(report, ["schemaVersion", "kind", "status", "capturedAt", "sourceCommit", "reference", "emulator", "provenance", "cases"]);
-  assert([1, 2, 3, 4, 5].includes(report.schemaVersion)); const v2 = report.schemaVersion >= 2; assert.equal(report.kind, "fe7-progression-exploratory");
+  assert([1, 2, 3, 4, 5, 6].includes(report.schemaVersion)); const v2 = report.schemaVersion >= 2; assert.equal(report.kind, "fe7-progression-exploratory");
   assert(["complete", "partial"].includes(report.status)); assert.equal(new Date(report.capturedAt).toISOString(), report.capturedAt);
   if (report.sourceCommit !== null) hash(report.sourceCommit, 40);
   assert.deepEqual(report.reference, { game: "FE7", region: "US", route: "Eliwood", difficulty: "Normal", romSha1: ROM_SHA1 });
@@ -85,7 +85,7 @@ export function validateProgressionReport(report) {
     for (const key of ["before", "forecast", "after", "replayAfter"]) { snapshots(entry[key], v2 && entry.id === "lethal-target" && ["after", "replayAfter"].includes(key), report.schemaVersion >= 3); if (entry.status === "observed") assert.equal(entry[key].length, 2); }
     if (report.schemaVersion >= 4) {
       exact(entry.rewardSnapshots, ["forecast", "after", "replayAfter"]);
-      Object.entries(entry.rewardSnapshots).forEach(([key, value]) => validateRewardSnapshot(value, report.schemaVersion >= 5 && entry.id === "cancel-melee" && key !== "forecast"));
+      Object.entries(entry.rewardSnapshots).forEach(([key, value]) => validateRewardSnapshot(value, report.schemaVersion >= 5 && entry.id === "cancel-melee" && key !== "forecast", report.schemaVersion >= 6 && entry.id === "cancel-melee" && key !== "forecast"));
       if (entry.status === "observed") {
         assert(Object.values(entry.rewardSnapshots).every(value => value !== null));
         assert.deepEqual(entry.rewardSnapshots.after, entry.rewardSnapshots.replayAfter);

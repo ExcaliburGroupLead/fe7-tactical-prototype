@@ -272,3 +272,24 @@ test("reward reader emits only bounded pointer-class failure codes, never raw ad
   const report = fixtureV4(); report.status = "partial"; report.cases[0].status = "probe-error"; report.cases[0].failureStage = "reward-target-class-null";
   validateProgressionReport(report); report.cases[0].failureStage = "reward-target-0xdeadbeef"; assert.throws(() => validateProgressionReport(report));
 });
+
+
+test("v6 only accepts evidenced target class-null after cancel and requires exact replay", async () => {
+  const f = rewardUnit(135); f.battle.writeUInt32LE(0x08001000, 0); f.battle.writeUInt32LE(0, 4);
+  const cleared = await readBattleRewardMetadata(0x0203a470, async () => f.battle, true, true);
+  assert.deepEqual(cleared, {battleSlot:"target", unavailable:"class-null"});
+  await assert.rejects(readBattleRewardMetadata(0x0203a470, async () => f.battle, true));
+  await assert.rejects(readBattleRewardMetadata(0x0203a3f0, async () => f.battle, true, true));
+  f.battle.writeUInt32LE(0xffffffff, 0); await assert.rejects(readBattleRewardMetadata(0x0203a470, async () => f.battle, true, true));
+  const report = fixtureV4(); report.schemaVersion = 6;
+  const cancel = report.cases.find(c => c.id === "cancel-melee");
+  cancel.rewardSnapshots.after.units[1] = cleared; cancel.rewardSnapshots.replayAfter.units[1] = structuredClone(cleared);
+  validateProgressionReport(report);
+  for (const change of [
+    r => { r.schemaVersion = 5; },
+    r => { r.cases[0].rewardSnapshots.after.units[1] = cleared; },
+    r => { r.cases.find(c => c.id === "cancel-melee").rewardSnapshots.forecast.units[1] = cleared; },
+    r => { r.cases.find(c => c.id === "cancel-melee").rewardSnapshots.replayAfter.units[1] = rewardUnit(135).decoded; },
+    r => { r.cases.find(c => c.id === "cancel-melee").after[0].experience++; },
+  ]) { const copy = structuredClone(report); change(copy); assert.throws(() => validateProgressionReport(copy)); }
+});

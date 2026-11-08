@@ -110,7 +110,8 @@ the engine's single hidden boolean is not a verified mapping for all three.
 Source also has separate torchlight trap contributions. Neither the arithmetic
 helper nor these source paths establishes what unseen-unit AI can know or choose.
 No target eligibility, collision commitment, terrain occlusion, reveal lifecycle,
-torch use/decay, map aggregation, flags adapter or AI policy is implemented here.
+torch use/decay, flags adapter or AI policy is implemented here. The later raw
+grid package below adds only source-byte aggregation, not those gameplay rules.
 
 ## Implemented isolated contract
 
@@ -130,7 +131,7 @@ case requires complete explicit metadata rather than silently defaulting weather
 The helpers have no GameState/controller/session imports or production callers.
 Existing action/weather/status guards and all save formats stay unchanged.
 
-## Actual validation and remaining gates
+## Arithmetic/selector checkpoint validation and remaining gates
 
 - `npx vitest run tests/rules/visibilityWeather.test.ts`: **30 passed**. These
   are synthetic source-derived cases, including all 256 weather IDs, all 4,096
@@ -155,21 +156,120 @@ actual executed observations and proposed cases distinct. Any future live adapte
 requires a canonical content/visibility/save contract and shared controller tests
 before any current guard can be removed.
 
-## Next scoped package: raw fog-map generation
+## Implemented scoped package: raw fog-map generation
 
-The next bounded implementation will reconstruct only the raw byte grid written
-by `RefreshEntityMaps`, `RefreshTorchlightOnFogMap`, `RefreshUnitsOnMaps` and
-`MapAddInRange`, using explicit decoded inputs. It will not update unit flags,
-map occupancy, action commitment, target eligibility, saves or AI behavior.
+`buildFe7FogGrid` in `src/rules/fogGrid.ts` reconstructs only final `gMapFog`
+bytes for bounded, explicit decoded inputs. It returns row-major `cells[y][x]`
+and the separate `chapterFogEnabled` gate (`chapterVision !== 0`). It does not
+update unit flags, map occupancy, action commitment, targets, saves or AI.
 
-Source review confirms Manhattan-distance diamonds clipped to map bounds,
-additive byte overlap, blue/green unit sight gated by nonzero chapter vision,
-separate torchlight trap contributions and red/purple magic-seal subtraction.
-The no-fog initial fill is one, not a generated unit-sight union. The raw final
-grid alone cannot reproduce unit flag changes that occur partway through the
-source refresh loop. Accepted bounds and malformed-input rejection will be
-documented as this helper's limits, not inferred ROM limits.
+### Source trace and order
 
-Implementation and focused synthetic boundary checks are pending. Existing
-30-case arithmetic/selector validation above is unchanged historical evidence;
-no additional reference execution is claimed for this planning checkpoint.
+All links below use the same pinned source commit and assembly blob above.
+
+1. [`RefreshEntityMaps`, 08019ABC](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L17139-L17171)
+   fills the fog map with zero when chapter vision is nonzero, otherwise one.
+   [`MapFill`, 080190AC](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L15811-L15857)
+   finishes by calling
+   [`func_0801B190`](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L20121-L20127),
+   which sets `gWorkingMap` to the map just filled. This establishes that the
+   following range operations modify fog cells, not an unrelated range grid.
+2. [`RefreshTorchlightOnFogMap`, 08019A3C](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L17066-L17090)
+   walks eight-byte trap records until the first type byte of zero. Type 0x0a
+   adds one using its explicit x/y bytes and byte 3 as radius. Other types and
+   records after that terminator contribute nothing. This still runs when
+   chapter vision is zero. Trap radius is not chapter vision plus unit torch.
+3. [`RefreshUnitsOnMaps`, 08019868](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L16830-L17063)
+   visits lookup slots 1..0x7f first, covering the blue/player and green/NPC
+   lookup ranges. A null lookup or null PInfo is skipped. HIDDEN bit 0 also
+   skips the unit. With nonzero chapter vision, each remaining entry adds one
+   in its `GetUnitVision` radius: chapter base + one thief bonus + unit torch.
+   With chapter vision zero, these entries add no sight. This is not a generic
+   alive/deployed predicate: FOG_SEEN bit 8, FOG_HIDDEN bit 9, DEAD or RESCUED
+   bits alone are not the skip test in this routine. Do not infer normal flag
+   combinations from synthetic fixtures which isolate individual bits.
+4. Both subsequent phase branches visit slots 0x81..0xc5, covering red/enemy
+   and purple lookup ranges. Ordinary entries do not add sight, regardless of
+   their thief or torch fields. An entry with character OR class
+   `UNIT_ATTR_MAGIC_SEAL` bit 26 subtracts one in radius 10. HIDDEN bit 0 skips
+   it. The subtraction occurs once even when both attribute words set the bit,
+   and still occurs with zero chapter vision. Blue/green entries do not use
+   this subtraction branch. Both phase branches make identical fog-grid
+   changes, so this raw-grid API does not need a phase input.
+5. [`MapAddInRange`, 0801A2D4](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L18247-L18388)
+   covers the inclusive Manhattan diamond, including its origin, clipped to
+   the map for the helper's accepted on-map sources. Each touched cell is
+   loaded unsigned, incremented or decremented, and stored as a byte.
+   Overlap therefore counts modulo 256: 255 + 1 becomes 0 and 0 - 1 becomes
+   255. It is neither Boolean union nor saturation. The source routine reads
+   no terrain or movement cost, and this helper accepts no such metadata.
+   `RefreshMinesOnHiddenMap`, called last, changes the separate hidden map,
+   not these fog bytes.
+
+### Why this does not decide unit visibility
+
+The chapter-vision byte controls whether the source's unit-concealment checks
+run. Zero means no chapter fog even if torch additions, seal subtraction or
+byte wrap leave raw cells other than one. `chapterFogEnabled` preserves that
+distinction; callers must not replace it with a test of all cells.
+
+The source checks red/purple units and updates flags during its loop, between
+possible seal subtractions. A later seal can change the final cell after an
+earlier unit's flag was processed. The final grid is therefore insufficient to
+reconstruct those per-unit flags. Raw cell addition is commutative, but flag
+updates are outside this API. No final-grid target filter, unit visibility
+function, enemy knowledge or AI policy is implied. No terrain line-of-sight,
+collision action cost, torch activation/expiry or normal-input fog acceptance
+has been established by this package.
+
+### Explicit inputs and bounded domain
+
+- Map width/height must be integers 1..128 and chapter vision a byte 0..255.
+  The dimension limit is this bounded helper's safety limit, not an observed
+  maximum FE7 map size. It aligns with accepted nonnegative signed-byte unit
+  coordinates and bounds allocation. The helper does not read chapter tables,
+  choose defaults, or emulate the separate negative-argument `SetVision` path.
+- `units` contains at most 256 resolved non-null unit/PInfo records. Each has
+  an explicit unique lookup slot 0..255, signed-byte x/y, unsigned attribute
+  and flag words, and decoded torch nibble. An omitted slot means the supplied
+  resolved lookup has no unit. Supplying a populated boundary slot in a test
+  does not establish that the ROM's lookup table actually populates that slot.
+  Only the source loop ranges above are processed; slots 0, 0x80 and 0xc6..0xff
+  do not affect the result. No class name or engine faction string is inferred.
+- `traps` contains at most 256 four-byte decoded prefixes, in source order,
+  including at least one explicit type-zero terminator. The API checks byte
+  validity even after termination, but those trailing records never emit light.
+  The record cap is an API bound, not evidence of the ROM's trap capacity.
+- Every processed non-HIDDEN unit and every active type-0x0a trap must be on
+  the bounded map. Hidden/unscanned units and non-emitting traps may have
+  representable off-map coordinates. Active off-map sources are rejected;
+  padded-map memory behavior is not approximated. The accepted on-map diamonds
+  may extend past any edge and are clipped exactly.
+- Missing, sparse, duplicate, fractional, coerced, non-finite or out-of-range
+  metadata is rejected. All records are validated before a result is generated.
+  Inputs and source objects are never mutated; results and rows are independent.
+  These rejections define the bounded API, not FE7's handling of malformed RAM.
+
+### Grid package validation and restart
+
+- `npx vitest run tests/rules/fogGrid.test.ts tests/rules/visibilityWeather.test.ts`:
+  **80 passed**, comprising 50 new grid cases and 30 existing arithmetic/selector
+  cases. All are synthetic source-derived tests, not FE7 runtime observations.
+- New cases cover empty/no-fog fill, manual diamonds, all origins/radii 0..6
+  across small rectangular maps, inclusive radius 10, clipping, maximum 275
+  unit radius, lookup boundaries, bit distinctions, additive thief/torch vision,
+  termination, counts, wrap/underflow, seal branches, purity and rejected inputs.
+- Independent strict TypeScript passed for `src/rules/fogGrid.ts` and
+  `tests/rules/fogGrid.test.ts`, using the same explicit compiler flags above.
+  `git diff --check` passed. No browser or emulator was run locally.
+- No live caller, central action/controller change, campaign metadata, save
+  change or migration was added. Aggregate committed-tree validation and
+  private-CI comparison against the existing authorized reference remain
+  separate gates; this package does not claim either has run.
+
+Next reference comparisons should capture explicit unit/trap inputs and raw
+fog bytes for overlapping blue/green sight, torchlight, zero chapter vision,
+map edges and seal subtraction, then separately observe per-unit flags and
+normal-input reveal/collision/action flows. Do not expose raw ROM/state/source
+artifacts. Keep all live fog guards until the larger contract is implemented
+and verified through the shared controller.

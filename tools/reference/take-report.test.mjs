@@ -49,13 +49,14 @@ test("publisher writes exactly one sanitized file and refuses extra files, symli
 test("each private reference job uploads only its own validated one-file artifact", async () => {
   const workflow = await readFile(".github/workflows/reference-mechanics.yml", "utf8");
   const jobs = workflow.slice(workflow.indexOf("jobs:\n") + 6).split(/^  (?=[a-z][\w-]*:\n)/m).filter(part => part.trim());
-  assert.equal(jobs.length, 5);
+  assert.equal(jobs.length, 6);
   assert.match(workflow, /cancel-in-progress: false/);
   const allowed = new Map([
     ["observe", { sanitize: "sanitize", path: "reference-report/fe7-take-observations.json", name: "fe7-take-sanitized-observations", tool: "take-report.mjs" }],
     ["observe-progression-growth", { sanitize: "sanitize-progression-growth", path: "progression-growth-report/fe7-progression-growth-observations.json", name: "fe7-progression-growth-sanitized-observations", tool: "progression-growth-report.mjs" }],
     ["observe-progression", { sanitize: "sanitize-progression", path: "progression-report/fe7-progression-observations.json", name: "fe7-progression-sanitized-observations", tool: "progression-report.mjs" }],
     ["observe-trade", { sanitize: "sanitize-trade", path: "trade-report/fe7-trade-observations.json", name: "fe7-trade-sanitized-observations", tool: "trade-report.mjs" }],
+    ["observe-poison-boundaries", { sanitize: "sanitize-poison-boundaries", path: "artifacts/poison-boundaries/fe7-poison-boundaries.json", name: "fe7-poison-boundaries-sanitized-observations", tool: "conditions-boundaries-report.mjs" }],
     ["observe-conditions", { sanitize: "sanitize-conditions", path: "artifacts/conditions/fe7-conditions-observations.json", name: "fe7-conditions-sanitized-observations", tool: "conditions-report.mjs" }]
   ]);
   for (const job of jobs) {
@@ -73,6 +74,8 @@ test("each private reference job uploads only its own validated one-file artifac
     assert(job.includes(` ${rule.path}\n`));
   }
   assert.equal(allowed.size, 0);
+  assert.match(workflow, /permissions:\n  contents: read\n/);
+  assert.match(workflow, /cancel-in-progress: false/);
   assert.doesNotMatch(workflow, /pull_request_target|secrets\.|include-hidden-files: true/);
 });
 

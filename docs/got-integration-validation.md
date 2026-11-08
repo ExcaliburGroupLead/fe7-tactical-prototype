@@ -2,6 +2,8 @@
 
 ## Latest validation checkpoint
 
+Bounded fog/boundary checkpoint: exact isolated `bb791f5` passes **967/967 units across82 files**, **62/62 report tests**, TypeScript and guarded **142-file build**. Raw source-derived fog cells now cover clipped range diamonds, overlapping byte counts, torch traps and magic-seal subtraction, but cannot substitute for mid-loop unit visibility flags, AI or collision behavior. Live fog remains guarded. A sixth independent private job is wired for deterministic poison damage1/2/3 and HP1 lethality probes, with a separate HP0+DEAD terminal, not a Game Over claim; runtime execution remains pending. Private/same-repo guards, pinned inputs, exact sanitized artifact boundaries, cleanup and active-run preservation remain intact.
+
 Reference/acceptance follow-up: `5ef9cc8` retains the actual enriched conditions report and cancellation-reader diagnostics; **56 report tests pass**. In this paired sample, effective maxHP18 with zero equipment HP bonus gives exactly1 terrain healing, and control/expiry/curing terrain use zero RNG steps while surviving plain poison uses exactly one verified NextRN for1damage. This resolves the earlier sample ambiguity, not general ordering/lethality. New boundary probes remain planned. The `a6e6ed0` browser run ended6/7 jobs green: source story is26/28, with desktop/touch optional legacy Secrets climb failing to unlock listening after its route. Canonical Secrets source/package tower remain4/4 each. Exact failure repair is underway; full current-head browser acceptance is not claimed.
 
 Earlier chronological results below remain historical, not current-head acceptance.

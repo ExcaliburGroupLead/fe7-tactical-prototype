@@ -435,3 +435,21 @@ requirements are unchanged. Nineteen progression report tests pass, including
 these diagnostic boundaries. NextCI should identify the failing table boundary
 before any further reader handling; staff observation should not obscure this
 remaining cancellation acceptance gate.
+
+### Exact cancellation boundary identified and repaired
+
+Diagnostic run42434341312 at target`23f314098a2d9c38c78eb40f03112847cd89fb4a`
+(executed PR merge`662a29f76d2ad58613c10214c3b5cc679ad90b6b`) reports exactly
+`reward-target-class-null` after cancellation. Artifact13598448478 JSON SHA256
+`53da02ffe06a3da7d5bba9efe3d9e5a2f98f924165d3d532e13b8e0932ee39b0`.
+The target character pointer passed its ROM-range check before this class-null
+failure; the prior NULL-character hypothesis is not the observed failure.
+
+Schema-v6 permits that exact unavailable target scratch class only after cancel,
+recording `{battleSlot:"target",unavailable:"class-null"}`. It does not carry
+forward class metadata, ranks or reward facts. Invalid character pointers,
+actor class-null, forecast/combat class-null and mismatched replay still fail.
+Live unit before/after cancellation equality and both settled/replayed scratch
+states remain required. Twenty progression report tests and syntax/diff checks
+pass. Actual v6 completion awaits the next private runner; other three combat
+cases remain independently accepted from earlier reports.

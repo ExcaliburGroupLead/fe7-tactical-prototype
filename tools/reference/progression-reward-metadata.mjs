@@ -15,7 +15,7 @@ export function decodeBattleRewardMetadata(battle, character, job, item) {
     postUseItem: { itemId: weapon & 255, uses: weapon >>> 8, categoryIndex: weapon === 0 ? 255 : item[7], experiencePerCount: item[0x20] },
     usableWeaponLevel: battle.readInt8(0x52), weaponOrStaff: !!(weaponAttributes & 5), wexpExcludedWeapon: !!(weaponAttributes & 0x440) };
 }
-export async function readBattleRewardMetadata(address, read, allowVacant = false) {
+export async function readBattleRewardMetadata(address, read, allowVacant = false, allowClearedTargetClass = false) {
   assert([0x0203a3f0, 0x0203a470].includes(address));
   const battle = Buffer.from(await read(address, 0x80)), p = battle.readUInt32LE(0), j = battle.readUInt32LE(4);
   // Cancel may clear a transient forecast battle record. Report NULL explicitly,
@@ -23,6 +23,7 @@ export async function readBattleRewardMetadata(address, read, allowVacant = fals
   if (allowVacant && p === 0) return { battleSlot: address === 0x0203a3f0 ? "actor" : "target", vacant: true };
   for (const [field, ptr, length] of [['character', p, 0x2c], ['class', j, 0x34]]) {
     if (ptr >= 0x08000000 && ptr + length <= 0x0a000000) continue;
+    if (allowClearedTargetClass && address === 0x0203a470 && field === 'class' && ptr === 0) return { battleSlot: 'target', unavailable: 'class-null' };
     const kind = ptr === 0 ? 'null' : ((ptr >= 0x02000000 && ptr < 0x02040000) || (ptr >= 0x03000000 && ptr < 0x03008000)) ? 'ram' : 'other';
     const error = new Error('Battle reward metadata pointer is outside the verified source table');
     error.rewardReadFailure = `reward-${address === 0x0203a3f0 ? 'actor' : 'target'}-${field}-${kind}`;
@@ -35,12 +36,15 @@ const exact = (v, keys) => { assert(v && typeof v === 'object' && !Array.isArray
 const byte = v => assert(Number.isInteger(v) && v >= 0 && v <= 255);
 const signed = v => assert(Number.isInteger(v) && v >= -128 && v <= 127);
 const bool = v => assert.equal(typeof v, 'boolean');
-export function validateRewardSnapshot(value, allowVacant = false) {
+export function validateRewardSnapshot(value, allowVacant = false, allowClearedTargetClass = false) {
   if (value === null) return;
   exact(value, ['units', 'bmRewardsDisabled', 'playRewardsDisabled', 'specialBattleWexp', 'silencerHitRecorded']);
   bool(value.bmRewardsDisabled); bool(value.playRewardsDisabled); bool(value.specialBattleWexp); bool(value.silencerHitRecorded);
   assert(Array.isArray(value.units) && value.units.length === 2);
   for (const [index, unit] of value.units.entries()) {
+    if (allowClearedTargetClass && index === 1 && unit.unavailable === 'class-null') {
+      exact(unit, ['battleSlot', 'unavailable']); assert.equal(unit.battleSlot, 'target'); continue;
+    }
     if (allowVacant && unit.vacant === true) {
       exact(unit, ['battleSlot', 'vacant']); assert.equal(unit.battleSlot, index === 0 ? 'actor' : 'target'); continue;
     }
@@ -50,5 +54,5 @@ export function validateRewardSnapshot(value, allowVacant = false) {
     for (const key of ['weaponExperienceSlots', 'classBaseWeaponExperienceSlots']) { assert(Array.isArray(unit[key]) && unit[key].length === 8); unit[key].forEach(byte); }
     exact(unit.postUseItem, ['itemId', 'uses', 'categoryIndex', 'experiencePerCount']); Object.values(unit.postUseItem).forEach(byte);
   }
-  value.units.forEach((unit, index) => { if (!unit.vacant) assert.equal(unit.unitId, [3, 135][index]); });
+  value.units.forEach((unit, index) => { if (!unit.vacant && unit.unavailable !== 'class-null') assert.equal(unit.unitId, [3, 135][index]); });
 }

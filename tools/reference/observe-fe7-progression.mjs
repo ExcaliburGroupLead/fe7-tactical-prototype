@@ -23,7 +23,7 @@ const unit = async id => {
 };
 const snapshot = () => Promise.all([3, 135].map(unit));
 const rewardSnapshot = async (allowVacant = false) => {
-  const units = await Promise.all([0x0203a3f0, 0x0203a470].map(address => readBattleRewardMetadata(address, ref.read, allowVacant)));
+  const units = await Promise.all([0x0203a3f0, 0x0203a470].map(address => readBattleRewardMetadata(address, ref.read, allowVacant, allowVacant)));
   const play = await ref.read(0x0202bbf8, 32), battle = Buffer.from(await ref.read(0x0203a3d8, 2));
   // Both pinned routine literals identify gBmStatus; never guess its RAM base.
   const bm = await word(0x08029658); assert.equal(bm, await word(0x08029b64));
@@ -50,7 +50,7 @@ const strikes = async () => {
   }
   return values;
 };
-const report = { schemaVersion: 5, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
+const report = { schemaVersion: 6, kind: "fe7-progression-exploratory", status: "complete", capturedAt: new Date().toISOString(),
   sourceCommit: /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "") ? process.env.GITHUB_SHA : null,
   reference: previous.reference, emulator: { version: ref.ready.version, sourceCommit: MGBA_COMMIT },
   provenance: { baselineSha256: hash(baseline), historicalManifestSha256: hash(previousBytes), layoutCommit: LAYOUT_COMMIT, layoutBlob: LAYOUT_BLOB, rewardCodeBlob: REWARD_CODE_BLOB }, cases: [] };
