@@ -102,3 +102,25 @@ TypeScript was rerun on combined local head `57f6f3f` after the other worker's
 committed test correction: `npx tsc --noEmit` and `git diff --check` both pass.
 The earlier transient TypeScript failure remains recorded above. Independent
 review is still pending; these checks do not establish full release acceptance.
+
+## Independent review: restore regression (must fix)
+
+Independent review of immutable `57f6f3f` ran 331 focused tests: 330 passed and
+one existing allied-rescue persistence test failed. A local rerun of
+`npx vitest run tests/rules/allied-rescue-persistence.test.ts --maxWorkers=2`
+confirms **51 passed, 1 failed** before correction. The failure is
+`allied carried-only terrain is accepted without synchronizing a stale position`
+at line 129, with `Original unit occupies blocked terrain` from constructor
+validation at `src/battleController.ts:44`.
+
+The constructor incorrectly validates its temporary factory state, which restore
+immediately discards. The trusted content template has an uncarried passenger
+coordinate on a wall; the actual already-validated saved battle has that living
+passenger carried and intentionally preserves its stale coordinate. This is an
+existing supported persistence case, not malformed saved content.
+
+Next correction: remove validation of the discarded temporary constructor
+state. Retain both existing actual-snapshot checks in restore, the detached
+trusted template, every final candidate guard and restart validation. Do not
+weaken the fixture or validator or normalize legacy passenger coordinates.
+This record captures the failing evidence before the production correction.
