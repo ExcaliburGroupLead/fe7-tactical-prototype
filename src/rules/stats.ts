@@ -1,3 +1,5 @@
+import type { WeaponExperienceCategory } from "./progression/types";
+import { fe7WeaponRank } from "./progression/weaponExperience";
 import type { GameState, ItemDefinition, Position, Stats, Unit, WeaponDefinition } from "./types";
 
 export function positionKey(position: Position): string {
@@ -20,7 +22,7 @@ export function canControl(unit: Unit): boolean {
   return isOnMap(unit) && !unit.hasActed && !unit.statuses.some((status) => status.type === "sleep" || status.type === "berserk");
 }
 
-export function canUseItem(state: GameState, unitId: string, itemId: string): boolean {
+export function canUseItem(state: GameState, unitId: string, itemId: string, validatedWeaponExperience?: Partial<Record<WeaponExperienceCategory, number>>): boolean {
   const unit = state.units[unitId];
   const instance = state.itemInstances[itemId];
   if (!unit || !instance || instance.uses <= 0 || !unit.inventory.includes(itemId)) return false;
@@ -28,7 +30,10 @@ export function canUseItem(state: GameState, unitId: string, itemId: string): bo
   if (!item) return false;
   if (item.itemType === "item") return true;
   if (unit.statuses.some((s) => s.type === "silence") && (item.itemType === "staff" || item.damageKind === "magical")) return false;
-  const rank = state.classes[unit.classId].weaponRanks?.[item.itemType === "staff" ? "staff" : item.weaponType];
+  const category = item.itemType === "staff" ? "staff" : item.weaponType;
+  const weaponExperience = validatedWeaponExperience ?? state.progression?.units[unitId]?.weaponExperience;
+  const rank = weaponExperience ? fe7WeaponRank(weaponExperience[category] ?? 0) ?? undefined
+    : state.classes[unit.classId].weaponRanks?.[category];
   return rank !== undefined && "EDCBAS".indexOf(rank) >= "EDCBAS".indexOf(item.rank);
 }
 
@@ -107,6 +112,22 @@ export function canRescue(state: GameState, rescuerId: string, targetId: string)
   );
 }
 
+/** Take donor eligibility uses exact faction and excludes donor Supply,
+ * matching FE7 08023EF8. Passenger safety/capacity bounds remain independent.
+ * Adjacency, acting phase and action economy are checked by the action layer.
+ * Only the positive transfer/retained-command path is directly FE7-observed;
+ * source-derived and provisional bounds remain separately documented. */
+export function canTake(state: GameState, receiverId: string, donorId: string): boolean {
+  const receiver = state.units[receiverId], donor = state.units[donorId];
+  const passenger = donor?.rescuedUnitId ? state.units[donor.rescuedUnitId] : undefined;
+  return Boolean(receiver && donor && passenger && receiver.id !== donor.id && passenger.id !== receiver.id &&
+    isOnMap(receiver) && isOnMap(donor) && isAlive(passenger) &&
+    receiver.faction === donor.faction && !isEnemy(receiver, passenger) && donor.faction !== "neutral" && passenger.faction !== "neutral" &&
+    !donor.supply && !state.classes[donor.classId].supply &&
+    !receiver.rescuedUnitId && !passenger.rescuedUnitId && passenger.carriedBy === donor.id &&
+    calculateAid(state, receiverId) >= passenger.stats.con);
+}
+
 export function terrainAt(state: GameState, position: Position) {
   const tile = state.map.tiles[position.y]?.[position.x];
   if (!tile) {
@@ -132,4 +153,26 @@ export function isEnemy(a: Unit, b: Unit): boolean {
     return false;
   }
   return (a.faction === "enemy") !== (b.faction === "enemy");
+}
+
+/** Narrow observed own-phase passenger target, never an unrelated hidden ally. */
+export function isOwnCarriedPassenger(state: GameState, actorId: string, targetId: string): boolean {
+  const actor = state.units[actorId], target = state.units[targetId];
+  return !!(actor && target && actorId !== targetId && actor.rescuedUnitId === targetId &&
+    target.carriedBy === actorId && !target.rescuedUnitId && target.stats.hp > 0 && !target.defeated &&
+    actor.faction === state.phase && target.faction === state.phase);
+}
+
+/** Source Give receiver filter, restricted to supported own-phase passengers.
+ * Does not require an unacted receiver. Action layer checks adjacency/phase. */
+export function canGive(state: GameState, donorId: string, receiverId: string): boolean {
+  const donor = state.units[donorId], receiver = state.units[receiverId];
+  const passenger = donor?.rescuedUnitId ? state.units[donor.rescuedUnitId] : undefined;
+  return Boolean(donor && receiver && passenger && donorId !== receiverId && receiverId !== passenger.id &&
+    isOnMap(donor) && isOnMap(receiver) && !donor.hidden && !receiver.hidden && isAlive(passenger) &&
+    donor.faction === receiver.faction && passenger.faction === state.phase &&
+    passenger.carriedBy === donorId && !passenger.rescuedUnitId && !receiver.rescuedUnitId &&
+    !receiver.statuses.some(s => s.type === 'sleep' || s.type === 'berserk') &&
+    !receiver.supply && !state.classes[receiver.classId].supply &&
+    calculateAid(state, receiverId) >= passenger.stats.con);
 }

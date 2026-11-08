@@ -1,0 +1,128 @@
+PRIVATE GAME CREDITS AND SOURCE NOTICES
+
+The Others Return is the other workstream's newly written directed adaptation
+of the opening prologue of A Game of Thrones by George R. R. Martin. The owner
+selected the simplified television-inspired White Walker opening for this slice.
+Scene source: ExcaliburGroupLead/fe7-tactical-prototype, codex/others-return,
+commit bcb78602d833d1616acd713418a25e3dda8eab94. The supplied dialogue/art/choreography is preserved. Four guided player-action
+gates, previews, commitment, tutorial checkpoints, iframe lifecycle and the
+explicit neutral-encounter handoff were added here. No tutorial XP or final
+cast class/stat assignments are inferred.
+The Wolves of Winterfell and Winterfell Secrets are now included as directed
+story/exploration chapters, with only their explicitly selected runtime cast,
+props, animation frames and backgrounds. Their source is the same private
+repository's story checkpoint, commit
+61166d2e9770228273de8074fe75c28184eb17e0 (PR #3).
+The existing prologue art hashes are unchanged. This integration adds 53 selected
+story PNGs, not the complete sprite collection, masters, atlases or review sheets.
+The three connected tactical encounters and progression remain provisional
+gameplay prototypes, not canonical story outcomes. Named story characters are
+not assigned tactical classes/stats merely by including their story art.
+
+PRIVATE HANDOFF AND RIGHTS
+
+A Game of Thrones, its characters and settings are the work of George R. R.
+Martin and their respective rights holders. Including supplied or generated
+adaptation art does not establish rights for unrestricted public distribution,
+commercial release or reuse as an asset pack. This is a private development
+handoff. No franchise endorsement, public-distribution clearance, broader
+character-gallery approval, deployment or repository visibility change is
+claimed. Review the destination, audience and applicable rights before sharing.
+The story checkpoint records provenance in the private development repository;
+that source material and raw art inputs are not included in this package.
+
+
+DIALOGUE PORTRAITS FROM EXISTING SHEETS
+
+Ten small face portraits are deterministic crops of existing detail sheets for
+Eddard, Jon, Catelyn, Bran, Robb, Sansa, Arya, Cersei, Jaime and Robert. The private
+source sheets were present in visual commit
+8ec0674e364794ac78a356e208b103043f18a627. Only the speaker's matching portrait is
+used for speech; narration does not acquire a character face merely because its
+point of view is named. Speakers without a matching sheet retain an explicitly
+identified existing-sprite fallback, not another person's face.
+
+The crops preserve the original pixels/background with nearest-pixel scaling
+to 160 by 160. No portraits were regenerated, retouched or inferred from the
+user's reference screenshots. The development crop manifest records each
+source Git blob, SHA256, exact rectangle, dimensions and output SHA256. Full
+sheets, their labels, costume studies and masters are excluded from the runtime
+package. Cropping does not imply broader gallery, cast/stat or distribution
+approval. The private-handoff and franchise-rights caveats above still apply.
+
+ENVIRONMENT SOURCE
+
+CraftPix / Free Game Assets: Free Winter Nature Pixel Game Backgrounds.
+Official product: https://craftpix.net/freebies/free-winter-nature-pixel-game-backgrounds/
+Official distribution: https://free-game-assets.itch.io/free-winter-nature-pixel-game-backgrounds
+Terms: https://craftpix.net/file-licenses/
+The source record identifies selected 3/10.png and 2/5.png. Required simplified
+adaptations are included as game scenery. The original source pack is excluded
+and is not offered as an asset download. Characters/props/animation were
+created through the project's built-in generation workflow; source provenance
+and technical/motion QA remain in the private development checkout.
+
+EXPORTED EFFECTS
+
+PixelFX by Patch / Hugo Duprez, version 0.3.0:
+https://github.com/patch-gg/pixelfx
+Pinned source commit a84159688af3ca37a4be05a0d422b94451b2e24e.
+Only parry, sword slash and ice-shatter effect sheets are runtime inputs.
+No upstream gallery, installer, network runtime or Patch Pixel font is included.
+The following provided license and notices are reproduced verbatim:
+
+--- PixelFX LICENSE.txt ---
+MIT License
+
+Copyright (c) 2026 Patch
+Copyright (c) 2026 Hugo Duprez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- PixelFX NOTICE.md ---
+# Notices
+
+**Hugo Duprez.** `src/core/sim.js` and the effects that say so at the top of their file adapt Sprite Fusion's
+open-source pixel art VFX (https://www.spritefusion.com/pixel-art-vfx), Copyright (c) 2026 Hugo Duprez, MIT License.
+
+**Hollow Crown.** `src/core/act.js` adapts how Hollow Crown plays its skills (poses on 12 fps steps, hit-stops, the springy
+straw target), from
+https://github.com/rehan-remade/hollow-crown, Copyright (c) 2026 rehan-remade, MIT License.
+
+**Patch Pixel.** The font in `gallery/fonts` is Patch's own and is not covered by this repository's MIT license. See
+`gallery/fonts/NOTICE.md`.
+
+
+COMBAT PRESENTATION
+
+The tactical combat figures are original procedural SVG prototype figures
+created in this workstream. The integrated visual presentation and separate
+six-scenario workshop come from the visual-overhaul workstream (PR #1). Its
+selected Waymar, Other, wight, Will and Gared frames reuse the existing runtime
+art; unavailable combat poses retain the documented prototype fallback. They are anonymous gameplay roles, not final story
+character art or cast/class assignments. Melee, bow, care, hit and defeat poses
+play already committed combat facts. No story artwork or exported effects were
+regenerated for this presentation layer.
+
+RUNTIME LIBRARIES
+
+Phaser 4.2.1 and EventEmitter3 5.0.4 are bundled runtime dependencies. Their
+provided MIT notices are preserved byte-for-byte in licenses/Phaser-LICENSE.txt
+and licenses/EventEmitter3-LICENSE.txt. Other game code comes from this project.
+Ambient wind and story tones are synthesized locally, without external recordings.

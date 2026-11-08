@@ -1,0 +1,2 @@
+Playable-slice acceptance candidate after the Take donor correction, 2026-11-08.
+Require all nine observations and validate every actual job; no documentation-only waiver for this candidate.

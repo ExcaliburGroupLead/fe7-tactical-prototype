@@ -1,0 +1,374 @@
+name: Private FE7 mechanics observations
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: reference-take-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate-reports:
+    if: github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run-observations: ${{ steps.gate.outputs.run-observations }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate every sanitized report boundary and conservative CI gate
+        run: node --test tools/reference/*report.test.mjs tools/reference/ci-observation-gate.test.mjs
+      - name: Decide whether this event requires all nine observations
+        id: gate
+        run: node tools/reference/ci-observation-gate.mjs
+
+  observe:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify report boundary and existing private input
+        run: |
+          node --test tools/reference/take-report.test.mjs
+          cmake --version
+          cc --version
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded Take and follow-up input candidates
+        run: node tools/reference/observe-fe7-take.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only the sanitized derived-fact report
+        id: sanitize
+        if: always() && hashFiles('.local-reference/fe7-us/take-observations.json') != ''
+        run: node tools/reference/take-report.mjs .local-reference/fe7-us/take-observations.json reference-report/fe7-take-observations.json
+      - name: Preserve only sanitized observations, never raw emulator artifacts
+        if: always() && steps.sanitize.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-take-sanitized-observations
+          path: reference-report/fe7-take-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral emulator saves, states and captures
+        if: always()
+        run: rm -rf .local-reference/fe7-us reference-report
+
+  observe-progression:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify progression report boundary and existing private input
+        run: |
+          node --test tools/reference/progression-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded combat progression and cancellation
+        run: node tools/reference/observe-fe7-progression.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized progression facts
+        id: sanitize-progression
+        if: always() && hashFiles('.local-reference/fe7-us/progression-observations.json') != ''
+        run: node tools/reference/progression-report.mjs .local-reference/fe7-us/progression-observations.json progression-report/fe7-progression-observations.json
+      - name: Preserve only sanitized progression facts
+        if: always() && steps.sanitize-progression.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-progression-sanitized-observations
+          path: progression-report/fe7-progression-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral progression observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us progression-report
+
+  observe-conditions:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify conditions report boundary and existing private input
+        run: |
+          node --test tools/reference/conditions-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded normal-input conditions timelines and replay
+        run: node tools/reference/observe-fe7-conditions.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized conditions facts
+        id: sanitize-conditions
+        if: always() && hashFiles('.local-reference/fe7-us/conditions-observations.json') != ''
+        run: node tools/reference/conditions-report.mjs .local-reference/fe7-us/conditions-observations.json artifacts/conditions/fe7-conditions-observations.json
+      - name: Preserve only sanitized conditions facts
+        if: always() && steps.sanitize-conditions.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-conditions-sanitized-observations
+          path: artifacts/conditions/fe7-conditions-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral conditions observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us artifacts/conditions
+
+  observe-trade:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify trade report boundary and existing private input
+        run: |
+          node --test tools/reference/trade-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded Trade-after-Take selection cancellation and reopening
+        run: node tools/reference/observe-fe7-trade.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized trade facts
+        id: sanitize-trade
+        if: always() && hashFiles('.local-reference/fe7-us/trade-observations.json') != ''
+        run: node tools/reference/trade-report.mjs .local-reference/fe7-us/trade-observations.json trade-report/fe7-trade-observations.json
+      - name: Preserve only sanitized trade facts
+        if: always() && steps.sanitize-trade.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-trade-sanitized-observations
+          path: trade-report/fe7-trade-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral trade observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us trade-report
+
+  observe-progression-growth:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify isolated growth report boundary and existing private input
+        run: |
+          node --test tools/reference/progression-growth-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe isolated source-pinned growth and exact three-word RNG replay
+        run: node tools/reference/observe-fe7-progression-growth.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized isolated growth facts
+        id: sanitize-progression-growth
+        if: always() && hashFiles('.local-reference/fe7-us/progression-growth-observations.json') != ''
+        run: node tools/reference/progression-growth-report.mjs .local-reference/fe7-us/progression-growth-observations.json progression-growth-report/fe7-progression-growth-observations.json
+      - name: Preserve only sanitized isolated growth facts
+        if: always() && steps.sanitize-progression-growth.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-progression-growth-sanitized-observations
+          path: progression-growth-report/fe7-progression-growth-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral isolated growth observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us progression-growth-report
+
+  observe-poison-boundaries:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify poison boundary report and existing private input
+        run: |
+          node --test tools/reference/conditions-boundaries-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe controlled poison amounts and explicit death boundary
+        run: node tools/reference/observe-fe7-conditions-boundaries.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized poison boundary facts
+        id: sanitize-poison-boundaries
+        if: always() && hashFiles('.local-reference/fe7-us/conditions-boundaries.json') != ''
+        run: node tools/reference/conditions-boundaries-report.mjs .local-reference/fe7-us/conditions-boundaries.json artifacts/poison-boundaries/fe7-poison-boundaries.json
+      - name: Preserve only sanitized poison boundary facts
+        if: always() && steps.sanitize-poison-boundaries.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-poison-boundaries-sanitized-observations
+          path: artifacts/poison-boundaries/fe7-poison-boundaries.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral poison boundary observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us artifacts/poison-boundaries
+
+  observe-staff:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify ordinary staff report boundary and existing private input
+        run: |
+          node --test tools/reference/staff-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Discover bounded ordinary staff input and exact effect replay
+        run: node tools/reference/observe-fe7-staff.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized ordinary staff facts
+        id: sanitize-staff
+        if: always() && hashFiles('.local-reference/fe7-us/staff-observations.json') != ''
+        run: node tools/reference/staff-report.mjs .local-reference/fe7-us/staff-observations.json staff-report/fe7-staff-observations.json
+      - name: Preserve only sanitized ordinary staff facts
+        if: always() && steps.sanitize-staff.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-staff-sanitized-observations
+          path: staff-report/fe7-staff-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral ordinary staff observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us staff-report
+
+  observe-give:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Give report boundary and existing private input
+        run: |
+          node --test tools/reference/give-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe bounded normal-input Give confirmation and cancellation replay
+        run: node tools/reference/observe-fe7-give.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized Give facts
+        id: sanitize-give
+        if: always() && hashFiles('.local-reference/fe7-us/give-observations.json') != ''
+        run: node tools/reference/give-report.mjs .local-reference/fe7-us/give-observations.json give-report/fe7-give-observations.json
+      - name: Preserve only sanitized Give facts
+        if: always() && steps.sanitize-give.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-give-sanitized-observations
+          path: give-report/fe7-give-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral Give observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us give-report
+
+  observe-promotion:
+    needs: validate-reports
+    if: always() && github.event.repository.private == true && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && needs.validate-reports.outputs.run-observations != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify ordinary promotion report boundary and existing private input
+        run: |
+          node --test tools/reference/promotion-report.test.mjs
+          printf '%s  %s\n' c735fdbb9e8abe19e0c6a44708df19acc962e204 reference-roms/fe7-us.gba | sha1sum --check --strict
+      - name: Build the exact pinned official emulator library and driver
+        run: node tools/reference/build.mjs
+      - name: Recreate the isolated baseline with the existing original checks
+        run: node tools/reference/observe-fe7.mjs reference-roms/fe7-us.gba
+      - name: Observe two bounded normal-input promotion cases and exact replay
+        run: node tools/reference/observe-fe7-promotion.mjs reference-roms/fe7-us.gba
+      - name: Validate and copy only sanitized ordinary promotion facts
+        id: sanitize-promotion
+        if: always() && hashFiles('.local-reference/fe7-us/promotion-observations.json') != ''
+        run: node tools/reference/promotion-report.mjs .local-reference/fe7-us/promotion-observations.json promotion-report/fe7-promotion-observations.json
+      - name: Preserve only sanitized ordinary promotion facts
+        if: always() && steps.sanitize-promotion.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe7-promotion-sanitized-observations
+          path: promotion-report/fe7-promotion-observations.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Remove ephemeral ordinary promotion observation inputs
+        if: always()
+        run: rm -rf .local-reference/fe7-us promotion-report

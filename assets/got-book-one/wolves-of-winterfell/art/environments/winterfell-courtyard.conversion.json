@@ -1,0 +1,18 @@
+{
+  "schema": "exact-nearest-background-conversion.v1",
+  "source": "winterfell-courtyard-v01-master.png",
+  "source_sha256": "f224edb22056e621ece5bf146f5f58a24ad129e4e49d9eae46824ab03c5f6330",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "output": "winterfell-courtyard.png",
+  "output_sha256": "90fa96e15e1e98d1ce5652b147160d484db1d4c9a11c5db503df1a019d024465",
+  "output_size": [
+    768,
+    512
+  ],
+  "sampling": "floor((output pixel center) * source dimensions / output dimensions); copy exact source RGBA.",
+  "lossy": true,
+  "png_roundtrip": true
+}

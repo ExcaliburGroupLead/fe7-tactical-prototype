@@ -55,7 +55,7 @@ export const evidenceLedger: EvidenceEntry[] = [
     source: "FE7 US normal-input captures REF-FLOW-02/03/04 and EXT-TRADE-01/02 in docs/reference/fe7-us-extended-observations.json.",
     test_scenario: "Open Trade and exit without an exchange, then cancel movement. Repeat with a real exchange: commands remain available, but Back ends Eliwood's action and preserves the exchange.",
     decision: "Back after committed Trade ends a foot activation, or enters Canto for an opted-in rider with movement remaining. The exchange and pre-action movement remain committed.",
-    deviation: "Repeated and multi-partner Trade remain unvalidated. The stock browser encounter does not yet expose a Trade menu."
+    deviation: "Repeated and multi-partner Trade remain unvalidated. The normal browser UI exposes one confirmed exchange per activation; this prototype limit is recorded separately."
   },
   {
     rule: "mounted-rescue-canto",
@@ -63,7 +63,7 @@ export const evidenceLedger: EvidenceEntry[] = [
     source: "FE7 US REF-RESCUE-01/02, REF-COMBAT-03/06 and EXT-CANTO-01 through 09. Normal input, plus explicitly labeled terrain, MOV, HP, inventory and carrier fixtures.",
     test_scenario: "MOV 8 minus two spent leaves six; a controlled forest destination spends four and leaves four. Exhausted Rescue ends. Back restores only a Canto preview. Mounted Drop and healing-item use enter Canto; Attack and Wait end.",
     decision: "Implement movement-only Canto, a Wait-only menu, retained budget and committed anchor after Rescue, Drop, healing-item use and Back after Trade for classes explicitly opted in.",
-    deviation: "Take and other triggers remain separate. Flier/class-specific Canto mapping is not validated by these rider cases. The stock encounter has no rider or Rescue/Drop menus; browser Canto was tested with an instrumented original-unit fixture."
+    deviation: "Take and other triggers remain separate. Flier/class-specific Canto mapping is not validated by these rider cases. The original encounter now includes Alder, an opted-in cavalier, and ordinary Rescue/Drop/Canto menus; these UI choices are not additional FE7 reference observations."
   },
   {
     rule: "carrier-skill-speed-and-drop",
@@ -90,11 +90,27 @@ export const evidenceLedger: EvidenceEntry[] = [
     deviation: null
   },
   {
+    rule: "browser-support-scope",
+    status: "intentional-deviation",
+    source: "Original browser interface design; FE7 REF-FLOW-02/03/04 and EXT-TRADE-01/02 verify single exchanges, not repeated or multi-partner Trade sequences.",
+    test_scenario: "Select an eligible ally, preview and cancel an exchange, confirm one exchange, retain ordinary commands, then use Back to finish or enter Canto. Confirm Rescue/Drop separately before commitment.",
+    decision: "Expose explicit confirmation previews and one Trade exchange per activation in the normal UI. Keep Attack, Items and eligible Rescue/Drop commands after that exchange, and identify the additional-Trade limit in the interface.",
+    deviation: "The extra confirmation previews and one-exchange UI limit are prototype choices, not claims about FE7 menu behavior. Carrier combat, Give, repeated Trade and unverified Canto class mappings remain unavailable. New own-phase Take uses a separate saved first-exchange allowance, confirmed by private Trade runs 42432309864/42432871128 for the own carried passenger and adjacent donor. Repeated Trade remains bounded; absent legacy markers retain their historical UI restriction."
+  },
+  {
     rule: "take-action-flow",
     status: "confirmed",
-    source: "FE7 US EXT-TAKE-01/02, controlled carrier relationship followed by normal Take input.",
+    source: "FE7 US EXT-TAKE-01/02 and private compact v2 run 42429876293, controlled carrier setup followed by normal Take input and isolated confirmation/cancel snapshots.",
     test_scenario: "Lowen takes Eliwood from Marcus, keeps ordinary commands, then enters Canto on Back. This does not establish every Take/Drop chain or Give prerequisite.",
-    decision: "Record the observation and keep a pending comparison test before introducing a Take command.",
-    deviation: "Take is observed but not implemented. Give and repeated transfers remain unresolved."
+    decision: "Implement the three-unit transfer with existing carrying links, retain commands and use the existing Back-to-Canto path. Compare both exact recorded outcomes through the shared controller.",
+    deviation: "Six own-phase v2 cases confirm passenger position/acted correction on confirmation, not selection; donor/resources remain unchanged. Broader eligibility, other-phase passenger changes, Give and repeated transfers remain unresolved."
+  },
+  {
+    rule: "take-inherited-bounds",
+    status: "reasonable-inference",
+    source: "Coordinator-approved bounded shared-rule specification, November 7, 2026; existing Rescue eligibility and finish-command/Drop rules. Not additional FE7 Take observations.",
+    test_scenario: "Aid equality/one below, reciprocal links/no nesting/allies, atomic rejection, unchanged donor state and passenger HP/inventory; own-phase passenger relocates and ends only on confirmed Take, foot/exhausted receiver Back, Take-to-Drop, pure selection and committed save/Canto anchors in two trials.",
+    decision: "Inherit Rescue capacity/alliance and common actor/adjacency checks; transfer reciprocal links; confirmed own-phase Take also updates passenger position/acted and grants one explicit first-exchange allowance. Retain commands and use existing Back/Drop completion; old saves without the optional marker remain unchanged.",
+    deviation: "This is a provisional inherited contract pending reference cases, not verified full Take parity. Own-phase first Trade after Take is separately confirmed and implemented. Other-phase passenger fields/eligibility, Give and repeated Trade remain provisional; do not label complete action economy."
   }
 ];

@@ -1,0 +1,211 @@
+name: Integrated browser game
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: integrated-game-${{ github.event.pull_request.number || github.ref }}
+  # Finish active acceptance; GitHub keeps only the newest queued checkpoint.
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Verify exact original-sheet portrait crops
+        run: |
+          python3 -m pip install Pillow==13.0.0
+          python3 scripts/extract-dialogue-portraits.py --check
+          python3 tests/dialogue-portrait-extraction.py
+      - run: npx tsc --noEmit
+      - run: npm run build:release
+      - name: Include runtime notices
+        run: |
+          mkdir -p dist/got-release/notices
+          cp docs/release/CREDITS.txt dist/got-release/notices/
+          cp docs/release/licenses/*.txt dist/got-release/notices/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-browser-build
+          path: dist/got-release/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Preserve exact large runtime inputs for verification
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-runtime-backgrounds
+          path: |
+            assets/got-book-one/prologue/art/forest-ground.png
+            assets/got-book-one/wolves-of-winterfell/art/environments/execution-hill.png
+            assets/got-book-one/wolves-of-winterfell/art/environments/wolfswood-road.png
+            assets/got-book-one/wolves-of-winterfell/art/environments/winterfell-courtyard.png
+            assets/got-book-one/winterfell-secrets/art/crypt.png
+            assets/got-book-one/winterfell-secrets/art/solar.png
+            assets/got-book-one/winterfell-secrets/art/tower-exterior.png
+          retention-days: 1
+          if-no-files-found: error
+      - name: Preserve selected existing sheets for portrait inspection
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dialogue-face-sheet-inputs
+          path: |
+            assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png
+            assets/got-book-one/stark-family/sheets/bran-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/catelyn-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/jon-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/robb-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/sansa-02-details-v01.png
+            assets/got-book-one/stark-family/sheets/arya-02-details-v02.png
+            assets/got-book-one/lannister-family/sheets/cersei-02-details-v01.png
+            assets/got-book-one/lannister-family/sheets/jaime-02-details-v01.png
+            assets/got-book-one/baratheon-family/sheets/robert-02-details-v01.png
+          retention-days: 1
+          if-no-files-found: error
+  story-browser:
+    name: Story and tutorial browser acceptance
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/integrated-story.spec.ts tests/e2e/visual-workshop.spec.ts tests/e2e/got-prologue.spec.ts
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-story-browser-evidence
+          path: test-results/
+          retention-days: 3
+      - name: Preserve small visual review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-story-browser-screenshots
+          path: test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore
+  tower-browser:
+    name: Canonical tower browser acceptance
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/canonical-tower.spec.ts
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tower-browser-evidence
+          path: test-results/
+          retention-days: 3
+      - name: Preserve small visual review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tower-browser-screenshots
+          path: test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore
+  tactics-browser:
+    name: Original tactical browser acceptance
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config=playwright.release.config.ts --project=chromium-desktop --project=chromium-touch
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tactics-browser-evidence
+          path: test-results/
+          retention-days: 3
+      - name: Preserve small visual review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-tactics-browser-screenshots
+          path: test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore
+  packaged-browser:
+    name: Immutable package browser acceptance (${{ matrix.suite }})
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [story, tower, tactics]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:release
+      - name: Build immutable runtime-only verification package
+        run: node scripts/package-got-release.mjs --out "$RUNNER_TEMP/got-package"
+      - name: Verify exact HTTP bytes and browser flows
+        env:
+          ACCEPTANCE_SUITE: ${{ matrix.suite }}
+        run: node scripts/verify-got-package.mjs "$RUNNER_TEMP/got-package" "$ACCEPTANCE_SUITE"
+      - name: Preserve package browser evidence and hashes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-packaged-${{ matrix.suite }}-evidence
+          path: |
+            test-results/
+            ${{ runner.temp }}/got-package/verification/*.json
+          retention-days: 3
+      - name: Preserve small package visual review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-packaged-${{ matrix.suite }}-screenshots
+          path: test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore

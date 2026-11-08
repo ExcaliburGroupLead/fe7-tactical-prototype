@@ -9,6 +9,14 @@ const sprite = [
   "....bbb..bbb....", "................"
 ];
 
+// Original horse silhouette; this placeholder contains no reference-game pixels.
+const horse = [
+  "....................", "..............h.h...", ".............hhhh...",
+  ".............hhhff..", "....hhhhhhhhhhhhh...", "..hhhhhhhhhhhhh.....",
+  ".h.hhhhhhhhhhhh.....", "h..hhhhhhhhhhhh.....", "...hhhhhhhhhhh......",
+  "...hh.hh..hh.hh.....", "...hh.hh..hh.hh.....", "...dd.dd..dd.dd....."
+];
+
 // Original pixel placeholders generated into bitmap textures, not extracted assets.
 export function createTextures(scene: Phaser.Scene): void {
   for (const [key, base] of Object.entries({ plains: "#8ea96a", forest: "#729157", fort: "#a2a397", wall: "#696f6b" })) {
@@ -42,8 +50,9 @@ export function createTextures(scene: Phaser.Scene): void {
     texture.refresh();
   }
   for (const faction of ["player", "enemy"]) {
-    for (const role of ["lord", "mercenary", "cleric", "archer", "bandit", "armor", "boss"]) {
-      const texture = scene.textures.createCanvas(`${faction}-${role}`, 24, 26)!;
+    for (const role of ["lord", "mercenary", "cleric", "archer", "cavalier", "bandit", "armor", "boss"]) {
+      const mounted = role === "cavalier";
+      const texture = scene.textures.createCanvas(`${faction}-${role}`, mounted ? 28 : 24, 26)!;
       const ctx = texture.context;
       const palette: Record<string, string> = {
         h: role === "lord" ? "#b96b42" : role === "cleric" ? "#d3c6a0" : "#3d3637",
@@ -52,7 +61,12 @@ export function createTextures(scene: Phaser.Scene): void {
       };
       if (role === "cleric") palette.c = "#e8dfc1";
       if (["armor", "boss"].includes(role)) palette.h = "#bac5cb";
-      sprite.forEach((row, y) => [...row].forEach((pixel, x) => {
+      if (mounted) horse.forEach((row, y) => [...row].forEach((pixel, x) => {
+        if (pixel === ".") return;
+        ctx.fillStyle = pixel === "h" ? "#78563d" : pixel === "f" ? "#c3a580" : "#393a35";
+        ctx.fillRect(x + 3, y + 13, 1, 1);
+      }));
+      (mounted ? sprite.slice(0, 13) : sprite).forEach((row, y) => [...row].forEach((pixel, x) => {
         if (palette[pixel]) { ctx.fillStyle = palette[pixel]; ctx.fillRect(x + 3, y + 2, 1, 1); }
       }));
       ctx.fillStyle = "#393a35"; ctx.fillRect(20, 8, 1, 14);

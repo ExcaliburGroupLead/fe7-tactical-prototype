@@ -1,3 +1,4 @@
+import type { ProgressionRuntimeState } from "./progression/runtime";
 export type Faction = "player" | "enemy" | "npc" | "neutral";
 export type Phase = "player" | "enemy" | "npc";
 export type MovementType = "foot" | "armor" | "cavalry" | "flier" | "bandit" | "pirate" | "mage";
@@ -41,6 +42,8 @@ export interface ClassDefinition {
   name: string;
   movementType: MovementType;
   tags: string[];
+  /** Explicit authored combined-attribute component; no class-name inference. */
+  supply?: boolean;
   mounted?: boolean;
   canto?: boolean;
   gender?: "male" | "female";
@@ -120,6 +123,7 @@ export interface Unit {
   rescuedUnitId?: string;
   carriedBy?: string;
   statuses: Status[];
+  supply?: boolean;
   ai?: AiConfig;
   hidden?: boolean;
   defeated?: boolean;
@@ -142,6 +146,7 @@ export type Objective =
   | { type: "defend"; turns: number; tile?: Position };
 
 export interface GameState {
+  progression?: ProgressionRuntimeState;
   turn: number;
   phase: Phase;
   map: BattleMap;
@@ -163,6 +168,10 @@ export interface GameState {
     origin: Position;
     movementSpent: number;
     committed: boolean;
+    /** Explicit new Take exchange allowance; absent on historical activations. */
+    postTakeTrade?: boolean;
+    /** New Take/Give partial-action history; absent on historical saves. */
+    transferUsed?: true;
     canto?: { origin: Position; movementSpent: number };
   };
   log: string[];

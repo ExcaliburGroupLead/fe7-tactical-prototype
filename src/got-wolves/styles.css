@@ -1,0 +1,22 @@
+/* Chapter-specific adjustments; the shared story layout remains in got-prologue. */
+.wolves-chapter{--gold:#bcb896;--cold:#aacac8}
+.mobile-title-break{display:none}
+#wolves-canvas{position:absolute;inset:0}
+#wolves-canvas canvas{display:block;image-rendering:crisp-edges;image-rendering:pixelated;max-width:100%;max-height:100%}
+.wolves-chapter .location #location-label{color:var(--muted);margin:0}
+.wolves-chapter[data-stage=ending] .playfield{min-height:540px}
+/* Shared story styles own ending alignment and safe-area padding. */
+.wolves-chapter .ending-overlay h2{font-size:clamp(35px,3.2vw,45px)}
+.wolves-chapter .ending-overlay>.title-rule{margin:10px 0}
+.wolves-chapter .ending-overlay>p:not(.eyebrow){font-size:11px;line-height:1.5;margin:12px 0}
+.pup-pairings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 30px;width:min(470px,100%);margin:2px 0 12px}
+.pup-pairings div{border-top:1px solid #bcb89640;padding-top:8px}
+.pup-pairings dt{text-transform:uppercase;font-size:8px;letter-spacing:.15em;color:var(--muted)}
+.pup-pairings dd{font:17px/1.35 Georgia,serif;margin:4px 0 0;color:var(--ink)}
+.pup-pairings small{display:block;font:9px/1.5 system-ui,sans-serif;color:#aabbb3;margin-top:2px}
+.wolves-chapter .ending-overlay .pairing-note{font-size:9px;line-height:1.55;color:#aabbb3;max-width:360px;margin:0 0 17px}
+.wolves-chapter .ending-actions{gap:12px 18px}
+.wolves-chapter .ending-actions a{white-space:nowrap}
+@media(max-width:1000px){.wolves-chapter[data-stage=ending] .playfield{min-height:520px}.wolves-chapter .ending-overlay h2{font-size:40px}.pup-pairings{gap:12px 20px}.pup-pairings dd{font-size:16px}}
+@media(max-width:760px){.wolves-chapter[data-stage=ending] .playfield{min-height:560px}.wolves-chapter .scene-heading{align-items:flex-start}.wolves-chapter .scene-heading .location{max-width:50%;white-space:normal;text-align:right;overflow-wrap:anywhere}.pup-pairings{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;gap:11px 22px}.wolves-chapter .ending-overlay h2{font-size:37px}.wolves-chapter .ending-overlay>.title-rule{margin:9px 0}.wolves-chapter .ending-overlay>p:not(.eyebrow){margin:10px 0}.wolves-chapter .ending-overlay .pairing-note{margin:1px 0 12px}}
+@media(max-width:480px){.mobile-title-break{display:block}.wolves-chapter .wordmark{font-size:9px;line-height:1.15}.wolves-chapter .wordmark small{margin-top:4px}.wolves-chapter .title-overlay h1{font-size:38px}.wolves-chapter .title-intro{font-size:10px;max-width:250px}.wolves-chapter[data-stage=ending] .playfield{min-height:580px}.wolves-chapter .ending-overlay h2{font-size:34px}.pup-pairings{gap:9px 18px}.pup-pairings dd{font-size:15px}.wolves-chapter .ending-overlay .pairing-note{font-size:8px;max-width:240px}.wolves-chapter .ending-actions{gap:9px 16px}.wolves-chapter .ending-actions .primary{min-height:40px}.wolves-chapter .ending-actions a{flex-basis:100%;max-width:max-content}}

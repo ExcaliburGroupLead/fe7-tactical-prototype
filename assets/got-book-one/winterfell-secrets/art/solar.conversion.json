@@ -1,0 +1,18 @@
+{
+  "schema": "exact-nearest-background-conversion.v1",
+  "source": "solar-v01-master.png",
+  "source_sha256": "ee671b9d0b0586358cbbed685e8b3585e696b14f9a6cfddb7b8451c42ba23cea",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "output": "solar.png",
+  "output_sha256": "e4946892f742388fc577a00c2fe933a32e1e6dd52d05aa20cdbb92c415d6d258",
+  "output_size": [
+    768,
+    512
+  ],
+  "sampling": "floor((output pixel center) * source dimensions / output dimensions); copy exact source RGBA.",
+  "lossy": true,
+  "png_roundtrip": true
+}

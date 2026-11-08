@@ -1,0 +1,248 @@
+import { expect, type Locator, type Page } from "@playwright/test";
+import { test as base } from "./localChrome";
+import { LEGACY_STORY_KEY, TUTORIAL_KEY, tutorialCheckpoint as readTutorialCheckpoint } from "./prologueTutorial";
+
+import { RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
+import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
+
+// Source keeps the old demo's migration contract; the immutable package tests
+// its shipped canonical host and separate tutorial namespace through real UI.
+const packaged = process.env.GOT_RELEASE_PACKAGE === "1";
+const PROLOGUE_KEY = packaged ? RELEASE_TUTORIAL_SAVE_KEY : TUTORIAL_KEY;
+const TACTICAL_KEY = packaged ? ORIGINAL_SAVE_KEY : "got-pov:save:v1";
+const tutorialCheckpoint = (page: Page) => readTutorialCheckpoint(page, PROLOGUE_KEY);
+const test = base.extend<{ opening: Page }>({
+  opening: async ({ page }, use) => {
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(packaged ? "/got-game.html" : "/got-pov.html");
+    if (packaged) await openPackagedTutorial(page);
+    await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
+    if (test.info().project.use.hasTouch) expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
+    await ready(page);
+    await use(page);
+    expect(errors).toEqual([]);
+    await expect(page.locator("#pov-error")).toBeEmpty();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+const activate = (locator: Locator) => test.info().project.use.hasTouch ? locator.tap() : locator.click();
+const story = (page: Page) => page.frameLocator("#pov-prologue-frame");
+const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const raw = (page: Page, key: string) => page.evaluate(name => localStorage.getItem(name), key);
+
+async function openPackagedTutorial(page: Page) {
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "home");
+  await activate(button(page, "The Others Return · tutorial"));
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
+}
+
+async function reloadBattle(page: Page) {
+  await page.reload();
+  if (packaged) {
+    await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "home");
+    await activate(button(page, "Continue"));
+  }
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "battle");
+}
+
+async function ready(page: Page) {
+  // A package reload deliberately opens its main menu. Resume the tutorial by
+  // the same public chapter button rather than injecting host or story state.
+  if (packaged && await page.locator("body").getAttribute("data-pov-screen") === "home")
+    await openPackagedTutorial(page);
+  await expect(story(page).locator("#asset-state")).toHaveText("The patrol is ready.", { timeout: 20000 });
+  await expect(story(page).locator("#resource-error")).not.toBeVisible();
+  await expect(story(page).locator("#prologue-canvas canvas")).toBeVisible();
+  await expect.poll(() => story(page).locator("body").evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+}
+
+async function next(page: Page) {
+  await expect(story(page).locator("#advance")).toBeEnabled({ timeout: 15000 });
+  await activate(story(page).locator("#advance"));
+}
+
+test("the opening is viewport-sized and forward-only, saves committed actions and restores uncommitted movement", async ({ opening: page }) => {
+  test.setTimeout(120000);
+  await expect(button(page, "Save game")).toBeDisabled();
+  await activate(story(page).locator("#begin"));
+  await expect(story(page).locator("#passage-count")).toHaveText("1 / 28");
+  await expect(story(page).locator("#previous")).toHaveCount(0);
+  await expect(story(page).locator("#story-controls")).toHaveAttribute("data-dialogue-kind", "speech");
+  await expect(story(page).locator("#speaker-name")).toHaveText("Gared");
+  await expect(story(page).locator("#dialogue-portrait")).toBeVisible();
+  await expect(story(page).locator("#dialogue-portrait")).toHaveCSS("background-image", /gared/);
+  await page.screenshot({path:test.info().outputPath("prologue-speech-viewport.png")});
+  await expect(story(page).locator("#advance")).toBeEnabled();
+  // A real tap on dialogue advances exactly once, with no Previous control.
+  await activate(story(page).locator("#dialogue-text"));
+  await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
+  const dialogue = await story(page).locator("#dialogue-text").textContent();
+  const saved = await raw(page, PROLOGUE_KEY);
+  await page.reload(); await ready(page);
+  await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
+  await expect(story(page).locator("#dialogue-text")).toHaveText(dialogue!);
+  expect(await raw(page, PROLOGUE_KEY)).toBe(saved);
+  await activate(story(page).locator("#journal-open"));
+  await expect(story(page).locator("#menu-dialog")).toBeVisible();
+  await expect(story(page).locator("#journal-lines li")).toHaveCount(2);
+  await expect(story(page).locator("#advance")).toBeDisabled();
+  await activate(story(page).locator("#menu-close"));
+  await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
+  // The map background also counts as Next, not just the dialogue box.
+  await expect(story(page).locator("#advance")).toBeEnabled();
+  await activate(story(page).locator("#prologue-canvas canvas"));
+  await expect(story(page).locator("#passage-count")).toHaveText("3 / 28");
+  for (let index = 2; index < 5; index++) await next(page);
+  await expect(story(page).locator("#passage-count")).toHaveText("6 / 28");
+  await expect(story(page).locator("#story-controls")).toHaveAttribute("data-dialogue-kind", "narration");
+  await expect(story(page).locator("#speaker-name")).toHaveText("Narrator");
+  await expect(story(page).locator("#dialogue-portrait")).not.toBeVisible();
+  await page.screenshot({path:test.info().outputPath("prologue-narration-grid-viewport.png")});
+  await expect(story(page).locator("#advance")).toBeDisabled();
+  const canvas = story(page).locator("#prologue-canvas canvas");
+  await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
+  await expect.poll(() => story(page).locator("body").evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true);
+  for (const selector of ["#tutorial-panel", "#story-controls", "#pause-open"]) {
+    expect(await story(page).locator(selector).evaluate(node => { const r=node.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth; })).toBe(true);
+  }
+  await activate(story(page).getByRole("button", {name:"Will on the map", exact:true}));
+  await activate(story(page).getByRole("button", {name:"Move Will to the blue square", exact:true}));
+  await expect(canvas).toHaveAttribute("data-tutorial-will", "368,272");
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await page.screenshot({path:test.info().outputPath("prologue-moved-action-menu-viewport.png")});
+  expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(0);
+  await page.reload(); await ready(page);
+  await expect(canvas).not.toHaveAttribute("data-tutorial-preview", /.+/);
+  await expect(canvas).toHaveAttribute("data-tutorial-will", "368,432");
+  await expect(story(page).locator("#tutorial-wait")).toHaveCount(0);
+  // No mandatory Back detour: the first destination can commit immediately.
+  await activate(story(page).getByRole("button", {name:"Will on the map", exact:true}));
+  await activate(story(page).getByRole("button", {name:"Move Will to the blue square", exact:true}));
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await activate(story(page).locator("#tutorial-wait"));
+  await page.reload(); await ready(page);
+  expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(2);
+  await expect(story(page).locator("body")).toHaveAttribute("data-tutorial-complete", "true");
+  await expect(canvas).toHaveAttribute("data-tutorial-will", "368,272", { timeout: 15000 });
+  await activate(story(page).locator("#journal-open"));
+  await expect(story(page).locator("#journal-lines")).toContainText("Will moved to the ridge and waited.");
+  await activate(story(page).locator('[data-panel="pause"]'));
+  await activate(story(page).locator("#restart"));
+  await expect(story(page).locator("#title-overlay")).toBeVisible();
+  expect(await tutorialCheckpoint(page)).toMatchObject({ passageIndex: -1, tutorialProgress: { approach: 0, clash: 0, endTurn: 0, escape: 0 } });
+});
+
+test("movement visibly walks before commitment and Back restores the turn-start square", async ({ opening: page }) => {
+  test.setTimeout(60000);
+  await activate(story(page).locator("#begin"));
+  for (let index=0;index<5;index++) await next(page);
+  await activate(story(page).locator("#pause-open"));
+  await story(page).locator("#reduced-motion").uncheck();
+  await activate(story(page).locator("#menu-close"));
+  const canvas=story(page).locator("#prologue-canvas canvas");
+  await activate(story(page).getByRole("button",{name:"Will on the map",exact:true}));
+  const movement=canvas.evaluate(node=>new Promise<string>((resolve,reject)=>{
+    const observer=new MutationObserver(capture);const timeout=setTimeout(()=>{observer.disconnect();reject(new Error("No intermediate Will movement frame rendered"));},3000);
+    function capture(){const pose=node.getAttribute("data-tutorial-will");if(pose&&pose!=="368,432"&&pose!=="368,272"){observer.disconnect();clearTimeout(timeout);resolve(pose);}}
+    observer.observe(node,{attributes:true,attributeFilter:["data-tutorial-will"]});
+  }));
+  await activate(story(page).getByRole("button",{name:"Move Will to the blue square",exact:true}));
+  expect(await movement).toMatch(/^368,/);
+  await expect(canvas).toHaveAttribute("data-tutorial-will","368,272");
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await activate(story(page).locator("#tutorial-back"));
+  await expect(canvas).toHaveAttribute("data-tutorial-will","368,432");
+  await activate(story(page).getByRole("button",{name:"Move Will to the blue square",exact:true}));
+  await expect(story(page).locator("#tutorial-wait")).toBeEnabled();
+  await activate(story(page).locator("#tutorial-wait"));
+  await expect(canvas).toHaveAttribute("data-tutorial-will","368,272");
+  await expect(story(page).locator("#tutorial-back")).toHaveCount(0);
+  expect((await tutorialCheckpoint(page)).tutorialProgress.approach).toBe(2);
+});
+
+test("legacy and corrupt tutorial checkpoints preserve their raw data and the existing tactical save", async ({ opening: page }) => {
+  test.setTimeout(90000);
+  await activate(button(page, packaged ? "Go to trials" : "Open mechanics encounter"));
+  await activate(button(page, "Start training encounter"));
+  await activate(button(page, "Save game"));
+  const tactical = await raw(page, TACTICAL_KEY);
+  expect(JSON.parse(tactical!).screen).toBe("battle");
+  const legacy = JSON.stringify({ schemaVersion: 1, gameId: "got-prologue", contentVersion: "others-return-bcb7860", passageIndex: 28 });
+  // Migration input is isolated storage fault coverage. It cannot satisfy any
+  // of the real-input tutorial gates exercised in the full opening workflow.
+  await page.evaluate(({ key, value, tutorial }) => {
+    localStorage.setItem(key, value);
+    localStorage.removeItem(tutorial);
+  }, { key: LEGACY_STORY_KEY, value: legacy, tutorial: PROLOGUE_KEY });
+  await reloadBattle(page);
+  await activate(button(page, "View prologue"));
+  await ready(page);
+  if (packaged) {
+    // The release explicitly does not consult the legacy story namespace.
+    // Its presence must neither unlock lessons nor overwrite those old bytes.
+    await expect(story(page).locator("#checkpoint-recovery")).not.toBeVisible();
+    await expect(story(page).locator("#begin")).toBeEnabled();
+    await expect(story(page).locator("#title-overlay")).toBeVisible();
+    expect(await raw(page, PROLOGUE_KEY)).toBeNull();
+  } else {
+    await expect(story(page).locator("#checkpoint-recovery")).toBeVisible();
+    await expect(story(page).locator("#begin")).toBeDisabled();
+    await expect(story(page).locator("#checkpoint-replace")).toHaveText("Start tutorial");
+    expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
+    await activate(story(page).locator("#checkpoint-replace"));
+    await expect(story(page).locator("#title-overlay")).toBeVisible();
+    expect(await tutorialCheckpoint(page)).toMatchObject({ schemaVersion: 2, passageIndex: -1,
+      tutorialProgress: { approach: 0, clash: 0, endTurn: 0, escape: 0 } });
+  }
+  expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
+  await activate(story(page).locator("#begin"));
+  await next(page);
+  await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
+  expect((await tutorialCheckpoint(page)).tutorialProgress).toEqual({ approach: 0, clash: 0, endTurn: 0, escape: 0 });
+  // Fault injection affects only the scene's storage input, never a battle or
+  // an earned-progress state used to replace normal gameplay validation.
+  const broken = "{unsupported opening checkpoint";
+  await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: PROLOGUE_KEY, value: broken });
+  await reloadBattle(page);
+  await expect(page.locator("#pov-phase")).toHaveText(packaged ? "Player Phase · Turn 1" : "Player Phase · Turn 1/20");
+  expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
+  await activate(button(page, "View prologue"));
+  await ready(page);
+  await expect(story(page).locator("#checkpoint-recovery")).toBeVisible();
+  await expect(story(page).locator("#begin")).toBeDisabled();
+  expect(await raw(page, PROLOGUE_KEY)).toBe(broken);
+  expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
+  await activate(story(page).locator("#checkpoint-retry"));
+  expect(await raw(page, PROLOGUE_KEY)).toBe(broken);
+  await activate(story(page).locator("#checkpoint-unsaved"));
+  await activate(story(page).locator("#begin"));
+  await next(page);
+  await expect(story(page).locator("#passage-count")).toHaveText("2 / 28");
+  await expect(story(page).locator("#prologue-save-status")).toContainText("without checkpoint saves");
+  expect(await raw(page, PROLOGUE_KEY)).toBe(broken);
+  expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
+  await reloadBattle(page);
+  await activate(button(page, "View prologue"));
+  await ready(page);
+  await activate(story(page).locator("#checkpoint-replace"));
+  await expect(story(page).locator("#checkpoint-confirm")).toBeVisible();
+  await activate(story(page).locator("#checkpoint-confirm-cancel"));
+  expect(await raw(page, PROLOGUE_KEY)).toBe(broken);
+  await activate(story(page).locator("#checkpoint-replace"));
+  await activate(story(page).locator("#checkpoint-confirm-replace"));
+  await expect(story(page).locator("#checkpoint-recovery")).not.toBeVisible();
+  const replacement = JSON.parse((await raw(page, PROLOGUE_KEY))!);
+  expect(replacement).toMatchObject({ schemaVersion: 2, contentVersion: "others-return-bcb7860", passageIndex: -1,
+    tutorialProgress: { approach: 0, clash: 0, endTurn: 0, escape: 0 } });
+  expect(await raw(page, LEGACY_STORY_KEY)).toBe(legacy);
+  expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
+  await activate(button(page, packaged ? "Go to trials" : "Return to encounter"));
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "battle");
+  await expect(page.locator("#pov-phase")).toHaveText(packaged ? "Player Phase · Turn 1" : "Player Phase · Turn 1/20");
+  if (packaged) {
+    expect(JSON.parse((await raw(page, TACTICAL_KEY))!)).toMatchObject({gameId: "got-original", screen: "battle"});
+    await expect(page.locator("#pov-board .pov-tile")).toHaveCount(56);
+  } else await expect(page.locator('#pov-party [data-unit-id="guard"] dd[data-stat="xp"]')).toHaveText("300");
+});

@@ -1,9 +1,11 @@
+import { applyRuntimeProgression, validateRuntimeProgression, type ProgressionContext, type ProgressionEvent } from "./progression/runtime";
 import type { GameState, Position } from "./types";
-import { forecastCombat, resolveCombat } from "./combat";
+import { captureActionFacts, type ActionEffectFact, type ActionFactsV1 } from "./actionFacts";
+import { forecastCombat, resolveCombat, resolveCombatDetailed, type WeaponAvailabilityFact } from "./combat";
 import { makeFixedRandom } from "./random";
-import { movementCost, reachableTiles } from "./movement";
+import { hasAffordableCantoStep, movementCost, reachableTiles } from "./movement";
 import { evaluateObjective } from "./objectives";
-import { canControl, canRescue, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
+import { isOwnCarriedPassenger, canControl, canRescue, canGive, canTake, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, normalizeEquipment, positionKey, unitAt } from "./stats";
 
 export type GameAction =
   | { type: "equip"; unitId: string; itemInstanceId: string }
@@ -15,14 +17,16 @@ export type GameAction =
   | { type: "staff"; unitId: string; targetId: string; itemInstanceId: string }
   | { type: "trade"; unitId: string; targetId: string; unitSlot: number; targetSlot: number }
   | { type: "rescue"; unitId: string; targetId: string }
+  | { type: "give"; unitId: string; targetId: string }
+  | { type: "take"; unitId: string; targetId: string }
   | { type: "drop"; unitId: string; to: Position }
   | { type: "useItem"; unitId: string; itemInstanceId: string }
   | { type: "seize"; unitId: string };
 
-export type ActionResult =
+export type ActionResult = (
   | { kind: "none" }
   | { kind: "combat"; rounds: ReturnType<typeof resolveCombat>["rounds"] }
-  | { kind: "objective"; victory: "seize" };
+  | { kind: "objective"; victory: "seize" }) & { progressionEvents?: ProgressionEvent[] };
 
 function requireRule(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -36,7 +40,9 @@ function endTurn(state: GameState, id: string): void {
 function finishNoncombatAction(state: GameState, id: string): void {
   const unit = state.units[id];
   const activation = state.activation ??= { unitId: id, origin: { ...unit.position }, movementSpent: 0, committed: false };
-  if (state.classes[unit.classId].canto && activation.movementSpent < unit.stats.mov) {
+  delete activation.postTakeTrade;
+  delete activation.transferUsed;
+  if (state.classes[unit.classId].canto && hasAffordableCantoStep(state, id, activation.movementSpent)) {
     activation.committed = true;
     activation.canto = { origin: { ...unit.position }, movementSpent: activation.movementSpent };
   } else endTurn(state, id);
@@ -49,7 +55,7 @@ function spendItemUse(state: GameState, id: string, itemId: string): void {
   }
 }
 
-function applyAction(state: GameState, action: GameAction): ActionResult {
+function applyAction(state: GameState, action: GameAction, effects?: ActionEffectFact[], weaponAvailability?: WeaponAvailabilityFact[]): ActionResult {
   const id = action.type === "attack" ? action.attackerId : action.unitId;
   const unit = state.units[id];
   requireRule(!Object.keys(evaluateObjective(state)).length, "The battle is finished");
@@ -101,13 +107,29 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       requireRule(target && isOnMap(target) && isEnemy(unit, target) && !target.hidden, "Invalid enemy target");
       requireRule(forecastCombat(state, id, target.id).attacker.canCounter, "Target is outside weapon range");
       requireRule(!unit.rescuedUnitId && !target.rescuedUnitId, "Carrier combat awaits passenger-death validation");
-      const result = resolveCombat(state, id, target.id, action.randomNumbers ? makeFixedRandom(action.randomNumbers) : undefined);
+      const random = action.randomNumbers ? makeFixedRandom(action.randomNumbers) : undefined;
+      let result: ReturnType<typeof resolveCombat>;
+      if (effects) {
+        const detailed = resolveCombatDetailed(state, id, target.id, random);
+        weaponAvailability?.push(...detailed.weaponAvailability);
+        effects.push(...detailed.strikeFacts.map(strike => ({ kind: "combat-strike" as const, strike })));
+        result = detailed;
+      } else result = resolveCombat(state, id, target.id, random);
       for (const strike of result.rounds) state.log.push(`${state.units[strike.actorId].name}: ${strike.hit ? `${strike.critical ? "critical, " : ""}${strike.damage} damage` : "miss"} to ${state.units[strike.targetId].name}.`);
       endTurn(state, id);
       return { kind: "combat", rounds: result.rounds };
     }
     case "trade": {
-      const target = alliedTarget(action.targetId);
+      requireRule(state.activation?.postTakeTrade !== false, "The post-Take exchange was already used");
+      // Keep the new Give path inside the same conservative scope as its UI.
+      // This is not a source claim that Give forbids Trade. Historical absent
+      // markers and the independently observed first post-Take exchange retain
+      // their existing behavior.
+      requireRule(state.activation?.transferUsed !== true || state.activation.postTakeTrade === true, "A post-Give exchange is not yet validated");
+      if (state.activation?.postTakeTrade === true) requireRule(state.activation.committed &&
+        !!unit.rescuedUnitId && isOwnCarriedPassenger(state, id, unit.rescuedUnitId), "Invalid post-Take exchange allowance");
+      const carried = state.activation?.postTakeTrade === true && isOwnCarriedPassenger(state, id, action.targetId);
+      const target = carried ? state.units[action.targetId] : alliedTarget(action.targetId);
       requireRule([action.unitSlot, action.targetSlot].every((slot) => Number.isInteger(slot) && slot >= 0 && slot < 5), "Invalid inventory slot");
       requireRule(action.unitSlot <= unit.inventory.length && action.targetSlot <= target.inventory.length, "Invalid empty inventory slot");
       const held = unit.inventory[action.unitSlot];
@@ -122,6 +144,7 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       target.inventory = other;
       normalizeEquipment(state, id);
       normalizeEquipment(state, target.id);
+      if (activation().postTakeTrade === true) activation().postTakeTrade = false;
       activation().committed = true;
       break;
     }
@@ -131,6 +154,43 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       unit.rescuedUnitId = target.id;
       target.carriedBy = id;
       finishNoncombatAction(state, id);
+      break;
+    }
+    case "give": {
+      // Legacy committed activations have no reliable transfer provenance.
+      requireRule(!state.activation?.committed && !state.activation?.transferUsed && state.activation?.postTakeTrade === undefined, "Transfer already used or historical command provenance is unknown");
+      const receiver = alliedTarget(action.targetId);
+      requireRule(canGive(state, id, receiver.id), "This unit cannot give that passenger");
+      const passenger = state.units[unit.rescuedUnitId!];
+      unit.rescuedUnitId = undefined;
+      receiver.rescuedUnitId = passenger.id;
+      passenger.carriedBy = receiver.id;
+      passenger.position = {...receiver.position};
+      passenger.hasActed = true;
+      activation().transferUsed = true;
+      activation().committed = true;
+      break;
+    }
+    case "take": {
+      requireRule(!state.activation?.committed && !state.activation?.transferUsed && state.activation?.postTakeTrade === undefined, "Transfer already used or historical command provenance is unknown");
+      const donor = alliedTarget(action.targetId);
+      requireRule(canTake(state, id, donor.id), "This unit cannot take that passenger");
+      const passenger = state.units[donor.rescuedUnitId!];
+      activation().transferUsed = true;
+      unit.rescuedUnitId = passenger.id;
+      donor.rescuedUnitId = undefined;
+      passenger.carriedBy = unit.id;
+      // Narrow v2 Take confirmation observations: selection/cancel leave the
+      // passenger alone; confirmed transfer relocates and ends the own-phase ally.
+      // Other-phase passengers retain the provisional pre-observation behavior.
+      if (passenger.faction === state.phase) {
+        passenger.position = { ...unit.position };
+        passenger.hasActed = true;
+        activation().postTakeTrade = true;
+      }
+      // EXT-TAKE-01/02: the transfer commits but retains ordinary commands.
+      // Back uses the existing finish-command path, not Rescue's immediate finish.
+      activation().committed = true;
       break;
     }
     case "drop": {
@@ -150,9 +210,14 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       const definition = getItemDefinition(state, action.itemInstanceId);
       requireRule(canUseItem(state, id, action.itemInstanceId) && definition.itemType === "staff" && definition.effect === "heal", "Unsupported or unusable staff");
       requireRule(definition.range.includes(distance(unit.position, target.position)) && target.stats.hp < target.stats.maxHp, "No eligible staff target");
+      const hpBefore = target.stats.hp, usesBefore = state.itemInstances[action.itemInstanceId].uses;
       const healed = Math.min(target.stats.maxHp - target.stats.hp, 80, (definition.power ?? 0) + unit.stats.mag);
       target.stats.hp += healed;
       spendItemUse(state, id, action.itemInstanceId);
+      weaponAvailability?.push({unitId: id, available: true, itemInstanceId: action.itemInstanceId, itemDefinitionId: definition.id});
+      effects?.push({ kind: "staff", actorId: id, targetId: target.id, itemInstanceId: action.itemInstanceId,
+        itemDefinitionId: definition.id, effect: "heal", hpBefore, hpAfter: target.stats.hp,
+        effectiveHealing: target.stats.hp - hpBefore, usesBefore, usesAfter: state.itemInstances[action.itemInstanceId].uses });
       state.log.push(`${unit.name} healed ${target.name} for ${healed} HP.`);
       endTurn(state, id);
       break;
@@ -161,8 +226,12 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
       const definition = getItemDefinition(state, action.itemInstanceId);
       requireRule(canUseItem(state, id, action.itemInstanceId) && definition.itemType === "item" && definition.effect === "heal", "Unsupported or unusable item");
       requireRule(unit.stats.hp < unit.stats.maxHp, "HP is already full");
+      const hpBefore = unit.stats.hp, usesBefore = state.itemInstances[action.itemInstanceId].uses;
       unit.stats.hp = Math.min(unit.stats.maxHp, unit.stats.hp + (definition.power ?? 0));
       spendItemUse(state, id, action.itemInstanceId);
+      effects?.push({ kind: "item", actorId: id, targetId: id, itemInstanceId: action.itemInstanceId,
+        itemDefinitionId: definition.id, effect: "heal", hpBefore, hpAfter: unit.stats.hp,
+        effectiveHealing: unit.stats.hp - hpBefore, usesBefore, usesAfter: state.itemInstances[action.itemInstanceId].uses });
       state.log.push(`${unit.name} used ${definition.name}.`);
       finishNoncombatAction(state, id);
       break;
@@ -177,11 +246,32 @@ function applyAction(state: GameState, action: GameAction): ActionResult {
 }
 
 // Resolve on a draft so rejected commands cannot partially mutate a battle.
-export function performAction(state: GameState, action: GameAction): ActionResult {
+export function performAction(state: GameState, action: GameAction, context?: ProgressionContext): ActionResult {
+  if (state.progression) {
+    const {result, progressionEvents} = performActionDetailed(state, action, context);
+    return {...result, progressionEvents};
+  }
   const draft = structuredClone(state);
   const result = applyAction(draft, action);
   Object.assign(state, draft);
   return result;
+}
+
+/** Additive successful-transaction facts. The result, draft and RNG commit once;
+ * legacy performAction and query APIs retain their public shapes and semantics. */
+export function performActionDetailed(state: GameState, action: GameAction, context?: ProgressionContext): { result: ActionResult; facts: ActionFactsV1; progressionEvents: ProgressionEvent[] } {
+  validateRuntimeProgression(state, context);
+  const draft = structuredClone(state);
+  const effects: ActionEffectFact[] = [];
+  const weaponAvailability: WeaponAvailabilityFact[] = [];
+  const result = applyAction(draft, action, effects, weaponAvailability);
+  const resolverFacts = captureActionFacts(state, draft, action, effects, weaponAvailability);
+  const progressionEvents = applyRuntimeProgression(draft, resolverFacts, context);
+  // Award adapters need pre-growth resolver facts; callers receive facts about
+  // the complete committed transaction. Strike effects remain resolver-exact.
+  const facts = draft.progression ? captureActionFacts(state, draft, action, effects, weaponAvailability) : resolverFacts;
+  Object.assign(state, draft);
+  return { result, facts, progressionEvents };
 }
 
 export function actionError(state: GameState, action: GameAction): string | undefined {

@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "source_commit": "8ec0674e364794ac78a356e208b103043f18a627",
+  "method": "pixel-center-nearest-rgb8-stored-png-v1",
+  "purpose": "Small dialogue face crops from inspected existing sheets. No generation, retouching, palette change or source-sheet export. Coordinates are source pixels [x,y,width,height]. Original parchment/background pixels are preserved.",
+  "portraits": [
+    {
+      "id": "arya",
+      "source_path": "assets/got-book-one/stark-family/sheets/arya-02-details-v02.png",
+      "source_git_blob": "3278bb3eaea57f008ed0d0fa5d12d8e32182ff34",
+      "source_sha256": "7acc5cf20eae0c2787a8cf5224a83b7c93e5c11245abf29c506bde66d8059db7",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        33,
+        114,
+        210,
+        210
+      ],
+      "expression": "neutral",
+      "output_path": "assets/got-book-one/dialogue-portraits/arya.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "cded2e97f6364b1535f8b2440440d50441277632879f918c535223ea47993334"
+    },
+    {
+      "id": "bran",
+      "source_path": "assets/got-book-one/stark-family/sheets/bran-02-details-v01.png",
+      "source_git_blob": "1f2408bc8f61849dcd8bfcf30fe98c68b80a83a7",
+      "source_sha256": "cdecc3d3292aa4562f0ceed6163653aad4c40469da37c0893cda9c7a2a5f419e",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        151,
+        74,
+        212,
+        212
+      ],
+      "expression": "neutral; face only, no seated/post-fall body crop",
+      "output_path": "assets/got-book-one/dialogue-portraits/bran.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "a44ad272c529f5630095c24f1b3fa062ed0e52a353acc5c8ae2845ce2bf5bb30"
+    },
+    {
+      "id": "catelyn",
+      "source_path": "assets/got-book-one/stark-family/sheets/catelyn-02-details-v01.png",
+      "source_git_blob": "fa6029ca4f20da6d527128d9315f590201a11386",
+      "source_sha256": "ca8f79dbec2661718c0e04d1e67aa02f7ef518b389c61d62e42ac000e68bfa8c",
+      "source_dimensions": [
+        1447,
+        1087
+      ],
+      "crop_xywh": [
+        26,
+        82,
+        226,
+        226
+      ],
+      "expression": "composed",
+      "output_path": "assets/got-book-one/dialogue-portraits/catelyn.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "5c33382f97c254f50ab06b5e4641567a4ca604f23989bb3b355a71e055513ad8"
+    },
+    {
+      "id": "cersei",
+      "source_path": "assets/got-book-one/lannister-family/sheets/cersei-02-details-v01.png",
+      "source_git_blob": "dc9ada8c373bff14503ff09de94e8099755cfc06",
+      "source_sha256": "d38ba8035e2baa77c756691540e790cf8ca949f1d50a7d22d5e524286b833e79",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        21,
+        103,
+        228,
+        228
+      ],
+      "expression": "neutral",
+      "output_path": "assets/got-book-one/dialogue-portraits/cersei.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "3213fe368fc7f925a7b67e2e6a8b731c0157f1804651adfe5bf19a3a87a2eee0"
+    },
+    {
+      "id": "eddard",
+      "source_path": "assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png",
+      "source_git_blob": "dc027a96fdb88b733a9866577af22a643dfa1674",
+      "source_sha256": "5f42b945dabfa76d6891aef17f4d7c812329e9b2bdbdab8456ac077a75448ba0",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        37,
+        84,
+        190,
+        190
+      ],
+      "expression": "neutral",
+      "output_path": "assets/got-book-one/dialogue-portraits/eddard.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "2555766a1c40e9e1d30ec19bebefc9eced2e53fbebfcff6c21891ff79fcf7ac8"
+    },
+    {
+      "id": "jaime",
+      "source_path": "assets/got-book-one/lannister-family/sheets/jaime-02-details-v01.png",
+      "source_git_blob": "ba60ccbaa1f191d59e3520e4457b8da1af227bfe",
+      "source_sha256": "d6e33365b1803055936ab23effd555d8820fd72e601dd2fa512c90268275f406",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        25,
+        73,
+        216,
+        216
+      ],
+      "expression": "neutral",
+      "output_path": "assets/got-book-one/dialogue-portraits/jaime.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "3be60f377e7bfe51ec71277477730216c14f438591616284c5e29e1ca22ecc1d"
+    },
+    {
+      "id": "jon",
+      "source_path": "assets/got-book-one/stark-family/sheets/jon-02-details-v01.png",
+      "source_git_blob": "f1a1daa4ab62c3910b43414d9ef041e02c09df8c",
+      "source_sha256": "7a035f19cb4dfae88d9fbe8f0fec1fb8380455cac2036268623718a8a103cb77",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        29,
+        111,
+        216,
+        216
+      ],
+      "expression": "neutral",
+      "output_path": "assets/got-book-one/dialogue-portraits/jon.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "2f141b82d699330751353839a29790fe4b71d2b5d1713c87f6ab215e75e1e750"
+    },
+    {
+      "id": "robb",
+      "source_path": "assets/got-book-one/stark-family/sheets/robb-02-details-v01.png",
+      "source_git_blob": "5b7a5fd84d12c527fe48cf2e80d181a9378d2028",
+      "source_sha256": "e0c08e5881d3d3138471c06e7c7d439b816737b2bc451b03bd45e24e26593aa7",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        25,
+        121,
+        204,
+        204
+      ],
+      "expression": "neutral",
+      "output_path": "assets/got-book-one/dialogue-portraits/robb.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "4526951b21cd38d52c1a22d30878f27e6a7051623bafbe012cf0a65c3c50509e"
+    },
+    {
+      "id": "robert",
+      "source_path": "assets/got-book-one/baratheon-family/sheets/robert-02-details-v01.png",
+      "source_git_blob": "0f2b97b802a36465287774836bdbb0fae7c8f872",
+      "source_sha256": "6e908919fe4879f5feeafe1fe5b2f6bc9393945a63b8614c3b050cb5b30ae7e4",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        1218,
+        76,
+        186,
+        186
+      ],
+      "expression": "reflective; quieter existing face for dialogue",
+      "output_path": "assets/got-book-one/dialogue-portraits/robert.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "3cb2b91f623a76324841641aadf5b40c56cf792c5078941bf37bf3ca3c6290da"
+    },
+    {
+      "id": "sansa",
+      "source_path": "assets/got-book-one/stark-family/sheets/sansa-02-details-v01.png",
+      "source_git_blob": "94fd0a417eb762bbf9355359d708408b588ca628",
+      "source_sha256": "6ef24cf2484edd427f5e608c894f395fdc4f9aa6a717f288b824ba40f02967c4",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "crop_xywh": [
+        201,
+        75,
+        180,
+        180
+      ],
+      "expression": "neutral; inset avoids adjacent sheet text",
+      "output_path": "assets/got-book-one/dialogue-portraits/sansa.png",
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "output_sha256": "0512615a56d8b508bbf4f3a98e47756e9f2835e5c8d1fd7c6f2ad39f59a6b83c"
+    }
+  ]
+}

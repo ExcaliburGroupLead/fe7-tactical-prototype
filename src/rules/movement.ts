@@ -39,6 +39,21 @@ export function movementCost(state: GameState, unit: Unit, position: Position): 
   return baseCost;
 }
 
+/** Source 0801865C spatial Canto gate. The verified direction set is orthogonal.
+ * A traversable allied occupied neighbor qualifies, even when it is not a legal
+ * stopping tile. This does not replace movement/path destination validation. */
+export function hasAffordableCantoStep(state: GameState, unitId: string, movementSpent: number): boolean {
+  const unit = state.units[unitId];
+  if (!unit || !canControl(unit) || !Number.isInteger(movementSpent) || movementSpent < 0 || movementSpent >= unit.stats.mov) return false;
+  const remaining = unit.stats.mov - movementSpent;
+  return ORTHOGONAL_STEPS.some(step => {
+    const next = {x: unit.position.x + step.x, y: unit.position.y + step.y};
+    if (!inBounds(state, next) || unitAt(state, next, unitId)?.faction === "enemy") return false;
+    const cost = movementCost(state, unit, next);
+    return cost !== undefined && cost >= 0 && cost <= remaining;
+  });
+}
+
 export function reachableTiles(state: GameState, unitId: string): Map<string, ReachableTile> {
   const unit = state.units[unitId];
   if (!unit || !canControl(unit)) {

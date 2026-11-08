@@ -1,0 +1,4794 @@
+{
+  "schema": "character-art.still-inspection.v1",
+  "status": "pass",
+  "tool": {
+    "name": "inspect_stills",
+    "version": "1.0.0",
+    "forge_commit": "5324342fdfab72430f4e9604f3fe427009f8596d",
+    "forge_version": "0.4.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "scope": "File integrity, dimensions, alpha coverage and RGB observations only.",
+  "not_proven": [
+    "Identity, anatomy, costume accuracy, age, text and continuity require visual review.",
+    "These are concept boards, not runtime sprites or approved animation masters.",
+    "No animation, grid-cell, motion or game-size readability checks were run."
+  ],
+  "files": [
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_other_0.png",
+        "sha256": "c6fa9a8220d45d302a1d016940b53bab147997976dc7e2f11a538e712c45af9a",
+        "bytes": 3041
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 831,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3265,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "c6fa9a8220d45d302a1d016940b53bab147997976dc7e2f11a538e712c45af9a",
+        "bytes": 3041,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3265,
+        "partial_pixels": 831,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          24,
+          48,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 632,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 86
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 16
+          },
+          {
+            "hex": "#0000FF",
+            "pixels": 14
+          },
+          {
+            "hex": "#010101",
+            "pixels": 9
+          },
+          {
+            "hex": "#020204",
+            "pixels": 7
+          },
+          {
+            "hex": "#020203",
+            "pixels": 5
+          },
+          {
+            "hex": "#555555",
+            "pixels": 5
+          },
+          {
+            "hex": "#000001",
+            "pixels": 4
+          },
+          {
+            "hex": "#010103",
+            "pixels": 4
+          },
+          {
+            "hex": "#030303",
+            "pixels": 4
+          },
+          {
+            "hex": "#030304",
+            "pixels": 4
+          },
+          {
+            "hex": "#242424",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_other_1.png",
+        "sha256": "84e3b2e18c1138b499cf663c597e6faebfc7fc5fe81347edd6a9242300a550a0",
+        "bytes": 3134
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 866,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3230,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "84e3b2e18c1138b499cf663c597e6faebfc7fc5fe81347edd6a9242300a550a0",
+        "bytes": 3134,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3230,
+        "partial_pixels": 866,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          15,
+          22,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 655,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 107
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 10
+          },
+          {
+            "hex": "#020202",
+            "pixels": 8
+          },
+          {
+            "hex": "#555555",
+            "pixels": 8
+          },
+          {
+            "hex": "#030303",
+            "pixels": 6
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#0000FF",
+            "pixels": 4
+          },
+          {
+            "hex": "#010102",
+            "pixels": 4
+          },
+          {
+            "hex": "#040305",
+            "pixels": 4
+          },
+          {
+            "hex": "#050505",
+            "pixels": 4
+          },
+          {
+            "hex": "#000001",
+            "pixels": 3
+          },
+          {
+            "hex": "#020103",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_other_2.png",
+        "sha256": "76369914aaf8e3eb0d3f68a3ef043b0ff0c0d06e6ce2510220509a4ed7d44028",
+        "bytes": 3032
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 823,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3273,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "76369914aaf8e3eb0d3f68a3ef043b0ff0c0d06e6ce2510220509a4ed7d44028",
+        "bytes": 3032,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3273,
+        "partial_pixels": 823,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          12,
+          28,
+          54,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 649,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 82
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 14
+          },
+          {
+            "hex": "#0000FF",
+            "pixels": 12
+          },
+          {
+            "hex": "#010102",
+            "pixels": 6
+          },
+          {
+            "hex": "#000003",
+            "pixels": 4
+          },
+          {
+            "hex": "#020202",
+            "pixels": 4
+          },
+          {
+            "hex": "#555555",
+            "pixels": 4
+          },
+          {
+            "hex": "#000001",
+            "pixels": 3
+          },
+          {
+            "hex": "#000002",
+            "pixels": 3
+          },
+          {
+            "hex": "#010101",
+            "pixels": 3
+          },
+          {
+            "hex": "#030303",
+            "pixels": 3
+          },
+          {
+            "hex": "#030304",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_other_3.png",
+        "sha256": "a7bb731526ce974b6ba4a408ed85e0be03f78ec1baa01c0d5796e72efa1063b9",
+        "bytes": 2933
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 792,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3304,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "a7bb731526ce974b6ba4a408ed85e0be03f78ec1baa01c0d5796e72efa1063b9",
+        "bytes": 2933,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3304,
+        "partial_pixels": 792,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          24,
+          47,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 623,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 83
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 18
+          },
+          {
+            "hex": "#0000FF",
+            "pixels": 16
+          },
+          {
+            "hex": "#000001",
+            "pixels": 6
+          },
+          {
+            "hex": "#020202",
+            "pixels": 4
+          },
+          {
+            "hex": "#020203",
+            "pixels": 4
+          },
+          {
+            "hex": "#464350",
+            "pixels": 4
+          },
+          {
+            "hex": "#020103",
+            "pixels": 3
+          },
+          {
+            "hex": "#030203",
+            "pixels": 3
+          },
+          {
+            "hex": "#333333",
+            "pixels": 3
+          },
+          {
+            "hex": "#43414E",
+            "pixels": 3
+          },
+          {
+            "hex": "#555555",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_waymar_0.png",
+        "sha256": "cd858192bd261a89ea756d5fe843a7915fa63cc709c8386c44fd8b37bfec74e0",
+        "bytes": 3014
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 901,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3195,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "cd858192bd261a89ea756d5fe843a7915fa63cc709c8386c44fd8b37bfec74e0",
+        "bytes": 3014,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3195,
+        "partial_pixels": 900,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          15,
+          24,
+          51,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 602,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 136
+          },
+          {
+            "hex": "#000001",
+            "pixels": 15
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 10
+          },
+          {
+            "hex": "#2E2A33",
+            "pixels": 7
+          },
+          {
+            "hex": "#000002",
+            "pixels": 6
+          },
+          {
+            "hex": "#010003",
+            "pixels": 6
+          },
+          {
+            "hex": "#020103",
+            "pixels": 6
+          },
+          {
+            "hex": "#010002",
+            "pixels": 5
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 5
+          },
+          {
+            "hex": "#555555",
+            "pixels": 5
+          },
+          {
+            "hex": "#010004",
+            "pixels": 4
+          },
+          {
+            "hex": "#010101",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_waymar_1.png",
+        "sha256": "b15ae81993563477ce5f174e6c41219f33cb11c46cf6b2704e3a3833372c5d9c",
+        "bytes": 3038
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 909,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3187,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "b15ae81993563477ce5f174e6c41219f33cb11c46cf6b2704e3a3833372c5d9c",
+        "bytes": 3038,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3187,
+        "partial_pixels": 909,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          14,
+          21,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 602,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 137
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 12
+          },
+          {
+            "hex": "#010101",
+            "pixels": 9
+          },
+          {
+            "hex": "#555555",
+            "pixels": 7
+          },
+          {
+            "hex": "#000001",
+            "pixels": 6
+          },
+          {
+            "hex": "#000003",
+            "pixels": 6
+          },
+          {
+            "hex": "#010004",
+            "pixels": 6
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 6
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 5
+          },
+          {
+            "hex": "#322D37",
+            "pixels": 5
+          },
+          {
+            "hex": "#3F3F3F",
+            "pixels": 5
+          },
+          {
+            "hex": "#010003",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_waymar_2.png",
+        "sha256": "f71fed1600736cf1fff2be8f3cafae679124110556b53131ee8933cc1b50685d",
+        "bytes": 2738
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 840,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3256,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "f71fed1600736cf1fff2be8f3cafae679124110556b53131ee8933cc1b50685d",
+        "bytes": 2738,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3256,
+        "partial_pixels": 840,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          11,
+          28,
+          62,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 557,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 147
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 11
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 9
+          },
+          {
+            "hex": "#040404",
+            "pixels": 6
+          },
+          {
+            "hex": "#000001",
+            "pixels": 5
+          },
+          {
+            "hex": "#010102",
+            "pixels": 5
+          },
+          {
+            "hex": "#020104",
+            "pixels": 5
+          },
+          {
+            "hex": "#020105",
+            "pixels": 4
+          },
+          {
+            "hex": "#020202",
+            "pixels": 4
+          },
+          {
+            "hex": "#030204",
+            "pixels": 4
+          },
+          {
+            "hex": "#2A2A2A",
+            "pixels": 4
+          },
+          {
+            "hex": "#312C36",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_waymar_3.png",
+        "sha256": "2a8c3b984cfebf5bc15230d2dd3d6ec0a4739388f027506df2491e69538c9c4a",
+        "bytes": 2421
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 704,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3392,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "2a8c3b984cfebf5bc15230d2dd3d6ec0a4739388f027506df2491e69538c9c4a",
+        "bytes": 2421,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3392,
+        "partial_pixels": 701,
+        "opaque_pixels": 3,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          14,
+          28,
+          45,
+          61
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 507,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 85
+          },
+          {
+            "hex": "#000001",
+            "pixels": 9
+          },
+          {
+            "hex": "#020104",
+            "pixels": 6
+          },
+          {
+            "hex": "#030202",
+            "pixels": 6
+          },
+          {
+            "hex": "#2E2933",
+            "pixels": 6
+          },
+          {
+            "hex": "#010101",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#010102",
+            "pixels": 4
+          },
+          {
+            "hex": "#020106",
+            "pixels": 4
+          },
+          {
+            "hex": "#14121C",
+            "pixels": 4
+          },
+          {
+            "hex": "#2D2832",
+            "pixels": 4
+          },
+          {
+            "hex": "#2E2A33",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_wight_0.png",
+        "sha256": "194429fbb7963b5fd27f23486d925d22b6781291c9b9e712a710857c0e5d89c1",
+        "bytes": 2581
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 807,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3289,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "194429fbb7963b5fd27f23486d925d22b6781291c9b9e712a710857c0e5d89c1",
+        "bytes": 2581,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3289,
+        "partial_pixels": 807,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          15,
+          24,
+          43,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 476,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 138
+          },
+          {
+            "hex": "#000001",
+            "pixels": 13
+          },
+          {
+            "hex": "#000002",
+            "pixels": 11
+          },
+          {
+            "hex": "#000003",
+            "pixels": 10
+          },
+          {
+            "hex": "#010101",
+            "pixels": 8
+          },
+          {
+            "hex": "#352F39",
+            "pixels": 7
+          },
+          {
+            "hex": "#010003",
+            "pixels": 6
+          },
+          {
+            "hex": "#010004",
+            "pixels": 6
+          },
+          {
+            "hex": "#010102",
+            "pixels": 6
+          },
+          {
+            "hex": "#020105",
+            "pixels": 6
+          },
+          {
+            "hex": "#312C36",
+            "pixels": 6
+          },
+          {
+            "hex": "#010002",
+            "pixels": 5
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_wight_1.png",
+        "sha256": "b1a7df754c8616a642ebf457913034ea7b332aeb139e33b752498c10864ee944",
+        "bytes": 2851
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 884,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3212,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "b1a7df754c8616a642ebf457913034ea7b332aeb139e33b752498c10864ee944",
+        "bytes": 2851,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3212,
+        "partial_pixels": 884,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          13,
+          24,
+          51,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 528,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 140
+          },
+          {
+            "hex": "#000002",
+            "pixels": 15
+          },
+          {
+            "hex": "#000001",
+            "pixels": 11
+          },
+          {
+            "hex": "#010102",
+            "pixels": 8
+          },
+          {
+            "hex": "#000003",
+            "pixels": 7
+          },
+          {
+            "hex": "#010101",
+            "pixels": 7
+          },
+          {
+            "hex": "#322D37",
+            "pixels": 7
+          },
+          {
+            "hex": "#555555",
+            "pixels": 7
+          },
+          {
+            "hex": "#010103",
+            "pixels": 6
+          },
+          {
+            "hex": "#020202",
+            "pixels": 6
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 6
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 6
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_wight_2.png",
+        "sha256": "68cd6ee4d56ad5bb57f113d7361473ae4db001cc9a8d811953857d729b9d7849",
+        "bytes": 3076
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 947,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3149,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "68cd6ee4d56ad5bb57f113d7361473ae4db001cc9a8d811953857d729b9d7849",
+        "bytes": 3076,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3149,
+        "partial_pixels": 947,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          12,
+          23,
+          53,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 574,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 139
+          },
+          {
+            "hex": "#000002",
+            "pixels": 10
+          },
+          {
+            "hex": "#010004",
+            "pixels": 8
+          },
+          {
+            "hex": "#302A34",
+            "pixels": 8
+          },
+          {
+            "hex": "#000001",
+            "pixels": 7
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 7
+          },
+          {
+            "hex": "#555555",
+            "pixels": 7
+          },
+          {
+            "hex": "#020104",
+            "pixels": 6
+          },
+          {
+            "hex": "#020202",
+            "pixels": 6
+          },
+          {
+            "hex": "#010001",
+            "pixels": 5
+          },
+          {
+            "hex": "#030208",
+            "pixels": 5
+          },
+          {
+            "hex": "#2E2A33",
+            "pixels": 5
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_wight_3.png",
+        "sha256": "defdf7ddf0a8d93adf514e6c604bc5e616685475f1340f36fffb62e2c079d2bc",
+        "bytes": 2642
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 809,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3287,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "defdf7ddf0a8d93adf514e6c604bc5e616685475f1340f36fffb62e2c079d2bc",
+        "bytes": 2642,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3287,
+        "partial_pixels": 809,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          15,
+          23,
+          44,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 503,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 123
+          },
+          {
+            "hex": "#000001",
+            "pixels": 12
+          },
+          {
+            "hex": "#010102",
+            "pixels": 9
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 9
+          },
+          {
+            "hex": "#000002",
+            "pixels": 7
+          },
+          {
+            "hex": "#010101",
+            "pixels": 7
+          },
+          {
+            "hex": "#010105",
+            "pixels": 6
+          },
+          {
+            "hex": "#312B35",
+            "pixels": 6
+          },
+          {
+            "hex": "#312C36",
+            "pixels": 6
+          },
+          {
+            "hex": "#010103",
+            "pixels": 5
+          },
+          {
+            "hex": "#020206",
+            "pixels": 5
+          },
+          {
+            "hex": "#2E2A34",
+            "pixels": 5
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_will_climb_0.png",
+        "sha256": "b2278460682c71f546f883c580c83fca47c730b3b7246a5407450038bc184a83",
+        "bytes": 2514
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 766,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3330,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "b2278460682c71f546f883c580c83fca47c730b3b7246a5407450038bc184a83",
+        "bytes": 2514,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3330,
+        "partial_pixels": 766,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          23,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 516,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 125
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 8
+          },
+          {
+            "hex": "#030202",
+            "pixels": 7
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 7
+          },
+          {
+            "hex": "#000002",
+            "pixels": 6
+          },
+          {
+            "hex": "#010002",
+            "pixels": 6
+          },
+          {
+            "hex": "#020103",
+            "pixels": 6
+          },
+          {
+            "hex": "#3F0000",
+            "pixels": 6
+          },
+          {
+            "hex": "#010003",
+            "pixels": 5
+          },
+          {
+            "hex": "#010101",
+            "pixels": 5
+          },
+          {
+            "hex": "#020104",
+            "pixels": 5
+          },
+          {
+            "hex": "#302B34",
+            "pixels": 5
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_will_climb_1.png",
+        "sha256": "ae9ae7f07740fc4df31dd934eadc92ff47bdaa5b0d166914ead1c171fa7412c5",
+        "bytes": 2404
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 739,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3357,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "ae9ae7f07740fc4df31dd934eadc92ff47bdaa5b0d166914ead1c171fa7412c5",
+        "bytes": 2404,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3357,
+        "partial_pixels": 738,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          21,
+          44,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 495,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 119
+          },
+          {
+            "hex": "#2F2A33",
+            "pixels": 7
+          },
+          {
+            "hex": "#2E2A33",
+            "pixels": 6
+          },
+          {
+            "hex": "#312C35",
+            "pixels": 6
+          },
+          {
+            "hex": "#000001",
+            "pixels": 5
+          },
+          {
+            "hex": "#010003",
+            "pixels": 5
+          },
+          {
+            "hex": "#020101",
+            "pixels": 5
+          },
+          {
+            "hex": "#2D2932",
+            "pixels": 5
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 5
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#010002",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_will_climb_2.png",
+        "sha256": "ea64a41e52ea83491ef7eec9e65be480cb8709bccee985737a186a6afd1cef8d",
+        "bytes": 2461
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 758,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3338,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "ea64a41e52ea83491ef7eec9e65be480cb8709bccee985737a186a6afd1cef8d",
+        "bytes": 2461,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3338,
+        "partial_pixels": 757,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          21,
+          43,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 488,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 127
+          },
+          {
+            "hex": "#000001",
+            "pixels": 10
+          },
+          {
+            "hex": "#2F2A33",
+            "pixels": 7
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 7
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 7
+          },
+          {
+            "hex": "#010000",
+            "pixels": 6
+          },
+          {
+            "hex": "#550000",
+            "pixels": 6
+          },
+          {
+            "hex": "#010003",
+            "pixels": 5
+          },
+          {
+            "hex": "#2E2A33",
+            "pixels": 5
+          },
+          {
+            "hex": "#312C35",
+            "pixels": 5
+          },
+          {
+            "hex": "#010103",
+            "pixels": 4
+          },
+          {
+            "hex": "#020102",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/action_will_climb_3.png",
+        "sha256": "e669b2cc6e7746f22f8878485291685a23dcd7d7e2843a9ba5dd0fb32b13e95b",
+        "bytes": 2400
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 745,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3351,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "e669b2cc6e7746f22f8878485291685a23dcd7d7e2843a9ba5dd0fb32b13e95b",
+        "bytes": 2400,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3351,
+        "partial_pixels": 745,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          17,
+          21,
+          42,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 489,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 119
+          },
+          {
+            "hex": "#2F2A34",
+            "pixels": 11
+          },
+          {
+            "hex": "#010003",
+            "pixels": 8
+          },
+          {
+            "hex": "#302B34",
+            "pixels": 8
+          },
+          {
+            "hex": "#000001",
+            "pixels": 7
+          },
+          {
+            "hex": "#020101",
+            "pixels": 7
+          },
+          {
+            "hex": "#2E2933",
+            "pixels": 7
+          },
+          {
+            "hex": "#010101",
+            "pixels": 6
+          },
+          {
+            "hex": "#000002",
+            "pixels": 5
+          },
+          {
+            "hex": "#010104",
+            "pixels": 5
+          },
+          {
+            "hex": "#2D2832",
+            "pixels": 5
+          },
+          {
+            "hex": "#302B35",
+            "pixels": 5
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_gared_0.png",
+        "sha256": "3297092c8890b1cfdf81870935b4fc5f2b0aedee4502a4b4a86cd3f800ed5485",
+        "bytes": 2564
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 769,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3327,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "3297092c8890b1cfdf81870935b4fc5f2b0aedee4502a4b4a86cd3f800ed5485",
+        "bytes": 2564,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3327,
+        "partial_pixels": 768,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          14,
+          24,
+          44,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 516,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 93
+          },
+          {
+            "hex": "#000001",
+            "pixels": 11
+          },
+          {
+            "hex": "#000002",
+            "pixels": 8
+          },
+          {
+            "hex": "#010101",
+            "pixels": 7
+          },
+          {
+            "hex": "#010003",
+            "pixels": 6
+          },
+          {
+            "hex": "#342E37",
+            "pixels": 6
+          },
+          {
+            "hex": "#363139",
+            "pixels": 6
+          },
+          {
+            "hex": "#020202",
+            "pixels": 5
+          },
+          {
+            "hex": "#020205",
+            "pixels": 5
+          },
+          {
+            "hex": "#1C1C1C",
+            "pixels": 5
+          },
+          {
+            "hex": "#373139",
+            "pixels": 5
+          },
+          {
+            "hex": "#010002",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_gared_1.png",
+        "sha256": "bbc16c6f74a64f657f45331bb286ed9d56b1242c6d789ccd88c76a5eff28ca25",
+        "bytes": 2335
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 706,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3390,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "bbc16c6f74a64f657f45331bb286ed9d56b1242c6d789ccd88c76a5eff28ca25",
+        "bytes": 2335,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3390,
+        "partial_pixels": 699,
+        "opaque_pixels": 7,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 481,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 90
+          },
+          {
+            "hex": "#000001",
+            "pixels": 11
+          },
+          {
+            "hex": "#010101",
+            "pixels": 8
+          },
+          {
+            "hex": "#363039",
+            "pixels": 8
+          },
+          {
+            "hex": "#37313A",
+            "pixels": 8
+          },
+          {
+            "hex": "#363139",
+            "pixels": 6
+          },
+          {
+            "hex": "#000003",
+            "pixels": 5
+          },
+          {
+            "hex": "#010102",
+            "pixels": 5
+          },
+          {
+            "hex": "#353038",
+            "pixels": 5
+          },
+          {
+            "hex": "#363038",
+            "pixels": 5
+          },
+          {
+            "hex": "#38313B",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_gared_2.png",
+        "sha256": "5a74bf0057c54223ce53cd70534598c2347c38c3c381cc453a38d4c70957bf30",
+        "bytes": 2612
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 805,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3291,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "5a74bf0057c54223ce53cd70534598c2347c38c3c381cc453a38d4c70957bf30",
+        "bytes": 2612,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3291,
+        "partial_pixels": 805,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          15,
+          24,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 535,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 116
+          },
+          {
+            "hex": "#000001",
+            "pixels": 13
+          },
+          {
+            "hex": "#37313A",
+            "pixels": 11
+          },
+          {
+            "hex": "#363039",
+            "pixels": 9
+          },
+          {
+            "hex": "#000002",
+            "pixels": 8
+          },
+          {
+            "hex": "#010101",
+            "pixels": 8
+          },
+          {
+            "hex": "#38323B",
+            "pixels": 7
+          },
+          {
+            "hex": "#010003",
+            "pixels": 5
+          },
+          {
+            "hex": "#020104",
+            "pixels": 5
+          },
+          {
+            "hex": "#020105",
+            "pixels": 5
+          },
+          {
+            "hex": "#000004",
+            "pixels": 4
+          },
+          {
+            "hex": "#010104",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_gared_3.png",
+        "sha256": "674043c8c0f316960395644be341dbfecd717132297801bd3d106abf60047970",
+        "bytes": 2236
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 674,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3422,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "674043c8c0f316960395644be341dbfecd717132297801bd3d106abf60047970",
+        "bytes": 2236,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3422,
+        "partial_pixels": 673,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          24,
+          44,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 468,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 83
+          },
+          {
+            "hex": "#000001",
+            "pixels": 7
+          },
+          {
+            "hex": "#010101",
+            "pixels": 6
+          },
+          {
+            "hex": "#000003",
+            "pixels": 5
+          },
+          {
+            "hex": "#010004",
+            "pixels": 5
+          },
+          {
+            "hex": "#010100",
+            "pixels": 5
+          },
+          {
+            "hex": "#363039",
+            "pixels": 5
+          },
+          {
+            "hex": "#363139",
+            "pixels": 5
+          },
+          {
+            "hex": "#37313A",
+            "pixels": 5
+          },
+          {
+            "hex": "#39333B",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#010001",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_other_0.png",
+        "sha256": "cea32483552143c928b78e61e0420b9556b1e2f1bfff0cbec42d0f20009af2de",
+        "bytes": 2886
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 800,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3296,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "cea32483552143c928b78e61e0420b9556b1e2f1bfff0cbec42d0f20009af2de",
+        "bytes": 2886,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3296,
+        "partial_pixels": 800,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          14,
+          24,
+          43,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 631,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 83
+          },
+          {
+            "hex": "#000001",
+            "pixels": 10
+          },
+          {
+            "hex": "#010101",
+            "pixels": 8
+          },
+          {
+            "hex": "#010001",
+            "pixels": 5
+          },
+          {
+            "hex": "#010002",
+            "pixels": 5
+          },
+          {
+            "hex": "#555555",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#333333",
+            "pixels": 4
+          },
+          {
+            "hex": "#3F3F3F",
+            "pixels": 4
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 4
+          },
+          {
+            "hex": "#FFFFFF",
+            "pixels": 4
+          },
+          {
+            "hex": "#010102",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_other_1.png",
+        "sha256": "b9be77f4878c4dec7c3fde02d3cf027d38ff2e50b4a186d4727426732cfa847c",
+        "bytes": 2602
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 725,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3371,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "b9be77f4878c4dec7c3fde02d3cf027d38ff2e50b4a186d4727426732cfa847c",
+        "bytes": 2602,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3371,
+        "partial_pixels": 719,
+        "opaque_pixels": 6,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          17,
+          24,
+          44,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 537,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 96
+          },
+          {
+            "hex": "#010101",
+            "pixels": 10
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 8
+          },
+          {
+            "hex": "#000001",
+            "pixels": 7
+          },
+          {
+            "hex": "#050505",
+            "pixels": 6
+          },
+          {
+            "hex": "#010102",
+            "pixels": 5
+          },
+          {
+            "hex": "#020102",
+            "pixels": 5
+          },
+          {
+            "hex": "#040405",
+            "pixels": 5
+          },
+          {
+            "hex": "#555555",
+            "pixels": 5
+          },
+          {
+            "hex": "#020203",
+            "pixels": 4
+          },
+          {
+            "hex": "#040306",
+            "pixels": 4
+          },
+          {
+            "hex": "#060606",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_other_2.png",
+        "sha256": "dbd39a6f705c4fe030412f674e79bdf4ea92130ce869590723e8db3e3af7c412",
+        "bytes": 2944
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 820,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3276,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "dbd39a6f705c4fe030412f674e79bdf4ea92130ce869590723e8db3e3af7c412",
+        "bytes": 2944,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3276,
+        "partial_pixels": 818,
+        "opaque_pixels": 2,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          15,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 615,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 102
+          },
+          {
+            "hex": "#000001",
+            "pixels": 8
+          },
+          {
+            "hex": "#555555",
+            "pixels": 8
+          },
+          {
+            "hex": "#020202",
+            "pixels": 6
+          },
+          {
+            "hex": "#3F3F3F",
+            "pixels": 6
+          },
+          {
+            "hex": "#010101",
+            "pixels": 5
+          },
+          {
+            "hex": "#333333",
+            "pixels": 5
+          },
+          {
+            "hex": "#020203",
+            "pixels": 4
+          },
+          {
+            "hex": "#040403",
+            "pixels": 4
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 4
+          },
+          {
+            "hex": "#FFFFFF",
+            "pixels": 4
+          },
+          {
+            "hex": "#000003",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_other_3.png",
+        "sha256": "9cb601803d42e7422438484d9c9f91c725cb26b3b4d10b2751e3cc1d787f5e99",
+        "bytes": 2556
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 708,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3388,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "9cb601803d42e7422438484d9c9f91c725cb26b3b4d10b2751e3cc1d787f5e99",
+        "bytes": 2556,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3388,
+        "partial_pixels": 706,
+        "opaque_pixels": 2,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          17,
+          24,
+          42,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 543,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 86
+          },
+          {
+            "hex": "#010101",
+            "pixels": 13
+          },
+          {
+            "hex": "#010102",
+            "pixels": 7
+          },
+          {
+            "hex": "#7F7F7F",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#010103",
+            "pixels": 4
+          },
+          {
+            "hex": "#030303",
+            "pixels": 4
+          },
+          {
+            "hex": "#030304",
+            "pixels": 4
+          },
+          {
+            "hex": "#000001",
+            "pixels": 3
+          },
+          {
+            "hex": "#010002",
+            "pixels": 3
+          },
+          {
+            "hex": "#020202",
+            "pixels": 3
+          },
+          {
+            "hex": "#060607",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_waymar_0.png",
+        "sha256": "e8f50a64141229024e7fb2b48675ed6ec1eae91a69ad3b8256f400834499c97f",
+        "bytes": 2588
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 785,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3311,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "e8f50a64141229024e7fb2b48675ed6ec1eae91a69ad3b8256f400834499c97f",
+        "bytes": 2588,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3311,
+        "partial_pixels": 785,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          13,
+          24,
+          44,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 545,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 94
+          },
+          {
+            "hex": "#010101",
+            "pixels": 11
+          },
+          {
+            "hex": "#000001",
+            "pixels": 10
+          },
+          {
+            "hex": "#000002",
+            "pixels": 7
+          },
+          {
+            "hex": "#010103",
+            "pixels": 5
+          },
+          {
+            "hex": "#020203",
+            "pixels": 5
+          },
+          {
+            "hex": "#37323A",
+            "pixels": 5
+          },
+          {
+            "hex": "#010104",
+            "pixels": 4
+          },
+          {
+            "hex": "#020202",
+            "pixels": 4
+          },
+          {
+            "hex": "#1C1C1C",
+            "pixels": 4
+          },
+          {
+            "hex": "#332D36",
+            "pixels": 4
+          },
+          {
+            "hex": "#000004",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_waymar_1.png",
+        "sha256": "aceeabe6781b371a3b69ad8e9e22d724074e644794635f5fcdd265f9504fedbd",
+        "bytes": 2313
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 690,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3406,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "aceeabe6781b371a3b69ad8e9e22d724074e644794635f5fcdd265f9504fedbd",
+        "bytes": 2313,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3406,
+        "partial_pixels": 689,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          17,
+          24,
+          44,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 496,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 90
+          },
+          {
+            "hex": "#000001",
+            "pixels": 10
+          },
+          {
+            "hex": "#020101",
+            "pixels": 9
+          },
+          {
+            "hex": "#000002",
+            "pixels": 5
+          },
+          {
+            "hex": "#010002",
+            "pixels": 4
+          },
+          {
+            "hex": "#363139",
+            "pixels": 4
+          },
+          {
+            "hex": "#634031",
+            "pixels": 4
+          },
+          {
+            "hex": "#000005",
+            "pixels": 3
+          },
+          {
+            "hex": "#010004",
+            "pixels": 3
+          },
+          {
+            "hex": "#010100",
+            "pixels": 3
+          },
+          {
+            "hex": "#010101",
+            "pixels": 3
+          },
+          {
+            "hex": "#020102",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_waymar_2.png",
+        "sha256": "302f3e5b87f526a23f96ea773bec2dea8ffa69828b85293c7fbdb83f55a4dc74",
+        "bytes": 2635
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 797,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3299,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "302f3e5b87f526a23f96ea773bec2dea8ffa69828b85293c7fbdb83f55a4dc74",
+        "bytes": 2635,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 253,
+        "transparent_pixels": 3299,
+        "partial_pixels": 797,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 542,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 114
+          },
+          {
+            "hex": "#010101",
+            "pixels": 10
+          },
+          {
+            "hex": "#000001",
+            "pixels": 9
+          },
+          {
+            "hex": "#010102",
+            "pixels": 7
+          },
+          {
+            "hex": "#020103",
+            "pixels": 7
+          },
+          {
+            "hex": "#000003",
+            "pixels": 6
+          },
+          {
+            "hex": "#010104",
+            "pixels": 5
+          },
+          {
+            "hex": "#353038",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#030202",
+            "pixels": 4
+          },
+          {
+            "hex": "#030205",
+            "pixels": 4
+          },
+          {
+            "hex": "#242424",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_waymar_3.png",
+        "sha256": "2188ff5cc2e678af89d45f823f0cca062a5f34004e478d31639562a25474c39c",
+        "bytes": 2347
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 690,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3406,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "2188ff5cc2e678af89d45f823f0cca062a5f34004e478d31639562a25474c39c",
+        "bytes": 2347,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3406,
+        "partial_pixels": 690,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          17,
+          24,
+          42,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 506,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 82
+          },
+          {
+            "hex": "#000001",
+            "pixels": 6
+          },
+          {
+            "hex": "#010002",
+            "pixels": 6
+          },
+          {
+            "hex": "#010102",
+            "pixels": 5
+          },
+          {
+            "hex": "#020101",
+            "pixels": 5
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#010000",
+            "pixels": 4
+          },
+          {
+            "hex": "#010105",
+            "pixels": 4
+          },
+          {
+            "hex": "#020106",
+            "pixels": 4
+          },
+          {
+            "hex": "#030202",
+            "pixels": 4
+          },
+          {
+            "hex": "#040303",
+            "pixels": 4
+          },
+          {
+            "hex": "#302B34",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_will_0.png",
+        "sha256": "1422a4df39a78e8f40944f9c3bbb6473b6e4671f0e948ce70f7e050b9c4306d7",
+        "bytes": 2544
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 762,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3334,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "1422a4df39a78e8f40944f9c3bbb6473b6e4671f0e948ce70f7e050b9c4306d7",
+        "bytes": 2544,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3334,
+        "partial_pixels": 760,
+        "opaque_pixels": 2,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          14,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 571,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 95
+          },
+          {
+            "hex": "#000001",
+            "pixels": 12
+          },
+          {
+            "hex": "#010101",
+            "pixels": 7
+          },
+          {
+            "hex": "#010002",
+            "pixels": 6
+          },
+          {
+            "hex": "#000002",
+            "pixels": 5
+          },
+          {
+            "hex": "#010000",
+            "pixels": 5
+          },
+          {
+            "hex": "#010100",
+            "pixels": 5
+          },
+          {
+            "hex": "#5F3C2D",
+            "pixels": 5
+          },
+          {
+            "hex": "#010104",
+            "pixels": 4
+          },
+          {
+            "hex": "#010001",
+            "pixels": 3
+          },
+          {
+            "hex": "#010003",
+            "pixels": 3
+          },
+          {
+            "hex": "#010006",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_will_1.png",
+        "sha256": "1dc9d7fc59be91186bcefb642c1ffdcf1df2fc30c775f459d8bda17ba6a828a7",
+        "bytes": 2360
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 718,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3378,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "1dc9d7fc59be91186bcefb642c1ffdcf1df2fc30c775f459d8bda17ba6a828a7",
+        "bytes": 2360,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3378,
+        "partial_pixels": 715,
+        "opaque_pixels": 3,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 518,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 98
+          },
+          {
+            "hex": "#010100",
+            "pixels": 7
+          },
+          {
+            "hex": "#000002",
+            "pixels": 6
+          },
+          {
+            "hex": "#010000",
+            "pixels": 6
+          },
+          {
+            "hex": "#010102",
+            "pixels": 6
+          },
+          {
+            "hex": "#000001",
+            "pixels": 5
+          },
+          {
+            "hex": "#020103",
+            "pixels": 5
+          },
+          {
+            "hex": "#010001",
+            "pixels": 4
+          },
+          {
+            "hex": "#010101",
+            "pixels": 3
+          },
+          {
+            "hex": "#030202",
+            "pixels": 3
+          },
+          {
+            "hex": "#040304",
+            "pixels": 3
+          },
+          {
+            "hex": "#3B353E",
+            "pixels": 3
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_will_2.png",
+        "sha256": "987db6b5d0be5f38caad305519723034aa884ceebde2c074a10159471e886537",
+        "bytes": 2544
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 767,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3329,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "987db6b5d0be5f38caad305519723034aa884ceebde2c074a10159471e886537",
+        "bytes": 2544,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3329,
+        "partial_pixels": 766,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          14,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 553,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 95
+          },
+          {
+            "hex": "#000002",
+            "pixels": 10
+          },
+          {
+            "hex": "#020101",
+            "pixels": 7
+          },
+          {
+            "hex": "#010100",
+            "pixels": 6
+          },
+          {
+            "hex": "#3B353E",
+            "pixels": 6
+          },
+          {
+            "hex": "#010001",
+            "pixels": 5
+          },
+          {
+            "hex": "#000001",
+            "pixels": 4
+          },
+          {
+            "hex": "#010000",
+            "pixels": 4
+          },
+          {
+            "hex": "#010002",
+            "pixels": 4
+          },
+          {
+            "hex": "#010005",
+            "pixels": 4
+          },
+          {
+            "hex": "#1F1F1F",
+            "pixels": 4
+          },
+          {
+            "hex": "#3D373F",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/animation/walk_will_3.png",
+        "sha256": "d2b703a072f92d5d439ff2bd096395a7758cce7bb4fd1cc278aac3d985bc365a",
+        "bytes": 2278
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 677,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3419,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "d2b703a072f92d5d439ff2bd096395a7758cce7bb4fd1cc278aac3d985bc365a",
+        "bytes": 2278,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3419,
+        "partial_pixels": 675,
+        "opaque_pixels": 2,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          16,
+          24,
+          43,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 501,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 80
+          },
+          {
+            "hex": "#010101",
+            "pixels": 7
+          },
+          {
+            "hex": "#020202",
+            "pixels": 7
+          },
+          {
+            "hex": "#000001",
+            "pixels": 6
+          },
+          {
+            "hex": "#000003",
+            "pixels": 6
+          },
+          {
+            "hex": "#020101",
+            "pixels": 6
+          },
+          {
+            "hex": "#000002",
+            "pixels": 4
+          },
+          {
+            "hex": "#010102",
+            "pixels": 4
+          },
+          {
+            "hex": "#010104",
+            "pixels": 4
+          },
+          {
+            "hex": "#020107",
+            "pixels": 4
+          },
+          {
+            "hex": "#3A343D",
+            "pixels": 4
+          },
+          {
+            "hex": "#613F30",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/waymar_royce.png",
+        "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+        "bytes": 3480
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 673,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3423,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "367d7a42859c14cd887ab0bc7f267ae853a9acc59ba7e4eed5b157ba436428cc",
+        "bytes": 3480,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3423,
+        "partial_pixels": 673,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          19,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 450,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#2C2832",
+            "pixels": 20
+          },
+          {
+            "hex": "#2B2731",
+            "pixels": 14
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 10
+          },
+          {
+            "hex": "#2D2933",
+            "pixels": 10
+          },
+          {
+            "hex": "#040008",
+            "pixels": 8
+          },
+          {
+            "hex": "#000000",
+            "pixels": 7
+          },
+          {
+            "hex": "#040007",
+            "pixels": 7
+          },
+          {
+            "hex": "#030006",
+            "pixels": 6
+          },
+          {
+            "hex": "#040107",
+            "pixels": 6
+          },
+          {
+            "hex": "#2A2630",
+            "pixels": 6
+          },
+          {
+            "hex": "#2C2831",
+            "pixels": 6
+          },
+          {
+            "hex": "#030007",
+            "pixels": 5
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/will_ranger.png",
+        "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+        "bytes": 3510
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 665,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3431,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "30a0fe8a40b37bf907aa248f6fcb317ecd607713dd109f2582bba85c359e4b2e",
+        "bytes": 3510,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3431,
+        "partial_pixels": 665,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          19,
+          24,
+          45,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 509,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#030007",
+            "pixels": 12
+          },
+          {
+            "hex": "#040008",
+            "pixels": 9
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 9
+          },
+          {
+            "hex": "#040107",
+            "pixels": 8
+          },
+          {
+            "hex": "#050108",
+            "pixels": 8
+          },
+          {
+            "hex": "#020004",
+            "pixels": 7
+          },
+          {
+            "hex": "#010003",
+            "pixels": 5
+          },
+          {
+            "hex": "#050109",
+            "pixels": 5
+          },
+          {
+            "hex": "#07010D",
+            "pixels": 5
+          },
+          {
+            "hex": "#38323B",
+            "pixels": 5
+          },
+          {
+            "hex": "#000000",
+            "pixels": 4
+          },
+          {
+            "hex": "#000001",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/gared.png",
+        "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+        "bytes": 3756
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 758,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3338,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "5c1ec176b1167d548ce8df407a96c5a0e0bc84b55286d14e377fa9f055f8a9dc",
+        "bytes": 3756,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3338,
+        "partial_pixels": 758,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          17,
+          24,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 455,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#322C32",
+            "pixels": 20
+          },
+          {
+            "hex": "#312B32",
+            "pixels": 16
+          },
+          {
+            "hex": "#030007",
+            "pixels": 13
+          },
+          {
+            "hex": "#040008",
+            "pixels": 11
+          },
+          {
+            "hex": "#050109",
+            "pixels": 10
+          },
+          {
+            "hex": "#030006",
+            "pixels": 9
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 9
+          },
+          {
+            "hex": "#332D33",
+            "pixels": 9
+          },
+          {
+            "hex": "#2F2930",
+            "pixels": 8
+          },
+          {
+            "hex": "#302A31",
+            "pixels": 8
+          },
+          {
+            "hex": "#322B31",
+            "pixels": 8
+          },
+          {
+            "hex": "#322B32",
+            "pixels": 8
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/prologue/art/waymar_wight.png",
+        "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+        "bytes": 3701
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 702,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3394,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "727bc8d47e45dc7c5d7cd864965b7f84744a6497bed44c3ffb14422f90e14674",
+        "bytes": 3701,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "transparent_pixels": 3394,
+        "partial_pixels": 702,
+        "opaque_pixels": 0,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          18,
+          24,
+          46,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 447,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#050109",
+            "pixels": 17
+          },
+          {
+            "hex": "#040007",
+            "pixels": 11
+          },
+          {
+            "hex": "#040108",
+            "pixels": 8
+          },
+          {
+            "hex": "#15121A",
+            "pixels": 8
+          },
+          {
+            "hex": "#05010A",
+            "pixels": 7
+          },
+          {
+            "hex": "#17131C",
+            "pixels": 7
+          },
+          {
+            "hex": "#2A262F",
+            "pixels": 7
+          },
+          {
+            "hex": "#2B2731",
+            "pixels": 7
+          },
+          {
+            "hex": "#030006",
+            "pixels": 6
+          },
+          {
+            "hex": "#030007",
+            "pixels": 6
+          },
+          {
+            "hex": "#050009",
+            "pixels": 6
+          },
+          {
+            "hex": "#050108",
+            "pixels": 6
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    },
+    {
+      "input": {
+        "path": "../../assets/got-book-one/pixel-sprites/simplified-v02/native/white_walker.png",
+        "sha256": "5ae3187bc5e0273ff81c701d870508386067815336c6afd9a93c8872574ad5f9",
+        "bytes": 2374
+      },
+      "status": "pass",
+      "checks": [
+        {
+          "id": "png_format",
+          "value": "PNG",
+          "expected": "PNG",
+          "status": "pass"
+        },
+        {
+          "id": "still_image",
+          "value": 1,
+          "expected": 1,
+          "status": "pass"
+        },
+        {
+          "id": "nonempty_visible_pixels",
+          "value": 661,
+          "expected": "> 0",
+          "status": "pass"
+        },
+        {
+          "id": "width",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "height",
+          "value": 64,
+          "expected": 64,
+          "status": "pass"
+        },
+        {
+          "id": "transparent_pixels",
+          "value": 3435,
+          "expected": "> 0",
+          "status": "pass"
+        }
+      ],
+      "image": {
+        "sha256": "5ae3187bc5e0273ff81c701d870508386067815336c6afd9a93c8872574ad5f9",
+        "bytes": 2374,
+        "format": "PNG",
+        "source_mode": "RGBA",
+        "bit_depth": 8,
+        "size": [
+          64,
+          64
+        ],
+        "frames": 1,
+        "conversion": "none"
+      },
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "transparent_pixels": 3435,
+        "partial_pixels": 660,
+        "opaque_pixels": 1,
+        "binary": false,
+        "geometry_threshold": 16,
+        "geometry_bbox_xyxy": [
+          19,
+          22,
+          42,
+          60
+        ],
+        "bbox_interpretation": "Alpha coverage only; an opaque board fills the canvas."
+      },
+      "palette_observation": {
+        "exact_visible_rgb_color_count": 519,
+        "most_frequent_visible_rgb": [
+          {
+            "hex": "#000000",
+            "pixels": 39
+          },
+          {
+            "hex": "#000001",
+            "pixels": 18
+          },
+          {
+            "hex": "#020203",
+            "pixels": 7
+          },
+          {
+            "hex": "#000004",
+            "pixels": 6
+          },
+          {
+            "hex": "#010101",
+            "pixels": 6
+          },
+          {
+            "hex": "#010102",
+            "pixels": 6
+          },
+          {
+            "hex": "#010004",
+            "pixels": 5
+          },
+          {
+            "hex": "#010003",
+            "pixels": 4
+          },
+          {
+            "hex": "#010008",
+            "pixels": 4
+          },
+          {
+            "hex": "#010009",
+            "pixels": 4
+          },
+          {
+            "hex": "#02010B",
+            "pixels": 4
+          },
+          {
+            "hex": "#020202",
+            "pixels": 4
+          }
+        ],
+        "note": "Includes backgrounds and text; observations are not an approved character palette."
+      }
+    }
+  ]
+}

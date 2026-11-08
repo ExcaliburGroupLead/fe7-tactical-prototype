@@ -222,5 +222,25 @@ describe("comparison with FE7 US runtime observations", () => {
     expect(state.itemInstances["bandit-iron-axe"].uses).toBe(45);
   });
 
-  test.todo("EXT-TAKE-01/02: implement Take with retained commands and mounted Back-to-Canto");
+  test("EXT-TAKE-01/02: Take retains commands and mounted Back enters Canto", () => {
+    const control = new BattleController(createReferenceScenario);
+    control.state.units.cavalier.position = { x: 2, y: 5 };
+    control.state.units.knight.position = { x: 3, y: 5 };
+    control.state.units.knight.rescuedUnitId = "lord";
+    control.state.units.lord.carriedBy = "knight";
+    control.clickTile(control.state.units.cavalier.position);
+    control.clickTile(control.state.units.cavalier.position);
+    control.beginSupport("take"); control.clickTile(control.state.units.knight.position); control.confirmSupport();
+    // Abstract IDs map the observed passenger 1 and receiving carrier 3.
+    const ids: Record<string, number> = { lord: 1, cavalier: 3 };
+    const command = extended.checks.find(entry => entry.id === "EXT-TAKE-01-retains-command")!;
+    const back = extended.checks.find(entry => entry.id === "EXT-TAKE-02-back-canto")!;
+    expect(command.passed && back.passed).toBe(true);
+    expect({ ended: control.state.units.cavalier.hasActed, canto: Boolean(control.state.activation?.canto),
+      passenger: ids[control.state.units.cavalier.rescuedUnitId!],
+      oldCarrierPassenger: control.state.units.knight.rescuedUnitId ? -1 : 0,
+      passengerCarrier: ids[control.state.units.lord.carriedBy!] }).toEqual(command.expected);
+    control.cancel();
+    expect({ ended: control.state.units.cavalier.hasActed, canto: Boolean(control.state.activation?.canto) }).toEqual(back.expected);
+  });
 });

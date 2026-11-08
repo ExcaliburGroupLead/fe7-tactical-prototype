@@ -1,0 +1,99 @@
+/* Presentation only. The original controller owns every legal state change. */
+.original-battle { flex: 1 1 0; height: 100%; min-height: 0; position: relative; display: flex; flex-direction: column; isolation: isolate; }
+.original-status { flex: 0 0 auto; min-height: 49px; padding: 6px 10px; border: 1px solid #72868a; background: #112836; }
+.original-status h2 { margin: 0; font: 600 17px/1.3 system-ui,sans-serif; }
+.original-status p { margin: 2px 0 0; font-size: 12px; }
+.original-playfield { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size; background: radial-gradient(ellipse at 20% 20%,#69794c66,transparent 66%),repeating-linear-gradient(135deg,#253d31 0 30px,#293f36 30px 60px); border: 1px solid #72868a; border-top: 0; }
+body[data-pov-release="true"] .original-battle #pov-board {
+  display: grid; position: absolute; top: calc(50% - 30px); left: 12px; transform: translateY(-50%);
+  width: min(calc(100% - 286px),calc((100cqh - 80px) * var(--map-ratio))); height: auto; max-height: none;
+  margin: 0; border: 2px solid #b9ca91; box-shadow: 0 5px 24px #07120bcc; overflow: visible;
+}
+.original-battle .pov-tile { min-height: 0; min-width: 0; padding: 0; border: 1px solid #d1dfaa80; border-radius: 0; box-shadow: inset -1px -1px #243d30a6; position: relative; }
+.original-battle .terrain-plains, .original-battle .terrain-plains:disabled { background: #91a878; }
+.original-battle .terrain-forest, .original-battle .terrain-forest:disabled { background: #506e4c; }
+.original-battle .terrain-mountain, .original-battle .terrain-mountain:disabled { background: #8d8979; }
+.original-battle .terrain-fort, .original-battle .terrain-fort:disabled { background: #a7a692; }
+.original-battle .terrain-wall, .original-battle .terrain-wall:disabled { background: repeating-linear-gradient(0deg,#67706c 0 9px,#a4afa0 9px 10px); }
+.original-battle .pov-tile.reachable, .original-battle .pov-tile.reachable:hover { background: #2869ae; box-shadow: inset 0 0 0 1px #9ccafa; }
+.original-battle .pov-tile.attack-area, .original-battle .pov-tile.attack-area:hover { background: #a84240; box-shadow: inset 0 0 0 1px #f0ad91; }
+.original-battle .pov-tile.objective { border: 2px solid #f5dc89; box-shadow: inset 0 0 0 2px #77572c; }
+.original-battle .pov-tile.targetable { outline: 3px solid #ffe4a4; outline-offset: -4px; }
+.original-battle .pov-tile.selected { outline: 3px solid #ffedb4; outline-offset: -4px; z-index: 2; }
+.original-battle .pov-tile:has([data-walking]) { z-index: 8; }
+.original-token { width: 75%; height: 91%; position: relative; display: block; pointer-events: none; }
+.original-token svg { width: 100%; height: 100%; overflow: visible; }
+.original-token .original-cloth { fill: #247fe4; stroke: #c1e2ff; stroke-width: 2; }
+.original-token.faction-enemy .original-cloth { fill: #d44649; stroke: #ffd1bb; }
+.original-token.faction-npc .original-cloth, .original-token.faction-neutral .original-cloth { fill: #38ab68; stroke: #c2f0bf; }
+.original-token.presentation-support .original-cloth { fill: #d6b72e; stroke: #fff2a8; }
+.original-token.spent { filter: saturate(.5); opacity: .5; }
+.original-token-mark { position: absolute; top: 30%; left: 30%; border: 1px solid #b8d4eb; border-radius: 50%; color: white; background: #102f4a; font: 700 10px/1.3 system-ui,sans-serif; min-width: 13px; text-align: center; }
+.original-token[data-walking] svg { animation: original-walk 140ms steps(2,end) infinite; }
+@keyframes original-walk { 50% { transform: translateY(-3px); } }
+.original-battle .pov-coordinate { z-index: 3; color: #f5ffe1; font-size: 9px; text-shadow: 0 1px 2px #152a14; }
+.original-battle .pov-tile-hp { z-index: 3; }
+body[data-pov-release="true"] .original-battle .original-panel:not([data-mode="attack-confirm"]) {
+  position: absolute; z-index: 5; top: 12px; right: 12px; left: auto; bottom: auto; width: 250px; max-height: calc(100% - 78px);
+  overflow: auto; overscroll-behavior: contain; padding: 10px; margin: 0; border: 2px solid #bacce4; border-radius: 7px;
+  background: linear-gradient(135deg,#163964f5,#10253ef5); box-shadow: 0 4px 0 #0c1929,0 8px 20px #0008; display: block;
+}
+/* Forecast layout comes from the shared paired-forecast panel: keep its flex
+   column and fixed action row rather than scrolling the entire confirmation. */
+.original-panel h2 { font-size: 17px; color: #ffe8b5; margin: 0 0 6px; }
+.original-panel p { margin: 5px 0; font-size: 12px; line-height: 1.35; }
+.original-command-list { display: grid; gap: 5px; margin-top: 6px; }
+.original-battle .original-command-list button { display: block; width: 100%; margin: 0; min-height: 44px; padding: 7px 9px; font-size: 13px; text-align: left; color: #183352; border: 1px solid #8eb0d6; background: #dbe7f4; }
+.original-command-list button small { display: block; font-size: 10px; color: #45617c; }
+.original-battle .original-command-list button:disabled { background: #324b62; color: #9bb2c4; border-color: #5c7590; }
+.original-battle .original-command-list button:disabled small { color: #9bb2c4; }
+.original-battle .original-command-list #pov-back { color: #dbeafa; background: #233f5f; }
+.original-unit-details { font-size: 12px; margin: 5px 0; padding: 5px 0; border-block: 1px solid #8398b355; }
+.original-unit-details summary { cursor: pointer; min-height: 32px; display: list-item; align-content: center; color: #fff0cc; font-weight: 600; }
+.original-unit-details dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px 8px; margin: 6px 0; }
+.original-unit-details dl div { min-width: 0; }.original-unit-details dt { font-size: 10px; color: #afc1d7; }.original-unit-details dd { font-size: 12px; margin: 0; }
+.original-unit-details dl div:first-child, .original-unit-details dl div:nth-last-child(1) { grid-column: span 2; }
+.original-command-note { color: #d0dfed; }
+.original-field-controls { display: flex; position: absolute; z-index: 6; bottom: 0; left: 0; right: 0; gap: 6px; align-items: center; min-height: 62px; padding: 8px; background: #0c2029f2; border-top: 1px solid #738c8a; }
+.original-field-controls p { flex: 1; margin: 0; font-size: 11px; color: #c0d2ce; }
+.original-field-controls button { padding: 7px 12px; min-height: 44px; font-size: 12px; flex-shrink: 0; }
+.original-field-controls #original-end-turn { color: #fff2c8; background: #244e74; border-color: #b3cbe4; font-weight: 700; }
+.original-field-controls #original-end-turn:disabled { color: #859bac; background: #223640; border-color: #58707d; }
+.original-battle #original-error { position: absolute; z-index: 25; bottom: 64px; left: 8px; right: 8px; margin: 0; padding: 7px; color: #ffe2c2; background: #532c30; font-size: 12px; }
+.original-battle #original-error:empty { display: none; }
+.original-turn-banner { position: absolute; z-index: 20; left: 5%; right: 5%; top: 38%; padding: 20px 5px; background: linear-gradient(90deg,#174b8600,#174b86ef 20%,#174b86ef 80%,#174b8600); border-block: 2px solid #c2dfff; color: white; text-align: center; font: bold clamp(24px,4vw,44px)/1.2 Georgia,serif; pointer-events: none; }
+.original-turn-banner[data-team="enemy"] { background: linear-gradient(90deg,#8a292900,#8a2929ef 20%,#8a2929ef 80%,#8a292900); border-color: #ffc2a7; }
+.original-turn-banner[data-team="npc"] { background: linear-gradient(90deg,#2c754000,#2c7540ef 20%,#2c7540ef 80%,#2c754000); border-color: #c7efbf; }
+.original-turn-banner[hidden] { display: none; }
+.original-battle dialog { width: min(660px,calc(100% - 20px)); max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; padding: 16px; }
+.original-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: -16px; padding: 5px 0; background: #263139; z-index: 2; }
+.original-dialog-heading h2 { margin: 0; }
+.original-battle dialog p { font-size: 12px; }
+.original-battle dialog > button { margin: 5px; }
+.original-team-legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; font-size: 11px; }.original-team-legend span { border-left: 4px solid; padding: 4px 7px; }
+.original-team-legend .team-player { border-color: #2587f0; }.original-team-legend .team-enemy { border-color: #de5555; }.original-team-legend .team-npc { border-color: #45ba75; }.original-team-legend .team-support { border-color: #eac94f; }
+.original-battle #original-session-log { font-size: 12px; padding-left: 22px; }
+.original-outcome { position: absolute; z-index: 10; inset: 20% 15%; align-content: center; padding: 20px; background: #102438f2; border: 2px solid #dbc28e; text-align: center; }
+.original-outcome p { font: bold 30px Georgia,serif; color: #ffe6ac; }
+@media(max-width:760px) {
+  .original-status { min-height: 43px; padding: 5px 7px; }.original-status h2 { font-size: 14px; }.original-status p { font-size: 10px; }
+  body[data-pov-release="true"] .original-battle #pov-board { top: 6px; left: 50%; transform: translateX(-50%); width: min(calc(100% - 12px),calc((100cqh - 302px) * var(--map-ratio))); }
+  body[data-pov-release="true"] .original-battle .original-panel:not([data-mode="attack-confirm"]) { top: auto; bottom: 67px; left: 6px; right: 6px; width: auto; max-height: 225px; padding: 7px; display: block; }
+  .original-panel h2 { font-size: 15px; margin: 0 0 3px; }.original-panel p { font-size: 11px; margin: 3px 0; }
+  .original-command-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; margin-top: 4px; }
+  .original-battle .original-command-list button { font-size: 12px; padding: 5px 8px; }
+  .original-unit-details { margin: 2px 0; padding: 2px 0; }.original-unit-details summary { min-height: 25px; font-size: 11px; }
+  .original-field-controls { gap: 4px; padding: 6px; }.original-field-controls p { font-size: 10px; }.original-field-controls button { font-size: 11px; padding: 6px 10px; }
+  .original-panel[data-mode="command"] .original-command-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .original-token-mark { font-size: 8px; min-width: 11px; }.original-battle .pov-coordinate { font-size: 8px; }
+}
+@media(prefers-reduced-motion:reduce) { .original-token[data-walking] svg { animation: none; } }
+
+.original-progression-results {
+  white-space: pre-line;
+  padding: .45rem .65rem;
+  border-left: 3px solid #d5b66b;
+  background: #d5b66b12;
+  font-size: .8rem;
+  line-height: 1.4;
+}

@@ -30,6 +30,32 @@ export interface CombatStrike {
   targetHpAfter: number;
 }
 
+/** Exact strike metadata captured before durability/equipment mutation. */
+export interface CombatStrikeFact extends CombatStrike {
+  /** Source ordinary hit-effects counter: attempt plus terminal extra to striker. */
+  weaponExperienceCount: number;
+  /** Landed positive computed damage before HP-loss clamp; not effective loss. */
+  positiveDamageRecorded: boolean;
+  weaponInstanceId: string;
+  weaponDefinitionId: string;
+  weaponCategory: WeaponCategory;
+  targetHpBefore: number;
+  effectiveDamage: number;
+  usesBefore: number;
+  usesAfter: number;
+}
+
+export interface WeaponAvailabilityFact {
+  unitId: string;
+  available: boolean;
+  itemInstanceId?: string;
+  itemDefinitionId?: string;
+}
+export interface DetailedCombatResult extends CombatResult {
+  weaponAvailability: WeaponAvailabilityFact[];
+  strikeFacts: CombatStrikeFact[];
+}
+
 export interface CombatResult {
   forecast: CombatForecast;
   rounds: CombatStrike[];
@@ -198,24 +224,40 @@ function applyStrike(
   };
 }
 
-export function resolveCombat(
+function resolveCombatInternal(
   state: GameState,
   attackerId: string,
   defenderId: string,
-  random: RandomSource = battleRandom(state)
+  random: RandomSource,
+  strikeFacts?: CombatStrikeFact[],
+  weaponAvailability?: WeaponAvailabilityFact[]
 ): CombatResult {
   const forecast = forecastCombat(state, attackerId, defenderId);
   const rounds: CombatStrike[] = [];
+  for (const [unitId, available] of [[attackerId, forecast.attacker.canCounter], [defenderId, forecast.defender.canCounter]] as const) {
+    const itemInstanceId = state.units[unitId].equippedItemId;
+    weaponAvailability?.push({unitId, available, itemInstanceId,
+      itemDefinitionId: itemInstanceId ? state.itemInstances[itemInstanceId].definitionId : undefined});
+  }
 
   if (!forecast.attacker.canCounter || !isOnMap(state.units[attackerId]) || !isOnMap(state.units[defenderId])) return { forecast, rounds };
   const strike = (actorId: string, targetId: string, side: StrikeForecast) => {
     const weapon = getEquippedWeapon(state, actorId);
     if (!side.canCounter || !weapon) return;
+    const weaponInstanceId = state.units[actorId].equippedItemId!;
     const count = weapon.brave ? 2 : 1;
     // FE7 completes the current Brave pair even if its first strike breaks the weapon.
     for (let i = 0; i < count; i += 1) {
       if (!isOnMap(state.units[actorId]) || !isOnMap(state.units[targetId])) break;
-      rounds.push(applyStrike(state, actorId, targetId, side, weapon, random));
+      const targetHpBefore = state.units[targetId].stats.hp;
+      const usesBefore = state.itemInstances[weaponInstanceId].uses;
+      const round = applyStrike(state, actorId, targetId, side, weapon, random);
+      rounds.push(round);
+      strikeFacts?.push({ ...round, weaponInstanceId, weaponDefinitionId: weapon.id, weaponCategory: weapon.weaponType,
+        targetHpBefore, effectiveDamage: targetHpBefore - round.targetHpAfter,
+        positiveDamageRecorded: round.hit && round.damage > 0,
+        weaponExperienceCount: 1 + Number(state.units[actorId].stats.hp === 0 || state.units[targetId].stats.hp === 0),
+        usesBefore, usesAfter: state.itemInstances[weaponInstanceId].uses });
     }
   };
   strike(attackerId, defenderId, forecast.attacker);
@@ -228,4 +270,17 @@ export function resolveCombat(
   }
 
   return { forecast, rounds };
+}
+
+
+/** Legacy result shape and exactly the original resolution/RNG semantics. */
+export function resolveCombat(state: GameState, attackerId: string, defenderId: string, random: RandomSource = battleRandom(state)): CombatResult {
+  return resolveCombatInternal(state, attackerId, defenderId, random);
+}
+
+/** Additive observation API. This resolves once; it never replays an exchange. */
+export function resolveCombatDetailed(state: GameState, attackerId: string, defenderId: string, random: RandomSource = battleRandom(state)): DetailedCombatResult {
+  const strikeFacts: CombatStrikeFact[] = [];
+  const weaponAvailability: WeaponAvailabilityFact[] = [];
+  return { ...resolveCombatInternal(state, attackerId, defenderId, random, strikeFacts, weaponAvailability), strikeFacts, weaponAvailability };
 }
