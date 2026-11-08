@@ -1,0 +1,108 @@
+# Continue shared-engine evidence and implementation
+
+This branch, `codex/condition-evidence-continuation`, starts from frozen PR #6
+remote `2527b51a36c4952582b6537a34a16f7a81a0792f` (local snapshot
+`3185f9f0eee3f42b4aaa2ad314b6c13a2314a597`). Its draft PR targets
+`codex/phase-transaction-continuation`. PRs #4–#6 remain frozen; no merge or
+deployment is authorized.
+
+## Current goal and scope
+
+Preserve the original GameState and BattleController as the shared tactical
+authority across campaigns. Continue the next evidence-supported independent
+engine package without speculative fidelity, new named-cast balance or a second
+story rules engine. Every development update, including this intent, findings,
+tests and blockers, is committed and remotely verified.
+
+- [x] Freeze the independently reviewed PR6 candidate and preserve its base.
+- [x] Complete isolated checks on that exact candidate.
+- [x] Inspect its actual CI run/job results without retrying.
+- [x] Investigate available local-browser routes without repeating or bypassing
+  the documented startup restriction.
+- [ ] Inventory the next concrete runtime package supported by existing evidence.
+- [ ] Independently review and implement a bounded package if one is unblocked.
+- [ ] Execute full exact-head source/package browser and all-nine reference
+  acceptance once the legitimate execution blocker is resolved.
+
+## Frozen PR6 verification
+
+On exact local snapshot `3185f9f0eee3f42b4aaa2ad314b6c13a2314a597`, whose
+tracked files and modes were compared with published `2527b51a`:
+
+- 340/340 Node report/gate tests passed.
+- 1,786/1,786 unit tests across 113 files passed, with `--maxWorkers=2`.
+- TypeScript, normal build, guarded release build and visual build passed.
+- Release receipt: 142 production files, selected runtime art verified.
+- Existing large-chunk warning only. No browser, emulator or physical-device
+  acceptance is implied by these checks.
+
+The isolated verification used the complete hash-verified canonical inputs.
+It preserved production rules, selected tests, assertion strength, timeouts,
+public report schemas, raw-input boundaries and all final acceptance gates.
+The reviewed synthetic lifetime/timing models remain synthetic. They do not
+establish a real condition reader, producer, observed schedule or live feature.
+
+## Exact-head CI blocker
+
+Both automatic runs for frozen `2527b51a`, attempt 1, completed with failure:
+
+- [Reference run 42463787146](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42463787146):
+  validation job `128678531580` and all nine observer jobs have runner ID 0
+  and zero steps. No reference test executed.
+- [Browser run 42463787164](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42463787164):
+  verify job `128678531587` has runner ID 0 and zero steps. Source, package,
+  story and tower jobs were skipped. No browser case or screenshot was produced.
+
+This verifies failure before allocation, not its account/service cause. The
+earlier PR5 failed job's two annotations remain inaccessible through the
+connected reader; the cloud browser was signed out. No blind retry, settings
+change or inferred billing/quota diagnosis is justified. See the retained
+[prior blocker](reference/pr5-browser-runner-blocker-2026-11-08.md).
+The actionable diagnostic is access to the authenticated failure annotations
+or a supported service diagnostic. A successful diagnostic does not itself
+authorize account/payment/security changes.
+
+## Local-browser investigation
+
+Read-only capability inventory found the managed cloud computer only, with
+Chromium/Playwright and shared-browser tools available. Availability alone
+does not establish a changed permitted execution route.
+
+[Prior validation](got-integration-validation.md#browser-and-package-checkpoint)
+records normal and approved escalated Chromium startup failures because the
+executor rejected local socket creation; CUA could not reach shell loopback.
+[Packaging guidance](release/integrated-packaging.md#portrait-runtime-boundary-check)
+retains the instruction not to retry that denied startup. The original detailed
+tool response was not recovered, so the exact enforcement scope is uncertain.
+The required `~/src/browser-harness/SKILL.md` is still absent.
+
+No browser, emulator, server, installation, environment attachment, forwarding,
+deployment, retry or settings action was taken in this investigation. Do not
+substitute CUA, another computer, a port bridge or a deployment for an unclear
+denied operation. Resume only after an accessible original failure or supported
+diagnostic/remediation establishes a permitted route. Full actual-input
+source/package cases, PNG review, hashes and protected-route checks remain
+mandatory; a spot check is not equivalent. Linux touch does not prove Safari or
+physical-mobile behavior.
+
+## Remaining boundaries and restart
+
+The [bounded source-binding report](reference/fe7-condition-source-bindings.md)
+is complete and independently reviewed, but both numeric process-pool binding
+and trampoline definitions remain unresolved. The needed inputs are immutable
+linked layout/symbol evidence and exact compiler/archive-member provenance.
+Do not guess addresses or extend raw/reference inputs, driver hooks, producer
+scope or observers. Existing nine-observer final acceptance remains mandatory;
+all baseline acceptance fields remain null.
+
+1. Verify this branch, current remote head, dirty paths and worker ownership.
+2. Read this record, `AGENTS.md`, `MEMORY.md`, the
+   [frozen candidate](release/SHARED-PHASE-CANDIDATE.md) and relevant source proofs.
+3. Select only a bounded package supported by current evidence. Record its
+   intent, tests, implementation and review in committed, pushed checkpoints.
+4. Keep PR6 frozen. Record its later acceptance here; only a proven candidate
+   failure may justify a repair and fresh acceptance.
+5. Keep tutorial treatment, hosting/rights/access, physical-platform checks and
+   full shared-engine/campaign completion separate. No completion estimate
+   depends on treating unexecuted CI as passing.
+
