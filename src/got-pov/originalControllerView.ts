@@ -1,3 +1,5 @@
+import { createPromotionPointerGuard, type PromotionPointerInput } from "./promotionPointerGuard";
+import { committedPromotionMessages, promotionDetails } from "./promotionPresentation";
 import { committedProgressionMessages, progressionSummary } from "./progressionPresentation";
 import "./originalControllerView.css";
 import type { BattleController } from "../battleController";
@@ -26,6 +28,7 @@ export interface OriginalBattleViewOptions {
   commandLabels?: Readonly<Record<string, string>>;
   objectiveLabel?: string;
   profileNote?: string;
+  retryCheckpoint?(): void;
   showJournal?(): void;
   handleEscape?: boolean;
   onActionRecorded?(entry: string): void;
@@ -51,6 +54,13 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   root.setAttribute("aria-label", "Original tactical mechanics");
   host.replaceChildren(root);
   const listeners = new AbortController();
+  const promotionPointerGuard = createPromotionPointerGuard();
+  let activePointerClick: PromotionPointerInput | undefined;
+  root.addEventListener("click", event => {
+    if (promotionPointerGuard.consume(event)) {
+      event.preventDefault(); event.stopImmediatePropagation(); return;
+    }
+  }, {capture: true, signal: listeners.signal});
   let destroyed = false, keyboard = false, busy = false;
   let reducedOverride: boolean | undefined;
   let aiTimer: ReturnType<typeof setTimeout> | undefined;
@@ -78,7 +88,11 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   function text(parent: HTMLElement, value: string, className?: string) { const p = document.createElement("p"); p.textContent = value; if (className) p.className = className; parent.append(p); return p; }
   function button(parent: HTMLElement, label: string, action: () => void, id: string, disabled = false) {
     const button = document.createElement("button"); button.type = "button"; button.id = id; button.textContent = label; button.disabled = disabled;
-    button.addEventListener("click", action); parent.append(button); return button;
+    button.addEventListener("click", event => {
+      const previous = activePointerClick;
+      activePointerClick = event.detail > 0 ? {detail: event.detail, clientX: event.clientX, clientY: event.clientY, timeStamp: event.timeStamp} : undefined;
+      try { action(); } finally { activePointerClick = previous; }
+    }); parent.append(button); return button;
   }
   function unitSummary(parent: HTMLElement, unit: Unit, expanded = false) {
     const details = document.createElement("details"); details.className = "original-unit-details"; details.open = expanded; details.dataset.unitId = unit.id;
@@ -121,6 +135,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   confirmDialog.addEventListener("close", () => { if (!destroyed) render(); });
 
   let lastProgression: string[] = [];
+  let lastPromotion: {summary: string; details: Array<[string, string]>} | undefined;
   function dispatch(action: () => ControllerResult, label: string, walk?: Walk) {
     if (destroyed || busy) return;
     stopTimer();
@@ -141,6 +156,13 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
         const progression = committedProgressionMessages(control.state, results);
         if (progression.length) lastProgression = progression;
         sessionHistory.push(...progression);
+        const promotions = results.flatMap(result => result.promotionEvents ?? []);
+        if (promotions.length) {
+          promotionPointerGuard.arm(activePointerClick);
+          const event = promotions.at(-1)!;
+          lastPromotion = {summary: committedPromotionMessages(control.state, [{kind: "none", promotionEvents: [event]}])[0], details: promotionDetails(control.state, event)};
+        }
+        sessionHistory.push(...committedPromotionMessages(control.state, results));
         if (sessionHistory.length > 100) sessionHistory.shift();
         const hasCombat = results.some(result => result.kind === "combat" && result.rounds.length > 0);
         // State is committed before animation; callbacks never replay it.
@@ -274,6 +296,14 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     if (command.unitId) b.dataset.unitId = command.unitId;
     if (command.detail) { const small = document.createElement("small"); small.textContent = command.detail; b.append(small); }
   }
+  function renderPromotionDetails(parent: HTMLElement, rows: Array<[string, string]>) {
+    const list = document.createElement("dl"); list.className = "original-promotion-details";
+    for (const [label, value] of rows) {
+      const row = document.createElement("div"), key = document.createElement("dt"), detail = document.createElement("dd");
+      key.textContent = label; detail.textContent = value; row.append(key, detail); list.append(row);
+    }
+    parent.append(list);
+  }
   function renderPanel() {
     const panel = document.createElement("section"); panel.className = "original-panel";
     panel.id = control.mode === "forecast" ? "pov-panel" : "original-panel";
@@ -284,14 +314,30 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       options.renderForecast(panel, control, back, () => dispatch(() => control.confirmCombat(), "Attack"));
       if (busy) panel.querySelectorAll<HTMLButtonElement>("button").forEach(button => { button.disabled = true; });
     } else {
+      if (control.mode === "promotion-confirm") {
+        const content = document.createElement("div"); content.className = "original-promotion-content"; content.tabIndex = 0; content.setAttribute("aria-label", "Promotion details");
+        const preview = control.promotionPreview();
+        if (preview) {
+          text(content, `${preview.before.actor.name} → ${control.state.classes[preview.after.actor.classId].name}. Fixed target; nothing is committed until Confirm.`);
+          renderPromotionDetails(content, promotionDetails(control.state, preview));
+        } else text(content, "This preview is no longer eligible. Back returns to Items without applying it.");
+        panel.append(content);
+      }
+      if (lastPromotion && control.mode !== "promotion-confirm") {
+        const receipt = document.createElement("details"); receipt.id = "original-promotion-receipt"; receipt.className = "original-promotion-receipt";
+        const summary = document.createElement("summary");
+        summary.textContent = lastPromotion.summary;
+        receipt.append(summary); renderPromotionDetails(receipt, lastPromotion.details); panel.append(receipt);
+      }
       if (lastProgression.length) {
         const receipt = text(panel, lastProgression.join("\n"), "original-progression-results");
         receipt.id = "original-progression-results"; receipt.setAttribute("role", "status");
       }
-      if (unit) unitSummary(panel, unit);
+      if (unit && control.mode !== "promotion-confirm") unitSummary(panel, unit);
       const note = originalCommandNote(control); if (note) text(panel, note, "original-command-note");
       const list = document.createElement("div"); list.className = "original-command-list";
       for (const command of originalCommands(control)) if (!options.hideUnavailableCommands || !command.disabled) paintCommand(list, command);
+      if (control.mode === "idle" && options.retryCheckpoint) button(list, "Replay from checkpoint", options.retryCheckpoint, "original-retry-checkpoint", busy);
       panel.append(list);
       if (["target", "staff"].includes(control.mode) && !control.targets().length) text(panel, "No eligible targets in range.");
     }
@@ -328,11 +374,16 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     }
   }
   document.addEventListener("keydown", event => {
+    promotionPointerGuard.arm();
+    activePointerClick = undefined;
     keyboard = true;
     if (options.handleEscape === false || event.defaultPrevented || event.key !== "Escape" || destroyed || journal.open || confirmDialog.open || busy) return;
     if (control.state.phase === "player") { event.preventDefault(); back(); }
   }, { signal: listeners.signal });
-  document.addEventListener("pointerdown", () => { keyboard = false; }, { signal: listeners.signal });
+  document.addEventListener("pointerdown", event => {
+    keyboard = false;
+    if (!(event.target instanceof Node) || !root.contains(event.target)) promotionPointerGuard.arm();
+  }, { signal: listeners.signal });
   render();
   return {
     refresh: render,
@@ -340,7 +391,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     setReducedMotion(value) { reducedOverride = value; if (value) cancelWalk(); },
     destroy() {
       if (destroyed) return;
-      destroyed = true; listeners.abort(); stopTimer(); cancelWalk(); phaseAnimation?.cancel(); options.cancelPresentation?.();
+      destroyed = true; promotionPointerGuard.arm(); activePointerClick = undefined; listeners.abort(); stopTimer(); cancelWalk(); phaseAnimation?.cancel(); options.cancelPresentation?.();
       journal.close(); confirmDialog.close(); root.remove();
     }
   };

@@ -10,7 +10,7 @@ body[data-pov-release="true"] .original-battle #pov-board {
   margin: 0; border: 2px solid #b9ca91; box-shadow: 0 5px 24px #07120bcc; overflow: visible;
 }
 .original-battle .pov-tile { min-height: 0; min-width: 0; padding: 0; border: 1px solid #d1dfaa80; border-radius: 0; box-shadow: inset -1px -1px #243d30a6; position: relative; }
-.original-battle .terrain-plains, .original-battle .terrain-plains:disabled { background: #91a878; }
+.original-battle .terrain-plains, .original-battle .terrain-plains:disabled, .original-battle .terrain-plain, .original-battle .terrain-plain:disabled { background: #91a878; }
 .original-battle .terrain-forest, .original-battle .terrain-forest:disabled { background: #506e4c; }
 .original-battle .terrain-mountain, .original-battle .terrain-mountain:disabled { background: #8d8979; }
 .original-battle .terrain-fort, .original-battle .terrain-fort:disabled { background: #a7a692; }
@@ -96,4 +96,24 @@ body[data-pov-release="true"] .original-battle .original-panel:not([data-mode="a
   background: #d5b66b12;
   font-size: .8rem;
   line-height: 1.4;
+}
+
+/* Fixed action row keeps Cancel/Confirm accessible while full material facts scroll. */
+body[data-pov-release="true"] .original-battle .original-panel[data-mode="promotion-confirm"] {
+  display: flex; flex-direction: column; width: min(440px,calc(100% - 24px));
+  top: 12px; bottom: 78px; max-height: none; overflow: hidden;
+}
+.original-promotion-content { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.original-promotion-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 10px; margin: 8px 0; }
+.original-promotion-details div { min-width: 0; }
+.original-promotion-details div:first-child, .original-promotion-details div:nth-last-child(-n+5) { grid-column: 1 / -1; }
+.original-promotion-details dt { color: #afc1d7; font-size: 10px; }
+.original-promotion-details dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.original-panel[data-mode="promotion-confirm"] > .original-command-list { flex: 0 0 auto; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid #afc1d7; padding-top: 6px; }
+.original-promotion-receipt { border-left: 3px solid #d5b66b; padding: 6px; background: #d5b66b12; font-size: 12px; }
+.original-promotion-receipt summary { cursor: pointer; }
+@media(max-width:760px) {
+  body[data-pov-release="true"] .original-battle .original-panel[data-mode="promotion-confirm"] {
+    top: 6px; bottom: 67px; left: 6px; right: 6px; width: auto; max-height: none;
+  }
 }

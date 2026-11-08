@@ -1,5 +1,22 @@
 # FE7 support command history: source contract and staged proposal
 
+## Active PR5 continuation
+
+The confirmed Trade eligibility correction is implemented on
+`codex/shared-engine-continuation`, draft PR5, starting at `452039a` in the
+separate shared-engine worktree. PR4's playable candidate is frozen and is not
+edited by this work. `canTradeWith` supplies one shared actor/target eligibility
+predicate to the canonical Trade action, which controller queries already use.
+The new 39-case Trade suite reproduced 30 failures before the fix and now passes.
+Direct/controller and stale-target atomicity, sleeping/ended positives, the
+existing first post-Take own-passenger path, fixed/progression saves and unchanged
+inventory/history behavior are covered. The pinned availability/target routines
+were re-read in full for this continuation. No new session history or adjacent
+carrier-passenger target is enabled. All **306/306** focused tests across 18 files,
+**1343/1343** full unit tests across 97 files, TypeScript, whitespace checks and
+the guarded **142-file** build pass. Actual later-head CI/browser/reference
+acceptance remains pending; no local browser/emulator was run.
+
 Reviewed November 8, 2026, on `codex/got-integrated-build`. Initial history
 contract `553a857` and defect report `9d2b95f` were documentation only. The later
 scoped Take donor correction below changes `canTake` and its focused tests, but
@@ -122,16 +139,16 @@ roundtrips and unchanged legacy marker bytes. Existing provisional NPC-passenger
 tests still pass. This is a source-legality correction, not additional reference
 observation acceptance.
 
-### Separate confirmed Trade target gap, not changed here
+### Confirmed Trade target gap and PR5 correction
 
-The Trade reducer at `actions.ts:122–148` still obtains ordinary targets through
+Before the PR5 correction, the Trade reducer at `actions.ts:122–148` obtained ordinary targets through
 the broad `alliedTarget` predicate at lines 66–69, with no actor/target Supply
-or target BERSERK filter. Controller lines 73–79 delegate to that same reducer
+or target BERSERK filter. Controller lines 73–79 delegated to that same reducer
 after a broad ally filter. Inline canonical API checks reproduced all six
 source-invalid ordinary-target cases in both direct/controller execution:
 player actor with NPC target, actor unit Supply, actor class Supply, target unit
 Supply, target class Supply and target BERSERK. They all remained listed and
-executed; no Trade code was edited in this pass.
+executed. The initial PR4 contract pass did not change Trade code.
 
 The actor Supply gate is at [08021E10][trade], lines 34017–34026. Target exact
 faction, BERSERK and Supply gates are at [08023CC0][trade-targets], lines
@@ -145,9 +162,52 @@ The two latter positive controls also executed in the inline check; this local
 source filter rejects BERSERK, not SLEEP, and has no TURN_ENDED test. Keep these
 distinct from Give's receiver constraints. Actor control/status, valid carried
 targets, process identity and the source-only chain/session gaps remain separate
-questions. A future narrow Trade-legality package should share one predicate
-between query/reducer/controller and preserve legacy history rather than changing
-global alliance or all hidden-target behavior.
+questions.
+
+The reviewed PR5 patch adds `canTradeWith` in `stats.ts`, called after the action
+has resolved either an ordinary on-map target or the already-supported own
+passenger. It checks actor unit/class Supply, exact actor/target faction, target
+unit/class Supply and target BERSERK. It does not grant target access or replace
+the action's adjacency, reciprocal passenger, inventory-slot, capacity, phase or
+history checks. Controller target discovery and stale confirmation already use
+`actionError`, so no second controller predicate was added. The own-passenger
+filter is source-backed by `ListTradeTargets` calling the same callback at
+lines 38225–38228; the separate adjacent-carrier passenger branch remains closed.
+
+The 39-case `trade-legality.test.ts` preserves absent/false Supply distinctions,
+both faction directions, sleeping/ended target acceptance, cancellation,
+resources/RNG, direct/controller parity, available/consumed post-Take snapshots,
+legacy unmarked direct/UI behavior and progression reward neutrality. The six
+invalid ordinary player cases, reverse-faction direct case, five passenger-path
+cases and strict progression rejections account for the 30 reproduced failures.
+No schema, history, allowance consumption, inventory normalization or Rescue
+behavior changed.
+
+### Separate allied Rescue persistence mismatch, left open
+
+The source [Rescue target filter 08023DD8][rescue-targets] calls
+[AreUnitIdsAllied][factions], which compares faction bit `0x80`, not the exact
+`0xC0` comparison used by Take and Trade. A blue actor rescuing an eligible green
+NPC therefore passes that local source filter. Its other local checks exclude
+BERSERK, existing carrying/carried flags and insufficient capacity.
+
+The shared `canRescue` intentionally retains broad alliance. The fixed snapshot
+validator at `battleSnapshot.ts:81–85`, however, requires carrier/passenger exact
+faction equality. An inline source-equivalent authored fixture confirmed the
+gap: a normalized valid snapshot with a player cavalier and adjacent uncarried
+NPC lord passed initial validation; capability, `actionError` and controller
+targets all accepted Rescue; direct and controller executions matched; the
+resulting committed snapshot failed with `Original carrier/passenger links
+disagree.` This is an engine/save-contract reproduction, not new ROM evidence.
+
+This can create an unsavable **general shared-engine** state even though the
+current trial save contract excludes cross-faction carry links. It is separate
+from the corrected source-illegal Take and Trade targets. Do not fix it by
+silently changing Rescue to exact faction, relaxing saved links, migrating old
+bytes or unfreezing PR4. A reviewed cross-faction carrier contract must resolve
+passenger phase/acted/coordinates, phase refresh, Drop/Give/Take and death outcomes,
+fixed/progression save representation and legacy compatibility first. No Rescue
+or snapshot-validator code was changed in this package.
 
 ## Gap matrix
 
@@ -347,8 +407,15 @@ whitespace checks pass. No local browser/emulator run or later-head CI acceptanc
 is claimed. The AGENTS-referenced external browser harness skill was absent
 locally; no browser operation was needed or attempted.
 
-Next safe packages: review the separately confirmed Trade target correction and
-implement/test the isolated fresh-history policy after coordinator review. Obtain
+The separate PR5 Trade correction passed the additional 39-case before/after
+regression gate, **306/306** focused tests across 18 files, **1343/1343** full unit
+tests across 97 files, TypeScript and the guarded **142-file** release build.
+The same existing large-chunk warning remains. These local checks do not accept
+the frozen PR4 head, later promotion work or the still-unproved action sequences.
+
+Next safe packages: independently review the scoped Trade correction, preserve
+the allied Rescue persistence gap in the continuation inventory, and implement/
+test the isolated fresh-history policy after coordinator review. Obtain
 the targeted normal-input proof before enabling the withheld chains. Preserve
 all sequencing guards in the meantime. The broader
 [shared completion inventory](../shared-engine-completion.md), carrier/death and
@@ -374,6 +441,8 @@ links this contract from the active integration record.
 [data]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/data.s#L1-L5
 [trade-targets]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L38113-L38250
 [take-targets]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L38396-L38475
+[rescue-targets]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L38252-L38299
+[factions]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L37558-L37584
 [rescue-drop]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L33180-L33304
 [equip]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L35113-L35145
 [run]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/42443683448

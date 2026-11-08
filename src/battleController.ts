@@ -1,13 +1,14 @@
+import type { PromoteRequest } from "./rules/progression/promotionPlanner";
 import type { ProgressionContext } from "./rules/progression/runtime";
 import type { GameState, Position } from "./rules/types";
-import { actionError, performAction, type GameAction, type ActionResult } from "./rules/actions";
+import { actionError, performAction, promotionOptions, previewPromotion, type PromotionPreview, type GameAction, type ActionResult } from "./rules/actions";
 import { forecastCombat } from "./rules/combat";
 import { evaluateObjective } from "./rules/objectives";
 import { advancePhase, availableUnits, runAiUnit } from "./rules/phases";
 import { isOwnCarriedPassenger, canControl, canUseItem, distance, getItemDefinition, isEnemy, isOnMap, unitAt } from "./rules/stats";
 
 export type InteractionMode = "idle" | "move" | "command" | "weapons" | "target" | "forecast" | "items" | "staff" | "canto" | "canto-command"
-  | "trade-target" | "trade-own" | "trade-other" | "trade-confirm" | "rescue-target" | "rescue-confirm" | "drop-target" | "drop-confirm" | "take-target" | "take-confirm" | "give-target" | "give-confirm";
+  | "trade-target" | "trade-own" | "trade-other" | "trade-confirm" | "rescue-target" | "rescue-confirm" | "drop-target" | "drop-confirm" | "take-target" | "take-confirm" | "give-target" | "give-confirm" | "promotion-confirm";
 
 export class BattleController {
   state: GameState;
@@ -19,6 +20,7 @@ export class BattleController {
   tradeUnitSlot?: number;
   tradeTargetSlot?: number;
   dropPosition?: Position;
+  private promotionRequest?: PromoteRequest;
 
   constructor(private factory: () => GameState, private progressionContext?: ProgressionContext) { this.state = factory(); }
 
@@ -134,6 +136,37 @@ export class BattleController {
     } else throw new Error("No support command to confirm");
   }
 
+  /** Only the canonical service decides eligibility and the one fixed target. */
+  promotionChoices(): PromotionPreview[] {
+    return this.selectedId ? promotionOptions(this.state, this.selectedId, this.progressionContext).filter(choice => {
+      try { this.preparePromotionCompletion(choice.request); return true; } catch { return false; }
+    }) : [];
+  }
+
+  beginPromotion(itemInstanceId: string): void {
+    if (this.mode !== "items" || !this.selectedId) throw new Error("No active item menu");
+    const choices = this.promotionChoices().filter(choice => choice.request.itemInstanceId === itemInstanceId);
+    if (choices.length !== 1) throw new Error("No single eligible promotion for this item");
+    this.promotionRequest = structuredClone(choices[0].request);
+    this.mode = "promotion-confirm";
+  }
+
+  promotionPreview(): PromotionPreview | undefined {
+    if (this.mode !== "promotion-confirm" || !this.promotionRequest) return;
+    try {
+      const preview = previewPromotion(this.state, this.promotionRequest, this.progressionContext);
+      this.preparePromotionCompletion(this.promotionRequest);
+      return preview;
+    }
+    catch { return undefined; }
+  }
+
+  confirmPromotion(): ActionResult {
+    if (this.mode !== "promotion-confirm" || !this.promotionRequest || this.selectedId !== this.promotionRequest.unitId) throw new Error("No promotion to confirm");
+    // Revalidate the guarded intent. Display clones never become live state.
+    return this.execute(structuredClone(this.promotionRequest));
+  }
+
   chooseWeapon(id: string): void {
     if (!["command", "weapons", "items"].includes(this.mode) || !this.selectedId) throw new Error("No active command menu");
     if (!canUseItem(this.state, this.selectedId, id)) throw new Error("Item cannot be used");
@@ -178,7 +211,22 @@ export class BattleController {
     return result;
   }
 
+  /** Controller finalization is part of the same detached precommit boundary.
+   * A last-unit phase failure must not hide an already-spent item from saving. */
+  private preparePromotionCompletion(action: PromoteRequest): { draft: GameState; result: ActionResult } {
+    const draft = structuredClone(this.state);
+    const result = performAction(draft, action, this.progressionContext);
+    this.advanceAfterAction(draft);
+    return {draft, result};
+  }
+
   execute(action: GameAction): ActionResult {
+    if (action.type === "promote") {
+      const {draft, result} = this.preparePromotionCompletion(action);
+      this.state = draft;
+      this.clearSelection();
+      return result;
+    }
     const result = performAction(this.state, action, this.progressionContext);
     this.clearSupportSelection();
     if (this.state.activation?.canto) {
@@ -195,7 +243,8 @@ export class BattleController {
 
   cancel(): void {
     if (this.state.phase !== "player" || this.finished) return;
-    if (this.mode === "forecast") { this.mode = "target"; this.targetId = undefined; }
+    if (this.mode === "promotion-confirm") { this.mode = "items"; this.promotionRequest = undefined; }
+    else if (this.mode === "forecast") { this.mode = "target"; this.targetId = undefined; }
     else if (["target", "staff", "weapons", "items"].includes(this.mode)) { this.mode = "command"; this.weaponId = undefined; }
     else if (this.mode === "trade-confirm") { this.mode = "trade-other"; this.tradeTargetSlot = undefined; }
     else if (this.mode === "trade-other") { this.mode = "trade-own"; this.tradeUnitSlot = this.tradeTargetSlot = undefined; }
@@ -240,6 +289,7 @@ export class BattleController {
 
   private clearSelection(): void {
     this.mode = "idle";
+    this.promotionRequest = undefined;
     this.selectedId = this.weaponId = this.targetId = undefined;
     this.clearSupportSelection();
   }
@@ -251,6 +301,10 @@ export class BattleController {
 
   private finishAction(): void {
     this.clearSelection();
-    if (!this.finished && this.state.phase === "player" && !availableUnits(this.state).length) advancePhase(this.state, this.progressionContext);
+    this.advanceAfterAction(this.state);
+  }
+
+  private advanceAfterAction(state: GameState): void {
+    if (!Object.keys(evaluateObjective(state)).length && state.phase === "player" && !availableUnits(state).length) advancePhase(state, this.progressionContext);
   }
 }
