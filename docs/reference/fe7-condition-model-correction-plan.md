@@ -1,7 +1,7 @@
 # Plan the two condition model corrections
 
-Status: **independently cleared for the isolated packages below; Package A is
-assigned, with implementation review pending. Package B has not started.**
+Status: **plan independently cleared; Package A is implemented but needs a
+review correction. Package B has not started.**
 November 8, 2026, private PR6, `codex/phase-transaction-continuation`.
 Current goal: correct two source-incompatible assumptions in the isolated
 synthetic witness, without turning it into a real reader or full producer.
@@ -16,6 +16,13 @@ edge before it is popped, including effect-bearing returns. Exposing a live
 outer frame cannot authorize effects from an ended frame's closing receipt.
 The parent has assigned Package A only; Package B awaits A's separate tests
 and independent implementation review.
+
+At implementation `da2b909`, independent isolated checks passed 313 Node tests,
+1,786 unit tests, types and the guarded build. Subsequent source review found
+a rejected-receipt ordering defect: an invalid interrupt return can leave a
+normal invocation-completion fact before the same receipt's exception validation
+fails. This must be reproduced and corrected before Package A is cleared.
+Passing suites do not close the review finding or authorize Package B.
 
 ## Starting evidence and scope
 
