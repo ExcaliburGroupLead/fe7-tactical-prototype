@@ -908,3 +908,34 @@ test('Package A review: invalid IRQ attribution on entry or observe cannot publi
     }
   }
 });
+
+function combinedAbnormalIrqExit(edge = 'abnormal-exit', restoredPatch = {}) {
+  const parent = ref(0), child = ref(1);
+  const enter = anchor(1, 'proc-repeat', 'enter'), leave = anchor(2, 'proc-repeat', 'return');
+  const childEnter = anchor(3, 'teardown', 'enter'), end = anchor(4, 'teardown'), childLeave = anchor(5, 'teardown', edge);
+  const interrupted = at(leave), irq = { bank: 'irq', context: 'irq', sp: 0x4000, lr: 0x501 };
+  return run(at(enter), [
+    instruction(interrupted, { process: parent, effects: [lockLifetime(parent, 1, 1)] }),
+    event(at(childEnter, irq), { irq: 'enter' }),
+    instruction(at(end, irq), { process: child }),
+    instruction(at(childLeave, irq), { process: child, effects: [endLifetime(child)] }),
+    instruction({ ...interrupted, ...restoredPatch }, { process: child, irq: 'return', effects: [lockLifetime(parent, 1, 0)] }),
+    instruction(state({ pc: 0x802 }), { process: parent }),
+  ], [enter, leave, childEnter, end, childLeave], { census: [{ ref: parent, parent: root }, { ref: child, parent: { kind: 'process', ref: parent } }] });
+}
+
+test('Package A review: IRQ preflight preserves projected-depth abnormal unwind without claiming normal child completion', () => {
+  // Already-supported fake annotations only, not a real exception manifest.
+  const r = combinedAbnormalIrqExit(), m = assertClosedLifetime(r);
+  assert.deepEqual(m.completed.map(f => [f.hook, f.process]), [['proc-repeat', 1]]);
+  assert.equal(m.processes.get(1).lock, 0); assert.equal(m.processes.get(2).ended, true);
+  assert.deepEqual(r.facts.filter(f => f.kind === 'invoke').map(f => f.edge), ['enter', 'enter', 'abnormal-exit', 'return']);
+});
+
+test('Package A review: projected-depth preflight cannot substitute for actual normal return or restored context', () => {
+  for (const invalid of [combinedAbnormalIrqExit('return'), combinedAbnormalIrqExit('abnormal-exit', { sp: 0x2004 })]) {
+    assertError(invalid, 'invocation-mismatch');
+    assert.equal(invalid.facts.at(-1).change, 'ended');
+    const prefix = validateFactStream(invalid.facts); assert.equal(prefix.processes.get(1).lock, 1); assert.deepEqual(prefix.stack, [1, 2]);
+  }
+});

@@ -93,7 +93,23 @@ reject facts and effects from the invalid receipt before publication. Planned
 IRQ preflight uses the projected invocation depth while retaining the original
 exception stack during identity/return checks, then commits exception state
 only after the validated invocation/effects. No Package B or runtime expansion.
-Correction implementation and reruns are pending at this checkpoint.
+The correction now prevalidates IRQ/context against the exact projected depth
+before any candidate invocation, relevance, semantic effect or closing fact.
+A validated exception transition commits only after invocation/effect checks;
+the original exception stack still protects suspended frames during matching.
+Rejected receipts leave the earlier valid prefix and its open invocations intact.
+
+**116/116 focused tests** passed at `/tmp/fe7-package-a-irq-focused.log`;
+**319/319 broader Node report/gate tests** passed at
+`/tmp/fe7-package-a-irq-node.log`. Syntax and scoped whitespace checks passed.
+Six added regressions include normal versus abnormal completion and the
+already-supported synthetic simultaneous abnormal-exit/IRQ-return path. That
+positive alone also passed against immutable `da2b909`, confirming this is not
+a new exception permission (`/tmp/fe7-package-a-irq-compat.log`). The earlier
+combined compatibility probe failed on the intentionally failing negative
+case; its evidence remains `/tmp/fe7-package-a-irq-compat-with-negatives.log`.
+TypeScript/build and independent re-review are pending at this checkpoint.
+No report schema, timing, caps, real exception manifest or runtime scope changed.
 
 ## Implemented scope
 

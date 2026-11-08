@@ -315,20 +315,25 @@ export class ConditionScheduleKernel {
   }
   #context(s) { return { bank: s.bank, context: s.context, sp: s.sp, mode: s.mode, address: address(s) }; }
   #sameContext(actual, expected) { return Object.keys(expected).every(k => actual[k] === expected[k]); }
-  #irq(event) {
+  #prepareIrq(event, depth = this.#stack.length) {
     const { before, after, irq } = event;
     if (irq === 'enter') {
       check(after.context === 'irq' && after.bank === 'irq' && before.context !== 'irq', 'invocation-mismatch');
       check(this.#exceptions.length < this.#limits.depth, 'invocation-budget');
-      this.#exceptions.push({ context: this.#context(before), depth: this.#stack.length });
+      return () => this.#exceptions.push({ context: this.#context(before), depth });
     } else if (irq === 'return') {
       const saved = this.#exceptions.at(-1);
-      check(saved && before.context === 'irq' && this.#stack.length === saved.depth, 'invocation-mismatch');
+      check(saved && before.context === 'irq' && depth === saved.depth, 'invocation-mismatch');
       check(this.#sameContext(this.#context(after), saved.context), 'invocation-mismatch');
-      this.#exceptions.pop();
+      return () => this.#exceptions.pop();
     } else {
       check(irq === null && before.bank === after.bank && before.context === after.context, 'invocation-mismatch');
     }
+  }
+  #matchesTailEntry(a) {
+    const top = this.#stack.at(-1), minimum = this.#exceptions.at(-1)?.depth ?? 0;
+    return this.#stack.length > minimum && top?.tailEntry && top.hook === a.hook &&
+      top.tailEntry.address === a.address && top.tailEntry.mode === a.mode;
   }
   #invoke(a, receipt) {
     if (a.edge === 'observe') return;
@@ -350,8 +355,7 @@ export class ConditionScheduleKernel {
     const minimum = this.#exceptions.at(-1)?.depth ?? 0;
     if (a.edge === 'enter') {
       const transferred = this.#stack.at(-1);
-      if (this.#stack.length > minimum && transferred?.tailEntry &&
-          transferred.hook === a.hook && transferred.tailEntry.address === a.address && transferred.tailEntry.mode === a.mode) {
+      if (this.#matchesTailEntry(a)) {
         check(transferred.process === process, 'invocation-mismatch');
         // The target's entry instruction still executes and may have effects,
         // but the reviewed transfer already named this same invocation.
@@ -523,7 +527,7 @@ export class ConditionScheduleKernel {
           this.#counts.events += 1;
           const event = this.#core.serviceEvent();
           check(event.returned, 'deadline');
-          this.#irq(event);
+          this.#prepareIrq(event)?.();
           this.#bounds();
           if (this.#endpoint(start.frame, start.cycles)) return this.result();
           continue;
@@ -544,6 +548,12 @@ export class ConditionScheduleKernel {
         check(receipt.irq !== 'enter', 'invocation-mismatch');
         const candidate = this.#boundary(ticket.state);
         check(Array.isArray(receipt.effects), 'schema-invalid');
+        // Validate the entire receipt's exception transition before publishing
+        // candidate facts or effects. Keep the old exception stack until normal
+        // invocation checks finish, so suspended frames cannot return early.
+        const depthChange = candidate?.edge === 'enter' ? (this.#matchesTailEntry(candidate) ? 0 : 1) :
+          ['return', 'abnormal-exit'].includes(candidate?.edge) ? -1 : 0;
+        const commitIrq = this.#prepareIrq(receipt, this.#stack.length + depthChange);
         if (candidate) {
           if (this.#expected !== null) {
             check(this.#expected[this.#expectedIndex] === candidate.id, 'source-anchor');
@@ -558,7 +568,7 @@ export class ConditionScheduleKernel {
           for (const effect of receipt.effects) this.#effect(candidate, effect);
           close?.();
         } else check(receipt.effects.length === 0 && receipt.process === null, 'source-anchor');
-        this.#irq(receipt);
+        commitIrq?.();
         if (this.#endpoint(start.frame, start.cycles)) return this.result();
       }
     } catch (error) { this.#error = error instanceof ModelFailure && ERROR_CODES.has(error.code) ? error.code : 'step-uncertain'; }
