@@ -17,6 +17,7 @@ for(const endedReceiver of [false,true]) test(`Give retains commands, saves and 
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/got-game.html?encounter=1');
  await activate(page.getByRole('button',{name:'Start training encounter',exact:true}));
+ await expect(page.locator('#pov-status')).toHaveText('Saved locally · original mechanics.');
  await activate(tile(page,3,6));await activate(tile(page,2,5));
  await activate(page.locator('#original-rescue'));await activate(page.locator('#original-rescue-archer'));
  await activate(page.locator('#original-confirm-rescue'));await mode(page,'canto');
@@ -43,6 +44,7 @@ for(const endedReceiver of [false,true]) test(`Give retains commands, saves and 
  expect(given.battle.units.knight.rescuedUnitId).toBe('archer');expect(given.battle.units.archer.carriedBy).toBe('knight');
  expect(given.battle.units.archer.hasActed).toBe(true);expect(given.battle.rngState).toBe(before.battle.rngState);
  await page.reload();await activate(page.locator('#pov-continue'));await mode(page,'command');
+ await expect(page.locator('#pov-status')).toHaveText('Loaded original mechanics campaign.');
  expect(await readSave(page)).toEqual(given);await expect(page.locator('#original-take')).toBeDisabled();await expect(page.locator('#original-give')).toBeDisabled();
  await screenshot(page,'give-reloaded-commands');
  direct.cancel();await activate(page.locator('#pov-back'));await mode(page,'canto');

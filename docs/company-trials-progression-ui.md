@@ -213,3 +213,34 @@ The older failed run remains separately recorded. No raw logs, archives, traces
 or game saves were committed. Later Wolves CSS, reference/tool changes and
 other untested branches are not accepted by this run. Physical devices, Safari,
 full shared-engine completion and deployment remain outside this gate.
+
+### Selected-edition Continue status correction
+
+The accepted Give reload PNGs exposed a presentation bug: Continue restored the
+exact committed state, but the shell still said “No committed action has been
+saved yet.” This was not save corruption. The host now retains its own latest
+status/error and announces it when that edition is selected. Inactive host
+construction stays silent. Continue does not reread or write storage, resolve
+actions, migrate saves, consume RNG or award progression. Session-only/quota
+failures and unreadable-save warnings are retained instead of being relabeled
+as saved; a successful explicit Load or replacement updates that edition alone.
+
+Thirteen new unit cases cover both fixed-v1 and progression-v2 fresh/loaded
+campaigns, repeated Continue with committed state, failed writes, unreadable
+recovery/replacement, unavailable reads, missing saves and switching editions.
+The 43 focused lifecycle/route/wrapper tests and TypeScript pass. Native browser
+assertions now check new/loaded fixed-v1 status, progression reload, session-only
+Continue, explicit replacement and edition switching. Actual execution of the
+new assertions and unobscured screenshots is pending a newer exact-head CI run.
+
+The first full parallel run reports 1,173 passes and one pre-existing exhaustive
+level-transition case timing out at its five-second limit under 94 workers.
+A bounded-worker rerun (`npm test -- --maxWorkers=2`) passes 1,273 cases in 95
+files, including 99 concurrently authored fog-movement tests outside this UI
+scope. Rerunning with `--maxWorkers=2 --exclude tests/rules/fogMovement.test.ts`
+passes all 1,174 cases in 94 files, without that concurrent untracked work.
+These are shared-checkout results, not an isolated publication receipt.
+The guarded release build/type check passes with 142 production files;
+the existing large-chunk warning remains. Twelve Chromium Give/progression cases
+are discovered, not executed locally. No unrelated rule, test timeout or
+workflow configuration was changed.

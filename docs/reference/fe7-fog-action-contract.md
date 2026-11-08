@@ -329,30 +329,69 @@ Next safe package is an independently reviewed pure occupancy/hidden-map helper
 and synthetic cases, followed by the private normal-input evidence plan. Live
 controller/action/save changes stay gated until those contracts are accepted.
 
-## Appendix A. Isolated movement resolver plan
+## Appendix A. Implemented isolated movement resolver
 
-The next bounded package is a pure hidden-map movement resolver, not live fog
-integration. Proposed `resolveFe7HiddenMovement` accepts explicit map dimensions,
-origin, orthogonal directions, decoded hidden-map bytes, both attribute words and
-the prior action-type byte. It returns a clear/hidden-unit/mine outcome, resolved
-coordinate, entered-step count, normalized rewritten animation script and the
-resulting action type. It has no GameState adapter, terrain/cost/budget input,
-unit identity, preview query, action finish, reveal, RNG, controller or save effect.
-All input geometry is validated before resolving the committed hidden map.
+`src/rules/fogMovement.ts` implements the independently reviewed pure
+`resolveFe7HiddenMovement` package, not live fog integration. Its explicit input
+is map width/height, origin, orthogonal direction array, decoded hidden-map byte
+rows, both unsigned attribute words and the prior action-type byte. The typed
+result contains only a clear/hidden-unit/mine outcome, destination, entered-step
+count, rewritten animation script and resulting action type. It never returns
+the grid, unit identity, blocker metadata or reveal state. Clear movement retains
+the prior action type; either interruption returns `0x1b` without finalizing it.
+
+The bounded input contract accepts dimensions 1..128, on-map signed-byte origin
+coordinates, hidden bytes 0..255, attribute words 0..`0xffffffff`, action bytes
+0..255 and at most 256 explicit directions. The direction limit is a helper
+safety bound, **not** the source's path-buffer capacity or movement budget.
+Empty arrays are supported. The helper rejects missing, sparse or malformed
+arrays, off-map paths and signed/oversized values where unsigned bytes/words are
+required, without coercion or byte wrapping. It validates the whole path and
+grid before resolving, including a bad suffix beyond an early potential bump.
+That validation is our normalization boundary, not an FE7 runtime behavior.
+
+The source [path-script builder, 0802FD64](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L63027-L63115)
+establishes direction opcodes left/right/down/up = 0/1/2/3 and terminator 4.
+The helper accepts those normalized directions; it does not claim authentic
+FE7 route generation from arbitrary caller paths. Rewritten output retains the
+prefix through the final terminator write, not irrelevant bytes after it.
 
 One additional source boundary matters: [0801A044 lines 17908–17985](https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code.s#L17908-L17985)
 checks the hidden byte before recognizing terminator `4`. Thus an empty path
 checks its origin: mine or hidden-unit interruption is possible with no entered
 step in explicit synthetic input. Do not claim normal gameplay produces that
-input. Mine-first precedence and its attribute bypass still apply. The routine
-does not read signed terrain costs; that validation remains the future caller's
-separate responsibility, not guessed behavior in this helper.
+input. Hidden-unit interruption rewrites `[4]` to `[10, 4]`; susceptible mine
+interruption preserves the current terminator and writes the next one, giving
+`[4, 4]`. Both retain the origin and report zero entered steps. Mine-first
+precedence and its attribute bypass still apply. A nonempty path does not check
+the origin before its first step, but can check it on a later returning step.
+The routine does not read signed terrain costs; that validation remains the
+future caller's separate responsibility, not guessed behavior in this helper.
 
-Planned acceptance covers every hidden-byte value and attribute bit; ordinary,
-first/middle/final/zero-step collisions; exact script/destination/action writes;
-full malformed-path rejection even after an earlier potential collision; bounded
-signed coordinates; frozen-input and returned-value isolation; and no unit/grid
-leaks. All cases are synthetic source-derived tests. Live process order and
-normal-input acceptance, including Drop, remain unresolved. Implementation is
-pending coordinator API review. Parent owns publication and the active shared
-integration record; this package owns only the new helper/tests and this appendix.
+`tests/rules/fogMovement.test.ts` passes **99 synthetic tests**, covering all 256
+hidden bytes with and without mine bypass (including zero-step cases), each bit
+of both attribute words, all prior action bytes on clear paths, directional and
+first/middle/final collisions, mine precedence, exact scripts/destinations,
+bounded/signed/malformed inputs and full-suffix rejection. Frozen-input tests,
+independent returned objects and structural-superset input checks establish no
+mutation or accidental input-metadata copying. Changing cells after the first
+encounter or off the route cannot expose those cells in a valid result. These
+tests establish pure resolver behavior, not a safe player-preview API: collision
+results themselves are internal action data and must not be queried to reject a
+preview or reveal concealed tiles.
+
+Actual checks on this shared checkout: focused 99/99, repository unit suite
+**1,273/1,273 across 95 files**, `npx tsc --noEmit`, `npm run build` and
+`git diff --check` pass. The default Vite build retains its existing large-chunk
+warning. The full suite includes the shared checkout's concurrent work and is
+not isolated exact-artifact acceptance. Import audit finds no live caller: only
+the new test imports this helper, and the global fog-action guard is unchanged.
+
+No GameState adapter, occupancy refresh, terrain/cost/budget validation, preview
+query, action finish, reveal, RNG, controller, save or AI behavior is added.
+Local browser/emulator execution, new reference inputs and workflow wiring were
+not attempted. Live process order and normal-input acceptance, including Drop,
+remain unresolved. Next safe work is the separately reviewed ordered occupancy/
+hidden-map package and private evidence plan, not live guard removal. Parent
+owns publication and the active shared integration record; this package owns
+only the new helper/tests and this appendix.

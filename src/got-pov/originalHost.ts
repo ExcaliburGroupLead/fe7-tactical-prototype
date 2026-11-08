@@ -63,6 +63,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
   private mountedElement?: HTMLElement;
   private actionSequence = 0;
   private lastProgression: string[] = [];
+  private status: [message: string, error?: string];
   private mountedOptions?: Parameters<typeof mountOriginalBattle>[1];
 
   constructor(private options: HostOptions, private service: TacticsCampaignService<T> = originalCampaignService as unknown as TacticsCampaignService<T>) {
@@ -70,8 +71,10 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
     this.campaign = loaded.status === "valid" ? loaded.state : this.service.create();
     this.controller = this.service.controller(this.campaign);
     this.hasResume = loaded.status === "valid";
+    this.status = [loaded.status === "valid" ? `Loaded ${this.label} campaign.` : `No committed ${this.label} action has been saved yet.`];
     if (loaded.status === "invalid" || loaded.status === "unavailable") {
       this.loadError = loaded.message;
+      this.status = [`The ${this.label} save could not be read; existing data is preserved.`, loaded.message];
       // A failed read may hide an existing save even when writes still work.
       // Only a successful load or explicit replacement may resume writes.
       this.recovery = this.savingBlocked = true;
@@ -84,13 +87,19 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
   get name() { return originalEncounterName(this.stage); }
   get battle() { return this.controller.state; }
 
+  /** Re-announce only this edition's known status; Continue never rereads or writes storage. */
+  announceStatus() { this.options.onStatus(...this.status); }
+  private reportStatus(...status: [message: string, error?: string]) {
+    this.status = status; this.announceStatus();
+  }
+
   private notifySave() {
     // Continue also resumes a protected or quota-limited run during this session.
     this.hasResume = true;
-    if (this.savingBlocked) { this.options.onStatus(`Playing without saving; the unreadable ${this.label} save is preserved.`); return; }
+    if (this.savingBlocked) { this.reportStatus(`Playing without saving; the unreadable ${this.label} save is preserved.`); return; }
     const result = this.service.save(this.options.storage, this.campaign);
-    if (result.ok) { this.hasResume = true; this.loadError = ""; this.options.onStatus(`Saved locally · ${this.label}.`); }
-    else this.options.onStatus("Progress is only in this session; save failed.", result.message);
+    if (result.ok) { this.hasResume = true; this.loadError = ""; this.reportStatus(`Saved locally · ${this.label}.`); }
+    else this.reportStatus("Progress is only in this session; save failed.", result.message);
   }
   save() {
     if (this.campaign.screen === "battle") this.campaign = this.service.update(this.campaign, this.controller.state);
@@ -101,12 +110,12 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
     if (loaded.status === "valid") {
       this.destroyView(); this.lastProgression = []; this.campaign = loaded.state; this.controller = this.service.controller(this.campaign);
       this.hasResume = true; this.recovery = this.savingBlocked = false; this.loadError = "";
-      this.options.onStatus(`Loaded ${this.label} campaign.`);
-    } else if (loaded.status === "missing") this.options.onStatus(`No ${this.label} save found; the current run is unchanged.`);
+      this.reportStatus(`Loaded ${this.label} campaign.`);
+    } else if (loaded.status === "missing") this.reportStatus(`No ${this.label} save found; the current run is unchanged.`);
     else {
       this.loadError = loaded.message;
       this.recovery = this.savingBlocked = true; this.destroyView();
-      this.options.onStatus("The current run has not been replaced.", loaded.message);
+      this.reportStatus("The current run has not been replaced.", loaded.message);
     }
   }
   reset() {
@@ -129,7 +138,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
   private button(parent: HTMLElement, text: string, action: () => void, id?: string) {
     const node = document.createElement("button"); node.textContent = text; if (id) node.id = id;
     node.addEventListener("click", () => {
-      try { action(); } catch (error) { this.options.onStatus("The action was not completed.", error instanceof Error ? error.message : String(error)); }
+      try { action(); } catch (error) { this.reportStatus("The action was not completed.", error instanceof Error ? error.message : String(error)); }
       this.options.onScreenChange();
     }); parent.append(node); return node;
   }
@@ -158,7 +167,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
             if (!clips.length) return false;
             this.options.playClips(clips, done); return true;
           } catch (error) {
-            this.options.onStatus("The action is committed; its animation could not play.", error instanceof Error ? error.message : String(error));
+            this.reportStatus("The action is committed; its animation could not play.", error instanceof Error ? error.message : String(error));
             return false;
           }
         },
@@ -178,7 +187,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
       this.text(panel, `${this.progression ? "Progression" : "Original-rules"} save needs recovery`, "h2");
       this.text(panel, "The saved data could not be read or validated and has not been changed. Older editions also remain untouched.");
       this.button(panel, "Retry loading", () => this.load());
-      this.button(panel, "Continue without saving", () => { this.recovery = false; this.hasResume = true; this.options.onStatus("Playing without saving; unreadable data preserved."); });
+      this.button(panel, "Continue without saving", () => { this.recovery = false; this.hasResume = true; this.reportStatus("Playing without saving; unreadable data preserved."); });
       this.button(panel, "Replace invalid save", () => this.options.confirm("Replace invalid save?", `Replace only the unreadable ${this.label} campaign with a new one? Other edition saves stay unchanged.`, () => { this.reset(); this.options.onScreenChange(); }));
       return;
     }

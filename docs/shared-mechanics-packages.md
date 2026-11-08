@@ -1,8 +1,44 @@
 # Shared mechanics implementation packages
 
-Updated November 7, 2026. This breaks the [completion inventory](shared-engine-completion.md)
-into work that can be verified independently. It is a plan, not evidence that the
-unfinished features are implemented. The withdrawn deadline does not reduce any gate.
+## Current package status: November 8, 2026
+
+The original GameState/BattleController remains authoritative. This inventory is
+not a claim that unsupported features work. Every checkpoint is committed and
+published in private draft PR4; no merge, hosting or cast assignment is implied.
+
+- **Action economy:** Take and bounded Give are live. Exact e9db2545 normal-input
+  source/package tactics pass48/48 and46/46, including all4 Give cases per job.
+  Twenty-four Give PNGs and package bytes/routes were reviewed. Direct Trade,
+  carried-terrain save and source-backed affordable-neighbor Canto repairs are
+  included. Repeated Trade, fuller command history and carrier-death scope remain.
+- **Committed progression:** original actions emit and persist once-only awards.
+  Explicit neutral Company Trials v2 carries levels, EXP, ranks, stats, equipment,
+  durability and RNG through all3maps. Eight actual-input progression cases pass
+  per source/package job. Fixed-v1 and historical bytes remain separate.
+- **Promotion:** pure eligibility/core helpers exist. All five observation-tooling
+  review findings are fixed; reviewed ninth private CI job is published8add7c2b.
+  The old eight-job baseline is invalidated. First actual sanitized promotion
+  proof and live application/persistence remain pending. Synthetic tests alone
+  do not close that gate.
+- **Conditions/fog:** source-derived explicit condition steps, poison queue/HP,
+  weather/grid and ordered fog flags are isolated helpers. Hidden-path resolution
+  is being implemented without live callers. Scheduling, death, target/AI policy,
+  reveal/collision timing and durable live integration remain guarded.
+- **Campaign systems:** progression-v2 checkpoint/Continue/replay/recovery works
+  for the declared trials. Broader event/recruitment and casualty policies, final
+  cast/balance and expanded campaign content remain open. A Continue status-label
+  correction is in progress; existing restored save values are valid.
+- **Current slice acceptance:** repaired7148ad1 story flows pass28/28 in both
+  variants and tower4/4 each. Latest source e9 story has a new failure under
+  inspection. The Wolves ending-spacing repair and final current-head browser
+  images remain pending. Final full acceptance requires all9actual observers,
+  all source/package browser gates and inspected current artifacts.
+
+See [active restart](got-integration.md), [validation](got-integration-validation.md)
+and [completion inventory](shared-engine-completion.md) for current decisions and
+working estimates. The sections below preserve the original November7 package
+plan. Statements about then-missing fields/ownership are historical, not a newer
+instruction to remove current implementations or recreate a second game engine.
 
 ## Foundation already in the integration branch
 

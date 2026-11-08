@@ -301,6 +301,7 @@ function openProgression(reset = false) {
   canonicalMode = true; home = false; opening = false;
   recovery = false; autosaveBlocked = false;
   if (reset) progressionHost.reset();
+  else progressionHost.announceStatus();
 }
 function newProgression() {
   if (progressionHost?.hasResume || progressionHost?.loadError) {
@@ -692,6 +693,7 @@ function renderHome() {
     const next = button(panel, "Continue", () => {
       originalHost?.leave(); originalHost = fixedOriginalHost; originalHost?.setReducedMotion(reducedMotion);
       canonicalMode = true; home = false; clearControl();
+      originalHost!.announceStatus();
       if (originalHost!.stage > 0 || originalHost!.screen !== "briefing") opening = false;
       else {
         const tutorial = loadTutorialSave(storage, RELEASE_TUTORIAL_SAVE_KEY);

@@ -26,12 +26,14 @@ async function begin(page: Page) {
   await page.goto("/got-game.html"); await screen(page, "home");
   await activate(page.locator("#pov-start-progression")); await screen(page, "briefing");
   await expect(page.locator("body")).toHaveAttribute("data-pov-edition", "company-trials-v2");
+  await expect(page.locator("#pov-status")).toHaveText("Saved locally · Company Trials progression.");
   await expect(page.locator("#pov-view")).toContainText("authored neutral campaign balance");
   await activate(button(page, "Start training encounter")); await screen(page, "battle"); await idle(page);
 }
 async function resume(page: Page, where: string) {
   await page.reload(); await screen(page, "home");
   await activate(page.locator("#pov-continue-progression")); await screen(page, where); await idle(page);
+  await expect(page.locator("#pov-status")).toHaveText("Loaded Company Trials progression campaign.");
 }
 async function dialog(page: Page, choice: "Confirm" | "Cancel") {
   await activate(page.locator("#pov-dialog").getByRole("button", { name: choice, exact: true }));
@@ -136,16 +138,20 @@ test("unknown progression save stays byte-exact through session-only play and ca
   await page.reload(); await activate(button(page, "Recover progression save")); await screen(page, "recovery");
   await activate(button(page, "Retry loading")); expect(await raw(page)).toBe(invalid);
   await activate(button(page, "Continue without saving")); await screen(page, "briefing");
+  await expect(page.locator("#pov-status")).toContainText("Playing without saving");
   await activate(button(page, "Start training encounter"));
   await prepare(page, companyTrialsPlans[0].orders[0]); await idle(page);
   await expect(page.locator("#original-progression-results")).toContainText("EXP");
   await activate(page.locator("#pov-save")); expect(await raw(page)).toBe(invalid);
   await activate(page.locator("#pov-home")); await activate(page.locator("#pov-continue-progression")); await screen(page, "battle");
   await expect(page.locator("#original-select-cleric")).toContainText("EXP 11/100");
+  await expect(page.locator("#pov-status")).toContainText("Playing without saving");
+  await expect(page.locator("#pov-status")).toContainText("Company Trials progression");
   await page.reload(); await activate(button(page, "Recover progression save")); await screen(page, "recovery");
   await activate(button(page, "Replace invalid save")); await dialog(page, "Cancel"); expect(await raw(page)).toBe(invalid);
   await activate(button(page, "Replace invalid save")); await dialog(page, "Confirm"); await screen(page, "briefing");
   expect(await raw(page)).not.toBe(invalid); expect(await oldBytes(page)).toEqual(OLD.map(() => "older edition raw bytes"));
+  await expect(page.locator("#pov-status")).toHaveText("Saved locally · Company Trials progression.");
   await screenshot(page, "progression-explicit-recovery"); await noErrors(page);
 });
 
@@ -163,5 +169,6 @@ test("progression committed animation reload and edition switching preserve sepa
   expect(await raw(page)).toBe(committed);
   await activate(page.locator("#pov-home")); await activate(page.locator("#pov-continue-progression"));
   await screen(page, "battle"); expect(await raw(page)).toBe(committed); expect(await oldBytes(page)).toEqual(fixed);
+  await expect(page.locator("#pov-status")).toHaveText("Loaded Company Trials progression campaign.");
   await noErrors(page);
 });
