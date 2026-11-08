@@ -12,6 +12,28 @@ The completed implementation is local commit
 blobs and modes between those revisions. This document finalizes the record;
 it does not change code or establish real FE7 acceptance.
 
+## Package A lifetime correction in progress (November 8, 2026)
+
+The independently cleared [correction plan](fe7-condition-model-correction-plan.md)
+now authorizes **Package A only**. Starting model blobs match `a089dae`; the
+working branch advanced to `844d61c3021c72d883cb077970352027c7ecfe6c` through
+parent-owned documentation. This checkpoint records intent, not new validation.
+
+Owned changes are limited to the four model/test files below and this record.
+Retain ended process identities until witnessed invocation returns; separate
+live work from retained unwind; guard effect authorization using the executed
+frame before pop; allow only the witnessed one-time child-teardown decrement
+against its retained living parent. Kernel and report change together. Preserve
+all bounds, schemas, source pins, redaction, queue and completion guards.
+
+Next: capture failing focused regressions, implement and run focused plus broader
+Node checks, then hand the immutable scoped commit to independent review. The
+parent owns publication, central records and isolated full exact-head checks.
+Package B timing, real readers/drivers/producers, new hooks, runtime/browser/
+emulator/CI, settings and reference inputs remain outside this package. Existing
+untracked assets, session and tower files stay untouched. No current tests have
+run yet; all validation below remains historical.
+
 ## Implemented scope
 
 The package owns only these four new isolated files and this record:
