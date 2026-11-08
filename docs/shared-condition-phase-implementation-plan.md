@@ -552,6 +552,29 @@ checks are recorded below. No live conditions, save changes, RNG/reward changes,
 new art, reference inputs, pushes, merges or deployment are part of this worker.
 Parent owns publication and remote verification for each scoped checkpoint.
 
+### Independent presentation checkpoint verification
+
+The immutable final presentation checkpoint
+`610a6432d2fb312d3f16103b970b3f3ad5a574ce` was independently rerun in the isolated
+verifier with the verified canonical runtime inputs. All **1,786 unit tests in
+113 files**, **203 report/gate tests**, TypeScript and normal/release/visual
+builds pass. The guarded release still contains 142 verified production files.
+Separate clean logs are `/tmp/fe7-presentation-610a-{units,reports,main,release,visual}.log`.
+
+Independent immutable source/log review found no must-fix presentation issue.
+Save precedes detached receipt display; the existing action history, successful
+save bytes and promotion pointer guard remain intact. Two native definitions
+are selected by unchanged source/package commands, including the authentic
+Garron Fort route, but discovery is not execution or viewport acceptance.
+
+Later CI runs failed before executing steps, including PR6 browser run
+42455606025 and reference run 42455606030 at `eb8ba518`. No code assertion or
+exact service/account cause was available. No retry was requested for those
+runs. See the [runner-allocation blocker](reference/pr5-browser-runner-blocker-2026-11-08.md)
+for the separately verified PR5 attempts. Native/package and final-head
+reference acceptance remain open; this record does not substitute local tests
+for those gates or authorize settings changes, a merge or deployment.
+
 ### P0b presentation implementation checkpoint (2026-11-08)
 
 - [x] Shared command metadata now offers `invokeDetailed()` beside its unchanged
