@@ -284,7 +284,9 @@ practice is not a completed reusable engine or GoT campaign.
   source `48eb432` passes tracked unit/type/build checks below.
 - [ ] P0a final-head normal-input source/package browser, inspected images and
   parent-owned independent acceptance. In-process checks do not replace these.
-- [ ] P0b detached phase receipts; not implemented in P0a.
+- [x] P0b core/controller and save-before-display presentation implemented;
+  pure checks pass at the checkpoints below.
+- [ ] P0b independent presentation review and native source/package acceptance.
 - [ ] P1 evidence and P3 policy/schema gates before live condition enablement.
 
 Focused command used:
@@ -524,7 +526,7 @@ protected guard, save schema, reward policy, runtime artwork or reference input,
 and made no push, merge or deployment. The parent owns publication, independent
 review, presentation integration and later exact-head acceptance.
 
-### P0b presentation plan (2026-11-08; in progress)
+### P0b presentation scope (2026-11-08; native acceptance pending)
 
 The presentation worker owns the shared original view, additive command metadata,
 a detached phase-message formatter, focused view/host tests and narrow native
@@ -532,21 +534,21 @@ acceptance definitions. Core/controller production ownership remains separate.
 The carried promotion pointer guard and all legacy command return values stay
 unchanged.
 
-- [ ] Consume all detailed completion envelopes, including nested support/Back,
+- [x] Consume all detailed completion envelopes, including nested support/Back,
   staff tile clicks, explicit End Turn and the existing empty AI completion step.
-- [ ] Call the host's existing synchronous save boundary before capturing or
+- [x] Call the host's existing synchronous save boundary before capturing or
   displaying action/phase facts. Keep phase receipt strings in a bounded,
   view-local Journal section and a compact status summary, never a reducer,
   saved receipt queue, durable identity or new modal.
-- [ ] Prove no phase capture/save on failed completion or previews; preserve
+- [x] Prove no phase capture/save on failed completion or previews; preserve
   successful save bytes and action receipts. Cover ordered healing/refresh facts,
   detached mutations, repeated rendering, stale callbacks, disposal and reload.
-- [ ] Define native source/package flows for later authorized acceptance; run
+- [x] Define native source/package flows for later authorized acceptance; run
   only pure tests, types and builds here with at most two workers. Browser,
   emulator, physical device and packaged native-input acceptance remain pending.
 
-This plan is documentation only. No new runtime checks have run for presentation
-wiring. No live conditions, save changes, RNG/reward changes, inferred FE7 timing,
+The initial plan checkpoint was documentation only; implementation and actual
+checks are recorded below. No live conditions, save changes, RNG/reward changes, inferred FE7 timing,
 new art, reference inputs, pushes, merges or deployment are part of this worker.
 Parent owns publication and remote verification for each scoped checkpoint.
 
@@ -580,8 +582,9 @@ Parent owns publication and remote verification for each scoped checkpoint.
   ordinary attacks wound Garron on his authored Fort, and automatic advancement
   heals exactly **5 HP**. Two pure route/save tests pass; no gameplay state,
   balance, RNG or receipts are injected into the browser definitions.
-- [ ] Full presentation-head units/builds and independent review remain next.
-  The new native definitions are typechecked only. They have not run on source,
+- [x] Full presentation production checks pass at the checkpoint below.
+- [ ] Independent presentation review and native acceptance remain pending.
+  The new native definitions are typechecked/discovered only. They have not run on source,
   extracted package, browser, mobile, Safari or physical devices here. Local
   browser/emulator execution remains denied and was not attempted.
 
@@ -597,3 +600,48 @@ all guarded builds on its immutable commit, then assign native source/package
 acceptance through the authorized separate route. Preserve the frozen earlier
 PRs, prototype-only phase semantics, unsupported-condition guards and P1/P3
 blocks. The worker commits locally; parent owns every push and remote check.
+
+
+### P0b presentation validation and native selection (2026-11-08)
+
+The production implementation at `3e5207b81cac13d4b6b3a659fa202723a5fecf58`
+passes **1,786 tests / 113 files**, `maxWorkers=2`, TypeScript, normal/release/
+visual builds and whitespace checks. The guarded release build still verifies
+**142 production files** and selected runtime art. Existing npm environment and
+large-chunk warnings remain. No dependency changed. Logs:
+
+- `/tmp/fe7-phase-3e5207b-units.log`
+- `/tmp/fe7-phase-3e5207b-types.log`
+- `/tmp/fe7-phase-3e5207b-build.log`
+- `/tmp/fe7-phase-3e5207b-release.log`
+- `/tmp/fe7-phase-3e5207b-visual.log`
+
+The working checkout included the unchanged canonical remote-only tower test,
+as earlier checkpoints did. A concurrent evidence-owner documentation edit was
+present by the end of verification; it changes no tested production/test file.
+These are working-checkout checks of the stated implementation, not an isolated
+fresh checkout or browser/package acceptance.
+
+Native selection was checked with **list-only discovery**, never a browser
+launch: the actual `tactics-browser` command from
+`.github/workflows/integrated-game.yml` selects both new cases on Chromium desktop
+and touch (**62 total cases / 11 files**). The unchanged
+`packagedBrowserArgs('tactics')` command from `scripts/verify-got-package.mjs`,
+with its package environment, also selects both (**60 cases / 10 files**).
+Only the existing legacy-file exclusion differs. No workflow, runner, filter,
+permission or security setting changed. Discovery logs are
+`/tmp/fe7-phase-source-discovery.log` and
+`/tmp/fe7-phase-package-discovery.log`.
+
+After that full pass, the native definitions alone were refined to scroll the
+actual Garron **Fort +5 HP** entry into the screenshot and attach observed saved
+checkpoints before/after each normal input. TypeScript, both pure native-route
+tests and whitespace checks passed again. There was no later production edit.
+The screenshot/JSON are intended outputs of future acceptance, not artifacts
+already captured here. All native browser/package and physical-device execution
+remains pending; no browser or emulator was launched.
+
+Next: parent publishes and verifies this scoped checkpoint, obtains independent
+presentation review, then runs the selected native source/immutable-package
+cases through the separately authorized CI route. Preserve the unsupported
+condition guards, FE7 evidence boundary, frozen earlier PRs and P1/P3 gates.

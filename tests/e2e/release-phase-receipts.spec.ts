@@ -36,7 +36,8 @@ async function inspectPhases(page: Page,route: ReturnType<typeof originalPhaseRo
   if (route.steps.length) {
     const healed = rows.filter({has:page.locator("p",{hasText:/Garron: Fort \+5 HP/})});
     await expect(healed).toHaveCount(1); await activate(healed.locator("summary"));
-    await expect(healed).toContainText("Fort +5 HP");
+    const healing = healed.locator("p",{hasText:/Garron: Fort \+5 HP/});
+    await healing.scrollIntoViewIfNeeded(); await expect(healing).toBeVisible();
   }
   await page.screenshot({path:test.info().outputPath("committed-phase-journal.png"),fullPage:true});
   await activate(page.locator("#original-journal-close")); expect(await raw(page)).toBe(before);
@@ -62,8 +63,11 @@ test("phase receipts: native End Turn cancellation, explicit commit, AI refresh,
 test("phase receipts: native last-action advancement and actual wounded-fort healing from the existing legal route",async ({page}) => {
   const errors:string[] = []; page.on("pageerror",error => errors.push(error.message));
   const route = originalPhaseRoute("healing"); await begin(page);
+  const checkpoints = [];
+  const checkpoint = (campaign: OriginalCampaign) => ({phase:campaign.battle.phase,turn:campaign.battle.turn,boss:campaign.battle.units.boss,rngState:campaign.battle.rngState,log:campaign.battle.log});
   for (const {order,from,after} of route.steps) {
     await expect(page.locator("#pov-phase")).toHaveText(/^Player Phase/); await idle(page);
+    const beforeInput = await saved(page);
     await activate(tile(page,from.x,from.y)); await activate(tile(page,order.to.x,order.to.y));
     if (order.action.type === "attack" || order.action.type === "staff") {
       if (order.action.type === "attack") await activate(page.locator("#original-attack"));
@@ -72,10 +76,12 @@ test("phase receipts: native last-action advancement and actual wounded-fort hea
       if (order.action.type === "attack") await activate(page.locator("#pov-confirm-attack"));
     } else await activate(page.locator(`#original-${order.action.type}`));
     await expect.poll(() => saved(page),{timeout:20000}).toEqual(after); await idle(page);
+    checkpoints.push({order,beforeInput:checkpoint(beforeInput),afterSettled:checkpoint(await saved(page))});
   }
   // The existing route wounds Garron on his authored Fort. The automatic enemy
   // transition really heals 5 HP; no test fixture moves or injures a unit.
   expect(route.phaseReceipts.some(receipt => receipt.effects.some(effect => effect.kind === "terrain-heal" && effect.unitId === "boss" && effect.effectiveHealing === 5))).toBe(true);
   await inspectPhases(page,route); expect(errors).toEqual([]);
+  await test.info().attach("native-phase-save-checkpoints",{body:JSON.stringify({checkpoints,expectedPhaseFacts:route.phaseDisplays},null,2),contentType:"application/json"});
   await expect(page.locator("#original-error")).toBeEmpty(); await expect(page.locator("#pov-save-error")).toBeEmpty();
 });
