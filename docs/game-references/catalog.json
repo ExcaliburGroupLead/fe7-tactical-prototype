@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-07",
+  "updated_on": "2026-11-19",
   "scope": "Game repositories and related references shared by the owner, recovered from conversation and existing project research. Not an exhaustive web directory or blanket adoption approval.",
   "entries": [
     {
@@ -563,6 +563,34 @@
       "status": "reference-candidate-not-adopted",
       "notes": [
         "Review each voice model and obtain speaker consent; code license does not grant voice rights."
+      ]
+    },
+    {
+      "id": "spritecook-sprite-stacking",
+      "name": "SpriteCook sprite stacking guide",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://www.spritecook.ai/blog/sprite-stacking-pixel-art"
+      ],
+      "added_on": "2026-11-19",
+      "reviewed_on": "2026-11-19",
+      "reviewed_commit": null,
+      "license": "Article and example asset reuse rights not assessed.",
+      "license_source": null,
+      "evidence": "Article reviewed 2026-11-19. The separate renderer draft reports 36 passing local Node tests; browser QA and measured performance benchmarks are still pending.",
+      "summary": "Explains how to render offset pixel-art slices to give props apparent 3D volume.",
+      "possible_use": "Reference for a reusable tactical RPG presentation layer, independent of combat, movement and turn rules.",
+      "tags": [
+        "pixel art",
+        "rendering",
+        "sprite stacking",
+        "tactical rpg"
+      ],
+      "status": "reference-site",
+      "notes": [
+        "Shared 2026-11-17 for the current and future games.",
+        "Related implementation (draft, not integrated): https://github.com/ExcaliburGroupLead/Experiments-/pull/13"
       ]
     },
     {
