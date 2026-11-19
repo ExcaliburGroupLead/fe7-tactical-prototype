@@ -1,7 +1,7 @@
 # Game reference directory
 
 A durable, searchable index of game repositories and related links shared by the owner.
-Last catalog update: 2026-11-07. This directory records 25 repository entries (including an owner fork) and 4 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
+Last catalog update: 2026-11-19. This directory records 25 repository entries (including an owner fork) and 5 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
 
 ## Search
 
@@ -345,6 +345,16 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 - Shared game-development reference; contents unresolved.
 - Possible use: Resolve original post and canonical repository before evaluating adoption.
 
+### SpriteCook sprite stacking guide
+
+- Source: https://www.spritecook.ai/blog/sprite-stacking-pixel-art (shared 2026-11-17).
+- Status: reference-site; rights: Article and example asset reuse rights not assessed.
+- Explains how to render offset pixel-art slices to give props apparent 3D volume.
+- Possible use: Reference for a reusable tactical RPG presentation layer, independent of combat, movement and turn rules.
+- Tags: pixel art, rendering, sprite stacking, tactical RPG.
+- Related implementation: [Sprite Stacking Renderer draft PR](https://github.com/ExcaliburGroupLead/Experiments-/pull/13), not integrated into the game.
+- Evidence: Article reviewed 2026-11-19. The separate renderer draft reports 36 passing local Node tests; browser QA and measured performance benchmarks are still pending.
+
 ### Willowmere
 
 - Source: https://x.com/zer0point_eth/status/2118636210474119276 ; https://willowmere-nu.vercel.app/
@@ -364,6 +374,6 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 
 ## Catalog-pass validation and limits
 
-- JSON parses; ids and canonical repository URLs are unique; all 29 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
+- JSON parses; ids and canonical repository URLs are unique; all 30 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
 - This is a documentation/index change. Game runtime, dependency, browser and build suites were not rerun. No upstream code, art, models or binaries were copied or installed.
 - Next research gaps: resolve the DEXTUNE mirror link and selected Pokémon asset rights/animation coverage before adoption; resolve the Hugo Duprez post; find a verified Willowmere repository/license if the author publishes one; confirm PixelFX's original-post mapping. Existing research dates are preserved, not represented as new audits.
