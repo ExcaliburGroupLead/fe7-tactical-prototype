@@ -285,7 +285,6 @@ test("the encounter visual lab compares the same real forecast and resets withou
   }, saved);
   await page.goto(labURL);
   const lab = page.locator("#encounter-visual-lab");
-  const toggle = lab.locator("summary");
   const canvas = page.locator("#prologue-canvas canvas");
   const map = page.locator("#prologue-canvas");
   const lesson = page.locator("#tutorial-panel");
@@ -303,28 +302,44 @@ test("the encounter visual lab compares the same real forecast and resets withou
   const field = page.locator(".playfield");
   const capture = (name: string) => field.screenshot({
     path: test.info().outputPath(name), animations: "disabled", caret: "hide",
-    style: "#encounter-visual-lab, #turn-transition { visibility: hidden !important }",
+    style: "#turn-transition { visibility: hidden !important }",
+  });
+  const hit = (locator: Locator) => locator.evaluate(element => {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+  });
+  const toolbar = await lab.boundingBox();
+  const hud = await lesson.boundingBox();
+  const stage = await field.boundingBox();
+  expect(toolbar).not.toBeNull();
+  expect(hud).not.toBeNull();
+  expect(stage).not.toBeNull();
+  expect(toolbar!.y + toolbar!.height).toBeLessThanOrEqual(stage!.y + 0.5);
+  expect(toolbar!.y + toolbar!.height).toBeLessThanOrEqual(hud!.y + 0.5);
+  expect(await hit(forecast)).toBe(true);
+  expect(await hit(page.locator("#tutorial-confirm-attack"))).toBe(true);
+  expect(await hit(lab.getByRole("button", { name: "B · Frost" }))).toBe(true);
+  await page.screenshot({
+    path: test.info().outputPath("forest-lab-live-viewport.png"), animations: "disabled", caret: "hide",
   });
   const original = await capture("forest-a-original.png");
   const bounds = await field.boundingBox();
-  await activate(toggle);
   await activate(lab.getByRole("button", { name: "B · Frost" }));
   await expect(lab.getByRole("button", { name: "B · Frost" })).toHaveAttribute("aria-pressed", "true");
   await expect(map).not.toHaveCSS("filter", "none");
-  await activate(toggle);
   await expect(forecast).toHaveAttribute("data-outcome", "parry");
   await expect(canvas).toHaveAttribute("data-tutorial-waymar", pose!);
   expect(await field.boundingBox()).toEqual(bounds);
+  expect(await lab.boundingBox()).toEqual(toolbar);
+  expect(await hit(forecast)).toBe(true);
   const frost = await capture("forest-b-frost.png");
   expect(await countMeaningfullyDifferentPixels(page, original, frost)).toBeGreaterThan(100);
   await activate(page.locator("#tutorial-confirm-attack"));
   await expect(lesson).toHaveAttribute("data-complete", "true");
   await expect(page.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
-  await activate(toggle);
   await activate(lab.getByRole("button", { name: "Reset clash" }));
   await expect(lab.getByRole("button", { name: "B · Frost" })).toHaveAttribute("aria-pressed", "true");
   await activate(lab.getByRole("button", { name: "A · Original" }));
-  await activate(toggle);
   await expect(lesson).toHaveAttribute("data-complete", "false");
   await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
   await expect(forecast).toHaveCount(0);
