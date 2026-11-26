@@ -246,3 +246,77 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
     await expect(page.locator("#pov-board .pov-tile")).toHaveCount(56);
   } else await expect(page.locator('#pov-party [data-unit-id="guard"] dd[data-stat="xp"]')).toHaveText("300");
 });
+
+test("the encounter visual lab compares the same real forecast and resets without saving", async ({ page }) => {
+  test.skip(packaged, "The panel is intentionally not bundled.");
+  const labURL = "/the-others-return.html?visual-lab=1";
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/the-others-return.html");
+  await expect(page.locator("#begin")).toBeEnabled();
+  await expect(page.locator("#encounter-visual-lab")).toHaveCount(0);
+  const saved = { [PROLOGUE_KEY]: "keep this checkpoint byte for byte", [TACTICAL_KEY]: "keep this tactics save", "others-return-reduced-motion": "false" };
+  await page.evaluate(values => {
+    for (const [name, value] of Object.entries(values)) localStorage.setItem(name, value);
+  }, saved);
+  await page.goto(labURL);
+  const lab = page.locator("#encounter-visual-lab");
+  const toggle = lab.locator("summary");
+  const canvas = page.locator("#prologue-canvas canvas");
+  const map = page.locator("#prologue-canvas");
+  const lesson = page.locator("#tutorial-panel");
+  const forecast = page.locator("#tutorial-forecast");
+  const openForecast = async () => {
+    await activate(page.getByRole("button", { name: "Waymar on the map" }));
+    await activate(page.getByRole("button", { name: "Other on the map" }));
+    await expect(forecast).toHaveText("Waymar → Other · Parry · No damage in this opening clash.");
+  };
+  await expect(lesson).toHaveAttribute("data-lesson", "clash");
+  await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
+  await expect(page.locator("#checkpoint-recovery")).toBeHidden();
+  await openForecast();
+  const pose = await canvas.getAttribute("data-tutorial-waymar");
+  const field = page.locator(".playfield");
+  const capture = (name: string) => field.screenshot({
+    path: test.info().outputPath(name), animations: "disabled", caret: "hide",
+    style: "#encounter-visual-lab, #turn-transition { visibility: hidden !important }",
+  });
+  const original = await capture("forest-a-original.png");
+  const bounds = await field.boundingBox();
+  await activate(toggle);
+  await activate(lab.getByRole("button", { name: "B · Frost" }));
+  await expect(lab.getByRole("button", { name: "B · Frost" })).toHaveAttribute("aria-pressed", "true");
+  await expect(map).not.toHaveCSS("filter", "none");
+  await activate(toggle);
+  await expect(forecast).toHaveAttribute("data-outcome", "parry");
+  await expect(canvas).toHaveAttribute("data-tutorial-waymar", pose!);
+  expect(await field.boundingBox()).toEqual(bounds);
+  const frost = await capture("forest-b-frost.png");
+  expect(frost.equals(original)).toBe(false);
+  await activate(page.locator("#tutorial-confirm-attack"));
+  await expect(lesson).toHaveAttribute("data-complete", "true");
+  await expect(page.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
+  await activate(toggle);
+  await activate(lab.getByRole("button", { name: "Reset clash" }));
+  await expect(lab.getByRole("button", { name: "B · Frost" })).toHaveAttribute("aria-pressed", "true");
+  await activate(lab.getByRole("button", { name: "A · Original" }));
+  await activate(toggle);
+  await expect(lesson).toHaveAttribute("data-complete", "false");
+  await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
+  await expect(forecast).toHaveCount(0);
+  await openForecast();
+  expect((await capture("forest-a-reset.png")).equals(original)).toBe(true);
+  await activate(page.locator("#tutorial-confirm-attack"));
+  await expect(page.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
+  for (const [key, value] of Object.entries(saved)) expect(await raw(page, key)).toBe(value);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("the built prologue ignores the visual lab query", async ({ page }) => {
+  test.skip(!packaged, "Release package verification only.");
+  await page.goto("/the-others-return.html?visual-lab=1");
+  await expect(page.locator("#begin")).toBeEnabled();
+  await expect(page.locator("#encounter-visual-lab")).toHaveCount(0);
+  await expect(page.locator("#title-overlay")).toBeVisible();
+});

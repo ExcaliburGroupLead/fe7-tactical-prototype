@@ -13,6 +13,8 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 const entry = new URLSearchParams(location.search);
 const integrated = entry.get("integrated") === "1" && window.parent !== window;
 const releaseCampaign = entry.get("campaign") === "release" || document.querySelector<HTMLMetaElement>('meta[name="got-campaign"]')?.content === "release";
+// This entry is intentionally unreachable from built or embedded play.
+const visualLab = import.meta.env.DEV && window.parent === window && !releaseCampaign && entry.get("visual-lab") === "1";
 const tutorialSaveKey = releaseCampaign ? RELEASE_TUTORIAL_SAVE_KEY : TUTORIAL_SAVE_KEY;
 const tacticalEntry = releaseCampaign ? "./got-game.html?encounter=1" : "./got-pov.html?encounter=1";
 app.innerHTML = `
@@ -103,7 +105,7 @@ let lastDialogue = "";
 let lastJournal = "";
 let restoreFocus: HTMLElement | null = null;
 let audioBusy = false;
-let checkpointMode: "enabled" | "unsaved" | "blocked" = "enabled";
+let checkpointMode: "enabled" | "unsaved" | "blocked" = visualLab ? "unsaved" : "enabled";
 let recoveryKind: "invalid" | "unavailable" | "legacy" | null = null;
 let checkpointMessage = "Progress is saved at passage boundaries.";
 let recoveryMessage = "";
@@ -117,7 +119,8 @@ const menu = $<HTMLDialogElement>("#menu-dialog");
 const replacement = $<HTMLDialogElement>("#checkpoint-confirm");
 const turnDialog = $<HTMLDialogElement>("#tutorial-turn-dialog");
 const reducedMotion = $<HTMLInputElement>("#reduced-motion");
-try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+if (visualLab) reducedMotion.checked = true;
+else try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 catch { reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
 const tutorialUI = createTutorialUI({
@@ -148,6 +151,7 @@ function requireRecovery(result: Extract<TutorialLoadResult, { status: "invalid"
 }
 
 function saveCheckpoint(replaceInvalid = false): void {
+  if (visualLab) return;
   if (checkpointMode !== "enabled" && !replaceInvalid) return;
   const result = writeCheckpoint(replaceInvalid);
   if (result.ok) {
@@ -166,6 +170,7 @@ function saveCheckpoint(replaceInvalid = false): void {
 }
 
 function recoverCheckpoint(): void {
+  if (visualLab) return;
   const result = readCheckpoint();
   if (result.status === "invalid" || result.status === "unavailable" || result.status === "legacy") requireRecovery(result);
   else {
@@ -341,7 +346,21 @@ function tutorialTarget(id: string): void {
   else if (id === "destination") tutorialAction({ type: "preview-move", target: lesson.target });
   else if (id === "other") tutorialAction({ type: "target", target: "other" });
 }
+function resetVisualLab(): void {
+  if (!visualLab) return;
+  menu.close();
+  turnDialog.close();
+  checkpointMessage = "Visual lab · Campaign saves are not read or written.";
+  // Restore the authored clash with the preceding movement lesson completed.
+  model.restore(16);
+  tutorial = createTutorialState({ approach: 2, clash: 0, endTurn: 0, escape: 0 });
+  tutorialError = "";
+  lastJournal = "";
+  game?.reset();
+  render();
+}
 function restart(startImmediately: boolean): void {
+  if (visualLab) { resetVisualLab(); return; }
   if (menu.open) menu.close();
   turnDialog.close();
   model.restart();
@@ -403,7 +422,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-panel]").forEach((button) =>
 reducedMotion.addEventListener("change", () => {
   game?.setReducedMotion(reducedMotion.checked);
   document.body.classList.toggle("reduce-motion", reducedMotion.checked);
-  try { localStorage.setItem("others-return-reduced-motion", String(reducedMotion.checked)); } catch { /* Preference is still applied for this play. */ }
+  if (!visualLab) try { localStorage.setItem("others-return-reduced-motion", String(reducedMotion.checked)); } catch { /* Preference is still applied for this play. */ }
 });
 $("#sound-toggle").addEventListener("click", async () => {
   if (audioBusy) return;
@@ -444,7 +463,13 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open && !replacement.open && !turnDialog.open) openMenu();
 });
 document.body.classList.toggle("reduce-motion", reducedMotion.checked);
-recoverCheckpoint();
+if (visualLab) {
+  resetVisualLab();
+  $("#continue-tactical").hidden = true;
+  void import("./encounterVisualLab").then(({ mountEncounterVisualLab }) => {
+    mountEncounterVisualLab(resetVisualLab);
+  });
+} else recoverCheckpoint();
 render();
 try {
   game = createPrologueGame("prologue-canvas", model, render, (loaded: boolean, error?: string) => {
