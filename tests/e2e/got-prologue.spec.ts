@@ -247,6 +247,30 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
   } else await expect(page.locator('#pov-party [data-unit-id="guard"] dd[data-stat="xp"]')).toHaveText("300");
 });
 
+async function countMeaningfullyDifferentPixels(page: Page, a: Buffer, b: Buffer): Promise<number> {
+  return page.evaluate(async ([first, second]) => {
+    const decode = async (encoded: string) => {
+      const image = new Image();
+      image.src = "data:image/png;base64," + encoded;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      return { width: image.width, height: image.height, data: context.getImageData(0, 0, image.width, image.height).data };
+    };
+    const [left, right] = await Promise.all([decode(first), decode(second)]);
+    if (left.width !== right.width || left.height !== right.height) throw new Error("Comparison viewport changed.");
+    let changed = 0;
+    for (let i = 0; i < left.data.length; i += 4) {
+      // Chrome compositing can differ by 1–2 channel levels without a scene change.
+      if ([0, 1, 2, 3].some(channel => Math.abs(left.data[i + channel] - right.data[i + channel]) > 2)) changed++;
+    }
+    return changed;
+  }, [a.toString("base64"), b.toString("base64")] as const);
+}
+
 test("the encounter visual lab compares the same real forecast and resets without saving", async ({ page }) => {
   test.skip(packaged, "The panel is intentionally not bundled.");
   const labURL = "/the-others-return.html?visual-lab=1";
@@ -292,7 +316,7 @@ test("the encounter visual lab compares the same real forecast and resets withou
   await expect(canvas).toHaveAttribute("data-tutorial-waymar", pose!);
   expect(await field.boundingBox()).toEqual(bounds);
   const frost = await capture("forest-b-frost.png");
-  expect(frost.equals(original)).toBe(false);
+  expect(await countMeaningfullyDifferentPixels(page, original, frost)).toBeGreaterThan(100);
   await activate(page.locator("#tutorial-confirm-attack"));
   await expect(lesson).toHaveAttribute("data-complete", "true");
   await expect(page.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
@@ -305,7 +329,7 @@ test("the encounter visual lab compares the same real forecast and resets withou
   await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
   await expect(forecast).toHaveCount(0);
   await openForecast();
-  expect((await capture("forest-a-reset.png")).equals(original)).toBe(true);
+  expect(await countMeaningfullyDifferentPixels(page, original, await capture("forest-a-reset.png"))).toBe(0);
   await activate(page.locator("#tutorial-confirm-attack"));
   await expect(page.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
   for (const [key, value] of Object.entries(saved)) expect(await raw(page, key)).toBe(value);
