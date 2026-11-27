@@ -1,0 +1,7 @@
+# Forest opening: dialogue and narration checkpoint
+
+Two original lines are active in the prologue candidate. Gared focuses on the risk of losing the trail in the dark, then a separately labeled narration beat establishes where he waits as Will and Waymar leave. Plot, line counts, beat IDs, travel, lesson gates, tactical rules, save keys and formats, assets, and maps are unchanged. See the [forest face proposal](forest-faces-proposal.md) for separate visual identity review.
+
+The focused Chromium [browser check](../../tests/e2e/got-opening-copy.spec.ts) opens the real standalone prologue entry with actual artwork in desktop and 390 × 844 touch profiles. It covers the first six of 28 passages, one click/tap advance, keyboard advance, nearby text and Journal labeling, no rewind, checkpoint bytes across reload, and handoff to the tutorial grid. Both profiles passed with development source and the built standalone Vite entry; focused TypeScript passed. The old text fails the new expected-copy assertion, and a control with the old expectations passed both flows.
+
+Development server logs separately showed an intermittent Phaser error from the visibility-change handler after the tested views were closed; the assertions captured no error during normal playback, and the two production-focused standalone runs logged none. This checkpoint does not change Phaser lifecycle handling, validate the complete release package or embedded chapter paths, or make claims about Safari and physical touch devices.
