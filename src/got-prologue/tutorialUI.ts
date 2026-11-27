@@ -116,7 +116,35 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (!disposed && panel.dataset.forecastOpen === "true" && !frame)
       frame = requestAnimationFrame(positionTargets);
   }
+  // DOM nodes are rebuilt from the reducer. Keep a logical focus key rather
+  // than retaining a detached node across an action or the pause dialog.
+  function focusKey() {
+    const active = document.activeElement;
+    if (!(active instanceof HTMLElement) || !active.matches(":focus-visible")) return null;
+    if (map.contains(active) && active.dataset.tutorialTarget) return `target:${active.dataset.tutorialTarget}`;
+    if (panel.contains(active) && active.id) return `panel:${active.id}`;
+    return null;
+  }
+  function restoreFocus(key: string, preferMap = false) {
+    if (panel.hidden || options.isPaused()) return;
+    const same = key.startsWith("target:")
+      ? anchors.find(anchor => anchor.button.dataset.tutorialTarget === key.slice(7))?.button
+      : Array.from(panel.querySelectorAll<HTMLElement>("[id]")).find(node => node.id === key.slice(6));
+    const forecast = panel.querySelector<HTMLElement>("#tutorial-forecast");
+    const heading = panel.querySelector<HTMLElement>("#tutorial-focus-heading");
+    const next = anchors[0]?.button;
+    if (frame && anchors.length) { cancelAnimationFrame(frame); positionTargets(); }
+    const canFocus = (node: HTMLElement | null | undefined): node is HTMLElement =>
+      !!node && !node.hidden && (!(node instanceof HTMLButtonElement) || !node.disabled);
+    // A newly opened forecast is information, not implicit confirmation.
+    // Its summary precedes Attack and Back in the normal Tab order.
+    const target = (preferMap ? [next, same, forecast, heading] : [same, forecast, next, heading]).find(canFocus);
+    target?.focus({ preventScroll: true });
+  }
   function render() {
+    const focused = focusKey();
+    const returningFromPreview = focused === "panel:tutorial-back" &&
+      !!panel.querySelector("#tutorial-forecast, #tutorial-wait, #tutorial-escape");
     cancelAnimationFrame(frame); frame = 0; anchors.length = 0;
     panel.replaceChildren(); map.replaceChildren();
     resetPosition(); delete panel.dataset.forecastOpen; canvasLayout.disconnect();
@@ -128,7 +156,8 @@ export function createTutorialUI(options: TutorialUIOptions) {
     document.body.dataset.tutorialComplete = String(complete);
     if (!lesson) { options.getGame()?.setTutorialView(null); return; }
     panel.dataset.lesson = lesson.id; panel.dataset.complete = String(complete);
-    const heading = document.createElement("h3"); heading.textContent = lesson.title; panel.append(heading);
+    const heading = document.createElement("h3"); heading.textContent = lesson.title;
+    heading.id = "tutorial-focus-heading"; heading.tabIndex = -1; panel.append(heading);
     text(`Lesson ${{ approach: 1, clash: 2, endTurn: 3, escape: 4 }[lesson.id]} of 4`, "tutorial-progress");
     const selected = state.selectedActor;
     const move = state.preview?.type === "move";
@@ -146,7 +175,7 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (lesson.movementCost) text(complete ? "Movement spent: 5 · Remaining: 0" : `Move: ${move ? 5 : 0}/5`, "tutorial-movement-budget");
     if (lesson.id === "clash" && attack) {
       const forecast = text("Waymar → Other · Parry · No damage in this opening clash.", "tutorial-forecast");
-      forecast.dataset.outcome = "parry";
+      forecast.dataset.outcome = "parry"; forecast.tabIndex = -1;
       panel.dataset.forecastOpen = "true";
     }
     if (complete && lesson.id === "clash") text("The Other parried. Next: End Turn.", "tutorial-resolution");
@@ -175,6 +204,7 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (options.getGame()?.isMoving()) panel.querySelectorAll<HTMLButtonElement>("button:not(#tutorial-back)").forEach(node => node.disabled = true);
     if (panel.dataset.forecastOpen === "true") { observeForecastCanvas(); positionTargets(); }
     else if (anchors.length) frame = requestAnimationFrame(positionTargets);
+    if (focused) restoreFocus(focused, returningFromPreview);
   }
-  return { render, destroy() { disposed = true; cancelAnimationFrame(frame); resize.disconnect(); canvasLayout.disconnect(); narrow.removeEventListener("change", queueForecast); anchors.length = 0; } };
+  return { render, focusKey, restoreFocus, destroy() { disposed = true; cancelAnimationFrame(frame); resize.disconnect(); canvasLayout.disconnect(); narrow.removeEventListener("change", queueForecast); anchors.length = 0; } };
 }

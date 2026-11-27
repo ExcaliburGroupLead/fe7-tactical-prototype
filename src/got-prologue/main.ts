@@ -104,7 +104,7 @@ let ready = false;
 let audioEnabled = false;
 let lastDialogue = "";
 let lastJournal = "";
-let restoreFocus: HTMLElement | null = null;
+let restoreFocus: (() => void) | null = null;
 let audioBusy = false;
 let checkpointMode: "enabled" | "unsaved" | "blocked" = visualLab ? "unsaved" : "enabled";
 let recoveryKind: "invalid" | "unavailable" | "legacy" | null = null;
@@ -313,7 +313,10 @@ function showDialog(dialog: HTMLDialogElement): void {
 function openMenu(panel = "pause"): void {
   setPanel(panel);
   if (!menu.open) {
-    restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const active = document.activeElement;
+    const tutorialKey = tutorialUI.focusKey();
+    restoreFocus = tutorialKey ? () => tutorialUI.restoreFocus(tutorialKey) :
+      active instanceof HTMLElement ? () => active.focus({ preventScroll: true }) : null;
     model.setPaused(true);
     showDialog(menu);
   }
@@ -323,7 +326,8 @@ function closeMenu(): void {
   menu.close();
   model.setPaused(checkpointMode === "blocked");
   render();
-  restoreFocus?.focus();
+  restoreFocus?.();
+  restoreFocus = null;
 }
 function begin(): void {
   if (!ready || checkpointMode === "blocked") return;
