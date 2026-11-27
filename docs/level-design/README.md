@@ -39,3 +39,44 @@ npm test -- tests/level-design/wolfswoodRecon.test.ts
 ```
 
 Focused TypeScript also passed using the exact controller dependency source fetched from PR #4 and the repo's installed TypeScript version. The factory is isolated from the chapter host, so there is no browser, save/retry, package, or full-suite acceptance claim. Next: coordinate the narrow host handoff with Story/Art (including the fit of an insert and a named scout) and test desktop/touch from the actual Chapter I route. Private review only; no merge or deployment.
+
+## Dev-only browser review
+
+With dependencies installed, run `npm run dev` and open
+`http://127.0.0.1:5173/dev/level-design/wolfswood.html`. Select the scout,
+choose a marked tile, then Wait to commit the move and begin the next turn.
+On the clearing, choose Inspect clearing. Back resets a tentative move;
+Reset or reload returns to the first turn. The optional Route examples
+panel gives both courses without imposing either route.
+
+```sh
+node scripts/level-design/wolfswood-browser.mjs
+```
+
+This starts an isolated loopback Vite server on port 5193, launches
+Playwright Chromium, and stops the server afterward. Set `CHROME_BIN` if
+using a locally installed Chromium without Playwright's bundled executable.
+Chromium 158.0.8127.0 passed pointer at 1100×850 and emulated touch at
+390×650. It exercised the 2-turn road and the 5-turn forest route, real
+commands, wall unavailability, Back, Reset, refresh, horizontal fit,
+no page exceptions, and no local/session-storage writes with an existing
+sentinel value preserved. These are browser automation results, not
+physical-device or first-time-user timing evidence. The main app and all
+release entry lists are unchanged. The dev guard also compiled to an
+inert shell when the developer HTML was deliberately built in production
+mode during an isolated check; this was not a full release package rerun.
+
+**Recommendation:** Keep the two-turn road as the candidate default if
+the scouting beat is adopted. Do not require or reward the five-turn
+forest on that first story visit: three extra Wait/move cycles currently
+add no decision other than scenery. Use the longer course as a development
+comparison, then shorten it or give it a meaningful non-reward clue if
+Story/Art supports one and real playtesting shows added value. Do not
+insert the beat into Chapter I, change chapter identifiers, or choose a
+named scout until the owner reviews the design. No progression, production
+navigation, or existing chapter outcomes changed.
+
+Story/Art reviewed this as a testing-only sidecar. If adopted later,
+present the insertion as a game adaptation, not as an event stated in
+Bran I. Preserve the first finder, pup order and outcomes; do not invent
+a canon route or scout identity.
