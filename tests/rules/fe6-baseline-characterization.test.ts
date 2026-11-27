@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { createReferenceScenario } from "../../src/content/referenceScenario";
-import { forecastCombat, resolveCombat } from "../../src/rules/combat";
+import {
+  forecastBindingBladeCandidate, forecastCombat, resolveBindingBladeCandidate, resolveCombat, resolveCombatDetailed
+} from "../../src/rules/combat";
 import { makeFixedRandom, twoRnSuccessRate } from "../../src/rules/random";
 
 // These test legacy behavior during the FE6 evaluation, not a live FE6 mode.
@@ -52,5 +54,57 @@ describe("legacy rules while evaluating Binding Blade parity", () => {
     const random = { nextInt: () => { draws++; return 99; } };
     expect(twoRnSuccessRate(100, random)).toBe(true);
     expect(draws).toBe(0);
+  });
+});
+
+describe("isolated Binding Blade arithmetic candidate", () => {
+  test("uses ±10 in both standard triangles and reverses without doubling", () => {
+    const state = fixture();
+    const sword = state.itemDefinitions.ironSword;
+    const axe = state.itemDefinitions.ironAxe;
+    if (sword.itemType !== "weapon" || axe.itemType !== "weapon") throw new Error("expected weapons");
+    const check = (hit: number, damage: number) => {
+      const forecast = forecastBindingBladeCandidate(state, "knight", "armor");
+      expect(forecast.attacker.triangle).toEqual({ hit, damage });
+      expect(forecast.defender.triangle).toEqual({ hit: -hit, damage: -damage });
+    };
+    check(10, 1);
+    state.itemDefinitions.ironSword = { ...sword, reaver: true };
+    check(-10, -1);
+    state.itemDefinitions.ironAxe = { ...axe, reaver: true };
+    check(10, 1);
+    state.itemDefinitions.ironSword = { ...sword, weaponType: "anima", damageKind: "magical" };
+    state.itemDefinitions.ironAxe = { ...axe, weaponType: "light", damageKind: "magical" };
+    // Equip use remains subject to existing generic rank restrictions.
+    state.classes[state.units.knight.classId].weaponRanks = { anima: "C" };
+    state.classes[state.units.armor.classId].weaponRanks = { light: "C" };
+    check(10, 1);
+  });
+
+  test("uses 30 effective damage for both forecast and resolution without mutating inputs", () => {
+    const state = fixture();
+    state.units.knight.equippedItemId = "knight-armorslayer";
+    const before = structuredClone(state);
+    const forecast = forecastBindingBladeCandidate(state, "knight", "armor");
+    expect(forecast.attacker.effectiveMultiplier).toBe(3);
+    expect(forecast.attacker.damage).toBe(30);
+    const result = resolveBindingBladeCandidate(state, "knight", "armor", makeFixedRandom([99]));
+    expect(result.forecast).toEqual(forecast);
+    expect(result.rounds[0]).toMatchObject({
+      actorId: "knight", hit: true, critical: false, baseDamage: 30, damage: 30, targetHpAfter: 10
+    });
+    expect(state).toEqual(before);
+    expect(forecastCombat(state, "knight", "armor").attacker.damage).toBe(21);
+  });
+
+  test("legacy ordinary and detailed entry points still produce the same state and random stream", () => {
+    const base = fixture();
+    const ordinary = structuredClone(base);
+    const detailed = structuredClone(base);
+    const first = resolveCombat(ordinary, "knight", "armor");
+    const second = resolveCombatDetailed(detailed, "knight", "armor");
+    expect({ forecast: second.forecast, rounds: second.rounds }).toEqual(first);
+    expect(detailed).toEqual(ordinary);
+    expect(detailed.rngState).not.toBe(base.rngState);
   });
 });
