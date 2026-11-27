@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { test as base } from "./localChrome";
 import { LEGACY_STORY_KEY, TUTORIAL_KEY, tutorialCheckpoint as readTutorialCheckpoint } from "./prologueTutorial";
 
-import { RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
+import { createTutorialCheckpoint, RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
 import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 
 // Source keeps the old demo's migration contract; the immutable package tests
@@ -359,3 +359,88 @@ test("the built prologue ignores the visual lab query", async ({ page }) => {
   await expect(page.locator("#encounter-visual-lab")).toHaveCount(0);
   await expect(page.locator("#title-overlay")).toBeVisible();
 });
+
+for (const height of [844, 650]) {
+  test(`published tutorial forecast preserves all visible unit markers at 390×${height}`, async ({page}) => {
+    test.skip(!packaged || !test.info().project.use.hasTouch, "Normal packaged mobile route only.");
+    test.setTimeout(60_000);
+    const errors: string[] = [];
+    page.on("pageerror", e => errors.push(e.message));
+    await page.setViewportSize({width:390,height});
+    const checkpoint = createTutorialCheckpoint(16,{approach:2,clash:0,endTurn:0,escape:0});
+    await page.addInitScript(({key, value}) => {
+      if (window === window.top && localStorage.getItem(key) === null) localStorage.setItem(key, value);
+    },{key:PROLOGUE_KEY,value:JSON.stringify(checkpoint)});
+    await page.goto("/got-game.html");
+    await ready(page);
+    const prologue = story(page);
+    await expect(prologue.getByRole("button",{name:"Reset clash"})).toHaveCount(0);
+    const canvas = prologue.locator("#prologue-canvas canvas");
+    const enemy = prologue.getByRole("button",{name:"Other on the map"});
+    const forecast = prologue.locator("#tutorial-forecast");
+    await expect(canvas).toHaveAttribute("data-tutorial-will-visible","true");
+    await activate(prologue.getByRole("button",{name:"Waymar on the map"}));
+    await activate(enemy);
+    await expect(forecast).toHaveAttribute("data-outcome","parry");
+    const capture = (hidePanel = false) => canvas.screenshot({
+      animations: "disabled",
+      style: `#turn-transition ${hidePanel ? ", #tutorial-panel" : ""} {visibility:hidden !important}`,
+    });
+    const markers = async (hidePanel = false) => page.evaluate(async encoded => {
+      const img = new Image();
+      img.src = "data:image/png;base64," + encoded;
+      await img.decode();
+      const cv = document.createElement("canvas");
+      cv.width = img.width; cv.height = img.height;
+      const ctx = cv.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const {data} = ctx.getImageData(0, 0, cv.width, cv.height);
+      const points: number[][] = [[], [], []];
+      const colors = [[86, 207, 138], [76, 156, 255], [239, 85, 85]]; // Ally, player, enemy outlines.
+      for (let i = 0; i < data.length; i += 4) {
+        for (const [index, rgb] of colors.entries())
+          if (rgb.every((channel, offset) => Math.abs(data[i + offset] - channel) <= 6)) points[index].push(i / 4);
+      }
+      return points;
+    }, (await capture(hidePanel)).toString("base64"));
+    const reference = await markers(true);
+    for (const points of reference) expect(points.length).toBeGreaterThan(10);
+    await expect.poll(async () => {
+      const visible = (await markers()).map(points => new Set(points));
+      return Math.min(...reference.map((points, index) => points.filter(pixel => visible[index].has(pixel)).length / points.length));
+    }).toBeGreaterThan(.90);
+    const panel = (await prologue.locator("#tutorial-panel").boundingBox())!;
+    const chapter = (await prologue.locator(".scene-heading").boundingBox())!;
+    const legend = (await prologue.locator(".unit-legend").boundingBox())!;
+    const dialogue = (await prologue.locator("#story-controls").boundingBox())!;
+    expect(panel.y).toBeGreaterThanOrEqual(chapter.y + chapter.height);
+    expect(panel.y + panel.height).toBeLessThanOrEqual(Math.min(legend.y, dialogue.y));
+    if (height === 844) {
+      const board = (await canvas.boundingBox())!;
+      expect(panel.y).toBeGreaterThanOrEqual(board.y + board.height);
+    }
+    for (const id of ["#tutorial-back", "#tutorial-confirm-attack"]) {
+      const control = prologue.locator(id);
+      const target = (await control.boundingBox())!;
+      expect(target.width).toBeGreaterThanOrEqual(44);
+      expect(target.height).toBeGreaterThanOrEqual(44);
+      expect(target.y + target.height).toBeLessThanOrEqual(height);
+      expect(await control.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+      })).toBe(true);
+    }
+    await page.screenshot({path:test.info().outputPath(`embedded-forecast-390x${height}.png`),animations:"disabled",style:"#turn-transition {visibility:hidden !important}"});
+    await activate(prologue.locator("#tutorial-back"));
+    await expect(forecast).toHaveCount(0);
+    expect(await tutorialCheckpoint(page)).toEqual(checkpoint);
+    await activate(enemy);
+    await activate(prologue.locator("#tutorial-confirm-attack"));
+    await expect(prologue.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
+    await expect.poll(async()=> (await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
+    await page.reload();await ready(page);
+    expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
+    await expect(prologue.getByRole("button",{name:"Reset clash"})).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}

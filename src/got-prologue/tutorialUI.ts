@@ -64,34 +64,40 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (panel.dataset.forecastOpen === "true") {
       resetPosition();
       if (narrow.matches) {
+        // Positions in the iframe viewport must be converted into the panel's
+        // containing block, not into the inset map bounds used by map buttons.
+        const host = panel.offsetParent?.getBoundingClientRect();
         const canvas = document.querySelector("#prologue-canvas canvas")?.getBoundingClientRect();
-        const legend = document.querySelector(".unit-legend")?.getBoundingClientRect();
-        const dialogue = document.querySelector("#story-controls")?.getBoundingClientRect();
-        const phase = document.querySelector("#tutorial-phase")?.getBoundingClientRect();
-        const bottom = Math.min(legend?.top ?? rect.bottom, dialogue?.top ?? rect.bottom);
-        if (canvas?.height) {
-          panel.dataset.forecastDock = "wide";
-          const bounds = panel.getBoundingClientRect();
-          const below = canvas.bottom + 6;
-          const above = Math.max(rect.top + 56, phase?.bottom ?? rect.top) + 6;
-          if (below + bounds.height <= bottom - 6) {
-            place(8, below - rect.top);
-            return;
-          }
-          if (above + bounds.height <= canvas.top - 6) {
-            place(8, above - rect.top);
-            return;
-          }
-          delete panel.dataset.forecastDock;
-          const compact = panel.getBoundingClientRect();
-          const outlines = (game?.tutorialOutlineRects() ?? []).map(actor => ({
-            ...actor, left: actor.left - rect.left, top: actor.top - rect.top,
-          }));
-          if (phase) outlines.push({left:phase.left-rect.left,top:phase.top-rect.top,width:phase.width,height:phase.height});
-          const position = placeTutorialPanel(rect.width, bottom - rect.top,
-            {left:compact.left-rect.left,top:compact.top-rect.top,width:compact.width,height:compact.height}, outlines);
-          place(position.left, position.top);
+        if (!host || !canvas?.height) return;
+        const getRect = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
+        const legend = getRect(".unit-legend");
+        const dialogue = getRect("#story-controls");
+        const phase = getRect("#tutorial-phase");
+        const masthead = getRect(".masthead");
+        const chapter = getRect(".scene-heading");
+        const bottom = Math.min(legend?.top ?? host.bottom, dialogue?.top ?? host.bottom);
+        const top = Math.max(chapter?.bottom ?? host.top, masthead?.bottom ?? host.top) + 6;
+        panel.dataset.forecastDock = "wide";
+        const { height } = panel.getBoundingClientRect();
+        const below = canvas.bottom + 6;
+        const above = Math.max(top, (phase?.bottom ?? top) + 6);
+        if (below + height <= bottom - 6) {
+          place(8, below - host.top);
+          return;
         }
+        if (above + height <= canvas.top - 6) {
+          place(8, above - host.top);
+          return;
+        }
+        delete panel.dataset.forecastDock;
+        const compact = panel.getBoundingClientRect();
+        const outlines = (game?.tutorialOutlineRects() ?? []).map(actor => ({
+          left: actor.left - host.left - 6, top: actor.top - host.top - 6, width: actor.width + 12, height: actor.height + 12,
+        }));
+        if (phase?.height) outlines.push({left:phase.left-host.left,top:phase.top-host.top,width:phase.width,height:phase.height});
+        const position = placeTutorialPanel(host.width, bottom - host.top,
+          {left:compact.left-host.left,top:compact.top-host.top,width:compact.width,height:compact.height}, outlines, top - host.top);
+        place(position.left, position.top);
       }
       return;
     }

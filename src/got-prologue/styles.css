@@ -70,9 +70,14 @@ dialog{max-height:calc(100dvh - 24px)}
   .tutorial-panel[data-forecast-open=true] #tutorial-progress,
   .tutorial-panel[data-forecast-open=true] #tutorial-guidance,
   .tutorial-panel[data-forecast-open=true] #tutorial-action-state{display:none}
-  .tutorial-panel[data-forecast-open=true]{width:min(220px,calc(100% - 16px))}
+  .tutorial-panel[data-forecast-open=true]{width:min(156px,calc(100% - 16px));box-shadow:none}
   .tutorial-panel[data-forecast-dock=wide]{width:calc(100% - 16px)}
   .tutorial-panel[data-forecast-open=true] h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .tutorial-panel[data-forecast-open=true] #tutorial-forecast{margin:0 0 4px}
   .tutorial-panel[data-forecast-open=true] button{min-width:44px;margin-top:0}
+}
+@media(max-width:600px){
+  .tutorial-panel[data-forecast-dock=wide]{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px}
+  .tutorial-panel[data-forecast-dock=wide] #tutorial-forecast,
+  .tutorial-panel[data-forecast-dock=wide] button{margin:0}
 }
