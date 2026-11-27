@@ -64,3 +64,15 @@ dialog{max-height:calc(100dvh - 24px)}
 @media(max-height:540px) and (min-width:601px){#prologue-canvas{inset:54px 0 105px}.dialogue-ribbon{min-height:90px;padding:8px 12px;grid-template-columns:80px minmax(0,1fr) 50px}.dialogue-text{font-size:14px}.dialogue-portrait{display:none}.unit-legend{bottom:104px}.tutorial-panel{top:80px;max-height:calc(100% - 195px);width:210px}.tutorial-panel h3{font-size:16px}.tutorial-panel p{font-size:10px}.tutorial-panel #tutorial-progress,.tutorial-panel #tutorial-movement-budget{display:none}}
 
 .dialogue-narration{font:italic 12px/1.4 Georgia,serif;margin:5px 0 0;opacity:.78;border-top:1px solid #6f858660;padding-top:4px}
+
+
+@media(max-width:600px){
+  .tutorial-panel[data-forecast-open=true] #tutorial-progress,
+  .tutorial-panel[data-forecast-open=true] #tutorial-guidance,
+  .tutorial-panel[data-forecast-open=true] #tutorial-action-state{display:none}
+  .tutorial-panel[data-forecast-open=true]{width:min(220px,calc(100% - 16px))}
+  .tutorial-panel[data-forecast-dock=wide]{width:calc(100% - 16px)}
+  .tutorial-panel[data-forecast-open=true] h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tutorial-panel[data-forecast-open=true] #tutorial-forecast{margin:0 0 4px}
+  .tutorial-panel[data-forecast-open=true] button{min-width:44px;margin-top:0}
+}

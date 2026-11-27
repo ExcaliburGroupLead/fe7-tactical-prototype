@@ -1,3 +1,4 @@
+import { mountEncounterVisualLab } from "./encounterVisualLab";
 import { installStoryTap } from "../got-story/storyTap";
 import { PrologueModel } from "./model";
 import { createPrologueGame } from "./scene";
@@ -466,9 +467,8 @@ document.body.classList.toggle("reduce-motion", reducedMotion.checked);
 if (visualLab) {
   resetVisualLab();
   $("#continue-tactical").hidden = true;
-  void import("./encounterVisualLab").then(({ mountEncounterVisualLab }) => {
-    mountEncounterVisualLab(resetVisualLab);
-  });
+  // Finalize the dock before Phaser measures its FIT container.
+  mountEncounterVisualLab(resetVisualLab);
 } else recoverCheckpoint();
 render();
 try {

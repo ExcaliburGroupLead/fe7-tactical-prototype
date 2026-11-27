@@ -19,6 +19,14 @@ export function createTutorialUI(options: TutorialUIOptions) {
   let disposed = false;
   const anchors: { button: HTMLButtonElement; x: number; y: number; tile: boolean }[] = [];
   const { panel, map } = options;
+  const narrow = window.matchMedia("(max-width: 600px)");
+  function resetPosition() {
+    for (const property of ["left", "top", "right"]) panel.style.removeProperty(property);
+    delete panel.dataset.forecastDock;
+  }
+  function place(left: number, top: number) {
+    panel.style.left = `${left}px`; panel.style.top = `${top}px`; panel.style.right = "auto";
+  }
   function text(value: string, id?: string) {
     const node = document.createElement("p"); node.textContent = value; if (id) node.id = id; panel.append(node); return node;
   }
@@ -39,8 +47,8 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (disposed) return;
     const rect = map.getBoundingClientRect();
     const targets: TutorialRect[] = [];
+    const game = options.getGame();
     for (const anchor of anchors) {
-      const game = options.getGame();
       const point = game?.projectWorld(anchor.x, anchor.y);
       anchor.button.hidden = !point;
       if (point) {
@@ -53,18 +61,65 @@ export function createTutorialUI(options: TutorialUIOptions) {
         }
       }
     }
+    if (panel.dataset.forecastOpen === "true") {
+      resetPosition();
+      if (narrow.matches) {
+        const canvas = document.querySelector("#prologue-canvas canvas")?.getBoundingClientRect();
+        const legend = document.querySelector(".unit-legend")?.getBoundingClientRect();
+        const dialogue = document.querySelector("#story-controls")?.getBoundingClientRect();
+        const phase = document.querySelector("#tutorial-phase")?.getBoundingClientRect();
+        const bottom = Math.min(legend?.top ?? rect.bottom, dialogue?.top ?? rect.bottom);
+        if (canvas?.height) {
+          panel.dataset.forecastDock = "wide";
+          const bounds = panel.getBoundingClientRect();
+          const below = canvas.bottom + 6;
+          const above = Math.max(rect.top + 56, phase?.bottom ?? rect.top) + 6;
+          if (below + bounds.height <= bottom - 6) {
+            place(8, below - rect.top);
+            return;
+          }
+          if (above + bounds.height <= canvas.top - 6) {
+            place(8, above - rect.top);
+            return;
+          }
+          delete panel.dataset.forecastDock;
+          const compact = panel.getBoundingClientRect();
+          const outlines = (game?.tutorialOutlineRects() ?? []).map(actor => ({
+            ...actor, left: actor.left - rect.left, top: actor.top - rect.top,
+          }));
+          if (phase) outlines.push({left:phase.left-rect.left,top:phase.top-rect.top,width:phase.width,height:phase.height});
+          const position = placeTutorialPanel(rect.width, bottom - rect.top,
+            {left:compact.left-rect.left,top:compact.top-rect.top,width:compact.width,height:compact.height}, outlines);
+          place(position.left, position.top);
+        }
+      }
+      return;
+    }
     if (targets.length) {
       const bounds=panel.getBoundingClientRect();
       const dialogue=document.querySelector<HTMLElement>("#story-controls")?.getBoundingClientRect();
       const position=placeTutorialPanel(rect.width,(dialogue?.top??rect.bottom)-rect.top,{left:bounds.left-rect.left,top:bounds.top-rect.top,width:bounds.width,height:bounds.height},targets);
-      panel.style.left=`${position.left}px`;panel.style.top=`${position.top}px`;panel.style.right="auto";
+      place(position.left, position.top);
     }
     if (anchors.length) frame = requestAnimationFrame(positionTargets);
+  }
+  const resize = new ResizeObserver(queueForecast);
+  resize.observe(map);
+  const canvasLayout = new MutationObserver(queueForecast);
+  function observeForecastCanvas() {
+    canvasLayout.disconnect();
+    const canvas = document.querySelector("#prologue-canvas canvas");
+    if (canvas) canvasLayout.observe(canvas, {attributes:true,attributeFilter:["style","width","height"]});
+  }
+  narrow.addEventListener("change", queueForecast);
+  function queueForecast() {
+    if (!disposed && panel.dataset.forecastOpen === "true" && !frame)
+      frame = requestAnimationFrame(positionTargets);
   }
   function render() {
     cancelAnimationFrame(frame); frame = 0; anchors.length = 0;
     panel.replaceChildren(); map.replaceChildren();
-    panel.style.removeProperty("left");panel.style.removeProperty("top");panel.style.removeProperty("right");
+    resetPosition(); delete panel.dataset.forecastOpen; canvasLayout.disconnect();
     const state = options.getState(), index = options.getIndex();
     const lesson = lessonForPassage(index);
     panel.hidden = !lesson;
@@ -92,6 +147,7 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (lesson.id === "clash" && attack) {
       const forecast = text("Waymar → Other · Parry · No damage in this opening clash.", "tutorial-forecast");
       forecast.dataset.outcome = "parry";
+      panel.dataset.forecastOpen = "true";
     }
     if (complete && lesson.id === "clash") text("The Other parried. Next: End Turn.", "tutorial-resolution");
     if (!complete) {
@@ -117,7 +173,8 @@ export function createTutorialUI(options: TutorialUIOptions) {
       ...(!complete && lesson.movementCost ? { route: lesson.route, markers: selected && !move ? [{ id: "destination", x: lesson.target[0], y: lesson.target[1] }] : [] } : {})
     });
     if (options.getGame()?.isMoving()) panel.querySelectorAll<HTMLButtonElement>("button:not(#tutorial-back)").forEach(node => node.disabled = true);
-    if (anchors.length) frame = requestAnimationFrame(positionTargets);
+    if (panel.dataset.forecastOpen === "true") { observeForecastCanvas(); positionTargets(); }
+    else if (anchors.length) frame = requestAnimationFrame(positionTargets);
   }
-  return { render, destroy() { disposed = true; cancelAnimationFrame(frame); anchors.length = 0; } };
+  return { render, destroy() { disposed = true; cancelAnimationFrame(frame); resize.disconnect(); canvasLayout.disconnect(); narrow.removeEventListener("change", queueForecast); anchors.length = 0; } };
 }
