@@ -18,7 +18,7 @@ The local review used an overlay of the disjoint changed source paths. All 118 s
 - Earlier pinned combined package passed four production tactical forecast checks in Chromium desktop and touch, including prediction vs. resolved result and cancel without a roll. The underlying legacy combat code is unchanged between these candidates.
 - The earlier combined-source Wolfswood dev preview passed 2-turn mouse and 5-turn touch routes with the shared controller, explicit Inspect, and zero save writes. It is not included in the release route. The Winterfell two-turn saving is a test candidate only. No new story route or FE6 policy is selected here.
 - On the exact candidate above, packaged Chromium checks passed **99**: 35 story and workshop (five intentional project/mode skips), 60 tactics, and four canonical tower cases. The story verifier checked all 146 served resources byte-for-byte, six protected-path denials, and the unchanged archive hash after browsing. Tactics and tower ran the same package with isolated Playwright outputs; both suites completed cleanly. The full campaign-slice checks include the tutorial, both story chapters, all three original-controller trials, promotion and support, corrupted-save recovery, and resumed chapter endings.
-- Physical devices, non-Chromium engines, full FE6 reference parity and review/deployment still remain open. Initial concurrent story/tower defaults shared a Playwright artifact directory and produced ENOENT trace errors; those runs are not a valid acceptance result.
+- Physical devices, Safari/WebKit gameplay, full FE6 reference parity and review/deployment remain open. See the Firefox results below. Initial concurrent story/tower defaults shared a Playwright artifact directory and produced ENOENT trace errors; those runs are not a valid acceptance result.
 
 ## Reproduce
 
@@ -49,3 +49,9 @@ manifest, and verification receipts out of the web root. At an approved stable
 HTTPS origin, verify access to both the entry and direct assets, single-origin
 chapter loading and save/resume. Saves are per origin and browser profile, not
 shared across devices. Nothing has been hosted or deployed.
+
+## Direct browser staging and Firefox follow-up
+
+- On the refreshed archive above, Playwright Firefox 157 desktop on Linux passed **30/30** packaged tactics tests, no skips. This includes the tutorial-to-three-trials path, forecast cancellation and resolution, promotion, support, persistence and interrupted saves. Scope is desktop tactics; not separate Firefox story and tower suites.
+- Firefox browser fixture used the exact archive bytes, a disposable local origin and synthetic saves. Playwright WebKit 27.2 was blocked before browser launch by missing system libraries. No Linux WebKit or Apple Safari gameplay is verified.
+- A separate prospective static web root contains the 146 hash-verified files and a same-origin `index.html` entry forwarding to `./got-game.html`. Chromium verified the root redirect, normal embedded tutorial, keyboard forecast, explicit Attack and reload. The ZIP, launcher, manifest, receipts, reference ROM and source routes are absent and returned 404 from the local staging check. No Site exists for this build yet. For the private handoff, confirm owner-only access and deny signed-out requests to both HTML and direct static assets before sharing a stable URL.
