@@ -1,0 +1,28 @@
+{
+  "id": "wolfswood-recon-v1",
+  "status": "unwired-greybox",
+  "chapter": "Wolves of Winterfell",
+  "storyBoundary": {
+    "insertAfterStage": "road",
+    "continueAtStage": "discovery"
+  },
+  "columns": 9,
+  "rowCount": 7,
+  "rows": [
+    "#########",
+    "##.ffff.#",
+    "##.###..#",
+    "#.......#",
+    "#.#####.#",
+    "#.......#",
+    "#########"
+  ],
+  "terrain": {".": "plains", "f": "forest", "#": "wall"},
+  "objective": { "type": "seize", "tile": {"x": 7, "y": 3}, "actionLabel": "Inspect clearing" },
+  "deployment": {"id": "scout", "movementType": "foot", "movement": 4, "position": {"x": 1, "y": 5}},
+  "enemySlots": [],
+  "routeOptions": [
+    {"id": "road", "waypoint": {"x": 5, "y": 5}, "expectedTurns": 2},
+    {"id": "shaded-path", "waypoint": {"x": 4, "y": 1}, "expectedTurns": 5}
+  ]
+}
