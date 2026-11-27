@@ -29,3 +29,23 @@ In a clean private workspace apply the pinned changes without updating the three
 - Mechanics #7 `0d74a90b72d0fde7c0510e30a657f792129cef6c` adds enemy-phase evidence/tests, not gameplay changes.
 - Story/art #8 `362515cd7bbadbee0eb35693430a3559df4d2602` adds an optional non-color faction-cue A/B in the dev lab. Its guarded production archive matches this digest byte for byte.
 - Level design #9 `63e37a1f61d3f51cf27869856b430d73fb93175e` adds a standalone Winterfell preview. Used the combined engine to re-run Original (five turns) and Handhold (three turns) with keyboard and touch; all four finished only after Listen and the same three exchanges and left saves unchanged. The preview is intentionally absent from the packaged campaign.
+
+## Documentation-only refresh
+
+The shipped guide now distinguishes scripted forest outcomes from probabilistic
+tactical combat and describes the actual trial names, objectives, and controls.
+The refreshed ZIP SHA-256 is
+`42c8415a07b260bd831ac0165b9aa958b21a39f28089d437bf541211fc60b16f`.
+All 142 gameplay files are byte-identical to the 99-check candidate above.
+The only differences inside the ZIP are the README and its manifest hash.
+The launcher served all 146 allowlisted files with matching bytes, denied
+six protected paths, and passed the normal Chromium forecast/cancel/commit
+smoke on the refreshed archive. The original 99 checks apply to the unchanged
+gameplay files; they were not rerun for the guide.
+
+A separate staging directory was also verified against the 146-file allowlist
+for a potential owner-only browser handoff. Keep the ZIP, portable launchers,
+manifest, and verification receipts out of the web root. At an approved stable
+HTTPS origin, verify access to both the entry and direct assets, single-origin
+chapter loading and save/resume. Saves are per origin and browser profile, not
+shared across devices. Nothing has been hosted or deployed.

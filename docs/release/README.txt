@@ -37,43 +37,38 @@ START, CONTINUE AND FINISH
 
 Use the home screen to begin a new campaign or continue committed progress.
 The White Walker opening is a four-lesson tutorial: Will's route/Back/Wait,
-Waymar's target/forecast/attack, confirmed End phase, and Gared's escape.
+Waymar's target/forecast/attack, confirmed End Turn, and Gared's escape.
 The opening's fixed story outcomes are preserved; it grants no tactical XP.
 Next waits for each required lesson and its animation.
 
-The company then plays Signal Drill, Ridge Patrol and Beacon Road. Defeat all
-opponents AND secure each beacon. Victory applies earned XP once; eligible
-company members can promote along their defined paths before continuing.
-Earlier XP/promotions carry forward. Each new encounter restores the whole
-company's HP and care supplies, including knocked-out trainees. There is no
-permanent death in this release. Retry/replay restores only the current
-encounter's checkpoint and discards its attempt's rewards/promotions.
-Finishing Beacon Road completes the campaign; the home/continue flow retains
-the final company and permits replay without duplicating rewards.
+The original-rules campaign plays Eastern Watchpost, Ridge Patrol and Beacon
+Road. Follow the briefing: defeat the enemy commander and keep Rowan alive.
+Each original trial restores its starting company and equipment. Replay from
+checkpoint restores that trial's starting state. The separate Company Trials
+Progression edition carries earned levels, weapon experience, inventory and
+remaining weapon uses. Promotion Practice is a separate menu entry.
 
 TACTICAL CONTROLS
 
-Select a blue unit, preview a blue reachable tile or its current tile, then
-choose Attack, Care, Secure beacon or Wait. Back cancels uncommitted previews,
-targets and forecasts. Confirmation/Wait commits movement and the action.
-All ready units acting ends the player phase; End player phase can forfeit
-unused actions after confirmation. Select red enemies to inspect their stats.
-Enemy threat range shows possible reach, not a promise of AI choices.
-Forest costs two movement; walls block movement. Care is adjacent, nonmagical
-and uses finite supplies. Fixed loadouts and attack speed are visible.
+Select a blue unit, choose a reachable tile or its current square, and choose
+an available action. Back cancels uncommitted movement and forecasts. Attack
+confirmation or Wait commits the action. Available commands depend on the unit,
+its equipment and position; the original controller supports inventory,
+healing, Trade, Rescue and Drop. Mounted units may have remaining movement
+after acting. End Turn asks before forfeiting unused actions. Enemy threat range
+shows possible reach, not a promise of what the AI will choose.
 
-Regular fights resolve an opening strike, one eligible living defender's
-counter, then one follow-up for an attack-speed advantage of four or more.
-Weapon range governs counters; an adjacent attack cannot be countered with
-a bow whose minimum range is two. Death stops later strikes. Only the
-initiator spends an activation; a reaction does not spend its defender's own
-phase action. The forecast shows the actual predicted order and HP results.
+The forest tutorial has scripted story outcomes. In the Company Trials, the
+combat forecast shows damage per normal hit, hit and critical chances, and
+eligible counters and follow-ups. It is not a guaranteed HP result. Confirm
+attack resolves the exchange with the current battle rules, including misses,
+criticals, weapon triangle and applicable weapon use. Defeat or a broken weapon
+can stop later strikes. Cancel attack or Escape closes the forecast without
+rolling or spending weapon uses. The neutral tactical company does not assign
+rules or classes to the story cast.
 
-This deterministic model uses no random hits/criticals, weapon durability,
-inventory management or weapon triangle. It is the documented release-default
-assumption, not a user-selected final ruleset or full FE7 mechanical parity.
-The fixed class paths, numeric loadouts and anonymous prototype fighters are
-the tactical company's gameplay roles; they do not assign classes/stats to story cast.
+Use Tab to reach controls, arrow keys on the map, and Enter or Space to select.
+On touch screens, tap units, destinations and commands. Journal shows history.
 
 COMBAT PLAYBACK AND SAVES
 
@@ -103,8 +98,7 @@ If Mac command execution is blocked, use the Terminal Node command above
 without changing operating-system security settings.
 
 Only the five built game/story/workshop entries, runtime code/styles/art,
-this README, credits,
-required notices and local launcher files are included. No ROM, raw art pack,
+this README, credits, required notices and local launcher files are included. No ROM, raw art pack,
 source master, gallery, credentials or player save is included. Read CREDITS.txt
 and licenses/. This is a private local handoff; no public Release/deployment
 or repository visibility change is implied. Keep the repository private.
