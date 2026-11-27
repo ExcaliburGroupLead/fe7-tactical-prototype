@@ -14,7 +14,7 @@ stepping there doesn't complete the objective: commit **Listen at window**,
 then acknowledge all three exchanges in order. There is no enemy phase to
 solve: the one-unit Wait advances immediately to the next player turn.
 
-The test-only variant opens **D5** (zero-based x=3, y=4), the single marked
+The development-only comparison opens **D5** (zero-based x=3, y=4), the single marked
 connection between the lower and middle bands. Treat it as a visible
 handhold, not a new move or action. All other terrain, placement, inventory,
 objective and exchange code stay unchanged. The long route remains available.
@@ -61,7 +61,35 @@ npm test -- tests/level-design/winterfellTowerPacing.test.ts
 
 Five focused tests passed with Vitest 5.0.3 on exact frozen source for the
 tower and controller dependency closure. Focused TypeScript passed. The
-variant is executable as a test fixture, not a browser route or a proposed
-change to existing save data. No live level, host, narrative, mechanics,
-package or art changed. Browser/package/physical-device evidence for the
-tower belongs to separate release acceptance; no such claim is made here.
+variant is also playable through a standalone development preview, but
+does not change existing save data or the integrated chapter.
+
+## Try both layouts
+
+Run `npm run dev`, then open
+`http://127.0.0.1:5173/dev/level-design/winterfell.html`. A · Original
+reproduces the frozen level. B · Handhold adds a visible and labeled ＋ at
+D5. Switching layouts resets position, turn and exchanges; Reset keeps
+the selected layout; refresh starts Original. Neither writes progress.
+Select Bran, move, Wait, and choose Listen at the marked window. Read
+through the three original exchanges in sequence.
+
+```sh
+node scripts/level-design/winterfell-browser.mjs
+```
+
+The script starts loopback Vite on port 5194 and launches Chromium. Set
+`CHROME_BIN` for an existing executable if necessary. Chromium
+158.0.8127.0 completed both routes by desktop keyboard (1100×850) and
+emulated narrow touch (390×650), including the distinct reachable D5
+cue, Back, explicit Listen, all three acknowledgments, reset/switch,
+reload, and no local/session storage writes. The keyboard run checked
+initial Tab order and automatic focus on Wait, Listen, the first
+exchange action, and Reset; route destinations were focused directly
+before Enter in automation. An isolated forced production compile
+produced an inert preview page, verified in Chromium. The ordinary release input list is
+unchanged. Full packaged acceptance, physical devices and first-time
+player timing remain unverified here.
+
+No live level, host, narrative, mechanics, package or art changed. The
+comparison is for review, not adoption.

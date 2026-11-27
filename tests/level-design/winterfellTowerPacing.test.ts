@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createComparisonTower } from "../../dev/level-design/winterfell-comparison";
 import { BattleController } from "../../src/battleController";
 import {
   acknowledgeTacticalTowerExchange,
@@ -14,15 +15,7 @@ import type { GameState, Position } from "../../src/rules/types";
 const p = (x: number, y: number): Position => ({ x, y });
 const baseRoute = [p(5,5), p(4,3), p(1,1), p(6,1), p(6,0)];
 const handholdRoute = [p(3,3), p(2,1), p(6,0)];
-const handhold = p(3,4);
-
-function oneHandholdGreybox() {
-  const state = createTacticalTowerScenario();
-  // Test-only one-cell layout edit. Never used by the chapter or persisted.
-  expect(state.map.tiles[handhold.y][handhold.x].terrainId).toBe("wall");
-  state.map.tiles[handhold.y][handhold.x] = { terrainId: "plains" };
-  return state;
-}
+const oneHandholdGreybox = () => createComparisonTower("handhold");
 
 function shortestWalk(factory: () => GameState) {
   const template = factory();

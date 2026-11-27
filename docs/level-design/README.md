@@ -80,3 +80,9 @@ Story/Art reviewed this as a testing-only sidecar. If adopted later,
 present the insertion as a game adaptation, not as an event stated in
 Bran I. Preserve the first finder, pup order and outcomes; do not invent
 a canon route or scout identity.
+
+
+[Winterfell tower comparison](winterfell-tower-pacing.md): also available
+on the development server at `/dev/level-design/winterfell.html`.
+Compare the original five-turn route with the three-turn handhold without
+changing the live chapter or either layout's listening exchanges.
