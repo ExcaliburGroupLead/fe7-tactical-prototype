@@ -472,7 +472,7 @@ if (visualLab) {
   resetVisualLab();
   $("#continue-tactical").hidden = true;
   // Finalize the dock before Phaser measures its FIT container.
-  mountEncounterVisualLab(resetVisualLab);
+  mountEncounterVisualLab(resetVisualLab, (x, y) => game?.projectWorld(x, y));
 } else recoverCheckpoint();
 render();
 try {
