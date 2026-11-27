@@ -1,0 +1,24 @@
+# Three-track browser checkpoint
+
+Private review only. The three feature branches remain separate. This is not a merged or deployed release.
+
+## Exact inputs
+
+- Frozen integration base [PR #4](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/4): `28af47530bc3b921ba22fe38a77e4953808d0eec`.
+- Mechanics [PR #7](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/7): `feedd0dbaccd6610f8f41f8ea055e71dabcbdc05`.
+- Story/art [PR #8](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/8): `f063f278501ad90e6070fa410940b669af8a514f`, plus the package-only copy and keyboard cases in this checkpoint. Those tests do not change package bytes.
+- Level design [PR #9](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/9): `30f49d18b9871487123f2d30be1aa77c8d042528`.
+
+The local review used an overlay of the disjoint changed source paths. All 118 selected runtime assets matched the pinned Git blob and SHA-256 entries. The frozen baseline independently reproduced its previously recorded package SHA-256 `2c8c33838aed461dfd02e337f0d6f9da1e7098759ad310aad45ab83e726ffeb9`. The combined candidate digest is `ee9fcf5c997c0841f747ebe02900c0c788e918725d6a57f012671c4a99971ccd` with 142 production, 146 served and 149 packaged files.
+
+## Verified and open
+
+- Strict TypeScript and release build passed. Vitest passed 1,855/1,855 across 120 files (`--maxWorkers=2 --testTimeout=20000` to bound resource contention). This is not FE6 parity; the campaign still selects existing arithmetic.
+- Chromium 158, true package entry `/got-game.html` and tutorial iframe: five focused cases passed. Actual embedded forecast passed at 390×844 and 390×650 touch, revised copy and exact resume passed on desktop and touch, and desktop keyboard reached the forecast, escaped/backed out without committing, then explicitly confirmed the original parry and reloaded it. Three inapplicable project combinations were skipped.
+- Earlier pinned combined package passed four production tactical forecast checks in Chromium desktop and touch, including prediction vs. resolved result and cancel without a roll. The underlying legacy combat code is unchanged between these candidates.
+- The earlier combined-source Wolfswood dev preview passed 2-turn mouse and 5-turn touch routes with the shared controller, explicit Inspect, and zero save writes. It is not included in the release route. The Winterfell two-turn saving is a test candidate only. No new story route or FE6 policy is selected here.
+- Full browser suite, physical devices, and non-Chromium acceptance remain open. Initial concurrent story/tower defaults shared a Playwright artifact directory and produced ENOENT trace errors; those runs are not a valid acceptance result.
+
+## Reproduce
+
+In a clean private workspace apply the pinned changes without updating the three branches. Run `npm ci --ignore-scripts`, `npm run build:release`, and `npm run package:release -- --out dist/review-package`. Run `node scripts/verify-got-package.mjs dist/review-package story` for the exact mounted player route, and the `tower` and `tactics` suites sequentially, or in separate work directories to avoid conflicting artifact directories. To test the dev-only level preview, use `CHROME_BIN=/path/to/chromium node scripts/level-design/wolfswood-browser.mjs` separately.

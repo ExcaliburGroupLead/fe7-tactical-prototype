@@ -444,3 +444,75 @@ for (const height of [844, 650]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("published tutorial preserves book-aligned copy, dialogue kind and exact resume", async ({opening:page})=>{
+  test.skip(!packaged, "Normal packaged chapter route only.");
+  const chapter=story(page);
+  const progress=chapter.locator("#passage-count"), dialogue=chapter.locator("#dialogue-text");
+  const controls=chapter.locator("#story-controls"), portrait=chapter.locator("#dialogue-portrait");
+  await activate(chapter.locator("#begin"));
+  await expect(controls).toHaveAttribute("data-dialogue-kind","speech");
+  await expect(dialogue).toHaveText("The light's gone. If we wait, we'll be feeling for the trail with our hands.");
+  await expect(portrait).toBeVisible();
+  await activate(dialogue);
+  await expect(progress).toHaveText("2 / 28");
+  const saved=await raw(page,PROLOGUE_KEY);
+  expect(saved).toBeTruthy();
+  await page.reload();await ready(page);
+  await expect(progress).toHaveText("2 / 28");
+  expect(await raw(page,PROLOGUE_KEY)).toBe(saved);
+  await activate(chapter.locator("#journal-open"));
+  const entries=chapter.locator("#journal-lines li");
+  await expect(entries).toHaveCount(2);
+  await expect(entries.first().locator("strong")).toHaveText("Gared");
+  await activate(chapter.locator("#menu-close"));
+  for(let i=3;i<=6;i++){await next(page);await expect(progress).toHaveText(`${i} / 28`);}
+  await expect(controls).toHaveAttribute("data-dialogue-kind","narration");
+  await expect(dialogue).toHaveText("Gared takes the reins. Farther up the ridge, the trees swallow Will and Waymar.");
+  await expect(portrait).toBeHidden();
+  await expect(chapter.locator("#advance")).toBeDisabled();
+  await activate(chapter.locator("#journal-open"));
+  await expect(entries.last().locator("strong")).toHaveText("Narration");
+  await expect(entries.last()).toContainText("Gared takes the reins.");
+});
+
+test("published tutorial keyboard focus never confirms combat on forecast open",async ({page})=>{
+  test.skip(!packaged || !!test.info().project.use.hasTouch, "Normal packaged desktop keyboard only.");
+  const errors:string[]=[];
+  page.on("pageerror", e=>errors.push(e.message));
+  const checkpoint=createTutorialCheckpoint(16,{approach:2,clash:0,endTurn:0,escape:0});
+  await page.addInitScript(({key,value})=>{
+    if(window===window.top&&localStorage.getItem(key)===null)localStorage.setItem(key,value);
+  },{key:PROLOGUE_KEY,value:JSON.stringify(checkpoint)});
+  await page.goto("/got-game.html");await ready(page);
+  const chapter=story(page);
+  const waymar=chapter.getByRole("button",{name:"Waymar on the map"});
+  const other=chapter.getByRole("button",{name:"Other on the map"});
+  const forecast=chapter.locator("#tutorial-forecast"), menu=chapter.locator("#menu-dialog");
+  const attack=chapter.locator("#tutorial-confirm-attack"), back=chapter.locator("#tutorial-back");
+  await expect(waymar).toBeVisible();
+  for(let i=0;i<45;i++){
+    await page.keyboard.press("Tab");
+    if(await waymar.evaluate(el=>el===document.activeElement))break;
+  }
+  await expect(waymar).toBeFocused();
+  await page.keyboard.press("Enter");await expect(other).toBeFocused();
+  await page.keyboard.press("Escape");await expect(menu).toBeVisible();
+  await page.keyboard.press("Escape");await expect(menu).not.toBeVisible();await expect(other).toBeFocused();
+  await page.keyboard.press("Space");await expect(forecast).toBeFocused();
+  await expect(forecast).toHaveAttribute("data-outcome","parry");
+  await page.keyboard.press("Space");
+  await expect(chapter.locator("#tutorial-resolution")).toHaveCount(0);
+  expect(await tutorialCheckpoint(page)).toEqual(checkpoint);
+  await page.keyboard.press("Tab");await expect(attack).toBeFocused();
+  await page.keyboard.press("Tab");await expect(back).toBeFocused();
+  await page.keyboard.press("Enter");await expect(forecast).toHaveCount(0);await expect(other).toBeFocused();
+  await page.keyboard.press("Enter");await expect(forecast).toBeFocused();
+  await page.keyboard.press("Tab");await expect(attack).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(chapter.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
+  await expect.poll(async()=> (await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
+  await page.reload();await ready(page);
+  expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
+  expect(errors).toEqual([]);
+});
