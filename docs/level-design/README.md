@@ -32,4 +32,10 @@ Sources at the frozen base: [tutorial](../../src/got-prologue/tutorial.ts), [Wol
 node --test scripts/level-design/wolfswood-recon.test.mjs
 ```
 
-Five standalone Node geometry tests pass: data shape, walkable unarmed objective, two measured routes, route separation/unreachability under blockers, invalid deployment. The test reads the authored map with frozen-base foot terrain costs but is **not** a controller, save, story or browser test. The map is an unwired greybox; no browser change or accepted playable-level claim. Next: use the actual controller to check movement and a single committed seize from each route, then coordinate the narrow host handoff with Story/Art and independently run desktop/touch from the current chapter menu. Private review only; no merge or deployment.
+Five standalone Node geometry tests and three actual shared-controller tests pass. The controller tests use the frozen base's untouched movement/actions/objective modules. Both routes reach the clearing on schedule; merely moving there does not win; one explicit Inspect applies the existing seize fact. Back cancels preview, walls reject movement, and Inspect off the target fails. On the one-unit roster, Wait automatically begins the next player turn; the host must not double-advance it. The first test harness incorrectly called both Wait and End Turn, then was corrected to match the real controller contract.
+
+```sh
+npm test -- tests/level-design/wolfswoodRecon.test.ts
+```
+
+Focused TypeScript also passed using the exact controller dependency source fetched from PR #4 and the repo's installed TypeScript version. The factory is isolated from the chapter host, so there is no browser, save/retry, package, or full-suite acceptance claim. Next: coordinate the narrow host handoff with Story/Art (including the fit of an insert and a named scout) and test desktop/touch from the actual Chapter I route. Private review only; no merge or deployment.
