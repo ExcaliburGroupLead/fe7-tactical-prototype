@@ -55,3 +55,21 @@ Truly simultaneous writers, a change-and-restore to identical bytes, and
 cross-device/browser synchronization are not covered. No storage format or lock
 protocol was introduced. Physical mobile devices, Safari, Firefox, production
 hosting, and the user's real saves were not tested by this checkpoint.
+
+## Independent integrated-package check
+
+The combined package with the same SHA-256 above passed **76 Chromium release
+browser checks** across desktop and emulated touch, including the full tutorial
+and all three trials in each of the two Company Trials editions, existing
+single-tab resume, and the new stale-save cases. The combined source tree passed
+**1,873 unit tests across 121 files**. The standalone loopback launcher served
+all 146 allowlisted files at their manifested hashes and denied the six protected
+artifact, source, and reference paths tested. All 112 production PNGs in the
+previous package were byte-identical; only the game entry HTML and its
+content-hashed JavaScript were replaced.
+
+A separately staged static mirror passed the desktop stale-save suite from a
+fresh local address, and its root redirected to the game. This local check does
+not verify authorization on a hosted service. Nothing was published. These
+results are from the combined integration package, not a pristine checkout of
+this draft or a full Safari or physical mobile device test.
