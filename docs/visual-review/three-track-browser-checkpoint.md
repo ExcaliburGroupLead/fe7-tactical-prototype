@@ -70,3 +70,26 @@ changes are the README and its manifest hash. The actual launcher passed its
 The 147-file private staging candidate was also checked on loopback: owned
 entry redirect, no protected paths, and default resume plus legacy reset on
 Chromium desktop and emulated touch (four checks). Nothing was hosted.
+
+## Reduced motion across story and tactics
+
+Tested the same ZIP on loopback in Chromium desktop using fresh browser
+profiles and the normal menu. With system motion set to no preference, checking
+**Reduce motion and flashes** in the embedded forest did not check **Reduced
+motion** in Company Trials, including after reload. Checking the Trials control
+did not check the forest control, including after reentry and reload. With no
+saved choices and system Reduce enabled, both controls started checked.
+Toggling either control left existing campaign and chapter save bytes unchanged.
+
+In two fresh fixed-v1 training runs, the same confirmed Armorslayer attack
+produced identical pre- and post-attack save bytes across both modes. Both
+showed a combat receipt: normal playback moved the actor horizontally, while
+reduced playback kept the actor stationary. This was a local Chromium check,
+not a photosensitivity audit or a physical-device test.
+
+Candidate for review: let a new explicit choice apply across the integrated
+chapters and Trials on the same browser origin. Keep existing separate choices
+when they conflict until the player chooses again, and preserve standalone and
+dev lab behavior. Verify both directions, reload, system defaults, motion and
+save parity again before adopting. No behavior or release package changed in
+this checkpoint.
