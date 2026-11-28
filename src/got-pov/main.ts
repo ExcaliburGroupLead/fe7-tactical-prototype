@@ -27,6 +27,8 @@ const storage: SaveStorage = {
   setItem: (key, value) => window.localStorage.setItem(key, value),
   removeItem: key => window.localStorage.removeItem(key)
 };
+let fixedTutorialBaseline: string | null | undefined;
+if (isRelease) try { fixedTutorialBaseline = storage.getItem(RELEASE_TUTORIAL_SAVE_KEY); } catch { /* No blind reset after failed read. */ }
 let canonicalMode = isRelease;
 let state = createPovState("fixed", isRelease ? "fe7" : undefined);
 let home = isRelease;
@@ -284,7 +286,30 @@ root.querySelector("#pov-load")!.addEventListener("click", () => safely(() => {
   else if (result.status === "missing") { saveStatus = "No saved game found; the current run is unchanged."; }
   else { clearAI(); saveError = result.message; saveStatus = "The current run has not been replaced."; if (result.status === "invalid") { recovery = true; autosaveBlocked = true; } }
 }));
-function newCampaign() {
+function prepareNewCampaign(): () => void {
+  return fixedOriginalHost
+    ? fixedOriginalHost.prepareReplacement(() => newCampaign(true), [RELEASE_TUTORIAL_SAVE_KEY])
+    : () => newCampaign();
+}
+function newCampaign(confirmed = false) {
+  if (isRelease && !confirmed) {
+    if (!fixedOriginalHost?.canSaveCurrent()) {
+      confirm("Start a new campaign?", "Replace the current fixed-v1 campaign and tutorial progress? Progression and all other edition saves remain unchanged.", prepareNewCampaign());
+      return;
+    }
+    try {
+      const tutorialNow = storage.getItem(RELEASE_TUTORIAL_SAVE_KEY);
+      if (fixedTutorialBaseline === undefined) throw new Error("Unreadable original tutorial save");
+      if (tutorialNow !== fixedTutorialBaseline) {
+        confirm("Start a new campaign?", "Replace the current fixed-v1 campaign and tutorial progress? Progression and all other edition saves remain unchanged.", prepareNewCampaign());
+        return;
+      }
+    } catch {
+      saveStatus = "New game blocked; existing saved data was preserved.";
+      saveError = "The tutorial save changed or could not be read. Use Load saved game or reopen Start new game and confirm the replacement.";
+      return;
+    }
+  }
   originalHost?.leave(); originalHost = fixedOriginalHost; originalHost?.setReducedMotion(reducedMotion);
   leaveStory();
   const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true, ...(isRelease ? { key: RELEASE_TUTORIAL_SAVE_KEY } : {}) });
@@ -305,12 +330,12 @@ function openProgression(reset = false) {
 }
 function newProgression() {
   if (progressionHost?.hasResume || progressionHost?.loadError) {
-    confirm("Start a new progression campaign?", "Replace only the Company Trials progression save? Fixed, legacy and tutorial saves remain unchanged.", () => openProgression(true));
+    confirm("Start a new progression campaign?", "Replace only the Company Trials progression save? Fixed, legacy and tutorial saves remain unchanged.", progressionHost.prepareReplacement(() => openProgression(true)));
   } else openProgression(true);
 }
 root.querySelector("#pov-new")!.addEventListener("click", () => {
   if (canonicalMode && originalHost?.progression) { safely(newProgression); return; }
-  confirm("Start a new campaign?", isRelease ? "Start a fixed-v1 mechanics campaign and reset its tutorial and fixed-v1 save? Progression and all other edition saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign);
+  confirm("Start a new campaign?", isRelease ? "Start a fixed-v1 mechanics campaign and reset its tutorial and fixed-v1 save? Progression and all other edition saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", prepareNewCampaign());
 });
 root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
 function returnHome() { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollTo({ top: 0, behavior: "instant" })); }
@@ -669,7 +694,7 @@ function renderRecovery() {
   const panel = card(view, "Saved game needs recovery");
   paragraph(panel, "The saved data was not accepted and has not been changed. You can retry loading, keep playing without saving, or explicitly replace it.");
   button(panel, "Continue without saving", () => { recovery = false; if (isRelease) { home = false; resumeAvailable = true; } clearControl(); saveStatus = "Playing without saving; invalid saved data preserved."; });
-  button(panel, "Replace invalid save", () => confirm("Replace invalid save?", "Start a new campaign and replace the preserved invalid local save?", newCampaign));
+  button(panel, "Replace invalid save", () => confirm("Replace invalid save?", "Start a new campaign and replace the preserved invalid local save?", prepareNewCampaign()));
 }
 
 function renderHome() {
@@ -706,7 +731,7 @@ function renderHome() {
     button(panel, "Recover original save", () => { originalHost?.leave(); originalHost = fixedOriginalHost; originalHost.setReducedMotion(reducedMotion); canonicalMode = true; home = false; opening = false; originalHost.load(); });
   }
   const start = button(panel, "Start new game", () => {
-    if (fixedOriginalHost?.hasResume || fixedOriginalHost?.loadError || resumeAvailable) confirm("Start a new campaign?", "Replace the fixed-v1 campaign and tutorial progress? Progression and all other edition saves remain unchanged.", newCampaign);
+    if (fixedOriginalHost?.hasResume || fixedOriginalHost?.loadError || resumeAvailable) confirm("Start a new campaign?", "Replace the fixed-v1 campaign and tutorial progress? Progression and all other edition saves remain unchanged.", prepareNewCampaign());
     else newCampaign();
   }); start.id = "pov-start-campaign";
   paragraph(panel, "Movement, equipment, forecasts, items, staff healing, Trade, Rescue, Drop, Canto, turns and enemy actions use the original controller. This preserved edition restores the company and supplies for each map and does not award progression.", "pov-muted");
@@ -816,3 +841,4 @@ render();
 
 window.addEventListener("pagehide", event => { originalHost?.leave(); clearAI(); cancelPlayback(); if (!event.persisted) combatPlayer.destroy(); });
 window.addEventListener("pageshow", event => { if (event.persisted) render(); });
+
