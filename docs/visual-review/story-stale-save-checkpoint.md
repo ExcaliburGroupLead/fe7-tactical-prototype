@@ -43,3 +43,19 @@ bytes between checks cannot be detected.
 - Regression source: `tests/e2e/release-story-stale.spec.ts`.
 - No merge, hosting, production, personal save data, physical devices, or
   Safari/Firefox were involved.
+
+## Independent integration acceptance
+
+The final combined package above passed all 20 existing integrated-story and
+canonical-tower Chromium checks across desktop and emulated touch, including full
+chapter playthroughs, the canonical ending, reload, replay, and malformed-save
+recovery. The combined source passed all 1,878 tests across 122 files after rerun
+with a 20-second per-test ceiling for five unchanged tactics tests that reached
+the original five-second limit under concurrent load.
+
+All 146 allowlisted loopback routes matched their manifested hashes and six
+protected routes were denied. The owner-review static mirror redirected to the
+game and passed the Wolves replacement-confirmation race locally. The integrated
+tactical entry and all 112 production PNGs remained byte-identical to the previous
+Company Trials package. The mirror is not hosted; no service authorization,
+cross-device saves, physical devices or Safari were tested.
