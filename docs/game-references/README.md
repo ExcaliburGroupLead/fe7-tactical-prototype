@@ -1,7 +1,7 @@
 # Game reference directory
 
 A durable, searchable index of game repositories and related links shared by the owner.
-Last catalog update: 2026-11-19. This directory records 25 repository entries (including an owner fork) and 5 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
+Last catalog update: 2026-11-28. This directory records 25 repository entries (including an owner fork) and 7 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
 
 ## Search
 
@@ -363,6 +363,28 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 - Possible use: Study visual presentation only until repository and asset permissions are verified.
 - Demo: https://willowmere-nu.vercel.app/ . No verified source repository or license.
 
+### Starwatch
+
+- Repository and license: Unverified.
+- Reference: Browser tower defense game shared as a visual quality benchmark. The creator describes concept images, 3D asset work in Blender and Tripo, and separate sound effects.
+- Possible use: Study lighting, silhouettes, smoke and effects readability; treat asset creation and scene polish as distinct steps.
+- Tags: browser, visual-reference, lighting, asset-workflow, tower-defense
+- Evidence: Kevin Ngo’s original post and production replies; not a source or license audit.
+- Sources: [Creator post](https://x.com/kevin_t_ngo/status/2125706215699460335) · [Browser demo](https://starwatch-game.vercel.app/)
+- Project application: [Forest encounter visual lab](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/42353bdd4241cd6cb1c34ae13bbd69edfec209c1/docs/visual-review/encounter-visual-lab.md).
+- Caution: No verified repository or license. Study presentation only; do not reuse assets or code.
+
+### Sumi Washi developer panel
+
+- Repository and license: Unverified.
+- Reference: Developer-panel demonstration from Sumi Washi, a game-jam action roguelike. The panel exposes live camera, filter, lighting and encounter controls.
+- Possible use: Use live tuning and repeatable reset to compare treatments under the same scene conditions.
+- Tags: dev-panel, live-tuning, repeatable-reset, visual-iteration, lighting
+- Evidence: Shared developer-panel post and creator Joe’s OpenGame Jam prototype announcement.
+- Sources: [Shared panel](https://x.com/beyondtheboxcn/status/2125907432581026278) · [Creator’s prototype post](https://x.com/kurorosage/status/2124855502827897310)
+- Project application: [Forest encounter visual lab](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/42353bdd4241cd6cb1c34ae13bbd69edfec209c1/docs/visual-review/encounter-visual-lab.md).
+- Caution: No verified repository, license or playable release. Workflow reference, not an adoption decision.
+
 ## Add or update an entry
 
 1. Capture every new game repo/link when received, including an unresolved social post. Preserve its source URL, date, name if known, and what is actually verified. Strip tracking parameters, not meaningful identifiers.
@@ -374,6 +396,6 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 
 ## Catalog-pass validation and limits
 
-- JSON parses; ids and canonical repository URLs are unique; all 30 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
+- JSON parses; ids and canonical repository URLs are unique; all 32 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
 - This is a documentation/index change. Game runtime, dependency, browser and build suites were not rerun. No upstream code, art, models or binaries were copied or installed.
 - Next research gaps: resolve the DEXTUNE mirror link and selected Pokémon asset rights/animation coverage before adoption; resolve the Hugo Duprez post; find a verified Willowmere repository/license if the author publishes one; confirm PixelFX's original-post mapping. Existing research dates are preserved, not represented as new audits.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-19",
+  "updated_on": "2026-11-28",
   "scope": "Game repositories and related references shared by the owner, recovered from conversation and existing project research. Not an exhaustive web directory or blanket adoption approval.",
   "entries": [
     {
@@ -794,6 +794,66 @@
       "status": "repository-unresolved",
       "notes": [
         "Demo: https://willowmere-nu.vercel.app/ . No verified source repository or license."
+      ]
+    },
+    {
+      "id": "kevin-ngo-starwatch",
+      "name": "Starwatch",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://x.com/kevin_t_ngo/status/2125706215699460335",
+        "https://starwatch-game.vercel.app/"
+      ],
+      "added_on": "2026-11-28",
+      "reviewed_on": "2026-11-28",
+      "reviewed_commit": null,
+      "license": "Unknown",
+      "license_source": null,
+      "evidence": "Kevin Ngo’s original post and production replies; not a source or license audit.",
+      "summary": "Browser tower defense game shared as a visual quality benchmark. The creator describes concept images, 3D asset work in Blender and Tripo, and separate sound effects.",
+      "possible_use": "Study lighting, silhouettes, smoke and effects readability; treat asset creation and scene polish as distinct steps.",
+      "tags": [
+        "browser",
+        "visual-reference",
+        "lighting",
+        "asset-workflow",
+        "tower-defense"
+      ],
+      "status": "repository-unresolved",
+      "notes": [
+        "Project application: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/42353bdd4241cd6cb1c34ae13bbd69edfec209c1/docs/visual-review/encounter-visual-lab.md",
+        "No verified repository or license. Study presentation only; do not reuse assets or code."
+      ]
+    },
+    {
+      "id": "kurorosage-sumi-washi",
+      "name": "Sumi Washi developer panel",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://x.com/beyondtheboxcn/status/2125907432581026278",
+        "https://x.com/kurorosage/status/2124855502827897310"
+      ],
+      "added_on": "2026-11-28",
+      "reviewed_on": "2026-11-28",
+      "reviewed_commit": null,
+      "license": "Unknown",
+      "license_source": null,
+      "evidence": "Shared developer-panel post and creator Joe’s OpenGame Jam prototype announcement.",
+      "summary": "Developer-panel demonstration from Sumi Washi, a game-jam action roguelike. The panel exposes live camera, filter, lighting and encounter controls.",
+      "possible_use": "Use live tuning and repeatable reset to compare treatments under the same scene conditions.",
+      "tags": [
+        "dev-panel",
+        "live-tuning",
+        "repeatable-reset",
+        "visual-iteration",
+        "lighting"
+      ],
+      "status": "repository-unresolved",
+      "notes": [
+        "Project application: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/42353bdd4241cd6cb1c34ae13bbd69edfec209c1/docs/visual-review/encounter-visual-lab.md",
+        "No verified repository, license or playable release. Workflow reference, not an adoption decision."
       ]
     }
   ]
