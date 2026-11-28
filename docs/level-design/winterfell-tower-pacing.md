@@ -53,6 +53,22 @@ sure the lower/middle/upper bands and the three exchanges are still
 legible. Keep the physical and narrative intent of the original climb.
 Only Parth decides whether to adopt either version.
 
+## Save compatibility if Handhold is approved
+
+The default integrated chapter validates every tile in a saved map against
+the trusted template for its content ID. The frozen and D5 Handhold maps
+passed their own equality checks; both cross-layout checks failed. This
+isolated check does not run the complete loader, but the map guard does not
+depend on Bran's position or whether he ever reaches D5.
+
+Do not replace the existing template in place. If Handhold is approved,
+retain the original trusted layout for existing saves and assign Handhold a
+new trusted content ID for fresh runs. Keep strict matching for both. Before
+adoption, test old packaged checkpoints before the climb, after committing a
+move, after acknowledging an exchange, and at completion. Check new starts,
+both mismatch directions, preservation of invalid saves, and the legacy
+climb separately. Neither comparison route writes saves today.
+
 ## Reproduce and scope
 
 ```sh
