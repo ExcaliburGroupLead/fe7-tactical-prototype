@@ -55,3 +55,18 @@ shared across devices. Nothing has been hosted or deployed.
 - On the refreshed archive above, Playwright Firefox 157 desktop on Linux passed **30/30** packaged tactics tests, no skips. This includes the tutorial-to-three-trials path, forecast cancellation and resolution, promotion, support, persistence and interrupted saves. Scope is desktop tactics; not separate Firefox story and tower suites.
 - Firefox browser fixture used the exact archive bytes, a disposable local origin and synthetic saves. Playwright WebKit 27.2 was blocked before browser launch by missing system libraries. No Linux WebKit or Apple Safari gameplay is verified.
 - A separate prospective static web root contains the 146 hash-verified files and a same-origin `index.html` entry forwarding to `./got-game.html`. Chromium verified the root redirect, normal embedded tutorial, keyboard forecast, explicit Attack and reload. The ZIP, launcher, manifest, receipts, reference ROM and source routes are absent and returned 404 from the local staging check. No Site exists for this build yet. For the private handoff, confirm owner-only access and deny signed-out requests to both HTML and direct static assets before sharing a stable URL.
+
+## Winterfell save-guide refresh
+
+The guide now distinguishes the default tactical tower, which resumes committed
+moves and acknowledged exchanges, from the separately selected legacy climb,
+which resumes the passage but resets the climb itself. No runtime or map changed.
+
+The latest ZIP SHA-256 is
+`d62854483dde3276ea8d499bad6b7c491221c5afb728a7226d489a92881e981f`.
+All 142 production files match the prior archive exactly. The only ZIP member
+changes are the README and its manifest hash. The actual launcher passed its
+146-file hash check, protected-path denials, and a Chromium forecast smoke.
+The 147-file private staging candidate was also checked on loopback: owned
+entry redirect, no protected paths, and default resume plus legacy reset on
+Chromium desktop and emulated touch (four checks). Nothing was hosted.

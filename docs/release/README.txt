@@ -80,13 +80,14 @@ not serialized. Invalid saved data remains preserved for explicit recovery.
 Storage failure is reported instead of claiming progress was saved.
 Release saves are separate from the accepted earlier demo's saved run.
 
-The two Winterfell chapters auto-resume their own passage checkpoints, separate
-from the tactical saves. Chapter II continues from Wolves to Winterfell Secrets;
-the final Secrets continuation returns to the tactical encounters. Restarting a
-chapter affects that chapter only. Reloading Secrets during the climb restarts
-from the ground, without retaining heard exchanges or ledges from that attempt.
-A completed passage boundary is saved. Invalid story saves are kept until you
-explicitly confirm replacement, and storage failures are reported.
+The two Winterfell chapters auto-resume their own checkpoints, separate from
+Tactical Encounters. Chapter II continues from Wolves to Winterfell Secrets;
+the final Secrets continuation returns to Tactical Encounters. Restarting a
+chapter affects that chapter only. In the default Secrets climb, committed
+moves and acknowledged exchanges are saved and resume after a reload. In the
+separately selected legacy climb, reloading during the climb starts it again
+from the ground; completed passage checkpoints are still saved. Invalid story
+saves are kept until you confirm replacement, and storage failures are reported.
 
 RUN/TEST LIMITS AND CONTENTS
 
