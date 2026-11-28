@@ -1,3 +1,4 @@
+import { createCheckpointGuard, STALE_CHECKPOINT } from "../got-story/checkpointGuard";
 import { mountEncounterVisualLab } from "./encounterVisualLab";
 import { installStoryTap } from "../got-story/storyTap";
 import { PrologueModel } from "./model";
@@ -132,13 +133,25 @@ const tutorialUI = createTutorialUI({
 });
 
 function checkpointSignature(): string { return JSON.stringify([model.index, tutorial.progress]); }
+const checkpointGuard = createCheckpointGuard({
+  getItem: key => window.localStorage.getItem(key),
+  setItem: (key, value) => window.localStorage.setItem(key, value),
+  removeItem: key => window.localStorage.removeItem(key)
+}, tutorialSaveKey);
+let staleCheckpoint = false;
+function reportCheckpointConflict(): void {
+  staleCheckpoint = true;
+  model.setPaused(true);
+  checkpointSaveFailed = false;
+  checkpointMessage = STALE_CHECKPOINT;
+}
 function readCheckpoint(): TutorialLoadResult {
-  try { return loadTutorialSave(window.localStorage, tutorialSaveKey); }
+  try { return checkpointGuard.load(observed => loadTutorialSave(observed, tutorialSaveKey)); }
   catch { return { status: "unavailable", message: "Browser storage is unavailable; the prologue checkpoint could not be read." }; }
 }
 
 function writeCheckpoint(replaceInvalid = false): TutorialSaveResult {
-  try { return saveTutorialGame(window.localStorage, model.index, tutorial.progress, { replaceInvalid, key: tutorialSaveKey }); }
+  try { return checkpointGuard.write(observed => saveTutorialGame(observed, model.index, tutorial.progress, { replaceInvalid, key: tutorialSaveKey })); }
   catch { return { ok: false, message: "Browser storage is unavailable; this passage was not saved." }; }
 }
 
@@ -152,7 +165,7 @@ function requireRecovery(result: Extract<TutorialLoadResult, { status: "invalid"
 }
 
 function saveCheckpoint(replaceInvalid = false): void {
-  if (visualLab) return;
+  if (visualLab || staleCheckpoint) return;
   if (checkpointMode !== "enabled" && !replaceInvalid) return;
   const result = writeCheckpoint(replaceInvalid);
   if (result.ok) {
@@ -163,10 +176,9 @@ function saveCheckpoint(replaceInvalid = false): void {
     checkpointMessage = model.state.stage === "ending" ? "Completed tutorial checkpoint saved." : model.index < 0 ? "Opening title checkpoint saved." : `Passage ${model.index + 1} and committed tutorial progress saved.`;
     if (wasBlocked) model.setPaused(menu.open);
   } else {
+    if (result.message === STALE_CHECKPOINT) { reportCheckpointConflict(); return; }
     checkpointSaveFailed = true;
     checkpointMessage = `Checkpoint not saved. ${result.message}`;
-    const existing = readCheckpoint();
-    if (existing.status === "invalid" || existing.status === "unavailable") requireRecovery(existing);
   }
 }
 
@@ -200,9 +212,12 @@ function syncCheckpoint(): void {
 
 function renderCheckpoint(): void {
   $("#prologue-save-status").textContent = checkpointMessage;
-  $("#checkpoint-recovery").hidden = recoveryKind === null;
-  $("#checkpoint-message").textContent = recoveryMessage;
-  $("#checkpoint-replace").hidden = recoveryKind !== "invalid" && recoveryKind !== "legacy";
+  $("#checkpoint-recovery").hidden = recoveryKind === null && !staleCheckpoint;
+  $("#checkpoint-heading").textContent = staleCheckpoint ? "A newer checkpoint is stored." : "Your saved opening needs attention.";
+  $("#checkpoint-message").textContent = staleCheckpoint ? STALE_CHECKPOINT : recoveryMessage;
+  $("#checkpoint-retry").textContent = staleCheckpoint ? "Reload saved progress" : "Retry saved checkpoint";
+  $("#checkpoint-unsaved").hidden = staleCheckpoint;
+  $("#checkpoint-replace").hidden = staleCheckpoint || (recoveryKind !== "invalid" && recoveryKind !== "legacy");
   $("#checkpoint-replace").textContent = recoveryKind === "legacy" ? "Start tutorial" : "Replace saved prologue";
   $("#checkpoint-save-now").hidden = !checkpointSaveFailed || checkpointMode !== "enabled";
 }
@@ -366,6 +381,9 @@ function resetVisualLab(): void {
 }
 function restart(startImmediately: boolean): void {
   if (visualLab) { resetVisualLab(); return; }
+  if (checkpointMode === "enabled" && (staleCheckpoint || !checkpointGuard.matches())) {
+    reportCheckpointConflict(); if (menu.open) menu.close(); render(); return;
+  }
   if (menu.open) menu.close();
   turnDialog.close();
   model.restart();
@@ -392,7 +410,7 @@ $("#ending-journal").addEventListener("click", () => openMenu("journal"));
 $("#credits-open").addEventListener("click", () => openMenu("credits"));
 $("#brand").addEventListener("click", (event) => { event.preventDefault(); openMenu(); });
 $("#retry").addEventListener("click", () => location.reload());
-$("#checkpoint-retry").addEventListener("click", () => { recoverCheckpoint(); render(); });
+$("#checkpoint-retry").addEventListener("click", () => { if (staleCheckpoint) location.reload(); else { recoverCheckpoint(); render(); } });
 $("#checkpoint-unsaved").addEventListener("click", () => {
   checkpointMode = "unsaved";
   recoveryKind = null;
@@ -403,6 +421,7 @@ $("#checkpoint-unsaved").addEventListener("click", () => {
   render();
 });
 $("#checkpoint-replace").addEventListener("click", () => {
+  if (!checkpointGuard.matches()) { reportCheckpointConflict(); render(); return; }
   if (recoveryKind === "legacy") {
     model.restart(); tutorial = createTutorialState(); completionSent = false;
     checkpointMode = "enabled"; recoveryKind = null; observedCheckpoint = checkpointSignature();

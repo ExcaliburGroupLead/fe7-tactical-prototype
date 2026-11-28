@@ -405,22 +405,17 @@ test("a malformed canonical save survives real story and tower input until an ex
   await replace.scrollIntoViewIfNeeded();
   await fits(frame, ["#menu-dialog", "#story-save-status", "#panel-pause .story-checkpoint button:not([hidden])"]);
   await capture(page, "protected-save-menu");
-  const dismissed = page.waitForEvent("dialog").then(async dialog => {
-    expect(dialog.type()).toBe("confirm");
-    expect(dialog.message()).toContain("Other chapter and tactical saves will not change");
-    await dialog.dismiss();
-  });
   await activate(replace);
-  await dismissed;
+  const confirmation = frame.locator("#story-recovery-confirm");
+  await expect(confirmation).toBeVisible();
+  await expect(confirmation).toContainText("Other chapter and tactical saves will not change");
+  await activate(confirmation.getByRole("button", {name: "Cancel", exact: true}));
   await position(frame, 6, 1);
   expect(await raw(page), "Cancel preserves the invalid checkpoint and current session").toBe(invalid);
 
-  const confirmed = page.waitForEvent("dialog").then(async dialog => {
-    expect(dialog.type()).toBe("confirm");
-    await dialog.accept();
-  });
   await activate(replace);
-  await confirmed;
+  await expect(confirmation).toBeVisible();
+  await activate(confirmation.getByRole("button", {name: "Replace checkpoint", exact: true}));
   await expect(frame.locator("body")).toHaveAttribute("data-stage", "title");
   await expect(frame.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });
   const fresh = await saved(page);

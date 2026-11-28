@@ -1,0 +1,45 @@
+# Story checkpoint stale-save protection
+
+Draft #8 base: 635b4dafc8705d3812f3ca9112434483d0ca3612.
+
+The earlier packaged game reproduced sequential save loss via the normal
+chapter menu in isolated Chromium desktop profiles. For Wolves, the Forest
+tutorial, and the optional historical Winterfell chapter, A and B opened the
+same checkpoint at zero-based passage 1 (visible passage 2). B advanced and
+saved passage 4 (visible 5); A advanced and wrongly wrote passage 2 (visible 3).
+In the canonical tower, both opened at passage 15 with Bran at (1,6). B
+committed Wait at (5,5); A committed Wait at (2,5) and replaced B's checkpoint.
+
+The chapter adapters and tutorial now hold the exact bytes observed by their
+initial loader or last verified write. They compare at the actual write
+boundary. A detected change preserves the stored bytes; **Reload saved
+progress** opens a fresh validated checkpoint without writing. Canonical tower
+commits run the same check for both movement and acknowledged exchanges. The
+legacy tower's partial climb and listening are still intentionally unsaved;
+its story passage checkpoint is protected.
+
+Single-tab restart and replay remain deliberate actions. Invalid-save
+replacement keeps its existing confirmation, which only authorizes the
+checkpoint observed for that recovery. The confirmation uses a keyboard-accessible
+in-page dialog so Chromium can deliver cross-tab storage changes while it is open.
+Restarting from an unreadable initial
+state still requires confirmation and a readable unchanged checkpoint at
+confirmation time. No stored format, namespace, authored dialogue, or game rule
+changed. A fresh tab can still explicitly restart the checkpoint it loaded.
+
+This is sequential protection, not an atomic lock, multi-device sync, or a
+promise about simultaneous writes. A change-and-restore to indistinguishable
+bytes between checks cannot be detected.
+
+## Local validation
+
+- 250 unit tests in story, tower, and tutorial passed.
+- TypeScript/release build passed. The test package used the exact touched
+  draft #8 inputs including the existing prologue visual projector hook and
+  compatible lab modules, atop other combined integration inputs. This is not
+  a pristine exact #8 source tree.
+- Manifest verification passed for all 146 served files. ZIP SHA-256:
+  4f01d2d64500f9d6dfc677006d693efb4ababaa6e53ecb2b9d8fdb8f15faabdb.
+- Regression source: `tests/e2e/release-story-stale.spec.ts`.
+- No merge, hosting, production, personal save data, physical devices, or
+  Safari/Firefox were involved.

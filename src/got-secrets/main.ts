@@ -1,4 +1,5 @@
-import { canonicalSecretsStoryCheckpoint, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, type CanonicalSecretsLoad } from "./tacticalTowerPersistence";
+import { createCheckpointGuard, STALE_CHECKPOINT } from "../got-story/checkpointGuard";
+import { CANONICAL_SECRETS_SAVE_KEY, canonicalSecretsStoryCheckpoint, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, type CanonicalSecretsLoad } from "./tacticalTowerPersistence";
 import { mountTacticalTower, type TacticalTowerView } from "./tacticalTowerView";
 import { tacticalTowerMode, tacticalTowerHistory } from "./tacticalTower";
 import { installStoryTap } from "../got-story/storyTap";
@@ -16,7 +17,8 @@ document.body.classList.add("secrets-chapter", "story-screen");
 const canonicalTower = new URLSearchParams(location.search).get("tower") !== "legacy";
 document.body.dataset.towerEdition = canonicalTower ? "canonical" : "legacy";
 const canonicalStorage = { getItem: (key: string) => localStorage.getItem(key), setItem: (key: string, value: string) => localStorage.setItem(key, value), removeItem: (key: string) => localStorage.removeItem(key) };
-const firstCanonicalLoad = canonicalTower ? loadCanonicalSecrets(canonicalStorage) : {status: "missing" as const};
+const canonicalGuard = createCheckpointGuard(canonicalStorage, CANONICAL_SECRETS_SAVE_KEY);
+const firstCanonicalLoad = canonicalTower ? canonicalGuard.load(loadCanonicalSecrets) : {status: "missing" as const};
 let initialAdapterLoad: CanonicalSecretsLoad | undefined = firstCanonicalLoad;
 const canonicalWriter = createCanonicalSecretsWriter(canonicalStorage, firstCanonicalLoad);
 let canonicalState = firstCanonicalLoad.status === "valid" ? firstCanonicalLoad.state : createCanonicalSecrets();
@@ -121,8 +123,9 @@ const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: (
       initialAdapterLoad = undefined;
       return canonicalSecretsStoryCheckpoint(loaded);
     },
+    matches: canonicalGuard.matches, observeUnread: canonicalGuard.observeUnread,
     save(index, options) {
-      try { canonicalState = updateCanonicalSecretsPassage(canonicalState, index); return canonicalWriter.save(canonicalState, options); }
+      try { canonicalState = updateCanonicalSecretsPassage(canonicalState, index); return canonicalGuard.write(observed => canonicalWriter.save(canonicalState, options, observed)); }
       catch { return {ok: false, message: "The canonical chapter could not be saved safely. Existing saves are untouched."}; }
     },
     reset() { towerView?.destroy(); towerView = null; canonicalWriter.authorizeRestart(); canonicalState = createCanonicalSecrets(); },
@@ -302,7 +305,7 @@ function begin(): void {
   $("#story-controls").focus();
 }
 function restart(startImmediately: boolean): void {
-  if (!storyAdapter.reset()) return;
+  if (!storyAdapter.reset(() => restart(startImmediately))) return;
   if (menu.open) menu.close();
   clearControls();
   model.restart();
@@ -378,6 +381,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-control]").forEach(button=>{
   button.addEventListener("keyup",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();setControl(control,false);}});
 });
 window.addEventListener("keydown",event=>{
+  if (document.querySelector("#story-recovery-confirm[open]")) return;
   if(event.altKey||event.ctrlKey||event.metaKey)return;
   // Let an already-open native tower Journal/confirmation consume Escape.
   if(event.key==="Escape" && !menu.open && document.querySelector("dialog[open]")) return;
@@ -419,7 +423,12 @@ function ensurePresentation(): void {
         battle: canonicalState.battle, events: canonicalState.events, initialSaveWarning: canonicalWriter.warning,
         reducedMotion: () => reducedMotion.checked, paused: () => model.state.paused,
         commit(battle, events) {
-          try { canonicalState = updateCanonicalTower(canonicalState, battle, events); return canonicalWriter.save(canonicalState); }
+          try {
+            canonicalState = updateCanonicalTower(canonicalState, battle, events);
+            const result = canonicalGuard.write(observed => canonicalWriter.save(canonicalState, {}, observed));
+            if (!result.ok && result.message === STALE_CHECKPOINT) storyAdapter.noteSaveConflict();
+            return result;
+          }
           catch { return {ok: false, message: "The tower state could not be saved safely. Existing saves are untouched."}; }
         },
         progress(events) { model.setHeard(events.heard); if (events.heard === 3) model.completeClimb(); render(); },
