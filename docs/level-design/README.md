@@ -1,5 +1,8 @@
 # Story level design: opening playable slice
 
+Current draft: [High Road escape preview and owner decisions](high-road-first-battle.md). The older recon and tower sections below document historical prototypes, not campaign routes.
+
+
 This branch owns maps, scenario objectives, encounter pacing and level acceptance. Story/art owns dialogue, characters and presentation; the shared engine owns rules and FE6 parity. Reference base: frozen integrated draft PR #4 at `28af47530bc3b921ba22fe38a77e4953808d0eec`. The review branch does not alter that candidate, inherit sibling changes or replace existing saves.
 
 ## Verified source inventory and design direction

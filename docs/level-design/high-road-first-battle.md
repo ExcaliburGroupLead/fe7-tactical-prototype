@@ -1,5 +1,35 @@
 # Book One decisions and High Road battle brief
 
+## Current owner decisions
+
+- High Road is the first full fight. The objective is to get Catelyn's party out, not to hold the pass or rout enemies. King's Landing remains cinematic.
+- Castle Black sparring is the tutorial. The White Walker opening is cinematic. Tutorial implementation is separate from this level-design branch.
+- This checkpoint does not decide the final playable cast, how unit knockouts persist, or whether these exact escape rules belong in the campaign.
+
+## Play the development graybox
+
+Run `npm run dev`, then open `http://127.0.0.1:5173/dev/level-design/high-road.html`. Blue tokens are placeholders for Catelyn's party; no named roster or class balance is implied.
+
+1. Choose a blue token and a reachable tile. **Back** cancels a tentative move; **Wait** commits the move.
+2. **Attack** uses the equipped stock weapon; the bow can cover the party at exactly two tiles. Select a highlighted enemy to see the shared engine forecast, then **Confirm attack**.
+3. At the marked east exit (H3), **Escape** commits that member's departure and frees the tile for the next. Get all three out to win. Arriving without Escape, waiting, or defeating all enemies does not win.
+4. A required member knocked out before departure fails this preview. Reset makes a fresh local attempt. There is no turn limit, retreat dialog, persistent consequence, or save slot.
+
+Try the sword escort from C3 to F3, the traveler from B3 to E3, and the bow escort from B4 to D4. Wait after each move, then bring each to H3 and Escape. That sample route works without eliminating the raiders. Alternatively, use the bow escort at D4 to attack the road raider on F4 from two tiles.
+
+The adapter lives under `dev/level-design/` because the shared engine has no escape objective. Existing movement, stats, forecast, melee and ranged resolution, AI, phases and required-unit defeat are untouched. The adapter tracks confirmed departures in memory; departed units are removed only from this encounter after the stock Wait action commits. It uses no rout victory, timeout, or generic escape API. Before campaign adoption, review exactly who must escape, whether escorts can be left behind, controllable cast, consequences, and how a future save-aware escape objective should be represented.
+
+### Verification
+
+```sh
+npm test -- tests/level-design/highRoadEscape.test.ts
+CHROME_BIN=/path/to/chromium node scripts/level-design/high-road-browser.mjs
+```
+
+The browser check uses the actual preview and checks desktop clicks and 320px touch input. It exercises range-two forecast/attack, Back at the exit, three separate departure commitments, defeat through real enemy phases, reset/reload, and zero local/session storage writes. Unit checks cover surviving-enemy success, all-enemies-defeated not winning, stock inputs, and required-unit defeat. The release build omits the preview; no release manifest, gameplay rules, save paths, or art changed. No physical-device, Safari, or Firefox claim.
+
+## Historical review (superseded by the owner decisions above)
+
 ## Confirmed
 
 - High Road ambush (Tyrion IV) is the first full tactical fight.
