@@ -129,21 +129,22 @@ const originalHostOptions: HostOptions = {
   },
   onScreenChange: () => render(),
   onExit: () => safely(returnHome),
-  playClips: (clips, done) => {
-    root.querySelector("#pov-animation-error")!.textContent = "";
-    originalPlaybackDone = done;
-    // Arm the lock before play: an immediate rendering failure can finish synchronously.
-    view.inert = true;
-    document.body.dataset.povPlayback = "playing";
-    try { combatPlayer.play(clips, reducedMotion); }
-    catch (error) { cancelPlayback(); throw error; }
-    requestAnimationFrame(() => {
-      if (combatPlayer.isPlaying()) root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true });
-    });
-  },
+  playClips: playResolvedClips,
   cancelPresentation: () => { originalPlaybackDone = undefined; combatPlayer.cancel(); view.inert = false; },
   confirm
 };
+function playResolvedClips(clips: Parameters<HostOptions["playClips"]>[0], done: () => void) {
+  root.querySelector("#pov-animation-error")!.textContent = "";
+  originalPlaybackDone = done;
+  // Arm the lock before play: an immediate rendering failure can finish synchronously.
+  view.inert = true;
+  document.body.dataset.povPlayback = "playing";
+  try { combatPlayer.play(clips, reducedMotion); }
+  catch (error) { cancelPlayback(); throw error; }
+  requestAnimationFrame(() => {
+    if (combatPlayer.isPlaying()) root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true });
+  });
+}
 const fixedOriginalHost = isRelease ? new OriginalTacticsHost(originalHostOptions) : undefined;
 const progressionHost = isRelease ? new OriginalTacticsHost({ ...originalHostOptions }, companyTrialsService) : undefined;
 let originalHost: typeof fixedOriginalHost | typeof progressionHost = fixedOriginalHost;
@@ -395,10 +396,10 @@ function back() {
 }
 document.addEventListener("keydown", event => {
   if (isRelease) keyboardInput = true;
-  if (canonicalMode) {
-    if (event.key === "Escape" && combatPlayer.isPlaying()) { event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); }
-    return;
+  if (event.key === "Escape" && combatPlayer.isPlaying() && (canonicalMode || storyChapter === "castle-black")) {
+    event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); return;
   }
+  if (canonicalMode) return;
   if (event.key !== "Escape" || dialog.open || helpDialog?.open || journalDialog.open || home || storyChapter) return;
   event.preventDefault();
   if (combatPlayer.isPlaying()) combatPlayer.skip();
@@ -603,7 +604,12 @@ function renderStory() {
   if (storyFrame?.isConnected || storyChapter === "castle-black" && view.querySelector(".castle-lesson")) return;
   view.replaceChildren();
   if (storyChapter === "castle-black") {
-    mountCastleBlack(view, () => safely(returnHome), () => safely(returnHome));
+    mountCastleBlack(view, () => safely(returnHome), () => safely(returnHome), (clips, done) => {
+      playResolvedClips(clips, () => {
+        cancelPlayback();
+        done();
+      });
+    });
     return;
   }
   const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerArchive ? ` · archived ${storyTowerArchive === "legacy" ? "climb" : "grid"}` : ""}` : "Combat visual workshop";
@@ -829,7 +835,7 @@ function render() {
   originalHost?.destroyView();
   if (playing) {
     view.inert = true; view.classList.add("pov-playback-locked");
-    view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
+    if (storyChapter !== "castle-black") view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
     document.body.dataset.povMode = "playback";
     return;
   }

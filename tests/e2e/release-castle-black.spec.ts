@@ -4,7 +4,8 @@ import { TIMELINE } from "../../src/got-prologue/model";
 import { createTutorialCheckpoint, RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
 import { initialTutorialProgress } from "../../src/got-prologue/tutorial";
 import { directedPrologueCheckpoint, DIRECTED_PROLOGUE_KEY } from "../../src/got-prologue/directed";
-import { CASTLE_BLACK_KEY } from "../../src/got-story/castleBlack/lesson";
+import { CASTLE_BLACK_CONTENT, CASTLE_BLACK_KEY, createCastleBlackLesson } from "../../src/got-story/castleBlack/lesson";
+import { orderedCheckpoint } from "../../src/got-story/orderedCheckpoint";
 import { SECRETS_DIRECTED_SAVE_KEY } from "../../src/got-story/bridge";
 import { createStoryCheckpoint, STORY_PASSAGE_COUNTS } from "../../src/got-story/persistence";
 
@@ -64,6 +65,7 @@ test("Winterfell leads to Jon's real movement, forecast and End Turn; committed 
   await expect(page.getByTestId("castle-forecast")).toHaveText(/Jon: \d+ damage, \d+% Hit, \d+% Crit.*Watch recruit: \d+ damage/);
   expect(JSON.parse((await snapshot(page,CASTLE_BLACK_KEY))!).index).toBe(1);
   await activate(page.getByTestId("castle-confirm"));
+  await expect(page.locator("#pov-combat")).toBeHidden();
   await expect(lesson).toContainText(/Lesson 3 of 3/);
   await activate(page.getByTestId("castle-end-turn"));
   await expect(lesson).toContainText("Training complete");
@@ -85,4 +87,103 @@ test("directed opening resumes separately from a same-origin archived checkpoint
   await activate(page.locator("#pov-home")); await activate(page.locator("#pov-start-campaign"));
   await expect(page.locator("body")).toHaveAttribute("data-pov-screen","briefing");
   for (const [key,value] of Object.entries(seed)) expect(await snapshot(page,key)).toBe(value);
+});
+
+const trialSlots = ["got-original:save:v1", "got-company-trials:progression:v2"] as const;
+async function openSparring(page: Page) {
+  const values: Record<string, string> = Object.fromEntries(trialSlots.map(key => [key, "preserve:" + key]));
+  values[RELEASE_TUTORIAL_SAVE_KEY] = oldBytes;
+  values[SECRETS_DIRECTED_SAVE_KEY] = JSON.stringify(createStoryCheckpoint("secrets-directed", STORY_PASSAGE_COUNTS["secrets-directed"]));
+  orderedCheckpoint(CASTLE_BLACK_KEY, CASTLE_BLACK_CONTENT, 0, 3).save({
+    getItem:key=>values[key] ?? null, setItem:(key,value)=>{values[key]=value;}, removeItem:key=>{delete values[key];}
+  }, 1);
+  await page.goto("/got-game.html");
+  await page.evaluate(entries => Object.entries(entries).forEach(([key,value])=>localStorage.setItem(key,value)), values);
+  await page.reload();
+  await activate(byName(page, "Resume Castle Black tutorial"));
+  for (const id of ["castle-tile-2-1","castle-tile-2-1","castle-attack","castle-tile-3-1"]) await activate(page.getByTestId(id));
+  return values;
+}
+
+test("sparring shows ordered real pixel strikes before advancing, with keyboard and touch input", async ({page}) => {
+  await page.emulateMedia({reducedMotion: "no-preference"});
+  const seeded = await openSparring(page);
+  const playback = page.getByRole("region", {name:"Combat playback"});
+  await page.locator("#pov-combat").evaluate(region => {
+    const roles: string[] = [];
+    let previous = "";
+    new MutationObserver(() => {
+      const clip = (region as HTMLElement).dataset.clipId;
+      const role = (region as HTMLElement).dataset.strikeRole;
+      if (!clip || !role || clip === previous) return;
+      previous = clip;
+      roles.push(role);
+      (region as HTMLElement).dataset.testPlayedRoles = roles.join(",");
+    }).observe(region, {attributes:true, attributeFilter:["data-clip-id"]});
+  });
+  const confirm = page.getByTestId("castle-confirm");
+  if (test.info().project.use.hasTouch) await confirm.tap();
+  else { await confirm.focus(); await page.keyboard.press("Enter"); }
+  await expect(playback).toHaveAttribute("data-trial-pixel","true");
+  await expect(page.locator("#pov-combat-actor")).toHaveAttribute("data-pose", /swing|extend/);
+  expect(await page.locator("#pov-view").evaluate(view => (view as HTMLElement).inert)).toBe(true);
+  expect(JSON.parse((await snapshot(page,CASTLE_BLACK_KEY))!).index).toBe(2);
+  const battle = createCastleBlackLesson(1);
+  battle.clickTile({x:2,y:1}); battle.clickTile({x:2,y:1});
+  battle.chooseWeapon(battle.state.units.lord.equippedItemId!); battle.clickTile({x:3,y:1});
+  const result = battle.confirmCombat();
+  if (result.kind !== "combat") throw new Error("Expected a resolved practice exchange");
+  const seen = new Set<string>();
+  const roles = result.rounds.map((strike, i) => {
+    const role = i === 0 ? "initial" : seen.has(strike.actorId) ? "followup" : "counter";
+    seen.add(strike.actorId); return role;
+  });
+  const expected = battle.state.log.filter(line => !/phase|turn/i.test(line)).slice(0,3).join(" ");
+  await expect(playback).toBeHidden({timeout:10_000});
+  await expect(page.locator("#pov-combat")).toHaveAttribute("data-test-played-roles",roles.join(","));
+  await expect(page.getByTestId("castle-resolution")).toHaveText(expected);
+  await expect(page.getByTestId("castle-end-turn")).toBeFocused();
+  for (const [key,value] of Object.entries(seeded)) if (key !== CASTLE_BLACK_KEY) expect(await snapshot(page,key)).toBe(value);
+});
+
+test("skip and reload during sparring preserve the one committed lesson checkpoint", async ({page}) => {
+  await page.emulateMedia({reducedMotion: "no-preference"});
+  await openSparring(page);
+  const playback = page.getByRole("region", {name:"Combat playback"});
+  await activate(page.getByTestId("castle-confirm"));
+  const saved = await snapshot(page, CASTLE_BLACK_KEY);
+  await expect(playback).toBeVisible();
+  if (test.info().project.use.hasTouch) await activate(playback.getByRole("button",{name:"Skip animation"}));
+  else await page.keyboard.press("Escape");
+  await expect(playback).toBeHidden();
+  await expect(page.getByTestId("castle-end-turn")).toBeFocused();
+  expect(await snapshot(page,CASTLE_BLACK_KEY)).toBe(saved);
+  await openSparring(page);
+  await activate(page.getByTestId("castle-confirm"));
+  await expect(playback).toBeVisible();
+  expect(await snapshot(page,CASTLE_BLACK_KEY)).toBe(saved);
+  await page.reload(); await activate(byName(page,"Resume Castle Black tutorial"));
+  await expect(page.getByTestId("castle-end-turn")).toBeEnabled();
+  await expect(page.locator("#pov-combat")).toBeHidden();
+  expect(JSON.parse((await snapshot(page, CASTLE_BLACK_KEY))!).index).toBe(2);
+});
+
+test("reduced motion keeps sparring stationary; a visual failure does not repeat the attack", async ({page}) => {
+  const seeded = await openSparring(page);
+  await page.evaluate(() => {
+    const region = document.querySelector<HTMLElement>("#pov-combat")!;
+    region.scrollIntoView = () => {
+      const actor = region.querySelector<HTMLElement>("#pov-combat-actor")!;
+      region.dataset.testStationary = String(actor.style.transform === "none" && actor.dataset.pose === "ready");
+      throw new Error("synthetic view failure");
+    };
+  });
+  await activate(page.getByTestId("castle-confirm"));
+  await expect(page.locator("#pov-combat")).toHaveAttribute("data-reduced-motion","true");
+  await expect(page.locator("#pov-combat")).toHaveAttribute("data-test-stationary","true");
+  await expect(page.locator("#pov-combat")).toBeHidden();
+  await expect(page.getByTestId("castle-resolution")).not.toBeEmpty();
+  await expect(page.getByTestId("castle-end-turn")).toBeFocused();
+  expect(JSON.parse((await snapshot(page,CASTLE_BLACK_KEY))!).index).toBe(2);
+  for (const [key,value] of Object.entries(seeded)) if (key !== CASTLE_BLACK_KEY) expect(await snapshot(page,key)).toBe(value);
 });

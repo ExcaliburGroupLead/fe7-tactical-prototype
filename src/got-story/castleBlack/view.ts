@@ -1,3 +1,5 @@
+import type { CombatClip } from "../../got-pov/combatPresentation";
+import { buildOriginalCombatClips } from "../../got-pov/originalCombatPresentation";
 import { createCheckpointGuard, STALE_CHECKPOINT } from "../checkpointGuard";
 import { orderedCheckpoint } from "../orderedCheckpoint";
 import { CASTLE_BLACK_CONTENT, CASTLE_BLACK_KEY, createCastleBlackLesson, isPracticeDestination, LESSONS } from "./lesson";
@@ -10,7 +12,7 @@ const instructions = [
   "Choose End Turn. This finishes the player phase. The practice bout ends here."
 ];
 
-export function mountCastleBlack(container: HTMLElement, onReturn: () => void, onDone: () => void): void {
+export function mountCastleBlack(container: HTMLElement, onReturn: () => void, onDone: () => void, play: (clips: readonly CombatClip[], done: () => void) => void): void {
   const guard = createCheckpointGuard({
     getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value),
     removeItem: key => localStorage.removeItem(key)
@@ -40,11 +42,11 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
       if (key) { elem.dataset.testid = key; elem.setAttribute("role", "status"); }
       section.append(elem); return elem;
     }
-    function button(parent: HTMLElement, caption: string, id: string, action: () => void, disabled = false) {
+    function button(parent: HTMLElement, caption: string, id: string, action: () => void | false, disabled = false) {
       const node = document.createElement("button"); node.type = "button"; node.textContent = caption; node.dataset.testid = id;
       node.disabled = disabled;
       node.onclick = () => {
-        try { action(); }
+        try { if (action() === false) return; }
         catch (error) { notice = error instanceof Error ? error.message : "That action could not be completed."; }
         if (section.isConnected) {
           render(id);
@@ -74,7 +76,7 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
           const usable = controller.mode === "idle" && at(jon.position) ||
             controller.mode === "move" && (index === 1 ? at(jon.position) : isPracticeDestination(controller, {x,y})) ||
             controller.mode === "target" && at(partner.position) && controller.targets().includes(partner.id);
-          const tile = button(board, name, `castle-tile-${x}-${y}`, () => controller.clickTile({x,y}), !usable);
+          const tile = button(board, name, `castle-tile-${x}-${y}`, () => { controller.clickTile({x,y}); }, !usable);
           tile.dataset.unit = at(jon.position) ? "jon" : at(partner.position) ? "recruit" : "";
           if (usable) tile.dataset.active = "true";
         }
@@ -91,9 +93,25 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
         const p = info("p", `Combat forecast. ${side("Jon", forecast.attacker)}. ${side("Watch recruit", forecast.defender)}.`, "castle-forecast");
         p.className = "castle-forecast";
         button(commands, "Confirm practice attack", "castle-confirm", () => {
-          controller.confirmCombat();
+          const before = controller.previewState();
+          const result = controller.confirmCombat();
           lastExchange = controller.state.log.filter(line => !/phase|turn/i.test(line)).slice(0, 3).join(" ");
           next();
+          render();
+          const focusNext = () => section.querySelector<HTMLButtonElement>('[data-testid="castle-end-turn"]')?.focus();
+          try {
+            const clips = buildOriginalCombatClips(before, controller.state, [result], "castle-practice", true);
+            if (clips.length) play(clips, focusNext);
+            else focusNext();
+          } catch {
+            // The practice was already committed. A presentation failure cannot roll it back.
+            const fallback = document.createElement("p");
+            fallback.setAttribute("role", "status");
+            fallback.textContent = "Practice resolved. The animation could not play.";
+            section.append(fallback);
+            focusNext();
+          }
+          return false;
         });
       }
       if (controller.mode !== "idle") button(commands, "Back", "castle-back", () => controller.cancel());
@@ -102,7 +120,7 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
     if (lastExchange) info("p", lastExchange, "castle-resolution");
     info("p", notice, "castle-save-status");
     if (saveFailed && notice === STALE_CHECKPOINT) button(section, "Reload saved practice", "castle-reload", () => {
-      section.remove(); mountCastleBlack(container, onReturn, onDone);
+      section.remove(); mountCastleBlack(container, onReturn, onDone, play);
     });
     else if (saveFailed) button(section, "Retry saving", "castle-retry", save);
     if (focus) section.querySelector<HTMLButtonElement>(`[data-testid="${focus}"]:not(:disabled)`)?.focus();
