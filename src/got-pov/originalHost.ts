@@ -1,6 +1,7 @@
 import { committedProgressionMessages } from "./progressionPresentation";
 import type { CombatClip } from "./combatPresentation";
 import { buildOriginalCombatClips } from "./originalCombatPresentation";
+import { COMPANY_TRIALS_SAVE_KEY } from "./companyTrialsCampaign";
 import { BattleController } from "../battleController";
 import { evaluateObjective } from "../rules/objectives";
 import type { GameState } from "../rules/types";
@@ -227,7 +228,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
         onExit: () => { this.leave(); this.options.onExit(); },
         presentAction: (before, after, results, done) => {
           try {
-            const isTrial = this.editionId === "company-trials-v2" || this.editionId === "fixed-v1";
+            const isTrial = this.service.saveKey === COMPANY_TRIALS_SAVE_KEY || this.service.saveKey === ORIGINAL_SAVE_KEY;
             const clips = buildOriginalCombatClips(before, after, results, `original-${++this.actionSequence}`, isTrial);
             if (!clips.length) return false;
             this.options.playClips(clips, done); return true;
