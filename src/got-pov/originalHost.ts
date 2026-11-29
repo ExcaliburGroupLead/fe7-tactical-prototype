@@ -149,6 +149,10 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
     // Continue also resumes a protected or quota-limited run during this session.
     this.hasResume = true;
     if (this.savingBlocked) { this.reportStatus(`Playing without saving; the unreadable ${this.label} save is preserved.`); return; }
+    this.persistCandidate(this.campaign);
+  }
+  /** Write through the same exact-byte guard before installing a replacement. */
+  private persistCandidate(campaign: T): boolean {
     let conflict = false;
     let written: string | undefined;
     const result = this.service.save({
@@ -161,10 +165,14 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
         }
         this.options.storage.setItem(key, value); written = value;
       }
-    }, this.campaign);
-    if (conflict) { this.reportConflict(); return; }
-    if (result.ok) { this.savedBytes = written; this.hasResume = true; this.loadError = ""; this.reportStatus(`Saved locally · ${this.label}.`); }
-    else this.reportStatus("Progress is only in this session; save failed.", result.message);
+    }, campaign);
+    if (conflict) { this.reportConflict(); return false; }
+    if (result.ok) {
+      this.savedBytes = written; this.hasResume = true; this.loadError = ""; this.reportStatus(`Saved locally · ${this.label}.`);
+      return true;
+    }
+    this.reportStatus("Progress is only in this session; save failed.", result.message);
+    return false;
   }
   save() {
     if (this.campaign.screen === "battle") this.campaign = this.service.update(this.campaign, this.controller.state);
@@ -186,6 +194,13 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
   reset() {
     this.destroyView(); this.lastProgression = []; this.campaign = this.service.create(); this.controller = this.service.controller(this.campaign);
     this.recovery = this.savingBlocked = false; this.loadError = ""; this.notifySave();
+  }
+  resetVerified(): boolean {
+    const candidate = this.service.create(), controller = this.service.controller(candidate);
+    if (!this.persistCandidate(candidate)) return false;
+    this.destroyView(); this.lastProgression = []; this.campaign = candidate; this.controller = controller;
+    this.recovery = this.savingBlocked = false; this.loadError = "";
+    return true;
   }
   /** Leave after snapshotting the original rollback anchor, not a UI preview. */
   leave() {
@@ -254,7 +269,11 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
       this.text(panel, "The saved data could not be read or validated and has not been changed. Older editions also remain untouched.");
       this.button(panel, "Retry loading", () => this.load());
       this.button(panel, "Continue without saving", () => { this.recovery = false; this.hasResume = true; this.reportStatus("Playing without saving; unreadable data preserved."); });
-      this.button(panel, "Replace invalid save", () => this.options.confirm("Replace invalid save?", `Replace only the unreadable ${this.label} campaign with a new one? Other edition saves stay unchanged.`, this.prepareReplacement(() => { this.reset(); this.options.onScreenChange(); }, [], true)));
+      this.button(panel, "Replace invalid save", () => this.options.confirm("Replace invalid save?", `Replace only the unreadable ${this.label} campaign with a new one? Other edition saves stay unchanged.`, this.prepareReplacement(() => {
+        if (this.service.saveKey === ORIGINAL_SAVE_KEY) this.resetVerified();
+        else this.reset();
+        this.options.onScreenChange();
+      }, [], true)));
       return;
     }
     this.text(panel, `${this.name} · Trial ${this.stage + 1} of 3`, "h2");

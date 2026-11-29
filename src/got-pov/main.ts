@@ -301,12 +301,14 @@ function prepareNewCampaign(): () => void {
     : () => newCampaign();
 }
 function newCampaign(confirmed = false) {
-  if (isRelease && !confirmed) {
-    if (!fixedOriginalHost?.canSaveCurrent()) {
+  if (isRelease) {
+    if (!confirmed && !fixedOriginalHost?.canSaveCurrent()) {
       confirm("Start a new campaign?", "Replace the current fixed-v1 Company Trials campaign? Story, tutorial and other edition saves remain unchanged.", prepareNewCampaign());
       return;
     }
-
+    // A verified trial reset is independent of story/archive storage. Do not
+    // leave the current battle, change routes or discard state if it failed.
+    if (!fixedOriginalHost?.resetVerified()) return;
   }
   originalHost?.leave(); originalHost = fixedOriginalHost; originalHost?.setReducedMotion(reducedMotion);
   leaveStory();
@@ -316,8 +318,8 @@ function newCampaign(confirmed = false) {
   }
   canonicalMode = isRelease;
   saveKey = isRelease ? POV_FE7_SAVE_KEY : POV_SAVE_KEY;
-  originalHost?.reset();
-  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = !isRelease; archivedPrologue = false; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
+  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = !isRelease; archivedPrologue = false; prologueFrame = undefined; recovery = false; autosaveBlocked = false;
+  if (!isRelease) persist();
 }
 function openProgression(reset = false) {
   if (!progressionHost) return;

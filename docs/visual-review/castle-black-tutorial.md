@@ -36,7 +36,7 @@ The first full fight remains High Road, which is not included here.
   Prologue and drill writes use the existing sequential checkpoint guard.
   Browser storage is local, not a cross-tab lock or a cross-device save service.
 
-Review package: SHA-256 `565142b7c2fb3acf500ad03965eab5543c8992bbf5a16759244478aeb8c065ad`.
+Review package: SHA-256 `87213ecc0740fbf3bb5fd8a794c75698eef5c6006373037895be60d325c36ae1`.
 There are 143 built production files and 147 allowlisted served routes. The
 new tutorial uses DOM/CSS, not new art. No hosting or device/Safari acceptance.
 
@@ -53,3 +53,16 @@ desktop/touch trial/archive isolation cases. All 147 served HTTP payloads
 matched their manifest and 112 runtime PNGs matched the prior combined
 build. The local static mirror has 148 files including its entry page.
 The mirror is not hosted and no merge or deployment was done.
+
+On a fixed-v1 Company Trials reset, install the fresh briefing only after the
+existing single-key save guard verifies the write. Quota failure or a newer
+checkpoint leaves the current in-memory battle and old stored bytes intact.
+This replaces the former accidental dependency on writing a forest tutorial
+checkpoint first. A successful explicit reset changes only the fixed-v1 slot.
+
+Both Chromium modes passed 12 final packaged checks across failed and
+successful verified reset, concurrent tactical update, untouched archive,
+Castle Black handoff/resume, and the actual fixed-trial swing/miss. The
+preceding identical-story package also passed the full opening and directed
+Winterfell routes on desktop and emulated touch, and all eight animation
+cases. The final lifecycle patch did not change story or animation logic.

@@ -337,6 +337,8 @@ test("release storage failures and corrupt data report recovery without replacin
   await activate(button(page, "Save game"));
   const committed = await rawSave(page);
   const old = await legacy(page);
+  const archived = "older interactive tutorial bytes";
+  await page.evaluate(({key,value}) => localStorage.setItem(key,value), {key:TUTORIAL,value:archived});
   // Fault the isolated context's storage API, not the game's campaign state.
   await page.evaluate(() => { Storage.prototype.setItem = function () { throw new DOMException("Storage full", "QuotaExceededError"); }; });
   await activate(button(page, "Save game"));
@@ -346,11 +348,17 @@ test("release storage failures and corrupt data report recovery without replacin
   await chooseDialog(page, "Confirm");
   await screen(page, "battle");
   expect(await rawSave(page)).toBe(committed);
+  expect(await page.evaluate(key=>localStorage.getItem(key),TUTORIAL)).toBe(archived);
   await page.reload();
   await continueGame(page, "battle");
   await activate(button(page, "Save game"));
   await expect(page.locator("#pov-save-error")).toBeEmpty();
   expect(await legacy(page)).toEqual(old);
+  await activate(page.locator("#pov-new")); await chooseDialog(page, "Confirm");
+  await screen(page, "briefing");
+  expect(await rawSave(page)).not.toBe(committed);
+  expect((await campaign(page)).screen).toBe("briefing");
+  expect(await page.evaluate(key=>localStorage.getItem(key),TUTORIAL)).toBe(archived);
 
   const broken = "{corrupt release checkpoint";
   // Only invalid bytes are supplied for this explicit recovery edge case.
