@@ -1,7 +1,7 @@
 # Game reference directory
 
 A durable, searchable index of game repositories and related links shared by the owner.
-Last catalog update: 2026-11-28. This directory records 25 repository entries (including an owner fork) and 7 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
+Last catalog update: 2026-11-29. This directory records 25 repository entries (including an owner fork) and 7 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
 
 ## Search
 
@@ -353,13 +353,14 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 - Possible use: Reference for a reusable tactical RPG presentation layer, independent of combat, movement and turn rules.
 - Tags: pixel art, rendering, sprite stacking, tactical RPG.
 - Related implementation: [Sprite Stacking Renderer draft PR](https://github.com/ExcaliburGroupLead/Experiments-/pull/13), not integrated into the game.
-- Evidence: Article reviewed 2026-11-19. The separate renderer draft reports 36 passing local Node tests; browser QA and measured performance benchmarks are still pending.
+- Evidence: Article reviewed 2026-11-19. Standalone renderer review on 2026-11-27: 59 Node tests, Chromium desktop and 390 px emulated touch, and exact-pixel checks for authored PNG import. The pinned benchmark measured about 60 callback FPS through 50 props and 52.6 at 100 on its test host; no physical-device or GoT integration result. [Pinned standalone review and benchmark](https://github.com/ExcaliburGroupLead/Experiments-/blob/92ec516f30f77b18316610531f0e52210e1db7c5/packages/sprite-stack/docs/review/README.md).
 
 ### Willowmere
 
 - Source: https://x.com/zer0point_eth/status/2118636210474119276 ; https://willowmere-nu.vercel.app/
 - Status: repository-unresolved; license: Unknown.
-- Browser game reference reported as Three.js.
+- Cozy browser 3D pixel-art game. The creator describes code-generated visuals in HTML and JavaScript, iterating on each visual element separately, and a separate art and animation pass. The rendering library is unverified.
+- Evidence: Original source review on 2026-11-06; creator's post linking the exact demo checked 2026-11-29. Not installed or runtime tested. [Creator's write-up](https://www.reddit.com/r/ClaudeCode/comments/1wxhftq/i_let_opus_55_iterate_on_this_cozy_3d_pixel_art/).
 - Possible use: Study visual presentation only until repository and asset permissions are verified.
 - Demo: https://willowmere-nu.vercel.app/ . No verified source repository or license.
 
