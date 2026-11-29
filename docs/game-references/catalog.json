@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-28",
+  "updated_on": "2026-11-29",
   "scope": "Game repositories and related references shared by the owner, recovered from conversation and existing project research. Not an exhaustive web directory or blanket adoption approval.",
   "entries": [
     {
@@ -578,7 +578,7 @@
       "reviewed_commit": null,
       "license": "Article and example asset reuse rights not assessed.",
       "license_source": null,
-      "evidence": "Article reviewed 2026-11-19. The separate renderer draft reports 36 passing local Node tests; browser QA and measured performance benchmarks are still pending.",
+      "evidence": "Article reviewed 2026-11-19. Standalone renderer review on 2026-11-27: 59 Node tests, Chromium desktop and 390 px emulated touch, and exact-pixel checks for authored PNG import. The pinned benchmark measured about 60 callback FPS through 50 props and 52.6 at 100 on its test host; no physical-device or GoT integration result.",
       "summary": "Explains how to render offset pixel-art slices to give props apparent 3D volume.",
       "possible_use": "Reference for a reusable tactical RPG presentation layer, independent of combat, movement and turn rules.",
       "tags": [
@@ -590,7 +590,8 @@
       "status": "reference-site",
       "notes": [
         "Shared 2026-11-17 for the current and future games.",
-        "Related implementation (draft, not integrated): https://github.com/ExcaliburGroupLead/Experiments-/pull/13"
+        "Related implementation (draft, not integrated): https://github.com/ExcaliburGroupLead/Experiments-/pull/13",
+        "Pinned standalone renderer review and benchmark: https://github.com/ExcaliburGroupLead/Experiments-/blob/92ec516f30f77b18316610531f0e52210e1db7c5/packages/sprite-stack/docs/review/README.md"
       ]
     },
     {
@@ -777,18 +778,19 @@
       "repository_url": null,
       "source_urls": [
         "https://x.com/zer0point_eth/status/2118636210474119276",
-        "https://willowmere-nu.vercel.app/"
+        "https://willowmere-nu.vercel.app/",
+        "https://www.reddit.com/r/ClaudeCode/comments/1wxhftq/i_let_opus_55_iterate_on_this_cozy_3d_pixel_art/"
       ],
       "added_on": "2026-11-06",
       "reviewed_on": "2026-11-06",
       "reviewed_commit": null,
       "license": "Unknown",
       "license_source": null,
-      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
-      "summary": "Browser game reference reported as Three.js.",
+      "evidence": "Original source review on 2026-11-06; creator's post linking the exact demo checked 2026-11-29. Not installed or runtime tested.",
+      "summary": "Cozy browser 3D pixel-art game. The creator describes code-generated visuals in HTML and JavaScript, iterating on each visual element separately, and a separate art and animation pass. The rendering library is unverified.",
       "possible_use": "Study visual presentation only until repository and asset permissions are verified.",
       "tags": [
-        "three.js",
+        "3d pixel art",
         "visual-reference"
       ],
       "status": "repository-unresolved",
