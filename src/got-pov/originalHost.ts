@@ -227,7 +227,8 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
         onExit: () => { this.leave(); this.options.onExit(); },
         presentAction: (before, after, results, done) => {
           try {
-            const clips = buildOriginalCombatClips(before, after, results, `original-${++this.actionSequence}`);
+            const isTrial = this.editionId === "company-trials-v2" || this.editionId === "fixed-v1";
+            const clips = buildOriginalCombatClips(before, after, results, `original-${++this.actionSequence}`, isTrial);
             if (!clips.length) return false;
             this.options.playClips(clips, done); return true;
           } catch (error) {

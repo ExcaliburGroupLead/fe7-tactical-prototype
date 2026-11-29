@@ -1,4 +1,5 @@
 import { combatDuration, combatFrame, combatQueueLabel, combatStrikeLabel, type CombatClip, type CombatFrame } from "./combatPresentation";
+import { trialFigureMarkup, type PixelPose } from "./trialPixelPoses";
 import type { BattleUnit } from "./types";
 import "./combatPlayer.css";
 
@@ -16,6 +17,7 @@ export interface CombatPlayerOptions {
   /** Explicit content binding only; never infer identity from a class or costume. */
   spriteFor?(unit: BattleUnit): CombatSprite | undefined;
   onComplete(): void;
+  onError?(): void;
   onBusyChange?(busy: boolean): void;
 }
 
@@ -95,6 +97,7 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
       <div id="pov-combat-target" class="combat-fighter combat-fighter-target"><div class="combat-facing"></div></div>
       <div id="pov-combat-projectile" class="combat-projectile" hidden><svg viewBox="0 0 52 14"><path d="M1 7 H47 M39 1 L49 7 L39 13 M8 3 L13 7 L8 11" fill="none" stroke="#e6dec0" stroke-width="3"/></svg></div>
       <div id="pov-combat-impact" class="combat-impact" hidden><svg viewBox="0 0 80 80"><path d="M7 57 L64 8 L30 57 L73 34 L37 72" fill="none" stroke="#f0ddb5" stroke-width="5"/><path d="M5 22 L18 28 M58 64 L72 70 M66 4 L69 15" stroke="#cbb06e" stroke-width="3"/></svg></div>
+      <div class="combat-trial-trail" hidden><svg viewBox="0 0 32 24" shape-rendering="crispEdges"><path fill="#b5d8df" d="M2 2h12v2h7v3h5v4h3v6h-2v-4h-4v-3h-6V7h-7V5H2z"/><path fill="#eff2d9" d="M9 4h10v2h6v3h4v4h2v5h-2v-4h-3v-4h-5V8h-6V6H9z"/></svg></div>
       <div id="pov-combat-care" class="combat-care" hidden><span class="combat-bandage"></span><span class="combat-care-plus">+</span></div>
       <div id="pov-combat-amount" class="combat-amount"></div>
     </div>
@@ -108,6 +111,7 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
   const targetFacing = targetFigure.querySelector<HTMLElement>(".combat-facing")!;
   const arena = node(".combat-arena"), projectile = node("#pov-combat-projectile"), impact = node("#pov-combat-impact"), care = node("#pov-combat-care");
   const amount = node("#pov-combat-amount"), status = node("#pov-combat-status");
+  const trail = node(".combat-trial-trail");
   let queue: CombatClip[] = [];
   let current = 0;
   let playing = false;
@@ -155,7 +159,15 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
   function mountClip(clip: CombatClip) {
     mountedClip = clip.id;
     announcedStage = "";
-    mountFigure(actorFacing, clip.actor); mountFigure(targetFacing, clip.target);
+    actorFacing.dataset.pixelPose = ""; targetFacing.dataset.pixelPose = "";
+    region.dataset.trialPixel = String(!!clip.trialPixel);
+    region.dataset.reverse = String(!!clip.trialPixel && clip.actor.team === "enemy");
+    if (clip.trialPixel) {
+      boundSprites.delete(actorFacing); boundSprites.delete(targetFacing);
+      actorFigure.dataset.sprite = targetFigure.dataset.sprite = "false";
+    } else {
+      mountFigure(actorFacing, clip.actor); mountFigure(targetFacing, clip.target);
+    }
     for (const [side, unit] of [["actor", clip.actor], ["target", clip.target]] as const) {
       node(`#pov-combat-${side}-role`).textContent = `${unit.team === "player" ? "Ally" : "Opponent"} · ${roleOf(unit) === "medic" ? "Care" : roleOf(unit) === "bow" ? "Ranged" : "Melee"}`;
       node(`#pov-combat-${side}-name`).parentElement!.dataset.team = unit.team;
@@ -168,7 +180,9 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     node("#pov-combat-sequence").textContent = combatQueueLabel(queue, current);
     const strike = node("#pov-combat-strike");
     strike.hidden = !clip.strikeRole;
-    strike.textContent = clip.strikeRole ? combatStrikeLabel(clip) : "";
+    strike.textContent = clip.strikeRole
+      ? clip.trialPixel ? clip.strikeRole === "counter" ? "Counterattack" : clip.strikeRole === "followup" ? "Follow-up" : "Opening attack"
+      : combatStrikeLabel(clip) : "";
     if (clip.strikeRole) {
       region.dataset.strikeRole = clip.strikeRole; region.dataset.exchangeId = clip.exchangeId;
     } else {
@@ -178,12 +192,85 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     region.dataset.ranged = String(clip.ranged); region.dataset.defeated = String(clip.defeated);
   }
 
+  function renderTrialFrame(clip: CombatClip, frame: CombatFrame, visual: NonNullable<CombatClip["trialPixel"]>) {
+    const { progress, stage } = frame;
+    const result = stage === "impact" || stage === "recover" || stage === "complete";
+    const bow = visual.actor === "bow", thrust = visual.actor === "lance";
+    const miss = clip.hit === false, blocked = !miss && clip.amount === 0;
+    const direction = clip.actor.team === "enemy" ? -1 : 1;
+    const actorPose: PixelPose = reduced || stage === "complete" ? "ready"
+      : stage === "prepare" ? progress < .06 ? "ready" : "windup"
+      : stage === "strike" ? progress < .32 ? "stride" : progress < .42 && !bow && !thrust ? "swing" : "extend"
+      : stage === "impact" && progress < .59 ? "extend" : "recover";
+    const targetPose: PixelPose = reduced || !result ? "ready"
+      : clip.defeated ? "down" : stage !== "impact" ? "ready" : miss ? "dodge" : blocked ? "ready" : "hurt";
+    function pixel(facing: HTMLElement, unit: BattleUnit, weapon: typeof visual.target, pose: PixelPose, released = false) {
+      const key = pose + String(released);
+      if (facing.dataset.pixelPose === key) return;
+      facing.innerHTML = trialFigureMarkup(unit, weapon, pose, released);
+      facing.dataset.pixelPose = key;
+    }
+    pixel(actorFacing, clip.actor, visual.actor, actorPose, !reduced && (progress >= .34 && progress < .94));
+    pixel(targetFacing, clip.target, visual.target, targetPose);
+    actorFigure.dataset.pose = actorPose; targetFigure.dataset.pose = targetPose;
+
+    // Work in arena coordinates, keeping each side on its own lane for counters.
+    const width = actorFigure.offsetWidth;
+    const actorX = actorFigure.offsetLeft + width / 2, targetX = targetFigure.offsetLeft + width / 2;
+    const gap = Math.abs(targetX - actorX);
+    const reach = Math.max(0, gap - width * (miss ? .62 : .53));
+    const approach = progress < .2 ? -width * .06 * clamp(progress / .10) :
+      progress < .42 ? lerp(-width * .06, reach, (progress - .2) / .22) :
+      progress < .62 ? reach : lerp(reach, 0, (progress - .62) / .34);
+    const recoil = stage === "impact" ? (miss ? 13 : clip.amount > 0 ? 9 : 0) : 0;
+    actorFigure.style.transform = reduced || bow ? "none" : `translateX(${Math.round(direction * approach)}px)`;
+    targetFigure.style.transform = reduced || !recoil ? "none" : `translateX(${direction * recoil}px)`;
+    targetFigure.style.opacity = clip.defeated && result ? (reduced ? ".45" : ".65") : "1";
+
+    projectile.hidden = reduced || !bow || progress < .34 || progress >= (miss ? .60 : .48);
+    if (!projectile.hidden) {
+      const tip = targetX + direction * (miss ? width * .25 : -width * .08);
+      const x = lerp(actorX + direction * width * .42, tip, (progress - .34) / (miss ? .26 : .14));
+      projectile.style.transform = `translateX(${Math.round(x - projectile.offsetWidth / 2)}px) scaleX(${direction})`;
+    }
+    const below = (value: number, span: number) => Math.round(value - span / 2);
+    trail.hidden = reduced || bow || thrust || progress < .32 || progress >= .49;
+    if (!trail.hidden) {
+      trail.style.left = `${below(actorX + direction * (approach + width * .49), trail.offsetWidth)}px`;
+      trail.style.transform = `scaleX(${direction})`;
+    }
+    impact.hidden = reduced || stage !== "impact" || miss;
+    if (!impact.hidden) {
+      impact.style.left = `${below(targetX - direction * width * .11, impact.offsetWidth)}px`;
+      impact.style.opacity = String(1 - .62 * clamp((progress - .48) / .21));
+    }
+    care.hidden = true;
+    amount.hidden = !result;
+    amount.textContent = miss ? "MISS" : blocked ? "NO DAMAGE" : `−${clip.amount}`;
+    amount.className = `combat-amount${miss || blocked ? " combat-amount-word" : ""}`;
+    if (result) amount.style.left = `${below(targetX, amount.offsetWidth)}px`;
+    amount.style.transform = "none";
+    if (announcedStage !== stage) {
+      announcedStage = stage;
+      if (stage !== "recover") {
+        const outcome = miss ? `${clip.actor.name} missed ${clip.target.name}.`
+          : blocked ? `${clip.actor.name} hit ${clip.target.name} for no damage.`
+          : `${clip.critical ? "Critical hit! " : ""}${clip.target.name} takes ${clip.amount} damage.${clip.defeated ? " Down." : ""}`;
+        status.textContent = result ? outcome
+          : stage === "prepare" ? `${clip.actor.name} ${bow ? "draws the bow" : thrust ? "sets the lance" : "winds up"}.`
+          : `${clip.actor.name} ${bow ? "releases an arrow" : thrust ? "thrusts" : "swings"}.`;
+      }
+    }
+  }
+
   function renderFrame(clip: CombatClip, frame: CombatFrame) {
     if (mountedClip !== clip.id) mountClip(clip);
     region.dataset.stage = frame.stage;
     region.dataset.reducedMotion = String(reduced);
     actorFigure.dataset.action = frame.actorAction; targetFigure.dataset.action = frame.targetAction;
     setHP("#pov-combat-target-hp", frame.displayTargetHp, clip.target.maxHp);
+    if (clip.trialPixel) { renderTrialFrame(clip, frame, clip.trialPixel); return; }
+    delete actorFigure.dataset.pose; delete targetFigure.dataset.pose; trail.hidden = true;
     pose(actorFacing, reduced ? "ready" : frame.actorAction);
     pose(targetFacing, reduced ? "ready" : frame.targetAction);
     const hit = frame.stage === "impact" || frame.stage === "recover" || frame.stage === "complete";
@@ -235,16 +322,16 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     }
   }
 
-  function finish(token: number) {
+  function finish(token: number, failed = false) {
     if (destroyed || token !== generation || !playing) return;
     cancelAnimationFrame(request); request = 0;
     const final = queue[queue.length - 1]; current = queue.length - 1;
     try {
       if (final) renderFrame(final, combatFrame(final, combatDuration(final, reduced), reduced));
-    } catch { status.textContent = "Combat resolved. The committed encounter is ready."; }
+    } catch { failed = true; status.textContent = "Combat resolved. The committed encounter is ready."; }
     playing = false; hiddenAt = null;
     region.dataset.busy = "false"; skipButton.disabled = true;
-    try { options.onBusyChange?.(false); }
+    try { if (failed) options.onError?.(); options.onBusyChange?.(false); }
     finally { if (!destroyed && token === generation) options.onComplete(); }
   }
 
@@ -264,7 +351,7 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
       request = requestAnimationFrame(next => tick(next, token));
     } catch {
       // Canonical gameplay is already committed; a visual failure must release input.
-      finish(token);
+      finish(token, true);
     }
   }
 
@@ -289,7 +376,7 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
       region.scrollIntoView({ block: "nearest", behavior: "instant" });
       options.onBusyChange?.(true);
       if (token === generation && playing && hiddenAt === null) request = requestAnimationFrame(time => tick(time, token));
-    } catch { finish(token); }
+    } catch { finish(token, true); }
   }
   function visibility() {
     if (!playing || destroyed) return;

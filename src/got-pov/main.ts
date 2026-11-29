@@ -135,11 +135,16 @@ const originalHostOptions: HostOptions = {
   onScreenChange: () => render(),
   onExit: () => safely(returnHome),
   playClips: (clips, done) => {
+    root.querySelector("#pov-animation-error")!.textContent = "";
     originalPlaybackDone = done;
-    combatPlayer.play(clips, reducedMotion);
+    // Arm the lock before play: an immediate rendering failure can finish synchronously.
     view.inert = true;
     document.body.dataset.povPlayback = "playing";
-    requestAnimationFrame(() => root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true }));
+    try { combatPlayer.play(clips, reducedMotion); }
+    catch (error) { cancelPlayback(); throw error; }
+    requestAnimationFrame(() => {
+      if (combatPlayer.isPlaying()) root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true });
+    });
   },
   cancelPresentation: () => { originalPlaybackDone = undefined; combatPlayer.cancel(); view.inert = false; },
   confirm
@@ -155,6 +160,9 @@ root.querySelector("#pov-help-close")?.addEventListener("click", () => helpDialo
 const motionControl = root.querySelector<HTMLInputElement>("#pov-reduced-motion")!;
 motionControl.checked = reducedMotion;
 const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-combat-host")!, {
+  onError: () => {
+    root.querySelector("#pov-animation-error")!.textContent = "The action resolved, but its animation could not play. Your committed game state is preserved.";
+  },
   onComplete: () => {
     const done = originalPlaybackDone; originalPlaybackDone = undefined;
     view.inert = false; done?.();
