@@ -1,6 +1,6 @@
 import { createCheckpointGuard, STALE_CHECKPOINT, UNREADABLE_CHECKPOINT, type CheckpointComparison } from "./checkpointGuard";
 import { STORY_BACK, STORY_CONTENT, STORY_NEXT, type StoryChapter } from "./bridge";
-import { STORY_SAVE_KEYS, loadStorySave, saveStoryGame, type StorySaveStorage, type StoryLoadResult, type StorySaveResult } from "./persistence";
+import { STORY_SAVE_KEYS, loadStorySave, saveStoryGame, type StorySaveSlot, type StorySaveStorage, type StoryLoadResult, type StorySaveResult } from "./persistence";
 import { CLIMB_INDEX } from "../got-secrets/story";
 import "./adapter.css";
 
@@ -19,7 +19,7 @@ export interface StoryAdapterPersistence {
   climbResumeMessage?: string;
   climbSaveMessage?: string;
 }
-interface AdapterOptions { chapter: StoryChapter; model: ChapterModel; restart(): void; persistence?: StoryAdapterPersistence }
+interface AdapterOptions { chapter: StoryChapter; slot?: StorySaveSlot; model: ChapterModel; restart(): void; persistence?: StoryAdapterPersistence }
 export interface StoryAdapter {
   readonly integrated: boolean;
   update(ready: boolean): void;
@@ -30,7 +30,7 @@ export interface StoryAdapter {
   destroy(): void;
 }
 
-export function installStoryAdapter({ chapter, model, restart, persistence }: AdapterOptions): StoryAdapter {
+export function installStoryAdapter({ chapter, slot = chapter, model, restart, persistence }: AdapterOptions): StoryAdapter {
   let integrated = false;
   try { integrated = new URLSearchParams(location.search).get("integrated") === "1" &&
     window.parent !== window && location.origin !== "null" && window.parent.location.origin === location.origin; }
@@ -62,8 +62,8 @@ export function installStoryAdapter({ chapter, model, restart, persistence }: Ad
     <button type="button" id="story-recovery-replace">Replace checkpoint</button></div>`;
   document.body.append(confirmation);
   let pendingRestart: (() => void) | undefined;
-  const guard = createCheckpointGuard(storage, STORY_SAVE_KEYS[chapter]);
-  const loaded = persistence ? persistence.load() : guard.load(observed => loadStorySave(observed, chapter));
+  const guard = createCheckpointGuard(storage, STORY_SAVE_KEYS[slot]);
+  const loaded = persistence ? persistence.load() : guard.load(observed => loadStorySave(observed, slot));
   const compare = () => persistence ? persistence.compare() : guard.compare();
   let retryAction: (() => void) | undefined;
   let stale = false;
@@ -78,7 +78,7 @@ export function installStoryAdapter({ chapter, model, restart, persistence }: Ad
   if (loaded.status === "valid") {
     model.restore(loaded.checkpoint.passageIndex);
     status.textContent = model.index === -1 ? "Chapter ready. Progress saves in this browser." :
-      chapter === "secrets" && model.index === CLIMB_INDEX ?
+      slot === "secrets" && model.index === CLIMB_INDEX ?
         (persistence?.climbResumeMessage ?? "Resumed at the tower. Climbing and listening restart from the ground after reload; no partial exchanges are saved.") :
         "Resumed your saved chapter passage. Progress saves in this browser.";
   } else if (loaded.status === "missing") status.textContent = "Chapter progress saves in this browser. Other campaign saves are kept separate.";
@@ -158,9 +158,9 @@ export function installStoryAdapter({ chapter, model, restart, persistence }: Ad
     const explicitlyReplacing = replaceInvalid;
     replaceInvalid = false; // A destructive grant is single-use, even if the write fails.
     const result = persistence ? persistence.save(model.index, { replaceInvalid: explicitlyReplacing }) :
-      guard.write(observed => saveStoryGame(observed, chapter, model.index, { replaceInvalid: explicitlyReplacing }));
+      guard.write(observed => saveStoryGame(observed, slot, model.index, { replaceInvalid: explicitlyReplacing }));
     if (result.ok) {
-      status.textContent = chapter === "secrets" && model.index === CLIMB_INDEX ?
+      status.textContent = slot === "secrets" && model.index === CLIMB_INDEX ?
         (persistence?.climbSaveMessage ?? "Tower passage saved. Balconies and heard exchanges last for this visit; reload restarts this climb and conversation.") :
         "Chapter passage saved in this browser. Tactical progress is unchanged.";
       retryAction = undefined; retry.hidden = true; replace.hidden = true;

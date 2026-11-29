@@ -10,7 +10,7 @@ const saved = async (p:Page,k:string) => JSON.parse((await raw(p,k))!);
 const chapterLabel={wolves:"Wolves of Winterfell",tutorial:"The Others Return · tutorial",tower:"Winterfell Secrets",legacy:"Winterfell Secrets"};
 type Chapter=keyof typeof key;
 async function open(p:Page,chapter:Chapter) {
-  await p.goto("/got-game.html"+(chapter==="legacy"?"?tower=legacy":""));
+  await p.goto("/got-game.html"+(chapter==="legacy"?"?tower=legacy":chapter==="tower"?"?tower=canonical":""));
   await press(p.getByRole("button",{name:chapterLabel[chapter],exact:true}));
   const f=p.frameLocator(chapter==="tutorial"?"#pov-prologue-frame":"#pov-story-frame");
   await expect(f.locator("body")).toHaveAttribute("data-stage",/title|climb|.+/);

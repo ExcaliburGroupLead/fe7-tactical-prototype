@@ -9,7 +9,7 @@ const topics = [
 ] as const;
 type Topic=typeof topics[number];
 async function open(page:Page,t:Topic,begin=true) {
-  await page.goto("/got-game.html");
+  await page.goto("/got-game.html"+(t.kind==="tower"?"?tower=canonical":""));
   await press(page.getByRole("button",{name:t.name,exact:true}));
   const f=page.frameLocator(t.kind==="forest"?"#pov-prologue-frame":"#pov-story-frame");
   if(begin){await expect(f.locator("#begin")).toBeEnabled({timeout:25000});await press(f.locator("#begin"));}

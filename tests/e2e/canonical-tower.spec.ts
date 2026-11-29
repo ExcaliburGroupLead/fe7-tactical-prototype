@@ -81,7 +81,7 @@ const test = base.extend<{ game: Page }>({
       if (response.status() >= 400 && /\.(?:html|ts|js|css|png|webp|jpe?g)(?:\?|$)/i.test(response.url()))
         failures.push(`${response.status()} ${response.url()}`);
     });
-    await page.goto("/got-game.html");
+    await page.goto("/got-game.html?tower=canonical");
     await screen(page, "home");
     if (test.info().project.use.hasTouch) expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
     await use(page);
@@ -157,7 +157,7 @@ async function earnOtherSaves(page: Page) {
   expect(await raw(page)).toBeNull();
   await home(page);
   const sentinels = await Promise.all(otherKeys.map(key => raw(page, key)));
-  await page.goto("/got-game.html");
+  await page.goto("/got-game.html?tower=canonical");
   await screen(page, "home");
   return async () => {
     for (const [index, key] of otherKeys.entries())

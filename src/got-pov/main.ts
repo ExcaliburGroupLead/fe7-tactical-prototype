@@ -16,7 +16,7 @@ import { RELEASE_TUTORIAL_SAVE_KEY, loadTutorialSave, saveTutorialGame } from ".
 import { TIMELINE } from "../got-prologue/model";
 import { initialTutorialProgress } from "../got-prologue/tutorial";
 import { readPrologueMessage } from "./prologueBridge";
-import { readStoryMessage, type StoryChapter } from "../got-story/bridge";
+import { readStoryMessage, SECRETS_DIRECTED_SAVE_KEY, type StoryChapter } from "../got-story/bridge";
 import type { BattleState, PlayerId, Point, PovState } from "./types";
 
 type Mode = "idle" | "move" | "command" | "attack-target" | "attack-confirm" | "heal-target" | "heal-confirm" | "interact-confirm";
@@ -65,8 +65,14 @@ if (encounterEntry) {
 }
 let opening = !encounterEntry;
 let prologueFrame: HTMLIFrameElement | undefined;
-const legacyTowerEntry = new URLSearchParams(location.search).get("tower") === "legacy";
-let storyTowerLegacy = legacyTowerEntry;
+type TowerEdition = "canonical" | "legacy";
+const requestedTower = new URLSearchParams(location.search).get("tower");
+const towerArchiveEntry: TowerEdition | undefined = requestedTower === "canonical" || requestedTower === "legacy" ? requestedTower : undefined;
+const ARCHIVED_TOWER_KEYS: Record<TowerEdition, string> = { canonical: "got-story:secrets-canonical:save:v1", legacy: "got-story:secrets:save:v1" };
+let storyTowerArchive: TowerEdition | undefined;
+function checkpointPresent(key: string): boolean {
+  try { return storage.getItem(key) !== null; } catch { return true; } // Keep recovery routes findable if storage is temporarily unavailable.
+}
 let storyChapter: StoryChapter | "workshop" | undefined;
 let storyFrame: HTMLIFrameElement | undefined;
 let lastStoryChapter: StoryChapter | undefined;
@@ -75,8 +81,8 @@ try {
   if (saved === "wolves" || saved === "secrets") lastStoryChapter = saved;
 } catch { /* Chapter navigation still works without storage. */ }
 function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
-function openStory(chapter: StoryChapter | "workshop", legacyTower = legacyTowerEntry) {
-  storyTowerLegacy = chapter === "secrets" && legacyTower;
+function openStory(chapter: StoryChapter | "workshop", archive = towerArchiveEntry) {
+  storyTowerArchive = chapter === "secrets" ? archive : undefined;
   originalHost?.leave();
   clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
   storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
@@ -595,7 +601,7 @@ function renderPrologue() {
 function renderStory() {
   if (storyFrame?.isConnected) return;
   view.replaceChildren();
-  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerLegacy ? " · legacy climb" : ""}` : "Combat visual workshop";
+  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerArchive ? ` · archived ${storyTowerArchive === "legacy" ? "climb" : "grid"}` : ""}` : "Combat visual workshop";
   const panel = card(view, title); panel.classList.add("pov-prologue-card");
   paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
   const navigation = document.createElement("nav"); navigation.className = "pov-story-toolbar"; panel.append(navigation);
@@ -604,8 +610,8 @@ function renderStory() {
   storyFrame = document.createElement("iframe"); storyFrame.id = "pov-story-frame";
   storyFrame.title = title;
   const page = storyChapter === "wolves" ? "wolves-of-winterfell.html" : storyChapter === "secrets" ? "winterfell-secrets.html" : "got-visual.html";
-  if (storyTowerLegacy) paragraph(panel, "Legacy physics prototype. This separate edition keeps its original climb and saves; it does not use the restored tactical movement rules.", "pov-muted");
-  storyFrame.src = `./${page}?integrated=1${storyTowerLegacy ? "&tower=legacy" : ""}`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
+  if (storyTowerArchive) paragraph(panel, "Archived prototype. Its original controls and checkpoint are separate from the directed story chapter.", "pov-muted");
+  storyFrame.src = `./${page}?integrated=1${storyTowerArchive ? `&tower=${storyTowerArchive}` : ""}`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
 }
 
 function renderBattle() {
@@ -756,11 +762,17 @@ function renderHome() {
   paragraph(panel, "Progress saves automatically in this browser. Preview the attack before committing; cancel spends nothing. Saves remain tied to this browser profile and address.", "pov-muted");
   const chapters = card(view, "Story chapters & character art"); chapters.id = "pov-story-menu-panel";
   paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets, then return to Company Trials. The authored cast and story outcomes stay separate from the neutral tactical training company.");
-  if (lastStoryChapter) button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
+  const archivedGrid = checkpointPresent(ARCHIVED_TOWER_KEYS.canonical);
+  const archivedClimb = checkpointPresent(ARCHIVED_TOWER_KEYS.legacy);
+  const directedSave = checkpointPresent(SECRETS_DIRECTED_SAVE_KEY);
+  if (lastStoryChapter && (lastStoryChapter !== "secrets" || directedSave || towerArchiveEntry))
+    button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
   button(chapters, "The Others Return · tutorial", () => { leaveStory(); home = false; opening = true; prologueFrame = undefined; });
   button(chapters, "Wolves of Winterfell", () => openStory("wolves"));
   button(chapters, "Winterfell Secrets", () => openStory("secrets"));
-  button(chapters, "Winterfell Secrets · legacy climb", () => openStory("secrets", true));
+  if (archivedGrid || archivedClimb) paragraph(chapters, "Winterfell Secrets is now a cutscene chapter. Earlier tower checkpoints stay with their original versions; nothing is copied or replaced.", "pov-muted");
+  if (archivedGrid) button(chapters, "Resume archived tower grid", () => openStory("secrets", "canonical"));
+  if (archivedClimb) button(chapters, "Resume archived tower climb", () => openStory("secrets", "legacy"));
   button(chapters, "Combat visual workshop", () => openStory("workshop"));
   paragraph(chapters, "Each story chapter resumes its own saved passage. New game resets only the tactical campaign and tutorial; chapter replay/reset controls are inside each chapter. Saves stay in this browser and address.", "pov-muted");
 }
