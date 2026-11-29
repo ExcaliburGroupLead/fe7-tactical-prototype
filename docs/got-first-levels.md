@@ -205,3 +205,26 @@ acceptance remain unchanged. Physical Mac, Safari/Firefox and physical devices
 remain unverified. Link/hash/route checks passed: all three HTML entries returned
 200 with matching titles, ROM HEAD remained 403, and the ZIP hash stayed
 unchanged. No unit/browser/build suites were rerun for this documentation-only pass.
+
+## Separate visual development arm — 2026-11-05
+
+Branch `codex/got-visual-overhaul`, based on verified remote release `977b56f`.
+Goal: replace the combat overlay presentation while preserving rules, saves and
+playback clock. Build an isolated review entry with existing cast sprites and
+neutral melee/bow/care coverage; do not bind cast to training roles.
+
+- [x] Inspect release renderer, native art and proposed 64×64 contract.
+- [x] Implement responsive battle frame and optional sprite adapter.
+- [x] Add visual workbench, offline Forge asset QA and browser coverage.
+- [x] Verify build, timing/save regressions, desktop/touch screenshots; push.
+
+Constraints: missing bow/care/hurt animation sets; referenced browser-harness
+skill absent from this environment. Use existing Playwright tooling. No paid
+generation, external asset upload, merge or deployment.
+
+Visual checkpoint: 417 unit tests passed (one existing TODO), 14 desktop/touch
+playback/workshop tests passed; final sprite-size polish passed 6 targeted
+workshop tests. Both release and visual builds pass. Production review smoke
+passes. [Visual handoff, screenshots and remaining art work](visual-review/README.md).
+Next: owner visual review, complete missing poses, then explicit cast bindings
+in authored encounters. No merge/deployment or provider generation performed.
