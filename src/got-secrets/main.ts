@@ -1,4 +1,4 @@
-import { createCheckpointGuard, STALE_CHECKPOINT } from "../got-story/checkpointGuard";
+import { createCheckpointGuard } from "../got-story/checkpointGuard";
 import { CANONICAL_SECRETS_SAVE_KEY, canonicalSecretsStoryCheckpoint, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, type CanonicalSecretsLoad } from "./tacticalTowerPersistence";
 import { mountTacticalTower, type TacticalTowerView } from "./tacticalTowerView";
 import { tacticalTowerMode, tacticalTowerHistory } from "./tacticalTower";
@@ -123,7 +123,7 @@ const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: (
       initialAdapterLoad = undefined;
       return canonicalSecretsStoryCheckpoint(loaded);
     },
-    matches: canonicalGuard.matches, observeUnread: canonicalGuard.observeUnread,
+    compare: canonicalGuard.compare, observeUnread: canonicalGuard.observeUnread,
     save(index, options) {
       try { canonicalState = updateCanonicalSecretsPassage(canonicalState, index); return canonicalGuard.write(observed => canonicalWriter.save(canonicalState, options, observed)); }
       catch { return {ok: false, message: "The canonical chapter could not be saved safely. Existing saves are untouched."}; }
@@ -405,6 +405,12 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open) openMenu();
 });
 document.body.classList.toggle("reduce-motion", reducedMotion.checked);
+function saveTowerCheckpoint() {
+  // canonicalState is the last committed envelope; never persist movement previews from the live controller on Retry.
+  const result = canonicalGuard.write(observed => canonicalWriter.save(canonicalState, {}, observed));
+  storyAdapter.reportExternalSave(result, () => towerView?.showSaveResult(saveTowerCheckpoint()));
+  return result;
+}
 function ensurePresentation(): void {
   const active = canonicalTower && model.state.stage === "climb";
   document.body.dataset.canonicalTowerActive = String(active);
@@ -425,9 +431,7 @@ function ensurePresentation(): void {
         commit(battle, events) {
           try {
             canonicalState = updateCanonicalTower(canonicalState, battle, events);
-            const result = canonicalGuard.write(observed => canonicalWriter.save(canonicalState, {}, observed));
-            if (!result.ok && result.message === STALE_CHECKPOINT) storyAdapter.noteSaveConflict();
-            return result;
+            return saveTowerCheckpoint();
           }
           catch { return {ok: false, message: "The tower state could not be saved safely. Existing saves are untouched."}; }
         },

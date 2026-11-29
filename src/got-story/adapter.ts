@@ -1,4 +1,4 @@
-import { createCheckpointGuard, STALE_CHECKPOINT } from "./checkpointGuard";
+import { createCheckpointGuard, STALE_CHECKPOINT, UNREADABLE_CHECKPOINT, type CheckpointComparison } from "./checkpointGuard";
 import { STORY_BACK, STORY_CONTENT, STORY_NEXT, type StoryChapter } from "./bridge";
 import { STORY_SAVE_KEYS, loadStorySave, saveStoryGame, type StorySaveStorage, type StoryLoadResult, type StorySaveResult } from "./persistence";
 import { CLIMB_INDEX } from "../got-secrets/story";
@@ -14,7 +14,7 @@ export interface StoryAdapterPersistence {
   load(): StoryLoadResult;
   save(passageIndex: number, options: { replaceInvalid?: boolean }): StorySaveResult;
   reset?(): void;
-  matches(): boolean;
+  compare(): CheckpointComparison;
   observeUnread(): boolean;
   climbResumeMessage?: string;
   climbSaveMessage?: string;
@@ -25,7 +25,7 @@ export interface StoryAdapter {
   update(ready: boolean): void;
   /** Explicit replay/restart may replace an invalid save only after confirmation. */
   reset(resume: () => void): boolean;
-  noteSaveConflict(): void;
+  reportExternalSave(result: StorySaveResult, retry: () => void): void;
   showDialog(dialog: HTMLDialogElement): void;
   destroy(): void;
 }
@@ -64,7 +64,8 @@ export function installStoryAdapter({ chapter, model, restart, persistence }: Ad
   let pendingRestart: (() => void) | undefined;
   const guard = createCheckpointGuard(storage, STORY_SAVE_KEYS[chapter]);
   const loaded = persistence ? persistence.load() : guard.load(observed => loadStorySave(observed, chapter));
-  const matches = () => persistence ? persistence.matches() : guard.matches();
+  const compare = () => persistence ? persistence.compare() : guard.compare();
+  let retryAction: (() => void) | undefined;
   let stale = false;
   let unread = loaded.status === "unavailable";
   let blocked = loaded.status === "invalid" || unread;
@@ -112,41 +113,72 @@ export function installStoryAdapter({ chapter, model, restart, persistence }: Ad
       if (height !== lastHeight) { lastHeight = height; post("got-story-height", { height }); }
     });
   }
-  function noteSaveConflict(): void {
-    stale = true; status.textContent = STALE_CHECKPOINT;
-    const menu = document.querySelector<HTMLDialogElement>("#menu-dialog");
-    const menuPanel = menu?.querySelector<HTMLElement>("#panel-pause");
-    if (menuPanel && !menuPanel.contains(banner)) {
-      let fallback = menuPanel.querySelector<HTMLButtonElement>("[data-checkpoint-fallback]");
-      if (!fallback) {
-        fallback = document.createElement("button"); fallback.type = "button";
-        fallback.dataset.checkpointFallback = "true"; fallback.textContent = "Reload saved progress";
-        fallback.addEventListener("click", onRetry); menuPanel.append(fallback);
-      }
+  function syncMenuRetry(): void {
+    const panel = document.querySelector("#panel-pause");
+    let fallback = panel?.querySelector<HTMLButtonElement>("[data-checkpoint-fallback]");
+    if (!panel || panel.contains(banner) || retry.hidden) { fallback?.remove(); return; }
+    if (!fallback) {
+      fallback = document.createElement("button"); fallback.type = "button";
+      fallback.dataset.checkpointFallback = "true";
+      fallback.addEventListener("click", onRetry); panel.append(fallback);
     }
+    fallback.textContent = retry.textContent;
+  }
+  function noteSaveConflict(): void {
+    stale = true; status.textContent = STALE_CHECKPOINT; retryAction = undefined;
     retry.textContent = "Reload saved progress"; retry.hidden = false; replace.hidden = true;
-    scheduleHeight();
+    syncMenuRetry(); scheduleHeight();
+  }
+  function replacementCanProceed(): boolean {
+    const state = compare();
+    if (state === "match") return true;
+    if (state === "changed") noteSaveConflict();
+    else {
+      status.textContent = `${UNREADABLE_CHECKPOINT} Restart was not applied. Choose Restart again to retry it.`;
+      scheduleHeight();
+    }
+    return false;
+  }
+  function reportExternalSave(result: StorySaveResult, retryWrite: () => void): void {
+    if (result.ok) {
+      retryAction = undefined; retry.hidden = true; replace.hidden = true;
+      status.textContent = persistence?.climbSaveMessage ?? "Chapter passage saved in this browser. Tactical progress is unchanged.";
+    } else if (result.message === STALE_CHECKPOINT) { noteSaveConflict(); return; }
+    else if (blocked) {
+      // An initially invalid or unreadable save is never adopted by Retry saving.
+      status.textContent = result.message;
+    } else {
+      status.textContent = result.message; retryAction = retryWrite;
+      retry.textContent = "Retry saving"; retry.hidden = false; replace.hidden = true;
+    }
+    syncMenuRetry(); scheduleHeight();
   }
   function persist(): void {
     if (blocked || stale) return;
-    const result = persistence ? persistence.save(model.index, { replaceInvalid }) :
-      guard.write(observed => saveStoryGame(observed, chapter, model.index, { replaceInvalid }));
+    const explicitlyReplacing = replaceInvalid;
+    replaceInvalid = false; // A destructive grant is single-use, even if the write fails.
+    const result = persistence ? persistence.save(model.index, { replaceInvalid: explicitlyReplacing }) :
+      guard.write(observed => saveStoryGame(observed, chapter, model.index, { replaceInvalid: explicitlyReplacing }));
     if (result.ok) {
-      replaceInvalid = false;
       status.textContent = chapter === "secrets" && model.index === CLIMB_INDEX ?
         (persistence?.climbSaveMessage ?? "Tower passage saved. Balconies and heard exchanges last for this visit; reload restarts this climb and conversation.") :
         "Chapter passage saved in this browser. Tactical progress is unchanged.";
-      retry.hidden = true; replace.hidden = true;
-    } else {
+      retryAction = undefined; retry.hidden = true; replace.hidden = true;
+    } else if (result.message === STALE_CHECKPOINT) { noteSaveConflict(); return; }
+    else {
       status.textContent = result.message;
-      if (result.message === STALE_CHECKPOINT) { noteSaveConflict(); return; }
-      retry.hidden = false; replace.hidden = true;
+      if (explicitlyReplacing) {
+        blocked = true; retryAction = undefined; retry.hidden = true; replace.hidden = false;
+        status.textContent += " Confirm replacement again before saving over the existing checkpoint.";
+      } else {
+        retryAction = persist; retry.textContent = "Retry saving"; retry.hidden = false; replace.hidden = true;
+      }
     }
-    scheduleHeight();
+    syncMenuRetry(); scheduleHeight();
   }
   function onRetry(): void {
     if (unread || stale) { location.reload(); return; }
-    persist();
+    retryAction?.();
   }
   function onReplace(): void { restart(); }
   // Keep the page event loop alive so cross-document storage updates are
@@ -156,7 +188,7 @@ export function installStoryAdapter({ chapter, model, restart, persistence }: Ad
   confirmation.querySelector("#story-recovery-replace")!.addEventListener("click", () => {
     const resume = pendingRestart; pendingRestart = undefined; confirmation.close();
     if (!resume) return;
-    if (!matches()) { noteSaveConflict(); return; }
+    if (!replacementCanProceed()) return;
     blocked = false; unread = false; replaceInvalid = true; retry.textContent = "Retry saving";
     resume();
   });
@@ -189,15 +221,17 @@ export function installStoryAdapter({ chapter, model, restart, persistence }: Ad
       ready = isReady;
       if (model.index !== model.total) completionSent = false;
       next!.setAttribute("aria-disabled", String(!ready || model.index !== model.total || model.state.paused || completionSent));
-      if (stale && document.querySelector("#panel-pause")?.contains(banner)) document.querySelector("[data-checkpoint-fallback]")?.remove();
+      if (stale || retryAction) syncMenuRetry();
       if (ready && model.index !== lastIndex) { lastIndex = model.index; persist(); }
       scheduleHeight();
     },
-    noteSaveConflict,
+    reportExternalSave,
     reset(resume) {
-      if (stale || (!unread && !matches())) { noteSaveConflict(); return false; }
-      if (unread && !(persistence ? persistence.observeUnread() : guard.observeUnread())) { noteSaveConflict(); return false; }
-      if (!matches()) { noteSaveConflict(); return false; }
+      if (stale) { noteSaveConflict(); return false; }
+      if (unread && !(persistence ? persistence.observeUnread() : guard.observeUnread())) {
+        status.textContent = UNREADABLE_CHECKPOINT; return false;
+      }
+      if (!replacementCanProceed()) return false;
       if (blocked) {
         pendingRestart = resume;
         if (!confirmation.open) this.showDialog(confirmation);

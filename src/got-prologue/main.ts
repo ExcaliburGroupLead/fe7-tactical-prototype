@@ -1,4 +1,4 @@
-import { createCheckpointGuard, STALE_CHECKPOINT } from "../got-story/checkpointGuard";
+import { createCheckpointGuard, STALE_CHECKPOINT, UNREADABLE_CHECKPOINT } from "../got-story/checkpointGuard";
 import { mountEncounterVisualLab } from "./encounterVisualLab";
 import { installStoryTap } from "../got-story/storyTap";
 import { PrologueModel } from "./model";
@@ -26,7 +26,7 @@ app.innerHTML = `
       <a class="wordmark" href="#" aria-label="The Others Return, prologue" id="brand"><span class="mark" aria-hidden="true">✦</span><span>THE OTHERS RETURN<small>A GAME OF THRONES · PROLOGUE</small></span></a>
       <nav class="top-controls" aria-label="Story controls"><button type="button" id="sound-toggle" aria-pressed="false">Sound off</button><button type="button" id="journal-open">Journal</button><button type="button" id="pause-open" aria-label="Pause and open menu"><span aria-hidden="true">Ⅱ</span> <span>Menu</span></button></nav>
     </header>
-    <section class="checkpoint-strip" aria-label="Prologue checkpoint"><p id="prologue-save-status" role="status">Progress is saved at passage boundaries.</p><button class="text-control" id="checkpoint-save-now" type="button" hidden>Retry checkpoint save</button></section>
+    <section class="checkpoint-strip" aria-label="Prologue checkpoint"><p id="prologue-save-status" role="status">Progress is saved at passage boundaries.</p></section>
     <section class="checkpoint-recovery" id="checkpoint-recovery" aria-labelledby="checkpoint-heading" hidden><h2 id="checkpoint-heading">Your saved opening needs attention.</h2><p id="checkpoint-message"></p><div class="checkpoint-actions"><button type="button" class="primary" id="checkpoint-retry">Retry saved checkpoint</button><button type="button" class="quiet" id="checkpoint-unsaved">Continue without saving</button><button type="button" class="quiet" id="checkpoint-replace">Replace saved prologue</button></div></section>
     <main class="story-layout">
       <div class="scene-column">
@@ -177,8 +177,9 @@ function saveCheckpoint(replaceInvalid = false): void {
     if (wasBlocked) model.setPaused(menu.open);
   } else {
     if (result.message === STALE_CHECKPOINT) { reportCheckpointConflict(); return; }
-    checkpointSaveFailed = true;
+    checkpointSaveFailed = !replaceInvalid && checkpointMode === "enabled";
     checkpointMessage = `Checkpoint not saved. ${result.message}`;
+    if (replaceInvalid) recoveryMessage = `${result.message} Confirm replacement again before saving over the existing checkpoint.`;
   }
 }
 
@@ -212,14 +213,13 @@ function syncCheckpoint(): void {
 
 function renderCheckpoint(): void {
   $("#prologue-save-status").textContent = checkpointMessage;
-  $("#checkpoint-recovery").hidden = recoveryKind === null && !staleCheckpoint;
-  $("#checkpoint-heading").textContent = staleCheckpoint ? "A newer checkpoint is stored." : "Your saved opening needs attention.";
-  $("#checkpoint-message").textContent = staleCheckpoint ? STALE_CHECKPOINT : recoveryMessage;
-  $("#checkpoint-retry").textContent = staleCheckpoint ? "Reload saved progress" : "Retry saved checkpoint";
-  $("#checkpoint-unsaved").hidden = staleCheckpoint;
+  $("#checkpoint-recovery").hidden = recoveryKind === null && !staleCheckpoint && !checkpointSaveFailed;
+  $("#checkpoint-heading").textContent = staleCheckpoint ? "A different checkpoint is stored." : checkpointSaveFailed ? "Current progress has not been saved." : "Your saved opening needs attention.";
+  $("#checkpoint-message").textContent = staleCheckpoint ? STALE_CHECKPOINT : checkpointSaveFailed ? checkpointMessage : recoveryMessage;
+  $("#checkpoint-retry").textContent = staleCheckpoint ? "Reload saved progress" : checkpointSaveFailed ? "Retry saving" : "Retry saved checkpoint";
+  $("#checkpoint-unsaved").hidden = staleCheckpoint || checkpointSaveFailed;
   $("#checkpoint-replace").hidden = staleCheckpoint || (recoveryKind !== "invalid" && recoveryKind !== "legacy");
   $("#checkpoint-replace").textContent = recoveryKind === "legacy" ? "Start tutorial" : "Replace saved prologue";
-  $("#checkpoint-save-now").hidden = !checkpointSaveFailed || checkpointMode !== "enabled";
 }
 
 function chapterNumber(stage: Stage): number {
@@ -379,10 +379,21 @@ function resetVisualLab(): void {
   game?.reset();
   render();
 }
+function checkpointReplacementReadable(): boolean {
+  const comparison = checkpointGuard.compare();
+  if (comparison === "match") return true;
+  if (comparison === "changed") reportCheckpointConflict();
+  else {
+    const message = `${UNREADABLE_CHECKPOINT} Restart or replacement was not applied.`;
+    if (checkpointMode === "blocked") recoveryMessage = message;
+    checkpointMessage = message;
+  }
+  return false;
+}
 function restart(startImmediately: boolean): void {
   if (visualLab) { resetVisualLab(); return; }
-  if (checkpointMode === "enabled" && (staleCheckpoint || !checkpointGuard.matches())) {
-    reportCheckpointConflict(); if (menu.open) menu.close(); render(); return;
+  if (checkpointMode === "enabled" && (staleCheckpoint || !checkpointReplacementReadable())) {
+    if (menu.open) { menu.close(); model.setPaused(staleCheckpoint); } render(); return;
   }
   if (menu.open) menu.close();
   turnDialog.close();
@@ -410,7 +421,7 @@ $("#ending-journal").addEventListener("click", () => openMenu("journal"));
 $("#credits-open").addEventListener("click", () => openMenu("credits"));
 $("#brand").addEventListener("click", (event) => { event.preventDefault(); openMenu(); });
 $("#retry").addEventListener("click", () => location.reload());
-$("#checkpoint-retry").addEventListener("click", () => { if (staleCheckpoint) location.reload(); else { recoverCheckpoint(); render(); } });
+$("#checkpoint-retry").addEventListener("click", () => { if (staleCheckpoint) location.reload(); else { if (checkpointSaveFailed) saveCheckpoint(); else recoverCheckpoint(); render(); } });
 $("#checkpoint-unsaved").addEventListener("click", () => {
   checkpointMode = "unsaved";
   recoveryKind = null;
@@ -421,7 +432,7 @@ $("#checkpoint-unsaved").addEventListener("click", () => {
   render();
 });
 $("#checkpoint-replace").addEventListener("click", () => {
-  if (!checkpointGuard.matches()) { reportCheckpointConflict(); render(); return; }
+  if (!checkpointReplacementReadable()) { render(); return; }
   if (recoveryKind === "legacy") {
     model.restart(); tutorial = createTutorialState(); completionSent = false;
     checkpointMode = "enabled"; recoveryKind = null; observedCheckpoint = checkpointSignature();
@@ -430,7 +441,6 @@ $("#checkpoint-replace").addEventListener("click", () => {
 });
 $("#checkpoint-confirm-cancel").addEventListener("click", () => { replacement.close(); });
 $("#checkpoint-confirm-replace").addEventListener("click", () => { replacement.close(); saveCheckpoint(true); observedCheckpoint = checkpointSignature(); render(); });
-$("#checkpoint-save-now").addEventListener("click", () => { saveCheckpoint(); render(); });
 $("#tutorial-turn-cancel").addEventListener("click", () => { turnDialog.close(); });
 $("#tutorial-turn-confirm").addEventListener("click", () => { turnDialog.close(); tutorialAction({ type: "confirm-end-turn" }); });
 turnDialog.addEventListener("cancel", event => { event.preventDefault(); turnDialog.close(); });
