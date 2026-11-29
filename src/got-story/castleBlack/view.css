@@ -1,0 +1,8 @@
+.castle-lesson { max-width: 42rem; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.castle-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .22rem; max-width: 32rem; margin-block: .8rem; }
+.castle-grid button { padding: .25rem; min-block-size: 3rem; min-width: 0; overflow-wrap: anywhere; font-size: clamp(.65rem,2.5vw,.85rem); }
+.castle-grid button[data-unit=jon] { background: #174069; }
+.castle-grid button[data-unit=recruit] { background: #652837; }
+.castle-grid button[data-active=true] { outline: 2px solid #8fd6ff; outline-offset: -2px; }
+.castle-commands { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .5rem; }
+.castle-forecast { border-inline-start: 3px solid #8fd6ff; padding-inline-start: .5rem; }

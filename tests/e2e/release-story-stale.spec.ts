@@ -7,10 +7,10 @@ const key = {wolves:"got-story:wolves:save:v1", tutorial:"got-prologue:release:v
 const otherKeys = ["got-original:save:v1", "got-company-trials:progression:v2", "got-prologue:save:v2", ...Object.values(key)];
 const raw = (p:Page,k:string) => p.evaluate(k=>localStorage.getItem(k),k);
 const saved = async (p:Page,k:string) => JSON.parse((await raw(p,k))!);
-const chapterLabel={wolves:"Wolves of Winterfell",tutorial:"The Others Return · tutorial",tower:"Winterfell Secrets",legacy:"Winterfell Secrets"};
+const chapterLabel={wolves:"Wolves of Winterfell",tutorial:"Resume archived White Walker tutorial",tower:"Winterfell Secrets",legacy:"Winterfell Secrets"};
 type Chapter=keyof typeof key;
 async function open(p:Page,chapter:Chapter) {
-  await p.goto("/got-game.html"+(chapter==="legacy"?"?tower=legacy":chapter==="tower"?"?tower=canonical":""));
+  await p.goto("/got-game.html"+(chapter==="legacy"?"?tower=legacy":chapter==="tower"?"?tower=canonical":chapter==="tutorial"?"?archive=prologue":""));
   await press(p.getByRole("button",{name:chapterLabel[chapter],exact:true}));
   const f=p.frameLocator(chapter==="tutorial"?"#pov-prologue-frame":"#pov-story-frame");
   await expect(f.locator("body")).toHaveAttribute("data-stage",/title|climb|.+/);

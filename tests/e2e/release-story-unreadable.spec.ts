@@ -4,12 +4,12 @@ import { test } from "./localChrome";
 const press = (l:Locator) => test.info().project.use.hasTouch ? l.tap() : l.click();
 const topics = [
   {name:"Wolves of Winterfell",key:"got-story:wolves:save:v1",kind:"chapter"},
-  {name:"The Others Return · tutorial",key:"got-prologue:release:v1",kind:"forest"},
+  {name:"Resume archived White Walker tutorial",key:"got-prologue:release:v1",kind:"forest"},
   {name:"Winterfell Secrets",key:"got-story:secrets-canonical:save:v1",kind:"tower"}
 ] as const;
 type Topic=typeof topics[number];
 async function open(page:Page,t:Topic,begin=true) {
-  await page.goto("/got-game.html"+(t.kind==="tower"?"?tower=canonical":""));
+  await page.goto("/got-game.html"+(t.kind==="tower"?"?tower=canonical":t.kind==="forest"?"?archive=prologue":""));
   await press(page.getByRole("button",{name:t.name,exact:true}));
   const f=page.frameLocator(t.kind==="forest"?"#pov-prologue-frame":"#pov-story-frame");
   if(begin){await expect(f.locator("#begin")).toBeEnabled({timeout:25000});await press(f.locator("#begin"));}

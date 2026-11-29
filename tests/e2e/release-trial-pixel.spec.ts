@@ -18,7 +18,6 @@ async function start(page: Page, edition = "fixed") {
   await page.goto("/got-game.html");
   if (edition === "fixed") {
     await activate(page.locator("#pov-start-campaign"));
-    await activate(page.locator("#pov-prologue")); // Existing Start New Game → Go to trials flow.
   } else await activate(page.locator("#pov-start-progression"));
   await activate(button(page, "Start training encounter"));
   await expect(body(page)).toHaveAttribute("data-pov-screen", "battle");

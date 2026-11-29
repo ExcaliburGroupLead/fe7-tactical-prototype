@@ -88,11 +88,11 @@ export function installStoryAdapter({ chapter, slot = chapter, model, restart, p
   if (unread) retry.textContent = "Retry loading saved place";
   let lastIndex = model.index;
   const ending = document.querySelector<HTMLElement>("#ending-overlay")!;
-  const nextHref = chapter === "wolves" ? "./winterfell-secrets.html" : "./got-game.html?encounter=1";
+  const nextHref = chapter === "wolves" ? "./winterfell-secrets.html" : slot === "secrets-directed" ? "./got-game.html?story=castle-black" : "./got-game.html?encounter=1";
   let next = ending.querySelector<HTMLAnchorElement>(`a[href="${nextHref}"]`);
   if (!next) {
     next = document.createElement("a"); next.className = "quiet"; next.href = nextHref;
-    next.textContent = "Continue to tactical encounters →";
+    next.textContent = slot === "secrets-directed" ? "Continue to Castle Black practice →" : "Continue to tactical encounters →";
     ending.querySelector(".ending-actions")!.append(next);
   }
   next.id = "story-continue";

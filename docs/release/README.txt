@@ -23,7 +23,7 @@ INCLUDED PLAYABLE ENTRIES
 
 The home entry is got-game.html. The same local package also includes:
 
-    the-others-return.html     The Others Return tutorial/opening
+    the-others-return.html     The Others Return opening cutscene
     wolves-of-winterfell.html  The Wolves of Winterfell story chapter
     winterfell-secrets.html    Winterfell Secrets story chapter
     got-visual.html            Combat animation workshop
@@ -35,11 +35,14 @@ scenarios; it does not change campaign damage, rewards, experience or saves.
 
 START, CONTINUE AND FINISH
 
-Use the home screen to begin a new campaign or continue committed progress.
-The White Walker opening is a four-lesson tutorial: Will's route/Back/Wait,
-Waymar's target/forecast/attack, confirmed End Turn, and Gared's escape.
-The opening's fixed story outcomes are preserved; it grants no tactical XP.
-Next waits for each required lesson and its animation.
+Follow the story menu from The Others Return (White Walker cutscene) through
+Wolves of Winterfell and Winterfell Secrets to the Castle Black tutorial.
+Jon trains as a recruit before his vows. Practice movement/Wait, a real melee
+forecast and attack, and End Turn. Lessons use neutral practice fixtures with
+no story injuries, rewards, or class assignments. The first full fight, High
+Road, is not included in this package. Company Trials remain separate.
+Archived White Walker tutorial saves appear as an explicit resume choice; the
+new cutscene, Castle Black, and Company Trials never migrate or overwrite them.
 
 The original-rules campaign plays Eastern Watchpost, Ridge Patrol and Beacon
 Road. Follow the briefing: defeat the enemy commander and keep Rowan alive.
@@ -58,7 +61,7 @@ healing, Trade, Rescue and Drop. Mounted units may have remaining movement
 after acting. End Turn asks before forfeiting unused actions. Enemy threat range
 shows possible reach, not a promise of what the AI will choose.
 
-The forest tutorial has scripted story outcomes. In the Company Trials, the
+The White Walker cutscene has scripted outcomes and no battle controls. In Company Trials, the
 combat forecast shows damage per normal hit, hit and critical chances, and
 eligible counters and follow-ups. It is not a guaranteed HP result. Confirm
 attack resolves the exchange with the current battle rules, including misses,
@@ -80,14 +83,14 @@ not serialized. Invalid saved data remains preserved for explicit recovery.
 Storage failure is reported instead of claiming progress was saved.
 Release saves are separate from the accepted earlier demo's saved run.
 
-The two Winterfell chapters auto-resume their own checkpoints, separate from
-Tactical Encounters. Chapter II continues from Wolves to Winterfell Secrets;
-the final Secrets continuation returns to Tactical Encounters. Restarting a
-chapter affects that chapter only. In the default Secrets climb, committed
-moves and acknowledged exchanges are saved and resume after a reload. In the
-separately selected legacy climb, reloading during the climb starts it again
-from the ground; completed passage checkpoints are still saved. Invalid story
-saves are kept until you confirm replacement, and storage failures are reported.
+Opening and Winterfell cutscenes resume their own passage checkpoints. The
+default Winterfell Secrets continuation opens Castle Black. Old grid and
+platform climbs remain explicit archive choices when their older saves exist;
+the legacy platform climb still restarts from the ground if reloaded before a
+committed passage. Castle Black saves finished drills, not the current cursor,
+move or forecast. An unreadable tutorial checkpoint can be kept and the drills
+played for this session without saving. Story, tutorial and Company Trials
+progress stay separate.
 
 RUN/TEST LIMITS AND CONTENTS
 

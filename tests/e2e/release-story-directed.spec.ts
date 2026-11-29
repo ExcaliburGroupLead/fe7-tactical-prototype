@@ -58,6 +58,9 @@ test("the shipped route presents direwolves and the tower as directed cutscenes"
   await expect(directed.locator("#journal-lines li")).toHaveCount(DIRECTED_PASSAGES.length);
   expect((JSON.parse((await bytes(page,key.directed))!)).passageIndex).toBe(DIRECTED_PASSAGES.length);
   expect(await bytes(page,key.canonical)).toBeNull(); expect(await bytes(page,key.legacy)).toBeNull();
+  await press(directed.locator("#menu-close"));
+  await press(directed.locator("#story-continue"));
+  await expect(page.getByTestId("castle-lesson")).toContainText("Castle Black · Yard practice");
 });
 
 test("archived saves are only resumed by their own explicit route and remain byte-identical",async({page})=>{

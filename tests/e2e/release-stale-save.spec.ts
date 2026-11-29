@@ -48,7 +48,7 @@ for (const cfg of [
   });
 }
 
-test("fresh fixed-v1 Start new game guards tutorial and tactical keys before any reset", async ({context,page}) => {
+test("fresh fixed-v1 Start new game rejects a newer tactical save and keeps the archived tutorial", async ({context,page}) => {
   const fixed = "got-original:save:v1", tutorial = "got-prologue:release:v1";
   await page.goto("/got-game.html");
   const b = await context.newPage(); await b.goto("/got-game.html?encounter=1");
@@ -59,20 +59,21 @@ test("fresh fixed-v1 Start new game guards tutorial and tactical keys before any
   await expect(page.locator("#pov-dialog")).toBeVisible();
   expect(await raw(page,fixed)).toBe(fixedBytes); expect(await raw(page,tutorial)).toBe("new tutorial bytes");
   await b.evaluate(key => localStorage.setItem(key,"newer tutorial bytes"),tutorial);
+  await waitAt(b,"lord",1,4); const newestFixed = await raw(b,fixed); expect(newestFixed).not.toBe(fixedBytes);
   await activate(button(page,"Confirm"));
-  expect(await raw(page,fixed)).toBe(fixedBytes); expect(await raw(page,tutorial)).toBe("newer tutorial bytes");
+  expect(await raw(page,fixed)).toBe(newestFixed); expect(await raw(page,tutorial)).toBe("newer tutorial bytes");
   await expect(page.locator("#pov-save-error")).toContainText("Load saved game");
 });
 
-test("tutorial-only change after an initially empty home page requires confirmation", async ({page}) => {
+test("an archived tutorial change does not reset or block creation of an independent fixed-v1 trial", async ({page}) => {
   const fixed="got-original:save:v1", tutorial="got-prologue:release:v1";
   await page.goto("/got-game.html");
   await page.evaluate(key => localStorage.setItem(key,"new tutorial bytes"),tutorial);
-  await activate(button(page,"Start new game")); await expect(page.locator("#pov-dialog")).toBeVisible();
-  expect(await raw(page,fixed)).toBeNull(); expect(await raw(page,tutorial)).toBe("new tutorial bytes");
-  await activate(button(page,"Cancel")); expect(await raw(page,tutorial)).toBe("new tutorial bytes");
-  await activate(button(page,"Start new game")); await activate(button(page,"Confirm"));
-  expect(await raw(page,fixed)).not.toBeNull(); expect(await raw(page,tutorial)).not.toBe("new tutorial bytes");
+  await activate(button(page,"Start new game"));
+  await expect(page.locator("#pov-dialog")).not.toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen","briefing");
+  expect(await raw(page,fixed)).not.toBeNull();
+  expect(await raw(page,tutorial)).toBe("new tutorial bytes");
 });
 
 for (const cfg of [
