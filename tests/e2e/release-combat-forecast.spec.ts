@@ -85,3 +85,50 @@ test("short landscape forecast keeps both choices visible while details scroll i
   await expect(page.locator("body")).toHaveAttribute("data-pov-mode", "target");
   expect(await rawSave(page)).toBe(before);
 });
+
+test("the playable iron bow shows only range-two targets and previews no melee counter", async ({ page }) => {
+  await page.goto("/got-game.html?encounter=1");
+  await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
+  await expect(page.locator("body")).toHaveAttribute("data-pov-combat-model", "original");
+  const saved = await readSave(page), before = await rawSave(page);
+  const attacker = {x:2,y:6}, target = {x:4,y:3};
+  const command = page.locator("#original-attack");
+  const bow = page.locator('#original-panel [data-item-id="archer-iron-bow"]');
+  async function aim(x:number,y:number) {
+    await activate(tile(page,attacker.x,attacker.y));
+    await activate(tile(page,x,y));
+    await activate(command);
+    await activate(bow);
+  }
+  await aim(4,4);
+  await expect(tile(page,target.x,target.y)).not.toHaveClass(/targetable/);
+  await expect(page.locator("#original-target-bandit")).toHaveCount(0);
+  await activate(tile(page,target.x,target.y));
+  await expect(page.locator("#pov-forecast")).toHaveCount(0);
+  expect(await rawSave(page)).toBe(before);
+  for (const mode of ["command","move","idle"]) {
+    await activate(page.locator("#pov-back"));
+    await expect(page.locator("body")).toHaveAttribute("data-pov-mode",mode);
+  }
+  await expect(tile(page,attacker.x,attacker.y)).toHaveAttribute("aria-label",/Nia/);
+
+  const controller = createOriginalController(saved);
+  controller.clickTile(attacker);
+  controller.clickTile({x:3,y:4});
+  controller.chooseWeapon("archer-iron-bow");
+  controller.clickTile(target);
+  expect(controller.forecast()).toMatchObject({range:2,defender:{canCounter:false}});
+  await aim(3,4);
+  await expect(tile(page,target.x,target.y)).toHaveClass(/targetable/);
+  await activate(tile(page,target.x,target.y));
+  const expected = buildOriginalPrecombatForecast(controller.previewState(), "archer", "bandit");
+  await expect(page.locator('#pov-forecast [data-stat="damage"] [data-side="attacker"]')).toHaveText(expected.attacker.damageLabel);
+  await expect(page.locator('#pov-forecast [data-stat="damage"] [data-side="defender"]')).toHaveText(expected.defender.damageLabel);
+  expect(await rawSave(page)).toBe(before);
+  const applied = controller.confirmCombat();
+  expect(applied).toMatchObject({kind:"combat"});
+  if (applied.kind !== "combat") throw new Error("Missing combat result");
+  expect(applied.rounds.every(strike=>strike.actorId==="archer")).toBe(true);
+  await activate(page.getByRole("button",{name:"Confirm attack",exact:true}));
+  await expect.poll(()=>readSave(page)).toEqual(updateOriginalBattle(saved,controller.state));
+});
