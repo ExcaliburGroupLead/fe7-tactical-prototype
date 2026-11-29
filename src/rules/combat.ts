@@ -61,6 +61,17 @@ export interface CombatResult {
   rounds: CombatStrike[];
 }
 
+type CombatArithmetic = Readonly<{
+  triangleHit: number;
+  reaverMultiplier: number;
+  effectiveness: number;
+}>;
+
+const LEGACY_ARITHMETIC: CombatArithmetic = { triangleHit: 15, reaverMultiplier: 2, effectiveness: 2 };
+// Partial research candidate only. It keeps legacy RNG, status, range, and
+// equipment semantics; do not wire this to a campaign without approval.
+const BINDING_BLADE_CANDIDATE: CombatArithmetic = { triangleHit: 10, reaverMultiplier: 1, effectiveness: 3 };
+
 const TRIANGLE: Partial<Record<WeaponCategory, WeaponCategory>> = {
   sword: "axe",
   axe: "lance",
@@ -75,7 +86,7 @@ export function attackSpeed(state: GameState, unitId: string, weapon: WeaponDefi
   return Math.max(0, stats.spd - Math.max(0, weapon.weight - stats.con));
 }
 
-function triangleBonus(weapon?: WeaponDefinition, defenderWeapon?: WeaponDefinition): { damage: number; hit: number } {
+function triangleBonus(policy: CombatArithmetic, weapon?: WeaponDefinition, defenderWeapon?: WeaponDefinition): { damage: number; hit: number } {
   if (!weapon || !defenderWeapon) {
     return { damage: 0, hit: 0 };
   }
@@ -94,20 +105,20 @@ function triangleBonus(weapon?: WeaponDefinition, defenderWeapon?: WeaponDefinit
     direction *= -1;
   }
 
-  const multiplier = reversed ? 2 : 1;
-  return { damage: direction * multiplier, hit: direction * 15 * multiplier };
+  const multiplier = reversed ? policy.reaverMultiplier : 1;
+  return { damage: direction * multiplier, hit: direction * policy.triangleHit * multiplier };
 }
 
-function effectiveMultiplier(state: GameState, weapon: WeaponDefinition, targetId: string): number {
+function effectiveMultiplier(state: GameState, weapon: WeaponDefinition, targetId: string, policy: CombatArithmetic): number {
   const targetClass = state.classes[state.units[targetId].classId];
-  return weapon.effectiveAgainst?.some((tag) => targetClass.tags.includes(tag)) ? 2 : 1;
+  return weapon.effectiveAgainst?.some((tag) => targetClass.tags.includes(tag)) ? policy.effectiveness : 1;
 }
 
 function canReach(weapon: WeaponDefinition | undefined, from: Position, to: Position): boolean {
   return Boolean(weapon && weapon.range.includes(distance(from, to)));
 }
 
-function strikeForecast(state: GameState, actorId: string, targetId: string): StrikeForecast {
+function strikeForecast(state: GameState, actorId: string, targetId: string, policy: CombatArithmetic): StrikeForecast {
   const actor = state.units[actorId];
   const target = state.units[targetId];
   const weapon = getEquippedWeapon(state, actorId);
@@ -132,8 +143,8 @@ function strikeForecast(state: GameState, actorId: string, targetId: string): St
 
   const actorAs = attackSpeed(state, actorId, weapon);
   const targetAs = targetWeapon ? attackSpeed(state, targetId, targetWeapon) : targetStats.spd;
-  const triangle = triangleBonus(weapon, targetWeapon);
-  const multiplier = effectiveMultiplier(state, weapon, targetId);
+  const triangle = triangleBonus(policy, weapon, targetWeapon);
+  const multiplier = effectiveMultiplier(state, weapon, targetId, policy);
   const attack = weapon.damageKind === "physical" ? actorStats.str : actorStats.mag;
   const defense = weapon.damageKind === "physical" ? targetStats.def + terrain.defense : targetStats.res + terrain.resistance;
   const rawDamage = attack + (weapon.might + triangle.damage) * multiplier - defense;
@@ -159,14 +170,14 @@ function strikeForecast(state: GameState, actorId: string, targetId: string): St
   };
 }
 
-export function forecastCombat(state: GameState, attackerId: string, defenderId: string): CombatForecast {
+function forecastWithArithmetic(state: GameState, attackerId: string, defenderId: string, policy: CombatArithmetic): CombatForecast {
   const attacker = state.units[attackerId];
   const defender = state.units[defenderId];
   const attackerWeapon = getEquippedWeapon(state, attackerId);
   const defenderWeapon = getEquippedWeapon(state, defenderId);
   const range = distance(attacker.position, defender.position);
-  const attackerForecast = strikeForecast(state, attackerId, defenderId);
-  const defenderForecast = strikeForecast(state, defenderId, attackerId);
+  const attackerForecast = strikeForecast(state, attackerId, defenderId, policy);
+  const defenderForecast = strikeForecast(state, defenderId, attackerId, policy);
 
   return {
     range,
@@ -179,6 +190,15 @@ export function forecastCombat(state: GameState, attackerId: string, defenderId:
       canCounter: Boolean(defenderWeapon?.range.includes(range))
     }
   };
+}
+
+export function forecastCombat(state: GameState, attackerId: string, defenderId: string): CombatForecast {
+  return forecastWithArithmetic(state, attackerId, defenderId, LEGACY_ARITHMETIC);
+}
+
+/** Isolated candidate probe, not a saved or playable ruleset. */
+export function forecastBindingBladeCandidate(state: GameState, attackerId: string, defenderId: string): CombatForecast {
+  return forecastWithArithmetic(state, attackerId, defenderId, BINDING_BLADE_CANDIDATE);
 }
 
 function spendUse(state: GameState, unitId: string): void {
@@ -229,10 +249,11 @@ function resolveCombatInternal(
   attackerId: string,
   defenderId: string,
   random: RandomSource,
+  policy: CombatArithmetic,
   strikeFacts?: CombatStrikeFact[],
   weaponAvailability?: WeaponAvailabilityFact[]
 ): CombatResult {
-  const forecast = forecastCombat(state, attackerId, defenderId);
+  const forecast = forecastWithArithmetic(state, attackerId, defenderId, policy);
   const rounds: CombatStrike[] = [];
   for (const [unitId, available] of [[attackerId, forecast.attacker.canCounter], [defenderId, forecast.defender.canCounter]] as const) {
     const itemInstanceId = state.units[unitId].equippedItemId;
@@ -275,12 +296,22 @@ function resolveCombatInternal(
 
 /** Legacy result shape and exactly the original resolution/RNG semantics. */
 export function resolveCombat(state: GameState, attackerId: string, defenderId: string, random: RandomSource = battleRandom(state)): CombatResult {
-  return resolveCombatInternal(state, attackerId, defenderId, random);
+  return resolveCombatInternal(state, attackerId, defenderId, random, LEGACY_ARITHMETIC);
 }
 
 /** Additive observation API. This resolves once; it never replays an exchange. */
 export function resolveCombatDetailed(state: GameState, attackerId: string, defenderId: string, random: RandomSource = battleRandom(state)): DetailedCombatResult {
   const strikeFacts: CombatStrikeFact[] = [];
   const weaponAvailability: WeaponAvailabilityFact[] = [];
-  return { ...resolveCombatInternal(state, attackerId, defenderId, random, strikeFacts, weaponAvailability), strikeFacts, weaponAvailability };
+  return { ...resolveCombatInternal(state, attackerId, defenderId, random, LEGACY_ARITHMETIC, strikeFacts, weaponAvailability), strikeFacts, weaponAvailability };
+}
+
+
+/** Isolated candidate probe; only fixture callers should opt in.
+ * Clone inputs before calling so this cannot modify a campaign's state.
+ */
+export function resolveBindingBladeCandidate(
+  state: GameState, attackerId: string, defenderId: string, random: RandomSource
+): CombatResult {
+  return resolveCombatInternal(structuredClone(state), attackerId, defenderId, random, BINDING_BLADE_CANDIDATE);
 }

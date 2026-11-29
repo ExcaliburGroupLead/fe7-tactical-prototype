@@ -11,42 +11,48 @@ remaining gates are separated below; no older test pass accepts later code.
 ### Current cross-machine handoff
 
 This section supersedes the historical checkpoint and estimate text below.
-Work now continues in stacked draft [PR #6](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/6)
-on `codex/phase-transaction-continuation`; earlier candidates stay frozen.
+Work now continues in stacked draft [PR #7](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/7)
+on `codex/condition-evidence-continuation`; PRs #4–#6 remain frozen.
 
 - **PR #4, playable slice:** frozen `28af47530bc3b921ba22fe38a77e4953808d0eec`
   passed all 158 actual source/package browser cases and all nine reference
-  observers. Exact artifact, screenshot and native-input records are
+  observers. Its exact artifact and native-input evidence is retained in the
   [tactical](reference/pr4-tactical-acceptance-28af475-2026-11-08.md),
   [story/tower](reference/pr4-story-tower-acceptance-28af475-2026-11-08.md) and
-  [reference](reference/fe7-final-slice-reference-2026-11-08.md).
+  [reference](reference/fe7-final-slice-reference-2026-11-08.md) records.
 - **PR #5, promotion:** repaired frozen `7e1d5a6d32de57e6b4ca1dfed048d557e408b880`
-  passed 1,640 isolated unit tests, 203 report/gate tests, types/build and all
-  nine exact-head reference observers. Its browser run failed twice before
-  runner allocation. The pointer repair still has no repaired-head native
-  acceptance. The exact account/service cause is unknown; no blind retry or
-  settings change is pending. [Blocker](reference/pr5-browser-runner-blocker-2026-11-08.md).
-- **PR #6, shared-engine continuation:** atomic ordinary action/automatic-phase
-  completion and save-first detached phase receipts are implemented and
-  independently reviewed. The latest accepted synthetic-model correction is
-  `491638f31c623ca12a411c73ea4eddff74a8bf05` (local `197356c`): 1,786 isolated
-  units / 113 files, 340 Node report/gate tests, TypeScript and the guarded
-  142-file release build pass. The extra synthetic
-  witness validator/kernel does not establish FE7 schedule timing or a full
-  real observer. The source-anchor audit and lifetime correction are reviewed;
-  the timing-model correction is also reviewed. A bounded static pass is
-  checking the remaining process-pool/trampoline source bindings.
-  Native/package and exact-head reference acceptance of this branch remain open.
+  passed 1,640 isolated units, 203 report/gate tests, types/build and all nine
+  exact-head reference observers. Its browser attempts failed before runner
+  allocation; repaired-head native acceptance is still unexecuted.
+- **PR #6, phase completion:** frozen `2527b51a36c4952582b6537a34a16f7a81a0792f`
+  (local `3185f9f`) passes 1,786 isolated units / 113 files, 340 Node gates,
+  TypeScript and normal/release/visual builds, with a guarded 142-file release.
+  Atomic completion, detached save-first phase receipts and the bounded Journal
+  are implemented. Both synthetic model corrections and bounded source reports
+  are independently reviewed. Synthetic checks do not prove a real reader or
+  observed FE7 schedule; pool/trampoline bindings remain unresolved.
+  Frozen-head reference run `42463787146` and browser run `42463787164`
+  failed before allocation, with zero steps; final native/package/reference
+  acceptance remains open. No account/service cause is verified.
+- **PR #7, independent correctness work:** reviewed implementation
+  `5edbf31775b5a3fee4fdbc1ea60e8be4689340af` fixes fixed-v1/tower precommit
+  validation and misleading completion copy after failed/protected saving.
+  The constructor compatibility regression found during review is corrected
+  without changing the existing fixture or validator. Independent review passes
+  499 focused guard/compatibility tests and 25 isolated completion-copy cases.
+  Complete isolated checks at `c5728517` pass 1,829 units, 340 Node gates,
+  TypeScript, all three builds and portrait checks. Actual CI/browser/reference
+  acceptance remains blocked. No alternative permitted browser route has been
+  established.
 
-The next safe work and restart procedure are in the
-[condition/phase plan](shared-condition-phase-implementation-plan.md) and
-[synthetic model record](reference/fe7-condition-schedule-implementation.md).
-The [CI separation proposal](ci-development-final-acceptance-plan.md) changes no
-workflow; every final frozen candidate still requires full exact-head acceptance.
-The playable slice is an accepted automated checkpoint, not full shared-engine
-or campaign completion. No reliable promotion completion estimate is available
-until the runner blocker is understood. Tutorial treatment, private hosting,
-rights/access and physical Mac/Safari/mobile checks remain separate gates.
+Use [the continuation record](CONDITION-EVIDENCE-CONTINUATION.md) for current
+scope, blockers and restart steps. Full exact-head source/package native-input,
+PNG/hash/security and all-nine reference acceptance remain mandatory. No blind
+retry, account/settings change, new observer or broader reference acquisition
+is authorized. The playable slice is an automated checkpoint, not full engine
+or campaign completion. Tutorial treatment, private hosting, rights/access and
+physical Mac/Safari/mobile checks remain separate gates. No reliable completion
+estimate is available until the execution blocker is understood.
 
 ## Frozen playable-slice candidate
 
