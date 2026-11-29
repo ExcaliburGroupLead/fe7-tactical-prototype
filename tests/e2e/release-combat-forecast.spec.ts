@@ -132,3 +132,41 @@ test("the playable iron bow shows only range-two targets and previews no melee c
   await activate(page.getByRole("button",{name:"Confirm attack",exact:true}));
   await expect.poll(()=>readSave(page)).toEqual(updateOriginalBattle(saved,controller.state));
 });
+
+test("the actual forecast updates damage and hit for different gear without resolving prematurely", async ({ page }) => {
+  await page.goto("/got-game.html?encounter=1");
+  await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
+  await expect(page.locator("body")).toHaveAttribute("data-pov-combat-model", "original");
+  const saved = await readSave(page), before = await rawSave(page);
+  const from = {x:2,y:4}, to = {x:3,y:3}, target = {x:4,y:3};
+  const aim = async (itemId: string) => {
+    await activate(page.locator("#original-attack"));
+    await activate(page.locator(`#original-panel [data-item-id="${itemId}"]`));
+    await activate(tile(page,target.x,target.y));
+  };
+  const summary = async (damage:string, hit:string, crit:string) => {
+    for (const [stat,value] of [["damage",damage],["hit",hit],["crit",crit]]) {
+      await expect(page.locator(`#pov-forecast [data-stat="${stat}"] [data-side="attacker"]`)).toHaveText(value);
+    }
+  };
+
+  await activate(tile(page,from.x,from.y));
+  await activate(tile(page,to.x,to.y));
+  await aim("knight-iron-sword");
+  await summary("11","100%","4%");
+  await activate(page.getByRole("button", { name: "Cancel attack", exact: true }));
+  await activate(page.locator("#pov-back"));
+  await aim("knight-steel-sword");
+  await summary("14","88%","4%");
+  expect(await rawSave(page)).toBe(before);
+
+  const engine = createOriginalController(saved);
+  engine.clickTile(from);
+  engine.clickTile(to);
+  engine.chooseWeapon("knight-steel-sword");
+  engine.clickTile(target);
+  expect(engine.forecast()?.attacker).toMatchObject({damage:14,hit:88,crit:4,attackSpeed:10});
+  engine.confirmCombat();
+  await activate(page.getByRole("button", { name: "Confirm attack", exact: true }));
+  await expect.poll(()=>readSave(page)).toEqual(updateOriginalBattle(saved,engine.state));
+});
