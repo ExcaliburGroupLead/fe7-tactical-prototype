@@ -1,6 +1,6 @@
 import type { CombatClip } from "../../got-pov/combatPresentation";
 import { buildOriginalCombatClips } from "../../got-pov/originalCombatPresentation";
-import { createCheckpointGuard, STALE_CHECKPOINT } from "../checkpointGuard";
+import { checkpointComparisonMessage, createCheckpointGuard, STALE_CHECKPOINT } from "../checkpointGuard";
 import { orderedCheckpoint } from "../orderedCheckpoint";
 import { CASTLE_BLACK_CONTENT, CASTLE_BLACK_KEY, createCastleBlackLesson, isPracticeDestination, LESSONS } from "./lesson";
 import "./view.css";
@@ -23,12 +23,48 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
   let notice: string = restored.status === "invalid" || restored.status === "unavailable" ? restored.message + " Practice can continue in this session." : "";
   let lastExchange = "";
   let saveFailed = false;
-  const canWrite = restored.status === "missing" || restored.status === "valid";
-  const save = () => {
-    if (!canWrite) return;
-    const result = guard.write(storage => checkpoint.save(storage, index));
+  let recovery: ReturnType<typeof checkpoint.load> | {status: "recheck"} | undefined =
+    restored.status === "invalid" || restored.status === "unavailable" ? restored : undefined;
+  const write = (target: number, replaceInvalid = false) => {
+    const result = guard.write(storage => checkpoint.save(storage, target, replaceInvalid));
     saveFailed = !result.ok;
     notice = result.ok ? "Lesson checkpoint saved." : result.message;
+    if (result.ok) recovery = undefined;
+    else if (result.message === STALE_CHECKPOINT) {
+      recovery = {status: "recheck"};
+    }
+    return result.ok;
+  };
+  const save = () => { if (!recovery) write(index); };
+  const loadForRecovery = () => {
+    recovery = guard.load(checkpoint.load);
+    saveFailed = false;
+    if (recovery.status === "missing") notice = "Nothing is saved. Choose Save open practice to keep your current progress.";
+    else if (recovery.status === "valid") notice = "Saved practice found. Choose Resume saved practice to open it instead of this session.";
+    else notice = recovery.message + " Practice can continue in this session.";
+  };
+  const switchLesson = (target: number) => {
+    index = target;
+    battle = index === LESSONS.length ? undefined : createCastleBlackLesson(index);
+    lastExchange = "";
+  };
+  const resumeSaved = () => {
+    if (recovery?.status !== "valid") return;
+    const comparison = guard.compare();
+    if (comparison !== "match") {
+      notice = checkpointComparisonMessage(comparison);
+      recovery = {status: "recheck"};
+      return;
+    }
+    switchLesson(recovery.checkpoint.passageIndex);
+    recovery = undefined;
+    saveFailed = false;
+    notice = "Saved practice resumed.";
+  };
+  const restartDamaged = () => {
+    if (recovery?.status !== "invalid" || !window.confirm("Replace the damaged Castle Black checkpoint and restart practice? This discards the practice currently open in this tab.")) return;
+    // Keep the pre-confirmation baseline: write() rechecks it before any change.
+    if (write(0, true)) switchLesson(0);
   };
   const next = () => { index++; battle = index === LESSONS.length ? undefined : createCastleBlackLesson(index); save(); };
 
@@ -119,9 +155,10 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
     }
     if (lastExchange) info("p", lastExchange, "castle-resolution");
     info("p", notice, "castle-save-status");
-    if (saveFailed && notice === STALE_CHECKPOINT) button(section, "Reload saved practice", "castle-reload", () => {
-      section.remove(); mountCastleBlack(container, onReturn, onDone, play);
-    });
+    if (recovery?.status === "missing") button(section, "Save open practice", "castle-save-open", () => { write(index); });
+    if (recovery?.status === "valid") button(section, "Resume saved practice", "castle-resume-saved", resumeSaved);
+    if (recovery?.status === "invalid") button(section, "Restart damaged practice", "castle-restart-damaged", restartDamaged);
+    if (recovery) button(section, "Retry loading checkpoint", "castle-retry-load", loadForRecovery);
     else if (saveFailed) button(section, "Retry saving", "castle-retry", save);
     if (focus) section.querySelector<HTMLButtonElement>(`[data-testid="${focus}"]:not(:disabled)`)?.focus();
   }
