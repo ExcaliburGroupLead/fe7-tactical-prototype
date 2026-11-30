@@ -187,3 +187,102 @@ test("reduced motion keeps sparring stationary; a visual failure does not repeat
   expect(JSON.parse((await snapshot(page,CASTLE_BLACK_KEY))!).index).toBe(2);
   for (const [key,value] of Object.entries(seeded)) if (key !== CASTLE_BLACK_KEY) expect(await snapshot(page,key)).toBe(value);
 });
+
+const castleBytes = (index: number) => JSON.stringify({version:1, content:CASTLE_BLACK_CONTENT, index});
+const preservation = {
+  [RELEASE_TUTORIAL_SAVE_KEY]:oldBytes,
+  [DIRECTED_PROLOGUE_KEY]:JSON.stringify({version:1,content:"others-directed",index:0}),
+  [SECRETS_DIRECTED_SAVE_KEY]:JSON.stringify(createStoryCheckpoint("secrets-directed", STORY_PASSAGE_COUNTS["secrets-directed"])),
+  ...Object.fromEntries(trialSlots.map(key => [key, "preserve:" + key]))
+};
+async function expectOtherSlots(page: Page) {
+  for (const [key,value] of Object.entries(preservation)) expect(await snapshot(page,key)).toBe(value);
+}
+async function openRecovery(page: Page, state: "unavailable" | "corrupt") {
+  await page.goto("/got-game.html");
+  await page.evaluate(entries => Object.entries(entries).forEach(([key,value])=>localStorage.setItem(key,value)), {
+    ...preservation, ...(state === "corrupt" ? {[CASTLE_BLACK_KEY]:"invalid checkpoint"} : {})
+  });
+  await page.reload();
+  await page.evaluate(({key,state}) => {
+    const get = Storage.prototype.getItem;
+    const set = Storage.prototype.setItem;
+    document.body.dataset.castleReadBlocked = String(state === "unavailable");
+    Storage.prototype.getItem = function(name) {
+      if (name === key && document.body.dataset.castleReadBlocked === "true") throw new Error("synthetic read failure");
+      return get.call(this,name);
+    };
+    Storage.prototype.setItem = function(name, value) {
+      if (name === key && document.body.dataset.castleWriteBlocked === "true") throw new Error("synthetic write failure");
+      return set.call(this,name,value);
+    };
+  }, {key:CASTLE_BLACK_KEY,state});
+  await activate(byName(page,state === "corrupt" ? "Resume Castle Black tutorial" : "Castle Black · tutorial"));
+  for (const id of ["castle-tile-1-1","castle-tile-2-1","castle-wait"]) await activate(page.getByTestId(id));
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 2 of 3/);
+}
+const unblockCastleRead = (page: Page) => page.evaluate(() => {delete document.body.dataset.castleReadBlocked;});
+
+test("initial read retry to empty requires an explicit save and preserves the open drill on write failure", async ({page}) => {
+  await openRecovery(page, "unavailable");
+  await unblockCastleRead(page);
+  await activate(page.getByTestId("castle-retry-load"));
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBeNull();
+  await page.evaluate(() => {document.body.dataset.castleWriteBlocked = "true";});
+  await activate(page.getByTestId("castle-save-open"));
+  await expect(page.getByTestId("castle-save-status")).toContainText("could not be verified");
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 2 of 3/);
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBeNull();
+  await page.evaluate(() => {delete document.body.dataset.castleWriteBlocked;});
+  await activate(page.getByTestId("castle-save-open"));
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(castleBytes(1));
+  await expectOtherSlots(page);
+  await page.reload();
+  await activate(byName(page,"Resume Castle Black tutorial"));
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 2 of 3/);
+});
+
+test("initial read retry discovers an existing valid checkpoint without replacing it or opening it automatically", async ({page}) => {
+  await openRecovery(page, "unavailable");
+  await page.evaluate(({key,value}) => localStorage.setItem(key,value),{key:CASTLE_BLACK_KEY,value:castleBytes(2)});
+  await unblockCastleRead(page);
+  await activate(page.getByTestId("castle-retry-load"));
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 2 of 3/);
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(castleBytes(2));
+  await activate(page.getByTestId("castle-resume-saved"));
+  await expect(page.getByTestId("castle-end-turn")).toBeVisible();
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(castleBytes(2));
+  await expectOtherSlots(page);
+});
+
+test("corrupt restart is opt-in, preserves open practice on cancel, and survives reload after confirming", async ({page}) => {
+  await openRecovery(page, "corrupt");
+  page.once("dialog", dialog => dialog.dismiss());
+  await activate(page.getByTestId("castle-restart-damaged"));
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 2 of 3/);
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe("invalid checkpoint");
+  page.once("dialog", dialog => dialog.accept());
+  await activate(page.getByTestId("castle-restart-damaged"));
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 1 of 3/);
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(castleBytes(0));
+  await expectOtherSlots(page);
+  await page.reload();
+  await activate(byName(page,"Resume Castle Black tutorial"));
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 1 of 3/);
+});
+
+test("corrupt restart rechecks against a newer checkpoint written during confirmation", async ({page}) => {
+  await openRecovery(page, "corrupt");
+  // Model a storage update while the owner is deciding, before confirmation returns.
+  await page.evaluate(({key,value}) => {
+    window.confirm = () => {localStorage.setItem(key,value); return true;};
+  }, {key:CASTLE_BLACK_KEY,value:castleBytes(2)});
+  await activate(page.getByTestId("castle-restart-damaged"));
+  await expect(page.getByTestId("castle-lesson")).toContainText(/Lesson 2 of 3/);
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(castleBytes(2));
+  await activate(page.getByTestId("castle-retry-load"));
+  await activate(page.getByTestId("castle-resume-saved"));
+  await expect(page.getByTestId("castle-end-turn")).toBeVisible();
+  expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(castleBytes(2));
+  await expectOtherSlots(page);
+});
