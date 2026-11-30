@@ -12,7 +12,7 @@ Run `npm run dev`, then open `http://127.0.0.1:5173/dev/level-design/high-road.h
 
 1. Choose a blue token and a reachable tile. **Back** cancels a tentative move; **Wait** commits the move.
 2. **Attack** uses the equipped stock weapon; the bow can cover the party at exactly two tiles. Select a highlighted enemy to see the shared engine forecast, then **Confirm attack**.
-3. At the marked east exit (H3), **Escape** commits that member's departure and frees the tile for the next. Get all three out to win. Arriving without Escape, waiting, or defeating all enemies does not win.
+3. At the marked east exit (H3), the status names the arriving unit and focus moves to **Escape** while arrival is still tentative. **Wait** and **Back** stay available. A separate **Escape** activation commits that member's departure and frees the tile for the next. Get all three out to win. Arriving without Escape, waiting, or defeating all enemies does not win.
 4. A required member knocked out before departure fails this preview. Reset makes a fresh local attempt. There is no turn limit, retreat dialog, persistent consequence, or save slot.
 
 Try the sword escort from C3 to F3, the traveler from B3 to E3, and the bow escort from B4 to D4. Wait after each move, then bring each to H3 and Escape. That sample route works without eliminating the raiders. Alternatively, use the bow escort at D4 to attack the road raider on F4 from two tiles.
@@ -26,7 +26,7 @@ npm test -- tests/level-design/highRoadEscape.test.ts
 CHROME_BIN=/path/to/chromium node scripts/level-design/high-road-browser.mjs
 ```
 
-The browser check uses the actual preview and checks desktop clicks and 320px touch input. It exercises range-two forecast/attack, Back at the exit, three separate departure commitments, defeat through real enemy phases, reset/reload, and zero local/session storage writes. Unit checks cover surviving-enemy success, all-enemies-defeated not winning, stock inputs, and required-unit defeat. The release build omits the preview; no release manifest, gameplay rules, save paths, or art changed. No physical-device, Safari, or Firefox claim.
+The browser check uses the actual preview in Chromium 158 and passes keyboard-only, desktop pointer, and 320px emulated touch. The keyboard case uses Tab, Shift+Tab and Enter (no forced focus, clicks or touch): it checks ordinary Wait focus; the exit cue, marker, Escape focus and unchanged departure count at tentative arrival; access to Wait and Back; exactly one departure per explicit activation; a free exit; next-unit focus; and final Reset focus. The original preview failed the new exit cue assertion. The pointer/touch control suite still passes. It exercises range-two forecast/attack, Back at the exit, three separate departure commitments, defeat through real enemy phases, reset/reload, and zero local/session storage writes. Unit checks cover surviving-enemy success, all-enemies-defeated not winning, stock inputs, and required-unit defeat. All 12 level-design unit checks, typecheck, and release build/package passed. The generated release directory and ZIP omit the High Road preview and its cue; no release manifest, gameplay rules, save paths, or art changed. No physical-device, Safari, or Firefox claim.
 
 ## Historical review (superseded by the owner decisions above)
 

@@ -13,6 +13,67 @@ try {
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
+  const keyboardPage = await browser.newPage();
+  try {
+    await keyboardPage.goto(origin + "/dev/level-design/high-road.html");
+    const status = keyboardPage.locator("#status");
+    const tile = id => keyboardPage.locator(`[data-tile="${id}"]`);
+    const focusKey = () => keyboardPage.evaluate(() => document.activeElement?.id || document.activeElement?.getAttribute("data-tile"));
+    const key = name => keyboardPage.keyboard.press(name);
+    const reach = async (id, via = "Tab") => {
+      for (let i = 0; i < 85; i++) {
+        if (await focusKey() === id) return;
+        await key(via);
+      }
+      throw new Error(`Keyboard focus did not reach ${id}`);
+    };
+    const enter = async id => { await reach(id); await key("Enter"); };
+    const move = async (from, to) => { await enter(from); await enter(to); };
+    const wait = async (from, to) => {
+      await move(from, to);
+      assert.equal(await focusKey(), "wait");
+      await key("Enter");
+    };
+    const atExit = async (name, count) => {
+      assert.equal(await status.getAttribute("data-escaped"), String(count));
+      assert.match(await status.innerText(), new RegExp(`${name} reached the east exit.*Choose Escape.*Back`, "i"));
+      assert.equal(await focusKey(), "escape");
+      assert.match(await tile("H3").getAttribute("aria-label"), new RegExp(`Exit, ${name}`, "i"));
+      assert.match(await tile("H3").getAttribute("class"), /\bexit\b/);
+    };
+    const departed = async (count, next) => {
+      assert.equal(await status.getAttribute("data-escaped"), String(count));
+      assert.equal(await focusKey(), next);
+      assert.equal(await tile("H3").getAttribute("aria-label"), "H3, Exit");
+      assert.equal(await tile("H3").innerText(), "X");
+    };
+    await status.waitFor();
+    await wait("C3", "F3");
+    await wait("B3", "E3");
+    await wait("B4", "D4");
+    await move("F3", "H3");
+    await atExit("Sword escort", 0);
+    await reach("wait", "Shift+Tab");
+    await reach("back", "Shift+Tab");
+    await key("Enter");
+    assert.equal(await status.getAttribute("data-escaped"), "0");
+    assert.match(await tile("F3").getAttribute("aria-label"), /Sword escort/);
+    await enter("H3");
+    await atExit("Sword escort", 0);
+    await key("Enter");
+    await departed(1, "E3");
+    await move("E3", "H3");
+    await atExit("Traveler", 1);
+    await key("Enter");
+    await departed(2, "D4");
+    await move("D4", "H3");
+    await atExit("Bow escort", 2);
+    await key("Enter");
+    await departed(3, "reset");
+    assert.equal(await status.getAttribute("data-outcome"), "escaped");
+    assert.match(await tile("F2").getAttribute("aria-label"), /North raider/);
+    console.log("PASS keyboard-only: ordinary Wait, explicit Escape cue/focus, tentative arrival and Back, one departure per activation, next unit and final Reset focus");
+  } finally { await keyboardPage.close(); }
   for (const hasTouch of [false, true]) {
     const context = await browser.newContext({ hasTouch, viewport: hasTouch ? { width: 320, height: 640 } : { width: 1100, height: 850 } });
     await context.addInitScript(() => {

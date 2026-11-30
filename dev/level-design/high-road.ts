@@ -28,7 +28,7 @@ function boot() {
     el.addEventListener("click", () => {
       if (el.getAttribute("aria-disabled") !== "false") return;
       run(() => { battle.clickTile({ x, y }); });
-      if (battle.mode === "command") get("wait").focus();
+      if (battle.mode === "command") get(scenario.canEscape() ? "escape" : "wait").focus();
       else if (battle.mode === "forecast") get("confirm").focus();
     });
     grid.append(el);
@@ -101,7 +101,8 @@ function boot() {
     set("wait", active && mode === "command");
     const item = selected?.equippedItemId ? state.itemInstances[selected.equippedItemId] : undefined;
     set("attack", active && mode === "command" && !!item && item.uses > 0);
-    set("escape", scenario.canEscape());
+    const canEscape = scenario.canEscape();
+    set("escape", canEscape);
     set("confirm", active && mode === "forecast");
     set("end", active && mode === "idle");
     const f = battle.forecast();
@@ -111,10 +112,13 @@ function boot() {
     const outcome = scenario.outcome();
     status.dataset.outcome = outcome;
     status.dataset.escaped = String(escaped);
+    const commandCue = canEscape && selected
+      ? `${selected.name} reached the east exit. Choose Escape to depart, or Back to cancel this move.`
+      : "Choose a command. Back cancels this move.";
     status.textContent = outcome === "escaped" ? "Escape complete. Catelyn’s party is safe." :
       outcome === "defeat" ? "Escape failed. A party member fell before reaching safety. Reset to try again." :
       [`Turn ${state.turn} · escaped ${escaped}/${HIGH_ROAD_PARTY.length}.`,
-        note || (mode === "command" ? "Choose a command. Back cancels this move." : mode === "target" ? (targets.length ? "Choose a highlighted target." : "No targets in weapon range. Choose Back.") :
+        note || (mode === "command" ? commandCue : mode === "target" ? (targets.length ? "Choose a highlighted target." : "No targets in weapon range. Choose Back.") :
         mode === "forecast" ? "Review and confirm the forecast." : mode === "move" ? "Choose a reachable tile." : "Select a blue party member."),
         recorded].filter(Boolean).join(" ");
   }
