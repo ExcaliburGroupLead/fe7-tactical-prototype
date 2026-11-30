@@ -107,7 +107,24 @@ function boot() {
     set("end", active && mode === "idle");
     const f = battle.forecast();
     forecast.hidden = !f;
-    forecast.textContent = f ? `Forecast: range ${f.range} · damage ${f.attacker.damage} · hit ${f.attacker.hit}% · crit ${f.attacker.crit}% · ${f.defender.canCounter ? "counter possible" : "no counter"}.` : "";
+    forecast.replaceChildren();
+    if (f) {
+      const range = document.createElement("p");
+      range.textContent = `Combat forecast · Range ${f.range}`;
+      forecast.append(range);
+      const addSide = (name: string, side: typeof f.attacker, strikes: boolean) => {
+        const row = document.createElement("p");
+        const label = document.createElement("strong");
+        label.textContent = `${name}: `;
+        const detail = strikes
+          ? `${side.damage} damage · ${side.hit}% hit · ${side.crit}% crit · ${side.attackCount} ${side.attackCount === 1 ? "strike" : "strikes"}`
+          : "No counter";
+        row.append(label, detail);
+        forecast.append(row);
+      };
+      addSide(selected!.name, f.attacker, true);
+      addSide(state.units[battle.targetId!].name, f.defender, f.defender.canCounter);
+    }
     const escaped = scenario.escapedIds().length;
     const outcome = scenario.outcome();
     status.dataset.outcome = outcome;

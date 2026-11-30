@@ -48,3 +48,24 @@ Sources: [Jon III](https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Chapt
 - **B. Hold the pass.** Keep the group safe from attack until it can advance in the story. The choice is how to use cover and trade space. Easier to read, but a fixed hold can encourage waiting in place. Do not set a timer or select exact scripted beats until approved.
 
 The ambush itself is book-based. Both objective options and candidate unit roles are adaptations. Preserve the book outcome and character beats; bring the owner the proposed objective, roster, and what play can change before implementation. No class assignments, rule changes, new playables, map code, save changes, or publishing in this checkpoint.
+
+## Development preview: two-sided combat forecast
+
+High Road now shows range and separately names each side of the existing
+stat-driven forecast. Each side that can strike shows damage per strike,
+hit and critical percentages, and strike count. A defender that cannot
+retaliate is labeled **No counter**, without spurious zero damage or chances.
+Confirm and Back still use the same controller; the provisional roster,
+escape objective, story handoff, and saved game are unchanged.
+
+Chromium 158.0.8127.0 reproduced the missing defender values on draft
+`0dfbfca506031221e4b879ad918e8909f2dc9a06`. The updated preview passed
+keyboard-only, desktop pointer, and 320px emulated-touch reviews. Each
+compared the real board's output to a separate controller forecast for Sword
+escort C3 → F3 vs. North raider F2 and Bow escort B4 → D4 vs. Road raider
+F4, including Back/reselect, unchanged pre-confirmation board/HP, and
+existing escape, defeat and zero-storage-write controls. The separate
+controller's forecast left its battle state untouched. All 12 level-design unit tests, TypeScript and
+release build/package passed. The production ZIP is byte-identical to the
+prior receipt (`2c8c33838aed461dfd02e337f0d6f9da1e7098759ad310aad45ab83e726ffeb9`)
+and excludes the dev route. No hosted build or physical-device claim.

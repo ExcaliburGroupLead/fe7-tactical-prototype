@@ -19,6 +19,7 @@ button:focus-visible { outline: 3px solid #f8d94b; outline-offset: 1px; position
 #commands { display: flex; flex-wrap: wrap; margin-top: 10px; gap: 6px; }
 #commands button { min-height: 44px; padding: 4px 10px; }
 #commands button:disabled { opacity: .48; }
-#forecast { border-left: 3px solid #a8dfff; padding-left: 8px; }
+#forecast { border-left: 3px solid #a8dfff; margin-block: 9px; padding: 3px 8px; background: #1d2734; }
+#forecast p { margin: 3px 0; }
 .legend { font-size: .88rem; }
 @media (max-width: 355px) { #board button { min-height: 34px; } }
