@@ -1,3 +1,4 @@
+import { trialFigureMarkup } from "../../got-pov/trialPixelPoses";
 import type { CombatClip } from "../../got-pov/combatPresentation";
 import { buildOriginalCombatClips } from "../../got-pov/originalCombatPresentation";
 import { checkpointComparisonMessage, createCheckpointGuard, STALE_CHECKPOINT } from "../checkpointGuard";
@@ -13,6 +14,8 @@ const instructions = [
 ];
 
 export function mountCastleBlack(container: HTMLElement, onReturn: () => void, onDone: () => void, play: (clips: readonly CombatClip[], done: () => void) => void): void {
+  // Opt-in art proposal; the existing yard remains the default.
+  const reviewYard = new URLSearchParams(location.search).get("castle-yard") === "review";
   const guard = createCheckpointGuard({
     getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value),
     removeItem: key => localStorage.removeItem(key)
@@ -105,6 +108,7 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
       info("p", instructions[index]);
       if (index < 2) {
         const board = document.createElement("div"); board.className = "castle-grid"; board.setAttribute("role", "group"); board.setAttribute("aria-label", "Practice grid"); section.append(board);
+        if (reviewYard) board.dataset.yardReview = "true";
         const jon = controller.state.units.lord, partner = controller.state.units.bandit;
         for (let y = 0; y < 3; y++) for (let x = 0; x < 5; x++) {
           const at = (p: {x:number;y:number}) => p.x === x && p.y === y;
@@ -114,6 +118,14 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
             controller.mode === "target" && at(partner.position) && controller.targets().includes(partner.id);
           const tile = button(board, name, `castle-tile-${x}-${y}`, () => { controller.clickTile({x,y}); }, !usable);
           tile.dataset.unit = at(jon.position) ? "jon" : at(partner.position) ? "recruit" : "";
+          if (reviewYard && tile.dataset.unit) {
+            const label = document.createElement("span");
+            label.className = "castle-unit-label";
+            label.textContent = name;
+            tile.replaceChildren(label);
+            const team = tile.dataset.unit === "jon" ? "player" : "enemy";
+            tile.insertAdjacentHTML("afterbegin", trialFigureMarkup({ team }, "sword", "ready"));
+          }
           if (usable) tile.dataset.active = "true";
         }
       }

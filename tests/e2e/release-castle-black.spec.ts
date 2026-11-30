@@ -286,3 +286,83 @@ test("corrupt restart rechecks against a newer checkpoint written during confirm
   expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(castleBytes(2));
   await expectOtherSlots(page);
 });
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test(`Castle Black yard proposal preserves the full practice flow and checkpoints (${motion})`, async ({ browser, baseURL }) => {
+    const touch = Boolean(test.info().project.use.hasTouch);
+    const width = touch ? 320 : 1280;
+    const results = [];
+    for (const style of ["control", "review"]) {
+      const ctx = await browser.newContext({
+        baseURL, hasTouch: touch, isMobile: touch, viewport: { width, height: touch ? 720 : 920 },
+        reducedMotion: motion,
+      });
+      try {
+        const page = await ctx.newPage();
+        const use = async (locator: Locator) => {
+          if (touch) await locator.tap();
+          else { await locator.focus(); await page.keyboard.press("Enter"); }
+        };
+        await page.goto(style === "control" ? "/got-game.html" : "/got-game.html?castle-yard=review");
+        expect(await snapshot(page, CASTLE_BLACK_KEY)).toBeNull();
+        await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
+          SECRETS_DIRECTED_SAVE_KEY,
+          JSON.stringify(createStoryCheckpoint("secrets-directed", STORY_PASSAGE_COUNTS["secrets-directed"])),
+        ]);
+        await page.reload();
+        await use(byName(page, "Winterfell Secrets"));
+        const cutscene = page.frameLocator("#pov-story-frame");
+        await expect(cutscene.locator("body")).toHaveAttribute("data-stage", "ending");
+        await use(cutscene.getByRole("link", { name: "Continue to Castle Black practice", exact: false }));
+        const lesson = page.getByTestId("castle-lesson");
+        const grid = page.getByRole("group", { name: "Practice grid" });
+        const jon = grid.getByRole("button", { name: "Jon", exact: true });
+        const recruit = grid.getByRole("button", { name: "Watch recruit", exact: true });
+        await expect(jon).toBeVisible(); await expect(recruit).toBeVisible();
+        await expect(jon).toBeEnabled(); await expect(recruit).toBeDisabled();
+        await expect(jon.locator("svg[aria-hidden=true]")).toHaveCount(style === "review" ? 1 : 0);
+        await expect(recruit.locator("svg[aria-hidden=true]")).toHaveCount(style === "review" ? 1 : 0);
+        const bounds = await grid.getByRole("button").evaluateAll(nodes => nodes.map(node => {
+          const { x, y, width, height } = node.getBoundingClientRect();
+          const tile = node as HTMLButtonElement;
+          return { x, y, width, height, id: tile.dataset.testid, disabled: tile.disabled, active: tile.dataset.active };
+        }));
+        if (motion === "no-preference") await grid.screenshot({ path: test.info().outputPath(`${style}-${width}-yard.png`) });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await use(jon);
+        await expect(page.getByTestId("castle-tile-2-1")).toHaveAttribute("data-active", "true");
+        await use(page.getByTestId("castle-tile-2-1"));
+        await use(page.getByTestId("castle-wait"));
+        const move = await snapshot(page, CASTLE_BLACK_KEY);
+        for (const id of ["castle-tile-2-1", "castle-tile-2-1", "castle-attack", "castle-tile-3-1"]) await use(page.getByTestId(id));
+        const forecast = await page.getByTestId("castle-forecast").textContent();
+        expect(forecast).toMatch(/Jon: \d+ damage, \d+% Hit, \d+% Crit.*Watch recruit:/);
+        expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(move);
+        if (motion === "no-preference") await lesson.screenshot({ path: test.info().outputPath(`${style}-${width}-forecast.png`) });
+        await use(page.getByTestId("castle-confirm"));
+        if (motion === "no-preference") {
+          await expect(page.locator("#pov-combat-actor")).toHaveAttribute("data-pose", /swing|extend/);
+          await page.locator("#pov-combat").screenshot({ path: test.info().outputPath(`${style}-${width}-swing.png`) });
+        } else {
+          await expect(page.locator("#pov-combat")).toHaveAttribute("data-reduced-motion", "true");
+          await expect(page.locator("#pov-combat-actor")).toHaveAttribute("data-pose", "ready");
+        }
+        const fight = await snapshot(page, CASTLE_BLACK_KEY);
+        expect(JSON.parse(fight!).index).toBe(2);
+        await expect(page.locator("#pov-combat")).toBeHidden();
+        const end = page.getByTestId("castle-end-turn");
+        await expect(end).toBeFocused();
+        await use(end);
+        await expect(lesson).toContainText("Training complete");
+        const finished = await snapshot(page, CASTLE_BLACK_KEY);
+        expect(JSON.parse(finished!).index).toBe(3);
+        await page.reload();
+        await use(byName(page, "Resume Castle Black tutorial"));
+        await expect(lesson).toContainText("Training complete");
+        expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(finished);
+        results.push({ bounds, move, forecast, fight, finished });
+      } finally { await ctx.close(); }
+    }
+    expect(results[1]).toEqual(results[0]);
+  });
+}
