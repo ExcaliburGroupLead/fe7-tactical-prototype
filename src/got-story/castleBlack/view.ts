@@ -76,6 +76,8 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
   container.append(section);
   function render(focus?: string) {
     section.replaceChildren();
+    let lessonHeading: HTMLElement | undefined;
+    let nextControl: HTMLButtonElement | undefined;
     function info(tag: "h2" | "h3" | "p", value: string, key?: string) {
       const elem = document.createElement(tag); elem.textContent = value;
       if (key) { elem.dataset.testid = key; elem.setAttribute("role", "status"); }
@@ -87,10 +89,7 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
       node.onclick = () => {
         try { if (action() === false) return; }
         catch (error) { notice = error instanceof Error ? error.message : "That action could not be completed."; }
-        if (section.isConnected) {
-          render(id);
-          if (!section.querySelector(`[data-testid="${id}"]:not(:disabled)`)) section.querySelector<HTMLHeadingElement>("h3, h2")?.focus();
-        }
+        if (section.isConnected) render(id);
       };
       parent.append(node); return node;
     }
@@ -98,13 +97,15 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
     info("p", "Jon trains in the yard as a recruit of the Night’s Watch. This is a practice vignette, before his vows.");
     button(section, "Return to chapter menu", "castle-return", onReturn);
     if (!battle) {
-      info("h3", "Training complete").tabIndex = -1;
+      lessonHeading = info("h3", "Training complete");
+      lessonHeading.tabIndex = -1;
       info("p", "Your practice is complete. The next full fight is the High Road ambush; that chapter is not in this build.");
       button(section, "Return to the story menu", "castle-done", onDone);
       button(section, "Replay practice", "castle-replay", () => { index = 0; battle = createCastleBlackLesson(index); lastExchange = ""; save(); });
     } else {
       const controller = battle;
-      info("h3", `Lesson ${index+1} of ${LESSONS.length}: ${LESSONS[index]}`).tabIndex = -1;
+      lessonHeading = info("h3", `Lesson ${index+1} of ${LESSONS.length}: ${LESSONS[index]}`);
+      lessonHeading.tabIndex = -1;
       info("p", instructions[index]);
       if (index < 2) {
         const board = document.createElement("div"); board.className = "castle-grid"; board.setAttribute("role", "group"); board.setAttribute("aria-label", "Practice grid"); section.append(board);
@@ -126,21 +127,25 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
             const team = tile.dataset.unit === "jon" ? "player" : "enemy";
             tile.insertAdjacentHTML("afterbegin", trialFigureMarkup({ team }, "sword", "ready"));
           }
-          if (usable) tile.dataset.active = "true";
+          if (usable) {
+            tile.dataset.active = "true";
+            nextControl ??= tile;
+          }
         }
       }
       const commands = document.createElement("div"); commands.className = "castle-commands"; section.append(commands);
       if (index === 0 && controller.mode === "command")
-        button(commands, "Wait", "castle-wait", () => { controller.execute({type: "wait", unitId: "lord"}); next(); });
+        nextControl = button(commands, "Wait", "castle-wait", () => { controller.execute({type: "wait", unitId: "lord"}); next(); });
       if (index === 1 && controller.mode === "command")
-        button(commands, "Attack", "castle-attack", () => controller.chooseWeapon(controller.state.units.lord.equippedItemId!));
+        nextControl = button(commands, "Attack", "castle-attack", () => controller.chooseWeapon(controller.state.units.lord.equippedItemId!));
       const forecast = controller.forecast();
       if (forecast) {
         const side = (name: string, data: typeof forecast.attacker) => data.canCounter ?
           `${name}: ${data.damage} damage, ${data.hit}% Hit, ${data.crit}% Crit, ${data.attackCount} strike(s)` : `${name}: no counter`;
         const p = info("p", `Combat forecast. ${side("Jon", forecast.attacker)}. ${side("Watch recruit", forecast.defender)}.`, "castle-forecast");
         p.className = "castle-forecast";
-        button(commands, "Confirm practice attack", "castle-confirm", () => {
+        p.id = "castle-combat-forecast";
+        nextControl = button(commands, "Confirm practice attack", "castle-confirm", () => {
           const before = controller.previewState();
           const result = controller.confirmCombat();
           lastExchange = controller.state.log.filter(line => !/phase|turn/i.test(line)).slice(0, 3).join(" ");
@@ -161,9 +166,10 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
           }
           return false;
         });
+        nextControl.setAttribute("aria-describedby", p.id);
       }
       if (controller.mode !== "idle") button(commands, "Back", "castle-back", () => controller.cancel());
-      if (index === 2) button(commands, "End Turn", "castle-end-turn", () => { controller.endPhase(); next(); });
+      if (index === 2) nextControl = button(commands, "End Turn", "castle-end-turn", () => { controller.endPhase(); next(); });
     }
     if (lastExchange) info("p", lastExchange, "castle-resolution");
     info("p", notice, "castle-save-status");
@@ -172,7 +178,12 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
     if (recovery?.status === "invalid") button(section, "Restart damaged practice", "castle-restart-damaged", restartDamaged);
     if (recovery) button(section, "Retry loading checkpoint", "castle-retry-load", loadForRecovery);
     else if (saveFailed) button(section, "Retry saving", "castle-retry", save);
-    if (focus) section.querySelector<HTMLButtonElement>(`[data-testid="${focus}"]:not(:disabled)`)?.focus();
+    if (focus) {
+      // Re-render replaces the nodes. Preserve the same enabled choice, or
+      // continue at the next actionable step instead of jumping to the title.
+      const surviving = section.querySelector<HTMLButtonElement>(`[data-testid="${focus}"]:not(:disabled)`);
+      (surviving ?? nextControl ?? lessonHeading ?? title).focus();
+    }
   }
   render();
 }

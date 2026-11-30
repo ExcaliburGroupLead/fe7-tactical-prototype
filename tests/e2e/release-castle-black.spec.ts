@@ -366,3 +366,96 @@ for (const motion of ["no-preference", "reduce"] as const) {
     expect(results[1]).toEqual(results[0]);
   });
 }
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test(`Castle Black is playable with sequential keyboard focus in both yards (${motion})`, async ({ browser, baseURL }) => {
+    test.skip(Boolean(test.info().project.use.hasTouch), "Sequential desktop keyboard navigation");
+    const receipts = [];
+    for (const query of ["", "?castle-yard=review"]) {
+      const context = await browser.newContext({baseURL, reducedMotion: motion});
+      try {
+        const page = await context.newPage();
+        await page.goto("/got-game.html" + query);
+        await page.evaluate(entries => Object.entries(entries).forEach(([key,value]) => localStorage.setItem(key,value)), preservation);
+        await page.reload();
+        async function tabTo(target: Locator) {
+          for (let i = 0; i < 25; i++) {
+            if (await target.evaluate(node => node.ownerDocument.activeElement === node)) return;
+            await page.keyboard.press("Tab");
+          }
+          await expect(target).toBeFocused();
+        }
+        const press = (key = "Enter") => page.keyboard.press(key);
+        const tile = (id: string) => page.getByTestId("castle-tile-" + id);
+        const castle = (id: string) => page.getByTestId("castle-" + id);
+        await tabTo(byName(page, "Winterfell Secrets"));
+        await press();
+        const scene = page.frameLocator("#pov-story-frame");
+        await expect(scene.locator("body")).toHaveAttribute("data-stage", "ending");
+        await tabTo(scene.getByRole("link", {name: "Continue to Castle Black practice"}));
+        await press();
+        await expect(castle("lesson")).toContainText("Lesson 1 of 3");
+        await tabTo(tile("1-1"));
+        await press();
+        await expect(tile("2-1")).toBeFocused();
+        await expect(tile("2-1")).toHaveCSS("outline-color", "rgb(245, 204, 116)");
+        await press();
+        await expect(castle("wait")).toBeFocused();
+        expect(await snapshot(page, CASTLE_BLACK_KEY)).toBeNull();
+        await press("Tab");
+        await expect(castle("back")).toBeFocused();
+        await press();
+        await expect(castle("back")).toBeFocused();
+        await press("Shift+Tab");
+        await expect(tile("2-1")).toBeFocused();
+        expect(await snapshot(page, CASTLE_BLACK_KEY)).toBeNull();
+        await press();
+        await expect(castle("wait")).toBeFocused();
+        await press();
+        await expect(tile("2-1")).toBeFocused();
+        const move = await snapshot(page, CASTLE_BLACK_KEY);
+        expect(move).toBe(castleBytes(1));
+        await press();
+        await expect(tile("2-1")).toBeFocused(); // Same tile is still a valid choice.
+        await press();
+        await expect(castle("attack")).toBeFocused();
+        await press();
+        await expect(tile("3-1")).toBeFocused();
+        await press();
+        await expect(castle("confirm")).toBeFocused();
+        const forecast = await castle("forecast").textContent();
+        expect(forecast).toMatch(/Jon: \d+ damage.*Watch recruit: \d+ damage/);
+        await expect(castle("confirm")).toHaveAccessibleDescription(forecast!);
+        await press("Tab");
+        await expect(castle("back")).toBeFocused();
+        await press();
+        await expect(castle("back")).toBeFocused(); // Surviving Back keeps focus.
+        await expect(castle("forecast")).toHaveCount(0);
+        expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(move);
+        await press("Shift+Tab");
+        await expect(tile("3-1")).toBeFocused();
+        await press();
+        await expect(castle("confirm")).toBeFocused();
+        await press();
+        if (motion === "no-preference") await expect(page.getByRole("region", {name: "Combat playback"})).toBeVisible();
+        await expect(castle("end-turn")).toBeFocused();
+        const fight = await snapshot(page, CASTLE_BLACK_KEY);
+        expect(fight).toBe(castleBytes(2));
+        await press();
+        await expect(page.getByRole("heading", {name: "Training complete"})).toBeFocused();
+        await press("Tab");
+        await expect(castle("done")).toBeFocused();
+        const finished = await snapshot(page, CASTLE_BLACK_KEY);
+        expect(finished).toBe(castleBytes(3));
+        await expectOtherSlots(page);
+        await page.reload();
+        await tabTo(byName(page, "Resume Castle Black tutorial"));
+        await press();
+        await expect(castle("lesson")).toContainText("Training complete");
+        expect(await snapshot(page, CASTLE_BLACK_KEY)).toBe(finished);
+        receipts.push({move, forecast, fight, finished});
+      } finally { await context.close(); }
+    }
+    expect(receipts[0]).toEqual(receipts[1]);
+  });
+}
