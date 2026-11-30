@@ -1,0 +1,71 @@
+# Book One decisions and High Road battle brief
+
+## Current owner decisions
+
+- High Road is the first full fight. The objective is to get Catelyn's party out, not to hold the pass or rout enemies. King's Landing remains cinematic.
+- Castle Black sparring is the tutorial. The White Walker opening is cinematic. Tutorial implementation is separate from this level-design branch.
+- This checkpoint does not decide the final playable cast, how unit knockouts persist, or whether these exact escape rules belong in the campaign.
+
+## Play the development graybox
+
+Run `npm run dev`, then open `http://127.0.0.1:5173/dev/level-design/high-road.html`. Blue tokens are placeholders for Catelyn's party; no named roster or class balance is implied.
+
+1. Choose a blue token and a reachable tile. **Back** cancels a tentative move; **Wait** commits the move.
+2. **Attack** uses the equipped stock weapon; the bow can cover the party at exactly two tiles. Select a highlighted enemy to see the shared engine forecast, then **Confirm attack**.
+3. At the marked east exit (H3), the status names the arriving unit and focus moves to **Escape** while arrival is still tentative. **Wait** and **Back** stay available. A separate **Escape** activation commits that member's departure and frees the tile for the next. Get all three out to win. Arriving without Escape, waiting, or defeating all enemies does not win.
+4. A required member knocked out before departure fails this preview. Reset makes a fresh local attempt. There is no turn limit, retreat dialog, persistent consequence, or save slot.
+
+Try the sword escort from C3 to F3, the traveler from B3 to E3, and the bow escort from B4 to D4. Wait after each move, then bring each to H3 and Escape. That sample route works without eliminating the raiders. Alternatively, use the bow escort at D4 to attack the road raider on F4 from two tiles.
+
+The adapter lives under `dev/level-design/` because the shared engine has no escape objective. Existing movement, stats, forecast, melee and ranged resolution, AI, phases and required-unit defeat are untouched. The adapter tracks confirmed departures in memory; departed units are removed only from this encounter after the stock Wait action commits. It uses no rout victory, timeout, or generic escape API. Before campaign adoption, review exactly who must escape, whether escorts can be left behind, controllable cast, consequences, and how a future save-aware escape objective should be represented.
+
+### Verification
+
+```sh
+npm test -- tests/level-design/highRoadEscape.test.ts
+CHROME_BIN=/path/to/chromium node scripts/level-design/high-road-browser.mjs
+```
+
+The browser check uses the actual preview in Chromium 158 and passes keyboard-only, desktop pointer, and 320px emulated touch. The keyboard case uses Tab, Shift+Tab and Enter (no forced focus, clicks or touch): it checks ordinary Wait focus; the exit cue, marker, Escape focus and unchanged departure count at tentative arrival; access to Wait and Back; exactly one departure per explicit activation; a free exit; next-unit focus; and final Reset focus. The original preview failed the new exit cue assertion. The pointer/touch control suite still passes. It exercises range-two forecast/attack, Back at the exit, three separate departure commitments, defeat through real enemy phases, reset/reload, and zero local/session storage writes. Unit checks cover surviving-enemy success, all-enemies-defeated not winning, stock inputs, and required-unit defeat. All 12 level-design unit checks, typecheck, and release build/package passed. The generated release directory and ZIP omit the High Road preview and its cue; no release manifest, gameplay rules, save paths, or art changed. No physical-device, Safari, or Firefox claim.
+
+## Historical review (superseded by the owner decisions above)
+
+## Confirmed
+
+- High Road ambush (Tyrion IV) is the first full tactical fight.
+- The King's Landing street ambush (Eddard IX) is cinematic. Do not make it a playable survival encounter.
+- Direwolf discovery and Bran's climb, discovery and fall remain cutscenes.
+
+## Tutorial choice for owner review
+
+Jon spars at Castle Black in Jon III, after arriving as a recruit and before his vows in Jon VI. It occurs before Tyrion IV; keep it at that point in the story. Moving the tutorial here would let the White Walker opening stay cinematic without teaching on characters who will not be playable afterward. Teach selection, movement, melee forecast, and ending a turn with Jon; introduce ranged combat during High Road. This replaces rather than adds to the old tutorial. **Proposal only**: do not change the opening, tutorial placement or relevant saves until Parth confirms.
+
+Sources: [Jon III](https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Chapter_19), [Jon VI](https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Chapter_48), [Tyrion IV](https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Chapter_31), [Eddard IX](https://awoiaf.westeros.org/index.php/A_Game_of_Thrones-Chapter_35).
+
+## High Road: objective choice for owner review
+
+- **A. Get Catelyn's party to safety (recommended).** Make reaching a clearly marked exit the goal. The tactical choice is when to hold the approach and when to move the party forward. It fits a traveling party and avoids demanding that the player defeat every opponent. Candidate roster for review: Bronn and Tyrion with a small escort; Catelyn's role and exact controllable roster are not fixed. Teach one ranged decision on the map; defer siege from this first fight.
+- **B. Hold the pass.** Keep the group safe from attack until it can advance in the story. The choice is how to use cover and trade space. Easier to read, but a fixed hold can encourage waiting in place. Do not set a timer or select exact scripted beats until approved.
+
+The ambush itself is book-based. Both objective options and candidate unit roles are adaptations. Preserve the book outcome and character beats; bring the owner the proposed objective, roster, and what play can change before implementation. No class assignments, rule changes, new playables, map code, save changes, or publishing in this checkpoint.
+
+## Development preview: two-sided combat forecast
+
+High Road now shows range and separately names each side of the existing
+stat-driven forecast. Each side that can strike shows damage per strike,
+hit and critical percentages, and strike count. A defender that cannot
+retaliate is labeled **No counter**, without spurious zero damage or chances.
+Confirm and Back still use the same controller; the provisional roster,
+escape objective, story handoff, and saved game are unchanged.
+
+Chromium 158.0.8127.0 reproduced the missing defender values on draft
+`0dfbfca506031221e4b879ad918e8909f2dc9a06`. The updated preview passed
+keyboard-only, desktop pointer, and 320px emulated-touch reviews. Each
+compared the real board's output to a separate controller forecast for Sword
+escort C3 → F3 vs. North raider F2 and Bow escort B4 → D4 vs. Road raider
+F4, including Back/reselect, unchanged pre-confirmation board/HP, and
+existing escape, defeat and zero-storage-write controls. The separate
+controller's forecast left its battle state untouched. All 12 level-design unit tests, TypeScript and
+release build/package passed. The production ZIP is byte-identical to the
+prior receipt (`2c8c33838aed461dfd02e337f0d6f9da1e7098759ad310aad45ab83e726ffeb9`)
+and excludes the dev route. No hosted build or physical-device claim.
