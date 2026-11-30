@@ -90,6 +90,12 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
   get name() { return originalEncounterName(this.stage); }
   get battle() { return this.controller.state; }
 
+  /** Called only after the shell has rendered the committed battle or result. */
+  focusAfterPlayback(host: HTMLElement) {
+    if (this.screen === "battle") this.mounted?.focusAfterPlayback();
+    else if (this.screen === "results") host.querySelector<HTMLElement>("#pov-original-result")?.focus({ preventScroll: true });
+  }
+
   /** Re-announce only this edition's known status; Continue never rereads or writes storage. */
   announceStatus() { this.options.onStatus(...this.status); }
   private reportStatus(...status: [message: string, error?: string]) {
@@ -300,7 +306,7 @@ export class OriginalTacticsHost<T extends TacticsCampaignShape = OriginalCampai
       for (const line of this.lastProgression) this.text(panel, line);
     }
     const result = evaluateObjective(this.battle);
-    const outcome = this.text(panel, result.victory ? "Victory" : "Defeat", "h2"); outcome.id = "pov-original-result";
+    const outcome = this.text(panel, result.victory ? "Victory" : "Defeat", "h2"); outcome.id = "pov-original-result"; outcome.tabIndex = -1;
     this.text(panel, result.victory ? "The company completed the original encounter objective." : "A required company member has fallen.");
     if (result.victory && this.stage < 2) this.button(panel, `Continue to ${originalEncounterName(this.stage + 1)}`, () => {
       this.lastProgression = []; this.campaign = this.service.next(this.campaign); this.controller = this.service.controller(this.campaign); this.notifySave();

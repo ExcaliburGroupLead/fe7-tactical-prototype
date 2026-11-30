@@ -160,13 +160,83 @@ test("an immediate rendering failure after confirmation unlocks play without rep
     // Synthetic view-only failure. Never intercept resolution, storage or RNG.
     document.querySelector("#pov-combat")!.scrollIntoView = () => { throw Error("fixture: animation can't be brought into view"); };
   });
-  await activate(page.locator("#pov-confirm-attack")); await idle(page); await mode(page,"idle");
+  const confirm = page.locator("#pov-confirm-attack");
+  const touch = test.info().project.use.hasTouch;
+  if (touch) await activate(confirm);
+  else { await confirm.focus(); await page.keyboard.press("Enter"); }
+  await idle(page); await mode(page,"idle");
   await expect(page.locator("#pov-animation-error")).toContainText("committed game state is preserved");
   expect(await page.locator("#pov-view").evaluate(node => (node as HTMLElement).inert)).toBe(false);
+  if (!touch) await expect(page.locator("#pov-board .pov-tile[tabindex='0']")).toBeFocused();
   const result = (await raw(page, progression))!;
   expect(result).not.toBe(before);
   expect(JSON.parse(result).battle.battle.progression.operationSequence).toBe(1);
   await page.reload(); await activate(page.locator("#pov-continue-progression"));
   expect(await raw(page, progression)).toBe(result);
   await idle(page); await mode(page,"idle");
+});
+
+for (const edition of ["fixed", "progression"]) {
+  for (const completion of ["natural", "escape"]) {
+    test(`keyboard returns to ${edition} board after ${completion} playback`, async ({ page }) => {
+      test.skip(Boolean(test.info().project.use.hasTouch), "Keyboard handoff; touch playback is covered separately.");
+      await start(page, edition);
+      if (edition === "fixed") for (const order of orders.slice(0, 2)) await finishOrder(page, order);
+      const key = edition === "fixed" ? fixed : progression;
+      const before = await raw(page, key);
+      await choose(page, orders[2]);
+      await page.locator("#pov-confirm-attack").focus();
+      await page.keyboard.press("Enter");
+      const skip = page.locator("#pov-combat-skip");
+      await expect(skip).toBeFocused();
+      const committed = await raw(page, key);
+      expect(committed).not.toBe(before);
+      if (completion === "escape") await page.keyboard.press("Escape");
+      await idle(page); await mode(page, "idle");
+      expect(await raw(page, key)).toBe(committed);
+      await expect(page.locator("#pov-board .pov-tile[tabindex='0']")).toBeFocused({ timeout: 1500 });
+      const cursorBefore = await page.locator(":focus").getAttribute("data-x");
+      await page.keyboard.press("ArrowRight");
+      await expect(page.locator("#pov-board .pov-tile[tabindex='0']")).toBeFocused();
+      expect(Number(await page.locator(":focus").getAttribute("data-x"))).toBe(Number(cursorBefore) + 1);
+      expect(await raw(page, key)).toBe(committed);
+    });
+  }
+}
+
+test("playback completion preserves a toolbar control the player focused", async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.hasTouch), "Keyboard handoff.");
+  await start(page, "progression");
+  await activate(page.locator("#pov-reduced-motion"));
+  await choose(page, orders[2]);
+  await page.locator("#pov-confirm-attack").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#pov-combat-skip")).toBeFocused();
+  const committed = await raw(page, progression);
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator("#pov-reduced-motion")).toBeFocused();
+  await idle(page);
+  await expect(page.locator("#pov-reduced-motion")).toBeFocused();
+  expect(await raw(page, progression)).toBe(committed);
+});
+
+test("keyboard can continue from the result of a finishing pixel strike", async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.hasTouch), "Keyboard handoff.");
+  await start(page);
+  for (const order of orders.slice(0, -1)) await finishOrder(page, order);
+  const before = await raw(page, fixed);
+  await choose(page, orders.at(-1)!);
+  await page.locator("#pov-confirm-attack").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#pov-combat-skip")).toBeFocused();
+  const committed = await raw(page, fixed);
+  expect(committed).not.toBe(before);
+  await idle(page);
+  await expect(body(page)).toHaveAttribute("data-pov-screen", "results");
+  await expect(page.getByRole("heading", { name: "Victory", exact: true })).toBeFocused();
+  expect(await raw(page, fixed)).toBe(committed);
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#pov-next-encounter")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(body(page)).toHaveAttribute("data-pov-screen", "briefing");
 });

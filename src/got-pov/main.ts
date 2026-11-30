@@ -163,6 +163,13 @@ const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-co
     const done = originalPlaybackDone; originalPlaybackDone = undefined;
     view.inert = false; done?.();
     render();
+    // Rendering the canonical screen can replace the board or remove Skip.
+    // Leave any surviving focus (such as a toolbar control or dialog) alone.
+    const active = document.activeElement;
+    if (done && canonicalMode && !home && !opening && !storyChapter &&
+        (!active || active === document.body || active.id === "pov-combat-skip")) {
+      originalHost?.focusAfterPlayback(view);
+    }
     if (!isRelease && !home && !opening) requestAnimationFrame(() => {
       (state.screen === "results" ? view : root.querySelector(".pov-battle-status"))?.scrollIntoView({ block: "start", behavior: "instant" });
     });
