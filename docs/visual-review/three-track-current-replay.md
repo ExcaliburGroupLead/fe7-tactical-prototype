@@ -65,8 +65,8 @@ with two conflicting hunks. Apply these explicit reconciliations:
   resume/retry/isolation cases also passed on both Chromium projects.
 - In isolated artifact directories, the Company Trials before/after
   forecast and resolved combat case passed on desktop and emulated touch.
-  The archived tutorial plus complete three-Trials desktop route also passed
-  on rerun. The earlier broad run's trace-directory collision is not
+  The archived tutorial plus complete three-Trials route also passed on both
+  Chromium desktop and emulated touch (all four isolated checks passed). The earlier broad run's trace-directory collision is not
   acceptance evidence.
 - Separate from the same package test, the High Road dev route passed
   keyboard, desktop pointer and 320px emulated touch, including distinct
