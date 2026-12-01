@@ -8,6 +8,7 @@ import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 // Source keeps the old demo's migration contract; the immutable package tests
 // its shipped canonical host and separate tutorial namespace through real UI.
 const packaged = process.env.GOT_RELEASE_PACKAGE === "1";
+const PACKAGED_ARCHIVE_ENTRY = "/got-game.html?archive=prologue";
 const PROLOGUE_KEY = packaged ? RELEASE_TUTORIAL_SAVE_KEY : TUTORIAL_KEY;
 const TACTICAL_KEY = packaged ? ORIGINAL_SAVE_KEY : "got-pov:save:v1";
 const tutorialCheckpoint = (page: Page) => readTutorialCheckpoint(page, PROLOGUE_KEY);
@@ -15,7 +16,7 @@ const test = base.extend<{ opening: Page }>({
   opening: async ({ page }, use) => {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(packaged ? "/got-game.html" : "/got-pov.html");
+    await page.goto(packaged ? PACKAGED_ARCHIVE_ENTRY : "/got-pov.html");
     if (packaged) await openPackagedTutorial(page);
     await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
     if (test.info().project.use.hasTouch) expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
@@ -34,8 +35,17 @@ const raw = (page: Page, key: string) => page.evaluate(name => localStorage.getI
 
 async function openPackagedTutorial(page: Page) {
   await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "home");
-  await activate(button(page, "The Others Return · tutorial"));
+  await activate(button(page, "Resume archived White Walker tutorial"));
   await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
+}
+
+async function openTutorialFromBattle(page: Page) {
+  if (packaged) {
+    // The battle's View prologue control now opens the cinematic, not the archive.
+    await activate(page.locator("#pov-home"));
+    await openPackagedTutorial(page);
+  } else await activate(button(page, "View prologue"));
+  await ready(page);
 }
 
 async function reloadBattle(page: Page) {
@@ -177,8 +187,7 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
     localStorage.removeItem(tutorial);
   }, { key: LEGACY_STORY_KEY, value: legacy, tutorial: PROLOGUE_KEY });
   await reloadBattle(page);
-  await activate(button(page, "View prologue"));
-  await ready(page);
+  await openTutorialFromBattle(page);
   if (packaged) {
     // The release explicitly does not consult the legacy story namespace.
     // Its presence must neither unlock lessons nor overwrite those old bytes.
@@ -208,8 +217,7 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
   await reloadBattle(page);
   await expect(page.locator("#pov-phase")).toHaveText(packaged ? "Player Phase · Turn 1" : "Player Phase · Turn 1/20");
   expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
-  await activate(button(page, "View prologue"));
-  await ready(page);
+  await openTutorialFromBattle(page);
   await expect(story(page).locator("#checkpoint-recovery")).toBeVisible();
   await expect(story(page).locator("#begin")).toBeDisabled();
   expect(await raw(page, PROLOGUE_KEY)).toBe(broken);
@@ -224,8 +232,7 @@ test("legacy and corrupt tutorial checkpoints preserve their raw data and the ex
   expect(await raw(page, PROLOGUE_KEY)).toBe(broken);
   expect(await raw(page, TACTICAL_KEY)).toBe(tactical);
   await reloadBattle(page);
-  await activate(button(page, "View prologue"));
-  await ready(page);
+  await openTutorialFromBattle(page);
   await activate(story(page).locator("#checkpoint-replace"));
   await expect(story(page).locator("#checkpoint-confirm")).toBeVisible();
   await activate(story(page).locator("#checkpoint-confirm-cancel"));
@@ -371,7 +378,8 @@ for (const height of [844, 650]) {
     await page.addInitScript(({key, value}) => {
       if (window === window.top && localStorage.getItem(key) === null) localStorage.setItem(key, value);
     },{key:PROLOGUE_KEY,value:JSON.stringify(checkpoint)});
-    await page.goto("/got-game.html");
+    await page.goto(PACKAGED_ARCHIVE_ENTRY);
+    await openPackagedTutorial(page);
     await ready(page);
     const prologue = story(page);
     await expect(prologue.getByRole("button",{name:"Reset clash"})).toHaveCount(0);
@@ -484,7 +492,9 @@ test("published tutorial keyboard focus never confirms combat on forecast open",
   await page.addInitScript(({key,value})=>{
     if(window===window.top&&localStorage.getItem(key)===null)localStorage.setItem(key,value);
   },{key:PROLOGUE_KEY,value:JSON.stringify(checkpoint)});
-  await page.goto("/got-game.html");await ready(page);
+  await page.goto(PACKAGED_ARCHIVE_ENTRY);
+  await openPackagedTutorial(page);
+  await ready(page);
   const chapter=story(page);
   const waymar=chapter.getByRole("button",{name:"Waymar on the map"});
   const other=chapter.getByRole("button",{name:"Other on the map"});

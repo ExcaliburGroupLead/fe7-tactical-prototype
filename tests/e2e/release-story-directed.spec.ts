@@ -1,6 +1,11 @@
 import { expect, type FrameLocator, type Locator, type Page } from "@playwright/test";
 import { test } from "./localChrome";
 import { TIMELINE } from "../../src/got-wolves/model";
+import { TIMELINE as PROLOGUE } from "../../src/got-prologue/model";
+import { DIRECTED_PROLOGUE_KEY } from "../../src/got-prologue/directed";
+import { RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
+import { CASTLE_BLACK_KEY } from "../../src/got-story/castleBlack/lesson";
+import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
 import { CLIMB_INDEX, DIRECTED_PASSAGES, EXCHANGES } from "../../src/got-secrets/story";
 import { SECRETS_DIRECTED_SAVE_KEY } from "../../src/got-story/bridge";
 
@@ -22,9 +27,27 @@ async function begin(f:FrameLocator) {
   await expect(f.locator("#begin")).toBeEnabled({timeout:20000}); await press(f.locator("#begin"));
 }
 
-test("the shipped route presents direwolves and the tower as directed cutscenes",async({page})=>{
+test("a fresh player follows the cinematic opening through all Castle Black drills and can reload",async({page})=>{
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const active = [DIRECTED_PROLOGUE_KEY, STORY_SAVE_KEYS.wolves, key.directed, CASTLE_BLACK_KEY] as const;
+  const untouched = [RELEASE_TUTORIAL_SAVE_KEY, key.canonical, key.legacy, "got-original:save:v1", "got-company-trials:progression:v2"] as const;
   await page.goto("/got-game.html");
-  const wolves=await open(page,"Wolves of Winterfell"); await begin(wolves);
+  for (const slot of [...active, ...untouched]) expect(await bytes(page, slot)).toBeNull();
+  await expect(button(page,"Resume archived White Walker tutorial")).toHaveCount(0);
+  await press(button(page,"The Others Return · cutscene"));
+  const opening = page.frameLocator("#pov-prologue-frame");
+  await begin(opening);
+  for (const [index, passage] of PROLOGUE.entries()) {
+    await expect(opening.locator("#dialogue-text")).toHaveText(passage.line.text);
+    await expect(opening.locator("canvas")).toHaveAttribute("data-tutorial-grid","false");
+    await next(opening, index === 5 ? opening.locator("#dialogue-text") : undefined);
+  }
+  await expect(opening.locator("#ending-overlay")).toBeVisible();
+  await press(opening.getByRole("button",{name:"Continue to Wolves of Winterfell",exact:false}));
+  const wolves = story(page);
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen","wolves");
+  await begin(wolves);
   for(const [i,passage] of TIMELINE.entries()){
     await expect(wolves.locator("#passage-count")).toContainText(`${i+1} /`);
     if(passage.stage==="discovery"){
@@ -60,7 +83,32 @@ test("the shipped route presents direwolves and the tower as directed cutscenes"
   expect(await bytes(page,key.canonical)).toBeNull(); expect(await bytes(page,key.legacy)).toBeNull();
   await press(directed.locator("#menu-close"));
   await press(directed.locator("#story-continue"));
-  await expect(page.getByTestId("castle-lesson")).toContainText("Castle Black · Yard practice");
+  const lesson = page.getByTestId("castle-lesson");
+  await expect(lesson).toContainText("Castle Black · Yard practice");
+  await expect(lesson).toContainText("Lesson 1 of 3");
+  for (const id of ["castle-tile-1-1","castle-tile-2-1","castle-wait"]) await press(page.getByTestId(id));
+  await expect(lesson).toContainText("Lesson 2 of 3");
+  for (const id of ["castle-tile-2-1","castle-tile-2-1","castle-attack","castle-tile-3-1"]) await press(page.getByTestId(id));
+  await expect(page.getByTestId("castle-forecast")).toHaveText(/Jon: \d+ damage, \d+% Hit, \d+% Crit.*Watch recruit: \d+ damage/);
+  expect(JSON.parse((await bytes(page,CASTLE_BLACK_KEY))!).index).toBe(1);
+  await press(page.getByTestId("castle-confirm"));
+  await expect(lesson).toContainText("Lesson 3 of 3");
+  await press(page.getByTestId("castle-end-turn"));
+  await expect(lesson).toContainText("Training complete");
+  const completed = await Promise.all(active.map(slot => bytes(page, slot)));
+  expect(completed.map(value => value && JSON.parse(value))).toEqual([
+    expect.objectContaining({index:PROLOGUE.length}),
+    expect.objectContaining({chapter:"wolves",passageIndex:TIMELINE.length}),
+    expect.objectContaining({chapter:"secrets",passageIndex:DIRECTED_PASSAGES.length}),
+    expect.objectContaining({index:3}),
+  ]);
+  await page.reload();
+  await expect(button(page,"Resume archived White Walker tutorial")).toHaveCount(0);
+  await press(button(page,"Resume Castle Black tutorial"));
+  await expect(lesson).toContainText("Training complete");
+  expect(await Promise.all(active.map(slot => bytes(page, slot)))).toEqual(completed);
+  for (const slot of untouched) expect(await bytes(page, slot)).toBeNull();
+  expect(errors).toEqual([]);
 });
 
 test("archived saves are only resumed by their own explicit route and remain byte-identical",async({page})=>{
