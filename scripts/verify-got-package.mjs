@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -36,7 +36,10 @@ export async function verifyGotPackage(directory, suite) {
       requests.push({ path, status: response.status });
     }
     // Playwright clears its output at startup. Never share it with another verification run.
-    const output = await mkdtemp(join(tmpdir(), `got-package-${suite}-`));
+    // Hosted jobs have separate checkouts and already collect test-results/**.
+    const artifactRoot = process.env.GITHUB_ACTIONS === "true" ? resolve("test-results") : tmpdir();
+    await mkdir(artifactRoot, { recursive: true });
+    const output = await mkdtemp(join(artifactRoot, `got-package-${suite}-`));
     console.log(`Playwright ${suite} artifacts: ${output}`);
     const child = spawn(process.execPath, ["node_modules/@playwright/test/cli.js", ...args, "--output", output], {
       stdio: "inherit", env: { ...process.env, GOT_RELEASE_PACKAGE: "1", GOT_RELEASE_URL: origin, FE7_URL: origin }
