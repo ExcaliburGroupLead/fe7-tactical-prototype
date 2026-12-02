@@ -13,7 +13,12 @@ async function open(p:Page,chapter:Chapter) {
   await p.goto("/got-game.html"+(chapter==="legacy"?"?tower=legacy":chapter==="tower"?"?tower=canonical":chapter==="tutorial"?"?archive=prologue":""));
   await press(p.getByRole("button",{name:chapterLabel[chapter],exact:true}));
   const f=p.frameLocator(chapter==="tutorial"?"#pov-prologue-frame":"#pov-story-frame");
-  await expect(f.locator("body")).toHaveAttribute("data-stage",/title|climb|.+/);
+  // A new Vite iframe must evaluate the unbundled scene module graph. Hosted
+  // multi-tab traces reached the expected stage just after the default 5 s
+  // assertion. Bound source startup separately; keep the package gate strict.
+  await expect(f.locator("body")).toHaveAttribute("data-stage", /.+/, {
+    timeout: process.env.GOT_RELEASE_PACKAGE === "1" ? 5000 : 15000,
+  });
   if (await f.locator("body").getAttribute("data-stage")!=="climb") {
     await expect(f.locator("#asset-state")).toHaveText(chapter==="tutorial"?"The patrol is ready.":"The chapter is ready.",{timeout:20000});
   }
