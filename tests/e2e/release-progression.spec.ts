@@ -96,7 +96,7 @@ test("progression edition carries all three real trials through Continue, reload
     }
   }
   await expect(page.locator("#pov-campaign-complete")).toBeVisible();
-  await expect(page.locator("#pov-campaign-complete")).toHaveText("All three trials complete.");
+  await expect(page.locator("#pov-campaign-complete")).toHaveText("All three trials complete. Your final battle state is saved.");
   expect(Object.values((await saved(page)).battle.battle.progression!.units).some(unit => unit.level > 1)).toBe(true);
   expect(await oldBytes(page)).toEqual(older); expect(errors).toEqual([]); await noErrors(page);
 });

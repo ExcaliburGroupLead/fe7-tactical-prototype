@@ -23,7 +23,8 @@
 }
 .castle-grid[data-yard-review] button[data-unit]:not([data-unit=""]) {
   position: relative;
-  color: #f6fafb;
+  /* Keep the real caption in flow so review art cannot resize the grid. */
+  color: transparent;
 }
 .castle-grid[data-yard-review] .combat-pixel-figure {
   position: absolute;
@@ -39,10 +40,12 @@
 .castle-grid[data-yard-review] .castle-unit-label {
   position: absolute;
   inset: auto .12rem .18rem;
+  color: #f6fafb;
   font-weight: 700;
   line-height: 1;
   text-shadow: 0 1px 2px #080f14;
   pointer-events: none;
+  user-select: none;
 }
 @media (max-width: 380px) {
   .castle-grid[data-yard-review] .combat-pixel-figure { width: 1.6rem; height: 1.6rem; }

@@ -123,7 +123,9 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
             const label = document.createElement("span");
             label.className = "castle-unit-label";
             label.textContent = name;
-            tile.replaceChildren(label);
+            label.setAttribute("aria-hidden", "true");
+            // Preserve the same in-flow caption and accessible name as the control.
+            tile.append(label);
             const team = tile.dataset.unit === "jon" ? "player" : "enemy";
             tile.insertAdjacentHTML("afterbegin", trialFigureMarkup({ team }, "sword", "ready"));
           }
