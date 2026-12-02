@@ -9,6 +9,7 @@ const raw = (p:Page,k:string) => p.evaluate(k=>localStorage.getItem(k),k);
 const saved = async (p:Page,k:string) => JSON.parse((await raw(p,k))!);
 const chapterLabel={wolves:"Wolves of Winterfell",tutorial:"Resume archived White Walker tutorial",tower:"Winterfell Secrets",legacy:"Winterfell Secrets"};
 type Chapter=keyof typeof key;
+const chapterLoadTimeout = process.env.GOT_RELEASE_PACKAGE === "1" ? 5000 : 15000;
 async function open(p:Page,chapter:Chapter) {
   await p.goto("/got-game.html"+(chapter==="legacy"?"?tower=legacy":chapter==="tower"?"?tower=canonical":chapter==="tutorial"?"?archive=prologue":""));
   await press(p.getByRole("button",{name:chapterLabel[chapter],exact:true}));
@@ -17,7 +18,7 @@ async function open(p:Page,chapter:Chapter) {
   // multi-tab traces reached the expected stage just after the default 5 s
   // assertion. Bound source startup separately; keep the package gate strict.
   await expect(f.locator("body")).toHaveAttribute("data-stage", /.+/, {
-    timeout: process.env.GOT_RELEASE_PACKAGE === "1" ? 5000 : 15000,
+    timeout: chapterLoadTimeout,
   });
   if (await f.locator("body").getAttribute("data-stage")!=="climb") {
     await expect(f.locator("#asset-state")).toHaveText(chapter==="tutorial"?"The patrol is ready.":"The chapter is ready.",{timeout:20000});
@@ -60,7 +61,9 @@ for(const chapter of ["wolves","tutorial","legacy","tower"] as const) test(chapt
   if(chapter==="tower")await press(af.locator("#pause-open"));
   await expect(reload).toBeVisible();await press(reload);
   if(chapter==="tower")await expect(tile(af,5,5).locator('[data-unit-id="bran"]')).toBeVisible();
-  else await expect(af.locator("#passage-count")).toContainText(String((await saved(a,key[chapter])).passageIndex+1)+" /");
+  // The explicit reload rebuilds the iframe too; require the exact passage
+  // within the same bounded source/package budget as a fresh chapter open.
+  else await expect(af.locator("#passage-count")).toContainText(String((await saved(a,key[chapter])).passageIndex+1)+" /", {timeout: chapterLoadTimeout});
   expect(await raw(a,key[chapter])).toBe(newer);
   expect(await a.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),seeds)).toEqual(seeds.map(k=>"independent fixture: "+k));
 });

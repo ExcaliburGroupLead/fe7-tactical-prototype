@@ -59,3 +59,26 @@ game and passed the Wolves replacement-confirmation race locally. The integrated
 tactical entry and all 112 production PNGs remained byte-identical to the previous
 Company Trials package. The mirror is not hosted; no service authorization,
 cross-device saves, physical devices or Safari were tested.
+
+## December 2: hosted source-only chapter reload timing
+
+On draft #8 at `c14bfb25`, the [hosted browser run](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/46912749298)
+passed all 183 applicable packaged Chromium cases across story, tower, and
+tactics. Each of those jobs tested the same ZIP, SHA-256
+`a1d855ced0b5d592d00c199ff93580cb5cf2417ce55c32b60a9a86415f15f30d`.
+The Vite tactics job recorded 141 passed, eight skipped, and five failed.
+The five failures reached the explicit Reload saved progress action after
+the stale-write byte check and successful restoration in a fresh tab.
+
+The Wolves desktop trace shows the original iframe entering loading after
+the click and then displaying the correct `5 / 25`, with the chapter ready,
+in the timeout snapshot 5.51 seconds after the passage assertion began.
+This locates the problem at the source reload readiness check; the snapshot
+does not establish the precise instant the UI became ready.
+
+The follow-up reuses the 15-second source startup budget for that passage
+assertion after explicit reload. The package assertion still has five seconds.
+The canonical tower assertion, exact restored passage, final save bytes,
+and independent-slot checks are unchanged. No runtime files changed. A fresh
+hosted run must confirm the correction; the earlier package pass does not
+certify the development-server job. Physical Safari and hosting are separate.
