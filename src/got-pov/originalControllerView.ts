@@ -34,6 +34,7 @@ export interface OriginalBattleViewOptions {
 export interface OriginalBattleView {
   destroy(): void;
   refresh(): void;
+  focusAfterPlayback(): void;
   openJournal(): void;
   setReducedMotion(value: boolean): void;
 }
@@ -171,11 +172,18 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     const walk = actor && route ? { unitId: actor.id, path: [{ ...actor.position }, ...route.path.map(point => ({ ...point }))] } : undefined;
     dispatch(() => control.clickTile(to), `${walk ? "Move to" : "Select"} ${originalCoordinate(to)}`, walk);
   }
-  function focusControl() {
-    if (!keyboard || destroyed || busy || journal.open || confirmDialog.open) return;
+  function focusControl(afterPlayback = false) {
+    if ((!keyboard && !afterPlayback) || destroyed || busy || journal.open || confirmDialog.open) return;
     const selection = ["idle", "move", "canto"].includes(control.mode)
       ? `.pov-tile[data-x="${cursor.x}"][data-y="${cursor.y}"]` : ".original-command-list button:not(:disabled), #pov-panel button:not(:disabled)";
-    root.querySelector<HTMLElement>(selection)?.focus({ preventScroll: true });
+    const target = root.querySelector<HTMLButtonElement>(selection);
+    if (!afterPlayback || (target && !target.disabled)) target?.focus({ preventScroll: true });
+    else {
+      // On an automated phase, the board is disabled; keep its stable heading
+      // focused instead of dropping the player to the top of the document.
+      phase.tabIndex = -1;
+      phase.focus({ preventScroll: true });
+    }
   }
   function endTurn() {
     if (destroyed || busy) return;
@@ -336,6 +344,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   render();
   return {
     refresh: render,
+    focusAfterPlayback: () => focusControl(true),
     openJournal,
     setReducedMotion(value) { reducedOverride = value; if (value) cancelWalk(); },
     destroy() {

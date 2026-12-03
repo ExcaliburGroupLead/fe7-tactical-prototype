@@ -1,4 +1,5 @@
-import { canonicalSecretsStoryCheckpoint, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, type CanonicalSecretsLoad } from "./tacticalTowerPersistence";
+import { createCheckpointGuard } from "../got-story/checkpointGuard";
+import { CANONICAL_SECRETS_SAVE_KEY, canonicalSecretsStoryCheckpoint, createCanonicalSecrets, createCanonicalSecretsWriter, loadCanonicalSecrets, updateCanonicalSecretsPassage, updateCanonicalTower, type CanonicalSecretsLoad } from "./tacticalTowerPersistence";
 import { mountTacticalTower, type TacticalTowerView } from "./tacticalTowerView";
 import { tacticalTowerMode, tacticalTowerHistory } from "./tacticalTower";
 import { installStoryTap } from "../got-story/storyTap";
@@ -13,10 +14,14 @@ import "./styles.css";
 import "../got-story/styles.css";
 
 document.body.classList.add("secrets-chapter", "story-screen");
-const canonicalTower = new URLSearchParams(location.search).get("tower") !== "legacy";
-document.body.dataset.towerEdition = canonicalTower ? "canonical" : "legacy";
+const requestedTower = new URLSearchParams(location.search).get("tower");
+const edition = requestedTower === "canonical" || requestedTower === "legacy" ? requestedTower : "directed";
+const canonicalTower = edition === "canonical";
+const directed = edition === "directed";
+document.body.dataset.towerEdition = edition;
 const canonicalStorage = { getItem: (key: string) => localStorage.getItem(key), setItem: (key: string, value: string) => localStorage.setItem(key, value), removeItem: (key: string) => localStorage.removeItem(key) };
-const firstCanonicalLoad = canonicalTower ? loadCanonicalSecrets(canonicalStorage) : {status: "missing" as const};
+const canonicalGuard = createCheckpointGuard(canonicalStorage, CANONICAL_SECRETS_SAVE_KEY);
+const firstCanonicalLoad = canonicalTower ? canonicalGuard.load(loadCanonicalSecrets) : {status: "missing" as const};
 let initialAdapterLoad: CanonicalSecretsLoad | undefined = firstCanonicalLoad;
 const canonicalWriter = createCanonicalSecretsWriter(canonicalStorage, firstCanonicalLoad);
 let canonicalState = firstCanonicalLoad.status === "valid" ? firstCanonicalLoad.state : createCanonicalSecrets();
@@ -91,7 +96,7 @@ app.innerHTML = `
     <div id="panel-credits" class="menu-panel" hidden><h3>Secrets behind stone.</h3><p>An original adaptation of the early Winterfell story in <em>A Game of Thrones</em> by George R. R. Martin. Dialogue and narration are newly written.</p><p>The royal request, proposed marriage and letter are compressed into a short sequence. Lysa's accusation is presented as a claim, not established proof. The climbing route and listening intervals are original gameplay.</p><p>The twins remain fully clothed in private conversation. The camera stays outside the window; no sexual acts or nudity are shown. The push is non-graphic, and Bran's survival, coma and later paralysis are stated in the story.</p><p>Artwork uses the project's simplified pixel style. <a href="./wolves-of-winterfell.html">Return to The Wolves of Winterfell</a>.</p><p class="small-note">Wind and story tones are synthesized locally. No external audio recording is used.</p></div>
   </dialog>`;
 
-const model = new SecretsModel();
+const model = new SecretsModel(directed);
 const audio = new PrologueAudio();
 let game: ReturnType<typeof createSecretsGame> | null = null;
 let ready = false;
@@ -114,15 +119,16 @@ $("#story-navigation").prepend($("#passage-count"));
 $("#story-controls").append($("#control-hint"));
 $("#panel-pause").append($("#help-open"), $("#credits-open"));
 playfield.append($("#tower-controls"));
-const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: () => restart(false),
+const storyAdapter = installStoryAdapter({ chapter: "secrets", slot: directed ? "secrets-directed" : "secrets", model, restart: () => restart(false),
   persistence: canonicalTower ? {
     load() {
       const loaded = initialAdapterLoad ?? loadCanonicalSecrets(canonicalStorage);
       initialAdapterLoad = undefined;
       return canonicalSecretsStoryCheckpoint(loaded);
     },
+    compare: canonicalGuard.compare, observeUnread: canonicalGuard.observeUnread,
     save(index, options) {
-      try { canonicalState = updateCanonicalSecretsPassage(canonicalState, index); return canonicalWriter.save(canonicalState, options); }
+      try { canonicalState = updateCanonicalSecretsPassage(canonicalState, index); return canonicalGuard.write(observed => canonicalWriter.save(canonicalState, options, observed)); }
       catch { return {ok: false, message: "The canonical chapter could not be saved safely. Existing saves are untouched."}; }
     },
     reset() { towerView?.destroy(); towerView = null; canonicalWriter.authorizeRestart(); canonicalState = createCanonicalSecrets(); },
@@ -131,6 +137,12 @@ const storyAdapter = installStoryAdapter({ chapter: "secrets", model, restart: (
   } : undefined
 });
 const towerHost = document.createElement("section"); towerHost.id = "canonical-tower"; towerHost.hidden = true; playfield.append(towerHost);
+if (directed) {
+  $(".title-footnote").textContent = "A directed story chapter · Keyboard and touch";
+  $("#secrets-canvas").setAttribute("aria-label", "Winterfell. Click or tap the scene to continue; the Journal keeps earlier passages.");
+  $("#panel-help").innerHTML = '<h3>Follow the chapter.</h3><p>Tap the scene or dialogue, or choose Next. The scenes play in order, including what Bran sees at the window and what happens afterward. Use the Journal to revisit earlier passages. There are no movement commands in this chapter.</p><dl class="control-list"><div><dt>Next passage</dt><dd>Right arrow · Enter / Space</dd></div><div><dt>Pause</dt><dd>Escape</dd></div></dl>';
+  $("#tower-controls").remove(); // Archived controls are absent from the directed story DOM.
+}
 if (canonicalTower) {
   $(".title-footnote").textContent = "Original grid movement and turns · Keyboard and touch";
   $("#panel-help").innerHTML = '<h3>Move. Wait. Listen.</h3><p>The tower uses the original grid controller. Select Bran, select a blue square, then Wait to commit. Back restores an uncommitted move. Reach G1 and choose Listen at window to commit the existing Seize objective. Read the three exchanges forward, then continue the unchanged story.</p><p>Bran uses a provisional borrowed foot-unit profile, not an approved class or final stats. There is no combat or reflex platforming in this version. Committed movement and acknowledged exchanges resume after reload. The Journal keeps earlier dialogue and actions.</p><p>Use arrow keys to focus grid tiles and Enter or Space to select. Menu pauses input. No previous-dialogue action is needed: use Journal.</p>';
@@ -187,6 +199,7 @@ function audioStage(stage: Stage): "warning" | "approach" | "discovery" | "endin
 let lastFragments = -1;
 function setText(selector:string,text:string):void {const element=$(selector);if(element.textContent!==text)element.textContent=text;}
 function renderTower():void {
+  if (directed) return;
   const active=model.state.stage==="climb" && !canonicalTower;
   $("#tower-controls").hidden=!active;
   if(!active||!game)return;
@@ -235,7 +248,7 @@ function render(): void {
     const speaking = line?.kind === "speech";
     $("#story-controls").dataset.kind = speaking ? "speech" : "narration";
     renderPortrait(speaking ? line.speaker : null);
-    $("#dialogue-kind").textContent = speaking ? stage === "climb" ? "OVERHEARD" : "SPEAKING" : "NARRATION";
+    $("#dialogue-kind").textContent = speaking ? stage === "climb" || model.overheard ? "OVERHEARD" : "SPEAKING" : "NARRATION";
     $("#speaker-name").textContent = speaking ? line.speaker : "Narrator";
     $("#dialogue-text").textContent = line?.text ?? (title ? "The royal visit brings promises, warnings and secrets to Winterfell." : ending ? "Bran lives. The secret at the window remains hidden, and the family waits for him to wake." : model.beat.title + ".");
   }
@@ -302,7 +315,7 @@ function begin(): void {
   $("#story-controls").focus();
 }
 function restart(startImmediately: boolean): void {
-  if (!storyAdapter.reset()) return;
+  if (!storyAdapter.reset(() => restart(startImmediately))) return;
   if (menu.open) menu.close();
   clearControls();
   model.restart();
@@ -378,6 +391,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-control]").forEach(button=>{
   button.addEventListener("keyup",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();setControl(control,false);}});
 });
 window.addEventListener("keydown",event=>{
+  if (document.querySelector("#story-recovery-confirm[open]")) return;
   if(event.altKey||event.ctrlKey||event.metaKey)return;
   // Let an already-open native tower Journal/confirmation consume Escape.
   if(event.key==="Escape" && !menu.open && document.querySelector("dialog[open]")) return;
@@ -401,6 +415,12 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open) openMenu();
 });
 document.body.classList.toggle("reduce-motion", reducedMotion.checked);
+function saveTowerCheckpoint() {
+  // canonicalState is the last committed envelope; never persist movement previews from the live controller on Retry.
+  const result = canonicalGuard.write(observed => canonicalWriter.save(canonicalState, {}, observed));
+  storyAdapter.reportExternalSave(result, () => towerView?.showSaveResult(saveTowerCheckpoint()));
+  return result;
+}
 function ensurePresentation(): void {
   const active = canonicalTower && model.state.stage === "climb";
   document.body.dataset.canonicalTowerActive = String(active);
@@ -419,7 +439,10 @@ function ensurePresentation(): void {
         battle: canonicalState.battle, events: canonicalState.events, initialSaveWarning: canonicalWriter.warning,
         reducedMotion: () => reducedMotion.checked, paused: () => model.state.paused,
         commit(battle, events) {
-          try { canonicalState = updateCanonicalTower(canonicalState, battle, events); return canonicalWriter.save(canonicalState); }
+          try {
+            canonicalState = updateCanonicalTower(canonicalState, battle, events);
+            return saveTowerCheckpoint();
+          }
           catch { return {ok: false, message: "The tower state could not be saved safely. Existing saves are untouched."}; }
         },
         progress(events) { model.setHeard(events.heard); if (events.heard === 3) model.completeClimb(); render(); },

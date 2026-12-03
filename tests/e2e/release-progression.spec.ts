@@ -96,6 +96,7 @@ test("progression edition carries all three real trials through Continue, reload
     }
   }
   await expect(page.locator("#pov-campaign-complete")).toBeVisible();
+  await expect(page.locator("#pov-campaign-complete")).toHaveText("All three trials complete. Your final battle state is saved.");
   expect(Object.values((await saved(page)).battle.battle.progression!.units).some(unit => unit.level > 1)).toBe(true);
   expect(await oldBytes(page)).toEqual(older); expect(errors).toEqual([]); await noErrors(page);
 });
@@ -163,7 +164,7 @@ test("progression committed animation reload and edition switching preserve sepa
   const committed = await raw(page); await resume(page, "battle"); expect(await raw(page)).toBe(committed);
   await activate(page.locator("#pov-home")); await activate(page.locator("#pov-start-campaign"));
   if (await page.locator("#pov-dialog").isVisible()) await dialog(page, "Confirm");
-  await screen(page, "prologue"); await activate(page.locator("#pov-prologue")); await screen(page, "briefing");
+  await screen(page, "briefing");
   await expect(page.locator("body")).toHaveAttribute("data-pov-edition", "fixed-v1");
   await activate(button(page, "Start training encounter")); const fixed = await oldBytes(page);
   expect(await raw(page)).toBe(committed);

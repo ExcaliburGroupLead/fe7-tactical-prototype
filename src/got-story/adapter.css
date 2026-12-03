@@ -1,1 +1,8 @@
 .story-checkpoint{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:10px 14px;border:1px solid #42545b;background:#14232a;color:#cbd8d5;font-size:12px;line-height:1.55}.story-checkpoint p{margin:0;flex:1 1 220px}.story-checkpoint button{min-height:44px;padding:8px 12px;border:1px solid #b8ac83;background:#26393f;color:#f3ead2;font:inherit}.story-checkpoint button[hidden]{display:none}.story-embedded .prologue-shell{min-height:0}.story-embedded .masthead{padding-block:18px}
+
+#story-recovery-confirm{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border:1px solid #b8ac83;background:#14232a;color:#f3ead2}
+#story-recovery-confirm::backdrop{background:#020b10b8}
+#story-recovery-confirm h2{font:22px/1.3 Georgia,serif;margin:0 0 10px}
+#story-recovery-confirm p{font-size:14px;line-height:1.5}
+#story-recovery-confirm .checkpoint-actions{display:flex;flex-wrap:wrap;gap:8px}
+#story-recovery-confirm button{min-height:44px;padding:8px 12px;border:1px solid #b8ac83;background:#26393f;color:#f3ead2;font:inherit}

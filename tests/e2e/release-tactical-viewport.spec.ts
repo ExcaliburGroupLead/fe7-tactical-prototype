@@ -98,7 +98,7 @@ test("End Turn cancels safely, then shows enemy and next player turns without do
 
 test("prologue and story frames stay bounded by the host viewport", async ({ page }) => {
   await page.goto("/got-game.html");
-  await activate(page.getByRole("button", { name: "The Others Return · tutorial", exact: true }));
+  await activate(page.getByRole("button", { name: "The Others Return · cutscene", exact: true }));
   await expect(page.locator("#pov-prologue-frame")).toBeInViewport({ ratio: 1 });
   await viewportOnly(page);
   await activate(page.locator("#pov-home"));

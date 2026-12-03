@@ -20,7 +20,7 @@ test("visual workshop covers cast and neutral scenes without touching saves", as
   await expect(page.locator("#pov-combat-strike")).toHaveText("Follow-up");
   await page.locator("[data-case=duel]").click();
   await expect(page.locator("#pov-combat")).toHaveAttribute("data-busy","false");
-  await page.screenshot({path:`docs/visual-review/workshop-${info.project.name}.png`,fullPage:true});
+  await page.screenshot({path:info.outputPath("workshop.png"),fullPage:true});
   expect(await page.evaluate(()=>localStorage.getItem("got-pov:save:v1"))).toBe("visual-workshop-sentinel");
   expect(errors).toEqual([]);expect(failures).toEqual([]);
 });

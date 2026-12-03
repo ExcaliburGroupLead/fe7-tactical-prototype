@@ -1,5 +1,6 @@
 import { getFe7Weapon } from "./catalog";
 import { validateBattle } from "./battle";
+import type { TrialWeapon } from "./trialPixelPoses";
 import type { BattleEvent, BattleEventKind, BattleState, BattleUnit, StrikeRole } from "./types";
 
 export interface CombatClip {
@@ -13,6 +14,8 @@ export interface CombatClip {
   defeated: boolean;
   durationMs: number;
   ranged: boolean;
+  /** Existing Company Trials weapon looks, never a mechanical input. */
+  trialPixel?: { actor: TrialWeapon; target?: TrialWeapon };
   /** Presentational labels from the committed release exchange, not new actions. */
   exchangeId?: string;
   strikeRole?: StrikeRole;

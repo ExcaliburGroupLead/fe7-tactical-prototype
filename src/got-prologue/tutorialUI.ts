@@ -19,6 +19,14 @@ export function createTutorialUI(options: TutorialUIOptions) {
   let disposed = false;
   const anchors: { button: HTMLButtonElement; x: number; y: number; tile: boolean }[] = [];
   const { panel, map } = options;
+  const narrow = window.matchMedia("(max-width: 600px)");
+  function resetPosition() {
+    for (const property of ["left", "top", "right"]) panel.style.removeProperty(property);
+    delete panel.dataset.forecastDock;
+  }
+  function place(left: number, top: number) {
+    panel.style.left = `${left}px`; panel.style.top = `${top}px`; panel.style.right = "auto";
+  }
   function text(value: string, id?: string) {
     const node = document.createElement("p"); node.textContent = value; if (id) node.id = id; panel.append(node); return node;
   }
@@ -39,8 +47,8 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (disposed) return;
     const rect = map.getBoundingClientRect();
     const targets: TutorialRect[] = [];
+    const game = options.getGame();
     for (const anchor of anchors) {
-      const game = options.getGame();
       const point = game?.projectWorld(anchor.x, anchor.y);
       anchor.button.hidden = !point;
       if (point) {
@@ -53,18 +61,99 @@ export function createTutorialUI(options: TutorialUIOptions) {
         }
       }
     }
+    if (panel.dataset.forecastOpen === "true") {
+      resetPosition();
+      if (narrow.matches) {
+        // Positions in the iframe viewport must be converted into the panel's
+        // containing block, not into the inset map bounds used by map buttons.
+        const host = panel.offsetParent?.getBoundingClientRect();
+        const canvas = document.querySelector("#prologue-canvas canvas")?.getBoundingClientRect();
+        if (!host || !canvas?.height) return;
+        const getRect = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
+        const legend = getRect(".unit-legend");
+        const dialogue = getRect("#story-controls");
+        const phase = getRect("#tutorial-phase");
+        const masthead = getRect(".masthead");
+        const chapter = getRect(".scene-heading");
+        const bottom = Math.min(legend?.top ?? host.bottom, dialogue?.top ?? host.bottom);
+        const top = Math.max(chapter?.bottom ?? host.top, masthead?.bottom ?? host.top) + 6;
+        panel.dataset.forecastDock = "wide";
+        const { height } = panel.getBoundingClientRect();
+        const below = canvas.bottom + 6;
+        const above = Math.max(top, (phase?.bottom ?? top) + 6);
+        if (below + height <= bottom - 6) {
+          place(8, below - host.top);
+          return;
+        }
+        if (above + height <= canvas.top - 6) {
+          place(8, above - host.top);
+          return;
+        }
+        delete panel.dataset.forecastDock;
+        const compact = panel.getBoundingClientRect();
+        const outlines = (game?.tutorialOutlineRects() ?? []).map(actor => ({
+          left: actor.left - host.left - 6, top: actor.top - host.top - 6, width: actor.width + 12, height: actor.height + 12,
+        }));
+        if (phase?.height) outlines.push({left:phase.left-host.left,top:phase.top-host.top,width:phase.width,height:phase.height});
+        const position = placeTutorialPanel(host.width, bottom - host.top,
+          {left:compact.left-host.left,top:compact.top-host.top,width:compact.width,height:compact.height}, outlines, top - host.top);
+        place(position.left, position.top);
+      }
+      return;
+    }
     if (targets.length) {
       const bounds=panel.getBoundingClientRect();
       const dialogue=document.querySelector<HTMLElement>("#story-controls")?.getBoundingClientRect();
       const position=placeTutorialPanel(rect.width,(dialogue?.top??rect.bottom)-rect.top,{left:bounds.left-rect.left,top:bounds.top-rect.top,width:bounds.width,height:bounds.height},targets);
-      panel.style.left=`${position.left}px`;panel.style.top=`${position.top}px`;panel.style.right="auto";
+      place(position.left, position.top);
     }
     if (anchors.length) frame = requestAnimationFrame(positionTargets);
   }
+  const resize = new ResizeObserver(queueForecast);
+  resize.observe(map);
+  const canvasLayout = new MutationObserver(queueForecast);
+  function observeForecastCanvas() {
+    canvasLayout.disconnect();
+    const canvas = document.querySelector("#prologue-canvas canvas");
+    if (canvas) canvasLayout.observe(canvas, {attributes:true,attributeFilter:["style","width","height"]});
+  }
+  narrow.addEventListener("change", queueForecast);
+  function queueForecast() {
+    if (!disposed && panel.dataset.forecastOpen === "true" && !frame)
+      frame = requestAnimationFrame(positionTargets);
+  }
+  // DOM nodes are rebuilt from the reducer. Keep a logical focus key rather
+  // than retaining a detached node across an action or the pause dialog.
+  function focusKey() {
+    const active = document.activeElement;
+    if (!(active instanceof HTMLElement) || !active.matches(":focus-visible")) return null;
+    if (map.contains(active) && active.dataset.tutorialTarget) return `target:${active.dataset.tutorialTarget}`;
+    if (panel.contains(active) && active.id) return `panel:${active.id}`;
+    return null;
+  }
+  function restoreFocus(key: string, preferMap = false) {
+    if (panel.hidden || options.isPaused()) return;
+    const same = key.startsWith("target:")
+      ? anchors.find(anchor => anchor.button.dataset.tutorialTarget === key.slice(7))?.button
+      : Array.from(panel.querySelectorAll<HTMLElement>("[id]")).find(node => node.id === key.slice(6));
+    const forecast = panel.querySelector<HTMLElement>("#tutorial-forecast");
+    const heading = panel.querySelector<HTMLElement>("#tutorial-focus-heading");
+    const next = anchors[0]?.button;
+    if (frame && anchors.length) { cancelAnimationFrame(frame); positionTargets(); }
+    const canFocus = (node: HTMLElement | null | undefined): node is HTMLElement =>
+      !!node && !node.hidden && (!(node instanceof HTMLButtonElement) || !node.disabled);
+    // A newly opened forecast is information, not implicit confirmation.
+    // Its summary precedes Attack and Back in the normal Tab order.
+    const target = (preferMap ? [next, same, forecast, heading] : [same, forecast, next, heading]).find(canFocus);
+    target?.focus({ preventScroll: true });
+  }
   function render() {
+    const focused = focusKey();
+    const returningFromPreview = focused === "panel:tutorial-back" &&
+      !!panel.querySelector("#tutorial-forecast, #tutorial-wait, #tutorial-escape");
     cancelAnimationFrame(frame); frame = 0; anchors.length = 0;
     panel.replaceChildren(); map.replaceChildren();
-    panel.style.removeProperty("left");panel.style.removeProperty("top");panel.style.removeProperty("right");
+    resetPosition(); delete panel.dataset.forecastOpen; canvasLayout.disconnect();
     const state = options.getState(), index = options.getIndex();
     const lesson = lessonForPassage(index);
     panel.hidden = !lesson;
@@ -73,7 +162,8 @@ export function createTutorialUI(options: TutorialUIOptions) {
     document.body.dataset.tutorialComplete = String(complete);
     if (!lesson) { options.getGame()?.setTutorialView(null); return; }
     panel.dataset.lesson = lesson.id; panel.dataset.complete = String(complete);
-    const heading = document.createElement("h3"); heading.textContent = lesson.title; panel.append(heading);
+    const heading = document.createElement("h3"); heading.textContent = lesson.title;
+    heading.id = "tutorial-focus-heading"; heading.tabIndex = -1; panel.append(heading);
     text(`Lesson ${{ approach: 1, clash: 2, endTurn: 3, escape: 4 }[lesson.id]} of 4`, "tutorial-progress");
     const selected = state.selectedActor;
     const move = state.preview?.type === "move";
@@ -91,7 +181,8 @@ export function createTutorialUI(options: TutorialUIOptions) {
     if (lesson.movementCost) text(complete ? "Movement spent: 5 · Remaining: 0" : `Move: ${move ? 5 : 0}/5`, "tutorial-movement-budget");
     if (lesson.id === "clash" && attack) {
       const forecast = text("Waymar → Other · Parry · No damage in this opening clash.", "tutorial-forecast");
-      forecast.dataset.outcome = "parry";
+      forecast.dataset.outcome = "parry"; forecast.tabIndex = -1;
+      panel.dataset.forecastOpen = "true";
     }
     if (complete && lesson.id === "clash") text("The Other parried. Next: End Turn.", "tutorial-resolution");
     if (!complete) {
@@ -117,7 +208,9 @@ export function createTutorialUI(options: TutorialUIOptions) {
       ...(!complete && lesson.movementCost ? { route: lesson.route, markers: selected && !move ? [{ id: "destination", x: lesson.target[0], y: lesson.target[1] }] : [] } : {})
     });
     if (options.getGame()?.isMoving()) panel.querySelectorAll<HTMLButtonElement>("button:not(#tutorial-back)").forEach(node => node.disabled = true);
-    if (anchors.length) frame = requestAnimationFrame(positionTargets);
+    if (panel.dataset.forecastOpen === "true") { observeForecastCanvas(); positionTargets(); }
+    else if (anchors.length) frame = requestAnimationFrame(positionTargets);
+    if (focused) restoreFocus(focused, returningFromPreview);
   }
-  return { render, destroy() { disposed = true; cancelAnimationFrame(frame); anchors.length = 0; } };
+  return { render, focusKey, restoreFocus, destroy() { disposed = true; cancelAnimationFrame(frame); resize.disconnect(); canvasLayout.disconnect(); narrow.removeEventListener("change", queueForecast); anchors.length = 0; } };
 }
