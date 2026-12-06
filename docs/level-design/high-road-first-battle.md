@@ -19,6 +19,12 @@ Try the sword escort from C3 to F3, the traveler from B3 to E3, and the bow esco
 
 The adapter lives under `dev/level-design/` because the shared engine has no escape objective. Existing movement, stats, forecast, melee and ranged resolution, AI, phases and required-unit defeat are untouched. The adapter tracks confirmed departures in memory; departed units are removed only from this encounter after the stock Wait action commits. It uses no rout victory, timeout, or generic escape API. Before campaign adoption, review exactly who must escape, whether escorts can be left behind, controllable cast, consequences, and how a future save-aware escape objective should be represented.
 
+### Campaign integration acceptance (not implemented)
+
+The preview keeps only departed unit IDs and removes the active unit and its carried item instances after Escape. It has no campaign save, so this is not observed save loss. Do not build the next roster from the remaining battle state alone: an escaped unit and its equipment would be absent. Keep encounter departure separate from the approved next-chapter roster policy.
+
+Before enabling the campaign route, exercise a synthetic unit that spends one weapon use and then explicitly escapes. Check that another unit can enter the freed tile, and that the transition has the departed unit's identity and exact remaining uses. Where the approved policy carries that survivor and item forward, verify both appear exactly once after save and reopen. A defeat or abandoned attempt must not commit a campaign roster or spend uses in the previous campaign save. If Rescue/Drop is exposed, confirm what happens to the carrier and passenger on Escape before implementing or testing that behavior. This checklist does not choose a roster, retry policy, or carryover rule.
+
 ### Verification
 
 ```sh
