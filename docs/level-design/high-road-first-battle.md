@@ -25,6 +25,8 @@ The preview keeps only departed unit IDs and removes the active unit and its car
 
 Before enabling the campaign route, exercise a synthetic unit that spends one weapon use and then explicitly escapes. Check that another unit can enter the freed tile, and that the transition has the departed unit's identity and exact remaining uses. Where the approved policy carries that survivor and item forward, verify both appear exactly once after save and reopen. A defeat or abandoned attempt must not commit a campaign roster or spend uses in the previous campaign save. If Rescue/Drop is exposed, confirm what happens to the carrier and passenger on Escape before implementing or testing that behavior. This checklist does not choose a roster, retry policy, or carryover rule.
 
+**If a chapter-only ally is approved:** Use the existing player-faction bow escort as a control for the test, not as a roster decision. Exercise a yellow guest through the ordinary player phase, without adding a phase for that role: commit a legal action, verify a second action is refused in the same phase, then End Turn and verify the guest refreshes alongside the party. Confirm that a green NPC cannot receive player commands. After escape, check the next chapter's controllable roster against the approved guest policy. Where retry and reload are supported, confirm that the guest returns for High Road without becoming an additional permanent unit. Keep the survivor and equipment assertions above separate from the guest's controllability. No named guest or campaign rule is adopted here.
+
 ### Verification
 
 ```sh
