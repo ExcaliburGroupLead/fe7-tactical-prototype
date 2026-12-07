@@ -67,6 +67,24 @@ preceding identical-story package also passed the full opening and directed
 Winterfell routes on desktop and emulated touch, and all eight animation
 cases. The final lifecycle patch did not change story or animation logic.
 
+## Castle Black history check (open)
+
+The current build restores the completed drill, not the sparring exchange.
+The sparring result comes from the shared combat controller and is held in
+the mounted lesson. Castle Black has no local Journal, and the host Journal
+is disabled in this mode. Existing reload coverage verifies lesson progress,
+not retrieval of the result. This is a source finding, not a new browser run
+or a lost checkpoint.
+
+During the browser review, commit the practice attack and record the visible
+result. Reload before End Turn, resume Castle Black, verify Lesson 3 can
+continue, and record whether the exact exchange can be retrieved without
+replaying it. For a future history change, test that the Journal shows the
+actual committed result exactly once after animation skip or reload, and
+that a stale tab cannot overwrite it. An older index-only checkpoint must
+still resume without inventing a hit, miss, or counter. This does not decide
+whether history should span chapters or change the verified playtest build.
+
 ## Owner-only browser review candidate (December 3)
 
 Prepared, not hosted. This is the story and visuals draft, not a new
