@@ -6,13 +6,13 @@ const line = (speaker: string, text: string, kind: "speech" | "narration" = spea
 export const STORY: Record<Stage, StoryBeat> = {
   title: { chapter: "PROLOGUE", title: "The Others Return", objective: "Beyond the Wall", lines: [] },
   warning: { chapter: "I · THE RANGING", title: "Nine days from the Wall", objective: "Listen to the patrol", next: "approach", lines: [
-    line("Gared", "Night is closing in. We found the raiders. Let us turn south while there is still a trail to follow."),
+    line("Gared", "The light's gone. If we wait, we'll be feeling for the trail with our hands."),
     line("Will", "Eight people. I watched the camp for a long time. Not one of them stirred."),
     line("Waymar Royce", "And you saw no wounds? Then we have questions left to answer. You will take me there."),
     line("Gared", "Something has changed in these woods. I have spent forty years out here. I know when to be afraid."),
     line("Waymar Royce", "Stay with the horses, Gared. Will, show me the ridge."),
   ] },
-  approach: { chapter: "I · THE RANGING", title: "The last light", objective: "The trail to the camp", lines: [line("The forest", "Will leads Waymar up the ridge. Gared stays behind with the horses as the two men disappear into the trees.")] },
+  approach: { chapter: "I · THE RANGING", title: "The last light", objective: "The trail to the camp", lines: [line("The forest", "Gared takes the reins. Farther up the ridge, the trees swallow Will and Waymar.")] },
   discovery: { chapter: "II · THE EMPTY CAMP", title: "No one remains", objective: "Look over the clearing", next: "search", lines: [
     line("Will", "They were here. By that rock, beside the fire… even the woman in the branches. All gone."),
     line("Waymar Royce", "Then search. A whole camp cannot simply vanish."),

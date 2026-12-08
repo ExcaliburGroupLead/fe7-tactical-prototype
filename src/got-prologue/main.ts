@@ -1,4 +1,7 @@
+import { createCheckpointGuard, STALE_CHECKPOINT, UNREADABLE_CHECKPOINT } from "../got-story/checkpointGuard";
+import { mountEncounterVisualLab } from "./encounterVisualLab";
 import { installStoryTap } from "../got-story/storyTap";
+import { DIRECTED_PROLOGUE_CONTENT, DIRECTED_PROLOGUE_KEY, directedPrologueCheckpoint } from "./directed";
 import { PrologueModel } from "./model";
 import { createPrologueGame } from "./scene";
 import { PrologueAudio } from "./audio";
@@ -13,8 +16,12 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 const entry = new URLSearchParams(location.search);
 const integrated = entry.get("integrated") === "1" && window.parent !== window;
 const releaseCampaign = entry.get("campaign") === "release" || document.querySelector<HTMLMetaElement>('meta[name="got-campaign"]')?.content === "release";
+// This entry is intentionally unreachable from built or embedded play.
+const visualLab = import.meta.env.DEV && window.parent === window && !releaseCampaign && entry.get("visual-lab") === "1";
+const directed = releaseCampaign && entry.get("archive") !== "1";
+const contentId = directed ? DIRECTED_PROLOGUE_CONTENT : TUTORIAL_CONTENT_ID;
 const tutorialSaveKey = releaseCampaign ? RELEASE_TUTORIAL_SAVE_KEY : TUTORIAL_SAVE_KEY;
-const tacticalEntry = releaseCampaign ? "./got-game.html?encounter=1" : "./got-pov.html?encounter=1";
+const tacticalEntry = directed ? "./got-game.html?story=wolves" : releaseCampaign ? "./got-game.html?encounter=1" : "./got-pov.html?encounter=1";
 app.innerHTML = `
   <a class="skip-link" href="#story-controls">Skip to story controls</a>
   <div class="prologue-shell">
@@ -22,13 +29,13 @@ app.innerHTML = `
       <a class="wordmark" href="#" aria-label="The Others Return, prologue" id="brand"><span class="mark" aria-hidden="true">✦</span><span>THE OTHERS RETURN<small>A GAME OF THRONES · PROLOGUE</small></span></a>
       <nav class="top-controls" aria-label="Story controls"><button type="button" id="sound-toggle" aria-pressed="false">Sound off</button><button type="button" id="journal-open">Journal</button><button type="button" id="pause-open" aria-label="Pause and open menu"><span aria-hidden="true">Ⅱ</span> <span>Menu</span></button></nav>
     </header>
-    <section class="checkpoint-strip" aria-label="Prologue checkpoint"><p id="prologue-save-status" role="status">Progress is saved at passage boundaries.</p><button class="text-control" id="checkpoint-save-now" type="button" hidden>Retry checkpoint save</button></section>
+    <section class="checkpoint-strip" aria-label="Prologue checkpoint"><p id="prologue-save-status" role="status">Progress is saved at passage boundaries.</p></section>
     <section class="checkpoint-recovery" id="checkpoint-recovery" aria-labelledby="checkpoint-heading" hidden><h2 id="checkpoint-heading">Your saved opening needs attention.</h2><p id="checkpoint-message"></p><div class="checkpoint-actions"><button type="button" class="primary" id="checkpoint-retry">Retry saved checkpoint</button><button type="button" class="quiet" id="checkpoint-unsaved">Continue without saving</button><button type="button" class="quiet" id="checkpoint-replace">Replace saved prologue</button></div></section>
     <main class="story-layout">
       <div class="scene-column">
         <div class="scene-heading"><span id="chapter-label">PROLOGUE</span><span class="location"><span aria-hidden="true">◇</span> BEYOND THE WALL</span></div>
         <section class="playfield" aria-label="The haunted forest">
-          <div id="prologue-canvas" aria-label="The haunted forest. Characters move with the story; tap to continue dialogue or select a highlighted character."></div>
+          <div id="prologue-canvas" aria-label="The haunted forest. Characters move with the story; tap to continue dialogue${directed ? "" : " or select a highlighted character"}."></div>
           <div class="scene-vignette" aria-hidden="true"></div>
           <div class="scene-caption" id="scene-caption" aria-hidden="true">THE HAUNTED FOREST</div>
           <div id="tutorial-map-controls" aria-label="Tutorial map controls"></div>
@@ -38,14 +45,14 @@ app.innerHTML = `
             <p class="title-intro">Three brothers ride beyond the Wall.<br>In the dark, something waits.</p>
             <button class="primary begin" id="begin" type="button" disabled>Enter the forest <span aria-hidden="true">→</span></button>
             <p class="asset-state" id="asset-state" role="status">Preparing the forest…</p>
-            <p class="title-footnote">Learn movement, attacks, turns and escape by playing</p>
+            <p class="title-footnote">${directed ? "Watch the ranging unfold" : "Learn movement, attacks, turns and escape by playing"}</p>
           </section>
           <section class="ending-overlay" id="ending-overlay" aria-labelledby="ending-heading" hidden>
             <p class="eyebrow">PROLOGUE COMPLETE</p><div class="title-rule" aria-hidden="true"></div>
             <h2 id="ending-heading">The cold<br><em>is coming.</em></h2>
             <p>Waymar and Will do not return.<br>Gared flees south, carrying a terror he cannot name.</p>
             <div class="fates"><span>WAYMAR<small>Fallen</small></span><span>WILL<small>Lost</small></span><span>GARED<small>Escaped</small></span></div>
-            <div class="ending-actions"><button class="primary" id="replay" type="button">Play again <span aria-hidden="true">↻</span></button><button class="quiet" id="ending-journal" type="button">Read the journal</button>${integrated ? '<button type="button" class="quiet" id="continue-tactical">Continue to tactical encounter <span aria-hidden="true">→</span></button>' : `<a class="quiet" id="continue-tactical" href="${tacticalEntry}">Continue to tactical encounter <span aria-hidden="true">→</span></a>`}</div>
+            <div class="ending-actions"><button class="primary" id="replay" type="button">Play again <span aria-hidden="true">↻</span></button><button class="quiet" id="ending-journal" type="button">Read the journal</button>${integrated ? `<button type="button" class="quiet" id="continue-tactical">${directed ? "Continue to Wolves of Winterfell" : "Continue to tactical encounter"} <span aria-hidden="true">→</span></button>` : `<a class="quiet" id="continue-tactical" href="${tacticalEntry}">${directed ? "Continue to Wolves of Winterfell" : "Continue to tactical encounter"} <span aria-hidden="true">→</span></a>`}</div>
           </section>
           <div class="resource-error" id="resource-error" role="alert" hidden><p>The forest could not be opened.</p><span id="resource-message"></span><button type="button" class="primary" id="retry">Reload scene</button></div>
         </section>
@@ -89,7 +96,12 @@ const transition = document.createElement("div");
 transition.id = "turn-transition"; transition.className = "turn-transition"; transition.setAttribute("role", "status"); transition.hidden = true; field.append(transition);
 const legend = document.createElement("div"); legend.className = "unit-legend"; legend.setAttribute("aria-label", "Unit categories");
 legend.innerHTML = '<span data-faction="player">Blue · Your units</span><span data-faction="enemy">Red · Enemy</span><span data-faction="ally">Green · Ally</span><span data-faction="support">Yellow · Support</span>';
-field.append(legend);
+if (!directed) field.append(legend);
+if (directed) {
+  document.querySelector("#panel-help")!.innerHTML = "<h3>Watch the ranging.</h3><p>This is a cutscene. Tap the scene or choose Next to continue. Use the Journal for earlier dialogue and Escape for the menu.</p>";
+  document.querySelector("#checkpoint-confirm-title")!.textContent = "Replace the saved cutscene?";
+  document.querySelector("#checkpoint-confirm p")!.textContent = "Only the directed prologue checkpoint will change. Archived tutorials and tactical saves stay untouched.";
+}
 
 const model = new PrologueModel();
 let tutorial = createTutorialState();
@@ -101,9 +113,9 @@ let ready = false;
 let audioEnabled = false;
 let lastDialogue = "";
 let lastJournal = "";
-let restoreFocus: HTMLElement | null = null;
+let restoreFocus: (() => void) | null = null;
 let audioBusy = false;
-let checkpointMode: "enabled" | "unsaved" | "blocked" = "enabled";
+let checkpointMode: "enabled" | "unsaved" | "blocked" = visualLab ? "unsaved" : "enabled";
 let recoveryKind: "invalid" | "unavailable" | "legacy" | null = null;
 let checkpointMessage = "Progress is saved at passage boundaries.";
 let recoveryMessage = "";
@@ -117,7 +129,8 @@ const menu = $<HTMLDialogElement>("#menu-dialog");
 const replacement = $<HTMLDialogElement>("#checkpoint-confirm");
 const turnDialog = $<HTMLDialogElement>("#tutorial-turn-dialog");
 const reducedMotion = $<HTMLInputElement>("#reduced-motion");
-try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+if (visualLab) reducedMotion.checked = true;
+else try { reducedMotion.checked = localStorage.getItem("others-return-reduced-motion") === "true" || (localStorage.getItem("others-return-reduced-motion") === null && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 catch { reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
 const tutorialUI = createTutorialUI({
@@ -128,13 +141,26 @@ const tutorialUI = createTutorialUI({
 });
 
 function checkpointSignature(): string { return JSON.stringify([model.index, tutorial.progress]); }
-function readCheckpoint(): TutorialLoadResult {
-  try { return loadTutorialSave(window.localStorage, tutorialSaveKey); }
+const checkpointGuard = createCheckpointGuard({
+  getItem: key => window.localStorage.getItem(key),
+  setItem: (key, value) => window.localStorage.setItem(key, value),
+  removeItem: key => window.localStorage.removeItem(key)
+}, directed ? DIRECTED_PROLOGUE_KEY : tutorialSaveKey);
+let staleCheckpoint = false;
+function reportCheckpointConflict(): void {
+  staleCheckpoint = true;
+  model.setPaused(true);
+  checkpointSaveFailed = false;
+  checkpointMessage = STALE_CHECKPOINT;
+}
+function readCheckpoint(): TutorialLoadResult | ReturnType<typeof directedPrologueCheckpoint.load> {
+  if (directed) return checkpointGuard.load(directedPrologueCheckpoint.load);
+  try { return checkpointGuard.load(observed => loadTutorialSave(observed, tutorialSaveKey)); }
   catch { return { status: "unavailable", message: "Browser storage is unavailable; the prologue checkpoint could not be read." }; }
 }
 
 function writeCheckpoint(replaceInvalid = false): TutorialSaveResult {
-  try { return saveTutorialGame(window.localStorage, model.index, tutorial.progress, { replaceInvalid, key: tutorialSaveKey }); }
+  try { return checkpointGuard.write(observed => directed ? directedPrologueCheckpoint.save(observed, model.index, replaceInvalid) : saveTutorialGame(observed, model.index, tutorial.progress, { replaceInvalid, key: tutorialSaveKey })); }
   catch { return { ok: false, message: "Browser storage is unavailable; this passage was not saved." }; }
 }
 
@@ -148,6 +174,7 @@ function requireRecovery(result: Extract<TutorialLoadResult, { status: "invalid"
 }
 
 function saveCheckpoint(replaceInvalid = false): void {
+  if (visualLab || staleCheckpoint) return;
   if (checkpointMode !== "enabled" && !replaceInvalid) return;
   const result = writeCheckpoint(replaceInvalid);
   if (result.ok) {
@@ -155,17 +182,18 @@ function saveCheckpoint(replaceInvalid = false): void {
     checkpointMode = "enabled";
     recoveryKind = null;
     checkpointSaveFailed = false;
-    checkpointMessage = model.state.stage === "ending" ? "Completed tutorial checkpoint saved." : model.index < 0 ? "Opening title checkpoint saved." : `Passage ${model.index + 1} and committed tutorial progress saved.`;
+    checkpointMessage = directed ? "Cutscene passage saved." : model.state.stage === "ending" ? "Completed tutorial checkpoint saved." : model.index < 0 ? "Opening title checkpoint saved." : `Passage ${model.index + 1} and committed tutorial progress saved.`;
     if (wasBlocked) model.setPaused(menu.open);
   } else {
-    checkpointSaveFailed = true;
+    if (result.message === STALE_CHECKPOINT) { reportCheckpointConflict(); return; }
+    checkpointSaveFailed = !replaceInvalid && checkpointMode === "enabled";
     checkpointMessage = `Checkpoint not saved. ${result.message}`;
-    const existing = readCheckpoint();
-    if (existing.status === "invalid" || existing.status === "unavailable") requireRecovery(existing);
+    if (replaceInvalid) recoveryMessage = `${result.message} Confirm replacement again before saving over the existing checkpoint.`;
   }
 }
 
 function recoverCheckpoint(): void {
+  if (visualLab) return;
   const result = readCheckpoint();
   if (result.status === "invalid" || result.status === "unavailable" || result.status === "legacy") requireRecovery(result);
   else {
@@ -174,13 +202,13 @@ function recoverCheckpoint(): void {
     checkpointSaveFailed = false;
     if (result.status === "valid") {
       model.restore(result.checkpoint.passageIndex);
-      tutorial = createTutorialState(result.checkpoint.tutorialProgress);
+      if ("tutorialProgress" in result.checkpoint) tutorial = createTutorialState(result.checkpoint.tutorialProgress);
       observedCheckpoint = checkpointSignature();
       model.setPaused(menu.open);
-      checkpointMessage = model.state.stage === "ending" ? "Completed tutorial checkpoint restored." : "Checkpoint restored. Committed actions are retained; previews are discarded and the current action replays.";
+      checkpointMessage = directed ? "Cutscene passage restored." : model.state.stage === "ending" ? "Completed tutorial checkpoint restored." : "Checkpoint restored. Committed actions are retained; previews are discarded and the current action replays.";
       lastJournal = "";
       game?.reset();
-    } else checkpointMessage = "No tutorial checkpoint is stored yet. Passages and committed actions save automatically.";
+    } else checkpointMessage = directed ? "Cutscene passages save automatically." : "No tutorial checkpoint is stored yet. Passages and committed actions save automatically.";
     model.setPaused(menu.open);
   }
   observedCheckpoint = checkpointSignature();
@@ -194,11 +222,13 @@ function syncCheckpoint(): void {
 
 function renderCheckpoint(): void {
   $("#prologue-save-status").textContent = checkpointMessage;
-  $("#checkpoint-recovery").hidden = recoveryKind === null;
-  $("#checkpoint-message").textContent = recoveryMessage;
-  $("#checkpoint-replace").hidden = recoveryKind !== "invalid" && recoveryKind !== "legacy";
+  $("#checkpoint-recovery").hidden = recoveryKind === null && !staleCheckpoint && !checkpointSaveFailed;
+  $("#checkpoint-heading").textContent = staleCheckpoint ? "A different checkpoint is stored." : checkpointSaveFailed ? "Current progress has not been saved." : "Your saved opening needs attention.";
+  $("#checkpoint-message").textContent = staleCheckpoint ? STALE_CHECKPOINT : checkpointSaveFailed ? checkpointMessage : recoveryMessage;
+  $("#checkpoint-retry").textContent = staleCheckpoint ? "Reload saved progress" : checkpointSaveFailed ? "Retry saving" : "Retry saved checkpoint";
+  $("#checkpoint-unsaved").hidden = staleCheckpoint || checkpointSaveFailed;
+  $("#checkpoint-replace").hidden = staleCheckpoint || (recoveryKind !== "invalid" && recoveryKind !== "legacy");
   $("#checkpoint-replace").textContent = recoveryKind === "legacy" ? "Start tutorial" : "Replace saved prologue";
-  $("#checkpoint-save-now").hidden = !checkpointSaveFailed || checkpointMode !== "enabled";
 }
 
 function chapterNumber(stage: Stage): number {
@@ -244,11 +274,11 @@ function render(): void {
     $("#dialogue-text").textContent = line?.text ?? (title ? "A patrol of the Night's Watch ventures into the haunted forest." : ending ? "The truth has a long road south. This account ends here." : model.beat.title + ".");
   }
   $("#story-navigation").hidden = title;
-  tutorialUI.render();
+  if (!directed) tutorialUI.render();
   const enemyResponse = model.index === 18 && tutorial.progress.endTurn === 1;
-  $("#tutorial-phase").hidden = !lessonForPassage(model.index) && !enemyResponse;
+  $("#tutorial-phase").hidden = directed || !lessonForPassage(model.index) && !enemyResponse;
   $("#tutorial-phase").textContent = enemyResponse ? "Enemy Turn · The Other responds" : "Player Turn";
-  const phaseKey = title || ending ? "" : enemyResponse ? "enemy" : lessonForPassage(model.index) ? `player-${model.index === 17 ? 16 : model.index}` : "";
+  const phaseKey = directed || title || ending ? "" : enemyResponse ? "enemy" : lessonForPassage(model.index) ? `player-${model.index === 17 ? 16 : model.index}` : "";
   if (phaseKey && phaseKey !== lastPhase) {
     lastPhase = phaseKey; clearTimeout(phaseTimer);
     transition.textContent = enemyResponse ? "Enemy Turn" : "Player Turn"; transition.dataset.phase = enemyResponse ? "enemy" : "player"; transition.hidden = false;
@@ -259,7 +289,7 @@ function render(): void {
   $<HTMLButtonElement>("#begin").disabled = !ready || checkpointMode === "blocked";
   $<HTMLButtonElement>("#advance").disabled = !ready || paused || !game?.canAdvance();
   if (integrated) $<HTMLButtonElement>("#continue-tactical").disabled = !ending || paused || checkpointMode === "blocked" || completionSent;
-  $("#control-hint").textContent = title ? "Enter the forest to learn the controls." : ending ? "Tutorial complete. Continue to tactics or replay the lessons." : lessonForPassage(model.index) && document.body.dataset.tutorialComplete === "false" ? "Complete the highlighted tutorial action before continuing." : game?.canAdvance() ? "Tap anywhere to continue. Earlier dialogue is in the Journal." : "Watch the committed action finish. Next will be ready in a moment.";
+  $("#control-hint").textContent = directed ? (title ? "Enter the forest to watch the prologue." : ending ? "Continue to Wolves of Winterfell." : "Tap anywhere to continue. Earlier dialogue is in the Journal.") : title ? "Enter the forest to learn the controls." : ending ? "Tutorial complete. Continue to tactics or replay the lessons." : lessonForPassage(model.index) && document.body.dataset.tutorialComplete === "false" ? "Complete the highlighted tutorial action before continuing." : game?.canAdvance() ? "Tap anywhere to continue. Earlier dialogue is in the Journal." : "Watch the committed action finish. Next will be ready in a moment.";
   $("#passage-count").hidden = title;
   $("#passage-count").textContent = `${Math.min(model.index + 1, model.total)} / ${model.total}`;
   audio.setPaused(paused);
@@ -307,7 +337,10 @@ function showDialog(dialog: HTMLDialogElement): void {
 function openMenu(panel = "pause"): void {
   setPanel(panel);
   if (!menu.open) {
-    restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const active = document.activeElement;
+    const tutorialKey = tutorialUI.focusKey();
+    restoreFocus = tutorialKey ? () => tutorialUI.restoreFocus(tutorialKey) :
+      active instanceof HTMLElement ? () => active.focus({ preventScroll: true }) : null;
     model.setPaused(true);
     showDialog(menu);
   }
@@ -317,7 +350,8 @@ function closeMenu(): void {
   menu.close();
   model.setPaused(checkpointMode === "blocked");
   render();
-  restoreFocus?.focus();
+  restoreFocus?.();
+  restoreFocus = null;
 }
 function begin(): void {
   if (!ready || checkpointMode === "blocked") return;
@@ -325,6 +359,7 @@ function begin(): void {
   $("#story-controls").focus();
 }
 function tutorialAction(action: TutorialAction): void {
+  if (directed) return;
   if (!ready || model.state.paused || checkpointMode === "blocked" || menu.open || replacement.open || turnDialog.open) return;
   if (game?.isMoving() && action.type !== "back") return;
   try {
@@ -341,7 +376,35 @@ function tutorialTarget(id: string): void {
   else if (id === "destination") tutorialAction({ type: "preview-move", target: lesson.target });
   else if (id === "other") tutorialAction({ type: "target", target: "other" });
 }
+function resetVisualLab(): void {
+  if (!visualLab) return;
+  menu.close();
+  turnDialog.close();
+  checkpointMessage = "Visual lab · Campaign saves are not read or written.";
+  // Restore the authored clash with the preceding movement lesson completed.
+  model.restore(16);
+  tutorial = createTutorialState({ approach: 2, clash: 0, endTurn: 0, escape: 0 });
+  tutorialError = "";
+  lastJournal = "";
+  game?.reset();
+  render();
+}
+function checkpointReplacementReadable(): boolean {
+  const comparison = checkpointGuard.compare();
+  if (comparison === "match") return true;
+  if (comparison === "changed") reportCheckpointConflict();
+  else {
+    const message = `${UNREADABLE_CHECKPOINT} Restart or replacement was not applied.`;
+    if (checkpointMode === "blocked") recoveryMessage = message;
+    checkpointMessage = message;
+  }
+  return false;
+}
 function restart(startImmediately: boolean): void {
+  if (visualLab) { resetVisualLab(); return; }
+  if (checkpointMode === "enabled" && (staleCheckpoint || !checkpointReplacementReadable())) {
+    if (menu.open) { menu.close(); model.setPaused(staleCheckpoint); } render(); return;
+  }
   if (menu.open) menu.close();
   turnDialog.close();
   model.restart();
@@ -368,7 +431,7 @@ $("#ending-journal").addEventListener("click", () => openMenu("journal"));
 $("#credits-open").addEventListener("click", () => openMenu("credits"));
 $("#brand").addEventListener("click", (event) => { event.preventDefault(); openMenu(); });
 $("#retry").addEventListener("click", () => location.reload());
-$("#checkpoint-retry").addEventListener("click", () => { recoverCheckpoint(); render(); });
+$("#checkpoint-retry").addEventListener("click", () => { if (staleCheckpoint) location.reload(); else { if (checkpointSaveFailed) saveCheckpoint(); else recoverCheckpoint(); render(); } });
 $("#checkpoint-unsaved").addEventListener("click", () => {
   checkpointMode = "unsaved";
   recoveryKind = null;
@@ -379,6 +442,7 @@ $("#checkpoint-unsaved").addEventListener("click", () => {
   render();
 });
 $("#checkpoint-replace").addEventListener("click", () => {
+  if (!checkpointReplacementReadable()) { render(); return; }
   if (recoveryKind === "legacy") {
     model.restart(); tutorial = createTutorialState(); completionSent = false;
     checkpointMode = "enabled"; recoveryKind = null; observedCheckpoint = checkpointSignature();
@@ -387,7 +451,6 @@ $("#checkpoint-replace").addEventListener("click", () => {
 });
 $("#checkpoint-confirm-cancel").addEventListener("click", () => { replacement.close(); });
 $("#checkpoint-confirm-replace").addEventListener("click", () => { replacement.close(); saveCheckpoint(true); observedCheckpoint = checkpointSignature(); render(); });
-$("#checkpoint-save-now").addEventListener("click", () => { saveCheckpoint(); render(); });
 $("#tutorial-turn-cancel").addEventListener("click", () => { turnDialog.close(); });
 $("#tutorial-turn-confirm").addEventListener("click", () => { turnDialog.close(); tutorialAction({ type: "confirm-end-turn" }); });
 turnDialog.addEventListener("cancel", event => { event.preventDefault(); turnDialog.close(); });
@@ -395,7 +458,7 @@ if (integrated) $("#continue-tactical").addEventListener("click", () => {
   if (model.state.stage !== "ending" || model.state.paused || checkpointMode === "blocked" || completionSent) return;
   if (location.origin === "null") { $("#ui-announcement").textContent = "Open this game through a local server to continue to the tactical encounter."; return; }
   completionSent = true;
-  window.parent.postMessage({ type: "got-prologue-complete", version: 1, contentId: TUTORIAL_CONTENT_ID }, location.origin);
+  window.parent.postMessage({ type: "got-prologue-complete", version: 1, contentId }, location.origin);
   render();
 });
 menu.addEventListener("cancel", (event) => { event.preventDefault(); closeMenu(); });
@@ -403,7 +466,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-panel]").forEach((button) =>
 reducedMotion.addEventListener("change", () => {
   game?.setReducedMotion(reducedMotion.checked);
   document.body.classList.toggle("reduce-motion", reducedMotion.checked);
-  try { localStorage.setItem("others-return-reduced-motion", String(reducedMotion.checked)); } catch { /* Preference is still applied for this play. */ }
+  if (!visualLab) try { localStorage.setItem("others-return-reduced-motion", String(reducedMotion.checked)); } catch { /* Preference is still applied for this play. */ }
 });
 $("#sound-toggle").addEventListener("click", async () => {
   if (audioBusy) return;
@@ -444,7 +507,12 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open && !replacement.open && !turnDialog.open) openMenu();
 });
 document.body.classList.toggle("reduce-motion", reducedMotion.checked);
-recoverCheckpoint();
+if (visualLab) {
+  resetVisualLab();
+  $("#continue-tactical").hidden = true;
+  // Finalize the dock before Phaser measures its FIT container.
+  mountEncounterVisualLab(resetVisualLab, (x, y) => game?.projectWorld(x, y));
+} else recoverCheckpoint();
 render();
 try {
   game = createPrologueGame("prologue-canvas", model, render, (loaded: boolean, error?: string) => {
@@ -458,9 +526,9 @@ try {
     // An embedded scene must not steal focus/scroll from the host toolbar as
     // its assets finish loading. Standalone keyboard entry remains available.
     if (!integrated && loaded && model.state.stage === "title" && !menu.open && document.activeElement === document.body) $("#begin").focus({ preventScroll: true });
-  }, tutorialTarget);
+  }, directed ? undefined : tutorialTarget);
   game.setReducedMotion(reducedMotion.checked);
-  tutorialUI.render();
+  if (!directed) tutorialUI.render();
 } catch (error) {
   $("#resource-error").hidden = false;
   $("#resource-message").textContent = error instanceof Error ? error.message : "Please reload to try again.";
@@ -477,7 +545,7 @@ function scheduleHeight(): void {
     const height = Math.max(480, Math.min(4000, Math.ceil(Math.max(document.documentElement.scrollHeight, document.body.scrollHeight))));
     if (height === lastHeight) return;
     lastHeight = height;
-    window.parent.postMessage({ type: "got-prologue-height", version: 1, contentId: TUTORIAL_CONTENT_ID, height }, location.origin);
+    window.parent.postMessage({ type: "got-prologue-height", version: 1, contentId, height }, location.origin);
   });
 }
 const heightObserver = integrated && typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleHeight) : null;

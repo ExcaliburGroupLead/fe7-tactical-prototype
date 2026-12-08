@@ -81,7 +81,7 @@ const test = base.extend<{ game: Page }>({
       if (response.status() >= 400 && /\.(?:html|ts|js|css|png|webp|jpe?g)(?:\?|$)/i.test(response.url()))
         failures.push(`${response.status()} ${response.url()}`);
     });
-    await page.goto("/got-game.html");
+    await page.goto("/got-game.html?tower=canonical");
     await screen(page, "home");
     if (test.info().project.use.hasTouch) expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
     await use(page);
@@ -157,7 +157,7 @@ async function earnOtherSaves(page: Page) {
   expect(await raw(page)).toBeNull();
   await home(page);
   const sentinels = await Promise.all(otherKeys.map(key => raw(page, key)));
-  await page.goto("/got-game.html");
+  await page.goto("/got-game.html?tower=canonical");
   await screen(page, "home");
   return async () => {
     for (const [index, key] of otherKeys.entries())
@@ -405,22 +405,17 @@ test("a malformed canonical save survives real story and tower input until an ex
   await replace.scrollIntoViewIfNeeded();
   await fits(frame, ["#menu-dialog", "#story-save-status", "#panel-pause .story-checkpoint button:not([hidden])"]);
   await capture(page, "protected-save-menu");
-  const dismissed = page.waitForEvent("dialog").then(async dialog => {
-    expect(dialog.type()).toBe("confirm");
-    expect(dialog.message()).toContain("Other chapter and tactical saves will not change");
-    await dialog.dismiss();
-  });
   await activate(replace);
-  await dismissed;
+  const confirmation = frame.locator("#story-recovery-confirm");
+  await expect(confirmation).toBeVisible();
+  await expect(confirmation).toContainText("Other chapter and tactical saves will not change");
+  await activate(confirmation.getByRole("button", {name: "Cancel", exact: true}));
   await position(frame, 6, 1);
   expect(await raw(page), "Cancel preserves the invalid checkpoint and current session").toBe(invalid);
 
-  const confirmed = page.waitForEvent("dialog").then(async dialog => {
-    expect(dialog.type()).toBe("confirm");
-    await dialog.accept();
-  });
   await activate(replace);
-  await confirmed;
+  await expect(confirmation).toBeVisible();
+  await activate(confirmation.getByRole("button", {name: "Replace checkpoint", exact: true}));
   await expect(frame.locator("body")).toHaveAttribute("data-stage", "title");
   await expect(frame.locator("#asset-state")).toHaveText("The chapter is ready.", { timeout: 20000 });
   const fresh = await saved(page);

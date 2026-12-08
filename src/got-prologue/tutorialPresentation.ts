@@ -65,8 +65,8 @@ export function provisionalPosition(view: TutorialView, elapsed: number, reduced
 
 export interface TutorialRect { left: number; top: number; width: number; height: number }
 /** Choose an in-viewport corner that does not sit over the next real input. */
-export function placeTutorialPanel(width: number, bottom: number, panel: TutorialRect, targets: readonly TutorialRect[]): { left: number; top: number } {
-  const minTop = 56, maxTop = Math.max(minTop, bottom - panel.height - 8);
+export function placeTutorialPanel(width: number, bottom: number, panel: TutorialRect, targets: readonly TutorialRect[], minTop = 56): { left: number; top: number } {
+  const maxTop = Math.max(minTop, bottom - panel.height - 8);
   const lefts = [panel.left, 8, Math.max(8, width - panel.width - 8)];
   const tops = [panel.top, minTop, maxTop, ...targets.flatMap(target => [target.top - panel.height - 12, target.top + target.height + 12])];
   let best = {left:panel.left, top:panel.top}, bestScore = Infinity;

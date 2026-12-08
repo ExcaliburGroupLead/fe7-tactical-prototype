@@ -12,11 +12,14 @@ import { companyTrialsService } from "./companyTrialsService";
 import { buildCombatClips } from "./combatPresentation";
 import { createCombatPlayer, figureMarkup } from "./combatPlayer";
 import { loadSave, saveGame, type SaveStorage } from "./persistence";
-import { RELEASE_TUTORIAL_SAVE_KEY, loadTutorialSave, saveTutorialGame } from "../got-prologue/tutorialPersistence";
-import { TIMELINE } from "../got-prologue/model";
+import { RELEASE_TUTORIAL_SAVE_KEY, saveTutorialGame } from "../got-prologue/tutorialPersistence";
+import { DIRECTED_PROLOGUE_CONTENT } from "../got-prologue/directed";
+import { CASTLE_BLACK_KEY } from "../got-story/castleBlack/lesson";
+import { mountCastleBlack } from "../got-story/castleBlack/view";
 import { initialTutorialProgress } from "../got-prologue/tutorial";
 import { readPrologueMessage } from "./prologueBridge";
-import { readStoryMessage, type StoryChapter } from "../got-story/bridge";
+import { loadStorySave, STORY_PASSAGE_COUNTS } from "../got-story/persistence";
+import { readStoryMessage, SECRETS_DIRECTED_SAVE_KEY, type StoryChapter } from "../got-story/bridge";
 import type { BattleState, PlayerId, Point, PovState } from "./types";
 
 type Mode = "idle" | "move" | "command" | "attack-target" | "attack-confirm" | "heal-target" | "heal-confirm" | "interact-confirm";
@@ -63,9 +66,16 @@ if (encounterEntry) {
 }
 let opening = !encounterEntry;
 let prologueFrame: HTMLIFrameElement | undefined;
-const legacyTowerEntry = new URLSearchParams(location.search).get("tower") === "legacy";
-let storyTowerLegacy = legacyTowerEntry;
-let storyChapter: StoryChapter | "workshop" | undefined;
+let archivedPrologue = false;
+type TowerEdition = "canonical" | "legacy";
+const requestedTower = new URLSearchParams(location.search).get("tower");
+const towerArchiveEntry: TowerEdition | undefined = requestedTower === "canonical" || requestedTower === "legacy" ? requestedTower : undefined;
+const ARCHIVED_TOWER_KEYS: Record<TowerEdition, string> = { canonical: "got-story:secrets-canonical:save:v1", legacy: "got-story:secrets:save:v1" };
+let storyTowerArchive: TowerEdition | undefined;
+function checkpointPresent(key: string): boolean {
+  try { return storage.getItem(key) !== null; } catch { return true; } // Keep recovery routes findable if storage is temporarily unavailable.
+}
+let storyChapter: StoryChapter | "workshop" | "castle-black" | undefined;
 let storyFrame: HTMLIFrameElement | undefined;
 let lastStoryChapter: StoryChapter | undefined;
 try {
@@ -73,12 +83,12 @@ try {
   if (saved === "wolves" || saved === "secrets") lastStoryChapter = saved;
 } catch { /* Chapter navigation still works without storage. */ }
 function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
-function openStory(chapter: StoryChapter | "workshop", legacyTower = legacyTowerEntry) {
-  storyTowerLegacy = chapter === "secrets" && legacyTower;
+function openStory(chapter: StoryChapter | "workshop" | "castle-black", archive = towerArchiveEntry) {
+  storyTowerArchive = chapter === "secrets" ? archive : undefined;
   originalHost?.leave();
   clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
   storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
-  if (chapter !== "workshop") {
+  if (chapter !== "workshop" && chapter !== "castle-black") {
     lastStoryChapter = chapter;
     try { localStorage.setItem("got-integrated:last-chapter:v1", chapter); } catch { /* Optional navigation hint. */ }
   }
@@ -88,13 +98,6 @@ const loaded = isRelease ? { status: "missing" as const } : loadSave(storage, sa
 if (loaded.status === "valid") { state = loaded.state; resumeAvailable = true; opening = state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry; saveStatus = "Loaded local save."; }
 else if (loaded.status === "invalid") { recovery = true; autosaveBlocked = true; saveError = `${loaded.message} The saved data has been preserved.`; }
 else if (loaded.status === "unavailable") { saveError = loaded.message; saveStatus = "Storage unavailable; progress is only in this session."; }
-if (isRelease) {
-  const tutorialSave = loadTutorialSave(storage, RELEASE_TUTORIAL_SAVE_KEY);
-  if (tutorialSave.status === "valid") {
-    resumeAvailable = true;
-    if (state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry) opening = tutorialSave.checkpoint.passageIndex !== TIMELINE.length;
-  } else if (tutorialSave.status === "invalid") resumeAvailable = true;
-}
 
 const root = document.querySelector<HTMLElement>("#got-pov")!;
 document.body.dataset.povRelease = String(isRelease);
@@ -104,7 +107,7 @@ root.innerHTML = `
     ${isRelease ? '<button id="pov-help">How to play</button>' : ""}
     <label class="pov-motion"><input id="pov-reduced-motion" type="checkbox"> Reduced motion</label>
   </header>
-  <aside class="pov-content-note"><strong>Prologue: The Others Return</strong><p>${isRelease ? "Learn the fundamentals beyond the Wall, then lead your company through three tactical trials." : "Learn movement, previews, attacks, turns and escape in the White Walker prologue. Then lead a company through three connected tactical encounters. Squads and tuning are prototypes; story-cast assignments remain in development."}</p></aside>
+  <aside class="pov-content-note"><strong>Prologue: The Others Return</strong><p>${isRelease ? "Watch the White Walker prologue. Learn the controls at Castle Black; Company Trials are separate practice battles." : "Learn movement, previews, attacks, turns and escape in the White Walker prologue. Then lead a company through three connected tactical encounters. Squads and tuning are prototypes; story-cast assignments remain in development."}</p></aside>
   <nav id="pov-campaign-progress" aria-label="Tactical campaign progress"></nav>
   <div class="pov-save-status"><p id="pov-status" role="status"></p><p id="pov-save-error" role="alert"></p></div>
   <p id="pov-error" role="alert"></p><p id="pov-animation-error" role="alert"></p><div id="pov-combat-host"></div><div id="pov-view"></div>
@@ -126,16 +129,22 @@ const originalHostOptions: HostOptions = {
   },
   onScreenChange: () => render(),
   onExit: () => safely(returnHome),
-  playClips: (clips, done) => {
-    originalPlaybackDone = done;
-    combatPlayer.play(clips, reducedMotion);
-    view.inert = true;
-    document.body.dataset.povPlayback = "playing";
-    requestAnimationFrame(() => root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true }));
-  },
+  playClips: playResolvedClips,
   cancelPresentation: () => { originalPlaybackDone = undefined; combatPlayer.cancel(); view.inert = false; },
   confirm
 };
+function playResolvedClips(clips: Parameters<HostOptions["playClips"]>[0], done: () => void) {
+  root.querySelector("#pov-animation-error")!.textContent = "";
+  originalPlaybackDone = done;
+  // Arm the lock before play: an immediate rendering failure can finish synchronously.
+  view.inert = true;
+  document.body.dataset.povPlayback = "playing";
+  try { combatPlayer.play(clips, reducedMotion); }
+  catch (error) { cancelPlayback(); throw error; }
+  requestAnimationFrame(() => {
+    if (combatPlayer.isPlaying()) root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true });
+  });
+}
 const fixedOriginalHost = isRelease ? new OriginalTacticsHost(originalHostOptions) : undefined;
 const progressionHost = isRelease ? new OriginalTacticsHost({ ...originalHostOptions }, companyTrialsService) : undefined;
 let originalHost: typeof fixedOriginalHost | typeof progressionHost = fixedOriginalHost;
@@ -147,10 +156,20 @@ root.querySelector("#pov-help-close")?.addEventListener("click", () => helpDialo
 const motionControl = root.querySelector<HTMLInputElement>("#pov-reduced-motion")!;
 motionControl.checked = reducedMotion;
 const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-combat-host")!, {
+  onError: () => {
+    root.querySelector("#pov-animation-error")!.textContent = "The action resolved, but its animation could not play. Your committed game state is preserved.";
+  },
   onComplete: () => {
     const done = originalPlaybackDone; originalPlaybackDone = undefined;
     view.inert = false; done?.();
     render();
+    // Rendering the canonical screen can replace the board or remove Skip.
+    // Leave any surviving focus (such as a toolbar control or dialog) alone.
+    const active = document.activeElement;
+    if (done && canonicalMode && !home && !opening && !storyChapter &&
+        (!active || active === document.body || active.id === "pov-combat-skip")) {
+      originalHost?.focusAfterPlayback(view);
+    }
     if (!isRelease && !home && !opening) requestAnimationFrame(() => {
       (state.screen === "results" ? view : root.querySelector(".pov-battle-status"))?.scrollIntoView({ block: "start", behavior: "instant" });
     });
@@ -284,15 +303,31 @@ root.querySelector("#pov-load")!.addEventListener("click", () => safely(() => {
   else if (result.status === "missing") { saveStatus = "No saved game found; the current run is unchanged."; }
   else { clearAI(); saveError = result.message; saveStatus = "The current run has not been replaced."; if (result.status === "invalid") { recovery = true; autosaveBlocked = true; } }
 }));
-function newCampaign() {
+function prepareNewCampaign(): () => void {
+  return fixedOriginalHost
+    ? fixedOriginalHost.prepareReplacement(() => newCampaign(true))
+    : () => newCampaign();
+}
+function newCampaign(confirmed = false) {
+  if (isRelease) {
+    if (!confirmed && !fixedOriginalHost?.canSaveCurrent()) {
+      confirm("Start a new campaign?", "Replace the current fixed-v1 Company Trials campaign? Story, tutorial and other edition saves remain unchanged.", prepareNewCampaign());
+      return;
+    }
+    // A verified trial reset is independent of story/archive storage. Do not
+    // leave the current battle, change routes or discard state if it failed.
+    if (!fixedOriginalHost?.resetVerified()) return;
+  }
   originalHost?.leave(); originalHost = fixedOriginalHost; originalHost?.setReducedMotion(reducedMotion);
   leaveStory();
-  const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true, ...(isRelease ? { key: RELEASE_TUTORIAL_SAVE_KEY } : {}) });
-  if (!reset.ok && (!isRelease || resumeAvailable)) throw new Error(reset.message);
+  if (!isRelease) {
+    const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true });
+    if (!reset.ok) throw new Error(reset.message);
+  }
   canonicalMode = isRelease;
   saveKey = isRelease ? POV_FE7_SAVE_KEY : POV_SAVE_KEY;
-  originalHost?.reset();
-  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
+  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = !isRelease; archivedPrologue = false; prologueFrame = undefined; recovery = false; autosaveBlocked = false;
+  if (!isRelease) persist();
 }
 function openProgression(reset = false) {
   if (!progressionHost) return;
@@ -305,33 +340,38 @@ function openProgression(reset = false) {
 }
 function newProgression() {
   if (progressionHost?.hasResume || progressionHost?.loadError) {
-    confirm("Start a new progression campaign?", "Replace only the Company Trials progression save? Fixed, legacy and tutorial saves remain unchanged.", () => openProgression(true));
+    confirm("Start a new progression campaign?", "Replace only the Company Trials progression save? Fixed, legacy and tutorial saves remain unchanged.", progressionHost.prepareReplacement(() => openProgression(true)));
   } else openProgression(true);
 }
 root.querySelector("#pov-new")!.addEventListener("click", () => {
   if (canonicalMode && originalHost?.progression) { safely(newProgression); return; }
-  confirm("Start a new campaign?", isRelease ? "Start a fixed-v1 mechanics campaign and reset its tutorial and fixed-v1 save? Progression and all other edition saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign);
+  confirm("Start a new campaign?", isRelease ? "Start a fixed-v1 Company Trials campaign and reset its save? Story, tutorial and other edition saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", prepareNewCampaign());
 });
-root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
+root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; archivedPrologue = false; prologueFrame = undefined; }));
 function returnHome() { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollTo({ top: 0, behavior: "instant" })); }
 root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
 root.querySelector("#pov-story-menu")?.addEventListener("click", () => safely(returnHome));
 window.addEventListener("message", event => {
-  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop") return;
+  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop" || storyChapter === "castle-black") return;
   const message = readStoryMessage(event, storyFrame.contentWindow, location.origin, storyChapter);
   // The host owns the viewport; validated legacy height messages never grow the page.
   if (message?.type === "height") return;
   if (message?.type === "complete" || message?.type === "navigate") safely(() => {
-    if (message.target === "tactics") { leaveStory(); opening = false; saveStatus = "Story chapters complete. Company Trials keeps its separate tactical progress."; }
-    else if (message.target === "prologue") { leaveStory(); opening = true; prologueFrame = undefined; }
+    if (message.target === "tactics") {
+      if (isRelease && !storyTowerArchive) openStory("castle-black");
+      else { leaveStory(); opening = false; saveStatus = "Archived chapter complete. Company Trials keeps its separate tactical progress."; }
+    }
+    else if (message.target === "prologue") { leaveStory(); opening = true; archivedPrologue = false; prologueFrame = undefined; }
     else openStory(message.target);
   });
 });
 window.addEventListener("message", event => {
   if (home || storyChapter || !opening || recovery || !prologueFrame?.isConnected) return;
-  const message = readPrologueMessage(event, prologueFrame.contentWindow, location.origin);
+  const message = readPrologueMessage(event, prologueFrame.contentWindow, location.origin, isRelease && !archivedPrologue ? DIRECTED_PROLOGUE_CONTENT : undefined);
   if (message?.type === "height") return;
-  if (message?.type === "complete") safely(() => { opening = false; clearControl(); saveStatus = "Prologue complete. The tactical encounter is ready; existing training progress is preserved."; });
+  if (message?.type === "complete") safely(() => {
+    if (isRelease && !archivedPrologue) { openStory("wolves"); return; }
+    opening = false; clearControl(); saveStatus = "Prologue complete. The tactical encounter is ready; existing training progress is preserved."; });
 });
 
 function previewBattle(): BattleState {
@@ -363,10 +403,10 @@ function back() {
 }
 document.addEventListener("keydown", event => {
   if (isRelease) keyboardInput = true;
-  if (canonicalMode) {
-    if (event.key === "Escape" && combatPlayer.isPlaying()) { event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); }
-    return;
+  if (event.key === "Escape" && combatPlayer.isPlaying() && (canonicalMode || storyChapter === "castle-black")) {
+    event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); return;
   }
+  if (canonicalMode) return;
   if (event.key !== "Escape" || dialog.open || helpDialog?.open || journalDialog.open || home || storyChapter) return;
   event.preventDefault();
   if (combatPlayer.isPlaying()) combatPlayer.skip();
@@ -558,19 +598,28 @@ function renderPrologue() {
   view.replaceChildren();
   const panel = card(view, "Prologue · The Others Return");
   panel.classList.add("pov-prologue-card");
-  paragraph(panel, "Enter the forest and complete its guided actions. Next waits for each lesson; Back cancels previews. Tutorial saves are separate from tactical progress.", "pov-muted");
+  paragraph(panel, isRelease && !archivedPrologue ? "Directed opening. Read or tap through the scene; the first playable tutorial takes place at Castle Black." : "Archived guided prototype. Next waits for each lesson. Its checkpoint is separate from the new story and tutorial.", "pov-muted");
   prologueFrame = document.createElement("iframe");
   prologueFrame.id = "pov-prologue-frame";
   prologueFrame.title = "The Others Return prologue";
-  prologueFrame.src = `./the-others-return.html?integrated=1${isRelease ? "&campaign=release" : ""}`;
+  prologueFrame.src = `./the-others-return.html?integrated=1${isRelease ? `&campaign=release${archivedPrologue ? "&archive=1" : ""}` : ""}`;
   prologueFrame.setAttribute("allow", "autoplay");
   panel.append(prologueFrame);
 }
 
 function renderStory() {
-  if (storyFrame?.isConnected) return;
+  if (storyFrame?.isConnected || storyChapter === "castle-black" && view.querySelector(".castle-lesson")) return;
   view.replaceChildren();
-  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerLegacy ? " · legacy climb" : ""}` : "Combat visual workshop";
+  if (storyChapter === "castle-black") {
+    mountCastleBlack(view, () => safely(returnHome), () => safely(returnHome), (clips, done) => {
+      playResolvedClips(clips, () => {
+        cancelPlayback();
+        done();
+      });
+    });
+    return;
+  }
+  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerArchive ? ` · archived ${storyTowerArchive === "legacy" ? "climb" : "grid"}` : ""}` : "Combat visual workshop";
   const panel = card(view, title); panel.classList.add("pov-prologue-card");
   paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
   const navigation = document.createElement("nav"); navigation.className = "pov-story-toolbar"; panel.append(navigation);
@@ -579,8 +628,8 @@ function renderStory() {
   storyFrame = document.createElement("iframe"); storyFrame.id = "pov-story-frame";
   storyFrame.title = title;
   const page = storyChapter === "wolves" ? "wolves-of-winterfell.html" : storyChapter === "secrets" ? "winterfell-secrets.html" : "got-visual.html";
-  if (storyTowerLegacy) paragraph(panel, "Legacy physics prototype. This separate edition keeps its original climb and saves; it does not use the restored tactical movement rules.", "pov-muted");
-  storyFrame.src = `./${page}?integrated=1${storyTowerLegacy ? "&tower=legacy" : ""}`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
+  if (storyTowerArchive) paragraph(panel, "Archived prototype. Its original controls and checkpoint are separate from the directed story chapter.", "pov-muted");
+  storyFrame.src = `./${page}?integrated=1${storyTowerArchive ? `&tower=${storyTowerArchive}` : ""}`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
 }
 
 function renderBattle() {
@@ -669,7 +718,7 @@ function renderRecovery() {
   const panel = card(view, "Saved game needs recovery");
   paragraph(panel, "The saved data was not accepted and has not been changed. You can retry loading, keep playing without saving, or explicitly replace it.");
   button(panel, "Continue without saving", () => { recovery = false; if (isRelease) { home = false; resumeAvailable = true; } clearControl(); saveStatus = "Playing without saving; invalid saved data preserved."; });
-  button(panel, "Replace invalid save", () => confirm("Replace invalid save?", "Start a new campaign and replace the preserved invalid local save?", newCampaign));
+  button(panel, "Replace invalid save", () => confirm("Replace invalid save?", "Start a new campaign and replace the preserved invalid local save?", prepareNewCampaign()));
 }
 
 function renderHome() {
@@ -687,18 +736,14 @@ function renderHome() {
   }
   const newProgressionButton = button(progression, "Start progression campaign", newProgression); newProgressionButton.id = "pov-start-progression";
   const panel = card(view, "Company Trials · fixed-v1 edition"); panel.id = "pov-home-screen";
-  paragraph(panel, "Preserved original fixed-content edition. Begin with a ranging beyond the Wall, then command the original company through three independent tactical trials.");
+  paragraph(panel, "Preserved original fixed-content edition. Command the original company through three tactical trials, separate from authored story and tutorial progress.");
   if (fixedOriginalHost?.hasResume || (canonicalMode && originalHost === fixedOriginalHost && resumeAvailable)) {
     paragraph(panel, `Original mechanics · ${fixedOriginalHost!.name} · Trial ${fixedOriginalHost!.stage + 1} of 3.`);
     const next = button(panel, "Continue", () => {
       originalHost?.leave(); originalHost = fixedOriginalHost; originalHost?.setReducedMotion(reducedMotion);
       canonicalMode = true; home = false; clearControl();
       originalHost!.announceStatus();
-      if (originalHost!.stage > 0 || originalHost!.screen !== "briefing") opening = false;
-      else {
-        const tutorial = loadTutorialSave(storage, RELEASE_TUTORIAL_SAVE_KEY);
-        opening = tutorial.status === "valid" && tutorial.checkpoint.passageIndex !== TIMELINE.length;
-      }
+      opening = false;
     }); next.id = "pov-continue";
   }
   if (fixedOriginalHost?.loadError) {
@@ -706,7 +751,7 @@ function renderHome() {
     button(panel, "Recover original save", () => { originalHost?.leave(); originalHost = fixedOriginalHost; originalHost.setReducedMotion(reducedMotion); canonicalMode = true; home = false; opening = false; originalHost.load(); });
   }
   const start = button(panel, "Start new game", () => {
-    if (fixedOriginalHost?.hasResume || fixedOriginalHost?.loadError || resumeAvailable) confirm("Start a new campaign?", "Replace the fixed-v1 campaign and tutorial progress? Progression and all other edition saves remain unchanged.", newCampaign);
+    if (fixedOriginalHost?.hasResume || fixedOriginalHost?.loadError || resumeAvailable) confirm("Start a new campaign?", "Replace the fixed-v1 Company Trials campaign? Story, tutorial and other edition saves remain unchanged.", prepareNewCampaign());
     else newCampaign();
   }); start.id = "pov-start-campaign";
   paragraph(panel, "Movement, equipment, forecasts, items, staff healing, Trade, Rescue, Drop, Canto, turns and enemy actions use the original controller. This preserved edition restores the company and supplies for each map and does not award progression.", "pov-muted");
@@ -730,14 +775,25 @@ function renderHome() {
   }
   paragraph(panel, "Progress saves automatically in this browser. Preview the attack before committing; cancel spends nothing. Saves remain tied to this browser profile and address.", "pov-muted");
   const chapters = card(view, "Story chapters & character art"); chapters.id = "pov-story-menu-panel";
-  paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets, then return to Company Trials. The authored cast and story outcomes stay separate from the neutral tactical training company.");
-  if (lastStoryChapter) button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
-  button(chapters, "The Others Return · tutorial", () => { leaveStory(); home = false; opening = true; prologueFrame = undefined; });
+  paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets → Castle Black yard practice. Company Trials are separate. The authored cast and story outcomes stay separate from the neutral tactical training company.");
+  const archivedGrid = checkpointPresent(ARCHIVED_TOWER_KEYS.canonical);
+  const archivedClimb = checkpointPresent(ARCHIVED_TOWER_KEYS.legacy);
+  const directedSave = checkpointPresent(SECRETS_DIRECTED_SAVE_KEY);
+  if (lastStoryChapter && (lastStoryChapter !== "secrets" || directedSave || towerArchiveEntry))
+    button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
+  button(chapters, "The Others Return · cutscene", () => { leaveStory(); home = false; opening = true; archivedPrologue = false; prologueFrame = undefined; });
+  if (checkpointPresent(RELEASE_TUTORIAL_SAVE_KEY) || entryUrl.searchParams.get("archive") === "prologue") button(chapters, "Resume archived White Walker tutorial", () => { leaveStory(); home = false; opening = true; archivedPrologue = true; prologueFrame = undefined; });
   button(chapters, "Wolves of Winterfell", () => openStory("wolves"));
   button(chapters, "Winterfell Secrets", () => openStory("secrets"));
-  button(chapters, "Winterfell Secrets · legacy climb", () => openStory("secrets", true));
+  const castleSaved = checkpointPresent(CASTLE_BLACK_KEY);
+  const winterfell = loadStorySave(storage, "secrets-directed");
+  if (castleSaved || winterfell.status === "valid" && winterfell.checkpoint.passageIndex === STORY_PASSAGE_COUNTS["secrets-directed"])
+    button(chapters, castleSaved ? "Resume Castle Black tutorial" : "Castle Black · tutorial", () => openStory("castle-black"));
+  if (archivedGrid || archivedClimb) paragraph(chapters, "Winterfell Secrets is now a cutscene chapter. Earlier tower checkpoints stay with their original versions; nothing is copied or replaced.", "pov-muted");
+  if (archivedGrid) button(chapters, "Resume archived tower grid", () => openStory("secrets", "canonical"));
+  if (archivedClimb) button(chapters, "Resume archived tower climb", () => openStory("secrets", "legacy"));
   button(chapters, "Combat visual workshop", () => openStory("workshop"));
-  paragraph(chapters, "Each story chapter resumes its own saved passage. New game resets only the tactical campaign and tutorial; chapter replay/reset controls are inside each chapter. Saves stay in this browser and address.", "pov-muted");
+  paragraph(chapters, "Each story chapter resumes its own saved passage. New game resets only the tactical campaign; chapter replay/reset controls are inside each chapter. Saves stay in this browser and address.", "pov-muted");
 }
 
 function render() {
@@ -786,7 +842,7 @@ function render() {
   originalHost?.destroyView();
   if (playing) {
     view.inert = true; view.classList.add("pov-playback-locked");
-    view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
+    if (storyChapter !== "castle-black") view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
     document.body.dataset.povMode = "playback";
     return;
   }
@@ -812,7 +868,10 @@ function render() {
   }
 }
 
+if (isRelease && entryUrl.searchParams.get("story") === "wolves") openStory("wolves");
+else if (isRelease && entryUrl.searchParams.get("story") === "castle-black") openStory("castle-black");
 render();
 
 window.addEventListener("pagehide", event => { originalHost?.leave(); clearAI(); cancelPlayback(); if (!event.persisted) combatPlayer.destroy(); });
 window.addEventListener("pageshow", event => { if (event.persisted) render(); });
+
