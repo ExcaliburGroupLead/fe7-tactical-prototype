@@ -56,3 +56,20 @@ The shared stale/unreadable save resolver remains in place.
   checked 146 served files, and the local private static mirror holds 147
   files including its entry page. No merge, hosting, deployment, real saves,
   physical-device or Safari/Firefox claims.
+
+## Motion comparison (browser check pending)
+
+Run the same packaged directed route in two fresh profiles, explicitly set to
+normal and reduced motion. Take early, middle, and late samples of the automatic
+climb and the fall. Check that the normal climb visibly advances without a
+control, and record translation, rotation, and fade separately during the
+reduced-motion fall. The source holds the reduced climb at the upper window but
+still translates and fades the falling sprite; the existing single still does
+not verify how much of that motion is visible.
+
+Compare the exact narration, Journal order, and directed checkpoint bytes in
+both profiles. Verify that neither path exposes Move, Wait, or Listen and that
+archive storage stays untouched. If the browser shows a substantial sweep in
+reduced mode, bring a reduced-only static keyframe or cut to visual review.
+Keep the normal animation and approved story outcome unchanged. This checklist
+is not a browser result or a change to the cutscene.
