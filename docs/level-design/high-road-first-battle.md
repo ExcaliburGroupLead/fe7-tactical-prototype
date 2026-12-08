@@ -27,6 +27,25 @@ Before enabling the campaign route, exercise a synthetic unit that spends one we
 
 **If a chapter-only ally is approved:** Use the existing player-faction bow escort as a control for the test, not as a roster decision. Exercise a yellow guest through the ordinary player phase, without adding a phase for that role: commit a legal action, verify a second action is refused in the same phase, then End Turn and verify the guest refreshes alongside the party. Confirm that a green NPC cannot receive player commands. After escape, check the next chapter's controllable roster against the approved guest policy. Where retry and reload are supported, confirm that the guest returns for High Road without becoming an additional permanent unit. Keep the survivor and equipment assertions above separate from the guest's controllability. No named guest or campaign rule is adopted here.
 
+### Turn feedback and encounter history (browser check pending)
+
+The current preview redraws after non-player steps and ignores their returned
+actions. The turn counter and HP can update while status still repeats the
+previous player exchange. This is a source finding, not a resolver failure.
+
+- Exercise both explicit **End Turn** and automatic advance after the last
+  available player action. First record a player attack; then verify that a
+  later phase that changes party HP shows the transition and leaves the actual
+  enemy action available to review, distinct from the earlier attack.
+- Include a phase with no combat and the existing natural-defeat case. Verify
+  no stale attack is shown as current, and check that the defeat can be traced
+  to the committed enemy action. Read the returned results or the existing log
+  in order; do not replay combat to reconstruct the history.
+- On a narrow, short viewport, check that the selected tile, forecast, and
+  focused Confirm/Back control stay visible and usable. Horizontal fit alone
+  does not establish this. No runtime, phase rules, or campaign Journal scope
+  changes are implied by this checklist.
+
 ### Verification
 
 ```sh
