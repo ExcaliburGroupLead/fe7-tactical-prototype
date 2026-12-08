@@ -1,0 +1,891 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-08",
+  "scope": "Game repositories and related references shared by the owner, recovered from conversation and existing project research. Not an exhaustive web directory or blanket adoption approval.",
+  "entries": [
+    {
+      "id": "0x0funky-agent-sprite-forge",
+      "name": "Agent Sprite Forge",
+      "kind": "repository",
+      "repository_url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source_urls": [
+        "https://x.com/wherecall1/status/2117989696110575859"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT",
+      "license_source": "https://github.com/0x0funky/agent-sprite-forge",
+      "evidence": "Prior conversation assessment and existing pinned project integration; upstream not re-audited in this catalog pass.",
+      "summary": "Character-image to sprite-sheet workflow.",
+      "possible_use": "Offline sprite QA and approved animation pilot.",
+      "tags": [
+        "sprites",
+        "animation",
+        "art"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Pinned offline subset already used in this project; generation/provider terms and costs are separate. See ../visual-review/README.md."
+      ]
+    },
+    {
+      "id": "excaliburgrouplead-agent-sprite-forge",
+      "name": "Agent Sprite Forge (owner fork)",
+      "kind": "repository",
+      "repository_url": "https://github.com/ExcaliburGroupLead/agent-sprite-forge",
+      "source_urls": [
+        "https://github.com/ExcaliburGroupLead/agent-sprite-forge"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT",
+      "license_source": "https://github.com/ExcaliburGroupLead/agent-sprite-forge",
+      "evidence": "Existing project research from 2026-10-31.",
+      "summary": "Owner fork previously assessed at 5324342fdfab72430f4e9604f3fe427009f8596d.",
+      "possible_use": "Preserve existing pinned provenance.",
+      "tags": [
+        "sprites",
+        "animation",
+        "fork"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Related to upstream 0x0funky/agent-sprite-forge, not a separate engine."
+      ]
+    },
+    {
+      "id": "blender-blender",
+      "name": "Blender",
+      "kind": "repository",
+      "repository_url": "https://github.com/blender/blender",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "GPL",
+      "license_source": "https://github.com/blender/blender",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "3D creation suite.",
+      "possible_use": "Offline 3D scenes rendered into sprite frames.",
+      "tags": [
+        "3d",
+        "sprites",
+        "art"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": []
+    },
+    {
+      "id": "comfy-org-comfyui",
+      "name": "ComfyUI",
+      "kind": "repository",
+      "repository_url": "https://github.com/Comfy-Org/ComfyUI",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "GPL-3.0",
+      "license_source": "https://github.com/Comfy-Org/ComfyUI",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Node-based generative media workflow.",
+      "possible_use": "Offline image-generation experiments, not game interface construction.",
+      "tags": [
+        "art",
+        "generation"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Models and custom nodes have separate licenses and security considerations."
+      ]
+    },
+    {
+      "id": "craftpix-freebies",
+      "name": "Craftpix Freebies",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://x.com/songsong/status/2116861427415908531"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "Freebie Products terms; not open-source code",
+      "license_source": null,
+      "evidence": "Existing project review from 2026-11-01.",
+      "summary": "Previously researched 2D art source.",
+      "possible_use": "Authorized deterministic asset assembly only after provenance/terms review.",
+      "tags": [
+        "assets",
+        "pixel-art"
+      ],
+      "status": "reference-site",
+      "notes": [
+        "Existing detail: ../research/craftpix-assets-2026-11-01.md. Source-art resale/reusable-art export restricted; recorded AI clause prohibits training/developing/testing/improving AI systems with these assets/derivatives. Do not send assets to generative tools."
+      ]
+    },
+    {
+      "id": "effekseer-effekseer",
+      "name": "Effekseer",
+      "kind": "repository",
+      "repository_url": "https://github.com/effekseer/Effekseer",
+      "source_urls": [
+        "https://github.com/effekseer/Effekseer"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "b5700082b49bc5f919610880dafddc90211a9a4e",
+      "license": "MIT",
+      "license_source": "https://github.com/effekseer/Effekseer/blob/b5700082b49bc5f919610880dafddc90211a9a4e/LICENSE",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "Official documentation confirms 2D animation recording and 3D effect runtimes. The recorder supports sheet/sequence export with explicit frame bounds, frequency and transparency modes.",
+      "possible_use": "Best first candidate from this list: author one original hit spark or healing effect offline, then import recorded image frames into Phaser.",
+      "tags": [
+        "near-term-offline-candidate",
+        "Particle effect authoring/runtime"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "A WebGL runtime exists, but its presence is not proof of a plug-and-play Phaser 4 integration.",
+        "Baked frames cannot preserve arbitrary 3D camera response or all scene-dependent distortion/depth effects.",
+        "Mixed alpha/additive effects may need separate layers. Check all applicable bundled notices and sample-asset terms.",
+        "README warns against production use of master; official site lists a released 1.80.8 on review date, while README branch wording still calls 1.8 WIP."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "auburn-fastnoise2",
+      "name": "FastNoise2",
+      "kind": "repository",
+      "repository_url": "https://github.com/Auburn/FastNoise2",
+      "source_urls": [
+        "https://github.com/Auburn/FastNoise2"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "721400f9560831be2fc9790be9b72c44bee7d33f",
+      "license": "MIT",
+      "license_source": "https://github.com/Auburn/FastNoise2/blob/721400f9560831be2fc9790be9b72c44bee7d33f/LICENSE",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "C++17 node-based noise library with a visual editor, serialized graph strings, multiple SIMD targets and a WASM editor.",
+      "possible_use": "Optional offline texture/terrain variation later. No need to add it to the small handcrafted reference scenario.",
+      "tags": [
+        "later-procedural-content",
+        "Procedural noise library/editor"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Noise is not a playable map generator; connectivity, starting positions, objectives and tactical fairness require explicit constraints.",
+        "Versioned seeds/graphs and numeric behavior need testing before promising reproducible worlds across builds.",
+        "FastNoise Lite is separately suggested upstream for simpler needs; neither is automatically selected here."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "game-dev-cheat-sheet",
+      "name": "Game Dev Cheat Sheet",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://gamedevcheatsheet.com/"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "Site-specific terms; not a blanket MIT license",
+      "license_source": null,
+      "evidence": "Existing project review from 2026-10-31.",
+      "summary": "Previously researched game-development reference site.",
+      "possible_use": "Search the existing component catalog for rendering, input and lifecycle ideas.",
+      "tags": [
+        "reference-site",
+        "components"
+      ],
+      "status": "reference-site",
+      "notes": [
+        "Existing detail: ../research/gamedevcheatsheet-2026-10-31.md and ../research/gamedevcheatsheet.catalog.json. Generated snippets and third-party dependencies need their own terms checks."
+      ]
+    },
+    {
+      "id": "godotengine-godot",
+      "name": "Godot",
+      "kind": "repository",
+      "repository_url": "https://github.com/godotengine/godot",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT",
+      "license_source": "https://github.com/godotengine/godot",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "2D and 3D game engine.",
+      "possible_use": "Separate future projects; no engine migration approved.",
+      "tags": [
+        "engine",
+        "2d",
+        "3d"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": []
+    },
+    {
+      "id": "hugo-duprez-shared-post",
+      "name": "Hugo Duprez shared post",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://x.com/hugoduprez/status/2118383938871664784"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "Unknown",
+      "license_source": null,
+      "evidence": "User-shared source link only; no verified repository or content identification.",
+      "summary": "Shared game-development reference; contents unresolved.",
+      "possible_use": "Resolve original post and canonical repository before evaluating adoption.",
+      "tags": [
+        "unresolved"
+      ],
+      "status": "repository-unresolved",
+      "notes": []
+    },
+    {
+      "id": "jrouwe-joltphysics",
+      "name": "Jolt Physics",
+      "kind": "repository",
+      "repository_url": "https://github.com/jrouwe/JoltPhysics",
+      "source_urls": [
+        "https://github.com/jrouwe/JoltPhysics"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "9a9a65e6fd62ade874ceb79c6d00286148046f8f",
+      "license": "MIT",
+      "license_source": "https://github.com/jrouwe/JoltPhysics/blob/9a9a65e6fd62ade874ceb79c6d00286148046f8f/LICENSE",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "C++17 physics/collision library. Its README explicitly lists Horizon Forbidden West and Death Stranding 2: On the Beach as users, and links a separate JoltPhysics.js WebAssembly project.",
+      "possible_use": "No FE7 rules dependency. A later browser 3D experiment would need a separate binding/runtime and deliberate physics ownership.",
+      "tags": [
+        "future-3d",
+        "Physics library"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "It is a physics subsystem used by those games, not their complete engine.",
+        "No guarantee of identical simulation across arbitrary builds/platforms; check upstream determinism constraints.",
+        "Capsule collision and physical motion do not define FE7 movement costs, occupancy or action timing."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "rodzill4-material-maker",
+      "name": "Material Maker",
+      "kind": "repository",
+      "repository_url": "https://github.com/RodZill4/material-maker",
+      "source_urls": [
+        "https://github.com/RodZill4/material-maker"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "7d6daae3c74c09720afe4138ce09699ab3591ce1",
+      "license": "MIT",
+      "license_source": "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/LICENSE.md",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "Godot-based authoring application. Official documentation describes exporting PNG material maps, PNG/EXR for Blender, and optional engine-specific files.",
+      "possible_use": "Can author original stone, grass, water, road or prop textures offline, then import image outputs without using Godot as our game engine.",
+      "tags": [
+        "near-term-offline-candidate",
+        "Texture/material authoring tool"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Detailed PBR textures are not automatically readable pixel-art tiles; art direction and low-resolution cleanup remain necessary.",
+        "Check seams, scale and color space; do not add normal/roughness runtime complexity without a renderer need.",
+        "Check licenses of imported community graphs/textures. Some engine-export documentation uses older terminology; validate versions rather than copying commands."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "zeux-meshoptimizer",
+      "name": "meshoptimizer",
+      "kind": "repository",
+      "repository_url": "https://github.com/zeux/meshoptimizer",
+      "source_urls": [
+        "https://github.com/zeux/meshoptimizer"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "f0a684f11ead064e176775c9b796f82a55910e92",
+      "license": "MIT",
+      "license_source": "https://github.com/zeux/meshoptimizer/blob/f0a684f11ead064e176775c9b796f82a55910e92/LICENSE.md",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "C/C++ mesh optimization library, with selected JavaScript interfaces and gltfpack for optimizing glTF files.",
+      "possible_use": "No benefit to current bitmap unit/terrain sprites. It becomes relevant if a separate 3D or glTF asset pipeline is approved.",
+      "tags": [
+        "future-3d-assets",
+        "Mesh optimization toolchain"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "It does not optimize PNG sprite art or solve texture/shader bottlenecks by itself.",
+        "Simplification/quantization can alter silhouettes, UV seams and skinned deformation; validate visual loss.",
+        "Compressed assets need a compatible decoder/loader. Render mesh changes should not silently alter collision/navigation data."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "anuken-mindustry",
+      "name": "Mindustry",
+      "kind": "repository",
+      "repository_url": "https://github.com/Anuken/Mindustry",
+      "source_urls": [
+        "https://x.com/songsong/status/2118154759521878509"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "GPLv3",
+      "license_source": "https://github.com/Anuken/Mindustry",
+      "evidence": "Prior conversation source assessment from 2026-11-05; not re-audited here.",
+      "summary": "Java factory, tower-defense and RTS game.",
+      "possible_use": "Study versioned saves, unit definitions and separation of rules from visuals.",
+      "tags": [
+        "architecture",
+        "saves",
+        "rts"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Study patterns and independently implement; copying GPL code creates distribution obligations."
+      ]
+    },
+    {
+      "id": "myshell-ai-openvoice",
+      "name": "OpenVoice",
+      "kind": "repository",
+      "repository_url": "https://github.com/myshell-ai/OpenVoice",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT (V1 and V2)",
+      "license_source": "https://github.com/myshell-ai/OpenVoice",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Voice cloning toolkit.",
+      "possible_use": "Only consented original voice experiments.",
+      "tags": [
+        "voice",
+        "audio"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Voice consent and input/model rights require separate review."
+      ]
+    },
+    {
+      "id": "guillaumeblanc-ozz-animation",
+      "name": "ozz-animation",
+      "kind": "repository",
+      "repository_url": "https://github.com/guillaumeblanc/ozz-animation",
+      "source_urls": [
+        "https://github.com/guillaumeblanc/ozz-animation"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "744eb9d99f606eda849acb0b1204f7a3dc20bca1",
+      "license": "MIT",
+      "license_source": "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/LICENSE.md",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "C++17, 3D skeletal animation library with offline converters. Upstream describes WebAssembly, Linux, macOS and Windows testing; it is renderer- and engine-agnostic.",
+      "possible_use": "No direct use for our frame-based 2D sprites. Do not confuse it with Agent Sprite Forge's frame-generation workflow.",
+      "tags": [
+        "future-3d",
+        "Skeletal animation runtime/toolchain"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "It plays authored skeletal data; it does not generate characters or animations.",
+        "WASM support is not a drop-in Phaser or Three.js integration.",
+        "Conversion tools have dependencies beyond the lean runtime; transformation prerequisites/stat changes remain game rules."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "patch-gg-pixelfx",
+      "name": "PixelFX",
+      "kind": "repository",
+      "repository_url": "https://github.com/patch-gg/pixelfx",
+      "source_urls": [
+        "https://x.com/songsong/status/2117424693452136731"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT; gallery font excluded",
+      "license_source": "https://github.com/patch-gg/pixelfx",
+      "evidence": "Prior conversation source assessment from 2026-11-03; mapping uncertainty retained.",
+      "summary": "Pixel-art combat effects and sprite-sheet export.",
+      "possible_use": "Candidate sword and frost effects for the visual branch.",
+      "tags": [
+        "effects",
+        "pixel-art",
+        "animation"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Repo identification from indexed description was tentative; direct X-link mapping remains unverified. Preserve notices and excluded-font terms."
+      ]
+    },
+    {
+      "id": "pokeapi-sprites",
+      "name": "PokéAPI Sprites",
+      "kind": "repository",
+      "repository_url": "https://github.com/PokeAPI/sprites",
+      "source_urls": [
+        "https://x.com/dextune/status/2119097545620410461",
+        "https://x.com/dextune/status/2119097545981042942",
+        "https://github.com/dextune/pokeapi-sprites",
+        "https://github.com/PokeAPI/sprites"
+      ],
+      "added_on": "2026-11-07",
+      "reviewed_on": "2026-11-07",
+      "reviewed_commit": "1b3b7c0a538dd2226ae08d0d2f8955125075bbd4",
+      "license": "CC0 1.0 repository statement; image copyright expressly reserved to The Pokémon Company. Not blanket sprite-use clearance.",
+      "license_source": "https://github.com/PokeAPI/sprites/blob/1b3b7c0a538dd2226ae08d0d2f8955125075bbd4/LICENCE.txt",
+      "evidence": "Retrieved DEXTUNE's post and thread link on 2026-11-07. The linked dextune/pokeapi-sprites URL returned 404 through GitHub API and webpage retrieval. Independently verified PokeAPI/sprites README and LICENCE.txt at the pinned revision; the mirror's relationship to that repository remains unverified.",
+      "summary": "Downloadable Pokémon sprite collection with default front/back, female and shiny PNG variants, generation-specific art, Dream World SVGs, official-artwork PNGs and Showdown GIFs. README credits Smogon and other contributors.",
+      "possible_use": "Reference for the owner's future Pokémon x Fire Emblem concept: roster/selection portraits, variant indexing and front/back battle presentation. Assess tactical-map silhouettes, movement directions and action coverage separately; these are not established by a battle-sprite collection.",
+      "tags": [
+        "pokemon",
+        "pokémon",
+        "fire-emblem",
+        "future-pokemon-x-fire-emblem",
+        "sprites",
+        "portraits",
+        "battle-animation",
+        "png",
+        "svg",
+        "gif",
+        "asset-rights"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "The user supplied this for a future Pokémon x Fire Emblem project. Keep that idea separate from the FE7 baseline and current GoT release; no game implementation or asset import was requested.",
+        "The original post advertises downloading the collection and links the unavailable dextune/pokeapi-sprites URL. Do not describe that URL as a verified fork, a canonical upstream or a currently usable download.",
+        "Post retrieval returned no image/media URLs. No attached media was visually inspected, and this does not establish that the original post has no media.",
+        "LICENCE.txt starts with an image-copyright notice for The Pokémon Company before its CC0 repository statement. Public availability, CC0 metadata or the README's download instructions do not establish permission to redistribute Pokémon artwork or franchise branding.",
+        "README credits Smogon's custom B&W-style sprites for Pokémon IDs above 650 and other contributors; individual asset provenance and applicable rights require review before reuse.",
+        "PNG/SVG/GIF sets vary in style and dimensions. FE-style directional walk, attack, hurt and defeat frame coverage, species/form completeness and engine-ready timing were not audited.",
+        "No upstream sprites, code or binaries were copied into this project, installed or executed. This is source/documentation review only."
+      ]
+    },
+    {
+      "id": "recastnavigation-recastnavigation",
+      "name": "Recast Navigation",
+      "kind": "repository",
+      "repository_url": "https://github.com/recastnavigation/recastnavigation",
+      "source_urls": [
+        "https://github.com/recastnavigation/recastnavigation"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+      "license": "Zlib",
+      "license_source": "https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/License.txt",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "C++ navigation modules generate polygonal navigation surfaces from geometry, query routes and simulate crowd movement/avoidance.",
+      "possible_use": "Do not replace our weighted grid search, ally pass-through, enemy blocking or Manhattan attack ranges.",
+      "tags": [
+        "future-free-movement",
+        "Navmesh toolkit"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Navmesh pathfinding is not strategic AI, FE7 target selection or formation logic.",
+        "Surface navigation is not a general volumetric solver for unrestricted flight.",
+        "A browser binding and actual renderer/worker integration would need their own assessment; none was selected."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "renpy-renpy",
+      "name": "Ren'Py",
+      "kind": "repository",
+      "repository_url": "https://github.com/renpy/renpy",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "Mostly MIT; dependencies have additional licenses",
+      "license_source": "https://github.com/renpy/renpy",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Visual novel engine.",
+      "possible_use": "Study branching dialogue and narrative presentation; not a tactics engine replacement.",
+      "tags": [
+        "dialogue",
+        "narrative"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": []
+    },
+    {
+      "id": "rvc-project-retrieval-based-voice-conversion-webui",
+      "name": "RVC",
+      "kind": "repository",
+      "repository_url": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT",
+      "license_source": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Retrieval-based voice conversion.",
+      "possible_use": "Only consented original voice processing.",
+      "tags": [
+        "voice",
+        "audio"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Review each voice model and obtain speaker consent; code license does not grant voice rights."
+      ]
+    },
+    {
+      "id": "spritecook-sprite-stacking",
+      "name": "SpriteCook sprite stacking guide",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://www.spritecook.ai/blog/sprite-stacking-pixel-art"
+      ],
+      "added_on": "2026-11-19",
+      "reviewed_on": "2026-11-19",
+      "reviewed_commit": null,
+      "license": "Article and example asset reuse rights not assessed.",
+      "license_source": null,
+      "evidence": "Article reviewed 2026-11-19. Standalone renderer review on 2026-11-27: 59 Node tests, Chromium desktop and 390 px emulated touch, and exact-pixel checks for authored PNG import. The pinned benchmark measured about 60 callback FPS through 50 props and 52.6 at 100 on its test host; no physical-device or GoT integration result.",
+      "summary": "Explains how to render offset pixel-art slices to give props apparent 3D volume.",
+      "possible_use": "Reference for a reusable tactical RPG presentation layer, independent of combat, movement and turn rules.",
+      "tags": [
+        "pixel art",
+        "rendering",
+        "sprite stacking",
+        "tactical rpg"
+      ],
+      "status": "reference-site",
+      "notes": [
+        "Shared 2026-11-17 for the current and future games.",
+        "Related implementation (draft, not integrated): https://github.com/ExcaliburGroupLead/Experiments-/pull/13",
+        "Pinned standalone renderer review and benchmark: https://github.com/ExcaliburGroupLead/Experiments-/blob/92ec516f30f77b18316610531f0e52210e1db7c5/packages/sprite-stack/docs/review/README.md"
+      ]
+    },
+    {
+      "id": "dlr-rm-stable-baselines3",
+      "name": "Stable Baselines3",
+      "kind": "repository",
+      "repository_url": "https://github.com/DLR-RM/stable-baselines3",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT",
+      "license_source": "https://github.com/DLR-RM/stable-baselines3",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Reinforcement-learning algorithms.",
+      "possible_use": "Future explicitly scoped AI research, not default tactical rules.",
+      "tags": [
+        "ai",
+        "reinforcement-learning"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": []
+    },
+    {
+      "id": "tokisangames-terrain3d",
+      "name": "Terrain3D",
+      "kind": "repository",
+      "repository_url": "https://github.com/TokisanGames/Terrain3D",
+      "source_urls": [
+        "https://github.com/TokisanGames/Terrain3D"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "cdcd382cd639f0b043444d7d161f1a6c00d30977",
+      "license": "MIT",
+      "license_source": "https://github.com/TokisanGames/Terrain3D/blob/cdcd382cd639f0b043444d7d161f1a6c00d30977/LICENSE.txt",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "Godot 4 C++ extension for large editable terrain, texture painting and instanced foliage. README advertises size/LOD limits, not measured performance for our devices.",
+      "possible_use": "Not a Phaser extension. Only reconsider for an explicitly approved Godot 3D project or an offline scene-authoring experiment.",
+      "tags": [
+        "future-godot",
+        "Godot terrain extension"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "A heightfield is not volumetric terrain: caves/overhangs need other geometry or a voxel approach.",
+        "Large advertised world dimensions do not establish acceptable streaming, memory or mobile performance.",
+        "Verify Godot version, extension binaries, renderer and export platform compatibility before adoption."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "confettifx-the-forge",
+      "name": "The Forge",
+      "kind": "repository",
+      "repository_url": "https://github.com/ConfettiFX/The-Forge",
+      "source_urls": [
+        "https://github.com/ConfettiFX/The-Forge"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "cd5046893faba2dc7869243873bf01f02a6f0df9",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/ConfettiFX/The-Forge/blob/cd5046893faba2dc7869243873bf01f02a6f0df9/LICENSE",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "The supplied GitHub README describes native engine-building components and explicitly excludes scene/resource streaming, physics, networking and sound from its provided stack. It points release 1.64 onward to Codeberg.",
+      "possible_use": "Do not adopt for this project. It would create a major native/custom-engine effort with no demonstrated benefit for the browser FE7 prototype.",
+      "tags": [
+        "defer-custom-engine",
+        "Native cross-platform framework"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "The Forge is unrelated to Agent Sprite Forge.",
+        "GitHub's public snapshot is Apache-2.0; README says console support requires accreditation and a separate commercial license.",
+        "Verify current Codeberg source and terms before adoption; this review did not audit the migrated codebase.",
+        "Not a complete game engine, a browser-first runtime or a substitute for production tooling and game systems."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "vast-ai-research-triposr",
+      "name": "TripoSR",
+      "kind": "repository",
+      "repository_url": "https://github.com/VAST-AI-Research/TripoSR",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT",
+      "license_source": "https://github.com/VAST-AI-Research/TripoSR",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Single-image 3D reconstruction.",
+      "possible_use": "Offline prop prototypes, with topology and rights review.",
+      "tags": [
+        "3d",
+        "assets"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": []
+    },
+    {
+      "id": "unity-technologies-ml-agents",
+      "name": "Unity ML-Agents",
+      "kind": "repository",
+      "repository_url": "https://github.com/Unity-Technologies/ml-agents",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/Unity-Technologies/ml-agents",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Learning-agent toolkit for Unity.",
+      "possible_use": "Future Unity experiments; not drop-in Phaser AI.",
+      "tags": [
+        "ai",
+        "unity"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": []
+    },
+    {
+      "id": "zylann-godot_voxel",
+      "name": "Voxel Tools for Godot",
+      "kind": "repository",
+      "repository_url": "https://github.com/Zylann/godot_voxel",
+      "source_urls": [
+        "https://github.com/Zylann/godot_voxel"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-10-31",
+      "reviewed_commit": "045ff9326a32fd10ac6fdac6357b5a098aaf2093",
+      "license": "MIT",
+      "license_source": "https://github.com/Zylann/godot_voxel/blob/045ff9326a32fd10ac6fdac6357b5a098aaf2093/LICENSE.md",
+      "evidence": "Existing pinned primary-source review; not re-audited in this catalog pass.",
+      "summary": "Godot 4 C++ module/extension project for editable volumetric terrain, including tunnels/overhangs and paged chunks.",
+      "possible_use": "No direct Phaser reuse. Destructible terrain is a new mechanic, not an art-only upgrade to the FE7 reference.",
+      "tags": [
+        "future-godot",
+        "Volumetric terrain system"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "Verify the module versus extension feature/build matrix for the chosen Godot release.",
+        "Terrain edits do not automatically solve persistence, multiplayer synchronization, navigation rebuilding or gameplay balance.",
+        "Third-party components require their own notices. Do not assume all platforms support the same build path."
+      ],
+      "detail_path": "../research/game-development-toolbox-2026-10-31.md"
+    },
+    {
+      "id": "openai-whisper",
+      "name": "Whisper",
+      "kind": "repository",
+      "repository_url": "https://github.com/openai/whisper",
+      "source_urls": [
+        "https://x.com/roundtablespace/status/2118519989041029174"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "MIT",
+      "license_source": "https://github.com/openai/whisper",
+      "evidence": "Source-based research reported on 2026-11-06; not installed or runtime tested.",
+      "summary": "Speech recognition.",
+      "possible_use": "Transcription, subtitle preparation and dialogue workflow.",
+      "tags": [
+        "audio",
+        "transcription"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": []
+    },
+    {
+      "id": "willowmere",
+      "name": "Willowmere",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://x.com/zer0point_eth/status/2118636210474119276",
+        "https://willowmere-nu.vercel.app/",
+        "https://www.reddit.com/r/ClaudeCode/comments/1wxhftq/i_let_opus_55_iterate_on_this_cozy_3d_pixel_art/"
+      ],
+      "added_on": "2026-11-06",
+      "reviewed_on": "2026-11-06",
+      "reviewed_commit": null,
+      "license": "Unknown",
+      "license_source": null,
+      "evidence": "Original source review on 2026-11-06; creator's post linking the exact demo checked 2026-11-29. Not installed or runtime tested.",
+      "summary": "Cozy browser 3D pixel-art game. The creator describes code-generated visuals in HTML and JavaScript, iterating on each visual element separately, and a separate art and animation pass. The rendering library is unverified.",
+      "possible_use": "Study visual presentation only until repository and asset permissions are verified.",
+      "tags": [
+        "3d pixel art",
+        "visual-reference"
+      ],
+      "status": "repository-unresolved",
+      "notes": [
+        "Demo: https://willowmere-nu.vercel.app/ . No verified source repository or license."
+      ]
+    },
+    {
+      "id": "kevin-ngo-starwatch",
+      "name": "Starwatch",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://x.com/kevin_t_ngo/status/2125706215699460335",
+        "https://starwatch-game.vercel.app/"
+      ],
+      "added_on": "2026-11-28",
+      "reviewed_on": "2026-11-28",
+      "reviewed_commit": null,
+      "license": "Unknown",
+      "license_source": null,
+      "evidence": "Kevin Ngo’s original post and production replies; not a source or license audit.",
+      "summary": "Browser tower defense game shared as a visual quality benchmark. The creator describes concept images, 3D asset work in Blender and Tripo, and separate sound effects.",
+      "possible_use": "Study lighting, silhouettes, smoke and effects readability; treat asset creation and scene polish as distinct steps.",
+      "tags": [
+        "browser",
+        "visual-reference",
+        "lighting",
+        "asset-workflow",
+        "tower-defense"
+      ],
+      "status": "repository-unresolved",
+      "notes": [
+        "Project application: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/42353bdd4241cd6cb1c34ae13bbd69edfec209c1/docs/visual-review/encounter-visual-lab.md",
+        "No verified repository or license. Study presentation only; do not reuse assets or code."
+      ]
+    },
+    {
+      "id": "kurorosage-sumi-washi",
+      "name": "Sumi Washi developer panel",
+      "kind": "reference",
+      "repository_url": null,
+      "source_urls": [
+        "https://x.com/beyondtheboxcn/status/2125907432581026278",
+        "https://x.com/kurorosage/status/2124855502827897310"
+      ],
+      "added_on": "2026-11-28",
+      "reviewed_on": "2026-11-28",
+      "reviewed_commit": null,
+      "license": "Unknown",
+      "license_source": null,
+      "evidence": "Shared developer-panel post and creator Joe’s OpenGame Jam prototype announcement.",
+      "summary": "Developer-panel demonstration from Sumi Washi, a game-jam action roguelike. The panel exposes live camera, filter, lighting and encounter controls.",
+      "possible_use": "Use live tuning and repeatable reset to compare treatments under the same scene conditions.",
+      "tags": [
+        "dev-panel",
+        "live-tuning",
+        "repeatable-reset",
+        "visual-iteration",
+        "lighting"
+      ],
+      "status": "repository-unresolved",
+      "notes": [
+        "Project application: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/42353bdd4241cd6cb1c34ae13bbd69edfec209c1/docs/visual-review/encounter-visual-lab.md",
+        "No verified repository, license or playable release. Workflow reference, not an adoption decision."
+      ]
+    },
+    {
+      "id": "ahmad-alismail-modern-conflict",
+      "name": "Modern Conflict (Tidewater pilot reference)",
+      "kind": "repository",
+      "repository_url": "https://github.com/ahmad-alismail/modern-conflict",
+      "source_urls": [
+        "https://github.com/ahmad-alismail/modern-conflict",
+        "https://github.com/ahmad-alismail/modern-conflict/blob/98195e1d982dd63556bdf9f73baa437b96219613/NOTICE"
+      ],
+      "added_on": "2026-12-08",
+      "reviewed_on": "2026-12-08",
+      "reviewed_commit": "98195e1d982dd63556bdf9f73baa437b96219613",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/ahmad-alismail/modern-conflict/blob/98195e1d982dd63556bdf9f73baa437b96219613/LICENSE",
+      "evidence": "Related project research; not identified as a user-shared link. LICENSE and NOTICE verified at pinned revision.",
+      "summary": "Godot strategy prototype used as the upstream reference for an isolated Tidewater encounter pilot.",
+      "possible_use": "Checkpoint and reload fixture for a potential return-to-campaign handoff once the original source is recovered.",
+      "tags": [
+        "godot",
+        "strategy",
+        "browser pilot",
+        "checkpointing"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "This is not the original Tidewater campaign. The upstream preset is Windows-only; the browser build was a separate adaptation.",
+        "Before distributing any derivative, verify the release carries the upstream license and NOTICE, version-matched Godot notices, and any added-asset attribution."
+      ]
+    }
+  ]
+}
