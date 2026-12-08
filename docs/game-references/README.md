@@ -1,7 +1,7 @@
 # Game reference directory
 
-A durable, searchable index of game repositories and related links shared by the owner.
-Last catalog update: 2026-11-29. This directory records 25 repository entries (including an owner fork) and 7 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
+A durable, searchable index of owner-shared game repositories and links, plus labeled references from project research.
+Last catalog update: 2026-12-08. This directory records 26 repository entries (including an owner fork) and 7 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
 
 ## Search
 
@@ -9,6 +9,14 @@ Last catalog update: 2026-11-29. This directory records 25 repository entries (i
 - [catalog.json](catalog.json) is the machine-readable index. Search names, tags, use cases, licenses, source links and uncertainty notes.
 - From the repository root: `grep -inE 'sprite|animation|GPL|unresolved' docs/game-references/catalog.json`.
 - Related detailed catalogs: [ten-repository toolbox](../research/game-development-toolbox.catalog.json) and [Game Dev Cheat Sheet](../research/gamedevcheatsheet.catalog.json).
+
+## Related project research
+
+### Modern Conflict (Tidewater pilot reference)
+
+- [Repository](https://github.com/ahmad-alismail/modern-conflict) at `98195e1d982dd63556bdf9f73baa437b96219613`; [Apache-2.0 license](https://github.com/ahmad-alismail/modern-conflict/blob/98195e1d982dd63556bdf9f73baa437b96219613/LICENSE) and [upstream NOTICE](https://github.com/ahmad-alismail/modern-conflict/blob/98195e1d982dd63556bdf9f73baa437b96219613/NOTICE).
+- An isolated Godot encounter reference, not a user-shared link or the original Tidewater campaign. The upstream preset is Windows-only; the browser pilot was a separate adaptation.
+- Candidate for checkpoint/reload testing once the original campaign is recovered. No campaign integration or adoption. Check upstream and Godot notices and added-asset attribution before distributing any derived build.
 
 ## Repositories
 

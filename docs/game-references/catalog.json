@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-29",
+  "updated_on": "2026-12-08",
   "scope": "Game repositories and related references shared by the owner, recovered from conversation and existing project research. Not an exhaustive web directory or blanket adoption approval.",
   "entries": [
     {
@@ -856,6 +856,35 @@
       "notes": [
         "Project application: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/42353bdd4241cd6cb1c34ae13bbd69edfec209c1/docs/visual-review/encounter-visual-lab.md",
         "No verified repository, license or playable release. Workflow reference, not an adoption decision."
+      ]
+    },
+    {
+      "id": "ahmad-alismail-modern-conflict",
+      "name": "Modern Conflict (Tidewater pilot reference)",
+      "kind": "repository",
+      "repository_url": "https://github.com/ahmad-alismail/modern-conflict",
+      "source_urls": [
+        "https://github.com/ahmad-alismail/modern-conflict",
+        "https://github.com/ahmad-alismail/modern-conflict/blob/98195e1d982dd63556bdf9f73baa437b96219613/NOTICE"
+      ],
+      "added_on": "2026-12-08",
+      "reviewed_on": "2026-12-08",
+      "reviewed_commit": "98195e1d982dd63556bdf9f73baa437b96219613",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/ahmad-alismail/modern-conflict/blob/98195e1d982dd63556bdf9f73baa437b96219613/LICENSE",
+      "evidence": "Related project research; not identified as a user-shared link. LICENSE and NOTICE verified at pinned revision.",
+      "summary": "Godot strategy prototype used as the upstream reference for an isolated Tidewater encounter pilot.",
+      "possible_use": "Checkpoint and reload fixture for a potential return-to-campaign handoff once the original source is recovered.",
+      "tags": [
+        "godot",
+        "strategy",
+        "browser pilot",
+        "checkpointing"
+      ],
+      "status": "reference-candidate-not-adopted",
+      "notes": [
+        "This is not the original Tidewater campaign. The upstream preset is Windows-only; the browser build was a separate adaptation.",
+        "Before distributing any derivative, verify the release carries the upstream license and NOTICE, version-matched Godot notices, and any added-asset attribution."
       ]
     }
   ]
