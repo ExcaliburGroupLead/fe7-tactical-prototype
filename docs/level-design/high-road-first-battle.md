@@ -46,6 +46,21 @@ previous player exchange. This is a source finding, not a resolver failure.
   does not establish this. No runtime, phase rules, or campaign Journal scope
   changes are implied by this checklist.
 
+### Empty attack range (keyboard check pending)
+
+In a fresh preview, move Bow escort from B4 to C4, then press Attack
+with the keyboard. The target prompt says to choose Back, but the handler
+only looks for an eligible board tile and finds none. A mocked handler
+check found no focus call; confirm the actual browser's active element and
+visibility immediately after Attack, before pressing Tab. Back remains enabled.
+
+If reproduced, give Back focus in the empty target step. Enter there should
+return to the command step; Back again should return the escort to B4.
+Use B4 → D4 → Attack as the control: focus should land on F4, selecting
+F4 should focus Confirm, and Back from the forecast should let the player
+select the target again. Check that canceling consumes no turn, health,
+weapon use or departure. Keep the current range and escape rules unchanged.
+
 ### Verification
 
 ```sh
