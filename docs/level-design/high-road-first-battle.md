@@ -46,6 +46,17 @@ previous player exchange. This is a source finding, not a resolver failure.
   does not establish this. No runtime, phase rules, or campaign Journal scope
   changes are implied by this checklist.
 
+### Last weapon use and a possible follow-up (browser check pending)
+
+The preview prints the engine's forecast count directly. A
+[synthetic one-use bow fixture](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/b66fc552a93d812b7597fb8c68dcb6b2c517a1a0/docs/reference/combat-range-foundation.md#last-use-forecast-discrepancy-browser-check-pending)
+can show one strike before resolving a miss and a follow-up hit. Verify both
+forecast rows with that fixture before adjusting the label. Keep “No counter”
+out of range, and verify a guaranteed hit or an attack that consumes its last
+use on a miss still shows just one attempt. This is presentation only. The
+default High Road roster, escape objective, shared rules, and saves do not
+change.
+
 ### Empty attack range (keyboard check pending)
 
 In a fresh preview, move Bow escort from B4 to C4, then press Attack
