@@ -35,6 +35,26 @@ if siege content and that progression mode need to coexist, validate that
 policy and migration as their own review. No live siege loadout or new save
 path is exercised here.
 
+## Last-use forecast discrepancy (browser check pending)
+
+A deterministic source-only fixture at `7147b797` gave a fast attacker a
+normal physical range-two bow with one use, an attack-speed advantage of
+eight, 50 displayed hit, no crit, and a healthy defender unable to counter.
+Before combat the forecast reported one strike. With hit draws
+`[99, 99, 0, 0]`, the resolver attempted two: the miss retained one use and
+the follow-up hit spent it. The first-hit, guaranteed-hit, and consumes-on-miss
+controls took one attempt. Two uses supported the expected two attempts.
+The forecast did not mutate state. This is synthetic source evidence, not a
+browser run or a finding about the default High Road roster.
+
+Add the fixture and controls to the shared mechanics checks, including the
+counter-side case when both units survive. Audit forecast consumers before
+introducing a display hint: retain the existing count contract for simulation
+and make only the conditional attempt clear to players, such as
+“1 strike; follow-up if the first misses” for the ordinary non-paired case.
+Keep hit RNG, durability, follow-up eligibility and saves unchanged.
+Do not apply this wording to attacks that spend durability on a miss.
+
 ## Class decisions for review before implementation
 
 A small mechanics-first starter roster could cover four distinct jobs:
