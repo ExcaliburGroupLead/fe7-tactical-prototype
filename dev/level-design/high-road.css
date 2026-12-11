@@ -1,0 +1,25 @@
+:root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #141820; color: #f3f4f6; }
+body { margin: 0; }
+main { width: min(100% - 24px, 600px); margin: 16px auto; }
+h1 { margin: 0; font-size: clamp(1.5rem, 5.5vw, 2.1rem); }
+p { margin: 9px 0; }
+#board { display: grid; gap: 3px; }
+button { min-height: 40px; min-width: 0; border: 1px solid #677486; border-radius: 4px; color: inherit; background: #262f3c; font: inherit; }
+button:focus-visible { outline: 3px solid #f8d94b; outline-offset: 1px; position: relative; z-index: 1; }
+#board button { aspect-ratio: 1; cursor: pointer; padding: 0; font-weight: 700; }
+#board .wall { background: #15191f; color: #8290a1; }
+#board .forest { background: #25473c; }
+#board .exit { border: 2px solid #f8d94b; }
+#board .unit-player { color: white; background: #245992; }
+#board .unit-enemy { color: white; background: #822f36; }
+#board .reachable, #board .target { box-shadow: inset 0 0 0 2px #a8dfff; }
+#board .target { box-shadow: inset 0 0 0 2px #ffa4a4; }
+#board .spent { opacity: .65; }
+#board button[aria-disabled="true"] { cursor: default; }
+#commands { display: flex; flex-wrap: wrap; margin-top: 10px; gap: 6px; }
+#commands button { min-height: 44px; padding: 4px 10px; }
+#commands button:disabled { opacity: .48; }
+#forecast { border-left: 3px solid #a8dfff; margin-block: 9px; padding: 3px 8px; background: #1d2734; }
+#forecast p { margin: 3px 0; }
+.legend { font-size: .88rem; }
+@media (max-width: 355px) { #board button { min-height: 34px; } }

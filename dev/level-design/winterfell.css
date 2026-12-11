@@ -1,0 +1,8 @@
+#layouts { display: flex; align-items: center; gap: .5rem; }
+#layouts button { padding-inline: .75rem; }
+#layouts button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #9ecafa; }
+#board .handhold { background: #574124; color: #fff4cc; font-weight: 800; }
+#board .handhold[aria-disabled="true"] { opacity: 1; }
+#exchange { border-inline-start: .25rem solid #9ecafa; margin-top: .75rem; padding: .5rem .75rem; background: #273c56; }
+#exchange h2 { font-size: 1.05rem; margin-block: 0 .25rem; }
+#play > p { margin-block: .65rem; }

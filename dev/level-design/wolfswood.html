@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wolfswood Recon · level design preview</title>
+    <link rel="stylesheet" href="./wolfswood.css">
+  </head>
+  <body>
+    <main>
+      <h1>Wolfswood Recon</h1>
+      <p>Development preview only. No progress is saved.</p>
+      <p id="unavailable">Open this page from the Vite development server to play.</p>
+      <section id="play" hidden>
+        <p>Reach the marked clearing and choose <strong>Inspect clearing</strong>. Select the scout to see where you can move.</p>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="board" aria-label="Wolfswood tactical map"></div>
+        <div id="commands" aria-label="Scout commands">
+          <button id="back" type="button">Back</button>
+          <button id="wait" type="button">Wait</button>
+          <button id="inspect" type="button">Inspect clearing</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <p>Key: S scout, ◇ clearing, ♣ forest (2 steps), · road (1 step), ■ blocked.</p>
+        <details><summary>Route examples</summary>
+          <p>South road: F6 → H4 (2 turns).</p>
+          <p>North forest: B4 → C2 → E2 → G2 → H4 (5 turns).</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="./wolfswood.ts"></script>
+  </body>
+</html>
