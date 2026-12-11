@@ -19,6 +19,29 @@ Try the sword escort from C3 to F3, the traveler from B3 to E3, and the bow esco
 
 The adapter lives under `dev/level-design/` because the shared engine has no escape objective. Existing movement, stats, forecast, melee and ranged resolution, AI, phases and required-unit defeat are untouched. The adapter tracks confirmed departures in memory; departed units are removed only from this encounter after the stock Wait action commits. It uses no rout victory, timeout, or generic escape API. Before campaign adoption, review exactly who must escape, whether escorts can be left behind, controllable cast, consequences, and how a future save-aware escape objective should be represented.
 
+### Owner review: one escort still on the map
+
+Start with Catelyn at the exit and one required escort still on the map.
+**Recommendation, not an adopted rule:** keep the battle active until the
+required party escapes. Back should leave the departure log unchanged;
+explicit Escape should record Catelyn once without clearing the map. The
+existing test demonstrates the placeholder traveler leaving second and the
+fight clearing only after the final required exit, with a raider still alive.
+
+For comparison, [Thracia 776's manual](https://www.nintendo.co.jp/data/software/manual/WUP-N-JBFJ-JPN.pdf#page=11)
+describes leader exit as victory and units left behind as prisoners.
+[Path of Radiance Chapter 6](https://fireemblemwiki.org/wiki/A_Brief_Diversion)
+also ends on the leader's exit, but awards bonus experience for units that
+escape. Neither is the High Road rule. If Catelyn-only victory is preferred,
+decide separately what happens to those left behind before implementing it.
+The required roster and next-chapter carryover still need approval.
+
+The [Path of Radiance manual](https://www.gamingalexandria.com/gc/Fire%20Emblem%20-%20Path%20of%20Radiance/Fire%20Emblem%20-%20Path%20of%20Radiance%20-%20Cleartype.pdf#page=9)
+is a visual reference for blue, red, green, and yellow, not a control model:
+it gives partners a separate phase. If a one-chapter guest is approved, keep
+Parth's direct player-turn control for yellow and no direct control for green.
+Who is required to escape is a separate decision from who is controllable.
+
 ### Campaign integration acceptance (not implemented)
 
 The preview keeps only departed unit IDs and removes the active unit and its carried item instances after Escape. It has no campaign save, so this is not observed save loss. Do not build the next roster from the remaining battle state alone: an escaped unit and its equipment would be absent. Keep encounter departure separate from the approved next-chapter roster policy.
