@@ -1,10 +1,11 @@
 # Combat frame handoff for the art workstream
 
-Status: proposed version-one frame contract for a future sprite adapter. The
-current combat presentation uses original procedural neutral figures. This
-document specifies what the mechanics layer needs; it does not claim a sprite
-manifest loader or finished character combat frames are already implemented.
-No message or asset-generation request has been sent to the other chat.
+Status: proposed version-one atlas contract. The separate visual-development
+branch now implements an optional individual-PNG pose adapter and six-scene
+[review workshop](visual-review/README.md). It does not yet import this proposed
+atlas JSON. Neutral gameplay units retain their procedural figures; explicit
+cast bindings exist only in the review page. Existing source sprites are reused
+unchanged, with missing poses documented rather than generated.
 
 The procedural figure's current SVG view box is 64 × 80. It is not a PNG
 template: the future sprite adapter must align the declared source foot anchor
