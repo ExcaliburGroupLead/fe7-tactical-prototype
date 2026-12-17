@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-08",
+  "updated_on": "2026-12-17",
   "scope": "Game repositories and related references shared by the owner, recovered from conversation and existing project research. Not an exhaustive web directory or blanket adoption approval.",
   "entries": [
     {
@@ -237,25 +237,35 @@
     },
     {
       "id": "hugo-duprez-shared-post",
-      "name": "Hugo Duprez shared post",
+      "name": "Sprite Fusion Pixel Art Generator (Hugo Duprez shared post)",
       "kind": "reference",
       "repository_url": null,
       "source_urls": [
-        "https://x.com/hugoduprez/status/2118383938871664784"
+        "https://x.com/hugoduprez/status/2118383938871664784",
+        "https://www.spritefusion.com/pixel-art-generator",
+        "https://www.spritefusion.com/terms",
+        "https://www.spritefusion.com/privacy"
       ],
       "added_on": "2026-11-06",
-      "reviewed_on": "2026-11-06",
+      "reviewed_on": "2026-12-17",
       "reviewed_commit": null,
-      "license": "Unknown",
-      "license_source": null,
-      "evidence": "User-shared source link only; no verified repository or content identification.",
-      "summary": "Shared game-development reference; contents unresolved.",
-      "possible_use": "Resolve original post and canonical repository before evaluating adoption.",
+      "license": "Hosted service terms; no source license verified",
+      "license_source": "https://www.spritefusion.com/terms",
+      "evidence": "The November 5, 2026 Dot reply identified the product. The official page confirms the service; the original X media was not independently reverified.",
+      "summary": "Hosted pixel-art generator for sprites, icons and animations. No generator repository verified.",
+      "possible_use": "Reference for art workflow research only; no adoption, upload or generation approved.",
       "tags": [
-        "unresolved"
+        "sprite-fusion",
+        "pixel-art",
+        "sprite-generation",
+        "animation",
+        "hosted-service"
       ],
-      "status": "repository-unresolved",
-      "notes": []
+      "status": "reference-only",
+      "notes": [
+        "The service terms require rights to uploads and allow eligible free or promotional outputs to appear in the gallery. Paid gallery privacy is not offline processing; the privacy policy notes that direct output links may be accessible to anyone who has them.",
+        "Pixel Snapper is a separate tool, not the generator's source repository."
+      ]
     },
     {
       "id": "jrouwe-joltphysics",

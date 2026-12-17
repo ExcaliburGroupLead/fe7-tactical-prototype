@@ -1,7 +1,7 @@
 # Game reference directory
 
 A durable, searchable index of owner-shared game repositories and links, plus labeled references from project research.
-Last catalog update: 2026-12-08. This directory records 26 repository entries (including an owner fork) and 7 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
+Last catalog update: 2026-12-17. This directory records 26 repository entries (including an owner fork) and 7 non-repository references. Existing detailed research remains in place and is linked rather than overwritten.
 
 ## Search
 
@@ -346,12 +346,13 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 - Possible use: Search the existing component catalog for rendering, input and lifecycle ideas.
 - Existing detail: ../research/gamedevcheatsheet-2026-10-31.md and ../research/gamedevcheatsheet.catalog.json. Generated snippets and third-party dependencies need their own terms checks.
 
-### Hugo Duprez shared post
+### Sprite Fusion Pixel Art Generator (Hugo Duprez shared post)
 
-- Source: https://x.com/hugoduprez/status/2118383938871664784
-- Status: repository-unresolved; license: Unknown.
-- Shared game-development reference; contents unresolved.
-- Possible use: Resolve original post and canonical repository before evaluating adoption.
+- Sources: [Original X post](https://x.com/hugoduprez/status/2118383938871664784) · [Official generator](https://www.spritefusion.com/pixel-art-generator).
+- Evidence: The November 5, 2026 Dot reply identified the product. The official page confirms the service; the original X media was not independently reverified.
+- Status: Hosted reference only. No generator repository or open-source license verified. Pixel Snapper is a separate tool, not the generator's source repository.
+- Possible use: Reference for art workflow research only; no adoption, upload or generation approved.
+- Caution: The [service terms](https://www.spritefusion.com/terms) require rights to uploads and allow eligible free or promotional outputs to appear in the gallery. Paid gallery privacy is not offline processing; the [privacy policy](https://www.spritefusion.com/privacy) notes that direct output links may be accessible to anyone who has them.
 
 ### SpriteCook sprite stacking guide
 
@@ -405,6 +406,6 @@ Do not fabricate a repository or infer a permissive license from a public demo o
 
 ## Catalog-pass validation and limits
 
-- JSON parses; ids and canonical repository URLs are unique; all 32 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
+- JSON parses; ids and canonical repository URLs are unique; all 33 entries have required fields, source URLs, explicit evidence and license summaries. README includes every entry.
 - This is a documentation/index change. Game runtime, dependency, browser and build suites were not rerun. No upstream code, art, models or binaries were copied or installed.
-- Next research gaps: resolve the DEXTUNE mirror link and selected Pokémon asset rights/animation coverage before adoption; resolve the Hugo Duprez post; find a verified Willowmere repository/license if the author publishes one; confirm PixelFX's original-post mapping. Existing research dates are preserved, not represented as new audits.
+- Next research gaps: resolve the DEXTUNE mirror link and selected Pokémon asset rights/animation coverage before adoption; independently verify the Hugo Duprez post media if needed; find a verified Willowmere repository/license if the author publishes one; confirm PixelFX's original-post mapping. Existing research dates are preserved, not represented as new audits.

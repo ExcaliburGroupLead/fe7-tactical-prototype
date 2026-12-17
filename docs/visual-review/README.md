@@ -156,3 +156,13 @@ Validation: JSON parse, required fields, unique ids/repository URLs and README
 coverage passed for 28 entries. Documentation only; game suites were not rerun.
 Next: resolve the recorded reference gaps and add future owner-shared links here.
 Existing visual acceptance, hosting and merge/deployment gates remain unchanged.
+
+### Catalog handoff (2026-12-17)
+
+The [catalog](../game-references/README.md) now indexes the Hugo Duprez link
+under Sprite Fusion Pixel Art Generator, based on the original conversation
+and the official product page. The X media remains unverified, and the
+hosted generator has no verified source repository. This changes no assets
+or runtime code. Catalog consistency was checked; game tests were not rerun.
+Next: use the catalog for art references only; the visual review gates above
+are unchanged. No service adopted, installed or used to process assets.
