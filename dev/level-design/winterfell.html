@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Winterfell tower · level design comparison</title>
+    <link rel="stylesheet" href="./wolfswood.css">
+    <link rel="stylesheet" href="./winterfell.css">
+  </head>
+  <body>
+    <main>
+      <h1>Winterfell tower</h1>
+      <p>Development comparison only. Switching layouts resets the climb. No progress is saved.</p>
+      <p id="unavailable">Open this page from the Vite development server to play.</p>
+      <section id="play" hidden>
+        <div id="layouts" aria-label="Tower layouts">
+          <button id="original" type="button" aria-pressed="true">A · Original</button>
+          <button id="handhold" type="button" aria-pressed="false">B · Handhold</button>
+        </div>
+        <p id="instructions">Select Bran, climb to the marked window, then commit <strong>Listen at window</strong>.</p>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="board" aria-label="Winterfell tactical tower"></div>
+        <div id="commands" aria-label="Bran's commands">
+          <button id="back" type="button">Back</button>
+          <button id="wait" type="button">Wait</button>
+          <button id="listen" type="button">Listen at window</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <section id="exchange" aria-labelledby="exchange-heading" hidden>
+          <h2 id="exchange-heading"></h2>
+          <p id="spoken"></p>
+          <button id="acknowledge" type="button">Next exchange</button>
+        </section>
+        <p>Key: B Bran, ◇ window, ＋ climbable handhold, · ledge (1 step), ■ blocked.</p>
+        <details><summary>Route examples</summary>
+          <p>A · Original: F6 → E4 → B2 → G2 → G1 (5 turns).</p>
+          <p>B · Handhold: D4 → C2 → G1 (3 turns via D5).</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="./winterfell.ts"></script>
+  </body>
+</html>
