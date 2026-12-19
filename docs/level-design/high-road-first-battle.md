@@ -19,6 +19,20 @@ Try the sword escort from C3 to F3, the traveler from B3 to E3, and the bow esco
 
 The adapter lives under `dev/level-design/` because the shared engine has no escape objective. Existing movement, stats, forecast, melee and ranged resolution, AI, phases and required-unit defeat are untouched. The adapter tracks confirmed departures in memory; departed units are removed only from this encounter after the stock Wait action commits. It uses no rout victory, timeout, or generic escape API. Before campaign adoption, review exactly who must escape, whether escorts can be left behind, controllable cast, consequences, and how a future save-aware escape objective should be represented.
 
+### Story handoff check (proposed; not an approved scene)
+
+Compare two successful routes through the developer preview: one using only
+Wait and Escape (no player attacks), and one using combat before escaping.
+If the authoring review keeps the book’s moment of temporary cooperation, show
+it as a story beat that works in both routes. Do not require a hidden kill
+quota, log an attack the player never made, or change damage, experience, or
+weapon uses to force the beat. If the campaign later saves this scene, verify
+that reopening does not play the beat twice or advance the story again.
+
+This is an acceptance proposal only. No scene staging, roster, class, retry
+policy, or final escape condition is approved here. The packaged opening
+continues to exclude High Road.
+
 ### Owner review: one escort still on the map
 
 Start with Catelyn at the exit and one required escort still on the map.

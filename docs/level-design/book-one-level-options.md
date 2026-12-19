@@ -1,5 +1,10 @@
 # Book One: first tactical level options
 
+> **Historical proposal.** Do not use this page as the current campaign plan.
+> [Current owner decisions](high-road-first-battle.md#current-owner-decisions):
+> Castle Black is the tutorial, the White Walker opening is a cutscene, and
+> High Road is the first full fight with an escape objective.
+
 ## Owner decisions, November 28 Central
 
 - The Others (White Walkers) prologue is the scripted tutorial.
