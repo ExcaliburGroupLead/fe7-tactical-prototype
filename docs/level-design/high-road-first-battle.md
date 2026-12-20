@@ -29,6 +29,13 @@ quota, log an attack the player never made, or change damage, experience, or
 weapon uses to force the beat. If the campaign later saves this scene, verify
 that reopening does not play the beat twice or advance the story again.
 
+Reuse the [existing keyboard escape and bow controls](../../scripts/level-design/high-road-browser.mjs)
+rather than building another route. The keyboard route does not initiate an
+attack; it can still include enemy attacks or counters. Separately use a
+fixture with a known raider exchange: record pre/post HP and the returned
+hit or miss, then compare the on-screen report and Journal entries to the
+resolver order, including when that exchange ends the attempt.
+
 This is an acceptance proposal only. No scene staging, roster, class, retry
 policy, or final escape condition is approved here. The packaged opening
 continues to exclude High Road.
