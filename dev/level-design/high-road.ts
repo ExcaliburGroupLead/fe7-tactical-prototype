@@ -90,13 +90,14 @@ function boot() {
       const exit = x === HIGH_ROAD_EXIT.x && y === HIGH_ROAD_EXIT.y;
       const reachable = move.has(positionKey(point));
       const target = !!u && targets.includes(u.id);
+      const support = u?.id === "bow"; // Morrec is chapter-only support, but remains player-controlled.
       const forecastTarget = mode === "forecast" && u?.id === battle.targetId;
       const allowed = active && ((mode === "idle" && !!u && u.faction === "player" && canControl(u)) || reachable || target);
       el.textContent = u ? (token[u.id] ?? "R") : exit ? "X" : tile.terrainId === "forest" ? "♣" : tile.terrainId === "wall" ? "#" : "·";
-      el.className = [tile.terrainId, exit ? "exit" : "", u ? `unit-${u.faction}` : "", u?.hasActed ? "spent" : "",
+      el.className = [tile.terrainId, exit ? "exit" : "", u ? `unit-${u.faction}` : "", support ? "unit-support" : "", u?.hasActed ? "spent" : "",
         reachable ? "reachable" : "", target ? "target" : "", forecastTarget ? "forecast-target" : ""].filter(Boolean).join(" ");
       el.setAttribute("aria-label", [key(x, y), exit ? "Exit" : tile.terrainId,
-        u ? `${u.name}, HP ${u.stats.hp}` : "", reachable ? "reachable" : "", target ? "attack target" : "", forecastTarget ? "forecast defender" : ""].filter(Boolean).join(", "));
+        u ? `${u.name}, HP ${u.stats.hp}` : "", support ? "Chapter support · Must escape" : "", reachable ? "reachable" : "", target ? "attack target" : "", forecastTarget ? "forecast defender" : ""].filter(Boolean).join(", "));
       el.setAttribute("aria-disabled", String(!allowed));
       el.tabIndex = allowed ? 0 : -1;
     }));
@@ -143,7 +144,7 @@ function boot() {
       outcome === "defeat" ? "Escape failed. A party member fell before reaching safety. Reset to try again." :
       [`Turn ${state.turn} · escaped ${escaped}/${HIGH_ROAD_PARTY.length}.`,
         note || (mode === "command" ? commandCue : mode === "target" ? (targets.length ? "Choose a highlighted target." : "No targets in weapon range. Choose Back.") :
-        mode === "forecast" ? "Review and confirm the forecast." : mode === "move" ? "Choose a reachable tile." : "Select a blue party member."),
+        mode === "forecast" ? "Review and confirm the forecast." : mode === "move" ? "Choose a reachable tile." : "Select a blue party member or yellow chapter support."),
         blockedExit, recorded].filter(Boolean).join(" ");
   }
 }

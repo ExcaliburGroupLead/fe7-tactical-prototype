@@ -103,6 +103,10 @@ try {
       assert.equal(await tile("H3").innerText(), "X");
     };
     await status.waitFor();
+    assert.match(await tile("B4").getAttribute("class"), /unit-support/);
+    assert.match(await tile("B4").getAttribute("aria-label"), /Chapter support · Must escape/);
+    assert.equal(await tile("B4").getAttribute("aria-disabled"), "false");
+    assert.match(await keyboardPage.locator(".support-legend").innerText(), /Morrec · Chapter support · Must escape/);
     await forecastCase(keyboardPage, id => enter(id));
     assert.equal(await focusKey(), "confirm");
     await enter("reset");
@@ -131,6 +135,7 @@ try {
     await atExit("Catelyn", 2);
     await key("Enter");
     await departed(3, "D4");
+    assert.equal(await status.getAttribute("data-outcome"), "in-progress");
     await move("D4", "H3");
     await atExit("Morrec", 3);
     await key("Enter");
@@ -209,14 +214,15 @@ try {
     await cmd("escape");
     assert.equal(await escaped(), "2");
     assert.equal(await outcome(), "in-progress");
-    await move("D4", "H3");
+    await move("C3", "H3");
     await cmd("escape");
     assert.equal(await escaped(), "3");
     assert.equal(await outcome(), "in-progress");
-    await move("C3", "H3");
+    await move("D4", "H3");
     await cmd("escape");
     assert.equal(await escaped(), "4");
     assert.equal(await outcome(), "escaped");
+    assert.equal(await page.locator("#escape").isDisabled(), true);
     assert.match(await tile("F2").getAttribute("aria-label"), /North raider/);
     assert.equal(await page.locator("#end").isDisabled(), true);
 

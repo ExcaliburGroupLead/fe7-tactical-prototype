@@ -11,6 +11,8 @@ button:focus-visible { outline: 3px solid #f8d94b; outline-offset: 1px; position
 #board .forest { background: #25473c; }
 #board .exit { border: 2px solid #f8d94b; }
 #board .unit-player { color: white; background: #245992; }
+#board .unit-support { color: #1c1a09; background: #f8d94b; }
+.support-legend { color: #f8d94b; font-weight: 700; }
 #board .unit-enemy { color: white; background: #822f36; }
 #board .reachable, #board .target { box-shadow: inset 0 0 0 2px #a8dfff; }
 #board .target { box-shadow: inset 0 0 0 2px #ffa4a4; }
