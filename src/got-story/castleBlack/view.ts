@@ -99,8 +99,8 @@ export function mountCastleBlack(container: HTMLElement, onReturn: () => void, o
     if (!battle) {
       lessonHeading = info("h3", "Training complete");
       lessonHeading.tabIndex = -1;
-      info("p", "Your practice is complete. The next full fight is the High Road ambush; that chapter is not in this build.");
-      button(section, "Return to the story menu", "castle-done", onDone);
+      info("p", "Your practice is complete. Continue the campaign to the Crossroads Inn and High Road briefing. Replay practice does not rewind the campaign.");
+      button(section, "Continue the campaign", "castle-done", onDone);
       button(section, "Replay practice", "castle-replay", () => { index = 0; battle = createCastleBlackLesson(index); lastExchange = ""; save(); });
     } else {
       const controller = battle;
