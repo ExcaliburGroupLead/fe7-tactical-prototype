@@ -78,3 +78,48 @@ or ROM are included; the tests independently describe our existing rules.
   Confirming the steel attack matches the existing controller's committed state.
 - No hosted CI, Safari, physical-device, FE6 emulator or campaign integration
   claim. No merge, deployment or animations in this checkpoint.
+
+## Campaign-neutral class-function implementation checkpoint
+
+The [four-class reference fixtures](../../tests/rules/fe6-four-class-function-reference.test.ts)
+create independent synthetic class definitions using the pinned reference's
+functional distinctions: Mercenary sword infantry, Knight lance armor,
+Cavalier mounted sword/lance with conditional remaining movement, Archer bow
+infantry. Tests cover reference movement costs, explicit category/rank gates,
+Aid, armor effectiveness and the handheld bow's inability to attack siege
+range. The reference ranks and Move values are fixture inputs only; none is
+registered as a campaign class, and no recruit stats, growth, caps, equipment,
+named cast, promotion item or save format changed.
+
+The shared forecast presentation now distinguishes the last-use ordinary
+physical attack that may follow up after its first miss. It preserves the
+existing numeric attack count and resolver/RNG/durability semantics. The hint
+requires an eligible non-brave, breakable physical weapon, one use, a possible
+miss, and existing follow-up speed/range eligibility; the order text requires
+both units surviving. Consumes-on-miss, guaranteed-hit and two-use controls are
+separate. Both attack and counter sides have acceptance tests. High Road's
+separate preview should reuse the same presentation condition in its own
+integration review, not infer a new combat rule.
+
+## Fixed-path promotion: explicit owner decisions before runtime adoption
+
+The current registered Promotion Practice is a frozen evidence-bound FE7
+practice path, requires exactly one mounted source/target pair, and rejects
+weapon distances above ten. Do not broaden those validators to admit a
+campaign merely to get around their guards. The FE6 reference paths above
+are separate candidates.
+
+| Decision | Recommendation for review | Acceptance after adoption |
+| --- | --- | --- |
+| Promotion structure | Four fixed paths at first (Mercenary→Hero, Knight→General, Cavalier→Paladin, Archer→Sniper); defer branching. | Only listed source/target pairs and item eligibility can succeed. Unknown class/item/target rejects without spending uses or changing saves. |
+| Timing / resource | FE6-style level-10 minimum and class-specific promotion item as reference, but decide when each route/item first appears in the campaign before implementing roster. | Below-level, wrong-item, wrong-class and already-promoted attempts fail atomically; legal transition spends one item exactly once. |
+| Stat and proficiency transition | Use explicit per-class transition data; reference-class base differences/EXP reset give the model, but approve campaign starting stats, growth, caps and rank changes separately. | Old class, equipped gear, unit ranks and progression state are validated, new caps/modifiers are coherent; legal loadout preserved or explicitly normalized. No overwrite of unrelated profile. |
+| Action finalization / persistence | Proposed promotion consumes the ordinary action and carries forward stable unit identity, HP policy and explicit save revision; review HP gain and any remaining-move exception before code. | Save/reload after legal commit cannot repeat the upgrade or duplicate item consumption; old practice, archive and campaign saves remain compatible or visibly rejected with a reviewed migration. |
+| Siege/equipment | Keep handheld bow range separate; review emplacement versus portable siege and operator/counter/ammunition policy, then add a dedicated campaign capability fixture covering 10+ tiles. | Legal exact distance, gap/adjacency rejection, counter behavior, movement, durability and save/reload tested together. Existing evidence-bound Promotion Practice range limit is unchanged. |
+
+The four class-function fixture tests and conditional precombat controls were
+replayed in Node against the exact locally hash-matched engine inputs. Full
+Vitest/package/browser/CI at the updated branch head must be checked separately:
+the current attached local workspace is read-only (Vitest cannot write its
+temporary configuration or per-run SSR path). This checkpoint does not assert
+cartridge or campaign parity, merge, publication or a new runtime class policy.
