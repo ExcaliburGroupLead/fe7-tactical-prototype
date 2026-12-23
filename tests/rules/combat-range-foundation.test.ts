@@ -3,7 +3,8 @@ import { BattleController } from "../../src/battleController";
 import { createPlayableScenario } from "../../src/content/playableScenario";
 import { actionError, performAction } from "../../src/rules/actions";
 import { chooseAiAction } from "../../src/rules/ai";
-import { forecastCombat } from "../../src/rules/combat";
+import { forecastCombat, resolveCombat } from "../../src/rules/combat";
+import { makeFixedRandom } from "../../src/rules/random";
 import { attackableTilesFromReach } from "../../src/rules/movement";
 import type { GameState, WeaponDefinition } from "../../src/rules/types";
 
@@ -130,4 +131,36 @@ describe("shared combat range foundation", () => {
     state.units.bandit.ai = {profile:"attack-in-range"};
     expect(chooseAiAction(state,"bandit")).toEqual({type:"wait",unitId:"bandit"});
   });
+});
+
+describe("conditional last-use follow-up", () => {
+  for(const actor of ["knight","bandit"] as const) {
+    const controls = [
+      {uses:1,consumes:false,guaranteed:false,rolls:[99,99,0,0],hits:[false,true]},
+      {uses:1,consumes:false,guaranteed:false,rolls:[0,0],hits:[true]},
+      {uses:1,consumes:true,guaranteed:false,rolls:[99,99],hits:[false]},
+      {uses:1,consumes:false,guaranteed:true,rolls:[99,99],hits:[true]},
+      {uses:2,consumes:false,guaranteed:false,rolls:[99,99,0,0],hits:[false,true]},
+    ];
+    controls.forEach((control,index) => test(`${actor} last-use control ${index+1}`, () => {
+      const {state} = fixture([2],2,actor==="bandit" ? [2] : [1]);
+      state.map.tiles[3][2].terrainId="plains";
+      for (const id of ["knight","bandit"] as const) {
+        const unit = state.units[id], weaponId = `test-range-${id}`;
+        unit.inventory=[weaponId];
+        unit.equippedItemId=weaponId;
+        state.itemInstances[weaponId].uses=id===actor ? control.uses : 3;
+        Object.assign(state.itemDefinitions[weaponId], {might:6,hit:id===actor&&!control.guaranteed ? 70 : 255,
+          crit:0,weight:0,consumeOnMiss:id===actor&&control.consumes});
+        Object.assign(unit.stats,{hp:30,maxHp:30,str:5,skl:0,spd:id===actor ? 13 : 5,lck:0,def:3,con:5});
+      }
+      const before=structuredClone(state), forecast=forecastCombat(state,"knight","bandit");
+      expect((actor==="knight" ? forecast.attacker : forecast.defender).attackCount).toBe(control.uses);
+      expect(state).toEqual(before);
+      const result=resolveCombat(state,"knight","bandit",makeFixedRandom(control.rolls));
+      expect(result.rounds.filter(round=>round.actorId===actor).map(round=>round.hit)).toEqual(control.hits);
+      expect(Boolean(state.units.knight.defeated)).toBe(false);
+      expect(Boolean(state.units.bandit.defeated)).toBe(false);
+    }));
+  }
 });
