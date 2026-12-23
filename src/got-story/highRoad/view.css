@@ -1,0 +1,53 @@
+.high-road { width: min(100% - 24px, 600px); margin: 16px auto; }
+.high-road h1 { margin: 0; font-size: clamp(1.5rem, 5.5vw, 2.1rem); }
+.high-road p { margin: 9px 0; }
+.high-road #board { display: grid; gap: 3px; }
+.high-road button { min-height: 40px; min-width: 0; border: 1px solid #677486; border-radius: 4px; color: inherit; background: #262f3c; font: inherit; }
+.high-road button:focus-visible { outline: 3px solid #f8d94b; outline-offset: 1px; position: relative; z-index: 1; }
+.high-road #board button { aspect-ratio: 1; cursor: pointer; padding: 0; font-weight: 700; }
+.high-road #board .wall { background: #15191f; color: #8290a1; }
+.high-road #board .forest { background: #25473c; }
+.high-road #board .exit { border: 2px solid #f8d94b; }
+.high-road #board .unit-player { color: white; background: #245992; }
+.high-road #board .unit-enemy { color: white; background: #822f36; }
+.high-road #board .reachable, .high-road #board .target { box-shadow: inset 0 0 0 2px #a8dfff; }
+.high-road #board .target { box-shadow: inset 0 0 0 2px #ffa4a4; }
+.high-road #board .spent { opacity: .65; }
+.high-road #board button[aria-disabled="true"] { cursor: default; }
+.high-road #commands { display: flex; flex-wrap: wrap; margin-top: 10px; gap: 6px; }
+.high-road #commands button { min-height: 44px; padding: 4px 10px; }
+.high-road #commands button:disabled { opacity: .48; }
+.high-road #forecast { border-left: 3px solid #a8dfff; margin-block: 9px; padding: 3px 8px; background: #1d2734; }
+.high-road #forecast p { margin: 3px 0; }
+.high-road .legend { font-size: .88rem; }
+@media (max-width: 355px) { .high-road #board button { min-height: 34px; } }
+
+.high-road #board .forecast-target { box-shadow: inset 0 0 0 3px #ffd56b; }
+.high-road .battle-controls { min-width: 0; }
+@media (max-width: 420px) {
+  .high-road { width: calc(100% - 16px); margin: 5px auto; }
+  .high-road h1 { font-size: 1.3rem; }
+  .high-road p { margin: 4px 0; }
+  .high-road .objective, .high-road .legend { font-size: .78rem; line-height: 1.3; }
+  .high-road #status, .high-road #forecast { font-size: .82rem; line-height: 1.3; }
+  .high-road #board { gap: 2px; }
+  .high-road #board button { min-height: 0; }
+  .high-road #commands { margin-top: 4px; gap: 4px; }
+  .high-road #commands button { min-height: 36px; padding: 3px 7px; font-size: .82rem; }
+  .high-road .forecast-open #commands button:disabled { display: none; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .high-road { width: calc(100% - 16px); max-width: 900px; margin: 5px auto; }
+  .high-road h1 { font-size: 1.15rem; }
+  .high-road p { margin: 3px 0; }
+  .high-road .objective, .high-road .legend, .high-road #status { font-size: .76rem; line-height: 1.25; }
+  .high-road .battle-layout { display: grid; grid-template-columns: minmax(0, min(52vw, calc((100dvh - 180px) * 4 / 3))) 1fr; gap: 10px; align-items: start; }
+  .high-road #board { gap: 2px; }
+  .high-road #board button { min-height: 0; font-size: .8rem; }
+  .high-road #commands { margin-top: 4px; gap: 4px; }
+  .high-road #commands button { min-height: 36px; padding: 4px 6px; font-size: .8rem; }
+  .high-road #forecast { font-size: .85rem; line-height: 1.3; margin-block: 0 4px; }
+  .high-road .forecast-open #commands button:disabled { display: none; }
+}
+.high-road { box-sizing: border-box; }
+.high-road #board button { width: 100%; }

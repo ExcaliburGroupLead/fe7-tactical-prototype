@@ -25,7 +25,7 @@ export function advanceCampaignHandoff(storage: StorySaveStorage, shown: number 
   const result = guard.write(store => campaignHandoff.save(store,target));
   return result.ok ? {ok:true as const,index:target} : {ok:false as const,message:result.message ?? "The handoff save could not be verified."};
 }
-export function mountCrossroads(container: HTMLElement, storage: StorySaveStorage, onReturn: () => void) {
+export function mountCrossroads(container: HTMLElement, storage: StorySaveStorage, onReturn: () => void, onBattle: () => void) {
   const panel = document.createElement("section");
   panel.className = "pov-card"; panel.dataset.testid = "campaign-handoff";
   container.append(panel);
@@ -58,7 +58,8 @@ export function mountCrossroads(container: HTMLElement, storage: StorySaveStorag
     if (index === 3) {
       const title = add("h2","High Road · Ambush briefing"); title.tabIndex = -1;
       add("p","Objective: get Catelyn's party to safety. Catelyn, Bronn, Tyrion and Morrec must each Escape at the marked exit. Defeating the raiders alone does not win.");
-      add("p","Briefing saved. The tactical encounter is not part of this story-only build.");
+      add("p","Briefing saved. The named tactical encounter uses provisional reference balance and graybox art.");
+      action("Start / resume High Road","campaign-battle",onBattle);
       journal(3);
       action("Return to story menu","campaign-return",onReturn); title.focus();
       return;
