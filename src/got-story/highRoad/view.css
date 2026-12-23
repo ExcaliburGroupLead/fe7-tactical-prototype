@@ -53,3 +53,16 @@
 .high-road #board button { width: 100%; }
 
 .high-road #board .unit-support { color: #151820; background: #f8d94b; }
+/* This story encounter owns its controls. Do not display the unrelated
+   Company Trials toolbar or save status above the campaign view. */
+body[data-pov-release="true"][data-pov-screen="high-road"] .pov-header,
+body[data-pov-release="true"][data-pov-screen="high-road"] .pov-save-status { display: none; }
+body[data-pov-release="true"][data-pov-screen="high-road"] .high-road {
+  width: min(100%, 900px); margin: 0 auto; padding: 8px;
+}
+.high-road h2 { margin: 0 0 4px; font-size: clamp(1.1rem, 4vw, 1.6rem); line-height: 1.2; }
+@media (max-width: 420px), (orientation: landscape) and (max-height: 480px) {
+  .high-road .objective, .high-road .legend, .high-road #status, .high-road #save-note { font-size: .75rem; line-height: 1.25; margin: 3px 0; }
+  .high-road #forecast { font-size: .8rem; margin-block: 4px; }
+  .high-road #high-road-return { font-size: .8rem; min-height: 34px; margin-top: 4px; }
+}
