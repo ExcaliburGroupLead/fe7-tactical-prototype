@@ -16,6 +16,7 @@ import { RELEASE_TUTORIAL_SAVE_KEY, saveTutorialGame } from "../got-prologue/tut
 import { DIRECTED_PROLOGUE_CONTENT } from "../got-prologue/directed";
 import { CASTLE_BLACK_KEY } from "../got-story/castleBlack/lesson";
 import { mountCastleBlack } from "../got-story/castleBlack/view";
+import { campaignHandoff, mountCrossroads } from "../got-story/crossroads";
 import { initialTutorialProgress } from "../got-prologue/tutorial";
 import { readPrologueMessage } from "./prologueBridge";
 import { loadStorySave, STORY_PASSAGE_COUNTS } from "../got-story/persistence";
@@ -75,7 +76,7 @@ let storyTowerArchive: TowerEdition | undefined;
 function checkpointPresent(key: string): boolean {
   try { return storage.getItem(key) !== null; } catch { return true; } // Keep recovery routes findable if storage is temporarily unavailable.
 }
-let storyChapter: StoryChapter | "workshop" | "castle-black" | undefined;
+let storyChapter: StoryChapter | "workshop" | "castle-black" | "crossroads" | undefined;
 let storyFrame: HTMLIFrameElement | undefined;
 let lastStoryChapter: StoryChapter | undefined;
 try {
@@ -83,12 +84,12 @@ try {
   if (saved === "wolves" || saved === "secrets") lastStoryChapter = saved;
 } catch { /* Chapter navigation still works without storage. */ }
 function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
-function openStory(chapter: StoryChapter | "workshop" | "castle-black", archive = towerArchiveEntry) {
+function openStory(chapter: StoryChapter | "workshop" | "castle-black" | "crossroads", archive = towerArchiveEntry) {
   storyTowerArchive = chapter === "secrets" ? archive : undefined;
   originalHost?.leave();
   clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
   storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
-  if (chapter !== "workshop" && chapter !== "castle-black") {
+  if (chapter !== "workshop" && chapter !== "castle-black" && chapter !== "crossroads") {
     lastStoryChapter = chapter;
     try { localStorage.setItem("got-integrated:last-chapter:v1", chapter); } catch { /* Optional navigation hint. */ }
   }
@@ -352,7 +353,7 @@ function returnHome() { originalHost?.leave(); leaveStory(); clearAI(); cancelPl
 root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
 root.querySelector("#pov-story-menu")?.addEventListener("click", () => safely(returnHome));
 window.addEventListener("message", event => {
-  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop" || storyChapter === "castle-black") return;
+  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop" || storyChapter === "castle-black" || storyChapter === "crossroads") return;
   const message = readStoryMessage(event, storyFrame.contentWindow, location.origin, storyChapter);
   // The host owns the viewport; validated legacy height messages never grow the page.
   if (message?.type === "height") return;
@@ -611,7 +612,7 @@ function renderStory() {
   if (storyFrame?.isConnected || storyChapter === "castle-black" && view.querySelector(".castle-lesson")) return;
   view.replaceChildren();
   if (storyChapter === "castle-black") {
-    mountCastleBlack(view, () => safely(returnHome), () => safely(returnHome), (clips, done) => {
+    mountCastleBlack(view, () => safely(returnHome), () => safely(() => openStory("crossroads")), (clips, done) => {
       playResolvedClips(clips, () => {
         cancelPlayback();
         done();
@@ -619,6 +620,7 @@ function renderStory() {
     });
     return;
   }
+  if (storyChapter === "crossroads") { mountCrossroads(view, storage, () => safely(returnHome)); return; }
   const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerArchive ? ` · archived ${storyTowerArchive === "legacy" ? "climb" : "grid"}` : ""}` : "Combat visual workshop";
   const panel = card(view, title); panel.classList.add("pov-prologue-card");
   paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
@@ -775,10 +777,12 @@ function renderHome() {
   }
   paragraph(panel, "Progress saves automatically in this browser. Preview the attack before committing; cancel spends nothing. Saves remain tied to this browser profile and address.", "pov-muted");
   const chapters = card(view, "Story chapters & character art"); chapters.id = "pov-story-menu-panel";
-  paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets → Castle Black yard practice. Company Trials are separate. The authored cast and story outcomes stay separate from the neutral tactical training company.");
+  paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets → Castle Black yard practice → Crossroads Inn → High Road briefing. Company Trials are separate. The authored cast and story outcomes stay separate from the neutral tactical training company.");
   const archivedGrid = checkpointPresent(ARCHIVED_TOWER_KEYS.canonical);
   const archivedClimb = checkpointPresent(ARCHIVED_TOWER_KEYS.legacy);
   const directedSave = checkpointPresent(SECRETS_DIRECTED_SAVE_KEY);
+  const handoff = campaignHandoff.load(storage);
+  if (handoff.status !== "missing") button(chapters, "Continue campaign", () => openStory("crossroads"));
   if (lastStoryChapter && (lastStoryChapter !== "secrets" || directedSave || towerArchiveEntry))
     button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
   button(chapters, "The Others Return · cutscene", () => { leaveStory(); home = false; opening = true; archivedPrologue = false; prologueFrame = undefined; });
