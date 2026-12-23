@@ -4,6 +4,7 @@ import { TIMELINE } from "../../src/got-prologue/model";
 import { TIMELINE as WOLVES_TIMELINE } from "../../src/got-wolves/model";
 import { DIRECTED_PASSAGES } from "../../src/got-secrets/story";
 const CAMPAIGN_HANDOFF_KEY = "got-story:campaign-handoff:v1";
+const HIGH_ROAD_SAVE_KEY = "got-story:high-road-escape:v1";
 import { createTutorialCheckpoint, RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
 import { initialTutorialProgress } from "../../src/got-prologue/tutorial";
 import { directedPrologueCheckpoint, DIRECTED_PROLOGUE_KEY } from "../../src/got-prologue/directed";
@@ -521,5 +522,66 @@ test("clean campaign reaches one High Road briefing and independent practice rep
   await expect(scene).toHaveAttribute("data-campaign-stage","3");
   await expect(scene).toContainText("High Road · Ambush briefing");
   expect(await snapshot(page,CAMPAIGN_HANDOFF_KEY)).toBe(saved);
+  await activate(page.getByTestId("campaign-battle"));
+  const road=page.getByTestId("high-road");
+  const tile=(name:string)=>road.locator(`[data-tile="${name}"]`);
+  const cmd=(name:string)=>road.locator("#"+name);
+  const move=async(from:string,to:string,action:string)=>{await activate(tile(from));await activate(tile(to));await activate(cmd(action));};
+  await expect(road).toContainText("High Road Ambush");
+  await expect(tile("B4")).toHaveClass(/unit-support/);
+  await expect(tile("B4")).toHaveAttribute("aria-label",/Chapter support · Must escape/);
+  await move("C3","F3","wait");await move("B3","E3","wait");await move("B4","D4","wait");await move("A4","C3","wait");
+  await move("F3","H3","escape");
+  await expect(cmd("status")).toHaveAttribute("data-escaped","1");
+  const checkpoint=await snapshot(page,HIGH_ROAD_SAVE_KEY); expect(checkpoint).not.toBeNull();
+  await page.reload(); await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  await expect(cmd("status")).toHaveAttribute("data-escaped","1");
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(checkpoint);
+  await move("E3","H3","escape");await move("C3","H3","escape");
+  await expect(cmd("status")).toHaveAttribute("data-escaped","3");
+  await expect(cmd("status")).toHaveAttribute("data-outcome","in-progress");
+  await move("D4","H3","escape");
+  await expect(cmd("status")).toHaveAttribute("data-outcome","escaped");
+  await expect(tile("F2")).toHaveAttribute("aria-label",/North raider/);
+  const finished=await snapshot(page,HIGH_ROAD_SAVE_KEY);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  await expect(cmd("status")).toHaveAttribute("data-outcome","escaped");
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(finished);
+  expect(await snapshot(page,CAMPAIGN_HANDOFF_KEY)).toBe(saved);
   for(const key of [...trialSlots,RELEASE_TUTORIAL_SAVE_KEY,"got-story:secrets-canonical:save:v1","got-story:secrets:save:v1"]) expect(await snapshot(page,key)).toBeNull();
+});
+
+test("High Road phone forecast and named defeat retry preserve independent campaign progress", async ({page}) => {
+  await page.goto("/got-game.html");
+  // This separate defeat/viewport fixture isolates the approved briefing; the
+  // preceding clean campaign test establishes natural navigation without seeding.
+  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({version:1,content:"castle-crossroads-high-road",index:3})),CAMPAIGN_HANDOFF_KEY);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  const road=page.getByTestId("high-road"), tile=(name:string)=>road.locator(`[data-tile="${name}"]`), cmd=(id:string)=>road.locator("#"+id);
+  // Genuine keyboard command on desktop; touch uses tap.
+  if(test.info().project.use.hasTouch)await activate(tile("C3"));else{await tile("C3").focus();await page.keyboard.press("Enter");}
+  await activate(tile("F3"));await activate(cmd("attack"));await activate(tile("F2"));
+  await expect(tile("F2")).toHaveClass(/forecast-target/);await expect(tile("F2")).toHaveAttribute("aria-disabled","true");
+  await expect(cmd("forecast")).toContainText("Bronn:");
+  await expect(cmd("forecast")).toContainText("North raider:");
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBeNull();
+  for(const size of [{width:320,height:640},{width:844,height:390}]){
+    await page.setViewportSize(size);
+    const rects=await Promise.all([tile("F2"),cmd("forecast"),cmd("back"),cmd("confirm")].map(x=>x.boundingBox()));
+    for(const box of rects){expect(box).not.toBeNull();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(size.width);expect(box!.y+box!.height).toBeLessThanOrEqual(size.height);}
+  }
+  await page.setViewportSize({width:390,height:844});
+  await activate(cmd("back"));await activate(cmd("back"));await activate(cmd("back"));await activate(cmd("back"));
+  await expect(cmd("status")).toContainText("Select");
+  await activate(tile("B3"));await activate(tile("E2"));await activate(cmd("wait"));
+  for(let i=0;i<8&&await cmd("status").getAttribute("data-outcome")==="in-progress";i++) await activate(cmd("end"));
+  await expect(cmd("status")).toHaveAttribute("data-outcome","defeat");
+  await expect(cmd("status")).toHaveAttribute("data-fallen","Catelyn");
+  const defeated=await snapshot(page,HIGH_ROAD_SAVE_KEY);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  await expect(cmd("status")).toHaveAttribute("data-outcome","defeat");
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(defeated);
+  await activate(cmd("reset"));await expect(cmd("status")).toHaveAttribute("data-outcome","in-progress");
+  await expect(cmd("status")).toHaveAttribute("data-escaped","0");
+  for(const key of trialSlots)expect(await snapshot(page,key)).toBeNull();
 });

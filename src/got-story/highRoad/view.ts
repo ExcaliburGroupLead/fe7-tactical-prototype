@@ -8,7 +8,7 @@ import "./view.css";
 
 export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void) {
   const panel=document.createElement("section");panel.className="pov-card high-road";panel.dataset.testid="high-road";container.append(panel);
-  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Review graybox: provisional names, art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><button id="high-road-return" type="button">Return to story menu</button>`;
+  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><button id="high-road-return" type="button">Return to story menu</button>`;
   panel.querySelector("button#high-road-return")!.addEventListener("click",onReturn);
   let session:ReturnType<typeof openHighRoad>;
   try{session=openHighRoad(storage);}catch{
@@ -97,10 +97,10 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
       const forecastTarget = mode === "forecast" && u?.id === battle.targetId;
       const allowed = active && ((mode === "idle" && !!u && u.faction === "player" && canControl(u)) || reachable || target);
       el.textContent = u ? (token[u.id] ?? "R") : exit ? "X" : tile.terrainId === "forest" ? "♣" : tile.terrainId === "wall" ? "#" : "·";
-      el.className = [tile.terrainId, exit ? "exit" : "", u ? `unit-${u.faction}` : "", u?.hasActed ? "spent" : "",
+      el.className = [tile.terrainId, exit ? "exit" : "", u ? `unit-${u.faction}` : "", u?.id === "bow" ? "unit-support" : "", u?.hasActed ? "spent" : "",
         reachable ? "reachable" : "", target ? "target" : "", forecastTarget ? "forecast-target" : ""].filter(Boolean).join(" ");
       el.setAttribute("aria-label", [key(x, y), exit ? "Exit" : tile.terrainId,
-        u ? `${u.name}, HP ${u.stats.hp}` : "", reachable ? "reachable" : "", target ? "attack target" : "", forecastTarget ? "forecast defender" : ""].filter(Boolean).join(", "));
+        u ? `${u.name}, HP ${u.stats.hp}` : "", u?.id === "bow" ? "Chapter support · Must escape" : "", reachable ? "reachable" : "", target ? "attack target" : "", forecastTarget ? "forecast defender" : ""].filter(Boolean).join(", "));
       el.setAttribute("aria-disabled", String(!allowed));
       el.tabIndex = allowed ? 0 : -1;
     }));
@@ -149,7 +149,7 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
       outcome === "defeat" ? `Escape failed. ${status.dataset.fallen??"A required party member"} fell before reaching safety. Choose Retry chapter.` :
       [`Turn ${state.turn} · escaped ${escaped}/${HIGH_ROAD_PARTY.length}.`,
         note || (mode === "command" ? commandCue : mode === "target" ? (targets.length ? "Choose a highlighted target." : "No targets in weapon range. Choose Back.") :
-        mode === "forecast" ? "Review and confirm the forecast." : mode === "move" ? "Choose a reachable tile." : "Select a blue party member."),
+        mode === "forecast" ? "Review and confirm the forecast." : mode === "move" ? "Choose a reachable tile." : "Select a blue party member or yellow chapter support."),
         blockedExit, recorded].filter(Boolean).join(" ");
   }
 }

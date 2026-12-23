@@ -57,7 +57,7 @@ export function mountCrossroads(container: HTMLElement, storage: StorySaveStorag
     panel.dataset.campaignStage = String(index);
     if (index === 3) {
       const title = add("h2","High Road · Ambush briefing"); title.tabIndex = -1;
-      add("p","Objective: get Catelyn's party to safety. Catelyn, Bronn, Tyrion and Morrec must each Escape at the marked exit. Defeating the raiders alone does not win.");
+      add("p","Objective: get Catelyn's party to safety. Catelyn, Bronn, Tyrion and Morrec must each Escape at the marked exit. Defeating the raiders alone does not win. Morrec is yellow chapter support and must escape too.");
       add("p","Briefing saved. The named tactical encounter uses provisional reference balance and graybox art.");
       action("Start / resume High Road","campaign-battle",onBattle);
       journal(3);

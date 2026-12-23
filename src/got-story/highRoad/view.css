@@ -51,3 +51,5 @@
 }
 .high-road { box-sizing: border-box; }
 .high-road #board button { width: 100%; }
+
+.high-road #board .unit-support { color: #151820; background: #f8d94b; }
