@@ -33,9 +33,19 @@ export function mountCrossroads(container: HTMLElement, storage: StorySaveStorag
   let result = load();
   if (result.status === "missing") { advanceCampaignHandoff(storage, undefined); result = load(); }
   function render() {
-    panel.replaceChildren();
+    panel.replaceChildren(); panel.onclick = null;
     const add = (tag: "h2" | "p", text: string) => { const node = document.createElement(tag); node.textContent = text; panel.append(node); return node; };
     const action = (caption: string, id: string, run: () => void) => { const btn = document.createElement("button"); btn.type = "button"; btn.dataset.testid = id; btn.textContent = caption; btn.onclick = run; panel.append(btn); return btn; };
+    const journal = (count: number) => {
+      const history = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Journal · Crossroads"; history.append(summary);
+      const list = document.createElement("ol");
+      for (const passage of passages.slice(0,count)) {
+        const item = document.createElement("li"); item.textContent = passage.speaker + ": " + passage.text; list.append(item);
+      }
+      history.append(list); panel.append(history);
+    };
     if (result.status !== "valid") {
       add("h2","Campaign checkpoint");
       add("p", result.status === "missing" ? "The handoff has not been saved." : result.message);
@@ -49,6 +59,7 @@ export function mountCrossroads(container: HTMLElement, storage: StorySaveStorag
       const title = add("h2","High Road · Ambush briefing"); title.tabIndex = -1;
       add("p","Objective: get Catelyn's party to safety. Catelyn, Bronn, Tyrion and Morrec must each Escape at the marked exit. Defeating the raiders alone does not win.");
       add("p","Briefing saved. The tactical encounter is not part of this story-only build.");
+      journal(3);
       action("Return to story menu","campaign-return",onReturn); title.focus();
       return;
     }
@@ -63,7 +74,8 @@ export function mountCrossroads(container: HTMLElement, storage: StorySaveStorag
       if (!advanced.ok) { const notice=add("p",advanced.message); notice.setAttribute("role","status"); return; }
       result = load(); render();
     });
-    dialogue.onclick=()=>next.click();
+    panel.onclick = event => { if (!(event.target as HTMLElement | null)?.closest("button,summary,details")) next.click(); };
+    journal(index+1);
     action("Return to story menu","campaign-return",onReturn); title.focus();
   }
   render();
