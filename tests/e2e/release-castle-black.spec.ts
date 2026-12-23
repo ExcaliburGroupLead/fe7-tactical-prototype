@@ -3,7 +3,7 @@ import { test } from "./localChrome";
 import { TIMELINE } from "../../src/got-prologue/model";
 import { TIMELINE as WOLVES_TIMELINE } from "../../src/got-wolves/model";
 import { DIRECTED_PASSAGES } from "../../src/got-secrets/story";
-import { CAMPAIGN_HANDOFF_KEY } from "../../src/got-story/crossroads";
+const CAMPAIGN_HANDOFF_KEY = "got-story:campaign-handoff:v1";
 import { createTutorialCheckpoint, RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
 import { initialTutorialProgress } from "../../src/got-prologue/tutorial";
 import { directedPrologueCheckpoint, DIRECTED_PROLOGUE_KEY } from "../../src/got-prologue/directed";
