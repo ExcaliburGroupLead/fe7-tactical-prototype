@@ -3,7 +3,7 @@ import { getLoadout, povProgression } from "./catalog";
 import { buildFe7Battle } from "./fe7Adapter";
 import { getEffectiveStats, getEquippedWeapon, terrainAt } from "../rules/stats";
 import { forecastCombat, type StrikeForecast } from "../rules/combat";
-import type { GameState } from "../rules/types";
+import type { GameState, WeaponDefinition } from "../rules/types";
 import type { BattleState, BattleUnit, StrikeRole } from "./types";
 
 export interface PrecombatSide {
@@ -22,6 +22,8 @@ export interface PrecombatSide {
   attackCount: number;
   canAttack: boolean;
   followUp: boolean;
+  /** Last physical use may survive a miss; does not alter strike count. */
+  conditionalFollowUp?: boolean;
   range: string;
   uses: string;
   details: Array<[string, string]>;
@@ -35,6 +37,16 @@ export interface PrecombatForecast {
   followup: string;
   explanation: string;
   order: Array<{ role: StrikeRole; text: string }>;
+}
+
+function conditionalLastUse(facts: StrikeForecast, weapon: WeaponDefinition | undefined, uses: number | undefined): boolean {
+  return Boolean(weapon && facts.canCounter && facts.followUp && facts.attackCount === 1 &&
+    facts.hit < 100 && uses === 1 && weapon.damageKind === "physical" &&
+    !weapon.consumeOnMiss && !weapon.brave && !weapon.unbreakable);
+}
+
+function conditionalCopy(side: PrecombatSide): string {
+  return `${side.name} follows up if the first strike misses and both survive.`;
 }
 
 /** Pure presentation adapter. Forecasts never sample RNG, mutate the battle,
@@ -51,6 +63,7 @@ export function buildPrecombatForecast(state: BattleState, attackerId: string, d
     const stats = original ? getEffectiveStats(original, unit.id) : undefined;
     const itemId = original?.units[unit.id].equippedItemId;
     const terrain = original ? terrainAt(original, unit.position) : undefined;
+    const conditional = conditionalLastUse(facts, weapon, itemId ? original?.itemInstances[itemId].uses : undefined);
     const strikes = deterministic?.strikes.filter(strike => strike.actorId === unit.id);
     const damage = facts.damage;
     const count = strikes?.length ?? facts.attackCount;
@@ -78,6 +91,7 @@ export function buildPrecombatForecast(state: BattleState, attackerId: string, d
       damage, damageLabel, hit: canAttack ? facts.hit : null, crit: canAttack ? facts.crit : null,
       attackSpeed: facts.attackSpeed, attackCount: count, canAttack,
       followUp: canAttack && (strikes ? strikes.some(strike => strike.role === "followup") : facts.followUp && facts.attackCount > 1),
+      ...(conditional ? {conditionalFollowUp:true} : {}),
       range, uses: original ? itemId && weapon ? `${original.itemInstances[itemId].uses}/${weapon.maxUses}` : "0" : "Unlimited", details
     };
   };
@@ -85,7 +99,8 @@ export function buildPrecombatForecast(state: BattleState, attackerId: string, d
   const counter = d.canAttack ? `Counterattack: ${d.name} can return a strike.`
     : deterministic?.strikes[0].targetHpAfter === 0 ? `No counterattack: ${d.name} falls to the opening strike.`
       : `No counterattack: ${d.weaponName} cannot attack at range ${forecast.range}.`;
-  const followup = a.followUp || d.followUp ? `Follow-up: ${(a.followUp ? a : d).name} can strike again.`
+  const conditional = a.conditionalFollowUp ? a : d.conditionalFollowUp ? d : undefined;
+  const followup = conditional ? `Conditional follow-up: ${conditionalCopy(conditional)}` : a.followUp || d.followUp ? `Follow-up: ${(a.followUp ? a : d).name} can strike again.`
     : "No follow-up: speed, range, remaining weapon uses or an early defeat prevent a second attack.";
   const order: PrecombatForecast["order"] = [];
   if (deterministic) {
@@ -96,7 +111,8 @@ export function buildPrecombatForecast(state: BattleState, attackerId: string, d
   } else {
     order.push({ role: "initial", text: `${a.name} attacks ${d.name}.` });
     if (d.canAttack) order.push({ role: "counter", text: `${d.name} counters if still able to fight.` });
-    if (a.followUp || d.followUp) order.push({ role: "followup", text: `${(a.followUp ? a : d).name} attacks again if both units survive.` });
+    if (conditional) order.push({role:"followup",text:conditionalCopy(conditional)});
+    else if (a.followUp || d.followUp) order.push({ role: "followup", text: `${(a.followUp ? a : d).name} attacks again if both units survive.` });
   }
   return {
     model: forecast.model, attacker: a, defender: d, range: forecast.range, counter, followup, order,
@@ -116,6 +132,7 @@ export function buildOriginalPrecombatForecast(state: GameState, attackerId: str
     const weapon = getEquippedWeapon(state, id), terrain = terrainAt(state, unit.position);
     const canAttack = facts.canCounter && facts.attackCount > 0;
     const pairSize = weapon?.brave ? 2 : 1;
+    const conditional = conditionalLastUse(facts, weapon, unit.equippedItemId ? state.itemInstances[unit.equippedItemId].uses : undefined);
     const range = !weapon ? "—" : weapon.range.length > 1 && weapon.range.every((value, index) => value === weapon.range[0] + index)
       ? `${weapon.range[0]}–${weapon.range.at(-1)}` : weapon.range.join(", ");
     return {
@@ -125,6 +142,7 @@ export function buildOriginalPrecombatForecast(state: GameState, attackerId: str
       hit: canAttack ? facts.hit : null, crit: canAttack ? facts.crit : null,
       attackSpeed: facts.attackSpeed, attackCount: facts.attackCount, canAttack,
       followUp: canAttack && facts.followUp && facts.attackCount > pairSize,
+      ...(conditional ? {conditionalFollowUp:true} : {}),
       range, uses: weapon && unit.equippedItemId ? `${state.itemInstances[unit.equippedItemId].uses}/${weapon.maxUses}` : "0",
       details: [
         ["STR / MAG / SKL", `${stats.str} / ${stats.mag} / ${stats.skl}`],
@@ -141,11 +159,13 @@ export function buildOriginalPrecombatForecast(state: GameState, attackerId: str
   const attacker = side(attackerId, forecast.attacker), defender = side(defenderId, forecast.defender);
   const order: PrecombatForecast["order"] = [{ role: "initial", text: `${attacker.name} attacks ${defender.name}.` }];
   if (defender.canAttack) order.push({ role: "counter", text: `${defender.name} counters if still able to fight.` });
-  if (attacker.followUp || defender.followUp) order.push({ role: "followup", text: `${(attacker.followUp ? attacker : defender).name} attacks again if both units survive.` });
+  const conditional = attacker.conditionalFollowUp ? attacker : defender.conditionalFollowUp ? defender : undefined;
+  if (conditional) order.push({role:"followup",text:conditionalCopy(conditional)});
+  else if (attacker.followUp || defender.followUp) order.push({ role: "followup", text: `${(attacker.followUp ? attacker : defender).name} attacks again if both units survive.` });
   return {
     model: "fe7", attacker, defender, range: forecast.range, order,
     counter: defender.canAttack ? `Counterattack: ${defender.name} can return a strike.` : `No counterattack: ${defender.weaponName} cannot attack at range ${forecast.range}.`,
-    followup: attacker.followUp || defender.followUp ? `Follow-up: ${(attacker.followUp ? attacker : defender).name} can strike again.`
+    followup: conditional ? `Conditional follow-up: ${conditionalCopy(conditional)}` : attacker.followUp || defender.followUp ? `Follow-up: ${(attacker.followUp ? attacker : defender).name} can strike again.`
       : "No follow-up: speed, range or remaining weapon uses prevent a second attack.",
     explanation: "HIT uses the original two-roll check. CRIT is the chance after a hit; a critical deals ×3 damage. Damage is per normal hit. A defeat or broken weapon can stop later attacks."
   };

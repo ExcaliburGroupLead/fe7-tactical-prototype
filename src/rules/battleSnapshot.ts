@@ -80,7 +80,11 @@ export function validateBattleSnapshot(value: unknown, template: GameState, vali
   for (const unit of Object.values(battle.units)) {
     if (unit.carriedBy) {
       const carrier = battle.units[unit.carriedBy];
-      requireOriginal(carrier.rescuedUnitId === unit.id && !carrier.carriedBy && !unit.rescuedUnitId && carrier.stats.hp > 0 && unit.stats.hp > 0 && carrier.faction === unit.faction, "Original carrier/passenger links disagree.");
+      // Rescue admits player/NPC allies. This relationship check does not
+      // change each unit's strict trusted-template faction identity above.
+      const alliedFactions = carrier.faction !== "neutral" && (carrier.faction === unit.faction ||
+        carrier.faction === "player" && unit.faction === "npc" || carrier.faction === "npc" && unit.faction === "player");
+      requireOriginal(carrier.rescuedUnitId === unit.id && !carrier.carriedBy && !unit.rescuedUnitId && carrier.stats.hp > 0 && unit.stats.hp > 0 && alliedFactions, "Original carrier/passenger links disagree.");
     }
     if (unit.rescuedUnitId) requireOriginal(battle.units[unit.rescuedUnitId].carriedBy === unit.id, "Original rescue link has no passenger.");
   }

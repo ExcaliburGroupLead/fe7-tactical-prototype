@@ -102,7 +102,7 @@ function renderPanel() {
   const unit = state.units[selectedId ?? inspectedId ?? ""];
   const headings = { idle: "Company", move: "Movement", command: "Commands", weapons: "Weapons", target: "Attack Target", forecast: "Combat Forecast", items: "Inventory", staff: "Heal Target", canto: "Canto", "canto-command": "Canto Commands",
     "trade-target": "Trade Partner", "trade-own": "Offer Item", "trade-other": "Receive Item", "trade-confirm": "Confirm Trade",
-    "rescue-target": "Rescue Ally", "rescue-confirm": "Confirm Rescue", "drop-target": "Drop Destination", "drop-confirm": "Confirm Drop", "take-target": "Choose Carrier", "take-confirm": "Confirm Take", "give-target": "Choose Receiver", "give-confirm": "Confirm Give" };
+    "rescue-target": "Rescue Ally", "rescue-confirm": "Confirm Rescue", "drop-target": "Drop Destination", "drop-confirm": "Confirm Drop", "take-target": "Choose Carrier", "take-confirm": "Confirm Take", "give-target": "Choose Receiver", "give-confirm": "Confirm Give", "promotion-confirm": "Confirm Promotion" };
   document.querySelector("#panel-title")!.textContent = headings[mode];
   panel.replaceChildren();
   if (unit && isOnMap(unit)) {

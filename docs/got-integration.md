@@ -8,6 +8,52 @@ The viewport grid, direct movement, paired forecast, turns, on-screen dialogue,
 portraits, distinct narration and Journal are implemented. Accepted heads and
 remaining gates are separated below; no older test pass accepts later code.
 
+### Current cross-machine handoff
+
+This section supersedes the historical checkpoint and estimate text below.
+Work now continues in stacked draft [PR #7](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/pull/7)
+on `codex/condition-evidence-continuation`; PRs #4–#6 remain frozen.
+
+- **PR #4, playable slice:** frozen `28af47530bc3b921ba22fe38a77e4953808d0eec`
+  passed all 158 actual source/package browser cases and all nine reference
+  observers. Its exact artifact and native-input evidence is retained in the
+  [tactical](reference/pr4-tactical-acceptance-28af475-2026-11-08.md),
+  [story/tower](reference/pr4-story-tower-acceptance-28af475-2026-11-08.md) and
+  [reference](reference/fe7-final-slice-reference-2026-11-08.md) records.
+- **PR #5, promotion:** repaired frozen `7e1d5a6d32de57e6b4ca1dfed048d557e408b880`
+  passed 1,640 isolated units, 203 report/gate tests, types/build and all nine
+  exact-head reference observers. Its browser attempts failed before runner
+  allocation; repaired-head native acceptance is still unexecuted.
+- **PR #6, phase completion:** frozen `2527b51a36c4952582b6537a34a16f7a81a0792f`
+  (local `3185f9f`) passes 1,786 isolated units / 113 files, 340 Node gates,
+  TypeScript and normal/release/visual builds, with a guarded 142-file release.
+  Atomic completion, detached save-first phase receipts and the bounded Journal
+  are implemented. Both synthetic model corrections and bounded source reports
+  are independently reviewed. Synthetic checks do not prove a real reader or
+  observed FE7 schedule; pool/trampoline bindings remain unresolved.
+  Frozen-head reference run `42463787146` and browser run `42463787164`
+  failed before allocation, with zero steps; final native/package/reference
+  acceptance remains open. No account/service cause is verified.
+- **PR #7, independent correctness work:** reviewed implementation
+  `5edbf31775b5a3fee4fdbc1ea60e8be4689340af` fixes fixed-v1/tower precommit
+  validation and misleading completion copy after failed/protected saving.
+  The constructor compatibility regression found during review is corrected
+  without changing the existing fixture or validator. Independent review passes
+  499 focused guard/compatibility tests and 25 isolated completion-copy cases.
+  Complete isolated checks at `c5728517` pass 1,829 units, 340 Node gates,
+  TypeScript, all three builds and portrait checks. Actual CI/browser/reference
+  acceptance remains blocked. No alternative permitted browser route has been
+  established.
+
+Use [the continuation record](CONDITION-EVIDENCE-CONTINUATION.md) for current
+scope, blockers and restart steps. Full exact-head source/package native-input,
+PNG/hash/security and all-nine reference acceptance remain mandatory. No blind
+retry, account/settings change, new observer or broader reference acquisition
+is authorized. The playable slice is an automated checkpoint, not full engine
+or campaign completion. Tutorial treatment, private hosting, rights/access and
+physical Mac/Safari/mobile checks remain separate gates. No reliable completion
+estimate is available until the execution blocker is understood.
+
 ## Frozen playable-slice candidate
 
 After Take eligibility correction758e8e3, freeze this PR4 candidate for full
