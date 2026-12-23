@@ -166,3 +166,10 @@ controller's forecast left its battle state untouched. All 12 level-design unit 
 release build/package passed. The production ZIP is byte-identical to the
 prior receipt (`2c8c33838aed461dfd02e337f0d6f9da1e7098759ad310aad45ab83e726ffeb9`)
 and excludes the dev route. No hosted build or physical-device claim.
+
+
+## December 23 owner decision and named graybox
+
+Owner selected all four must escape: Catelyn, Bronn, Tyrion, Morrec. The development preview uses existing reference fixtures only (including an independent copied stock axe for Tyrion and two-tile bow for Morrec), not final class/stats or art. Defeating all enemies or escaping only Catelyn does not win. Each unit commits an Escape separately; a required defeat fails the preview and Reset starts a clean scenario. No permanent-loss behavior, campaign integration, production save or release adoption is implied.
+
+The preview keeps the selected forecast defender highlighted independently of interactive targets, places forecast and command panels next to a height-bounded map on short landscape screens, and exposes a named exit-blocked cue after Wait. The new test covers occupying the exit, waiting, the blocked ally, and same-square Escape on the next player turn without losing ownership of the exit. Browser assertions now cover the viewport bounds, marker, forecast rows, and named four-person departure route. Local overlay verification: all 13 level-design unit cases and TypeScript passed. The installed Chromium launcher could not find its native executable, so updated browser cases and physical devices are unverified. This is a dev-only preview using the shared engine; no campaign saves or shipping path changed.

@@ -13,18 +13,27 @@ const layout = [
 ];
 const legend: Record<string, string> = { "#": "wall", ".": "plains", f: "forest", ">": "plains" };
 export const HIGH_ROAD_EXIT: Readonly<Position> = { x: 7, y: 2 };
-export const HIGH_ROAD_PARTY = ["traveler", "escort", "bow"] as const;
+export const HIGH_ROAD_PARTY = ["traveler", "escort", "axe", "bow"] as const;
 type PartyId = typeof HIGH_ROAD_PARTY[number];
 
 export function createHighRoad(): GameState {
   const base = createReferenceScenario();
   const units: Record<string, Unit> = {};
   function place(template: string, id: string, name: string, x: number, y: number) {
-    units[id] = { ...base.units[template], id, name, position: { x, y } };
+    units[id] = { ...structuredClone(base.units[template]), id, name, position: { x, y } };
   }
-  place("lord", "traveler", "Traveler", 1, 2);
-  place("knight", "escort", "Sword escort", 2, 2);
-  place("archer", "bow", "Bow escort", 1, 3);
+  place("lord", "traveler", "Catelyn", 1, 2);
+  place("knight", "escort", "Bronn", 2, 2);
+  place("archer", "bow", "Morrec", 1, 3);
+  place("bandit", "axe", "Tyrion", 0, 3);
+  // Named graybox only: inherit stock axe stats and class, not final character balance.
+  const axe = units.axe;
+  axe.faction = "player";
+  delete axe.ai;
+  const axeId = "high-road-tyrion-iron-axe";
+  base.itemInstances[axeId] = { ...base.itemInstances[axe.equippedItemId!], id: axeId };
+  axe.inventory = [axeId];
+  axe.equippedItemId = axeId;
   place("bandit", "raider-north", "North raider", 5, 1);
   place("armor", "raider-road", "Road raider", 5, 3);
   units["raider-road"].ai = { profile: "attack-in-range" };

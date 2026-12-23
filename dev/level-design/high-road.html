@@ -12,9 +12,12 @@
   <p>Development graybox. No game progress is saved.</p>
   <p id="unavailable">Playable only in the development server.</p>
   <section id="play" hidden>
-    <p><strong>Objective: Get Catelyn’s party to safety.</strong> Move each blue token to the marked east exit, then choose <strong>Escape</strong>. Defeating the raiders alone does not win.</p>
+    <p class="objective"><strong>Objective: Get Catelyn’s party to safety.</strong> Catelyn, Bronn, Tyrion and Morrec must all escape. Move each blue token to the marked east exit, then choose <strong>Escape</strong>. Defeating the raiders alone does not win.</p>
     <p id="status" role="status" aria-live="polite"></p>
+    <div class="battle-layout">
     <div id="board" role="group" aria-label="High Road tactical map"></div>
+    <div class="battle-controls">
+    <div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <div id="commands" role="group" aria-label="Battle commands">
       <button id="back" type="button">Back</button>
       <button id="wait" type="button">Wait</button>
@@ -24,8 +27,9 @@
       <button id="end" type="button">End turn</button>
       <button id="reset" type="button">Reset preview</button>
     </div>
-    <div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
-    <p class="legend">T traveler · S sword escort · B bow escort · R raider · X exit · ♣ forest · # cliff. Bow targets at two tiles, not adjacent.</p>
+    </div>
+    </div>
+    <p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec · R raider · X exit · ♣ forest · # cliff. Bow targets at two tiles, not adjacent.</p>
   </section>
 </main>
 <script type="module" src="./high-road.ts"></script>

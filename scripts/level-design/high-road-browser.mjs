@@ -32,14 +32,21 @@ const forecastCase = async (page, activate, ranged = false) => {
     assert.match(await forecast.innerText(), new RegExp(`Range ${ranged ? 2 : 1}`, "i"));
     assert.equal(expected.defender.canCounter, !ranged);
     assert.equal(await forecast.getByText(row(ranged ? "Road raider" : "North raider", expected.defender), { exact: true }).count(), 1, "Defender must show its own engine values or No counter");
-    assert.equal(await forecast.getByText(row(ranged ? "Bow escort" : "Sword escort", expected.attacker), { exact: true }).count(), 1, "Attacker must show its own engine values");
+    assert.equal(await forecast.getByText(row(ranged ? "Morrec" : "Bronn", expected.attacker), { exact: true }).count(), 1, "Attacker must show its own engine values");
     assert.equal(await page.locator("#confirm").isEnabled(), true);
+    assert.equal(await tile(side[2]).getAttribute("aria-disabled"), "true");
+    assert.match(await tile(side[2]).getAttribute("class"), /forecast-target/);
+    for (const selector of ["#forecast p:nth-child(2)", "#forecast p:nth-child(3)", "#back", "#confirm"]) {
+      const bounds = await page.locator(selector).boundingBox();
+      const viewport = page.viewportSize();
+      assert.ok(bounds && viewport && bounds.y >= 0 && bounds.y + bounds.height <= viewport.height, `${selector} outside viewport`);
+    }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   };
   await activate(side[0], tile(side[0]));
   await activate(side[1], tile(side[1]));
   const readBoard = () => page.locator("#board button").evaluateAll(nodes =>
-    nodes.map(n => [n.textContent, n.getAttribute("aria-label").split(", attack target")[0]]));
+    nodes.map(n => [n.textContent, n.getAttribute("aria-label").split(/, (attack target|forecast defender)/)[0]]));
   const board = await readBoard();
   await activate("attack", page.locator("#attack"));
   await activate(side[2], tile(side[2]));
@@ -104,29 +111,44 @@ try {
     await wait("C3", "F3");
     await wait("B3", "E3");
     await wait("B4", "D4");
+    await wait("A4", "C3");
     await move("F3", "H3");
-    await atExit("Sword escort", 0);
+    await atExit("Bronn", 0);
     await reach("wait", "Shift+Tab");
     await reach("back", "Shift+Tab");
     await key("Enter");
     assert.equal(await status.getAttribute("data-escaped"), "0");
-    assert.match(await tile("F3").getAttribute("aria-label"), /Sword escort/);
+    assert.match(await tile("F3").getAttribute("aria-label"), /Bronn/);
     await enter("H3");
-    await atExit("Sword escort", 0);
+    await atExit("Bronn", 0);
     await key("Enter");
-    await departed(1, "E3");
+    await departed(1, "C3");
+    await move("C3", "H3");
+    await atExit("Tyrion", 1);
+    await key("Enter");
+    await departed(2, "E3");
     await move("E3", "H3");
-    await atExit("Traveler", 1);
+    await atExit("Catelyn", 2);
     await key("Enter");
-    await departed(2, "D4");
+    await departed(3, "D4");
     await move("D4", "H3");
-    await atExit("Bow escort", 2);
+    await atExit("Morrec", 3);
     await key("Enter");
-    await departed(3, "reset");
+    await departed(4, "reset");
     assert.equal(await status.getAttribute("data-outcome"), "escaped");
     assert.match(await tile("F2").getAttribute("aria-label"), /North raider/);
     console.log("PASS keyboard-only: two-sided melee forecast and no-counter bow, Back/reselect, ordinary Wait, explicit Escape cue/focus, tentative arrival and Back, one departure per activation, next unit and final Reset focus");
   } finally { await keyboardPage.close(); }
+  for (const viewport of [{width:320,height:568},{width:844,height:390}]) {
+    const page = await browser.newPage({ viewport, hasTouch: true });
+    try {
+      await page.goto(origin + "/dev/level-design/high-road.html");
+      await forecastCase(page, (_, loc) => loc.tap());
+      await page.locator("#reset").tap();
+      await forecastCase(page, (_, loc) => loc.tap(), true);
+      console.log(`PASS ${viewport.width}×${viewport.height}: visible two-sided forecast and controls`);
+    } finally { await page.close(); }
+  }
   for (const hasTouch of [false, true]) {
     const context = await browser.newContext({ hasTouch, viewport: hasTouch ? { width: 320, height: 640 } : { width: 1100, height: 850 } });
     await context.addInitScript(() => {
@@ -166,13 +188,14 @@ try {
     // Explicit no-counter control, then commit the real range-two bow attack.
     await forecastCase(page, (_, loc) => tap(loc), true);
     await cmd("confirm");
-    assert.match(await status.innerText(), /Bow escort (dealt|missed)/);
+    assert.match(await status.innerText(), /Morrec (dealt|missed)/);
     await cmd("reset");
 
     // A committed movement alone isn't Escape; moving to the exit is tentative.
     await wait("C3", "F3");
     await wait("B3", "E3");
     await wait("B4", "D4");
+    await wait("A4", "C3");
     await move("F3", "H3");
     assert.equal(await escaped(), "0");
     assert.equal(await page.locator("#escape").isEnabled(), true);
@@ -189,6 +212,10 @@ try {
     await move("D4", "H3");
     await cmd("escape");
     assert.equal(await escaped(), "3");
+    assert.equal(await outcome(), "in-progress");
+    await move("C3", "H3");
+    await cmd("escape");
+    assert.equal(await escaped(), "4");
     assert.equal(await outcome(), "escaped");
     assert.match(await tile("F2").getAttribute("aria-label"), /North raider/);
     assert.equal(await page.locator("#end").isDisabled(), true);
@@ -211,7 +238,7 @@ try {
     assert.equal(await outcome(), "in-progress");
     assert.equal(await escaped(), "0");
     assert.deepEqual(errors, []);
-    console.log(`PASS ${hasTouch ? "320px emulated touch" : "desktop pointer"}: both forecast sides, ranged attack, cancel, all three escapes, enemy-phase defeat, storage isolation`);
+    console.log(`PASS ${hasTouch ? "320px emulated touch" : "desktop pointer"}: both forecast sides, ranged attack, cancel, all four escapes, enemy-phase defeat, storage isolation`);
     await context.close();
   }
 } finally {

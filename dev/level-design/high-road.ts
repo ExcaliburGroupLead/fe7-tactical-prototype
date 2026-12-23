@@ -16,7 +16,7 @@ function boot() {
   const commands = ["back", "wait", "attack", "escape", "confirm", "end", "reset"] as const;
   type Command = typeof commands[number];
   const key = (x: number, y: number) => `${String.fromCharCode(65 + x)}${y + 1}`;
-  const token: Record<string, string> = { traveler: "T", escort: "S", bow: "B" };
+  const token: Record<string, string> = { traveler: "C", escort: "B", axe: "T", bow: "M" };
   let note = "";
   let recorded = "";
 
@@ -37,7 +37,10 @@ function boot() {
 
   const actions: Record<Command, () => void> = {
     back: () => battle.cancel(),
-    wait: () => { battle.execute({ type: "wait", unitId: battle.selectedId! }); },
+    wait: () => { const atExit = scenario.canEscape(); const name = battle.state.units[battle.selectedId!].name;
+      battle.execute({ type: "wait", unitId: battle.selectedId! });
+      if (atExit) note = `${name} spent their action and still blocks the exit. Escape on their next available turn.`;
+    },
     attack: () => battle.chooseWeapon(battle.state.units[battle.selectedId!].equippedItemId!),
     escape: () => scenario.escape(),
     confirm: () => {
@@ -87,12 +90,13 @@ function boot() {
       const exit = x === HIGH_ROAD_EXIT.x && y === HIGH_ROAD_EXIT.y;
       const reachable = move.has(positionKey(point));
       const target = !!u && targets.includes(u.id);
+      const forecastTarget = mode === "forecast" && u?.id === battle.targetId;
       const allowed = active && ((mode === "idle" && !!u && u.faction === "player" && canControl(u)) || reachable || target);
       el.textContent = u ? (token[u.id] ?? "R") : exit ? "X" : tile.terrainId === "forest" ? "♣" : tile.terrainId === "wall" ? "#" : "·";
       el.className = [tile.terrainId, exit ? "exit" : "", u ? `unit-${u.faction}` : "", u?.hasActed ? "spent" : "",
-        reachable ? "reachable" : "", target ? "target" : ""].filter(Boolean).join(" ");
+        reachable ? "reachable" : "", target ? "target" : "", forecastTarget ? "forecast-target" : ""].filter(Boolean).join(" ");
       el.setAttribute("aria-label", [key(x, y), exit ? "Exit" : tile.terrainId,
-        u ? `${u.name}, HP ${u.stats.hp}` : "", reachable ? "reachable" : "", target ? "attack target" : ""].filter(Boolean).join(", "));
+        u ? `${u.name}, HP ${u.stats.hp}` : "", reachable ? "reachable" : "", target ? "attack target" : "", forecastTarget ? "forecast defender" : ""].filter(Boolean).join(", "));
       el.setAttribute("aria-disabled", String(!allowed));
       el.tabIndex = allowed ? 0 : -1;
     }));
@@ -107,6 +111,7 @@ function boot() {
     set("end", active && mode === "idle");
     const f = battle.forecast();
     forecast.hidden = !f;
+    get("play").classList.toggle("forecast-open", !!f);
     forecast.replaceChildren();
     if (f) {
       const range = document.createElement("p");
@@ -129,6 +134,8 @@ function boot() {
     const outcome = scenario.outcome();
     status.dataset.outcome = outcome;
     status.dataset.escaped = String(escaped);
+    const exitOccupant = unitAt(state, HIGH_ROAD_EXIT);
+    const blockedExit = exitOccupant && !canEscape ? `${exitOccupant.name} blocks the exit${exitOccupant.hasActed ? " and has spent their action" : ""}.` : "";
     const commandCue = canEscape && selected
       ? `${selected.name} reached the east exit. Choose Escape to depart, or Back to cancel this move.`
       : "Choose a command. Back cancels this move.";
@@ -137,6 +144,6 @@ function boot() {
       [`Turn ${state.turn} · escaped ${escaped}/${HIGH_ROAD_PARTY.length}.`,
         note || (mode === "command" ? commandCue : mode === "target" ? (targets.length ? "Choose a highlighted target." : "No targets in weapon range. Choose Back.") :
         mode === "forecast" ? "Review and confirm the forecast." : mode === "move" ? "Choose a reachable tile." : "Select a blue party member."),
-        recorded].filter(Boolean).join(" ");
+        blockedExit, recorded].filter(Boolean).join(" ");
   }
 }

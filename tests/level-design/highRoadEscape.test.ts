@@ -21,17 +21,21 @@ describe("High Road dev escape preview", () => {
     const s = createHighRoad(), ref = createReferenceScenario();
     expect(s.units.traveler.stats).toEqual(ref.units.lord.stats);
     expect(s.units.bow.stats).toEqual(ref.units.archer.stats);
+    expect(s.units.axe.stats).toEqual(ref.units.bandit.stats);
+    expect(s.units.axe.equippedItemId).not.toEqual(s.units["raider-north"].equippedItemId);
+    expect(HIGH_ROAD_PARTY.map(id => s.units[id].name)).toEqual(["Catelyn", "Bronn", "Tyrion", "Morrec"]);
     expect(s.itemDefinitions.ironBow).toEqual(ref.itemDefinitions.ironBow);
     expect(s.map.tiles[HIGH_ROAD_EXIT.y][HIGH_ROAD_EXIT.x].terrainId).toBe("plains");
     expect(s.requiredUnitIds).toEqual(HIGH_ROAD_PARTY);
   });
 
-  it("refuses invalid, previewed or canceled exits; all three explicit exits win", () => {
+  it("refuses invalid, previewed or canceled exits; all four explicit exits win", () => {
     const s = new HighRoadEscape();
     expect(() => s.escape()).toThrow();
     wait(s, "escort", 5, 2);
     wait(s, "traveler", 4, 2);
     wait(s, "bow", 3, 3);
+    wait(s, "axe", 2, 2);
     nextPlayer(s);
     move(s, "escort", 7, 2);
     expect(s.canEscape()).toBe(true);
@@ -51,12 +55,42 @@ describe("High Road dev escape preview", () => {
     move(s, "bow", 7, 2);
     s.escape();
     expect(s.escapedIds()).toEqual(["escort", "traveler", "bow"]);
+    expect(s.outcome()).toBe("in-progress");
+    move(s, "axe", 7, 2);
+    s.escape();
+    expect(s.escapedIds()).toEqual(["escort", "traveler", "bow", "axe"]);
     expect(s.outcome()).toBe("escaped");
     expect(s.battle.state.units["raider-north"].stats.hp).toBeGreaterThan(0);
     s.reset();
     expect(s.escapedIds()).toEqual([]);
     expect(s.battle.state.units.escort).toBeDefined();
     expect(s.outcome()).toBe("in-progress");
+  });
+
+  it("Wait at the marked exit blocks the lane until the same unit escapes next turn", () => {
+    const s = new HighRoadEscape();
+    for (const unit of Object.values(s.battle.state.units)) if (unit.faction === "enemy") unit.stats.hp = 0;
+    wait(s, "escort", 5, 2);
+    wait(s, "traveler", 4, 2);
+    wait(s, "bow", 3, 3);
+    wait(s, "axe", 2, 2);
+    nextPlayer(s);
+    move(s, "escort", 7, 2);
+    expect(s.canEscape()).toBe(true);
+    s.battle.execute({ type: "wait", unitId: "escort" });
+    expect(s.escapedIds()).toEqual([]);
+    expect(s.battle.state.units.escort.position).toEqual(HIGH_ROAD_EXIT);
+    select(s, "traveler");
+    expect(() => s.battle.clickTile(HIGH_ROAD_EXIT)).toThrow();
+    s.battle.cancel();
+    s.battle.endPhase();
+    nextPlayer(s);
+    move(s, "escort", 7, 2);
+    expect(s.canEscape()).toBe(true);
+    s.escape();
+    expect(s.escapedIds()).toEqual(["escort"]);
+    move(s, "traveler", 7, 2);
+    expect(s.canEscape()).toBe(true);
   });
 
   it("never treats defeating all enemies as an escape", () => {

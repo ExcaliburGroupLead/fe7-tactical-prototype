@@ -23,3 +23,31 @@ button:focus-visible { outline: 3px solid #f8d94b; outline-offset: 1px; position
 #forecast p { margin: 3px 0; }
 .legend { font-size: .88rem; }
 @media (max-width: 355px) { #board button { min-height: 34px; } }
+
+#board .forecast-target { box-shadow: inset 0 0 0 3px #ffd56b; }
+.battle-controls { min-width: 0; }
+@media (max-width: 420px) {
+  main { width: calc(100% - 16px); margin: 5px auto; }
+  h1 { font-size: 1.3rem; }
+  p { margin: 4px 0; }
+  .objective, .legend { font-size: .78rem; line-height: 1.3; }
+  #status, #forecast { font-size: .82rem; line-height: 1.3; }
+  #board { gap: 2px; }
+  #board button { min-height: 0; }
+  #commands { margin-top: 4px; gap: 4px; }
+  #commands button { min-height: 36px; padding: 3px 7px; font-size: .82rem; }
+  .forecast-open #commands button:disabled { display: none; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  main { width: calc(100% - 16px); max-width: 900px; margin: 5px auto; }
+  h1 { font-size: 1.15rem; }
+  p { margin: 3px 0; }
+  .objective, .legend, #status { font-size: .76rem; line-height: 1.25; }
+  .battle-layout { display: grid; grid-template-columns: minmax(0, min(52vw, calc((100dvh - 120px) * 4 / 3))) 1fr; gap: 10px; align-items: start; }
+  #board { gap: 2px; }
+  #board button { min-height: 0; font-size: .8rem; }
+  #commands { margin-top: 4px; gap: 4px; }
+  #commands button { min-height: 36px; padding: 4px 6px; font-size: .8rem; }
+  #forecast { font-size: .85rem; line-height: 1.3; margin-block: 0 4px; }
+  .forecast-open #commands button:disabled { display: none; }
+}
