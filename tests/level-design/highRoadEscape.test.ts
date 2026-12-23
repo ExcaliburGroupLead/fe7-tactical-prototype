@@ -100,9 +100,30 @@ describe("High Road dev escape preview", () => {
     expect(s.outcome()).toBe("in-progress");
   });
 
-  it("uses the engine's real defeat condition for a party member still on the map", () => {
+  it("commits a named two-sided forecast once and refuses a second confirmation", () => {
     const s = new HighRoadEscape();
-    s.battle.state.units.traveler.stats.hp = 0;
+    move(s, "escort", 5, 2);
+    const itemId = s.battle.state.units.escort.equippedItemId!;
+    s.battle.chooseWeapon(itemId);
+    s.battle.clickTile({ x: 5, y: 1 });
+    const before = JSON.stringify(s.battle.state);
+    expect(s.battle.forecast()).toBeDefined();
+    expect(JSON.stringify(s.battle.state)).toEqual(before);
+    s.battle.cancel();
+    expect(JSON.stringify(s.battle.state)).toEqual(before);
+    s.battle.clickTile({ x: 5, y: 1 });
+    const usesBefore = s.battle.state.itemInstances[itemId].uses;
+    s.battle.confirmCombat();
+    expect(s.battle.state.itemInstances[itemId].uses).toBeLessThan(usesBefore);
+    const committed = JSON.stringify(s.battle.state);
+    expect(() => s.battle.confirmCombat()).toThrow();
+    expect(JSON.stringify(s.battle.state)).toEqual(committed);
+    expect(s.escapedIds()).toEqual([]);
+  });
+
+  it.each(HIGH_ROAD_PARTY)("uses the engine defeat condition for %s still on the map", (id) => {
+    const s = new HighRoadEscape();
+    s.battle.state.units[id].stats.hp = 0;
     expect(evaluateObjective(s.battle.state)).toHaveProperty("defeat");
     expect(s.outcome()).toBe("defeat");
     expect(() => s.escape()).toThrow();
