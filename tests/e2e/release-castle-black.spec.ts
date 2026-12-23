@@ -1,6 +1,9 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { test } from "./localChrome";
 import { TIMELINE } from "../../src/got-prologue/model";
+import { TIMELINE as WOLVES_TIMELINE } from "../../src/got-wolves/model";
+import { DIRECTED_PASSAGES } from "../../src/got-secrets/story";
+import { CAMPAIGN_HANDOFF_KEY } from "../../src/got-story/crossroads";
 import { createTutorialCheckpoint, RELEASE_TUTORIAL_SAVE_KEY } from "../../src/got-prologue/tutorialPersistence";
 import { initialTutorialProgress } from "../../src/got-prologue/tutorial";
 import { directedPrologueCheckpoint, DIRECTED_PROLOGUE_KEY } from "../../src/got-prologue/directed";
@@ -459,3 +462,64 @@ for (const motion of ["no-preference", "reduce"] as const) {
     expect(receipts[0]).toEqual(receipts[1]);
   });
 }
+
+test("clean campaign reaches one High Road briefing and independent practice replay never rewinds it", async ({page, context}) => {
+  test.setTimeout(150_000);
+  await page.goto("/got-game.html");
+  expect(await snapshot(page, CAMPAIGN_HANDOFF_KEY)).toBeNull();
+  await activate(byName(page, "The Others Return · cutscene"));
+  const opening = page.frameLocator("#pov-prologue-frame");
+  await activate(opening.locator("#begin"));
+  for (const passage of TIMELINE) {
+    await expect(opening.locator("#dialogue-text")).toHaveText(passage.line.text);
+    await expect(opening.locator("#advance")).toBeEnabled({timeout:15000});
+    await activate(opening.locator("#advance"));
+  }
+  await activate(opening.getByRole("button",{name:"Continue to Wolves of Winterfell",exact:false}));
+  const story=page.frameLocator("#pov-story-frame");
+  await expect(story.locator("#begin")).toBeEnabled({timeout:20000});
+  await activate(story.locator("#begin"));
+  for (let i=0;i<WOLVES_TIMELINE.length;i++) {
+    await expect(story.locator("#passage-count")).toContainText(`${i+1} /`);
+    await expect(story.locator("#advance")).toBeEnabled({timeout:15000});
+    await activate(story.locator("#advance"));
+  }
+  await activate(story.locator("#story-continue"));
+  await expect(story.locator("body")).toHaveAttribute("data-tower-edition","directed");
+  await activate(story.locator("#begin"));
+  for (let i=0;i<DIRECTED_PASSAGES.length;i++) {
+    await expect(story.locator("#passage-count")).toContainText(`${i+1} /`);
+    await expect(story.locator("#advance")).toBeEnabled({timeout:15000});
+    await activate(story.locator("#advance"));
+  }
+  await activate(story.locator("#story-continue"));
+  for (const id of ["castle-tile-1-1","castle-tile-2-1","castle-wait","castle-tile-2-1","castle-tile-2-1","castle-attack","castle-tile-3-1","castle-confirm"]) await activate(page.getByTestId(id));
+  await expect(page.locator("#pov-combat")).toBeHidden();
+  await activate(page.getByTestId("castle-end-turn"));
+  await activate(page.getByTestId("castle-done"));
+  const scene = page.getByTestId("campaign-handoff");
+  await expect(scene).toHaveAttribute("data-campaign-stage","0");
+  await activate(page.getByTestId("campaign-next"));
+  await expect(scene).toContainText("Catelyn Stark · adapted dialogue");
+  await expect.poll(()=>scene.getByRole("img",{name:"Catelyn Stark"}).evaluate(p=>(p as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await activate(page.getByTestId("campaign-next"));
+  await activate(page.getByTestId("campaign-next"));
+  await expect(scene).toContainText("High Road · Ambush briefing");
+  await expect(scene).toContainText("Catelyn, Bronn, Tyrion and Morrec must each Escape");
+  const saved=await snapshot(page,CAMPAIGN_HANDOFF_KEY);
+  expect(JSON.parse(saved!).index).toBe(3);
+  for(const key of [...trialSlots,RELEASE_TUTORIAL_SAVE_KEY,"got-story:secrets-canonical:save:v1","got-story:secrets:save:v1"]) expect(await snapshot(page,key)).toBeNull();
+  const practice=await context.newPage();
+  await practice.goto("/got-game.html");
+  await activate(byName(practice,"Resume Castle Black tutorial"));
+  await activate(practice.getByTestId("castle-replay"));
+  expect(JSON.parse((await snapshot(practice,CASTLE_BLACK_KEY))!).index).toBe(0);
+  expect(await snapshot(practice,CAMPAIGN_HANDOFF_KEY)).toBe(saved);
+  await practice.close();
+  await page.reload();
+  await activate(byName(page,"Continue campaign"));
+  await expect(scene).toHaveAttribute("data-campaign-stage","3");
+  await expect(scene).toContainText("High Road · Ambush briefing");
+  expect(await snapshot(page,CAMPAIGN_HANDOFF_KEY)).toBe(saved);
+  for(const key of [...trialSlots,RELEASE_TUTORIAL_SAVE_KEY,"got-story:secrets-canonical:save:v1","got-story:secrets:save:v1"]) expect(await snapshot(page,key)).toBeNull();
+});
