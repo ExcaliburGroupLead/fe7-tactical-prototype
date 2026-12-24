@@ -208,3 +208,54 @@ canonical save context and request revision, applies the entire material plan
 once, and commits only after validating the candidate. Then implement browser
 presentation/commit confirmation and save/reload/UI acceptance. Existing
 Promotion Practice remains unchanged.
+
+## Neutral whole-state transaction rehearsal
+
+The [fixed promotion transaction boundary](../../src/rules/progression/fixedPromotionTransaction.ts)
+reuses the detached route/material planner and existing GameState/types, but
+does **not** register a GameAction or runtime progression profile. Its ephemeral
+holder contains the existing battle plus explicit test progress and revision; it
+is not a save schema. It rejects an existing Production FE7 progression state.
+The trusted caller must provide a whole-state validator, exact route/stat/item/
+rank/HP policy, explicit activation and action-finalization modes.
+
+Preparation checks source snapshot through the detached validator, current
+request revision/class, ordinary player availability, held promotion-item
+identity, cross-actor unique inventory ownership and bounded positive uses,
+existing class metadata and a supported activation. The narrow fixture rejects
+carry, status, hidden, fog/weather and committed activation paths rather than
+silently choosing their promotion rules. The explicit modes permit fresh-only
+or uncommitted movement and end-action or retain-action; a retained movement
+budget must remain valid. Material planning then creates a fully detached
+candidate, updates the actor, class history, consumed global item balance and
+revision, validates ownership and calls the supplied candidate validator.
+Commit recomputes from the holder's current state and publishes exactly one
+holder replacement only after validation, with an object/revision concurrency
+guard. The caller's result is detached from the published state. It never
+replays a preview or touches RNG, battle log or unrelated actors.
+
+[Eight synthetic transaction tests](../../tests/rules/fixed-promotion-transaction.test.ts)
+passed in native Node source replay: preview/commit/replay, preserved unrelated
+state, rejection on validator/ownership/phase/material failures, explicit
+activation/finalization and stale-holder controls. The tests exercise the
+identical kernel with a fixture validator; they do not claim the production
+save validator accepts changed classes or that a live campaign can promote.
+A real campaign adapter still needs its approved policy, authenticated
+catalog and whole-state save/context validator and user-visible controls.
+
+## Protected encounter mechanics evidence
+
+[Five protected-objective tests](../../tests/rules/protected-objective-reference.test.ts)
+pass in native source replay on the exact shared engine/controller source.
+There is no added objective or combat system. Stock required-unit IDs fail
+on dead NPCs *and* neutrals before a victory flag. Enemy AI can target a live
+NPC and commit ordinary combat, and NPC phase may Wait unarmed. A neutral
+unit is deliberately untargetable and receives no active phase; its protection
+is therefore a safety invariant, not a claim enemies can attack it. The raw
+forecast is arithmetic/range only, so the UI must gate selection on the shared
+controller targets or action validation, which reject neutral/friendly targets.
+A defend objective finishes only after the authored turn budget and a seize
+objective does not finish on rout. A scene-specific Secure/surrender outcome
+requires an explicit outer scene predicate that latches a committed outcome;
+it is not a stock surrender or hostage action. No map, roster, surrender,
+permadeath or story policy was adopted.
