@@ -740,7 +740,22 @@ test("chapter dialogue advances on scenery or text, keeps controls inert, distin
   }
 });
 
-base("private cinematic uses real portraits, forward-only input and a read-only journal", async ({page}) => {
+// The immutable launcher serves only its allowlist; this dev-only preview is
+// intentionally excluded. Scope the test by the verifier's established flag,
+// not by a missing DOM element or a skipped packaged-story suite.
+if (process.env.GOT_RELEASE_PACKAGE === "1") {
+  base("immutable release excludes the private King's Landing cinematic and source bundle", async ({page}) => {
+    await page.goto("/got-game.html");
+    await expect(page.locator("#pov-view")).toBeVisible();
+    await expect(page.locator("#review")).toHaveCount(0);
+    for (const path of ["/dev/story/kings-landing.html", "/src/got-story/kingsLanding/main.ts",
+      "/src/got-story/kingsLanding/story.ts", "/src/got-story/kingsLanding/style.css"]) {
+      const response = await page.request.get(path);
+      expect(response.status(), path).toBe(403);
+      expect(await response.text()).not.toContain("Private scene review");
+    }
+  });
+} else base("private cinematic uses real portraits, forward-only input and a read-only journal", async ({page}) => {
   const touch=Boolean(base.info().project.use.hasTouch);
   const use=(id:string)=>touch?page.locator(id).tap():page.locator(id).click();
   await page.goto("/dev/story/kings-landing.html");
