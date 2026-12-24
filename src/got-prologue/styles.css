@@ -82,3 +82,12 @@ dialog{max-height:calc(100dvh - 24px)}
   .tutorial-panel[data-forecast-dock=wide] button{margin:0}
 }
 
+
+/* A tall narrow archived clash has enough room for the full-width forecast
+   below the canvas even when the 12px faction legend wraps to two rows.
+   Reserve that lane for the entire clash, so opening/closing the forecast
+   does not move or resize the tactical board. Shorter views keep the existing
+   outline-aware overlay instead of squeezing the map or hiding controls. */
+@media(max-width:600px) and (min-height:620px){
+  body[data-tutorial-lesson=clash] #prologue-canvas{bottom:244px}
+}
