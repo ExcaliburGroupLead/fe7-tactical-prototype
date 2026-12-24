@@ -1,4 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
+import { captureStablePng } from "./stableCapture";
 import { test as base } from "./localChrome";
 import { LEGACY_STORY_KEY, TUTORIAL_KEY, tutorialCheckpoint as readTutorialCheckpoint } from "./prologueTutorial";
 
@@ -307,10 +309,23 @@ test("the encounter visual lab compares the same real forecast and resets withou
   await openForecast();
   const pose = await canvas.getAttribute("data-tutorial-waymar");
   const field = page.locator(".playfield");
-  const capture = (name: string) => field.screenshot({
-    path: test.info().outputPath(name), animations: "disabled", caret: "hide",
-    style: "#turn-transition { visibility: hidden !important }",
-  });
+  const capture = async (name: string) => {
+    const stable = await captureStablePng(async attempt => {
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      });
+      // Preserve every attempt for diagnosis. No expected image is provided
+      // to the guard; it only compares consecutive samples with one another.
+      return field.screenshot({
+        path: test.info().outputPath(name.replace(/\.png$/, `-settle-${attempt}.png`)),
+        animations: "disabled", caret: "hide",
+        style: "#turn-transition { visibility: hidden !important }",
+      });
+    });
+    await writeFile(test.info().outputPath(name), stable);
+    return stable;
+  };
   const hit = (locator: Locator) => locator.evaluate(element => {
     const { left, top, width, height } = element.getBoundingClientRect();
     return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
