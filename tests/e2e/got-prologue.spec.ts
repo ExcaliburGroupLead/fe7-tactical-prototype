@@ -577,3 +577,30 @@ for(const height of [650,844]) test(`narrow archived forecast preserves semantic
   await activate(back);await expect(forecast).toHaveCount(0);
   expect(await readTutorialCheckpoint(page,RELEASE_TUTORIAL_SAVE_KEY)).toEqual(checkpoint);
 });
+
+test("archived prologue confirmation reload cannot paint a disposed Phaser scene",async({browser,baseURL})=>{
+  test.setTimeout(90000);
+  const touch=Boolean(test.info().project.use.hasTouch);
+  const checkpoint=createTutorialCheckpoint(16,{approach:2,clash:0,endTurn:0,escape:0});
+  for(let run=0;run<4;run++){
+    const context=await browser.newContext({baseURL,viewport:{width:390,height:run%2?650:844},hasTouch:touch,isMobile:touch,reducedMotion:"reduce"});
+    const errors:string[]=[];
+    try{
+      const page=await context.newPage();page.on("pageerror",error=>errors.push(error.stack??error.message));
+      await page.addInitScript(({key,value})=>{if(window===window.top&&localStorage.getItem(key)===null)localStorage.setItem(key,value);},
+        {key:RELEASE_TUTORIAL_SAVE_KEY,value:JSON.stringify(checkpoint)});
+      const use=(locator:Locator)=>touch?locator.tap():locator.click();
+      await page.goto(PACKAGED_ARCHIVE_ENTRY);await use(button(page,"Resume archived White Walker tutorial"));await ready(page);
+      const chapter=story(page);
+      await use(chapter.getByRole("button",{name:"Waymar on the map"}));await use(chapter.getByRole("button",{name:"Other on the map"}));
+      await use(chapter.locator("#tutorial-confirm-attack"));
+      await expect(chapter.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
+      const committed=await raw(page,RELEASE_TUTORIAL_SAVE_KEY);expect(JSON.parse(committed!).tutorialProgress.clash).toBe(1);
+      await page.reload();await use(button(page,"Resume archived White Walker tutorial"));await ready(page);
+      await expect(chapter.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
+      expect(await raw(page,RELEASE_TUTORIAL_SAVE_KEY)).toBe(committed);
+      expect(errors,`archive unload/reload ${run+1}`).toEqual([]);
+      await page.close();expect(errors,`archive close ${run+1}`).toEqual([]);
+    }finally{await context.close();}
+  }
+});

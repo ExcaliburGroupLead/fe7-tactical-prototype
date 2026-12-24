@@ -132,7 +132,7 @@ export function createTutorialUI(options: TutorialUIOptions) {
     return null;
   }
   function restoreFocus(key: string, preferMap = false) {
-    if (panel.hidden || options.isPaused()) return;
+    if (disposed || panel.hidden || options.isPaused()) return;
     const same = key.startsWith("target:")
       ? anchors.find(anchor => anchor.button.dataset.tutorialTarget === key.slice(7))?.button
       : Array.from(panel.querySelectorAll<HTMLElement>("[id]")).find(node => node.id === key.slice(6));
@@ -154,6 +154,7 @@ export function createTutorialUI(options: TutorialUIOptions) {
     target?.focus({ preventScroll: true });
   }
   function render() {
+    if (disposed) return;
     const focused = focusKey();
     const returningFromPreview = focused === "panel:tutorial-back" &&
       !!panel.querySelector("#tutorial-forecast, #tutorial-wait, #tutorial-escape");
