@@ -62,8 +62,10 @@ let recovery = false;
 let autosaveBlocked = false;
 let aiTimer: ReturnType<typeof setTimeout> | undefined;
 let confirmation: (() => void) | undefined;
-let reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-try { const saved = localStorage.getItem("got-pov:reduced-motion:v1"); if (saved !== null) reducedMotion = saved === "true"; } catch { /* Use the system preference for this session. */ }
+const systemMotion=matchMedia("(prefers-reduced-motion: reduce)");
+let motionOverride:boolean|undefined;
+try { const saved=localStorage.getItem("got-pov:reduced-motion:v1"); if(saved==="true"||saved==="false")motionOverride=saved==="true"; } catch { /* Use system preference when storage is unavailable. */ }
+let reducedMotion=motionOverride??systemMotion.matches;
 // The standalone prologue's explicit ending link opens the same mechanics
 // view as the visible toolbar control. It does not grant story/game rewards.
 const entryUrl = new URL(location.href);
@@ -115,9 +117,9 @@ const root = document.querySelector<HTMLElement>("#got-pov")!;
 document.body.dataset.povRelease = String(isRelease);
 root.innerHTML = `
   <header class="pov-header"><p class="pov-eyebrow">${isRelease ? "A TACTICAL CAMPAIGN" : "SEPARATE GAME · DEVELOPMENT SLICE"}</p><h1>${isRelease ? "The Others Return" : "GoT proof-of-value"}</h1><p>${isRelease ? "Company Trials · three encounters, one company" : "The Others Return · tactical gameplay slice"}</p>
-    <div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">${isRelease ? "New game" : "New campaign"}</button><button id="pov-prologue">View prologue</button><button id="pov-journal">Journal</button>${isRelease ? '<button id="pov-home">Main menu</button><button id="pov-story-menu">Story & art</button>' : ""}</div>
+    ${isRelease ? '<button id="pov-compact-menu" type="button" aria-expanded="false" aria-controls="pov-header-actions">Menu</button>' : ""}<div id="pov-header-actions" class="pov-header-actions"><div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">${isRelease ? "New game" : "New campaign"}</button><button id="pov-prologue">View prologue</button><button id="pov-journal">Journal</button>${isRelease ? '<button id="pov-home">Main menu</button><button id="pov-story-menu">Story & art</button>' : ""}</div>
     ${isRelease ? '<button id="pov-help">How to play</button>' : ""}
-    <label class="pov-motion"><input id="pov-reduced-motion" type="checkbox"> Reduced motion</label>
+    <label class="pov-motion"><input id="pov-reduced-motion" type="checkbox"> Reduced motion</label></div>
   </header>
   <aside class="pov-content-note"><strong>Prologue: The Others Return</strong><p>${isRelease ? "Watch the White Walker prologue. Learn the controls at Castle Black; Company Trials are separate practice battles." : "Learn movement, previews, attacks, turns and escape in the White Walker prologue. Then lead a company through three connected tactical encounters. Squads and tuning are prototypes; story-cast assignments remain in development."}</p></aside>
   <nav id="pov-campaign-progress" aria-label="Tactical campaign progress"></nav>
@@ -168,6 +170,14 @@ root.querySelector("#pov-help")?.addEventListener("click", () => helpDialog?.sho
 root.querySelector("#pov-help-close")?.addEventListener("click", () => helpDialog?.close());
 const motionControl = root.querySelector<HTMLInputElement>("#pov-reduced-motion")!;
 motionControl.checked = reducedMotion;
+const compactMenu=root.querySelector<HTMLButtonElement>("#pov-compact-menu");
+const headerActions=root.querySelector<HTMLElement>("#pov-header-actions")!;
+const closeCompactMenu=(focus=false)=>{compactMenu?.setAttribute("aria-expanded","false");if(focus)compactMenu?.focus({preventScroll:true});};
+compactMenu?.addEventListener("click",event=>{
+  const open=compactMenu.getAttribute("aria-expanded")==="true";compactMenu.setAttribute("aria-expanded",String(!open));
+  if(!open&&event.detail===0)headerActions.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({preventScroll:true});
+});
+document.addEventListener("pointerdown",event=>{if(compactMenu?.getAttribute("aria-expanded")==="true"&&event.target instanceof Node&&!headerActions.contains(event.target)&&!compactMenu.contains(event.target))closeCompactMenu();});
 const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-combat-host")!, {
   onError: () => {
     root.querySelector("#pov-animation-error")!.textContent = "The action resolved, but its animation could not play. Your committed game state is preserved.";
@@ -188,12 +198,17 @@ const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-co
     });
   }
 });
-motionControl.addEventListener("change", () => {
-  reducedMotion = motionControl.checked;
-  try { localStorage.setItem("got-pov:reduced-motion:v1", String(reducedMotion)); } catch { /* The preference still applies in this session. */ }
+function syncMotion(){
+  reducedMotion=motionOverride??systemMotion.matches;motionControl.checked=reducedMotion;
   originalHost?.setReducedMotion(reducedMotion);
-  if (reducedMotion && combatPlayer.isPlaying()) combatPlayer.skip();
+  if(reducedMotion){cancelWalk();if(combatPlayer.isPlaying())combatPlayer.skip();}
+}
+motionControl.addEventListener("change",()=>{
+  motionOverride=motionControl.checked;
+  try{localStorage.setItem("got-pov:reduced-motion:v1",String(motionOverride));}catch{ /* The preference still applies in this session. */ }
+  syncMotion();
 });
+systemMotion.addEventListener("change",()=>{if(motionOverride===undefined)syncMotion();});
 
 function paragraph(parent: HTMLElement, text: string, className = ""): HTMLParagraphElement {
   const node = document.createElement("p"); node.textContent = text; node.className = className; parent.append(node); return node;
@@ -429,6 +444,9 @@ function back() {
   else clearControl();
 }
 document.addEventListener("keydown", event => {
+  if(event.key==="Escape"&&compactMenu?.getAttribute("aria-expanded")==="true"&&getComputedStyle(compactMenu).display!=="none"){
+    event.preventDefault();event.stopImmediatePropagation();closeCompactMenu(true);return;
+  }
   if (isRelease) keyboardInput = true;
   if (event.key === "Escape" && combatPlayer.isPlaying() && (canonicalMode || storyChapter === "castle-black" || storyChapter === "high-road" || storyChapter === "wolfswood-rescue")) {
     event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); return;
@@ -848,7 +866,7 @@ function renderHome() {
 }
 
 function render() {
-  cancelWalk();
+  closeCompactMenu();cancelWalk();
   const playing = combatPlayer.isPlaying();
   document.body.dataset.povPlayback = playing ? "playing" : "idle";
   document.body.dataset.povEdition = canonicalMode ? originalHost?.editionId ?? "fixed-v1" : "legacy";
@@ -927,4 +945,5 @@ render();
 
 window.addEventListener("pagehide", event => { originalHost?.leave(); clearAI(); cancelPlayback(); if (!event.persisted) combatPlayer.destroy(); });
 window.addEventListener("pageshow", event => { if (event.persisted) render(); });
+
 

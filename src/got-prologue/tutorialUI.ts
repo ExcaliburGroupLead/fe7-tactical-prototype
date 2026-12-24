@@ -144,7 +144,13 @@ export function createTutorialUI(options: TutorialUIOptions) {
       !!node && !node.hidden && (!(node instanceof HTMLButtonElement) || !node.disabled);
     // A newly opened forecast is information, not implicit confirmation.
     // Its summary precedes Attack and Back in the normal Tab order.
-    const target = (preferMap ? [next, same, forecast, heading] : [same, forecast, next, heading]).find(canFocus);
+    // The semantic lesson heading is deliberately tabindex=-1. In a narrow
+    // open forecast it is visually clipped; never restore programmatic focus
+    // to that heading while the visible, non-committing summary is available.
+    const sameVisible = same === heading && forecast ? undefined : same;
+    const fallbackHeading = forecast ? undefined : heading;
+    const target = (preferMap ? [next, sameVisible, forecast, fallbackHeading] :
+      [sameVisible, forecast, next, fallbackHeading]).find(canFocus);
     target?.focus({ preventScroll: true });
   }
   function render() {
@@ -214,3 +220,4 @@ export function createTutorialUI(options: TutorialUIOptions) {
   }
   return { render, focusKey, restoreFocus, destroy() { disposed = true; cancelAnimationFrame(frame); resize.disconnect(); canvasLayout.disconnect(); narrow.removeEventListener("change", queueForecast); anchors.length = 0; } };
 }
+

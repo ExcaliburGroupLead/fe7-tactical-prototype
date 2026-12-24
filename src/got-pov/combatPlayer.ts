@@ -363,7 +363,7 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     region.hidden = true; region.dataset.busy = "false"; skipButton.disabled = true;
     if (notify) options.onBusyChange?.(false);
   }
-  function play(clips: readonly CombatClip[], reducedMotion = false) {
+  function play(clips: readonly CombatClip[], reducedMotion = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) {
     if (destroyed) return;
     cancel();
     const token = ++generation;
@@ -399,3 +399,4 @@ export function createCombatPlayer(host: HTMLElement, options: CombatPlayerOptio
     }
   };
 }
+

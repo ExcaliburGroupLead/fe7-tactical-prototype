@@ -1,3 +1,4 @@
+import { createTacticalBoardAccess } from "../tacticalBoardAccessibility";
 import { reachableTiles } from "../../rules/movement";
 import { canControl, positionKey, unitAt } from "../../rules/stats";
 import type { Position } from "../../rules/types";
@@ -9,7 +10,7 @@ import "./view.css";
 
 export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void, play:(clips:readonly CombatClip[],done:()=>void)=>void, onContinue?:()=>void, canContinue?:()=>boolean) {
   const panel=document.createElement("section");panel.className="pov-card high-road";panel.dataset.testid="high-road";container.append(panel);
-  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><div class="high-road-footer"><button id="high-road-journal" type="button">Journal</button><button id="high-road-continue" type="button" hidden>Continue story</button><button id="high-road-return" type="button">Return to story menu</button></div><dialog id="high-road-journal-dialog" aria-labelledby="high-road-journal-title"><h2 id="high-road-journal-title">High Road Journal</h2><ol id="high-road-journal-lines"></ol><p id="high-road-journal-empty">No battle events yet.</p><button id="high-road-journal-close" type="button">Close journal</button></dialog>`;
+  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. + reachable · × attack target. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><div class="high-road-footer"><button id="high-road-journal" type="button">Journal</button><button id="high-road-continue" type="button" hidden>Continue story</button><button id="high-road-return" type="button">Return to story menu</button></div><dialog id="high-road-journal-dialog" aria-labelledby="high-road-journal-title"><h2 id="high-road-journal-title">High Road Journal</h2><ol id="high-road-journal-lines"></ol><p id="high-road-journal-empty">No battle events yet.</p><button id="high-road-journal-close" type="button">Close journal</button></dialog>`;
   panel.querySelector("button#high-road-return")!.addEventListener("click",onReturn);
   let session:ReturnType<typeof openHighRoad>;
   try{session=openHighRoad(storage);}catch{
@@ -23,6 +24,7 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
   const get = <T extends HTMLElement>(id: string) => panel.querySelector("#"+id) as T;
   const grid = get("board");
   const buttons = new Map<string, HTMLButtonElement>();
+  const boardAccess=createTacticalBoardAccess(grid,get("commands"));
   const status = get("status");
   const continueButton=get<HTMLButtonElement>("high-road-continue");
   const isContinued=()=>scenario.outcome()==="escaped"&&!!onContinue&&!!canContinue?.();
@@ -50,7 +52,7 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
     el.type = "button";
     el.dataset.tile = key(x, y);
     el.addEventListener("click", () => {
-      if (container.inert || el.getAttribute("aria-disabled") !== "false") return;
+      if (container.inert || el.disabled || el.getAttribute("aria-disabled") !== "false") return;
       run(() => { perform({tile:[x,y]}); });
       if (battle.mode === "command") get(scenario.canEscape() ? "escape" : "wait").focus();
       else if (battle.mode === "forecast") get("confirm").focus();
@@ -126,8 +128,9 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
       el.setAttribute("aria-label", [key(x, y), exit ? "Exit" : tile.terrainId,
         u ? `${u.name}, HP ${u.stats.hp}` : "", u?.id === "bow" ? "Chapter support · Must escape" : "", reachable ? "reachable" : "", target ? "attack target" : "", forecastTarget ? "forecast defender" : ""].filter(Boolean).join(", "));
       el.setAttribute("aria-disabled", String(!allowed));
-      el.tabIndex = allowed ? 0 : -1;
+      el.disabled = !allowed;
     }));
+    boardAccess.sync();
     const set = (id: Command, enabled: boolean) => { get<HTMLButtonElement>(id).disabled = !enabled; };
     set("back", active && mode !== "idle");
     set("wait", active && mode === "command");
@@ -180,3 +183,4 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
         blockedExit, mode === "idle" ? recorded : ""].filter(Boolean).join(" ");
   }
 }
+

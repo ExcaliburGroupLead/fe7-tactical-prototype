@@ -88,6 +88,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   announcement.setAttribute("role", "status"); announcement.hidden = true; root.append(announcement);
   const journal = document.createElement("dialog"); journal.id = "original-journal-dialog"; journal.setAttribute("aria-label", "Journal"); root.append(journal);
   const confirmDialog = document.createElement("dialog"); confirmDialog.id = "original-confirmation"; confirmDialog.setAttribute("aria-label", "End turn confirmation"); root.append(confirmDialog);
+  const mapPicker=document.createElement("dialog");mapPicker.id="original-map-picker";mapPicker.className="original-map-picker";mapPicker.setAttribute("aria-label","Map choices");root.append(mapPicker);
 
   const reduced = () => reducedOverride ?? (typeof options.reducedMotion === "function" ? options.reducedMotion() : options.reducedMotion);
   function stopTimer() { if (aiTimer !== undefined) clearTimeout(aiTimer); aiTimer = undefined; }
@@ -218,8 +219,46 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     const walk = actor && route ? { unitId: actor.id, path: [{ ...actor.position }, ...route.path.map(point => ({ ...point }))] } : undefined;
     dispatch(() => control.clickTileDetailed(to), `${walk ? "Move to" : "Select"} ${originalCoordinate(to)}`, walk);
   }
+  // Accessible alternate control for dense boards: list the same rendered
+  // selectable positions, then dispatch the original single click. No new
+  // movement eligibility or controller state is inferred by this UI.
+  function mapChoiceTiles():HTMLButtonElement[]{
+    if(destroyed||busy||control.finished||control.state.phase!=="player")return [];
+    const mode=control.mode;
+    const candidates=[...field.querySelectorAll<HTMLButtonElement>("#pov-board .pov-tile:not(:disabled)")];
+    if(mode==="idle")return candidates.filter(tile=>!!tile.querySelector(".original-token"));
+    if(mode==="move"||mode==="canto")return candidates.filter(tile=>tile.classList.contains("reachable"));
+    if(["target","staff","trade-target","rescue-target","take-target","give-target","drop-target"].includes(mode))return candidates.filter(tile=>tile.classList.contains("targetable"));
+    return [];
+  }
+  function openMapChoices(){
+    if(!mapChoiceTiles().length)return;
+    mapPicker.replaceChildren();
+    const title=document.createElement("h2");title.textContent="Map choices";mapPicker.append(title);
+    text(mapPicker,"Choose a visible unit or eligible destination using the same tactical map controls.");
+    const label=document.createElement("label");label.htmlFor="original-map-select";label.textContent="Map tile";mapPicker.append(label);
+    const select=document.createElement("select");select.id="original-map-select";
+    for(const tile of mapChoiceTiles()){
+      const option=document.createElement("option");option.value=tile.dataset.x+","+tile.dataset.y;option.textContent=tile.getAttribute("aria-label")??option.value;select.append(option);
+    }
+    mapPicker.append(select);
+    const actions=document.createElement("div");actions.className="original-command-list";
+    button(actions,"Close",()=>mapPicker.close(),"original-map-close");
+    button(actions,"Choose tile",()=>{
+      const current=mapChoiceTiles().find(tile=>tile.dataset.x+","+tile.dataset.y===select.value);
+      if(!current){mapPicker.close();return;}
+      const to={x:Number(current.dataset.x),y:Number(current.dataset.y)};
+      mapPicker.close();clickTile(to);
+    },"original-map-confirm");
+    mapPicker.append(actions);mapPicker.showModal();select.focus({preventScroll:true});
+  }
+  mapPicker.addEventListener("close",()=>{
+    if(destroyed||busy)return;
+    const trigger=field.querySelector<HTMLButtonElement>("#original-map-choices:not(:disabled)");
+    if(trigger)trigger.focus({preventScroll:true});else focusControl(true);
+  });
   function focusControl(afterPlayback = false) {
-    if ((!keyboard && !afterPlayback) || destroyed || busy || journal.open || confirmDialog.open) return;
+    if ((!keyboard && !afterPlayback) || destroyed || busy || journal.open || confirmDialog.open || mapPicker.open) return;
     const selection = ["idle", "move", "canto"].includes(control.mode)
       ? `.pov-tile[data-x="${cursor.x}"][data-y="${cursor.y}"]` : ".original-command-list button:not(:disabled), #pov-panel button:not(:disabled)";
     const target = root.querySelector<HTMLButtonElement>(selection);
@@ -377,7 +416,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
   }
   function render() {
     if (destroyed) return;
-    stopTimer(); cancelWalk();
+    stopTimer(); cancelWalk();if(mapPicker.open)mapPicker.close();
     document.body.dataset.povScreen = "battle";
     document.body.dataset.povMode = control.mode;
     document.body.dataset.povPlayback = busy ? "playing" : "idle";
@@ -388,6 +427,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     field.replaceChildren(); renderBoard(); renderPanel();
     const footer = document.createElement("footer"); footer.className = "original-field-controls";
     const terrain = text(footer, `${originalReadyCount(control.state)} ready · Blue: move · Red: attack`); terrain.id = "original-terrain";
+    button(footer,"Map choices",openMapChoices,"original-map-choices",!mapChoiceTiles().length);
     button(footer, "Journal", openJournal, "original-journal");
     button(footer, "End Turn", endTurn, "original-end-turn", control.mode !== "idle" || control.state.phase !== "player" || control.finished || busy);
     field.append(footer);
@@ -411,7 +451,7 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
     promotionPointerGuard.arm();
     activePointerClick = undefined;
     keyboard = true;
-    if (options.handleEscape === false || event.defaultPrevented || event.key !== "Escape" || destroyed || journal.open || confirmDialog.open || busy) return;
+    if (options.handleEscape === false || event.defaultPrevented || event.key !== "Escape" || destroyed || journal.open || confirmDialog.open || mapPicker.open || busy) return;
     if (control.state.phase === "player") { event.preventDefault(); back(); }
   }, { signal: listeners.signal });
   document.addEventListener("pointerdown", event => {
@@ -428,7 +468,8 @@ export function mountOriginalBattle(host: HTMLElement, options: OriginalBattleVi
       if (destroyed) return;
       destroyed = true; promotionPointerGuard.arm(); activePointerClick = undefined; listeners.abort(); stopTimer(); cancelWalk(); phaseAnimation?.cancel(); options.cancelPresentation?.();
       phaseHistory.length = 0;
-      journal.close(); confirmDialog.close(); root.remove();
+      journal.close(); confirmDialog.close(); mapPicker.close(); root.remove();
     }
   };
 }
+

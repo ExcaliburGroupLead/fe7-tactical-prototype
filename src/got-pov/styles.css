@@ -305,3 +305,27 @@ body[data-pov-release="true"] #pov-panel .pov-forecast-explanation { font-size: 
 .pov-original-overview { max-width: 900px; margin-inline: auto; }
 .pov-original-overview button { display: block; min-width: min(100%,260px); margin: 10px 0; }
 body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] #pov-view { position: relative; }
+
+/* Secondary account/navigation commands remain reachable through a 44px
+   disclosure in extremely compact original-battle views. Tactical commands
+   (Map choices, movement, forecast, Journal and End Turn) stay in playfield. */
+.pov-header-actions{display:contents}
+#pov-compact-menu{display:none}
+@media(max-width:355px),(orientation:landscape) and (max-height:480px){
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] .pov-header{
+   position:relative;z-index:18;padding:0 0 4px;gap:6px;flex-wrap:nowrap
+ }
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] #pov-compact-menu{
+   display:block;min-height:44px;min-width:64px;font-size:13px;flex:none
+ }
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] .pov-header-actions{display:none}
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] #pov-compact-menu[aria-expanded=true]+.pov-header-actions{
+   display:flex;position:absolute;top:100%;right:0;width:min(100%,345px);z-index:19;flex-direction:column;gap:6px;
+   box-sizing:border-box;max-height:calc(100dvh - 60px);overflow:auto;overscroll-behavior:contain;background:#142d3f;padding:8px;border:1px solid #9bb7c7;box-shadow:0 8px 20px #0008
+ }
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] .pov-header-actions .pov-toolbar{order:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] .pov-header-actions button,
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] .pov-header-actions .pov-motion{min-height:44px;font-size:12px;padding:5px 8px;color:#ecf5f8}
+ body[data-pov-release="true"][data-pov-combat-model="original"][data-pov-screen="battle"] .pov-header-actions button{background:#294a60;border-color:#9bb7c7}
+}
+

@@ -550,3 +550,54 @@ test("published tutorial keyboard focus never confirms combat on forecast open",
   expect((await tutorialCheckpoint(page)).tutorialProgress.clash).toBe(1);
   expect(errors).toEqual([]);
 });
+
+for(const height of [650,844]) test(`narrow archived forecast preserves semantic heading without an invisible Tab stop at 390×${height}`,async({page})=>{
+  await page.setViewportSize({width:390,height});
+  const checkpoint=createTutorialCheckpoint(16,{approach:2,clash:0,endTurn:0,escape:0});
+  await page.addInitScript(({key,value})=>{if(window===window.top&&localStorage.getItem(key)===null)localStorage.setItem(key,value);},
+    {key:RELEASE_TUTORIAL_SAVE_KEY,value:JSON.stringify(checkpoint)});
+  await page.goto(PACKAGED_ARCHIVE_ENTRY);
+  await openPackagedTutorial(page);await ready(page);
+  const chapter=story(page),waymar=chapter.getByRole("button",{name:"Waymar on the map"}),other=chapter.getByRole("button",{name:"Other on the map"});
+  const heading=chapter.locator("#tutorial-focus-heading"),forecast=chapter.locator("#tutorial-forecast");
+  const attack=chapter.locator("#tutorial-confirm-attack"),back=chapter.locator("#tutorial-back");
+  if(test.info().project.use.hasTouch){await waymar.tap();await other.tap();}
+  else{
+    await waymar.focus();await page.keyboard.press("Enter");await expect(other).toBeFocused();
+    await page.keyboard.press("Space");await expect(forecast).toBeFocused();
+  }
+  await expect(forecast).toHaveAttribute("data-outcome","parry");
+  const legend=chapter.locator(".unit-legend");
+  await expect(legend).toContainText("Blue · Player");await expect(legend).toContainText("Red · Enemy");
+  await expect(legend).toContainText("Green · Ally");await expect(legend).toContainText("Yellow · Support");
+  expect(await legend.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+  expect(await legend.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  const legendBox=(await legend.boundingBox())!,panelBox=(await chapter.locator("#tutorial-panel").boundingBox())!;
+  expect(panelBox.y+panelBox.height).toBeLessThanOrEqual(legendBox.y);
+  const canvas=chapter.locator("#prologue-canvas canvas");
+  if(height===844){const board=(await canvas.boundingBox())!;expect(panelBox.y).toBeGreaterThanOrEqual(board.y+board.height);}
+  const pixels=async(hidePanel=false)=>page.evaluate(async encoded=>{
+    const img=new Image();img.src="data:image/png;base64,"+encoded;await img.decode();
+    const cv=document.createElement("canvas");cv.width=img.width;cv.height=img.height;
+    const ctx=cv.getContext("2d")!;ctx.drawImage(img,0,0);const{data}=ctx.getImageData(0,0,cv.width,cv.height);
+    const colors=[[86,207,138],[76,156,255],[239,85,85]],points:number[][]=[[],[],[]];
+    for(let i=0;i<data.length;i+=4)for(const [j,rgb] of colors.entries())if(rgb.every((c,offset)=>Math.abs(data[i+offset]-c)<=6))points[j].push(i/4);
+    return points;
+  },(await canvas.screenshot({animations:"disabled",style:`#turn-transition ${hidePanel?", #tutorial-panel":""} {visibility:hidden!important}`})).toString("base64"));
+  const reference=await pixels(true);for(const p of reference)expect(p.length).toBeGreaterThan(10);
+  await expect.poll(async()=>{const visible=(await pixels()).map(p=>new Set(p));return Math.min(...reference.map((p,i)=>p.filter(v=>visible[i].has(v)).length/p.length));}).toBeGreaterThan(.90);
+  const hidden=await heading.evaluate(el=>({tabIndex:(el as HTMLElement).tabIndex,clipPath:getComputedStyle(el).clipPath,clip:getComputedStyle(el).clip,whiteSpace:getComputedStyle(el).whiteSpace}));
+  expect(hidden.tabIndex).toBe(-1);expect(hidden.clipPath).toBe("inset(50%)");expect(hidden.clip).toMatch(/^rect\(0px,? 0px,? 0px,? 0px\)$/);expect(hidden.whiteSpace).toBe("nowrap");
+  expect(await heading.ariaSnapshot()).toContain('heading "Attack" [level=3]');
+  await expect(heading).not.toBeFocused();
+  expect(await readTutorialCheckpoint(page,RELEASE_TUTORIAL_SAVE_KEY)).toEqual(checkpoint);
+  if(!test.info().project.use.hasTouch){
+    await page.keyboard.press("Space");await expect(chapter.locator("#tutorial-resolution")).toHaveCount(0);
+    await page.keyboard.press("Tab");await expect(attack).toBeFocused();
+    await page.keyboard.press("Tab");await expect(back).toBeFocused();
+    await page.keyboard.press("Shift+Tab");await expect(attack).toBeFocused();
+    await page.keyboard.press("Shift+Tab");await expect(heading).not.toBeFocused();
+  }
+  await activate(back);await expect(forecast).toHaveCount(0);
+  expect(await readTutorialCheckpoint(page,RELEASE_TUTORIAL_SAVE_KEY)).toEqual(checkpoint);
+});
