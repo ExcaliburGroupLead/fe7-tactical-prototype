@@ -4,9 +4,10 @@ import type { Position } from "../../rules/types";
 import { HIGH_ROAD_EXIT, HIGH_ROAD_PARTY } from "./scenario";
 import { openHighRoad, type Input } from "./tape";
 import type { StorySaveStorage } from "../persistence";
+import type { CombatClip } from "../../got-pov/combatPresentation";
 import "./view.css";
 
-export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void) {
+export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void, play:(clips:readonly CombatClip[],done:()=>void)=>void) {
   const panel=document.createElement("section");panel.className="pov-card high-road";panel.dataset.testid="high-road";container.append(panel);
   panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><div class="high-road-footer"><button id="high-road-journal" type="button">Journal</button><button id="high-road-return" type="button">Return to story menu</button></div><dialog id="high-road-journal-dialog" aria-labelledby="high-road-journal-title"><h2 id="high-road-journal-title">High Road Journal</h2><ol id="high-road-journal-lines"></ol><p id="high-road-journal-empty">No battle events yet.</p><button id="high-road-journal-close" type="button">Close journal</button></dialog>`;
   panel.querySelector("button#high-road-return")!.addEventListener("click",onReturn);
@@ -29,6 +30,7 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
   const key = (x: number, y: number) => `${String.fromCharCode(65 + x)}${y + 1}`;
   const token: Record<string, string> = { traveler: "C", escort: "B", axe: "T", bow: "M" };
   let note = "";
+  const playbackNotice=document.createElement("p");playbackNotice.hidden=true;playbackNotice.setAttribute("role","status");panel.append(playbackNotice);
   const journal=get<HTMLDialogElement>("high-road-journal-dialog");
   const journalLines=get<HTMLOListElement>("high-road-journal-lines");
   const renderJournal=()=>{
@@ -45,7 +47,7 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
     el.type = "button";
     el.dataset.tile = key(x, y);
     el.addEventListener("click", () => {
-      if (el.getAttribute("aria-disabled") !== "false") return;
+      if (container.inert || el.getAttribute("aria-disabled") !== "false") return;
       run(() => { perform({tile:[x,y]}); });
       if (battle.mode === "command") get(scenario.canEscape() ? "escape" : "wait").focus();
       else if (battle.mode === "forecast") get("confirm").focus();
@@ -68,9 +70,19 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
     reset:()=>{const result=session.retry();get("save-note").textContent=result.ok?"Chapter restarted.":result.message??"Retry could not be saved.";},
   };
   for (const command of commands) get<HTMLButtonElement>(command).addEventListener("click", () => {
-    if (scenario.outcome() !== "in-progress" && command !== "reset") return;
+    if (container.inert || (scenario.outcome() !== "in-progress" && command !== "reset")) return;
     if(command==="reset"&&scenario.outcome()!=="defeat")return;
     run(actions[command]);
+    const playback=session.takePlayback();
+    if(playback.failed){playbackNotice.hidden=false;playbackNotice.textContent="The action resolved, but its animation could not play. Your committed game state is preserved.";}
+    if(playback.clips.length){
+      try{play(playback.clips,()=>{if(panel.isConnected)focusAfterCommand();});return;}
+      catch{playbackNotice.hidden=false;playbackNotice.textContent="The action resolved, but its animation could not play. Your committed game state is preserved.";}
+    }
+    focusAfterCommand();
+  });
+
+  function focusAfterCommand(){
     if (scenario.outcome() === "defeat") get("reset").focus();
     else if (scenario.outcome() === "escaped") get("high-road-return").focus();
     else if (battle.mode === "move" || battle.mode === "target" || battle.mode === "idle") {
@@ -78,7 +90,7 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
       (selected && buttons.get(positionKey(selected.position))?.getAttribute("aria-disabled") === "false"
         ? buttons.get(positionKey(selected.position)) : grid.querySelector<HTMLElement>('button[aria-disabled="false"]'))?.focus();
     }
-  });
+  }
 
   render();
 

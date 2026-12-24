@@ -633,3 +633,104 @@ test("High Road phone forecast and named defeat retry preserve independent campa
   await activate(cmd("high-road-journal-close"));
   for(const key of trialSlots)expect(await snapshot(page,key)).toBeNull();
 });
+
+test("High Road Confirm renders real sword cels and resolver-ordered hit/counter results before returning to the saved board", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/got-game.html");
+  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({version:1,content:"castle-crossroads-high-road",index:3})),CAMPAIGN_HANDOFF_KEY);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  const road=page.getByTestId("high-road"),tile=(name:string)=>road.locator(`[data-tile="${name}"]`),cmd=(id:string)=>road.locator("#"+id);
+  const combat=page.locator("#pov-combat");
+  await page.evaluate(()=>{
+    const player=document.querySelector<HTMLElement>("#pov-combat")!;
+    const seen:Array<{id:string,role:string,actor:string,pose:string,stage:string,amount:string,hp:string,cel:string}>=[];
+    (window as any).highRoadFrames=seen;
+    new MutationObserver(()=>{
+      if(player.hidden||player.dataset.busy!=="true")return;
+      const actor=player.querySelector<HTMLElement>("#pov-combat-actor")!;
+      const frame={id:player.dataset.clipId!,role:player.dataset.strikeRole!,actor:player.querySelector("#pov-combat-actor-name")!.textContent!,pose:actor.dataset.pose!,stage:player.dataset.stage!,amount:player.querySelector("#pov-combat-amount")!.textContent!,hp:player.querySelector("#pov-combat-target-hp")!.textContent!,cel:actor.querySelector("svg")?.innerHTML??""};
+      const previous=seen.at(-1);if(JSON.stringify(previous)!==JSON.stringify(frame))seen.push(frame);
+    }).observe(player,{attributes:true,childList:true,characterData:true,subtree:true});
+  });
+  await activate(tile("B3"));await activate(tile("E2"));await activate(cmd("attack"));await activate(tile("F2"));
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBeNull();
+  await page.setViewportSize({width:844,height:390});
+  await activate(cmd("confirm"));
+  await expect(combat).toBeVisible();await expect(combat).toHaveAttribute("data-trial-pixel","true");
+  const saved=await snapshot(page,HIGH_ROAD_SAVE_KEY);expect(saved).not.toBeNull();
+  const fixture=replayHighRoad(saved),rounds=fixture.scenario.battle.state.log.filter(line=>/damage|miss/.test(line));
+  const bounds=await Promise.all([combat.locator(".combat-arena"),combat.locator("#pov-combat-skip"),combat.locator(".combat-hud")].map(e=>e.boundingBox()));
+  for(const box of bounds){expect(box).not.toBeNull();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(844);expect(box!.y+box!.height).toBeLessThanOrEqual(390);}
+  await expect(combat).toBeHidden({timeout:10000});
+  type Frame={id:string,role:string,actor:string,pose:string,stage:string,amount:string,hp:string,cel:string};
+  const frames=await page.evaluate(()=> (window as any).highRoadFrames) as Frame[];
+  const first=frames.filter(f=>f.actor==="Catelyn"&&f.role==="initial");
+  const wind=first.find(f=>f.pose==="windup"),swing=first.find(f=>f.pose==="swing");
+  expect(wind?.cel).toBeTruthy();expect(swing?.cel).toBeTruthy();expect(wind?.cel).not.toBe(swing?.cel);
+  const ids=[...new Set(frames.map(f=>f.id))];
+  expect(ids).toHaveLength(rounds.length);
+  for(const [i,id] of ids.entries()){
+    const impact=frames.find(f=>f.id===id&&f.stage==="impact");
+    expect(impact).toBeTruthy();expect(rounds[i]).toContain(impact!.actor+":");
+    const damage=rounds[i].match(/(\\d+) damage/);
+    if(rounds[i].includes("miss"))expect(impact!.amount).toBe("MISS");
+    else if(damage&&Number(damage[1])>0)expect(impact!.amount).toMatch(/−\\d+/);
+  }
+  expect(frames.some(f=>f.role==="counter")).toBe(true);
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(saved);
+  await expect(page.locator("#pov-view")).not.toHaveAttribute("inert","");
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  await expect(combat).toBeHidden();expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(saved);
+});
+
+test("High Road bow release, Skip, and reload during an enemy exchange never repeat a committed action", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/got-game.html");
+  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({version:1,content:"castle-crossroads-high-road",index:3})),CAMPAIGN_HANDOFF_KEY);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  const road=page.getByTestId("high-road"),tile=(name:string)=>road.locator(`[data-tile="${name}"]`),cmd=(id:string)=>road.locator("#"+id),combat=page.locator("#pov-combat");
+  await page.evaluate(()=>{
+    const player=document.querySelector<HTMLElement>("#pov-combat")!;
+    (window as any).highRoadArrow=false;
+    new MutationObserver(()=>{if(!player.hidden&&player.dataset.trialPixel==="true"&&player.dataset.ranged==="true"&&!player.querySelector<HTMLElement>("#pov-combat-projectile")!.hidden)(window as any).highRoadArrow=true;}).observe(player,{attributes:true,childList:true,subtree:true});
+  });
+  await activate(tile("B4"));await activate(tile("D4"));await activate(cmd("attack"));await activate(tile("F4"));await activate(cmd("confirm"));
+  await expect(combat).toBeVisible();await expect(combat).toHaveAttribute("data-ranged","true");
+  await expect(combat.locator("#pov-combat-actor-name")).toHaveText("Morrec");
+  await expect.poll(()=>page.evaluate(()=> (window as any).highRoadArrow),{intervals:[25,50,100]}).toBe(true);
+  const bowSave=await snapshot(page,HIGH_ROAD_SAVE_KEY);
+  await activate(combat.locator("#pov-combat-skip"));await expect(combat).toBeHidden();
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(bowSave);
+  await activate(tile("C3"));await activate(tile("F3"));await activate(cmd("wait"));await activate(cmd("end"));
+  await expect(combat).toBeVisible();await expect(combat).toHaveAttribute("data-reverse","true");
+  const enemySave=await snapshot(page,HIGH_ROAD_SAVE_KEY);
+  expect(enemySave).not.toBe(bowSave);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  await expect(combat).toBeHidden();expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(enemySave);
+  const journal=replayHighRoad(enemySave).scenario.battle.state.log;
+  await activate(cmd("high-road-journal"));await expect(cmd("high-road-journal-lines").locator("li")).toHaveText(journal);
+  await activate(cmd("high-road-journal-close"));expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(enemySave);
+});
+
+test("High Road reduced-motion playback presents the exact result without projectile or weapon motion", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/got-game.html");
+  await page.evaluate(key=>{localStorage.setItem(key,JSON.stringify({version:1,content:"castle-crossroads-high-road",index:3}));localStorage.setItem("got-pov:reduced-motion:v1","true");},CAMPAIGN_HANDOFF_KEY);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  const road=page.getByTestId("high-road"),tile=(name:string)=>road.locator(`[data-tile="${name}"]`),cmd=(id:string)=>road.locator("#"+id),combat=page.locator("#pov-combat");
+  await page.evaluate(()=>{
+    const player=document.querySelector<HTMLElement>("#pov-combat")!;
+    const samples:Array<{reduced:string|undefined,pose:string|undefined,arrow:boolean,stage:string|undefined,amount:string|null}>=[];
+    (window as any).highRoadReduced=samples;
+    new MutationObserver(()=>{if(!player.hidden&&player.dataset.busy==="true") samples.push({reduced:player.dataset.reducedMotion,pose:player.querySelector<HTMLElement>("#pov-combat-actor")!.dataset.pose,arrow:!player.querySelector<HTMLElement>("#pov-combat-projectile")!.hidden,stage:player.dataset.stage,amount:player.querySelector("#pov-combat-amount")!.textContent});}).observe(player,{attributes:true,childList:true,subtree:true});
+  });
+  await activate(tile("B4"));await activate(tile("D4"));await activate(cmd("attack"));await activate(tile("F4"));await activate(cmd("confirm"));
+  await expect(combat).toBeHidden({timeout:10000});
+  const samples=await page.evaluate(()=> (window as any).highRoadReduced);
+  expect(samples.length).toBeGreaterThan(0);
+  expect(samples.every((s:any)=>s.reduced==="true"&&s.pose==="ready"&&!s.arrow)).toBe(true);
+  expect(samples.some((s:any)=>s.stage==="impact"&&s.amount)).toBe(true);
+  const saved=await snapshot(page,HIGH_ROAD_SAVE_KEY);expect(saved).not.toBeNull();
+  await activate(cmd("high-road-journal"));await expect(cmd("high-road-journal-lines").locator("li")).toHaveText(replayHighRoad(saved).scenario.battle.state.log);
+  await activate(cmd("high-road-journal-close"));expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(saved);
+});

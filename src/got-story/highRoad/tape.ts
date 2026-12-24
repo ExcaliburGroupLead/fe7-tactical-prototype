@@ -3,13 +3,35 @@ import type { StorySaveStorage } from "../persistence";
 import { createCheckpointGuard } from "../checkpointGuard";
 import { canControl, positionKey, unitAt } from "../../rules/stats";
 import { reachableTiles } from "../../rules/movement";
+import type { ActionResult } from "../../rules/actions";
+import type { CombatClip } from "../../got-pov/combatPresentation";
+import { buildOriginalCombatClips } from "../../got-pov/originalCombatPresentation";
 
 export const HIGH_ROAD_SAVE_KEY="got-story:high-road-escape:v1";
 export type Input={tile:[number,number]}|{command:"back"|"wait"|"attack"|"escape"|"confirm"|"end"};
 const committing=(input:Input)=>"command" in input&&["wait","escape","confirm","end"].includes(input.command);
-export function applyInput(scenario:HighRoadEscape,input:Input) {
+type Playback = { clips: CombatClip[]; failed: boolean };
+export function applyInput(scenario:HighRoadEscape,input:Input, playback?: Playback) {
   const b=scenario.battle;
   if(scenario.outcome()!=="in-progress"||b.state.phase!=="player")throw Error("The encounter is not accepting actions.");
+  // Snapshot each controller operation separately: an enemy step can change the
+  // position and HP that the next step sees. Replay needs no visual receipts.
+  const resolve = (run:()=>ActionResult[], preview=false) => {
+    let before:typeof b.state|undefined;
+    if (playback && !playback.failed) {
+      try { before = preview ? b.previewState() : structuredClone(b.state); }
+      catch { playback.clips=[];playback.failed=true; }
+    }
+    const results = run();
+    if (!before || !playback) return;
+    try {
+      const clips=buildOriginalCombatClips(before,b.state,results,`high-road-${before.log.length}`,true);
+      playback.clips.push(...clips);
+    } catch {
+      // The action already resolved. Never retry it because presentation failed.
+      playback.clips=[];playback.failed=true;
+    }
+  };
   if("tile" in input){
     const [x,y]=input.tile,point={x,y};
     if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=b.state.map.width||y>=b.state.map.height)throw Error("Choose a map tile.");
@@ -24,11 +46,11 @@ export function applyInput(scenario:HighRoadEscape,input:Input) {
     case "wait":if(b.mode!=="command"||!b.selectedId)throw Error("Choose a unit and move first.");b.execute({type:"wait",unitId:b.selectedId});break;
     case "attack":if(b.mode!=="command"||!b.selectedId)throw Error("Choose a unit and move first.");b.chooseWeapon(b.state.units[b.selectedId].equippedItemId!);break;
     case "escape":scenario.escape();break;
-    case "confirm":b.confirmCombat();break;
+    case "confirm":resolve(()=>[b.confirmCombat()],true);break;
     case "end":if(b.mode!=="idle")throw Error("Finish or cancel the current action.");b.endPhase();break;
     default:throw Error("Unknown command.");
   }
-  for(let i=0;i<16&&b.state.phase!=="player"&&scenario.outcome()==="in-progress";i++)b.enemyStep();
+  for(let i=0;i<16&&b.state.phase!=="player"&&scenario.outcome()==="in-progress";i++)resolve(()=>b.enemyStep());
 }
 function validInput(value:unknown):value is Input{
   if(!value||typeof value!=="object"||Array.isArray(value)||Object.keys(value).length!==1)return false;
@@ -61,6 +83,7 @@ export function openHighRoad(storage:StorySaveStorage){
   let inputs=initial.inputs.slice(),pending:Input[]=[];
   const scenario=initial.scenario;
   let latestFeedback=initial.latestFeedback;
+  let playback:Playback={clips:[],failed:false};
   function persist(next:Input[]){
     return guard.write(store=>{
       const raw=JSON.stringify({version:1,content:"high-road-escape-v1",inputs:next});
@@ -68,16 +91,17 @@ export function openHighRoad(storage:StorySaveStorage){
       catch{return {ok:false,message:"The High Road save could not be verified."};}
     });
   }
-  return {scenario,feedback:()=>latestFeedback.slice(),input(input:Input){
+  return {scenario,feedback:()=>latestFeedback.slice(),takePlayback(){const result=playback;playback={clips:[],failed:false};return result;},input(input:Input){
     if(inputs.length+pending.length>=4096)throw Error("This review checkpoint has reached its safe action limit.");
     const before=scenario.battle.state.log.length;
-    applyInput(scenario,input);pending.push(input);
+    playback={clips:[],failed:false};
+    applyInput(scenario,input,playback);pending.push(input);
     if(!committing(input))return undefined;
     latestFeedback=scenario.battle.state.log.slice(before);
     inputs=inputs.concat(pending);pending=[];return persist(inputs);
   },retry(){
     if(scenario.outcome()!=="defeat")throw Error("Only a defeated chapter can be retried.");
     const result=persist([]);
-    if(result.ok){scenario.reset();inputs=[];pending=[];latestFeedback=[];}return result;
+    if(result.ok){scenario.reset();inputs=[];pending=[];latestFeedback=[];playback={clips:[],failed:false};}return result;
   }};
 }

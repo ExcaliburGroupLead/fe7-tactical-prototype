@@ -75,3 +75,21 @@ body[data-pov-release="true"][data-pov-screen="high-road"] .high-road {
 @media (max-width:420px), (orientation:landscape) and (max-height:480px) {
   .high-road #high-road-journal { font-size:.8rem; min-height:34px; margin-top:4px; }
 }
+
+/* The shared pixel player overlays the battle; short landscape screens keep its
+   arena, names/HP, result and Skip within the same viewport. */
+body[data-pov-release="true"][data-pov-screen="high-road"] #pov-combat { box-sizing:border-box; }
+@media (orientation:landscape) and (max-height:480px){
+  body[data-pov-release="true"][data-pov-screen="high-road"] #pov-combat { padding:8px 12px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player-heading { padding-bottom:3px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player-heading h2 { font-size:18px; margin:1px 0; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-hud { margin-top:4px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-hud>div { padding:4px 8px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-hud strong { font-size:15px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-arena { height:148px; margin-top:4px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player[data-trial-pixel=true] .combat-fighter { width:112px; height:112px; bottom:8px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player[data-trial-pixel=true] .combat-amount { bottom:118px; font-size:18px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player[data-trial-pixel=true] .combat-projectile { bottom:45px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-trial-trail { bottom:42px; width:76px; height:57px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-status { padding-top:4px; margin-top:4px!important; }
+}

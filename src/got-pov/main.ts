@@ -423,7 +423,7 @@ function back() {
 }
 document.addEventListener("keydown", event => {
   if (isRelease) keyboardInput = true;
-  if (event.key === "Escape" && combatPlayer.isPlaying() && (canonicalMode || storyChapter === "castle-black")) {
+  if (event.key === "Escape" && combatPlayer.isPlaying() && (canonicalMode || storyChapter === "castle-black" || storyChapter === "high-road")) {
     event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); return;
   }
   if (canonicalMode) return;
@@ -640,7 +640,9 @@ function renderStory() {
     return;
   }
   if (storyChapter === "crossroads") { mountCrossroads(view, storage, () => safely(returnHome), () => safely(() => openStory("high-road"))); return; }
-  if (storyChapter === "high-road") { mountHighRoad(view, storage, () => safely(returnHome)); return; }
+  if (storyChapter === "high-road") { mountHighRoad(view, storage, () => safely(returnHome), (clips, done) => {
+      playResolvedClips(clips, () => { cancelPlayback(); done(); });
+    }); return; }
   const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerArchive ? ` · archived ${storyTowerArchive === "legacy" ? "climb" : "grid"}` : ""}` : "Combat visual workshop";
   const panel = card(view, title); panel.classList.add("pov-prologue-card");
   paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
