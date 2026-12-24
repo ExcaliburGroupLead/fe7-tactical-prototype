@@ -123,3 +123,38 @@ Vitest/package/browser/CI at the updated branch head must be checked separately:
 the current attached local workspace is read-only (Vitest cannot write its
 temporary configuration or per-run SSR path). This checkpoint does not assert
 cartridge or campaign parity, merge, publication or a new runtime class policy.
+
+## Fixed-route validation checkpoint (reusable, not campaign activation)
+
+The detached [fixed-promotion routing kernel](../../src/rules/progression/fixedPromotionRoute.ts)
+validates trusted class links, explicit item-to-source membership and an authored
+positive level minimum before selecting one fixed terminal target. It does not
+accept a requested target, infer a target from a class name or touch inventory,
+stats, EXP, RNG, action phase, save or equipment. Duplicate classes/items,
+unknown/self/chained target links, terminal/duplicate item membership and missing
+source membership fail closed before route selection.
+
+The [four-route fixture](../../tests/rules/fe6-fixed-promotion-route.test.ts)
+uses reference labels and the pinned FE6 subset: Mercenary → Hero with Hero
+Crest, Knight → General and Cavalier → Paladin with Knight Crest, Archer →
+Sniper with Orion's Bolt. The latter item lists are directly checked at
+[itemuse_info.h lines 66–94](https://github.com/FireEmblemUniverse/fireemblem6j/blob/8df37fdea73817ab3fc97d2a1f79c167fe31a2c6/data/gamedata/itemuse_info.h#L66-L94)
+and the [level condition](https://github.com/FireEmblemUniverse/fireemblem6j/blob/8df37fdea73817ab3fc97d2a1f79c167fe31a2c6/src/itemuse.c#L384-L425)
+is explicit fixture metadata (10), not a campaign default. Distinct sources
+sharing the Knight Crest have distinct destinations. The four fixture routes
+are a subset of the source lists, not a transcription of full FE6 data.
+
+Nineteen executable fixture cases passed in a Node source replay using the
+identical authored kernel and tests (assertion shim only; full Vitest/CI
+reported separately). No production caller imports the kernel. Existing
+evidence-locked FE7 promotion eligibility/material planning and the
+runtime state validator remain unchanged. It is not safe to simply relax
+their exact mounted class/evidence assumptions.
+
+Before a playable promotion exists, review the options above: fixed versus
+branching paths (fixed recommended), exact items and first availability,
+level eligibility, rank/stat/HP transition and action end behavior; then
+wire a reviewed campaign catalog to an atomic planner and commit boundary,
+with save migration before exposing it through the UI. Keep the current
+campaign and all existing promotion practice rules unchanged while those
+decisions remain open.
