@@ -659,8 +659,9 @@ test("High Road Confirm renders real sword cels and resolver-ordered hit/counter
   await expect(combat).toBeVisible();await expect(combat).toHaveAttribute("data-trial-pixel","true");
   const saved=await snapshot(page,HIGH_ROAD_SAVE_KEY);expect(saved).not.toBeNull();
   const fixture=replayHighRoad(saved),rounds=fixture.scenario.battle.state.log.filter(line=>/damage|miss/.test(line));
-  const bounds=await Promise.all([combat.locator(".combat-arena"),combat.locator("#pov-combat-skip"),combat.locator(".combat-hud")].map(e=>e.boundingBox()));
-  for(const box of bounds){expect(box).not.toBeNull();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(844);expect(box!.y+box!.height).toBeLessThanOrEqual(390);}
+  const panelBounds=await combat.boundingBox();expect(panelBounds).not.toBeNull();
+  const bounds=await Promise.all([".combat-arena","#pov-combat-skip",".combat-hud",".combat-status",".combat-sequence"].map(sel=>combat.locator(sel).boundingBox()));
+  for(const box of bounds){expect(box).not.toBeNull();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(844);expect(box!.y+box!.height).toBeLessThanOrEqual(Math.min(390,panelBounds!.y+panelBounds!.height));}
   await expect(combat).toBeHidden({timeout:10000});
   type Frame={id:string,role:string,actor:string,pose:string,stage:string,amount:string,hp:string,cel:string};
   const frames=await page.evaluate(()=> (window as any).highRoadFrames) as Frame[];
@@ -694,9 +695,13 @@ test("High Road bow release, Skip, and reload during an enemy exchange never rep
     (window as any).highRoadArrow=false;
     new MutationObserver(()=>{if(!player.hidden&&player.dataset.trialPixel==="true"&&player.dataset.ranged==="true"&&!player.querySelector<HTMLElement>("#pov-combat-projectile")!.hidden)(window as any).highRoadArrow=true;}).observe(player,{attributes:true,childList:true,subtree:true});
   });
+  await page.setViewportSize({width:320,height:640});
   await activate(tile("B4"));await activate(tile("D4"));await activate(cmd("attack"));await activate(tile("F4"));await activate(cmd("confirm"));
   await expect(combat).toBeVisible();await expect(combat).toHaveAttribute("data-ranged","true");
   await expect(combat.locator("#pov-combat-actor-name")).toHaveText("Morrec");
+  const panelBounds=await combat.boundingBox();expect(panelBounds).not.toBeNull();
+  const bounds=await Promise.all([".combat-arena","#pov-combat-skip",".combat-hud",".combat-status",".combat-sequence"].map(sel=>combat.locator(sel).boundingBox()));
+  for(const box of bounds){expect(box).not.toBeNull();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(320);expect(box!.y+box!.height).toBeLessThanOrEqual(Math.min(640,panelBounds!.y+panelBounds!.height));}
   await expect.poll(()=>page.evaluate(()=> (window as any).highRoadArrow),{intervals:[25,50,100]}).toBe(true);
   const bowSave=await snapshot(page,HIGH_ROAD_SAVE_KEY);
   await activate(combat.locator("#pov-combat-skip"));await expect(combat).toBeHidden();

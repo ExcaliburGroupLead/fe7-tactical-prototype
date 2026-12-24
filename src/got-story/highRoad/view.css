@@ -92,4 +92,11 @@ body[data-pov-release="true"][data-pov-screen="high-road"] #pov-combat { box-siz
   body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player[data-trial-pixel=true] .combat-projectile { bottom:45px; }
   body[data-pov-release="true"][data-pov-screen="high-road"] .combat-trial-trail { bottom:42px; width:76px; height:57px; }
   body[data-pov-release="true"][data-pov-screen="high-road"] .combat-status { padding-top:4px; margin-top:4px!important; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player-heading .combat-eyebrow { line-height:1.15; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player-heading h2 { line-height:1.15; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-player .combat-strike { line-height:1.15; margin-bottom:3px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-hud strong, body[data-pov-release="true"][data-pov-screen="high-road"] .combat-hud p { line-height:1.15; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-hud .combat-unit-role { line-height:1.15; margin-bottom:2px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-hud p { margin:2px 0 3px; }
+  body[data-pov-release="true"][data-pov-screen="high-road"] .combat-sequence { line-height:1.2; }
 }
