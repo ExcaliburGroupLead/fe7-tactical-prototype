@@ -527,7 +527,7 @@ test("published tutorial keyboard focus never confirms combat on forecast open",
   expect(errors).toEqual([]);
 });
 
-for(const height of [650,844]) test(`narrow archived forecast preserves semantic heading without an invisible Tab stop at 390×${height}`,async({page})=>{
+for(const {height,reflow} of [{height:650,reflow:false},{height:844,reflow:false},{height:844,reflow:true}]) test(`narrow archived forecast preserves semantic heading without an invisible Tab stop at 390×${height}${reflow?" with two-row legend":""}`,async({page})=>{
   await page.setViewportSize({width:390,height});
   const checkpoint=createTutorialCheckpoint(16,{approach:2,clash:0,endTurn:0,escape:0});
   await page.addInitScript(({key,value})=>{if(window===window.top&&localStorage.getItem(key)===null)localStorage.setItem(key,value);},
@@ -537,6 +537,16 @@ for(const height of [650,844]) test(`narrow archived forecast preserves semantic
   const chapter=story(page),waymar=chapter.getByRole("button",{name:"Waymar on the map"}),other=chapter.getByRole("button",{name:"Other on the map"});
   const heading=chapter.locator("#tutorial-focus-heading"),forecast=chapter.locator("#tutorial-forecast");
   const attack=chapter.locator("#tutorial-confirm-attack"),back=chapter.locator("#tutorial-back");
+  if(reflow){
+    // Reproduce Chromium CI's two-row legend even on a machine whose default
+    // system font fits all four labels on one row. Do not hide/reduce any text.
+    await chapter.locator(".unit-legend").evaluate(el=>{
+      (el as HTMLElement).style.fontFamily="monospace";
+      (el as HTMLElement).style.letterSpacing=".04em";
+    });
+    expect(await chapter.locator(".unit-legend").evaluate(el=>new Set(Array.from(el.querySelectorAll("span"),s=>Math.round(s.getBoundingClientRect().top))).size)).toBeGreaterThan(1);
+  }
+  const canvasBefore=(await chapter.locator("#prologue-canvas canvas").boundingBox())!;
   if(test.info().project.use.hasTouch){await waymar.tap();await other.tap();}
   else{
     await waymar.focus();await page.keyboard.press("Enter");await expect(other).toBeFocused();
@@ -551,7 +561,15 @@ for(const height of [650,844]) test(`narrow archived forecast preserves semantic
   const legendBox=(await legend.boundingBox())!,panelBox=(await chapter.locator("#tutorial-panel").boundingBox())!;
   expect(panelBox.y+panelBox.height).toBeLessThanOrEqual(legendBox.y);
   const canvas=chapter.locator("#prologue-canvas canvas");
-  if(height===844){const board=(await canvas.boundingBox())!;expect(panelBox.y).toBeGreaterThanOrEqual(board.y+board.height);}
+  if(height===844){
+    const board=(await canvas.boundingBox())!;
+    expect(panelBox.y).toBeGreaterThanOrEqual(board.y+board.height);
+    // The reserved lane belongs to the clash, not the forecast toggle. The
+    // actual board remains in place when the player selects a target.
+    for(const key of ["x","y","width","height"] as const)expect(Math.abs(board[key]-canvasBefore[key])).toBeLessThanOrEqual(.5);
+    expect((await attack.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
   const pixels=async(hidePanel=false)=>page.evaluate(async encoded=>{
     const img=new Image();img.src="data:image/png;base64,"+encoded;await img.decode();
     const cv=document.createElement("canvas");cv.width=img.width;cv.height=img.height;
