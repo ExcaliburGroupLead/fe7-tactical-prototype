@@ -6,6 +6,7 @@ import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
 import { TIMELINE } from "../../src/got-wolves/model";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
 import { TOWER_CLIMB_ROUTE, towerRouteReached, towerRouteTarget, type TowerControl, type TowerRouteStep } from "../helpers/towerRoute";
+import { PASSAGES as KING_STREET_PASSAGES } from "../../src/got-story/kingsLanding/story";
 import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 
 type Chapter = "wolves" | "secrets";
@@ -736,5 +737,58 @@ test("chapter dialogue advances on scenery or text, keeps controls inert, distin
     await expect(frame.locator("#passage-count")).toHaveText(`4 / ${count(chapter)}`);
     await unchanged();
     await home(page);
+  }
+});
+
+base("private cinematic uses real portraits, forward-only input and a read-only journal", async ({page}) => {
+  const touch=Boolean(base.info().project.use.hasTouch);
+  const use=(id:string)=>touch?page.locator(id).tap():page.locator(id).click();
+  await page.goto("/dev/story/kings-landing.html");
+  await page.evaluate(()=>{
+    localStorage.setItem("got-story:campaign-handoff:v1","preserve campaign");
+    localStorage.setItem("got-story:high-road-escape:v1","preserve battle");
+    sessionStorage.setItem("story-control","preserve session");
+  });
+  const original=await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}}));
+  for (const viewport of [{width:320,height:640},{width:844,height:390}]) {
+    await page.setViewportSize(viewport);
+    await page.reload();
+    const review=page.locator("#review");
+    const fits=async()=> {
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      await expect(page.locator("#exchange")).toBeInViewport({ratio:0.98});
+      await expect(page.locator("footer")).toBeInViewport({ratio:0.98});
+    };
+    for(const [index,p] of KING_STREET_PASSAGES.entries()){
+      await expect(review).toHaveAttribute("data-passage",String(index));
+      await expect(page.locator("#line")).toHaveText(p.text);
+      await expect(page.locator("#exchange")).toHaveAttribute("data-kind",p.kind);
+      await expect(page.locator("#shot")).toHaveAttribute("data-shot",p.shot);
+      if(p.kind==="speech"){
+        await expect(page.locator("#portrait")).toBeVisible();
+        await expect.poll(()=>page.locator("#portrait").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBe(160);
+        await expect(page.locator("#portrait")).toHaveAttribute("alt",p.speaker==="jaime"?"Jaime Lannister":"Eddard Stark");
+      } else await expect(page.locator("#portrait")).toBeHidden();
+      if(index<3) for(const id of ["#ned","#jaime","#horse"]) await expect.poll(()=>page.locator(id).evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await fits();
+      if(index===1){
+        await page.screenshot({path:base.info().outputPath(`kings-landing-${viewport.width}-speech.png`)});
+        await use("#journal-open");
+        await expect(page.locator("#history li")).toHaveCount(2);
+        await use("#journal-close");
+        await expect(review).toHaveAttribute("data-passage",String(index));
+        if(touch) await use("#next"); else { await page.locator("#next").focus(); await page.keyboard.press("Enter"); }
+      } else if(index===0) await use("#line");
+      else await use("#next");
+    }
+    await expect(page.locator("#next")).toBeHidden();
+    await expect(page.locator("#progress")).toHaveText("Complete");
+    await use("#line");
+    await expect(review).toHaveAttribute("data-passage",String(KING_STREET_PASSAGES.length));
+    await use("#journal-open");
+    await expect(page.locator("#history li")).toHaveCount(KING_STREET_PASSAGES.length);
+    await use("#journal-close");
+    await expect(page.getByRole("button",{name:/previous|attack|turn|escape/i})).toHaveCount(0);
+    expect(await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}}))).toEqual(original);
   }
 });
