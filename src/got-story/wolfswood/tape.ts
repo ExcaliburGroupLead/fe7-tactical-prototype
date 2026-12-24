@@ -89,7 +89,7 @@ export function openWolfswoodRescue(storage:StorySaveStorage, key=WOLFSWOOD_RESC
       catch{return {ok:false,message:"The Wolfswood checkpoint could not be verified."};}
     });
   }
-  return {scenario,feedback:()=>feedback.slice(),takePlayback(){const result=playback;playback={clips:[],failed:false};return result;},input(input:WolfswoodInput){
+  return {scenario,feedback:()=>feedback.slice(),isCurrentCheckpoint:()=>guard.compare()==="match",takePlayback(){const result=playback;playback={clips:[],failed:false};return result;},input(input:WolfswoodInput){
     if(inputs.length+pending.length>=4096)throw Error("This checkpoint reached its safe action limit.");
     const before=scenario.battle.state.log.length;
     playback={clips:[],failed:false};applyWolfswoodInput(scenario,input,playback);pending.push(input);

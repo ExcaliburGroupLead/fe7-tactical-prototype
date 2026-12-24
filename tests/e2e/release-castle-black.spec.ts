@@ -15,7 +15,9 @@ import { createStoryCheckpoint, STORY_PASSAGE_COUNTS } from "../../src/got-story
 import { replayHighRoad,openHighRoad,type Input } from "../../src/got-story/highRoad/tape";
 import { POST_HIGH_ROAD_SAVE_KEY } from "../../src/got-story/postHighRoad/checkpoint";
 import { POST_HIGH_ROAD_PASSAGES,POST_HIGH_ROAD_BRIEFING_INDEX } from "../../src/got-story/postHighRoad/story";
-import { WOLFSWOOD_RESCUE_SAVE_KEY,replayWolfswoodRescue } from "../../src/got-story/wolfswood/tape";
+import { WOLFSWOOD_RESCUE_SAVE_KEY,replayWolfswoodRescue,openWolfswoodRescue,type WolfswoodInput } from "../../src/got-story/wolfswood/tape";
+import {POST_WOLFSWOOD_SAVE_KEY} from "../../src/got-story/postWolfswood/checkpoint";
+import {POST_WOLFSWOOD_PASSAGES,POST_WOLFSWOOD_END_INDEX} from "../../src/got-story/postWolfswood/story";
 
 const activate = (node: Locator) => test.info().project.use.hasTouch ? node.tap() : node.click();
 const byName = (page: Page, name: string) => page.getByRole("button", {name, exact:true});
@@ -468,8 +470,8 @@ for (const motion of ["no-preference", "reduce"] as const) {
   });
 }
 
-test("clean campaign goes from original opening through High Road and Wolfswood rescue; practice and stale story tabs never rewind it", async ({page, context}) => {
-  test.setTimeout(280_000);
+test("clean campaign goes from original opening through Wolfswood rescue and Vale cinematic; practice and stale story tabs never rewind it", async ({page, context}) => {
+  test.setTimeout(310_000);
   await page.goto("/got-game.html");
   expect(await snapshot(page, CAMPAIGN_HANDOFF_KEY)).toBeNull();
   expect(await snapshot(page, POST_HIGH_ROAD_SAVE_KEY)).toBeNull();
@@ -596,12 +598,38 @@ test("clean campaign goes from original opening through High Road and Wolfswood 
   await expect(woodCmd("status")).toHaveAttribute("data-outcome","rescued");await expect(woodCmd("status")).toHaveAttribute("data-secured-by",rescuer);
   await expect(woodCmd("status")).toHaveAttribute("data-osha-alive","true");await expect(woodTile("G5")).toHaveClass(/unit-enemy/);
   const woodVictory=await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY);expect(woodVictory).not.toBeNull();
-  await page.reload();await activate(byName(page,"Continue campaign"));await expect(woodCmd("status")).toHaveAttribute("data-outcome","rescued");
-  await expect(page.locator("#pov-combat")).toBeHidden();expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(woodVictory);
+  await expect(page.locator("#pov-combat")).toBeHidden();
   const journal=replayWolfswoodRescue(woodVictory).scenario.battle.state.log;
   expect(journal.filter(line=>line.includes("secured Bran"))).toHaveLength(1);
   for(let i=0;i<2;i++){await activate(woodCmd("journal"));await expect(woodCmd("journal-lines").locator("li")).toHaveText(journal);await activate(woodCmd("journal-close"));}
   expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(woodVictory);
+  expect(await snapshot(page,POST_WOLFSWOOD_SAVE_KEY)).toBeNull();
+  await expect(woodCmd("continue")).toBeEnabled();await activate(woodCmd("continue"));
+  const after=page.getByTestId("post-wolfswood");
+  await expect(after).toHaveAttribute("data-stage","0");await expect(after.locator(".post-road-text")).toHaveText(POST_WOLFSWOOD_PASSAGES[0].text);
+  await expect(page.locator("#pov-combat")).toBeHidden();
+  // Tap the text to move past the first scene, then check a stale same-origin tab.
+  await activate(after.locator(".post-road-text"));await expect(after).toHaveAttribute("data-stage","1");
+  const oldTab=await context.newPage();await oldTab.goto("/got-game.html");await activate(byName(oldTab,"Continue campaign"));
+  await expect(oldTab.getByTestId("post-wolfswood")).toHaveAttribute("data-stage","1");
+  await activate(page.getByTestId("post-wood-next"));await expect(after).toHaveAttribute("data-stage","2");
+  const after2=await snapshot(page,POST_WOLFSWOOD_SAVE_KEY);
+  await activate(oldTab.getByTestId("post-wood-next"));await expect(oldTab.getByTestId("post-wolfswood")).toHaveAttribute("data-stage","2");
+  expect(await snapshot(oldTab,POST_WOLFSWOOD_SAVE_KEY)).toBe(after2);await oldTab.close();
+  await page.reload();await activate(byName(page,"Continue campaign"));await expect(after).toHaveAttribute("data-stage","2");
+  expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(woodVictory);
+  for(let i=2;i<POST_WOLFSWOOD_END_INDEX;i++){
+    await expect(after).toHaveAttribute("data-stage",String(i));await expect(after.locator(".post-road-text")).toHaveText(POST_WOLFSWOOD_PASSAGES[i].text);
+    await expect(after.locator(".post-road-exchange")).toHaveAttribute("data-kind",POST_WOLFSWOOD_PASSAGES[i].kind);
+    await expect(page.locator("#pov-combat")).toBeHidden();await expect(page.getByTestId("wolfswood-rescue")).toHaveCount(0);
+    await activate(page.getByTestId("post-wood-next"));
+  }
+  await expect(after).toHaveAttribute("data-stage",String(POST_WOLFSWOOD_END_INDEX));await expect(after).toContainText("Vale sequence complete");
+  const ending=await snapshot(page,POST_WOLFSWOOD_SAVE_KEY);expect(ending).not.toBeNull();
+  await expect(page.getByTestId("post-wood-next")).toHaveCount(0);
+  await page.reload();await activate(byName(page,"Continue campaign"));await expect(after).toHaveAttribute("data-stage",String(POST_WOLFSWOOD_END_INDEX));
+  await activate(after.locator("summary"));await expect(after.locator(".post-road-journal li")).toHaveCount(POST_WOLFSWOOD_END_INDEX);
+  expect(await snapshot(page,POST_WOLFSWOOD_SAVE_KEY)).toBe(ending);expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(woodVictory);
   expect(await snapshot(page,POST_HIGH_ROAD_SAVE_KEY)).toBe(briefing);expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(finished);expect(await snapshot(page,CAMPAIGN_HANDOFF_KEY)).toBe(saved);
   for(const key of [...trialSlots,RELEASE_TUTORIAL_SAVE_KEY,"got-story:secrets-canonical:save:v1","got-story:secrets:save:v1"]) expect(await snapshot(page,key)).toBeNull();
 });
@@ -809,10 +837,11 @@ test("Wolfswood route denies forged admission then shows real pixel attack, defe
   const handoff=JSON.stringify({version:1,content:"castle-crossroads-high-road",index:3});
   const terminal=JSON.stringify({version:1,content:"eyrie-capital-wolfswood",index:POST_HIGH_ROAD_BRIEFING_INDEX});
   const forged=JSON.stringify({version:1,content:"wolfswood-rescue-v1",inputs:[]});
-  await page.evaluate(({entries})=>{for(const [key,value] of entries)localStorage.setItem(key,value);},{entries:[[CAMPAIGN_HANDOFF_KEY,handoff],[POST_HIGH_ROAD_SAVE_KEY,terminal],[WOLFSWOOD_RESCUE_SAVE_KEY,forged],[HIGH_ROAD_SAVE_KEY,"forged"]]});
+  const forgedEnding=JSON.stringify({version:1,content:"osha-tyrion-hearing-duel-departure",index:9});
+  await page.evaluate(({entries})=>{for(const [key,value] of entries)localStorage.setItem(key,value);},{entries:[[CAMPAIGN_HANDOFF_KEY,handoff],[POST_HIGH_ROAD_SAVE_KEY,terminal],[WOLFSWOOD_RESCUE_SAVE_KEY,forged],[POST_WOLFSWOOD_SAVE_KEY,forgedEnding],[HIGH_ROAD_SAVE_KEY,"forged"]]});
   await page.reload();await activate(byName(page,"Continue campaign"));
   await expect(page.getByTestId("campaign-handoff")).toContainText("High Road · Ambush briefing");
-  await expect(page.getByTestId("post-high-road")).toHaveCount(0);await expect(page.getByTestId("wolfswood-rescue")).toHaveCount(0);
+  await expect(page.getByTestId("post-high-road")).toHaveCount(0);await expect(page.getByTestId("wolfswood-rescue")).toHaveCount(0);await expect(page.getByTestId("post-wolfswood")).toHaveCount(0);
   await activate(page.getByTestId("campaign-battle"));await expect(page.getByTestId("high-road")).toContainText("checkpoint could not be read");
   expect(await snapshot(page,POST_HIGH_ROAD_SAVE_KEY)).toBe(terminal);expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(forged);
   // Restore the real High Road fixture. A corrupt rescue checkpoint must return
@@ -848,7 +877,7 @@ test("Wolfswood route denies forged admission then shows real pixel attack, defe
   await page.reload();await activate(byName(page,"Continue campaign"));await expect(combat).toBeHidden();
   await expect(cmd("status")).toHaveAttribute("data-brans-hp","4");expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(endangered);
   for(let i=0;i<2;i++){await activate(cmd("end"));await expect(combat).toBeHidden({timeout:12000});}
-  await expect(cmd("status")).toHaveAttribute("data-outcome","defeat");await expect(cmd("status")).toContainText("Bran fell");await expect(cmd("status")).toHaveAttribute("data-osha-alive","true");
+  await expect(cmd("status")).toHaveAttribute("data-outcome","defeat");await expect(cmd("continue")).toBeHidden();await expect(cmd("status")).toContainText("Bran fell");await expect(cmd("status")).toHaveAttribute("data-osha-alive","true");
   const defeated=await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY);await page.reload();await activate(byName(page,"Continue campaign"));await expect(cmd("status")).toHaveAttribute("data-outcome","defeat");
   expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(defeated);await activate(cmd("retry"));await expect(cmd("status")).toHaveAttribute("data-outcome","in-progress");
   await expect(cmd("status")).toHaveAttribute("data-brans-hp","16");
@@ -862,13 +891,39 @@ test("Wolfswood route denies forged admission then shows real pixel attack, defe
   await second.close();await page.reload();await activate(byName(page,"Continue campaign"));
   await expect(page.getByTestId("post-high-road")).toHaveAttribute("data-stage","2");await expect(page.getByTestId("wolfswood-rescue")).toHaveCount(0);
   expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(retry);
-  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(high);
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(high);expect(await snapshot(page,POST_WOLFSWOOD_SAVE_KEY)).toBe(forgedEnding);await expect(page.getByTestId("post-wolfswood")).toHaveCount(0);
   for(const key of trialSlots)expect(await snapshot(page,key)).toBeNull();
 });
 
 test("immutable release cannot serve former review-only story or level routes",async ({request})=>{
   test.skip(!process.env.GOT_RELEASE_PACKAGE,"immutable package boundary only");
-  for(const route of ["/dev/story/post-high-road.html","/dev/level-design/wolfswood-rescue.html","/dev/level-design/wolfswood.html","/src/got-story/wolfswood/view.ts"]){
+  for(const route of ["/dev/story/post-high-road.html","/dev/story/post-wolfswood.html","/dev/level-design/wolfswood-rescue.html","/dev/level-design/wolfswood.html","/src/got-story/wolfswood/view.ts"]){
     expect((await request.get(route)).status()).toBe(403);
   }
+});
+
+test("a mounted rescued Wolfswood cannot continue after another tab replaces the saved victory",async({page,context})=>{
+  await page.goto("/got-game.html");
+  const high=completedHighRoadFixture(),handoff=JSON.stringify({version:1,content:"castle-crossroads-high-road",index:3}),brief=JSON.stringify({version:1,content:"eyrie-capital-wolfswood",index:POST_HIGH_ROAD_BRIEFING_INDEX});
+  const values=new Map<string,string>();const storage={getItem:(k:string)=>values.get(k)??null,setItem:(k:string,v:string)=>{values.set(k,v)},removeItem:(k:string)=>{values.delete(k)}};
+  const w=openWolfswoodRescue(storage);
+  const steps:WolfswoodInput[]=[{tile:[1,2]},{tile:[3,2]},{command:"attack"},{tile:[4,2]},{command:"confirm"},{tile:[1,3]},{tile:[3,3]},{command:"attack"},{tile:[4,2]},{command:"confirm"},{tile:[0,3]},{tile:[4,3]},{command:"attack"},{tile:[4,2]},{command:"confirm"},{command:"end"}];
+  for(const step of steps)w.input(step);expect(w.scenario.outcome()).toBe("in-progress");
+  const partial=values.get(WOLFSWOOD_RESCUE_SAVE_KEY)!;
+  await page.evaluate(entries=>{for(const [k,v] of entries)localStorage.setItem(k,v);},[[CAMPAIGN_HANDOFF_KEY,handoff],[HIGH_ROAD_SAVE_KEY,high],[POST_HIGH_ROAD_SAVE_KEY,brief],[WOLFSWOOD_RESCUE_SAVE_KEY,partial]]);
+  await page.reload();await activate(byName(page,"Continue campaign"));
+  const wood=page.getByTestId("wolfswood-rescue"),tile=(name:string)=>wood.locator(`[data-tile="${name}"]`),cmd=(id:string)=>wood.locator("#ww-"+id);
+  await expect(cmd("continue")).toBeHidden();await activate(tile("D3"));await activate(tile("E3"));await activate(cmd("secure"));
+  await expect(cmd("status")).toHaveAttribute("data-outcome","rescued");await expect(cmd("continue")).toBeEnabled();
+  const stale=await context.newPage();await stale.goto("/got-game.html");await stale.evaluate(({key,partial})=>localStorage.setItem(key,partial),{key:WOLFSWOOD_RESCUE_SAVE_KEY,partial});
+  await activate(cmd("continue"));
+  await expect(cmd("save")).toContainText("Reopen the saved chapter");await expect(cmd("continue")).toBeDisabled();
+  await expect(page.getByTestId("post-wolfswood")).toHaveCount(0);expect(await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(partial);
+  expect(await snapshot(page,POST_WOLFSWOOD_SAVE_KEY)).toBeNull();
+  await stale.close();await page.reload();await activate(byName(page,"Continue campaign"));
+  await expect(cmd("status")).toHaveAttribute("data-outcome","in-progress");await activate(tile("D4"));await activate(tile("E3"));await activate(cmd("secure"));
+  await expect(cmd("status")).toHaveAttribute("data-secured-by","theon");await activate(cmd("continue"));
+  await expect(page.getByTestId("post-wolfswood")).toHaveAttribute("data-stage","0");await expect(page.getByTestId("post-wolfswood")).toContainText("Osha yields");
+  expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(high);expect(await snapshot(page,POST_HIGH_ROAD_SAVE_KEY)).toBe(brief);
+  const victory=await snapshot(page,WOLFSWOOD_RESCUE_SAVE_KEY);expect(replayWolfswoodRescue(victory).scenario.outcome()).toBe("rescued");
 });

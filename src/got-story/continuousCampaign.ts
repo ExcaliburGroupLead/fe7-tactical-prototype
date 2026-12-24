@@ -4,8 +4,9 @@ import { HIGH_ROAD_PARTY } from "./highRoad/scenario";
 import { hasWolfswoodBriefing, POST_HIGH_ROAD_SAVE_KEY } from "./postHighRoad/checkpoint";
 import { WOLFSWOOD_RESCUE_SAVE_KEY, replayWolfswoodRescue } from "./wolfswood/tape";
 import type { StorySaveStorage } from "./persistence";
+import { isAlive } from "../rules/stats";
 
-export type ContinuousStage="crossroads"|"post-high-road"|"wolfswood-rescue";
+export type ContinuousStage="crossroads"|"post-high-road"|"wolfswood-rescue"|"post-wolfswood";
 
 /** Admission follows actual replay, not presence of a route/save flag. */
 export function hasCompletedHighRoad(storage:StorySaveStorage):boolean{
@@ -23,11 +24,33 @@ export function canEnterWolfswood(storage:StorySaveStorage):boolean{
   return hasWolfswoodBriefing(storage,()=>hasCompletedHighRoad(storage));
 }
 
+/** The next cutscene requires the actual committed successful rescue,
+ * not a flag, a rout, a named rescuer, or a merely present checkpoint. */
+export function hasCompletedWolfswood(storage:StorySaveStorage):boolean{
+  if(!canEnterWolfswood(storage))return false;
+  try{
+    const raw=storage.getItem(WOLFSWOOD_RESCUE_SAVE_KEY);
+    if(raw===null)return false;
+    const {scenario}=replayWolfswoodRescue(raw);
+    return scenario.outcome()==="rescued"&&isAlive(scenario.battle.state.units.bran)&&isAlive(scenario.battle.state.units.osha);
+  }catch{return false;}
+}
+/** A mounted post-rescue sequence revalidates the exact earlier saved chain
+ * before each commit; a replacement successful replay still requires reopen. */
+export function mountedPostWolfswoodAdmission(storage:StorySaveStorage):()=>boolean{
+  const keys=[CAMPAIGN_HANDOFF_KEY,HIGH_ROAD_SAVE_KEY,POST_HIGH_ROAD_SAVE_KEY,WOLFSWOOD_RESCUE_SAVE_KEY] as const;
+  let baseline:(string|null)[]|undefined;
+  try{if(hasCompletedWolfswood(storage))baseline=keys.map(key=>storage.getItem(key));}
+  catch{/* fail closed */}
+  return ()=>{try{return !!baseline&&hasCompletedWolfswood(storage)&&keys.every((key,i)=>storage.getItem(key)===baseline![i]);}catch{return false;}};
+}
+
 /** No auto-start of a fresh encounter. A valid terminal briefing can admit
  * a new battle via its explicit button; only an actual valid existing rescue
  * checkpoint skips back to the board on Continue. Corrupt bytes stay intact. */
 export function continuingCampaignStage(storage:StorySaveStorage):ContinuousStage{
   if(!hasCompletedHighRoad(storage))return "crossroads";
+  if(hasCompletedWolfswood(storage))return "post-wolfswood";
   if(canEnterWolfswood(storage)){
     try{
       const raw=storage.getItem(WOLFSWOOD_RESCUE_SAVE_KEY);

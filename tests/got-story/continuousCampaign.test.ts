@@ -4,8 +4,9 @@ import {CAMPAIGN_HANDOFF_KEY,campaignHandoff} from "../../src/got-story/crossroa
 import {HIGH_ROAD_SAVE_KEY,openHighRoad,type Input} from "../../src/got-story/highRoad/tape";
 import {POST_HIGH_ROAD_SAVE_KEY,postHighRoadCheckpoint,advancePostHighRoad,hasWolfswoodBriefing} from "../../src/got-story/postHighRoad/checkpoint";
 import {POST_HIGH_ROAD_BRIEFING_INDEX} from "../../src/got-story/postHighRoad/story";
-import {WOLFSWOOD_RESCUE_SAVE_KEY,openWolfswoodRescue} from "../../src/got-story/wolfswood/tape";
-import {hasCompletedHighRoad,canEnterWolfswood,continuingCampaignStage,guardedWolfswoodStorage} from "../../src/got-story/continuousCampaign";
+import {WOLFSWOOD_RESCUE_SAVE_KEY,openWolfswoodRescue,type WolfswoodInput} from "../../src/got-story/wolfswood/tape";
+import {hasCompletedHighRoad,canEnterWolfswood,continuingCampaignStage,guardedWolfswoodStorage,hasCompletedWolfswood,mountedPostWolfswoodAdmission} from "../../src/got-story/continuousCampaign";
+import {POST_WOLFSWOOD_SAVE_KEY,advancePostWolfswood,postWolfswoodCheckpoint,hasPostWolfswoodEnding} from "../../src/got-story/postWolfswood/checkpoint";
 
 function fixture(){
  const map=new Map<string,string>();const storage:StorySaveStorage={getItem:key=>map.get(key)??null,setItem:(key,value)=>{map.set(key,value);},removeItem:key=>{map.delete(key);}};
@@ -74,5 +75,51 @@ describe("combined continuous campaign admission",()=>{
   expect(continuingCampaignStage(storage)).toBe("wolfswood-rescue");
   map.set(CAMPAIGN_HANDOFF_KEY,"damaged");
   expect(hasCompletedHighRoad(storage)).toBe(false);expect(continuingCampaignStage(storage)).toBe("crossroads");
+ });
+});
+
+function completeWood(storage:StorySaveStorage,id:"robb"|"theon"){
+ const w=openWolfswoodRescue(guardedWolfswoodStorage(storage));
+ const clear:WolfswoodInput[]=[{tile:[1,2]},{tile:[3,2]},{command:"attack"},{tile:[4,2]},{command:"confirm"},{tile:[1,3]},{tile:[3,3]},{command:"attack"},{tile:[4,2]},{command:"confirm"},{tile:[0,3]},{tile:[4,3]},{command:"attack"},{tile:[4,2]},{command:"confirm"},{command:"end"}];
+ for(const action of clear)w.input(action);
+ const p=w.scenario.battle.state.units[id].position;w.input({tile:[p.x,p.y]});w.input({tile:[4,2]});w.input({command:"secure"});
+ expect(w.scenario.outcome()).toBe("rescued");expect(w.scenario.securedBy()).toBe(id);return w;
+}
+describe("victory-only post-Wolfswood host continuation",()=>{
+ it.each(["robb","theon"] as const)("admits actual committed %s rescue, not a particular rescuer",id=>{
+  const f=fixture();complete(f.storage);briefing(f.storage);
+  const rescue=completeWood(f.storage,id);
+  expect(rescue.isCurrentCheckpoint()).toBe(true);expect(hasCompletedWolfswood(f.storage)).toBe(true);expect(continuingCampaignStage(f.storage)).toBe("post-wolfswood");
+  const saved=f.storage.getItem(WOLFSWOOD_RESCUE_SAVE_KEY);
+  const admission=mountedPostWolfswoodAdmission(f.storage);
+  expect(advancePostWolfswood(f.storage,undefined,admission).ok).toBe(true);
+  for(let i=0;i<9;i++)expect(advancePostWolfswood(f.storage,i,admission).ok).toBe(true);
+  expect(hasPostWolfswoodEnding(f.storage,admission)).toBe(true);
+  expect(f.storage.getItem(WOLFSWOOD_RESCUE_SAVE_KEY)).toBe(saved);
+  expect(continuingCampaignStage(f.storage)).toBe("post-wolfswood");
+ });
+ it("does not admit forged terminal, incomplete, defeated or malformed rescue",()=>{
+  const f=fixture();complete(f.storage);briefing(f.storage);postWolfswoodCheckpoint.save(f.storage,9);
+  expect(hasCompletedWolfswood(f.storage)).toBe(false);expect(continuingCampaignStage(f.storage)).toBe("post-high-road");
+  const w=openWolfswoodRescue(guardedWolfswoodStorage(f.storage));w.input({command:"end"});
+  expect(hasCompletedWolfswood(f.storage)).toBe(false);expect(continuingCampaignStage(f.storage)).toBe("wolfswood-rescue");
+  w.input({command:"end"});w.input({command:"end"});expect(w.scenario.outcome()).toBe("defeat");expect(hasCompletedWolfswood(f.storage)).toBe(false);
+  expect(hasPostWolfswoodEnding(f.storage,mountedPostWolfswoodAdmission(f.storage))).toBe(false);
+  f.map.set(WOLFSWOOD_RESCUE_SAVE_KEY,"bad");expect(hasCompletedWolfswood(f.storage)).toBe(false);
+  expect(advancePostWolfswood(f.storage,9,mountedPostWolfswoodAdmission(f.storage)).ok).toBe(false);
+  expect(continuingCampaignStage(f.storage)).toBe("post-high-road");
+ });
+ it("stale rescue victory tab and mounted cinematic fail closed even after alternative valid success replacement",()=>{
+  const f=fixture();complete(f.storage);briefing(f.storage);const w=completeWood(f.storage,"robb");
+  const admission=mountedPostWolfswoodAdmission(f.storage);
+  expect(advancePostWolfswood(f.storage,undefined,admission).ok).toBe(true);
+  const story=f.storage.getItem(POST_WOLFSWOOD_SAVE_KEY);
+  const other=fixture();complete(other.storage);briefing(other.storage);completeWood(other.storage,"theon");
+  f.map.set(WOLFSWOOD_RESCUE_SAVE_KEY,other.storage.getItem(WOLFSWOOD_RESCUE_SAVE_KEY)!);
+  expect(hasCompletedWolfswood(f.storage)).toBe(true);expect(w.isCurrentCheckpoint()).toBe(false);
+  expect(admission()).toBe(false);expect(advancePostWolfswood(f.storage,0,admission).ok).toBe(false);
+  expect(f.storage.getItem(POST_WOLFSWOOD_SAVE_KEY)).toBe(story);
+  const reopened=mountedPostWolfswoodAdmission(f.storage);expect(reopened()).toBe(true);expect(advancePostWolfswood(f.storage,0,reopened).ok).toBe(true);
+  f.map.set(POST_HIGH_ROAD_SAVE_KEY,"broken");expect(hasCompletedWolfswood(f.storage)).toBe(false);expect(reopened()).toBe(false);
  });
 });

@@ -23,7 +23,8 @@ import { campaignHandoff, mountCrossroads } from "../got-story/crossroads";
 import { mountHighRoad } from "../got-story/highRoad/view";
 import { mountPostHighRoad } from "../got-story/postHighRoad/view";
 import { mountWolfswoodRescue } from "../got-story/wolfswood/view";
-import { canEnterWolfswood, continuingCampaignStage, guardedWolfswoodStorage, hasCompletedHighRoad } from "../got-story/continuousCampaign";
+import { mountPostWolfswood } from "../got-story/postWolfswood/view";
+import { canEnterWolfswood, continuingCampaignStage, guardedWolfswoodStorage, hasCompletedHighRoad, hasCompletedWolfswood, mountedPostWolfswoodAdmission } from "../got-story/continuousCampaign";
 import { initialTutorialProgress } from "../got-prologue/tutorial";
 import { readPrologueMessage } from "./prologueBridge";
 import { loadStorySave, STORY_PASSAGE_COUNTS } from "../got-story/persistence";
@@ -83,7 +84,7 @@ let storyTowerArchive: TowerEdition | undefined;
 function checkpointPresent(key: string): boolean {
   try { return storage.getItem(key) !== null; } catch { return true; } // Keep recovery routes findable if storage is temporarily unavailable.
 }
-let storyChapter: StoryChapter | "workshop" | "castle-black" | "crossroads" | "high-road" | "post-high-road" | "wolfswood-rescue" | undefined;
+let storyChapter: StoryChapter | "workshop" | "castle-black" | "crossroads" | "high-road" | "post-high-road" | "wolfswood-rescue" | "post-wolfswood" | undefined;
 let storyFrame: HTMLIFrameElement | undefined;
 let lastStoryChapter: StoryChapter | undefined;
 try {
@@ -91,14 +92,15 @@ try {
   if (saved === "wolves" || saved === "secrets") lastStoryChapter = saved;
 } catch { /* Chapter navigation still works without storage. */ }
 function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
-function openStory(chapter: StoryChapter | "workshop" | "castle-black" | "crossroads" | "high-road" | "post-high-road" | "wolfswood-rescue", archive = towerArchiveEntry) {
+function openStory(chapter: StoryChapter | "workshop" | "castle-black" | "crossroads" | "high-road" | "post-high-road" | "wolfswood-rescue" | "post-wolfswood", archive = towerArchiveEntry) {
   if(chapter==="post-high-road"&&!hasCompletedHighRoad(storage))throw Error("Complete the verified High Road escape first.");
   if(chapter==="wolfswood-rescue"&&!canEnterWolfswood(storage))throw Error("Complete the verified High Road escape and rescue briefing first.");
+  if(chapter==="post-wolfswood"&&!hasCompletedWolfswood(storage))throw Error("Complete the verified Wolfswood rescue first.");
   storyTowerArchive = chapter === "secrets" ? archive : undefined;
   originalHost?.leave();
   clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
   storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
-  if (chapter !== "workshop" && chapter !== "castle-black" && chapter !== "crossroads" && chapter !== "high-road" && chapter !== "post-high-road" && chapter !== "wolfswood-rescue") {
+  if (chapter !== "workshop" && chapter !== "castle-black" && chapter !== "crossroads" && chapter !== "high-road" && chapter !== "post-high-road" && chapter !== "wolfswood-rescue" && chapter !== "post-wolfswood") {
     lastStoryChapter = chapter;
     try { localStorage.setItem("got-integrated:last-chapter:v1", chapter); } catch { /* Optional navigation hint. */ }
   }
@@ -377,7 +379,7 @@ function returnHome() { originalHost?.leave(); leaveStory(); clearAI(); cancelPl
 root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
 root.querySelector("#pov-story-menu")?.addEventListener("click", () => safely(returnHome));
 window.addEventListener("message", event => {
-  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop" || storyChapter === "castle-black" || storyChapter === "crossroads" || storyChapter === "high-road" || storyChapter === "post-high-road" || storyChapter === "wolfswood-rescue") return;
+  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop" || storyChapter === "castle-black" || storyChapter === "crossroads" || storyChapter === "high-road" || storyChapter === "post-high-road" || storyChapter === "wolfswood-rescue" || storyChapter === "post-wolfswood") return;
   const message = readStoryMessage(event, storyFrame.contentWindow, location.origin, storyChapter);
   // The host owns the viewport; validated legacy height messages never grow the page.
   if (message?.type === "height") return;
@@ -633,7 +635,7 @@ function renderPrologue() {
 }
 
 function renderStory() {
-  if (storyFrame?.isConnected || storyChapter === "castle-black" && view.querySelector(".castle-lesson") || storyChapter === "high-road" && view.querySelector(".high-road") || storyChapter === "crossroads" && view.querySelector('[data-testid="campaign-handoff"]') || storyChapter === "post-high-road" && view.querySelector('[data-testid="post-high-road"]') || storyChapter === "wolfswood-rescue" && view.querySelector('[data-testid="wolfswood-rescue"]')) return;
+  if (storyFrame?.isConnected || storyChapter === "castle-black" && view.querySelector(".castle-lesson") || storyChapter === "high-road" && view.querySelector(".high-road") || storyChapter === "crossroads" && view.querySelector('[data-testid="campaign-handoff"]') || storyChapter === "post-high-road" && view.querySelector('[data-testid="post-high-road"]') || storyChapter === "wolfswood-rescue" && view.querySelector('[data-testid="wolfswood-rescue"]') || storyChapter === "post-wolfswood" && view.querySelector('[data-testid="post-wolfswood"]')) return;
   view.replaceChildren();
   if (storyChapter === "castle-black") {
     mountCastleBlack(view, () => safely(returnHome), () => safely(() => openStory("crossroads")), (clips, done) => {
@@ -651,7 +653,8 @@ function renderStory() {
   if(storyChapter==="post-high-road") { mountPostHighRoad(view, storage, () => safely(returnHome), () => safely(() => openStory("wolfswood-rescue")), () => hasCompletedHighRoad(storage)); return; }
   if(storyChapter==="wolfswood-rescue") { mountWolfswoodRescue(view, guardedWolfswoodStorage(storage), () => safely(returnHome), (clips,done) => {
     playResolvedClips(clips, () => { cancelPlayback(); done(); });
-  }); return; }
+  }, () => safely(() => openStory("post-wolfswood")), () => hasCompletedWolfswood(storage)); return; }
+  if(storyChapter==="post-wolfswood") { mountPostWolfswood(view,storage,()=>safely(returnHome),mountedPostWolfswoodAdmission(storage)); return; }
   const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerArchive ? ` · archived ${storyTowerArchive === "legacy" ? "climb" : "grid"}` : ""}` : "Combat visual workshop";
   const panel = card(view, title); panel.classList.add("pov-prologue-card");
   paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
