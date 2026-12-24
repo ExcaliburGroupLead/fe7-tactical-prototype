@@ -95,7 +95,7 @@ for (const selector of [".masthead", ".scene-heading", "#tutorial-phase", "#tuto
 const transition = document.createElement("div");
 transition.id = "turn-transition"; transition.className = "turn-transition"; transition.setAttribute("role", "status"); transition.hidden = true; field.append(transition);
 const legend = document.createElement("div"); legend.className = "unit-legend"; legend.setAttribute("aria-label", "Unit categories");
-legend.innerHTML = '<span data-faction="player">Blue · Your units</span><span data-faction="enemy">Red · Enemy</span><span data-faction="ally">Green · Ally</span><span data-faction="support">Yellow · Support</span>';
+legend.innerHTML = '<span data-faction="player">Blue · Player</span><span data-faction="enemy">Red · Enemy</span><span data-faction="ally">Green · Ally</span><span data-faction="support">Yellow · Support</span>';
 if (!directed) field.append(legend);
 if (directed) {
   document.querySelector("#panel-help")!.innerHTML = "<h3>Watch the ranging.</h3><p>This is a cutscene. Tap the scene or choose Next to continue. Use the Journal for earlier dialogue and Escape for the menu.</p>";

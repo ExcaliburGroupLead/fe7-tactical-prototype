@@ -76,3 +76,29 @@ test("workshop structural labels meet a 12px floor and remain readable on narrow
     await expect(page.locator("#pov-combat")).toHaveAttribute("data-busy","false");
   }
 });
+
+test("shared combat labels meet 12px and OS reduced motion disables compositor hints",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/got-visual.html");
+  const combat=page.locator("#pov-combat"),fighter=page.locator("#pov-combat-actor");
+  await expect(combat).toHaveAttribute("data-busy","false");
+  const labels=combat.locator(".combat-eyebrow,.combat-unit-role,.combat-hud p,.combat-sequence");
+  for(const width of [320,390,1280]){
+    await page.setViewportSize({width,height:800});
+    for(const label of await labels.all())if(await label.isVisible())expect(await label.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  await expect(fighter).toHaveCSS("will-change","auto");
+  // The explicit workshop override can request movement, but the CSS-level
+  // OS preference still suppresses compositor hints even before/without JS.
+  await page.locator("#reduce").uncheck();
+  await expect(combat).toHaveAttribute("data-busy","true");
+  await expect(combat).toHaveAttribute("data-reduced-motion","false");
+  await expect(fighter).toHaveCSS("will-change","auto");
+  await page.getByRole("button",{name:"Skip animation"}).click();await expect(combat).toHaveAttribute("data-busy","false");
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.getByRole("button",{name:"Replay scene"}).click();await expect(combat).toHaveAttribute("data-busy","true");
+  await expect(fighter).toHaveCSS("will-change",/transform.*opacity/);
+  await page.getByRole("button",{name:"Skip animation"}).click();await expect(combat).toHaveAttribute("data-busy","false");
+  await expect(fighter).toHaveCSS("will-change","auto");
+});
