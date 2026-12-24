@@ -47,3 +47,5 @@ Crossroads presentation refinement (story branch): the existing 160px Catelyn fa
 [King's Landing cinematic review](kings-landing-cinematic-review.md) is a dev-only working preview of the already-selected cinematic (not a proposed tactical encounter). Its source asset inventory documents the verified named faces and sprites and the unverified/missing street, escort and injury art. Review before choosing its location in the campaign.
 
 [Post-High-Road connected review](post-high-road-connected-review.md) follows the owner-approved Eyrie → King's Landing → Bran V rescue briefing. It introduces a guarded chapter slot and explicit typed #9 encounter handoff; the isolated source preview does not write any campaign saves or ship the rescue. Hearing/trial remain later cinematics.
+
+[Post-Wolfswood cinematic review](post-wolfswood-connected-review.md) stages Osha's surrender and return for questioning, then distinct High Hall hearing, later godswood duel and Bloody Gate departure. It is a guarded story-only review, neutral to either validated rescuer, with no new combat or later chapter.
