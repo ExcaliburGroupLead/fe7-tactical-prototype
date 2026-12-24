@@ -23,9 +23,8 @@ test("release New game preserves populated legacy demo saves created through nor
   await page.goto("/got-game.html");
   await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "home");
   await activate(page.locator("#pov-start-campaign"));
-  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "briefing");
   expect(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), LEGACY)).toEqual(old);
-  await activate(page.locator("#pov-prologue"));
   await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
   await activate(page.getByRole("button", { name: "Save game", exact: true }));
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!),
@@ -55,10 +54,9 @@ test("an explicit old deterministic checkpoint keeps its legacy rules and bytes 
   await activate(page.locator("#pov-home"));
   await activate(page.locator("#pov-start-campaign"));
   await activate(page.locator("#pov-dialog-confirm"));
-  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "prologue");
+  await expect(page.locator("body")).toHaveAttribute("data-pov-screen", "briefing");
   expect(await page.evaluate(key => localStorage.getItem(key), legacyKey)).toBe(fixture);
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), originalKey)).toMatchObject({ gameId: "got-original", stageIndex: 0 });
-  await activate(page.locator("#pov-prologue"));
   await activate(page.getByRole("button", { name: "Start training encounter", exact: true }));
   await expect(page.locator("body")).toHaveAttribute("data-pov-combat-model", "original");
   await expect(page.locator('#pov-board [data-unit-id="cavalier"]')).toBeVisible();

@@ -1,9 +1,12 @@
 import { TIMELINE } from "../got-wolves/model";
-import { PASSAGES } from "../got-secrets/story";
-import { STORY_CONTENT, type StoryChapter } from "./bridge";
+import { DIRECTED_PASSAGES, PASSAGES } from "../got-secrets/story";
+import { SECRETS_DIRECTED_CONTENT, SECRETS_DIRECTED_SAVE_KEY, STORY_CONTENT, type StoryChapter } from "./bridge";
 
-export const STORY_SAVE_KEYS = { wolves: "got-story:wolves:save:v1", secrets: "got-story:secrets:save:v1" } as const;
-export const STORY_PASSAGE_COUNTS = { wolves: TIMELINE.length, secrets: PASSAGES.length } as const;
+export type StorySaveSlot = StoryChapter | "secrets-directed";
+const chapterFor = (slot: StorySaveSlot): StoryChapter => slot === "secrets-directed" ? "secrets" : slot;
+const contentFor = (slot: StorySaveSlot): string => slot === "secrets-directed" ? SECRETS_DIRECTED_CONTENT : STORY_CONTENT[slot];
+export const STORY_SAVE_KEYS = { wolves: "got-story:wolves:save:v1", secrets: "got-story:secrets:save:v1", "secrets-directed": SECRETS_DIRECTED_SAVE_KEY } as const;
+export const STORY_PASSAGE_COUNTS = { wolves: TIMELINE.length, secrets: PASSAGES.length, "secrets-directed": DIRECTED_PASSAGES.length } as const;
 export const MAX_STORY_SAVE_BYTES = 1024;
 export interface StoryCheckpoint {
   schemaVersion: 1;
@@ -20,28 +23,28 @@ export type StorySaveResult = { ok: true } | { ok: false; message: string };
 export type StoryLoadResult = { status: "missing" } | { status: "valid"; checkpoint: StoryCheckpoint } |
   { status: "invalid" | "unavailable"; message: string };
 
-export function assertStoryPassage(chapter: StoryChapter, value: unknown): asserts value is number {
+export function assertStoryPassage(chapter: StorySaveSlot, value: unknown): asserts value is number {
   if (typeof value !== "number" || !Number.isInteger(value) || value < -1 || value > STORY_PASSAGE_COUNTS[chapter])
     throw new Error("The saved chapter passage is outside its supported range.");
 }
-export function createStoryCheckpoint(chapter: StoryChapter, passageIndex: number): StoryCheckpoint {
+export function createStoryCheckpoint(chapter: StorySaveSlot, passageIndex: number): StoryCheckpoint {
   assertStoryPassage(chapter, passageIndex);
-  return { schemaVersion: 1, chapter, contentVersion: STORY_CONTENT[chapter], passageIndex };
+  return { schemaVersion: 1, chapter: chapterFor(chapter), contentVersion: contentFor(chapter), passageIndex };
 }
-export function validateStoryCheckpoint(chapter: StoryChapter, value: unknown): asserts value is StoryCheckpoint {
+export function validateStoryCheckpoint(chapter: StorySaveSlot, value: unknown): asserts value is StoryCheckpoint {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
       ![Object.prototype, null].includes(Object.getPrototypeOf(value))) throw new Error("The chapter checkpoint must be a plain object.");
   const save = value as Record<string, unknown>;
   const keys = ["schemaVersion", "chapter", "contentVersion", "passageIndex"];
   if (Reflect.ownKeys(save).length !== keys.length || !keys.every(key => Object.hasOwn(save, key)))
     throw new Error("The chapter checkpoint contains missing or unsupported fields.");
-  if (save.schemaVersion !== 1 || save.chapter !== chapter || save.contentVersion !== STORY_CONTENT[chapter])
+  if (save.schemaVersion !== 1 || save.chapter !== chapterFor(chapter) || save.contentVersion !== contentFor(chapter))
     throw new Error("This checkpoint belongs to a different chapter or content version.");
   assertStoryPassage(chapter, save.passageIndex);
 }
 
 /** Read-only on missing, corrupt, incompatible and oversized data. */
-export function loadStorySave(storage: StorySaveStorage, chapter: StoryChapter): StoryLoadResult {
+export function loadStorySave(storage: StorySaveStorage, chapter: StorySaveSlot): StoryLoadResult {
   let raw: string | null;
   try { raw = storage.getItem(STORY_SAVE_KEYS[chapter]); }
   catch { return { status: "unavailable", message: "Browser storage is unavailable. This chapter cannot resume its saved place." }; }
@@ -57,7 +60,7 @@ export function loadStorySave(storage: StorySaveStorage, chapter: StoryChapter):
 }
 
 /** No model flags, tower coordinates, partial listening, URLs or tactical rewards are serialized. */
-export function saveStoryGame(storage: StorySaveStorage, chapter: StoryChapter, passageIndex: number,
+export function saveStoryGame(storage: StorySaveStorage, chapter: StorySaveSlot, passageIndex: number,
   options: { replaceInvalid?: boolean } = {}): StorySaveResult {
   let payload: string;
   try { payload = JSON.stringify(createStoryCheckpoint(chapter, passageIndex)); }
@@ -75,7 +78,7 @@ export function saveStoryGame(storage: StorySaveStorage, chapter: StoryChapter, 
 }
 
 /** Only use after an explicit chapter reset; all other game saves remain untouched. */
-export function deleteStorySave(storage: StorySaveStorage, chapter: StoryChapter): StorySaveResult {
+export function deleteStorySave(storage: StorySaveStorage, chapter: StorySaveSlot): StorySaveResult {
   try {
     storage.removeItem(STORY_SAVE_KEYS[chapter]);
     if (storage.getItem(STORY_SAVE_KEYS[chapter]) !== null) throw new Error("Not removed");

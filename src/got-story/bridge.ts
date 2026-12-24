@@ -4,6 +4,8 @@ export const STORY_CONTENT = {
   wolves: "wolves-of-winterfell-61166d2-v1",
   secrets: "winterfell-secrets-61166d2-v1"
 } as const;
+export const SECRETS_DIRECTED_SAVE_KEY = "got-story:secrets-directed:save:v1";
+export const SECRETS_DIRECTED_CONTENT = "winterfell-secrets-directed-v1";
 export const STORY_NEXT = { wolves: "secrets", secrets: "tactics" } as const;
 export const STORY_BACK = { wolves: "prologue", secrets: "wolves" } as const;
 export type StoryMessage =

@@ -56,3 +56,12 @@ export const STORY:Record<Stage,Beat>={
 export const ORDER:Stage[]=["arrival","crypt","proposal","letter","tower","climb","secret","push","aftermath"];
 export const PASSAGES=ORDER.flatMap(stage=>STORY[stage].lines.map((_,lineIndex)=>({stage,lineIndex})));
 export const CLIMB_INDEX=PASSAGES.findIndex(p=>p.stage==="climb");
+
+// The historical playable routes keep their original passage indexes. The
+// directed chapter presents the same authored lines on a separate timeline.
+export const DIRECTED_PASSAGES = [
+  ...PASSAGES.slice(0, CLIMB_INDEX).map(passage => ({ ...passage, line: STORY[passage.stage].lines[passage.lineIndex] })),
+  {stage: "tower" as const, lineIndex: STORY.tower.lines.length, line: STORY.climb.lines[0]},
+  ...EXCHANGES.map((entry, i) => ({stage: "secret" as const, lineIndex: STORY.secret.lines.length + i, line: entry})),
+  ...PASSAGES.slice(CLIMB_INDEX + 1).map(passage => ({ ...passage, line: STORY[passage.stage].lines[passage.lineIndex] }))
+];

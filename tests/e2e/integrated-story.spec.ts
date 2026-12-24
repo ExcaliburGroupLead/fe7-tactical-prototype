@@ -110,7 +110,7 @@ async function completeWolves(page: Page) {
   expect((await checkpoint(page, "wolves")).passageIndex).toBe(TIMELINE.length);
 }
 
-test("integrated menu opens tutorial, both chapters, workshop and trials without rewriting a real tactical save", async ({ game: page }) => {
+test("integrated menu opens the White Walker cutscene, both chapters, workshop and trials without rewriting a real tactical save", async ({ game: page }) => {
   test.setTimeout(120000);
   await page.goto("/got-game.html?encounter=1&tower=legacy");
   await screen(page, "briefing");
@@ -120,7 +120,7 @@ test("integrated menu opens tutorial, both chapters, workshop and trials without
   await activate(page.getByRole("button", { name: "Go to trials", exact: true }));
   await screen(page, "briefing");
   const unchanged = await tacticalSentinel(page);
-  await activate(page.getByRole("button", { name: "The Others Return · tutorial", exact: true }));
+  await activate(page.getByRole("button", { name: "The Others Return · cutscene", exact: true }));
   await screen(page, "prologue");
   const prologue = page.frameLocator("#pov-prologue-frame");
   await expect(prologue.locator("#asset-state")).toHaveText("The patrol is ready.", { timeout: 20000 });

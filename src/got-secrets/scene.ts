@@ -9,7 +9,7 @@ export interface SecretsGame {canAdvance():boolean;advance():void;reset():void;s
 const STORY_SPEED = 2.5;
 const idleInput=():TowerInput=>({left:false,right:false,jump:false,climb:false,listen:false});
 const mix=(a:number,b:number,t:number)=>a+(b-a)*Math.max(0,Math.min(1,t));
-function duration(stage:Stage,line:number):number {if(stage==="arrival"&&line===0)return 1500;if(stage==="push")return line===0?1400:2100;if(stage==="secret")return 900;return 350;}
+function duration(stage:Stage,line:number,directed=false):number {if(directed&&stage==="tower"&&line===2)return 1250;if(stage==="arrival"&&line===0)return 1500;if(stage==="push")return line===0?1400:2100;if(stage==="secret")return 900;return 350;}
 type Person="robert"|"ned"|"catelyn"|"sansa"|"joffrey"|"jaime"|"cersei"|"bran";
 class SecretsScene extends Phaser.Scene {
   readonly towerController=new TowerController();
@@ -50,7 +50,7 @@ class SecretsScene extends Phaser.Scene {
   setReducedMotion(value:boolean):void {this.reduced=value;if(this.loaded)this.paint();}
   setControl(control:Control,pressed:boolean):void {this.inputState[control]=pressed;}
   clearControls():void {this.inputState=idleInput();}
-  canAdvance():boolean {return this.loaded&&!this.model.state.paused&&!!this.model.line&&(this.model.state.stage==="climb"?this.model.state.climbComplete:this.elapsed>=duration(this.model.state.stage,this.model.state.lineIndex)/STORY_SPEED);}
+  canAdvance():boolean {return this.loaded&&!this.model.state.paused&&!!this.model.line&&(this.model.state.stage==="climb"?this.model.state.climbComplete:this.elapsed>=duration(this.model.state.stage,this.model.state.lineIndex,this.model.directed)/STORY_SPEED);}
   advance():void {if(this.canAdvance()&&this.model.advance()){this.synchronize();this.changed();}}
   private synchronize():void {
     if(this.signature===this.model.beatId)return;
@@ -114,6 +114,10 @@ class SecretsScene extends Phaser.Scene {
         if(stage==='push'&&lineIndex===0){y=mix(340,310,t/1100);x=mix(405,415,t/1100);}
         if(stage==='push'&&lineIndex===1){y=mix(310,830,(t-250)/1500);x=mix(415,345,t/1800);this.fade.setAlpha(Math.max(0,Math.min(1,(t-650)/1000)));}
         this.show('bran',x,y,{angle:stage==='push'&&lineIndex===1&&!this.reduced?mix(0,-50,t/1500):0});
+      }else if(this.model.directed&&stage==='tower'&&lineIndex===2){
+        const lift=this.reduced?1:t/1250;
+        x=mix(190,405,lift);y=mix(1080,310,lift);
+        this.show('bran',x,y,{texture:this.branFrame(true)});
       }else this.show('bran',x,y);
       if(stage==='secret'||stage==='push'||stage==='climb'&&this.towerController.atWindow){
         this.show('cersei',472,300,{flip:true});this.show('jaime',438,299);

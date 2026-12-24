@@ -117,8 +117,11 @@ six-scenario workshop come from the visual-overhaul workstream (PR #1). Its
 selected Waymar, Other, wight, Will and Gared frames reuse the existing runtime
 art; unavailable combat poses retain the documented prototype fallback. They are anonymous gameplay roles, not final story
 character art or cast/class assignments. Melee, bow, care, hit and defeat poses
-play already committed combat facts. No story artwork or exported effects were
-regenerated for this presentation layer.
+play already committed combat facts. Company Trials additionally uses original
+hand-drawn SVG pixel cels for its anonymous sword, axe, lance and bow fighters,
+with original trial motion and weapon-trail cues. None comes from a character
+sheet or assigns a story character to a class. No story artwork or exported
+effects were regenerated for this presentation layer.
 
 RUNTIME LIBRARIES
 

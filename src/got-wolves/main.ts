@@ -220,7 +220,7 @@ function begin(): void {
   $("#story-controls").focus();
 }
 function restart(startImmediately: boolean): void {
-  if (!storyAdapter.reset()) return;
+  if (!storyAdapter.reset(() => restart(startImmediately))) return;
   if (menu.open) menu.close();
   model.restart();
   lastJournal = "";
@@ -271,6 +271,7 @@ $("#sound-toggle").addEventListener("click", async () => {
   audioBusy = false;
 });
 window.addEventListener("keydown", (event) => {
+  if (document.querySelector("#story-recovery-confirm[open]")) return;
   if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === "Escape") {
     if (!menu.open) { event.preventDefault(); openMenu(); }

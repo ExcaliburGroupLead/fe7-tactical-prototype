@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { ART, ANIMATION_ART, FX_ART, type ArtKey } from "./assets";
 import { WORLD, type PrologueModel } from "./model";
 import { beatDuration, stageAt, type CastId, type Pose } from "./choreography";
-import { copyTutorialView, provisionalPosition, TUTORIAL_MOVE_MS, tutorialStaging, tutorialTargetAt, type TutorialView } from "./tutorialPresentation";
+import { copyTutorialView, provisionalPosition, TUTORIAL_MOVE_MS, tutorialStaging, tutorialTargetAt, type TutorialView, type TutorialRect } from "./tutorialPresentation";
 
 export type { TutorialView } from "./tutorialPresentation";
 
@@ -16,6 +16,7 @@ export interface PrologueGame {
   setTutorialView(view: TutorialView | null): void;
   /** Coordinates in the browser viewport, using the last rendered camera. */
   projectWorld(x: number, y: number): { x: number; y: number } | null;
+  tutorialOutlineRects(): TutorialRect[];
   destroy(): void;
 }
 
@@ -101,6 +102,17 @@ class ForestScene extends Phaser.Scene {
     const point=this.cameras.main.matrixCombined.transformPoint(x,y);
     const bounds=this.game.canvas.getBoundingClientRect();
     return {x:bounds.left+point.x*bounds.width/WORLD.pixelWidth,y:bounds.top+point.y*bounds.height/WORLD.pixelHeight};
+  }
+  tutorialOutlineRects(): TutorialRect[] {
+    if (!this.loaded || !this.tutorialView?.hold) return [];
+    return (["will","waymar","gared","other"] as const).flatMap(id => {
+      const body = this.cast[id];
+      if (!body.visible || body.alpha <= .3) return [];
+      // Match paintTutorial's outline plus its larger selected stroke.
+      const tl = this.projectWorld(body.x - 17, body.y - 33);
+      const br = this.projectWorld(body.x + 17, body.y + 5);
+      return tl && br ? [{left:tl.x,top:tl.y,width:br.x-tl.x,height:br.y-tl.y}] : [];
+    });
   }
   reset():void {this.settled=undefined;this.moveElapsed=0;this.signature="";this.elapsed=0;this.advanceReady=false;this.tutorialView=null;this.tutorialSignature="";if(this.loaded){this.synchronize();this.changed();}}
   canAdvance():boolean {return this.loaded&&!this.model.state.paused&&!this.tutorialView?.hold&&!!this.model.line&&this.elapsed>=beatDuration(this.model.state.stage,this.model.state.lineIndex);}
@@ -204,5 +216,5 @@ export function createPrologueGame(parent:string,model:PrologueModel,onChange:()
     backgroundColor:"#0b1a22",pixelArt:true,roundPixels:true,scene:[scene],audio:{noAudio:true},
     scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},render:{antialias:false,transparent:false}});
   return {canAdvance:()=>scene.canAdvance(),isMoving:()=>scene.isMoving(),advance:()=>scene.advance(),previous:()=>scene.previous(),reset:()=>scene.reset(),
-    setReducedMotion:value=>scene.setReducedMotion(value),setTutorialView:view=>scene.setTutorialView(view),projectWorld:(x,y)=>scene.projectWorld(x,y),destroy:()=>game.destroy(true)};
+    setReducedMotion:value=>scene.setReducedMotion(value),setTutorialView:view=>scene.setTutorialView(view),projectWorld:(x,y)=>scene.projectWorld(x,y),tutorialOutlineRects:()=>scene.tutorialOutlineRects(),destroy:()=>game.destroy(true)};
 }

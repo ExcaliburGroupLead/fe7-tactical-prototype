@@ -18,7 +18,7 @@ export interface TacticalTowerViewOptions {
   progress(events: TacticalTowerEvents): void;
   continueStory(): void;
 }
-export interface TacticalTowerView { refresh(): void; openJournal(): void; destroy(): void }
+export interface TacticalTowerView { refresh(): void; openJournal(): void; showSaveResult(result: StorySaveResult): void; destroy(): void }
 const PORTRAITS: Readonly<Record<string, string>> = {
   Cersei: new URL("../../assets/got-book-one/dialogue-portraits/cersei.png", import.meta.url).href,
   Jaime: new URL("../../assets/got-book-one/dialogue-portraits/jaime.png", import.meta.url).href
@@ -40,11 +40,11 @@ export function mountTacticalTower(host: HTMLElement, options: TacticalTowerView
     const node = document.createElement("button"); node.type = "button"; node.id = id; node.textContent = text; node.addEventListener("click", handler); parent.append(node); return node;
   }
   function line(parent: HTMLElement, text: string) { const p = document.createElement("p"); p.textContent = text; parent.append(p); }
-  function persist() {
-    const result = options.commit(controller.state, events);
+  function showSaveResult(result: StorySaveResult) {
     save.textContent = result.ok ? "Committed route and heard exchanges saved. Uncommitted movement returns to its starting square on reload." : `${result.message} Open Menu for saved-chapter recovery.`;
     save.dataset.failed = String(!result.ok);
   }
+  function persist() { showSaveResult(options.commit(controller.state, events)); }
   function openJournal() {
     if (disposed) return;
     journal.replaceChildren();
@@ -122,6 +122,7 @@ export function mountTacticalTower(host: HTMLElement, options: TacticalTowerView
   return {
     refresh: renderMode,
     openJournal,
+    showSaveResult,
     destroy() { if (disposed) return; disposed = true; removeTap?.(); view?.destroy(); journal.close(); root.remove(); }
   };
 }

@@ -50,17 +50,44 @@ body[data-tutorial-phase=enemy] .tutorial-phase{background:#61212ae8;border-colo
 #tutorial-error{position:absolute;left:12px;bottom:150px;max-width:calc(100% - 24px);background:#461c29;padding:8px;z-index:12}
 .tutorial-map-target{border-radius:2px;border:2px solid #cae7ff;background:#2375c5ba;box-shadow:0 0 0 2px #0a233a88;color:#fff;text-shadow:0 1px 2px #001727;font-weight:700;font-size:10px;width:44px;height:44px}
 .tutorial-map-target[data-faction=enemy]{background:#ad3232bf;border-color:#ffb6b6}.tutorial-map-target[data-tutorial-target=destination]{font-size:15px;background:#428fe478}
-.unit-legend{position:absolute;bottom:132px;left:12px;right:12px;display:flex;justify-content:center;gap:10px;z-index:5;font-size:9px;pointer-events:none;text-shadow:0 1px 3px #000;background:#07141bb0;padding:4px;border-radius:3px}
-.unit-legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;background:#4597ff}.unit-legend [data-faction=enemy]::before{background:#ed5959}.unit-legend [data-faction=ally]::before{background:#55cb83}.unit-legend [data-faction=support]::before{background:#efca4f}
+.unit-legend{position:absolute;bottom:132px;left:12px;right:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;z-index:5;font-size:12px;line-height:1.2;pointer-events:none;text-shadow:0 1px 3px #000;background:#07141bb0;padding:4px;border-radius:3px}
+.unit-legend span{white-space:nowrap}.unit-legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;background:#4597ff}.unit-legend [data-faction=enemy]::before{background:#ed5959}.unit-legend [data-faction=ally]::before{background:#55cb83}.unit-legend [data-faction=support]::before{background:#efca4f}
 .turn-transition{position:absolute;left:0;right:0;top:44%;z-index:13;padding:14px;text-align:center;font:bold 28px/1 Georgia,serif;letter-spacing:.1em;background:linear-gradient(90deg,transparent,#123b75ed,transparent);border-block:1px solid #9ec7f4;color:#f4f8ff;pointer-events:none}.turn-transition[data-phase=enemy]{background:linear-gradient(90deg,transparent,#7c2531ed,transparent);border-color:#ed9f9f}
 .checkpoint-recovery{position:absolute;inset:74px 14px auto;margin:0;z-index:16;max-height:calc(100% - 100px);overflow:auto;background:#14252bf5}
 .title-overlay,.ending-overlay{z-index:10;inset:54px 0 0;overflow:auto}
 dialog{max-height:calc(100dvh - 24px)}
 @media(max-width:600px){
   .masthead{padding:5px 8px}.wordmark{font-size:9px}.wordmark small{font-size:5px}.mark{display:none}.top-controls{gap:0}.top-controls button,#pause-open{font-size:10px;padding:8px}
-  #prologue-canvas{inset:70px 0 174px}.dialogue-ribbon{bottom:8px;left:6px;right:6px;padding:10px;min-height:146px;max-height:36%;grid-template-columns:66px minmax(0,1fr) 34px;gap:8px}.dialogue-ribbon[data-dialogue-kind=narration]{grid-template-columns:66px minmax(0,1fr) 34px}.dialogue-text{font-size:14px;line-height:1.4}.speaker-block h2{font-size:14px}.speaker-block .eyebrow{font-size:8px}.dialogue-portrait{width:56px;height:60px;background-size:155px auto;background-position:center -52px}.story-navigation .advance-button{font-size:10px}.unit-legend{bottom:160px;font-size:8px;gap:6px;left:6px;right:6px}.unit-legend span::before{width:6px;height:6px;margin-right:2px}
+  #prologue-canvas{inset:70px 0 174px}.dialogue-ribbon{bottom:8px;left:6px;right:6px;padding:10px;min-height:146px;max-height:36%;grid-template-columns:66px minmax(0,1fr) 34px;gap:8px}.dialogue-ribbon[data-dialogue-kind=narration]{grid-template-columns:66px minmax(0,1fr) 34px}.dialogue-text{font-size:14px;line-height:1.4}.speaker-block h2{font-size:14px}.speaker-block .eyebrow{font-size:8px}.dialogue-portrait{width:56px;height:60px;background-size:155px auto;background-position:center -52px}.story-navigation .advance-button{font-size:10px}.unit-legend{bottom:160px;font-size:12px;gap:3px 6px;left:6px;right:6px}.unit-legend span::before{width:6px;height:6px;margin-right:2px}
   .tutorial-phase{left:8px;top:83px;font-size:10px;padding:5px}.tutorial-panel{top:114px;right:8px;width:176px;padding:9px;max-height:calc(100% - 300px)}.tutorial-panel h3{font-size:16px}.tutorial-panel p{font-size:11px}.tutorial-panel #tutorial-progress,.tutorial-panel #tutorial-action-state,.tutorial-panel #tutorial-movement-budget{font-size:9px}.tutorial-panel button{font-size:12px;padding:8px 11px;margin-right:4px}.tutorial-panel #tutorial-forecast{padding:5px 7px}.turn-transition{font-size:23px}
 }
 @media(max-height:540px) and (min-width:601px){#prologue-canvas{inset:54px 0 105px}.dialogue-ribbon{min-height:90px;padding:8px 12px;grid-template-columns:80px minmax(0,1fr) 50px}.dialogue-text{font-size:14px}.dialogue-portrait{display:none}.unit-legend{bottom:104px}.tutorial-panel{top:80px;max-height:calc(100% - 195px);width:210px}.tutorial-panel h3{font-size:16px}.tutorial-panel p{font-size:10px}.tutorial-panel #tutorial-progress,.tutorial-panel #tutorial-movement-budget{display:none}}
 
 .dialogue-narration{font:italic 12px/1.4 Georgia,serif;margin:5px 0 0;opacity:.78;border-top:1px solid #6f858660;padding-top:4px}
+
+
+@media(max-width:600px){
+  .tutorial-panel[data-forecast-open=true] #tutorial-progress,
+  .tutorial-panel[data-forecast-open=true] #tutorial-guidance,
+  .tutorial-panel[data-forecast-open=true] #tutorial-action-state{display:none}
+  .tutorial-panel[data-forecast-open=true]{width:min(156px,calc(100% - 16px));box-shadow:none}
+  .tutorial-panel[data-forecast-dock=wide]{width:calc(100% - 16px)}
+  .tutorial-panel[data-forecast-open=true] h3{position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+  .tutorial-panel[data-forecast-open=true] #tutorial-forecast{margin:0 0 4px}
+  .tutorial-panel[data-forecast-open=true] button{min-width:44px;margin-top:0}
+}
+@media(max-width:600px){
+  .tutorial-panel[data-forecast-dock=wide]{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px}
+  .tutorial-panel[data-forecast-dock=wide] #tutorial-forecast,
+  .tutorial-panel[data-forecast-dock=wide] button{margin:0}
+}
+
+
+/* A tall narrow archived clash has enough room for the full-width forecast
+   below the canvas even when the 12px faction legend wraps to two rows.
+   Reserve that lane for the entire clash, so opening/closing the forecast
+   does not move or resize the tactical board. Shorter views keep the existing
+   outline-aware overlay instead of squeezing the map or hiding controls. */
+@media(max-width:600px) and (min-height:620px){
+  body[data-tutorial-lesson=clash] #prologue-canvas{bottom:244px}
+}

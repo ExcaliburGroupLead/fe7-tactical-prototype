@@ -8,15 +8,27 @@ import { previewWalkDuration, previewWalkPath } from "./tacticalPresentation";
 import { buildPrecombatForecast } from "./combatForecast";
 import { renderForecastPanel } from "./forecastPanel";
 import { OriginalTacticsHost, type HostOptions } from "./originalHost";
+import { promotionTrialsService } from "./promotionTrialsService";
+import { createPromotionTrialsCampaign } from "./promotionTrialsCampaign";
+import type { PromotionTrialCaseId } from "../content/promotionTrials";
 import { companyTrialsService } from "./companyTrialsService";
 import { buildCombatClips } from "./combatPresentation";
 import { createCombatPlayer, figureMarkup } from "./combatPlayer";
 import { loadSave, saveGame, type SaveStorage } from "./persistence";
-import { RELEASE_TUTORIAL_SAVE_KEY, loadTutorialSave, saveTutorialGame } from "../got-prologue/tutorialPersistence";
-import { TIMELINE } from "../got-prologue/model";
+import { RELEASE_TUTORIAL_SAVE_KEY, saveTutorialGame } from "../got-prologue/tutorialPersistence";
+import { DIRECTED_PROLOGUE_CONTENT } from "../got-prologue/directed";
+import { CASTLE_BLACK_KEY } from "../got-story/castleBlack/lesson";
+import { mountCastleBlack } from "../got-story/castleBlack/view";
+import { campaignHandoff, mountCrossroads } from "../got-story/crossroads";
+import { mountHighRoad } from "../got-story/highRoad/view";
+import { mountPostHighRoad } from "../got-story/postHighRoad/view";
+import { mountWolfswoodRescue } from "../got-story/wolfswood/view";
+import { mountPostWolfswood } from "../got-story/postWolfswood/view";
+import { canEnterWolfswood, continuingCampaignStage, guardedWolfswoodStorage, hasCompletedHighRoad, hasCompletedWolfswood, mountedPostWolfswoodAdmission } from "../got-story/continuousCampaign";
 import { initialTutorialProgress } from "../got-prologue/tutorial";
 import { readPrologueMessage } from "./prologueBridge";
-import { readStoryMessage, type StoryChapter } from "../got-story/bridge";
+import { loadStorySave, STORY_PASSAGE_COUNTS } from "../got-story/persistence";
+import { readStoryMessage, SECRETS_DIRECTED_SAVE_KEY, type StoryChapter } from "../got-story/bridge";
 import type { BattleState, PlayerId, Point, PovState } from "./types";
 
 type Mode = "idle" | "move" | "command" | "attack-target" | "attack-confirm" | "heal-target" | "heal-confirm" | "interact-confirm";
@@ -50,8 +62,10 @@ let recovery = false;
 let autosaveBlocked = false;
 let aiTimer: ReturnType<typeof setTimeout> | undefined;
 let confirmation: (() => void) | undefined;
-let reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-try { const saved = localStorage.getItem("got-pov:reduced-motion:v1"); if (saved !== null) reducedMotion = saved === "true"; } catch { /* Use the system preference for this session. */ }
+const systemMotion=matchMedia("(prefers-reduced-motion: reduce)");
+let motionOverride:boolean|undefined;
+try { const saved=localStorage.getItem("got-pov:reduced-motion:v1"); if(saved==="true"||saved==="false")motionOverride=saved==="true"; } catch { /* Use system preference when storage is unavailable. */ }
+let reducedMotion=motionOverride??systemMotion.matches;
 // The standalone prologue's explicit ending link opens the same mechanics
 // view as the visible toolbar control. It does not grant story/game rewards.
 const entryUrl = new URL(location.href);
@@ -63,9 +77,16 @@ if (encounterEntry) {
 }
 let opening = !encounterEntry;
 let prologueFrame: HTMLIFrameElement | undefined;
-const legacyTowerEntry = new URLSearchParams(location.search).get("tower") === "legacy";
-let storyTowerLegacy = legacyTowerEntry;
-let storyChapter: StoryChapter | "workshop" | undefined;
+let archivedPrologue = false;
+type TowerEdition = "canonical" | "legacy";
+const requestedTower = new URLSearchParams(location.search).get("tower");
+const towerArchiveEntry: TowerEdition | undefined = requestedTower === "canonical" || requestedTower === "legacy" ? requestedTower : undefined;
+const ARCHIVED_TOWER_KEYS: Record<TowerEdition, string> = { canonical: "got-story:secrets-canonical:save:v1", legacy: "got-story:secrets:save:v1" };
+let storyTowerArchive: TowerEdition | undefined;
+function checkpointPresent(key: string): boolean {
+  try { return storage.getItem(key) !== null; } catch { return true; } // Keep recovery routes findable if storage is temporarily unavailable.
+}
+let storyChapter: StoryChapter | "workshop" | "castle-black" | "crossroads" | "high-road" | "post-high-road" | "wolfswood-rescue" | "post-wolfswood" | undefined;
 let storyFrame: HTMLIFrameElement | undefined;
 let lastStoryChapter: StoryChapter | undefined;
 try {
@@ -73,12 +94,15 @@ try {
   if (saved === "wolves" || saved === "secrets") lastStoryChapter = saved;
 } catch { /* Chapter navigation still works without storage. */ }
 function leaveStory() { storyChapter = undefined; storyFrame = undefined; }
-function openStory(chapter: StoryChapter | "workshop", legacyTower = legacyTowerEntry) {
-  storyTowerLegacy = chapter === "secrets" && legacyTower;
+function openStory(chapter: StoryChapter | "workshop" | "castle-black" | "crossroads" | "high-road" | "post-high-road" | "wolfswood-rescue" | "post-wolfswood", archive = towerArchiveEntry) {
+  if(chapter==="post-high-road"&&!hasCompletedHighRoad(storage))throw Error("Complete the verified High Road escape first.");
+  if(chapter==="wolfswood-rescue"&&!canEnterWolfswood(storage))throw Error("Complete the verified High Road escape and rescue briefing first.");
+  if(chapter==="post-wolfswood"&&!hasCompletedWolfswood(storage))throw Error("Complete the verified Wolfswood rescue first.");
+  storyTowerArchive = chapter === "secrets" ? archive : undefined;
   originalHost?.leave();
   clearAI(); cancelPlayback(); clearControl(); home = false; opening = false;
   storyChapter = chapter; storyFrame = undefined; prologueFrame = undefined;
-  if (chapter !== "workshop") {
+  if (chapter !== "workshop" && chapter !== "castle-black" && chapter !== "crossroads" && chapter !== "high-road" && chapter !== "post-high-road" && chapter !== "wolfswood-rescue" && chapter !== "post-wolfswood") {
     lastStoryChapter = chapter;
     try { localStorage.setItem("got-integrated:last-chapter:v1", chapter); } catch { /* Optional navigation hint. */ }
   }
@@ -88,30 +112,23 @@ const loaded = isRelease ? { status: "missing" as const } : loadSave(storage, sa
 if (loaded.status === "valid") { state = loaded.state; resumeAvailable = true; opening = state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry; saveStatus = "Loaded local save."; }
 else if (loaded.status === "invalid") { recovery = true; autosaveBlocked = true; saveError = `${loaded.message} The saved data has been preserved.`; }
 else if (loaded.status === "unavailable") { saveError = loaded.message; saveStatus = "Storage unavailable; progress is only in this session."; }
-if (isRelease) {
-  const tutorialSave = loadTutorialSave(storage, RELEASE_TUTORIAL_SAVE_KEY);
-  if (tutorialSave.status === "valid") {
-    resumeAvailable = true;
-    if (state.screen === "briefing" && encounterIndex(state.battle.encounterId) === 0 && !encounterEntry) opening = tutorialSave.checkpoint.passageIndex !== TIMELINE.length;
-  } else if (tutorialSave.status === "invalid") resumeAvailable = true;
-}
 
 const root = document.querySelector<HTMLElement>("#got-pov")!;
 document.body.dataset.povRelease = String(isRelease);
 root.innerHTML = `
   <header class="pov-header"><p class="pov-eyebrow">${isRelease ? "A TACTICAL CAMPAIGN" : "SEPARATE GAME · DEVELOPMENT SLICE"}</p><h1>${isRelease ? "The Others Return" : "GoT proof-of-value"}</h1><p>${isRelease ? "Company Trials · three encounters, one company" : "The Others Return · tactical gameplay slice"}</p>
-    <div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">${isRelease ? "New game" : "New campaign"}</button><button id="pov-prologue">View prologue</button><button id="pov-journal">Journal</button>${isRelease ? '<button id="pov-home">Main menu</button><button id="pov-story-menu">Story & art</button>' : ""}</div>
+    ${isRelease ? '<button id="pov-compact-menu" type="button" aria-expanded="false" aria-controls="pov-header-actions">Menu</button>' : ""}<div id="pov-header-actions" class="pov-header-actions"><div class="pov-toolbar"><button id="pov-save">Save game</button><button id="pov-load">Load saved game</button><button id="pov-new">${isRelease ? "New game" : "New campaign"}</button><button id="pov-prologue">View prologue</button><button id="pov-journal">Journal</button>${isRelease ? '<button id="pov-home">Main menu</button><button id="pov-story-menu">Story & art</button>' : ""}</div>
     ${isRelease ? '<button id="pov-help">How to play</button>' : ""}
-    <label class="pov-motion"><input id="pov-reduced-motion" type="checkbox"> Reduced motion</label>
+    <label class="pov-motion"><input id="pov-reduced-motion" type="checkbox"> Reduced motion</label></div>
   </header>
-  <aside class="pov-content-note"><strong>Prologue: The Others Return</strong><p>${isRelease ? "Learn the fundamentals beyond the Wall, then lead your company through three tactical trials." : "Learn movement, previews, attacks, turns and escape in the White Walker prologue. Then lead a company through three connected tactical encounters. Squads and tuning are prototypes; story-cast assignments remain in development."}</p></aside>
+  <aside class="pov-content-note"><strong>Prologue: The Others Return</strong><p>${isRelease ? "Watch the White Walker prologue. Learn the controls at Castle Black; Company Trials are separate practice battles." : "Learn movement, previews, attacks, turns and escape in the White Walker prologue. Then lead a company through three connected tactical encounters. Squads and tuning are prototypes; story-cast assignments remain in development."}</p></aside>
   <nav id="pov-campaign-progress" aria-label="Tactical campaign progress"></nav>
   <div class="pov-save-status"><p id="pov-status" role="status"></p><p id="pov-save-error" role="alert"></p></div>
   <p id="pov-error" role="alert"></p><p id="pov-animation-error" role="alert"></p><div id="pov-combat-host"></div><div id="pov-view"></div>
   <div id="pov-turn-banner" role="status" aria-live="polite" hidden></div>
   <dialog id="pov-journal-dialog" aria-labelledby="pov-journal-title"><div class="pov-journal-heading"><h2 id="pov-journal-title">Journal</h2><button id="pov-journal-close">Close journal</button></div><div id="pov-journal-content"></div></dialog>
   <dialog id="pov-dialog"><h2 id="pov-dialog-title"></h2><p id="pov-dialog-description"></p><div class="pov-actions"><button id="pov-dialog-cancel">Cancel</button><button id="pov-dialog-confirm">Confirm</button></div></dialog>`;
-if (isRelease) root.insertAdjacentHTML("beforeend", `<dialog id="pov-help-dialog" aria-labelledby="pov-help-title"><h2 id="pov-help-title">How to play</h2><p>New games use the original grid game's mechanics. Select a blue unit, choose a reachable tile, then choose an action. Back cancels an uncommitted move. A confirmed action spends it; Trade cannot be undone by going Back.</p><p>Read both sides of HP, DMG, HIT and CRIT before Confirm attack. Cancel attack or Escape spends nothing. Hit uses the original two-roll check, critical hits multiply damage by three, and forecasts do not promise final HP. A living defender counters in weapon range; four more attack speed can grant a follow-up while weapon uses remain. Weight beyond constitution reduces attack speed.</p><p>Movement and terrain costs depend on class. Terrain also affects combat defense and avoidance. Weapon ranges, rank eligibility, triangle advantages, effectiveness and remaining uses come from the original rules. Bows cannot attack adjacent targets.</p><p>Use Items to equip a weapon or use a consumable. The cleric's Heal command uses a finite staff, not care charges. Trade exchanges inventory with an eligible adjacent ally. Rescue and Drop carry eligible allies. Eligible mounted support actions can leave remaining-movement Canto, with only movement or Wait available.</p><p>Defeat each trial's commander and protect the required unit. The progression edition carries earned levels, EXP, weapon experience, stats and supplies across trials. Training regroup restores HP and clears status/carry links. The fixed-v1 edition instead restores its base company each map. Retry restores the active edition’s actual starting checkpoint. Progression balance is authored, its RNG is the prototype stream, and promotions are not enabled.</p><p>Keyboard: Tab to controls, arrow keys across the map, Enter or Space to select, Escape to go Back or skip combat. On touch screens, tap units, destinations and commands. Reduced motion and Skip preserve every already-committed result. Journal contains action history.</p><p>Saves stay in this browser and local server address. Pending movement is not saved; committed inventory, support actions, RNG and remaining Canto are preserved. Older edition saves remain separate and keep their original rules.</p><button id="pov-help-close">Return to game</button></dialog>`);
+if (isRelease) root.insertAdjacentHTML("beforeend", `<dialog id="pov-help-dialog" aria-labelledby="pov-help-title"><h2 id="pov-help-title">How to play</h2><p>New games use the original grid game's mechanics. Select a blue unit, choose a reachable tile, then choose an action. Back cancels an uncommitted move. A confirmed action spends it; Trade cannot be undone by going Back.</p><p>Read both sides of HP, DMG, HIT and CRIT before Confirm attack. Cancel attack or Escape spends nothing. Hit uses the original two-roll check, critical hits multiply damage by three, and forecasts do not promise final HP. A living defender counters in weapon range; four more attack speed can grant a follow-up while weapon uses remain. Weight beyond constitution reduces attack speed.</p><p>Movement and terrain costs depend on class. Terrain also affects combat defense and avoidance. Weapon ranges, rank eligibility, triangle advantages, effectiveness and remaining uses come from the original rules. Bows cannot attack adjacent targets.</p><p>Use Items to equip a weapon or use a consumable. The cleric's Heal command uses a finite staff, not care charges. Trade exchanges inventory with an eligible adjacent ally. Rescue and Drop carry eligible allies. Eligible mounted support actions can leave remaining-movement Canto, with only movement or Wait available.</p><p>Defeat each trial's commander and protect the required unit. The progression edition carries earned levels, EXP, weapon experience, stats and supplies across trials. Training regroup restores HP and clears status/carry links. The fixed-v1 edition instead restores its base company each map. Retry restores the active edition’s actual starting checkpoint. Progression balance is authored, its RNG is the prototype stream, and promotions are not enabled in Company Trials. The separate Promotion Practice menu offers independent wounded/full-HP fixtures with a fixed promotion target; no progress carries between those cases.</p><p>Keyboard: Tab to controls, arrow keys across the map, Enter or Space to select, Escape to go Back or skip combat. On touch screens, tap units, destinations and commands. Reduced motion and Skip preserve every already-committed result. Journal contains action history.</p><p>Saves stay in this browser and local server address. Pending movement is not saved; committed inventory, support actions, RNG and remaining Canto are preserved. Older edition saves remain separate and keep their original rules.</p><button id="pov-help-close">Return to game</button></dialog>`);
 const view = root.querySelector<HTMLElement>("#pov-view")!;
 const dialog = root.querySelector<HTMLDialogElement>("#pov-dialog")!;
 const helpDialog = root.querySelector<HTMLDialogElement>("#pov-help-dialog");
@@ -126,19 +143,26 @@ const originalHostOptions: HostOptions = {
   },
   onScreenChange: () => render(),
   onExit: () => safely(returnHome),
-  playClips: (clips, done) => {
-    originalPlaybackDone = done;
-    combatPlayer.play(clips, reducedMotion);
-    view.inert = true;
-    document.body.dataset.povPlayback = "playing";
-    requestAnimationFrame(() => root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true }));
-  },
+  playClips: playResolvedClips,
   cancelPresentation: () => { originalPlaybackDone = undefined; combatPlayer.cancel(); view.inert = false; },
   confirm
 };
+function playResolvedClips(clips: Parameters<HostOptions["playClips"]>[0], done: () => void) {
+  root.querySelector("#pov-animation-error")!.textContent = "";
+  originalPlaybackDone = done;
+  // Arm the lock before play: an immediate rendering failure can finish synchronously.
+  view.inert = true;
+  document.body.dataset.povPlayback = "playing";
+  try { combatPlayer.play(clips, reducedMotion); }
+  catch (error) { cancelPlayback(); throw error; }
+  requestAnimationFrame(() => {
+    if (combatPlayer.isPlaying()) root.querySelector<HTMLButtonElement>("#pov-combat-skip")?.focus({ preventScroll: true });
+  });
+}
 const fixedOriginalHost = isRelease ? new OriginalTacticsHost(originalHostOptions) : undefined;
 const progressionHost = isRelease ? new OriginalTacticsHost({ ...originalHostOptions }, companyTrialsService) : undefined;
-let originalHost: typeof fixedOriginalHost | typeof progressionHost = fixedOriginalHost;
+const promotionHost = isRelease ? new OriginalTacticsHost({ ...originalHostOptions }, promotionTrialsService) : undefined;
+let originalHost: typeof fixedOriginalHost | typeof progressionHost | typeof promotionHost = fixedOriginalHost;
 if (originalHost?.hasResume && (originalHost.stage > 0 || originalHost.screen !== "briefing")) opening = false;
 root.querySelector("#pov-journal")!.addEventListener("click", () => { if (canonicalMode && originalHost?.openJournal()) return; renderJournal(); journalDialog.showModal(); });
 root.querySelector("#pov-journal-close")!.addEventListener("click", () => journalDialog.close());
@@ -146,22 +170,45 @@ root.querySelector("#pov-help")?.addEventListener("click", () => helpDialog?.sho
 root.querySelector("#pov-help-close")?.addEventListener("click", () => helpDialog?.close());
 const motionControl = root.querySelector<HTMLInputElement>("#pov-reduced-motion")!;
 motionControl.checked = reducedMotion;
+const compactMenu=root.querySelector<HTMLButtonElement>("#pov-compact-menu");
+const headerActions=root.querySelector<HTMLElement>("#pov-header-actions")!;
+const closeCompactMenu=(focus=false)=>{compactMenu?.setAttribute("aria-expanded","false");if(focus)compactMenu?.focus({preventScroll:true});};
+compactMenu?.addEventListener("click",event=>{
+  const open=compactMenu.getAttribute("aria-expanded")==="true";compactMenu.setAttribute("aria-expanded",String(!open));
+  if(!open&&event.detail===0)headerActions.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({preventScroll:true});
+});
+document.addEventListener("pointerdown",event=>{if(compactMenu?.getAttribute("aria-expanded")==="true"&&event.target instanceof Node&&!headerActions.contains(event.target)&&!compactMenu.contains(event.target))closeCompactMenu();});
 const combatPlayer = createCombatPlayer(root.querySelector<HTMLElement>("#pov-combat-host")!, {
+  onError: () => {
+    root.querySelector("#pov-animation-error")!.textContent = "The action resolved, but its animation could not play. Your committed game state is preserved.";
+  },
   onComplete: () => {
     const done = originalPlaybackDone; originalPlaybackDone = undefined;
     view.inert = false; done?.();
     render();
+    // Rendering the canonical screen can replace the board or remove Skip.
+    // Leave any surviving focus (such as a toolbar control or dialog) alone.
+    const active = document.activeElement;
+    if (done && canonicalMode && !home && !opening && !storyChapter &&
+        (!active || active === document.body || active.id === "pov-combat-skip")) {
+      originalHost?.focusAfterPlayback(view);
+    }
     if (!isRelease && !home && !opening) requestAnimationFrame(() => {
       (state.screen === "results" ? view : root.querySelector(".pov-battle-status"))?.scrollIntoView({ block: "start", behavior: "instant" });
     });
   }
 });
-motionControl.addEventListener("change", () => {
-  reducedMotion = motionControl.checked;
-  try { localStorage.setItem("got-pov:reduced-motion:v1", String(reducedMotion)); } catch { /* The preference still applies in this session. */ }
+function syncMotion(){
+  reducedMotion=motionOverride??systemMotion.matches;motionControl.checked=reducedMotion;
   originalHost?.setReducedMotion(reducedMotion);
-  if (reducedMotion && combatPlayer.isPlaying()) combatPlayer.skip();
+  if(reducedMotion){cancelWalk();if(combatPlayer.isPlaying())combatPlayer.skip();}
+}
+motionControl.addEventListener("change",()=>{
+  motionOverride=motionControl.checked;
+  try{localStorage.setItem("got-pov:reduced-motion:v1",String(motionOverride));}catch{ /* The preference still applies in this session. */ }
+  syncMotion();
 });
+systemMotion.addEventListener("change",()=>{if(motionOverride===undefined)syncMotion();});
 
 function paragraph(parent: HTMLElement, text: string, className = ""): HTMLParagraphElement {
   const node = document.createElement("p"); node.textContent = text; node.className = className; parent.append(node); return node;
@@ -284,15 +331,31 @@ root.querySelector("#pov-load")!.addEventListener("click", () => safely(() => {
   else if (result.status === "missing") { saveStatus = "No saved game found; the current run is unchanged."; }
   else { clearAI(); saveError = result.message; saveStatus = "The current run has not been replaced."; if (result.status === "invalid") { recovery = true; autosaveBlocked = true; } }
 }));
-function newCampaign() {
+function prepareNewCampaign(): () => void {
+  return fixedOriginalHost
+    ? fixedOriginalHost.prepareReplacement(() => newCampaign(true))
+    : () => newCampaign();
+}
+function newCampaign(confirmed = false) {
+  if (isRelease) {
+    if (!confirmed && !fixedOriginalHost?.canSaveCurrent()) {
+      confirm("Start a new campaign?", "Replace the current fixed-v1 Company Trials campaign? Story, tutorial and other edition saves remain unchanged.", prepareNewCampaign());
+      return;
+    }
+    // A verified trial reset is independent of story/archive storage. Do not
+    // leave the current battle, change routes or discard state if it failed.
+    if (!fixedOriginalHost?.resetVerified()) return;
+  }
   originalHost?.leave(); originalHost = fixedOriginalHost; originalHost?.setReducedMotion(reducedMotion);
   leaveStory();
-  const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true, ...(isRelease ? { key: RELEASE_TUTORIAL_SAVE_KEY } : {}) });
-  if (!reset.ok && (!isRelease || resumeAvailable)) throw new Error(reset.message);
+  if (!isRelease) {
+    const reset = saveTutorialGame(storage, -1, initialTutorialProgress(), { replaceInvalid: true });
+    if (!reset.ok) throw new Error(reset.message);
+  }
   canonicalMode = isRelease;
   saveKey = isRelease ? POV_FE7_SAVE_KEY : POV_SAVE_KEY;
-  originalHost?.reset();
-  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = true; prologueFrame = undefined; recovery = false; autosaveBlocked = false; persist();
+  clearAI(); cancelPlayback(); clearControl(); state = createPovState("fixed", isRelease ? "fe7" : undefined); resumeAvailable = true; home = false; opening = !isRelease; archivedPrologue = false; prologueFrame = undefined; recovery = false; autosaveBlocked = false;
+  if (!isRelease) persist();
 }
 function openProgression(reset = false) {
   if (!progressionHost) return;
@@ -305,33 +368,52 @@ function openProgression(reset = false) {
 }
 function newProgression() {
   if (progressionHost?.hasResume || progressionHost?.loadError) {
-    confirm("Start a new progression campaign?", "Replace only the Company Trials progression save? Fixed, legacy and tutorial saves remain unchanged.", () => openProgression(true));
+    confirm("Start a new progression campaign?", "Replace only the Company Trials progression save? Fixed, legacy and tutorial saves remain unchanged.", progressionHost.prepareReplacement(() => openProgression(true)));
   } else openProgression(true);
 }
+function openPromotion(caseId?: PromotionTrialCaseId) {
+  if (!promotionHost) return;
+  originalHost?.leave(); originalHost = promotionHost; originalHost.setReducedMotion(reducedMotion);
+  leaveStory(); clearAI(); cancelPlayback(); clearControl();
+  canonicalMode = true; home = false; opening = false; recovery = false; autosaveBlocked = false;
+  if (caseId) promotionHost.reset(createPromotionTrialsCampaign(caseId));
+  else promotionHost.announceStatus();
+}
+function newPromotion(caseId: PromotionTrialCaseId) {
+  if (promotionHost?.hasResume || promotionHost?.loadError) {
+    confirm("Replace Promotion Practice?", `Start an independent ${caseId === "full" ? "Full HP" : "Wounded"} case and replace only the Promotion Practice save? No progress carries between cases. Company Trials, fixed-v1 and historical saves remain unchanged.`, () => openPromotion(caseId));
+  } else openPromotion(caseId);
+}
 root.querySelector("#pov-new")!.addEventListener("click", () => {
+  if (canonicalMode && originalHost === promotionHost && promotionHost) { safely(() => newPromotion(promotionHost.campaign.caseId)); return; }
   if (canonicalMode && originalHost?.progression) { safely(newProgression); return; }
-  confirm("Start a new campaign?", isRelease ? "Start a fixed-v1 mechanics campaign and reset its tutorial and fixed-v1 save? Progression and all other edition saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", newCampaign);
+  confirm("Start a new campaign?", isRelease ? "Start a fixed-v1 Company Trials campaign and reset its save? Story, tutorial and other edition saves remain unchanged." : "This replaces the current run and its local save. The prologue and all training progress will reset.", prepareNewCampaign());
 });
-root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; }));
+root.querySelector("#pov-prologue")!.addEventListener("click", () => safely(() => { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); opening = !opening; archivedPrologue = false; prologueFrame = undefined; }));
 function returnHome() { originalHost?.leave(); leaveStory(); clearAI(); cancelPlayback(); clearControl(); home = true; prologueFrame = undefined; requestAnimationFrame(() => view.scrollTo({ top: 0, behavior: "instant" })); }
 root.querySelector("#pov-home")?.addEventListener("click", () => safely(returnHome));
 root.querySelector("#pov-story-menu")?.addEventListener("click", () => safely(returnHome));
 window.addEventListener("message", event => {
-  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop") return;
+  if (home || recovery || !storyFrame?.isConnected || !storyChapter || storyChapter === "workshop" || storyChapter === "castle-black" || storyChapter === "crossroads" || storyChapter === "high-road" || storyChapter === "post-high-road" || storyChapter === "wolfswood-rescue" || storyChapter === "post-wolfswood") return;
   const message = readStoryMessage(event, storyFrame.contentWindow, location.origin, storyChapter);
   // The host owns the viewport; validated legacy height messages never grow the page.
   if (message?.type === "height") return;
   if (message?.type === "complete" || message?.type === "navigate") safely(() => {
-    if (message.target === "tactics") { leaveStory(); opening = false; saveStatus = "Story chapters complete. Company Trials keeps its separate tactical progress."; }
-    else if (message.target === "prologue") { leaveStory(); opening = true; prologueFrame = undefined; }
+    if (message.target === "tactics") {
+      if (isRelease && !storyTowerArchive) openStory("castle-black");
+      else { leaveStory(); opening = false; saveStatus = "Archived chapter complete. Company Trials keeps its separate tactical progress."; }
+    }
+    else if (message.target === "prologue") { leaveStory(); opening = true; archivedPrologue = false; prologueFrame = undefined; }
     else openStory(message.target);
   });
 });
 window.addEventListener("message", event => {
   if (home || storyChapter || !opening || recovery || !prologueFrame?.isConnected) return;
-  const message = readPrologueMessage(event, prologueFrame.contentWindow, location.origin);
+  const message = readPrologueMessage(event, prologueFrame.contentWindow, location.origin, isRelease && !archivedPrologue ? DIRECTED_PROLOGUE_CONTENT : undefined);
   if (message?.type === "height") return;
-  if (message?.type === "complete") safely(() => { opening = false; clearControl(); saveStatus = "Prologue complete. The tactical encounter is ready; existing training progress is preserved."; });
+  if (message?.type === "complete") safely(() => {
+    if (isRelease && !archivedPrologue) { openStory("wolves"); return; }
+    opening = false; clearControl(); saveStatus = "Prologue complete. The tactical encounter is ready; existing training progress is preserved."; });
 });
 
 function previewBattle(): BattleState {
@@ -362,11 +444,14 @@ function back() {
   else clearControl();
 }
 document.addEventListener("keydown", event => {
-  if (isRelease) keyboardInput = true;
-  if (canonicalMode) {
-    if (event.key === "Escape" && combatPlayer.isPlaying()) { event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); }
-    return;
+  if(event.key==="Escape"&&compactMenu?.getAttribute("aria-expanded")==="true"&&getComputedStyle(compactMenu).display!=="none"){
+    event.preventDefault();event.stopImmediatePropagation();closeCompactMenu(true);return;
   }
+  if (isRelease) keyboardInput = true;
+  if (event.key === "Escape" && combatPlayer.isPlaying() && (canonicalMode || storyChapter === "castle-black" || storyChapter === "high-road" || storyChapter === "wolfswood-rescue")) {
+    event.preventDefault(); event.stopImmediatePropagation(); combatPlayer.skip(); return;
+  }
+  if (canonicalMode) return;
   if (event.key !== "Escape" || dialog.open || helpDialog?.open || journalDialog.open || home || storyChapter) return;
   event.preventDefault();
   if (combatPlayer.isPlaying()) combatPlayer.skip();
@@ -558,19 +643,37 @@ function renderPrologue() {
   view.replaceChildren();
   const panel = card(view, "Prologue · The Others Return");
   panel.classList.add("pov-prologue-card");
-  paragraph(panel, "Enter the forest and complete its guided actions. Next waits for each lesson; Back cancels previews. Tutorial saves are separate from tactical progress.", "pov-muted");
+  paragraph(panel, isRelease && !archivedPrologue ? "Directed opening. Read or tap through the scene; the first playable tutorial takes place at Castle Black." : "Archived guided prototype. Next waits for each lesson. Its checkpoint is separate from the new story and tutorial.", "pov-muted");
   prologueFrame = document.createElement("iframe");
   prologueFrame.id = "pov-prologue-frame";
   prologueFrame.title = "The Others Return prologue";
-  prologueFrame.src = `./the-others-return.html?integrated=1${isRelease ? "&campaign=release" : ""}`;
+  prologueFrame.src = `./the-others-return.html?integrated=1${isRelease ? `&campaign=release${archivedPrologue ? "&archive=1" : ""}` : ""}`;
   prologueFrame.setAttribute("allow", "autoplay");
   panel.append(prologueFrame);
 }
 
 function renderStory() {
-  if (storyFrame?.isConnected) return;
+  if (storyFrame?.isConnected || storyChapter === "castle-black" && view.querySelector(".castle-lesson") || storyChapter === "high-road" && view.querySelector(".high-road") || storyChapter === "crossroads" && view.querySelector('[data-testid="campaign-handoff"]') || storyChapter === "post-high-road" && view.querySelector('[data-testid="post-high-road"]') || storyChapter === "wolfswood-rescue" && view.querySelector('[data-testid="wolfswood-rescue"]') || storyChapter === "post-wolfswood" && view.querySelector('[data-testid="post-wolfswood"]')) return;
   view.replaceChildren();
-  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerLegacy ? " · legacy climb" : ""}` : "Combat visual workshop";
+  if (storyChapter === "castle-black") {
+    mountCastleBlack(view, () => safely(returnHome), () => safely(() => openStory("crossroads")), (clips, done) => {
+      playResolvedClips(clips, () => {
+        cancelPlayback();
+        done();
+      });
+    });
+    return;
+  }
+  if (storyChapter === "crossroads") { mountCrossroads(view, storage, () => safely(returnHome), () => safely(() => openStory("high-road"))); return; }
+  if (storyChapter === "high-road") { mountHighRoad(view, storage, () => safely(returnHome), (clips, done) => {
+      playResolvedClips(clips, () => { cancelPlayback(); done(); });
+    }, () => safely(() => openStory("post-high-road")), () => hasCompletedHighRoad(storage)); return; }
+  if(storyChapter==="post-high-road") { mountPostHighRoad(view, storage, () => safely(returnHome), () => safely(() => openStory("wolfswood-rescue")), () => hasCompletedHighRoad(storage)); return; }
+  if(storyChapter==="wolfswood-rescue") { mountWolfswoodRescue(view, guardedWolfswoodStorage(storage), () => safely(returnHome), (clips,done) => {
+    playResolvedClips(clips, () => { cancelPlayback(); done(); });
+  }, () => safely(() => openStory("post-wolfswood")), () => hasCompletedWolfswood(storage)); return; }
+  if(storyChapter==="post-wolfswood") { mountPostWolfswood(view,storage,()=>safely(returnHome),mountedPostWolfswoodAdmission(storage)); return; }
+  const title = storyChapter === "wolves" ? "Wolves of Winterfell" : storyChapter === "secrets" ? `Winterfell Secrets${storyTowerArchive ? ` · archived ${storyTowerArchive === "legacy" ? "climb" : "grid"}` : ""}` : "Combat visual workshop";
   const panel = card(view, title); panel.classList.add("pov-prologue-card");
   paragraph(panel, storyChapter === "workshop" ? "Review existing character poses and combat framing. Workshop fixtures do not change story outcomes, tactical classes or campaign saves." : "Authored story chapter. Passage checkpoints save separately from Company Trials. Use the chapter controls to replay or continue the story.", "pov-muted");
   const navigation = document.createElement("nav"); navigation.className = "pov-story-toolbar"; panel.append(navigation);
@@ -579,8 +682,8 @@ function renderStory() {
   storyFrame = document.createElement("iframe"); storyFrame.id = "pov-story-frame";
   storyFrame.title = title;
   const page = storyChapter === "wolves" ? "wolves-of-winterfell.html" : storyChapter === "secrets" ? "winterfell-secrets.html" : "got-visual.html";
-  if (storyTowerLegacy) paragraph(panel, "Legacy physics prototype. This separate edition keeps its original climb and saves; it does not use the restored tactical movement rules.", "pov-muted");
-  storyFrame.src = `./${page}?integrated=1${storyTowerLegacy ? "&tower=legacy" : ""}`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
+  if (storyTowerArchive) paragraph(panel, "Archived prototype. Its original controls and checkpoint are separate from the directed story chapter.", "pov-muted");
+  storyFrame.src = `./${page}?integrated=1${storyTowerArchive ? `&tower=${storyTowerArchive}` : ""}`; storyFrame.setAttribute("allow", "autoplay"); panel.append(storyFrame);
 }
 
 function renderBattle() {
@@ -653,7 +756,7 @@ function renderResults() {
       const continueButton = button(onward, `Continue to ${next.name}`, () => { commit(advanceEncounter(state)); view.scrollTo({ top: 0, behavior: "instant" }); }); continueButton.id = "pov-next-encounter";
     } else {
       const complete = card(view, "Campaign complete"); complete.id = "pov-campaign-complete";
-      paragraph(complete, isRelease ? "All three beacons are secured. You brought the company through its trials. Your final progression is saved; Continue from the main menu returns to this ending." : "You completed all three tactical encounters. Your final company progression is saved. You can revisit the tutorial or replay this encounter from its checkpoint.");
+      paragraph(complete, isRelease ? "All three beacons are secured. You brought the company through its trials." : "You completed all three tactical encounters. You can revisit the tutorial or replay this encounter from its checkpoint.");
       if (isRelease) button(complete, "Return to main menu", returnHome);
     }
   }
@@ -669,11 +772,24 @@ function renderRecovery() {
   const panel = card(view, "Saved game needs recovery");
   paragraph(panel, "The saved data was not accepted and has not been changed. You can retry loading, keep playing without saving, or explicitly replace it.");
   button(panel, "Continue without saving", () => { recovery = false; if (isRelease) { home = false; resumeAvailable = true; } clearControl(); saveStatus = "Playing without saving; invalid saved data preserved."; });
-  button(panel, "Replace invalid save", () => confirm("Replace invalid save?", "Start a new campaign and replace the preserved invalid local save?", newCampaign));
+  button(panel, "Replace invalid save", () => confirm("Replace invalid save?", "Start a new campaign and replace the preserved invalid local save?", prepareNewCampaign()));
 }
 
 function renderHome() {
   originalHost?.destroyView();
+  const practice = card(view, "Promotion Practice"); practice.id = "pov-promotion-menu";
+  paragraph(practice, "Two independent neutral fixtures: Wounded (18/23 HP) and Full HP (23/23 HP). Preview one fixed promotion with the original controller. Current HP stays unchanged; a Promotion Seal is consumed and the action ends without Canto.");
+  paragraph(practice, "Authored map, class balance, growth and CON/MOV bases; prototype RNG. No named GoT cast assignment. This separate save never imports Company Trials or historical progress, and no progress carries between the two practice cases.", "pov-muted");
+  if (promotionHost?.hasResume) {
+    paragraph(practice, `Current case: ${promotionHost.name}.`);
+    button(practice, "Continue promotion practice", () => openPromotion()).id = "pov-continue-promotion";
+  }
+  if (promotionHost?.loadError) {
+    paragraph(practice, promotionHost.loadError, "pov-muted");
+    button(practice, "Recover promotion save", () => { openPromotion(); promotionHost.load(); }).id = "pov-recover-promotion";
+  }
+  button(practice, "Start Wounded practice", () => newPromotion("wounded")).id = "pov-start-promotion-wounded";
+  button(practice, "Start Full HP practice", () => newPromotion("full")).id = "pov-start-promotion-full";
   const progression = card(view, "Company Trials · progression edition"); progression.id = "pov-progression-menu";
   paragraph(progression, "Three connected neutral trials using the original battle controller. Earn levels, EXP and weapon experience; carry stats, equipment and remaining uses to the next map.");
   paragraph(progression, "Authored campaign growth/class balance and prototype RNG, not ROM character data or approved GoT cast. Promotions are not enabled. This edition has its own save; fixed-v1, legacy and tutorial saves stay untouched.", "pov-muted");
@@ -687,18 +803,14 @@ function renderHome() {
   }
   const newProgressionButton = button(progression, "Start progression campaign", newProgression); newProgressionButton.id = "pov-start-progression";
   const panel = card(view, "Company Trials · fixed-v1 edition"); panel.id = "pov-home-screen";
-  paragraph(panel, "Preserved original fixed-content edition. Begin with a ranging beyond the Wall, then command the original company through three independent tactical trials.");
+  paragraph(panel, "Preserved original fixed-content edition. Command the original company through three tactical trials, separate from authored story and tutorial progress.");
   if (fixedOriginalHost?.hasResume || (canonicalMode && originalHost === fixedOriginalHost && resumeAvailable)) {
     paragraph(panel, `Original mechanics · ${fixedOriginalHost!.name} · Trial ${fixedOriginalHost!.stage + 1} of 3.`);
     const next = button(panel, "Continue", () => {
       originalHost?.leave(); originalHost = fixedOriginalHost; originalHost?.setReducedMotion(reducedMotion);
       canonicalMode = true; home = false; clearControl();
       originalHost!.announceStatus();
-      if (originalHost!.stage > 0 || originalHost!.screen !== "briefing") opening = false;
-      else {
-        const tutorial = loadTutorialSave(storage, RELEASE_TUTORIAL_SAVE_KEY);
-        opening = tutorial.status === "valid" && tutorial.checkpoint.passageIndex !== TIMELINE.length;
-      }
+      opening = false;
     }); next.id = "pov-continue";
   }
   if (fixedOriginalHost?.loadError) {
@@ -706,7 +818,7 @@ function renderHome() {
     button(panel, "Recover original save", () => { originalHost?.leave(); originalHost = fixedOriginalHost; originalHost.setReducedMotion(reducedMotion); canonicalMode = true; home = false; opening = false; originalHost.load(); });
   }
   const start = button(panel, "Start new game", () => {
-    if (fixedOriginalHost?.hasResume || fixedOriginalHost?.loadError || resumeAvailable) confirm("Start a new campaign?", "Replace the fixed-v1 campaign and tutorial progress? Progression and all other edition saves remain unchanged.", newCampaign);
+    if (fixedOriginalHost?.hasResume || fixedOriginalHost?.loadError || resumeAvailable) confirm("Start a new campaign?", "Replace the fixed-v1 Company Trials campaign? Story, tutorial and other edition saves remain unchanged.", prepareNewCampaign());
     else newCampaign();
   }); start.id = "pov-start-campaign";
   paragraph(panel, "Movement, equipment, forecasts, items, staff healing, Trade, Rescue, Drop, Canto, turns and enemy actions use the original controller. This preserved edition restores the company and supplies for each map and does not award progression.", "pov-muted");
@@ -730,21 +842,34 @@ function renderHome() {
   }
   paragraph(panel, "Progress saves automatically in this browser. Preview the attack before committing; cancel spends nothing. Saves remain tied to this browser profile and address.", "pov-muted");
   const chapters = card(view, "Story chapters & character art"); chapters.id = "pov-story-menu-panel";
-  paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets, then return to Company Trials. The authored cast and story outcomes stay separate from the neutral tactical training company.");
-  if (lastStoryChapter) button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
-  button(chapters, "The Others Return · tutorial", () => { leaveStory(); home = false; opening = true; prologueFrame = undefined; });
+  paragraph(chapters, "Follow The Others Return → Wolves of Winterfell → Winterfell Secrets → Castle Black yard practice → Crossroads Inn → High Road briefing. Company Trials are separate. The authored cast and story outcomes stay separate from the neutral tactical training company.");
+  const archivedGrid = checkpointPresent(ARCHIVED_TOWER_KEYS.canonical);
+  const archivedClimb = checkpointPresent(ARCHIVED_TOWER_KEYS.legacy);
+  const directedSave = checkpointPresent(SECRETS_DIRECTED_SAVE_KEY);
+  const handoff = campaignHandoff.load(storage);
+  if (handoff.status !== "missing") button(chapters, "Continue campaign", () => openStory(continuingCampaignStage(storage)));
+  if (lastStoryChapter && (lastStoryChapter !== "secrets" || directedSave || towerArchiveEntry))
+    button(chapters, "Continue story chapter", () => openStory(lastStoryChapter!));
+  button(chapters, "The Others Return · cutscene", () => { leaveStory(); home = false; opening = true; archivedPrologue = false; prologueFrame = undefined; });
+  if (checkpointPresent(RELEASE_TUTORIAL_SAVE_KEY) || entryUrl.searchParams.get("archive") === "prologue") button(chapters, "Resume archived White Walker tutorial", () => { leaveStory(); home = false; opening = true; archivedPrologue = true; prologueFrame = undefined; });
   button(chapters, "Wolves of Winterfell", () => openStory("wolves"));
   button(chapters, "Winterfell Secrets", () => openStory("secrets"));
-  button(chapters, "Winterfell Secrets · legacy climb", () => openStory("secrets", true));
+  const castleSaved = checkpointPresent(CASTLE_BLACK_KEY);
+  const winterfell = loadStorySave(storage, "secrets-directed");
+  if (castleSaved || winterfell.status === "valid" && winterfell.checkpoint.passageIndex === STORY_PASSAGE_COUNTS["secrets-directed"])
+    button(chapters, castleSaved ? "Resume Castle Black tutorial" : "Castle Black · tutorial", () => openStory("castle-black"));
+  if (archivedGrid || archivedClimb) paragraph(chapters, "Winterfell Secrets is now a cutscene chapter. Earlier tower checkpoints stay with their original versions; nothing is copied or replaced.", "pov-muted");
+  if (archivedGrid) button(chapters, "Resume archived tower grid", () => openStory("secrets", "canonical"));
+  if (archivedClimb) button(chapters, "Resume archived tower climb", () => openStory("secrets", "legacy"));
   button(chapters, "Combat visual workshop", () => openStory("workshop"));
-  paragraph(chapters, "Each story chapter resumes its own saved passage. New game resets only the tactical campaign and tutorial; chapter replay/reset controls are inside each chapter. Saves stay in this browser and address.", "pov-muted");
+  paragraph(chapters, "Each story chapter resumes its own saved passage. New game resets only the tactical campaign; chapter replay/reset controls are inside each chapter. Saves stay in this browser and address.", "pov-muted");
 }
 
 function render() {
-  cancelWalk();
+  closeCompactMenu();cancelWalk();
   const playing = combatPlayer.isPlaying();
   document.body.dataset.povPlayback = playing ? "playing" : "idle";
-  document.body.dataset.povEdition = canonicalMode && originalHost?.progression ? "company-trials-v2" : canonicalMode ? "fixed-v1" : "legacy";
+  document.body.dataset.povEdition = canonicalMode ? originalHost?.editionId ?? "fixed-v1" : "legacy";
   document.body.dataset.povCombatModel = canonicalMode ? "original" : state.battle.combatModel ?? "legacy";
   root.querySelector("#pov-status")!.textContent = saveStatus;
   root.querySelector("#pov-save-error")!.textContent = saveError;
@@ -763,7 +888,9 @@ function render() {
   progress.hidden = home || opening || !!storyChapter || recovery || (isRelease && state.screen === "battle");
   if (isRelease) {
     (root.querySelector(".pov-toolbar") as HTMLElement).hidden = home;
-    (root.querySelector(".pov-content-note") as HTMLElement).hidden = home;
+    const practiceActive = canonicalMode && originalHost === promotionHost && !home && !opening && !storyChapter;
+    root.querySelector<HTMLElement>(".pov-header > p:not(.pov-eyebrow)")!.textContent = practiceActive ? promotionHost!.name : "Company Trials · three encounters, one company";
+    (root.querySelector(".pov-content-note") as HTMLElement).hidden = home || practiceActive;
     root.querySelector<HTMLElement>(".pov-save-status")!.hidden = home && !saveError;
     (root.querySelector("#pov-home") as HTMLButtonElement).disabled = recovery;
   }
@@ -786,7 +913,7 @@ function render() {
   originalHost?.destroyView();
   if (playing) {
     view.inert = true; view.classList.add("pov-playback-locked");
-    view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
+    if (storyChapter !== "castle-black" && storyChapter !== "high-road" && storyChapter !== "wolfswood-rescue") view.querySelectorAll<HTMLButtonElement>("button").forEach(control => { control.disabled = true; });
     document.body.dataset.povMode = "playback";
     return;
   }
@@ -812,7 +939,11 @@ function render() {
   }
 }
 
+if (isRelease && entryUrl.searchParams.get("story") === "wolves") openStory("wolves");
+else if (isRelease && entryUrl.searchParams.get("story") === "castle-black") openStory("castle-black");
 render();
 
 window.addEventListener("pagehide", event => { originalHost?.leave(); clearAI(); cancelPlayback(); if (!event.persisted) combatPlayer.destroy(); });
 window.addEventListener("pageshow", event => { if (event.persisted) render(); });
+
+

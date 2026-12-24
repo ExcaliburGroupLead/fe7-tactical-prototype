@@ -1,14 +1,18 @@
 # Shared ordinary promotion: implementation proposal
 
-Status: **design only, awaiting parent review**, November 8, 2026. No central
-runtime/controller/type/save/UI change is authorized by this document. The
-parent approved a separate neutral promotion-trials catalog and save namespace,
-with Company Trials v2 unchanged. PR4 is being frozen after the narrow Take
-correction for exact-head slice acceptance. Commit only this design in the
-current checkout. The parent will provide a separate promotion worktree, feature
-branch, exact base and draft PR before implementation; no central code starts
-here. This is the next shared-engine package, not an implementation in GoT story
-code or a claim that promotion is complete.
+Status: **canonical transaction and separate catalog/save implemented; UI/native pending**, November 8, 2026.
+Independent review cleared design `92ac880`; implementation is isolated in
+`/workspace/shared/fe7-shared-engine`, branch `codex/shared-engine-continuation`,
+private draft PR5. Frozen PR4 and `/workspace/shared/fe7-integration` are not
+implementation targets. Company Trials v2 remains unchanged. This is the next
+shared-engine package, not a GoT story implementation or completed promotion.
+
+The first checkpoints add trusted policy validation, the pure material planner
+and the canonical promote action/preview/dry run, with complete neutral test
+worlds. The following checkpoint adds the separate campaign catalog and save boundary;
+the native host/UI flow is still being implemented independently. The Trade owner released
+central actions/stats after `591d8c6`; the next checkpoint can integrate the
+canonical transaction without overlapping that correction.
 
 ## Evidence and initial supported scope
 
@@ -44,7 +48,7 @@ The first live policy should intentionally admit only:
 This permits a useful neutral mounted promotion slice without treating one
 observation as coverage of every class, item, event or action history.
 
-## Current code constraints
+## Baseline constraints considered during design
 
 - `src/rules/actions.ts`: `performActionDetailed` owns the detached draft, action
   facts, progression sequence and sole `Object.assign` commit. `applyAction`
@@ -128,7 +132,7 @@ promote effective combat stats or accidentally include equipment/carrier bonuses
 
 ## One public intent and pure preview
 
-Proposed additive signatures, not implemented code:
+Additive canonical API (implemented; controller/host acceptance tracked separately):
 
 ```ts
 type PromoteAction = {
@@ -138,6 +142,7 @@ type PromoteAction = {
   ruleId: string;
   expectedClassId: string;
   expectedOperationSequence: number;
+  expectedContextToken: string; // Unsaved canonical data equality guard.
 };
 
 promotionOptions(state, unitId, context): readonly PromotionPreview[];
@@ -260,6 +265,13 @@ Common authored candidate `trial-rider`, target `trial-veteran`, item `trial-sea
 
 Fixture A `promotion-trials-wounded`: HP18. Expected final18/25.
 Fixture B `promotion-trials-full`: HP23. Expected final23/25.
+The published v1 factories also give Ally and Training Opponent HP18 in the
+wounded case and HP23 in the full case; their base stats share the authored
+starting vector. This is explicit neutral practice balance, not an FE7 observation
+about those units. Do not describe candidate HP as the only case difference or
+silently alter these existing catalog-v1/checkpoint bytes. The source/runtime
+proof below applies to the candidate's promotion only.
+
 Both expect target class, level1/EXP0, stats8/6/8/9/1/LCK3, ranks61/61/1/0…,
 seal instance uses0 and absent from inventory, unchanged retained uses/order,
 normalized equipment, one history edge, hasActed true, no activation and unchanged
@@ -276,10 +288,31 @@ added. New promotion capability is resolved solely from new trusted catalog IDs.
 Use a new campaign kind `promotion-trials`, schemaVersion1 and namespace
 `got-promotion-trials:progression:v1`, containing the selected finite case ID,
 validated battle and starting checkpoint with the existing runtime-v2 envelope.
-The exact new header is reviewed before implementation. Existing
+The parent approved the exact new header below before implementation. Existing
 `got-company-trials:progression:v2`, all fixed-v1/GoT namespaces and their
 factories, profile/content versions, catalogs and byte strings remain untouched.
 There is **no implicit import, fallback parse, migration or namespace reuse**.
+
+Approved exact disk keys and finite values (no additional keys):
+
+```ts
+{
+  schemaVersion: 1,
+  gameId: 'promotion-trials',
+  caseId: 'wounded' | 'full',
+  screen: 'briefing' | 'battle' | 'results',
+  battle: { schemaVersion: 2, kind: 'shared-progression-runtime', battle: GameState },
+  checkpoint: { schemaVersion: 2, kind: 'shared-progression-runtime', battle: GameState }
+}
+```
+
+Bound the complete save to 2 MiB. Resolve both envelopes from the selected
+trusted case/profile only; their case/content identity must agree with caseId.
+The starting checkpoint is fixed: validate exact equality with that trusted
+case's expected initial state, rather than permitting a promoted or mismatched
+retry baseline. No policy metadata, preview or display receipt is persisted.
+Unknown/future bytes and every old namespace are preserved. No old-edition
+migration or load-time mutation, rewards or healing is permitted.
 
 Save after the atomic action, before optional presentation. Load validates and
 restores the committed result directly, preserving wounded HP and exact RNG,
@@ -343,13 +376,22 @@ part of this design. Preserve the reviewed artifact allowlist and all nine jobs.
 
 ## Review and implementation order
 
-Request approval for the API/metadata boundary, additive class-growth resolution,
-new neutral fixtures/namespace and this finite supported scope before central edits.
-After approval and receipt of the separate worktree/branch/base/PR: pure
-planner/catalog tests first; one canonical action and context-
-aware preview second; compatible save round trips third; controller/UI/native CI
-acceptance last. Commit/publish each scoped update and review any discovered
-material scope change before widening eligibility or save behavior.
+The API/metadata boundary, additive class-growth resolution, neutral fixtures,
+finite scope and exact namespace/header are approved. Implement in this order:
+pure planner/catalog tests (complete); one canonical action and context-aware
+preview (complete); compatible save round trips (complete); controller/UI/native
+CI acceptance (pending).
+Commit/publish each scoped update and review material scope changes before
+widening eligibility or save behavior.
+
+The pure checkpoint validates exact rule/evidence/category identity, trusted
+class/item metadata, signed-level-compatible supported inputs, fresh activation,
+base stats/ranks/history, one-use slot0 item, stale guards and equipment. It
+returns detached before/after material facts and ended intent, never mutates a
+GameState or advances RNG/sequence/rewards. The canonical adapter must still
+validate the complete input and output state, including map terrain, capacity,
+global item ownership, catalog identity and post-action sequence, before the sole
+commit. Those full-state checks are not claimed by material-only tests.
 
 Remaining larger promotion work: ordinary moved/post-support contexts, other
 classes/items/routes, full CON/MOV table provenance, equipped bonuses, capped
@@ -357,8 +399,136 @@ currentHP, multi-use/unbreakable items, carrying/status, event promotions, class
 abilities and actual FE7 game-save paths. This first shared implementation is a
 reusable bounded transaction, not completion of those contracts.
 
-Design validation: current rules/actions/controller/progression/session/catalog/
-view/save code inspected; source CON/MOV formulas traced at the existing pinned
-commit; accepted artifact revalidated by203 report/gate tests in the preceding
-checkpoint. This document has diff/whitespace review only. No central code edits,
-new implementation tests, local emulator/browser or broader runtime proof claimed.
+Validation at the pure checkpoint: 102 focused tests passed (77 planner,
+7 core and 18 eligibility), TypeScript and diff/whitespace checks passed.
+Observed-vector tests use the retained compact artifact for HP, six stats, LCK
+and ranks; authored CON/MOV and catalog reward/growth values are explicitly
+separate. Malformed metadata, sparse vectors, level boundaries, unsupported
+partial actions, repeated/stale requests, atomic failure and detached previews
+are tested. No local emulator/browser, new actual FE7 observation or live UI
+acceptance is claimed. Full-state action/save/controller/build gates remain for
+the next checkpoints.
+
+Independent pure-planner review found that JSON key order incorrectly affected
+fresh-activation position equality. The planner now validates exact origin keys
+and compares x/y values, with reordered-key acceptance and unknown-key rejection
+regressions. Canonical integration remains pending in the next scoped checkpoint.
+
+## Canonical transaction checkpoint
+
+`GameAction` now admits the guarded promote request and `ItemDefinition` has an
+explicit one-use promotion variant. `performActionDetailed` evaluates one draft
+through the shared path; preview and promotion `actionError` evaluate that same
+path without committing it. Confirm re-evaluates the request rather than taking
+a display clone. A successful promote replaces only the planned actor/progress/
+item material, normalizes equipment, ends the action with no Canto and appends
+one log line. Ordinary progression advances sequence once with no award callback,
+growth or RNG use. Full canonical input and resulting-state validation run before
+the sole live commit, including terrain, ownership and other-unit carry capacity.
+Detached `promotionEvents` are separate from EXP events and never saved.
+
+Promotion-enabled catalogs now require trusted `promotionRewards`, checked for
+complete class/unit/weapon coverage and exact source/target promoted flags,
+powers and class-base ranks. Ordinary combat/staff uses the adapter made from
+that validated metadata; a stale custom callback cannot override it. Growth
+uses the mandatory current-class map. Legacy catalogs keep their callback
+receiver, old growth resolution, factories and save bytes. This extra metadata
+exists only in trusted context, not GameState or any save header.
+
+Independent review's optional static `weaponRanks` gap is fixed by exact plain
+map/key/rank validation. Numeric WEXP still controls actual equipment. Tests
+cover valid optional maps and invalid shapes, categories and ranks.
+
+Validation: 195 focused planner/canonical/legacy runtime tests and the full
+1,528-test unit suite passed. The guarded release build passed (142 verified
+production files; existing bundle-size warning).
+TypeScript/diff checks passed. Canonical tests include both HP vectors, all
+preview/dry-run/commit rejection paths, final-only blocked terrain/CON/log-cap
+failures, unrelated carry capacity, retained depleted item ownership, no Canto,
+replay/load/next-turn rejection, no callback on promotion, detached receipts and
+post-promotion combat using promoted rewards and target growth caps. Existing
+runtime envelopes round-trip in tests, but campaign namespace/service/UI/native
+acceptance remains pending. No local emulator/browser was run.
+
+## Separate authored catalog and save checkpoint
+
+`src/content/promotionTrialInputs.ts` supplies the explicit authored full/wounded
+material inputs; `promotionTrials.ts` builds their detached complete trusted
+catalogs, reward adapters and states. The unit tests now consume those same
+registered factory outputs, retaining independent expected vectors from the
+sanitized FE7 artifact. The map and three units are authored neutral fixtures;
+no named-cast assignment or decoded CON/MOV/reward/growth claim is introduced.
+
+`promotionTrialsCampaign.ts` implements the approved six-field campaign header,
+namespace and runtime-v2 envelopes, with selected-case-only context resolution.
+The full checkpoint must equal the exact selected starting state, including HP,
+RNG, inventory, level, history and sequence. A legally promoted checkpoint is
+rejected. Byte accounting is UTF-8 with a 2 MiB ceiling, not JavaScript character
+count. No policy, receipt, preview or new schema field is persisted. Existing
+Company Trials v2 and all older factories/namespaces remain unchanged.
+
+Save preparation snapshots tentative movement on a detached copy through the
+existing canonical rollback. Parsing itself performs no Cancel, reward, RNG or
+healing. It rejects uncommitted activation on disk because the writer never
+emits it, rather than silently repairing it. Committed support/Canto is retained
+and restored. Retry is an explicit reset to the fixed starting case; Continue
+loads whichever finite case was saved. There is no next-stage carryover. The
+shared host's existing recovery gate is responsible for blocking writes after
+invalid/unavailable reads until the user explicitly replaces that save.
+
+Validation: 48 new campaign/save tests, the combined 265-test focused suite
+and a 1,576-test full working-tree run passed. TypeScript and guarded release
+build passed; isolated committed-head validation remains the publication gate
+while the UI worker edits independently. Tests include exact keys and
+versions, both material outcomes, repeated load/no replay, UTF-8 oversize limits,
+unknown/mismatched case data, invalid checkpoint, ownership/equipment/terrain/
+capacity, preserved old bytes, immutable input, write/read errors and support
+activation. Controller/host/menu/presentation integration and real native-input
+CI acceptance are assigned separately and still pending; no browser or emulator
+was executed locally. All nine reference jobs and artifact boundaries are unchanged.
+
+## Canonical context guard correction
+
+Independent review reproduced a STR8 preview followed by a valid same-ID bonus
+change and a STR9 confirmation. The parent approved an unsaved direct/controller
+request guard. `expectedContextToken` now compares an exact bounded canonical
+representation of all consumed trusted catalog data: profile and template,
+ordered categories, promotion/class/item/rule/growth/reward data, level policy
+and RNG policy. It includes no executable callback or bypassed legacy growth
+map. The request's token is only compared, never parsed as authority.
+
+Object keys are sorted recursively; arrays preserve their order. Equivalent
+cloned/reordered contexts work. Optional undefined object fields have the same
+meaning as absent snapshot fields. Non-data objects, accessors, symbols, hidden
+properties, cycles, sparse arrays, nonfinite values, excessive nesting and tokens
+above 262,144 UTF-8 bytes fail closed. Exact serialization avoids hash collisions;
+this is a stale-context guard, not authentication or cryptographic provenance.
+
+The material-only kernel keeps a separate `PromotionMaterialRequest`; the whole
+canonical action validates and strips the additional context guard before calling
+it. Both preview and confirm enforce the token, including fresh context objects,
+and the controller retains the original returned request until cancellation or
+commit. Reopening a preview is required after valid trusted metadata changes.
+Detached catalog factories remain separate; correctness no longer relies on a
+caller convention never to edit them. No token appears in a display receipt,
+unit history, battle/log or any save envelope. No schema migration is introduced.
+
+Focused regressions cover the exact STR counterexample, valid changes across
+relevant metadata, equivalent reordered/cloned contexts, direct/controller
+atomic rejection, replacement context objects, malformed action tokens, bounded
+canonical data, presentation/save exclusion and fresh-token final-terrain
+validation. The independent reviewer must recheck this separate correction before
+native live UI acceptance. Full promotion acceptance still waits for that review
+and the independent host/native-input CI work.
+
+Context correction validation: 219 focused planner/context/canonical/save/UI tests,
+1,621 full working-tree unit tests, TypeScript and diff checks passed. The guarded
+release build failed closed at the independently added live UI import boundary:
+`Unrecorded release import: src/content/promotionTrials.ts`. The UI/package owner
+is reviewing explicit new source-module allowlist entries; no guard was bypassed.
+This build failure is not a local browser/emulator run or a mechanics failure.
+
+Final pure-metadata tightening: weapon/staff rank, weapon category, damage kind
+and class gender must be actual allowed strings, not objects or boxed values
+accepted through String coercion. Six focused regressions close that material-
+only validator gap; no catalog, fixture, save or supported action data changed.

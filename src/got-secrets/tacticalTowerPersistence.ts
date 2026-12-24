@@ -79,9 +79,9 @@ export function createCanonicalSecretsWriter(storage: StorySaveStorage, initial:
   return {
     get warning() { return blocked ? warning : undefined; },
     authorizeRestart() { blocked = false; },
-    save(state: CanonicalSecretsState, options: {replaceInvalid?: boolean} = {}): StorySaveResult {
+    save(state: CanonicalSecretsState, options: {replaceInvalid?: boolean} = {}, guarded = storage): StorySaveResult {
       if (blocked) return {ok: false, message: warning!};
-      return saveCanonicalSecrets(storage, state, options);
+      return saveCanonicalSecrets(guarded, state, options);
     }
   };
 }
