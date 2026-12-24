@@ -158,3 +158,53 @@ wire a reviewed campaign catalog to an atomic planner and commit boundary,
 with save migration before exposing it through the UI. Keep the current
 campaign and all existing promotion practice rules unchanged while those
 decisions remain open.
+
+## Detached promotion material planning checkpoint
+
+The [neutral material planner](../../src/rules/progression/fixedPromotionMaterial.ts)
+builds on the detached fixed route selector and the engine's existing unit,
+item-instance, stats and progression types. It consumes a trusted authored
+policy and an ordered projection of one actor's held items, not a whole battle.
+No campaign catalog, resolver, action, UI or save caller imports it yet.
+
+The caller must supply **all** stat and proficiency channels with explicit
+deltas, lower/upper limits and reject-versus-clamp semantics, an approved fixed
+route identity, level/EXP preserve-versus-reset mode and target limits, current
+HP mode (preserve, preserve missing, or full) and overflow handling, item use
+quantity/slot, and target weapon-category access plus item point requirements.
+Equipped item resolution is explicit (reject, unequip, or first eligible in
+inventory order); an initially unequipped actor stays unequipped. Source
+proficiencies must be complete rather than silently filling omitted ranks with
+zero. These are configurable data, not FE6 or campaign defaults.
+
+The result is a detached before/after material plan plus a consumed-instance
+receipt, or a categorized rejection (source, route, policy, bounds, inventory,
+equipment). It validates the route before using the material policy, keeps
+stable actor/growth identity and appends the fixed target to class history.
+A zero-use item leaves this actor's positive-use inventory projection, but
+the receipt preserves its identity and zero balance; the eventual runtime
+adapter must decide how global item instances retain the spent record.
+Neither source state nor caller policy is mutated. Phase, faction, status,
+carry, activation, inventory ownership across actors, save version, operation
+receipt/idempotence, and atomic whole-state commit are intentionally outside
+this material planner and remain gates at the actual application boundary.
+Do not use this projection as an action authorization or a way around the
+existing exact FE7 profile and promotion checks.
+
+The [12 synthetic tests](../../tests/rules/fixed-promotion-material.test.ts)
+verify deterministic repeated evaluation, reset/preserve, all three HP modes,
+clamp/reject, partial/exhausted item consumption, equipment outcomes,
+malformed and foreign inventory projections, missing points, wrong route/item,
+level/rank/stat limits, and unchanged inputs on rejected partial plans. All
+12 passed in native Node replay using the identical authored code and test
+assertions (assertion shim); exact-head hosted CI is separate.
+
+**Decisions still needed before playable adoption:** approve the campaign class
+links and item eligibility/availability, the level policy, authored transition
+deltas/caps, HP treatment, item consumption/location, weapon access and gear
+normalization, and action finalization. Next engineering step after an approved
+catalog is a separate whole-state adapter that validates phase/ownership/status,
+canonical save context and request revision, applies the entire material plan
+once, and commits only after validating the candidate. Then implement browser
+presentation/commit confirmation and save/reload/UI acceptance. Existing
+Promotion Practice remains unchanged.
