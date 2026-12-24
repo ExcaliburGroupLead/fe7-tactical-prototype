@@ -2,6 +2,17 @@
 
 Last updated: 2026-11-08.
 
+## Current stacked implementation handoff
+
+PRs #4–#6 are frozen. Continue independent work in draft PR #7 on
+`codex/condition-evidence-continuation`; use
+[the current record](docs/CONDITION-EVIDENCE-CONTINUATION.md) and
+[the integrated handoff](docs/got-integration.md#current-cross-machine-handoff).
+This supersedes older active-branch directions below. PR6 exact local checks
+pass, but browser/reference execution is blocked before CI runner allocation.
+Do not retry the denied local Chromium startup or bypass it with another route.
+Every update still requires a scoped commit and verified remote publication.
+
 ## Active integrated browser build
 
 The owner requested integration of PRs #1–#3, direct browser play, and then a

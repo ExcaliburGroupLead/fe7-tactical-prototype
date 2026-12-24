@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { applyBattleAction } from "../../src/got-pov/battle";
 import { createPovState, startEncounter } from "../../src/got-pov/campaign";
 import { BattleController } from "../../src/battleController";
+import { createReferenceScenario } from "../../src/content/referenceScenario";
 import { createPlayableScenario } from "../../src/content/playableScenario";
 import { buildOriginalPrecombatForecast, buildPrecombatForecast } from "../../src/got-pov/combatForecast";
 import { buildFe7Battle } from "../../src/got-pov/fe7Adapter";
@@ -79,6 +80,7 @@ describe("restored precombat comparison", () => {
     expect(shown.attacker.hit).toBe(original.attacker.hit);
     expect(shown.attacker.attackCount).toBe(1);
     expect(shown.attacker.followUp).toBe(false);
+    expect(Boolean(shown.attacker.conditionalFollowUp)).toBe(original.attacker.followUp && original.attacker.hit < 100);
     expect(shown.attacker.uses).toMatch(/^1\//);
     expect(shown.defender.details.find(([name]) => name === "Terrain")?.[1]).toContain("AVO +20");
   });
@@ -144,4 +146,37 @@ describe("canonical original-controller forecast", () => {
     const unarmed = buildOriginalPrecombatForecast(state, "cavalier", "bandit");
     expect(unarmed.defender).toMatchObject({ hit: null, crit: null, damageLabel: "—", canAttack: false, uses: "0" });
   });
+});
+
+describe("conditional last-use presentation",()=>{
+  for(const actor of ["knight","bandit"] as const) {
+    const controls=[
+      {uses:1,consumes:false,guaranteed:false,conditional:true},
+      {uses:1,consumes:true,guaranteed:false,conditional:false},
+      {uses:1,consumes:false,guaranteed:true,conditional:false},
+      {uses:2,consumes:false,guaranteed:false,conditional:false},
+    ];
+    controls.forEach((control,index)=>test(`${actor} final-use presentation control ${index+1}`,()=>{
+      const state=createReferenceScenario();
+      for(const [id,x] of [["knight",1],["bandit",2]] as const) {
+        const unit=state.units[id], weaponId=`presentation-${id}`;
+        unit.position={x,y:1}; state.map.tiles[1][x].terrainId="plains";
+        Object.assign(unit.stats,{hp:30,maxHp:30,str:5,skl:0,spd:id===actor?13:5,lck:0,def:3,con:5});
+        state.classes[unit.classId].weaponRanks={sword:"E"};
+        state.itemDefinitions[weaponId]={...state.itemDefinitions.ironSword as import("../../src/rules/types").WeaponDefinition,
+          id:weaponId,range:[1],might:6,hit:id===actor&&!control.guaranteed?70:255,crit:0,weight:0,consumeOnMiss:id===actor&&control.consumes};
+        state.itemInstances[weaponId]={id:weaponId,definitionId:weaponId,uses:id===actor?control.uses:3};
+        unit.inventory=[weaponId]; unit.equippedItemId=weaponId;
+      }
+      const before=structuredClone(state);
+      const canonical=forecastCombat(state,"knight","bandit");
+      const shown=buildOriginalPrecombatForecast(state,"knight","bandit");
+      const key=actor==="knight"?"attacker":"defender";
+      expect(Boolean(shown[key].conditionalFollowUp)).toBe(control.conditional);
+      expect(shown[key].attackCount).toBe(canonical[key].attackCount);
+      expect(shown.followup.includes("Conditional follow-up")).toBe(control.conditional);
+      expect(shown.order.some(entry=>entry.role==="followup"&&entry.text.includes("first strike misses"))).toBe(control.conditional);
+      expect(state).toEqual(before);
+    }));
+  }
 });

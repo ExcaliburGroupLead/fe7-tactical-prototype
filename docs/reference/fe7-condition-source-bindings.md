@@ -71,7 +71,9 @@ possible local build or external artifact.
 | Compiler installer text, not executed | `efff7ad1593e26febf0a079f2f5e787b6bc41874` | [tools/install_agbcc.sh:6–14][installer] |
 
 The current project's existing build and source-manifest metadata were also
-checked at starting commit `da6cf24d1c501eae13cd8b58f533c0189ba40f64`:
+checked at local snapshot `da6cf24d1c501eae13cd8b58f533c0189ba40f64`, published
+as `c1c3b46de048333e1ce9eda75fe263f04ae7f2fe`. The four exact blob identities
+below were reverified against that remote commit before correcting their links:
 
 | Existing project metadata | Git blob | Relevant lines |
 | --- | --- | --- |
@@ -192,10 +194,10 @@ bounded private pilot and final browser/reference acceptance remain open.
 [repeat-call]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code_1.s#L7852-L7864
 [command-call]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code_1.s#L8285-L8295
 [dispatch-call]: https://github.com/StanHash/fe7_us/blob/5c8b3c5e254e00f0f3458b9772c27e1a5a326e3b/asm/code_1.s#L8701-L8720
-[local-build]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/da6cf24d1c501eae13cd8b58f533c0189ba40f64/tools/reference/build.mjs#L6-L29
-[local-model]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/da6cf24d1c501eae13cd8b58f533c0189ba40f64/tools/reference/condition-schedule-report.mjs#L12
-[local-pins]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/da6cf24d1c501eae13cd8b58f533c0189ba40f64/tools/reference/conditions-report.mjs#L5-L7
-[local-manifest]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/da6cf24d1c501eae13cd8b58f533c0189ba40f64/docs/reference/fe7-us-observations.json#L10-L21
+[local-build]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c1c3b46de048333e1ce9eda75fe263f04ae7f2fe/tools/reference/build.mjs#L6-L29
+[local-model]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c1c3b46de048333e1ce9eda75fe263f04ae7f2fe/tools/reference/condition-schedule-report.mjs#L12
+[local-pins]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c1c3b46de048333e1ce9eda75fe263f04ae7f2fe/tools/reference/conditions-report.mjs#L5-L7
+[local-manifest]: https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/blob/c1c3b46de048333e1ce9eda75fe263f04ae7f2fe/docs/reference/fe7-us-observations.json#L10-L21
 
 ## Independent review
 

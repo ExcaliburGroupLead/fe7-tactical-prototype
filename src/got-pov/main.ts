@@ -671,7 +671,7 @@ function renderResults() {
       const continueButton = button(onward, `Continue to ${next.name}`, () => { commit(advanceEncounter(state)); view.scrollTo({ top: 0, behavior: "instant" }); }); continueButton.id = "pov-next-encounter";
     } else {
       const complete = card(view, "Campaign complete"); complete.id = "pov-campaign-complete";
-      paragraph(complete, isRelease ? "All three beacons are secured. You brought the company through its trials. Your final progression is saved; Continue from the main menu returns to this ending." : "You completed all three tactical encounters. Your final company progression is saved. You can revisit the tutorial or replay this encounter from its checkpoint.");
+      paragraph(complete, isRelease ? "All three beacons are secured. You brought the company through its trials." : "You completed all three tactical encounters. You can revisit the tutorial or replay this encounter from its checkpoint.");
       if (isRelease) button(complete, "Return to main menu", returnHome);
     }
   }
