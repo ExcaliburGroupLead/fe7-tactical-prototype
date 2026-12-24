@@ -110,6 +110,7 @@ let tutorialPassage = model.index;
 const audio = new PrologueAudio();
 let game: ReturnType<typeof createPrologueGame> | null = null;
 let ready = false;
+let disposed = false;
 let audioEnabled = false;
 let lastDialogue = "";
 let lastJournal = "";
@@ -240,6 +241,7 @@ function chapterNumber(stage: Stage): number {
 }
 
 function render(): void {
+  if (disposed) return;
   if (tutorialPassage !== model.index) { tutorial = createTutorialState(tutorial.progress); tutorialPassage = model.index; tutorialError = ""; }
   syncCheckpoint();
   const { stage, actor, paused } = model.state;
@@ -335,6 +337,7 @@ function showDialog(dialog: HTMLDialogElement): void {
 }
 
 function openMenu(panel = "pause"): void {
+  if (disposed) return;
   setPanel(panel);
   if (!menu.open) {
     const active = document.activeElement;
@@ -503,9 +506,10 @@ installStoryTap(field, {
   revision: () => `${model.state.stage}:${model.state.lineIndex}`,
   advance
 });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open && !replacement.open && !turnDialog.open) openMenu();
-});
+function pauseWhenHidden(): void {
+  if (!disposed && document.hidden && ready && !["title", "ending"].includes(model.state.stage) && !menu.open && !replacement.open && !turnDialog.open) openMenu();
+}
+document.addEventListener("visibilitychange", pauseWhenHidden);
 document.body.classList.toggle("reduce-motion", reducedMotion.checked);
 if (visualLab) {
   resetVisualLab();
@@ -516,6 +520,7 @@ if (visualLab) {
 render();
 try {
   game = createPrologueGame("prologue-canvas", model, render, (loaded: boolean, error?: string) => {
+    if (disposed) return;
     ready = loaded;
     $<HTMLButtonElement>("#begin").disabled = !loaded;
     $("#asset-state").textContent = error ? "The scene needs a reload." : loaded ? "The patrol is ready." : "Preparing the forest…";
@@ -536,7 +541,6 @@ try {
 }
 let heightFrame = 0;
 let lastHeight = 0;
-let disposed = false;
 function scheduleHeight(): void {
   if (disposed || !integrated || location.origin === "null" || heightFrame) return;
   heightFrame = requestAnimationFrame(() => {
@@ -556,13 +560,24 @@ scheduleHeight();
 function cleanup(): void {
   if (disposed) return;
   disposed = true;
+  ready = false;
+  // Firefox can emit visibilitychange after pagehide/beforeunload starts.
+  // Invalidate the handle and pause callback before destroying Phaser so
+  // a late UI paint cannot touch already-disposed scene images.
+  const closingGame = game;
+  game = null;
+  document.removeEventListener("visibilitychange", pauseWhenHidden);
   heightObserver?.disconnect();
   cancelAnimationFrame(heightFrame);
   window.removeEventListener("resize", scheduleHeight);
   clearTimeout(phaseTimer);
   tutorialUI.destroy();
-  audio.destroy(); game?.destroy();
+  audio.destroy(); closingGame?.destroy();
 }
 window.addEventListener("beforeunload", cleanup, { once: true });
 window.addEventListener("pagehide", cleanup, { once: true });
-
+// A cached Back/Forward document that has already been torn down must rebuild
+// from its committed story checkpoint, not revive the dead scene.
+window.addEventListener("pageshow", event => {
+  if (event.persisted && disposed) location.reload();
+});
