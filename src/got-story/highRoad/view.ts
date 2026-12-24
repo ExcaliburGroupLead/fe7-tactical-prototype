@@ -7,9 +7,9 @@ import type { StorySaveStorage } from "../persistence";
 import type { CombatClip } from "../../got-pov/combatPresentation";
 import "./view.css";
 
-export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void, play:(clips:readonly CombatClip[],done:()=>void)=>void) {
+export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void, play:(clips:readonly CombatClip[],done:()=>void)=>void, onContinue?:()=>void, canContinue?:()=>boolean) {
   const panel=document.createElement("section");panel.className="pov-card high-road";panel.dataset.testid="high-road";container.append(panel);
-  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><div class="high-road-footer"><button id="high-road-journal" type="button">Journal</button><button id="high-road-return" type="button">Return to story menu</button></div><dialog id="high-road-journal-dialog" aria-labelledby="high-road-journal-title"><h2 id="high-road-journal-title">High Road Journal</h2><ol id="high-road-journal-lines"></ol><p id="high-road-journal-empty">No battle events yet.</p><button id="high-road-journal-close" type="button">Close journal</button></dialog>`;
+  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><div class="high-road-footer"><button id="high-road-journal" type="button">Journal</button><button id="high-road-continue" type="button" hidden>Continue story</button><button id="high-road-return" type="button">Return to story menu</button></div><dialog id="high-road-journal-dialog" aria-labelledby="high-road-journal-title"><h2 id="high-road-journal-title">High Road Journal</h2><ol id="high-road-journal-lines"></ol><p id="high-road-journal-empty">No battle events yet.</p><button id="high-road-journal-close" type="button">Close journal</button></dialog>`;
   panel.querySelector("button#high-road-return")!.addEventListener("click",onReturn);
   let session:ReturnType<typeof openHighRoad>;
   try{session=openHighRoad(storage);}catch{
@@ -24,6 +24,9 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
   const grid = get("board");
   const buttons = new Map<string, HTMLButtonElement>();
   const status = get("status");
+  const continueButton=get<HTMLButtonElement>("high-road-continue");
+  const isContinued=()=>scenario.outcome()==="escaped"&&!!onContinue&&!!canContinue?.();
+  continueButton.addEventListener("click",()=>{if(isContinued()) onContinue?.();else{get("save-note").textContent="A verified four-person escape is required. Reopen the saved chapter before continuing.";render();}});
   const forecast = get("forecast");
   const commands = ["back", "wait", "attack", "escape", "confirm", "end", "reset"] as const;
   type Command = typeof commands[number];
@@ -84,7 +87,7 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
 
   function focusAfterCommand(){
     if (scenario.outcome() === "defeat") get("reset").focus();
-    else if (scenario.outcome() === "escaped") get("high-road-return").focus();
+    else if (scenario.outcome() === "escaped") (isContinued()?continueButton:get("high-road-return")).focus();
     else if (battle.mode === "move" || battle.mode === "target" || battle.mode === "idle") {
       const selected = battle.selectedId && battle.state.units[battle.selectedId];
       (selected && buttons.get(positionKey(selected.position))?.getAttribute("aria-disabled") === "false"
@@ -158,6 +161,8 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
     }
     const escaped = scenario.escapedIds().length;
     const outcome = scenario.outcome();
+    continueButton.hidden=outcome!=="escaped"||!onContinue;
+    continueButton.disabled=!isContinued();
     status.dataset.outcome = outcome;
     status.dataset.escaped = String(escaped);
     if(outcome==="defeat"){const fallen=HIGH_ROAD_PARTY.map(id=>state.units[id]).find(u=>u&&u.stats.hp<=0);if(fallen) status.dataset.fallen=fallen.name;}else delete status.dataset.fallen;
