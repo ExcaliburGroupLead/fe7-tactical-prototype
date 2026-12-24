@@ -1,6 +1,7 @@
 import { orderedCheckpoint } from "./orderedCheckpoint";
 import { createCheckpointGuard } from "./checkpointGuard";
 import type { StorySaveStorage } from "./persistence";
+import "./crossroads.css";
 import catelynPortrait from "../../assets/got-book-one/dialogue-portraits/catelyn.png";
 
 export const CAMPAIGN_HANDOFF_KEY = "got-story:campaign-handoff:v1";
@@ -27,7 +28,7 @@ export function advanceCampaignHandoff(storage: StorySaveStorage, shown: number 
 }
 export function mountCrossroads(container: HTMLElement, storage: StorySaveStorage, onReturn: () => void) {
   const panel = document.createElement("section");
-  panel.className = "pov-card"; panel.dataset.testid = "campaign-handoff";
+  panel.className = "pov-card crossroads-card"; panel.dataset.testid = "campaign-handoff";
   container.append(panel);
   const load = () => campaignHandoff.load(storage);
   let result = load();
@@ -66,9 +67,19 @@ export function mountCrossroads(container: HTMLElement, storage: StorySaveStorag
     const passage = passages[index];
     if (!passage) return;
     const title = add("h2",passage.heading); title.tabIndex = -1;
-    if (index === 1) { const portrait = document.createElement("img"); portrait.src=catelynPortrait; portrait.alt="Catelyn Stark"; portrait.width=128; panel.append(portrait); }
-    add("p",passage.speaker);
-    const dialogue = add("p",passage.text); dialogue.setAttribute("aria-live","polite");
+    const speech = index === 1;
+    const exchange = document.createElement("div");
+    exchange.className = "crossroads-exchange"; exchange.dataset.kind = speech ? "speech" : "narration";
+    if (speech) {
+      const portrait = document.createElement("img");
+      portrait.src=catelynPortrait; portrait.alt="Catelyn Stark"; portrait.width=128; portrait.height=128;
+      exchange.append(portrait);
+    }
+    const copy = document.createElement("div"); copy.className = "crossroads-copy";
+    const speaker = document.createElement("p"); speaker.className = "crossroads-speaker"; speaker.textContent = passage.speaker;
+    const dialogue = document.createElement("p"); dialogue.className = "crossroads-text";
+    dialogue.textContent = passage.text; dialogue.setAttribute("aria-live","polite");
+    copy.append(speaker,dialogue); exchange.append(copy); panel.append(exchange);
     const next = action(index === 2 ? "Continue to High Road briefing" : "Next","campaign-next", () => {
       const advanced=advanceCampaignHandoff(storage,index);
       if (!advanced.ok) { const notice=add("p",advanced.message); notice.setAttribute("role","status"); return; }
