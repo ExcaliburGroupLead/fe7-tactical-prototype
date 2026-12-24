@@ -309,7 +309,10 @@ test("the encounter visual lab compares the same real forecast and resets withou
   await openForecast();
   const pose = await canvas.getAttribute("data-tutorial-waymar");
   const field = page.locator(".playfield");
+  const geometry=()=>Promise.all([field,lab,lesson,forecast,page.locator("#tutorial-confirm-attack"),page.locator("#tutorial-back")].map(loc=>loc.boundingBox()));
   const capture = async (name: string) => {
+    // Render the actual square sandbox HUD, never normalize screenshot pixels.
+    await expect(lesson).toHaveCSS("border-radius","0px");
     const stable = await captureStablePng(async attempt => {
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -345,6 +348,7 @@ test("the encounter visual lab compares the same real forecast and resets withou
     path: test.info().outputPath("forest-lab-live-viewport.png"), animations: "disabled", caret: "hide",
   });
   const original = await capture("forest-a-original.png");
+  const originalGeometry=await geometry();expect(originalGeometry.every(rect=>rect!==null)).toBe(true);
   const bounds = await field.boundingBox();
   await activate(lab.getByRole("button", { name: "B · Frost" }));
   await expect(lab.getByRole("button", { name: "B · Frost" })).toHaveAttribute("aria-pressed", "true");
@@ -355,6 +359,7 @@ test("the encounter visual lab compares the same real forecast and resets withou
   expect(await lab.boundingBox()).toEqual(toolbar);
   expect(await hit(forecast)).toBe(true);
   const frost = await capture("forest-b-frost.png");
+  expect(await geometry()).toEqual(originalGeometry);
   expect(await countMeaningfullyDifferentPixels(page, original, frost)).toBeGreaterThan(100);
   await activate(page.locator("#tutorial-confirm-attack"));
   await expect(lesson).toHaveAttribute("data-complete", "true");
@@ -366,7 +371,11 @@ test("the encounter visual lab compares the same real forecast and resets withou
   await expect(canvas).toHaveAttribute("data-tutorial-grid", "true");
   await expect(forecast).toHaveCount(0);
   await openForecast();
-  expect(await countMeaningfullyDifferentPixels(page, original, await capture("forest-a-reset.png"))).toBe(0);
+  const reset=await capture("forest-a-reset.png");
+  expect(await geometry()).toEqual(originalGeometry);
+  await expect(canvas).toHaveAttribute("data-tutorial-waymar",pose!);
+  await expect(forecast).toHaveAttribute("data-outcome","parry");
+  expect(await countMeaningfullyDifferentPixels(page, original, reset)).toBe(0);
   await activate(page.locator("#tutorial-confirm-attack"));
   await expect(page.locator("#tutorial-resolution")).toHaveText("The Other parried. Next: End Turn.");
   for (const [key, value] of Object.entries(saved)) expect(await raw(page, key)).toBe(value);

@@ -35,6 +35,10 @@ export function mountEncounterVisualLab(reset: () => void, project: Parameters<t
     "#encounter-visual-lab button{min-height:44px;padding:5px 8px;border:1px solid #91acb8;background:#152934;}",
     '#encounter-visual-lab button[aria-pressed="true"]{background:#d9f3fa;color:#102127;}',
     "#encounter-visual-lab :focus-visible{outline:2px solid #fff;outline-offset:2px;}",
+    // The sandbox forecast is a pixel-grid HUD. Square its real border so
+    // subpixel antialias fringes cannot vary with an otherwise identical dock.
+    // This is mounted only in the development lab; release HUDs keep their style.
+    "body.encounter-lab-active .tutorial-panel[data-forecast-open=true]{border-radius:0;}",
     roleCueStyle(),
   ].join("");
   const buttons = [...panel.querySelectorAll<HTMLButtonElement>("button[data-lab-preset]")];
