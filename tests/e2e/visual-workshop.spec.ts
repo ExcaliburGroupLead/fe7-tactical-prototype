@@ -53,3 +53,26 @@ test("missing PNG falls back to the neutral figure without locking playback", as
   await expect(page.locator("#pov-combat-actor .combat-pixel-figure")).toBeVisible();
   await expect(page.locator("#pov-combat-target-hp")).toHaveText("16/24 HP");
 });
+
+test("workshop structural labels meet a 12px floor and remain readable on narrow layouts",async({page})=>{
+  await page.goto("/got-visual.html");
+  const selectors=[".workshop-header",".workshop-header>span",".eyebrow","nav button span",".roster small","footer",".aside-note"];
+  for(const width of [1280,375,320]){
+    await page.setViewportSize({width,height:800});
+    for(const selector of selectors){
+      const elements=page.locator(selector);
+      expect(await elements.count(),selector).toBeGreaterThan(0);
+      for(const el of await elements.all()){
+        if(!await el.isVisible())continue;
+        const size=await el.evaluate(node=>parseFloat(getComputedStyle(node).fontSize));
+        expect(size,`${width}px ${selector}`).toBeGreaterThanOrEqual(12);
+      }
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    const scene=page.locator("nav button[data-case=duel]");await expect(scene).toBeVisible();
+    expect((await scene.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    if(test.info().project.use.hasTouch)await scene.tap();else{await scene.focus();await page.keyboard.press("Enter");}
+    await expect(scene).toHaveAttribute("aria-pressed","true");
+    await expect(page.locator("#pov-combat")).toHaveAttribute("data-busy","false");
+  }
+});

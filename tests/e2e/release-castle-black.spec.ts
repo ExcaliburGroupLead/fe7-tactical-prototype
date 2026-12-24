@@ -538,3 +538,36 @@ test("clean campaign reaches one High Road briefing and independent practice rep
   expect(await snapshot(page,CAMPAIGN_HANDOFF_KEY)).toBe(saved);
   for(const key of [...trialSlots,RELEASE_TUTORIAL_SAVE_KEY,"got-story:secrets-canonical:save:v1","got-story:secrets:save:v1"]) expect(await snapshot(page,key)).toBeNull();
 });
+
+test("Castle Black review captions meet a 12px floor and remain inside the real grid tiles",async({page})=>{
+  await page.goto("/got-game.html?castle-yard=review");
+  await page.evaluate(([key,value])=>localStorage.setItem(key,value),[
+    SECRETS_DIRECTED_SAVE_KEY,JSON.stringify(createStoryCheckpoint("secrets-directed",STORY_PASSAGE_COUNTS["secrets-directed"]))]);
+  await page.reload();await activate(byName(page,"Winterfell Secrets"));
+  const chapter=page.frameLocator("#pov-story-frame");
+  await activate(chapter.getByRole("link",{name:"Continue to Castle Black practice",exact:false}));
+  const grid=page.getByRole("group",{name:"Practice grid"});
+  for(const width of [320,375,390,1280]){
+    await page.setViewportSize({width,height:720});
+    for(const name of ["Jon","Watch recruit"]){
+      const button=grid.getByRole("button",{name,exact:true});
+      const caption=button.locator(".castle-unit-label");
+      await expect(caption).toHaveText(name);
+      await expect(caption).toHaveAttribute("aria-hidden","true");
+      const sizes=await caption.evaluate(el=>{
+        const label=el.getBoundingClientRect(),tile=el.parentElement!.getBoundingClientRect(),sprite=el.parentElement!.querySelector("svg")!.getBoundingClientRect();
+        return {font:parseFloat(getComputedStyle(el).fontSize),fit:label.left>=tile.left&&label.right<=tile.right&&label.top>=tile.top&&label.bottom<=tile.bottom&&el.scrollWidth<=el.clientWidth,spriteGap:label.top-sprite.bottom,tileHeight:tile.height};
+      });
+      expect(sizes.font,`${width}px ${name} computed font`).toBeGreaterThanOrEqual(12);
+      expect(sizes.fit,`${width}px ${name} caption fits`).toBe(true);
+      expect(sizes.spriteGap,`${width}px ${name} sprite clear of caption`).toBeGreaterThanOrEqual(-1);
+      expect(sizes.tileHeight).toBeGreaterThanOrEqual(44);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  await page.setViewportSize({width:320,height:720});
+  if(!test.info().project.use.hasTouch){
+    const jon=grid.getByRole("button",{name:"Jon",exact:true});await jon.focus();await expect(jon).toBeFocused();await page.keyboard.press("Enter");
+  } else await activate(grid.getByRole("button",{name:"Jon",exact:true}));
+  await expect(page.getByTestId("castle-tile-2-1")).toHaveAttribute("data-active","true");
+});
