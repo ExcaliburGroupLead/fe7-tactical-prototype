@@ -954,13 +954,19 @@ test("Castle Black review captions meet a 12px floor and remain inside the real 
   await expect(chapter.locator("body")).toHaveAttribute("data-stage","ending");
   await activate(chapter.locator("#story-continue"));
   const grid=page.getByRole("group",{name:"Practice grid"});
-  for(const width of [320,375,390,1280]){
+  for(const {width,reflow} of [{width:320,reflow:false},{width:375,reflow:false},{width:390,reflow:false},{width:1280,reflow:false},{width:1280,reflow:true}]){
     await page.setViewportSize({width,height:720});
     for(const name of ["Jon","Watch recruit"]){
       const button=grid.getByRole("button",{name,exact:true});
       const caption=button.locator(".castle-unit-label");
       await expect(caption).toHaveText(name);
       await expect(caption).toHaveAttribute("aria-hidden","true");
+      if(reflow&&name==="Watch recruit"){
+        // Reproduce hosted Chromium's wrapped two-line 1280px caption
+        // without hiding text or reducing the 12px type floor.
+        await caption.evaluate(el=>{(el as HTMLElement).style.fontFamily="monospace";(el as HTMLElement).style.letterSpacing=".04em";});
+        expect(await caption.evaluate(el=>el.getBoundingClientRect().height/parseFloat(getComputedStyle(el).lineHeight))).toBeGreaterThan(1.5);
+      }
       const sizes=await caption.evaluate(el=>{
         const label=el.getBoundingClientRect(),tile=el.parentElement!.getBoundingClientRect(),sprite=el.parentElement!.querySelector("svg")!.getBoundingClientRect();
         return {font:parseFloat(getComputedStyle(el).fontSize),fit:label.left>=tile.left&&label.right<=tile.right&&label.top>=tile.top&&label.bottom<=tile.bottom&&el.scrollWidth<=el.clientWidth,spriteGap:label.top-sprite.bottom,tileHeight:tile.height};
@@ -972,6 +978,7 @@ test("Castle Black review captions meet a 12px floor and remain inside the real 
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
+  await grid.getByRole("button",{name:"Watch recruit",exact:true}).locator(".castle-unit-label").evaluate(el=>{(el as HTMLElement).style.removeProperty("font-family");(el as HTMLElement).style.removeProperty("letter-spacing");});
   await page.setViewportSize({width:320,height:720});
   if(!test.info().project.use.hasTouch){
     const jon=grid.getByRole("button",{name:"Jon",exact:true});await jon.focus();await expect(jon).toBeFocused();await page.keyboard.press("Enter");

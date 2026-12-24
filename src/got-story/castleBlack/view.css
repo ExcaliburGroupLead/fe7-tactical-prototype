@@ -11,6 +11,8 @@
 
 /* Opt-in comparison only. Thin slate borders keep the practice grid legible. */
 .castle-grid[data-yard-review] {
+  --castle-review-sprite: 1.7rem;
+  --castle-review-caption: max(12px,clamp(.75rem,2.5vw,.85rem));
   background: linear-gradient(160deg, #17252a, #374045 72%, #242e32);
   outline: 1px solid #647276;
   outline-offset: 3px;
@@ -18,6 +20,9 @@
   border-radius: .3rem;
 }
 .castle-grid[data-yard-review] button {
+  /* Absolute art and captions need a real two-line lane even on desktop
+     when a system font wraps Watch recruit. Keep every grid tile equal. */
+  min-block-size: max(48px,calc(var(--castle-review-sprite) + 2.2 * var(--castle-review-caption) + .6rem));
   background-image: linear-gradient(155deg, #88a6b626, #07111724);
   border-color: #687c83;
 }
@@ -29,8 +34,8 @@
 .castle-grid[data-yard-review] .combat-pixel-figure {
   position: absolute;
   inset: 0 auto auto 50%;
-  width: 1.7rem;
-  height: 1.7rem;
+  width: var(--castle-review-sprite);
+  height: var(--castle-review-sprite);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -42,7 +47,7 @@
   inset: auto .12rem .18rem;
   color: #f6fafb;
   font-weight: 700;
-  font-size: max(12px,clamp(.75rem,2.5vw,.85rem));
+  font-size: var(--castle-review-caption);
   line-height: 1.1;
   background: #101d26d9;
   border-radius: 2px;
@@ -54,6 +59,6 @@
   /* Both yards reserve room for a two-line readable caption; shorten the
      comparison sprite rather than reducing text or touch targets. */
   .castle-grid button { min-block-size: max(54px,3.6rem); }
-  .castle-grid[data-yard-review] .combat-pixel-figure { width: 1.35rem; height: 1.35rem; }
+  .castle-grid[data-yard-review] { --castle-review-sprite: 1.35rem; }
 }
 
