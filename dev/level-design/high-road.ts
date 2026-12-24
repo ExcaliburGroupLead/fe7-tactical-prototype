@@ -1,3 +1,4 @@
+import { createTacticalBoardAccess } from "../../src/got-story/tacticalBoardAccessibility";
 import { reachableTiles } from "../../src/rules/movement";
 import { canControl, positionKey, unitAt } from "../../src/rules/stats";
 import type { Position } from "../../src/rules/types";
@@ -11,6 +12,7 @@ function boot() {
   const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const grid = get("board");
   const buttons = new Map<string, HTMLButtonElement>();
+  const boardAccess = createTacticalBoardAccess(grid, get("commands"));
   const status = get("status");
   const forecast = get("forecast");
   const commands = ["back", "wait", "attack", "escape", "confirm", "end", "reset"] as const;
@@ -26,7 +28,7 @@ function boot() {
     el.type = "button";
     el.dataset.tile = key(x, y);
     el.addEventListener("click", () => {
-      if (el.getAttribute("aria-disabled") !== "false") return;
+      if (el.disabled || el.getAttribute("aria-disabled") !== "false") return;
       run(() => { battle.clickTile({ x, y }); });
       if (battle.mode === "command") get(scenario.canEscape() ? "escape" : "wait").focus();
       else if (battle.mode === "forecast") get("confirm").focus();
@@ -99,8 +101,9 @@ function boot() {
       el.setAttribute("aria-label", [key(x, y), exit ? "Exit" : tile.terrainId,
         u ? `${u.name}, HP ${u.stats.hp}` : "", support ? "Chapter support · Must escape" : "", reachable ? "reachable" : "", target ? "attack target" : "", forecastTarget ? "forecast defender" : ""].filter(Boolean).join(", "));
       el.setAttribute("aria-disabled", String(!allowed));
-      el.tabIndex = allowed ? 0 : -1;
+      el.disabled = !allowed;
     }));
+    boardAccess.sync();
     const set = (id: Command, enabled: boolean) => { get<HTMLButtonElement>(id).disabled = !enabled; };
     set("back", active && mode !== "idle");
     set("wait", active && mode === "command");

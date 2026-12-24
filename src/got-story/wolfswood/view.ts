@@ -1,3 +1,4 @@
+import { createTacticalBoardAccess } from "../tacticalBoardAccessibility";
 import { reachableTiles } from "../../rules/movement";
 import { canControl, distance, getEquippedWeapon, isAlive, positionKey, unitAt } from "../../rules/stats";
 import { WOLFSWOOD_PROTECTED, WOLFSWOOD_RESCUERS, WOLFSWOOD_SUPPORT } from "./scenario";
@@ -16,7 +17,7 @@ export function mountWolfswoodReview(container:HTMLElement, storage:StorySaveSto
 }
 function mount(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void, play:Play, key:string){
   const panel=document.createElement("section");panel.className="pov-card wolfswood-rescue";panel.dataset.testid="wolfswood-rescue";container.append(panel);
-  panel.innerHTML=`<h2 tabindex="-1">Wolfswood · Rescue Bran</h2><p class="objective">Protect Bran and Osha. Clear hostile pressure directly beside Bran, then move Robb or Theon beside him and choose <strong>Secure Bran</strong>. Defeating every wildling is not required.</p><p id="ww-status" role="status" aria-live="polite"></p><section id="ww-play"><div class="battle-layout"><div id="ww-board" role="group" aria-label="Wolfswood tactical map"></div><div class="battle-controls"><div id="ww-forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="ww-commands" role="group" aria-label="Battle commands"><button id="ww-back" type="button">Back</button><button id="ww-wait" type="button">Wait</button><button id="ww-attack" type="button">Attack</button><button id="ww-secure" type="button">Secure Bran</button><button id="ww-confirm" type="button">Confirm attack</button><button id="ww-end" type="button">End turn</button><button id="ww-retry" type="button">Retry chapter</button></div></div></div><p class="legend">Blue Robb, Theon · Yellow Grey Wind, Summer (review-only support) · Green Bran, Osha · Red wildlings. Osha is a protected neutral wildling in the preview, not a starting ally or combat target. Stats, art and wolf melee proxies are provisional.</p><p id="ww-save" role="status">Only committed actions save; tentative movement does not.</p></section><div class="ww-footer"><button id="ww-journal" type="button">Journal</button><button id="ww-return" type="button">Return to story menu</button></div><dialog id="ww-journal-dialog" aria-labelledby="ww-journal-title"><h2 id="ww-journal-title">Wolfswood Journal</h2><ol id="ww-journal-lines"></ol><p id="ww-journal-empty">No battle events yet.</p><button id="ww-journal-close" type="button">Close journal</button></dialog>`;
+  panel.innerHTML=`<h2 tabindex="-1">Wolfswood · Rescue Bran</h2><p class="objective">Protect Bran and Osha. Clear hostile pressure directly beside Bran, then move Robb or Theon beside him and choose <strong>Secure Bran</strong>. Defeating every wildling is not required.</p><p id="ww-status" role="status" aria-live="polite"></p><section id="ww-play"><div class="battle-layout"><div id="ww-board" role="group" aria-label="Wolfswood tactical map"></div><div class="battle-controls"><div id="ww-forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="ww-commands" role="group" aria-label="Battle commands"><button id="ww-back" type="button">Back</button><button id="ww-wait" type="button">Wait</button><button id="ww-attack" type="button">Attack</button><button id="ww-secure" type="button">Secure Bran</button><button id="ww-confirm" type="button">Confirm attack</button><button id="ww-end" type="button">End turn</button><button id="ww-retry" type="button">Retry chapter</button></div></div></div><p class="legend">Blue Robb, Theon · Yellow Grey Wind, Summer (review-only support) · Green Bran, Osha · Red wildlings. ◆ Protected · ! Direct threat · + reachable · × attack target. Osha is a protected neutral wildling in the preview, not a starting ally or combat target. Stats, art and wolf melee proxies are provisional.</p><p id="ww-save" role="status">Only committed actions save; tentative movement does not.</p></section><div class="ww-footer"><button id="ww-journal" type="button">Journal</button><button id="ww-return" type="button">Return to story menu</button></div><dialog id="ww-journal-dialog" aria-labelledby="ww-journal-title"><h2 id="ww-journal-title">Wolfswood Journal</h2><ol id="ww-journal-lines"></ol><p id="ww-journal-empty">No battle events yet.</p><button id="ww-journal-close" type="button">Close journal</button></dialog>`;
   const get=<T extends HTMLElement=HTMLElement>(id:string)=>panel.querySelector("#ww-"+id) as T;
   get("return").addEventListener("click",onReturn);
   let session:ReturnType<typeof openWolfswoodRescue>;
@@ -24,6 +25,7 @@ function mount(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>voi
   catch{get("play").hidden=true;get<HTMLButtonElement>("journal").disabled=true;get("status").textContent="The Wolfswood checkpoint could not be read; existing data is preserved. Return and try again.";return;}
   const {scenario}=session,battle=scenario.battle,grid=get("board"),status=get("status"),forecast=get("forecast");
   const buttons=new Map<string,HTMLButtonElement>();
+  const boardAccess = createTacticalBoardAccess(grid, get("commands"));
   const commands=["back","wait","attack","secure","confirm","end","retry"] as const;
   type Command=typeof commands[number];
   const token:Record<string,string>={robb:"R",theon:"T","grey-wind":"G",summer:"S",bran:"B",osha:"O"};
@@ -38,7 +40,7 @@ function mount(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>voi
   battle.state.map.tiles.forEach((row,y)=>row.forEach((_tile,x)=>{
     const el=document.createElement("button");el.type="button";el.dataset.tile=`${String.fromCharCode(65+x)}${y+1}`;
     el.addEventListener("click",()=>{
-      if(container.inert||el.getAttribute("aria-disabled")!=="false")return;
+      if(container.inert||el.disabled||el.getAttribute("aria-disabled")!=="false")return;
       run(()=>perform({tile:[x,y]}));
       if(battle.mode==="command")get(scenario.canSecure()?"secure":"wait").focus();
       else if(battle.mode==="forecast")get("confirm").focus();
@@ -88,9 +90,10 @@ function mount(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>voi
       const allowed=active&&((mode==="idle"&&!!u&&u.faction==="player"&&canControl(u))||reachable||target);
       el.textContent=u?(token[u.id]??"W"):tile.terrainId==="forest"?"♣":tile.terrainId==="wall"?"#":"·";
       el.className=[tile.terrainId,u?`unit-${u.faction}`:"",support?"unit-support":"",protectedUnit?"protected":"",u?.faction==="player"&&u.hasActed?"spent":"",reachable?"reachable":"",target?"target":"",forecastTarget?"forecast-target":"",u&&danger.includes(u.id)?"danger":""].filter(Boolean).join(" ");
-      el.setAttribute("aria-label",[el.dataset.tile,tile.terrainId,u?`${u.name}, HP ${u.stats.hp}`:"",support?"Review-only controllable support":"",protectedUnit?"Protected, nonplayable":"",u?.id==="osha"?"Neutral wildling; not an attack target":"",target?"attack target":"",reachable?"reachable":"",forecastTarget?"forecast defender":""].filter(Boolean).join(", "));
-      el.setAttribute("aria-disabled",String(!allowed));el.tabIndex=allowed?0:-1;
+      el.setAttribute("aria-label",[el.dataset.tile,tile.terrainId,u?`${u.name}, HP ${u.stats.hp}`:"",support?"Review-only controllable support":"",protectedUnit?"Protected, nonplayable":"",u&&danger.includes(u.id)?"Direct threat to Bran":"",u?.id==="osha"?"Neutral wildling; not an attack target":"",target?"attack target":"",reachable?"reachable":"",forecastTarget?"forecast defender":""].filter(Boolean).join(", "));
+      el.disabled=!allowed;el.setAttribute("aria-disabled",String(!allowed));
     }));
+    boardAccess.sync();
     const enable=(id:Command,value:boolean)=>{get<HTMLButtonElement>(id).disabled=!value;};
     enable("back",active&&mode!=="idle");
     enable("wait",active&&mode==="command");

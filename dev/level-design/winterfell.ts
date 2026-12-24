@@ -1,3 +1,4 @@
+import { createTacticalBoardAccess } from "../../src/got-story/tacticalBoardAccessibility";
 import { BattleController } from "../../src/battleController";
 import { acknowledgeTacticalTowerExchange, TACTICAL_TOWER_UNIT_ID, TACTICAL_TOWER_WINDOW, tacticalTowerMode } from "../../src/got-secrets/tacticalTower";
 import { EXCHANGES } from "../../src/got-secrets/story";
@@ -21,6 +22,7 @@ function boot() {
   const bran = TACTICAL_TOWER_UNIT_ID;
   const controller = new BattleController(() => createComparisonTower(layout));
   const tiles = new Map<string, { point: Position; element: HTMLButtonElement }>();
+  const boardAccess = createTacticalBoardAccess(grid, get("commands"));
   const coord = ({ x, y }: Position) => `${String.fromCharCode(65 + x)}${y + 1}`;
   const nearWindow = (point: Position) => distance(point, TACTICAL_TOWER_WINDOW) === 0;
 
@@ -30,7 +32,7 @@ function boot() {
     element.type = "button";
     element.dataset.tile = coord(point);
     element.addEventListener("click", event => {
-      if (element.getAttribute("aria-disabled") === "true") return;
+      if (element.disabled || element.getAttribute("aria-disabled") === "true") return;
       controller.clickTile(point);
       render();
       if (event.detail === 0 && controller.mode === "command") {
@@ -83,8 +85,9 @@ function boot() {
       element.textContent = here ? "B" : goal ? "◇" : isHandhold ? "＋" : terrain === "wall" ? "■" : "·";
       element.setAttribute("aria-label", [coord(point), isHandhold ? "climbable handhold" : terrain, here ? "Bran" : "", goal ? "window" : "", mode === "move" && allowed ? "reachable" : ""].filter(Boolean).join(", "));
       element.setAttribute("aria-disabled", String(!allowed));
-      element.tabIndex = allowed ? 0 : -1;
+      element.disabled = !allowed;
     }
+    boardAccess.sync();
     back.disabled = !isClimbing || (mode !== "command" && mode !== "move");
     wait.disabled = !isClimbing || mode !== "command";
     listen.disabled = !isClimbing || mode !== "command" || !nearWindow(unit.position);

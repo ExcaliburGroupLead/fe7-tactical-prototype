@@ -78,7 +78,8 @@ try {
     const reach = async (id, via = "Tab") => {
       for (let i = 0; i < 85; i++) {
         if (await focusKey() === id) return;
-        await key(via);
+        const active = await focusKey();
+        await key(/^[A-Z]\d+$/.test(id) && /^[A-Z]\d+$/.test(active ?? "") ? "ArrowRight" : via);
       }
       throw new Error(`Keyboard focus did not reach ${id}`);
     };
@@ -103,6 +104,11 @@ try {
       assert.equal(await tile("H3").innerText(), "X");
     };
     await status.waitFor();
+    assert.equal(await keyboardPage.locator('#board button[tabindex="0"]').count(), 1);
+    assert.equal(await tile("A1").isDisabled(), true);
+    const initialStatus = await status.innerText();
+    await tile("A1").evaluate(el => { el.click(); el.dispatchEvent(new MouseEvent("click", {bubbles:true})); });
+    assert.equal(await status.innerText(), initialStatus);
     assert.match(await tile("B4").getAttribute("class"), /unit-support/);
     assert.match(await tile("B4").getAttribute("aria-label"), /Chapter support · Must escape/);
     assert.equal(await tile("B4").getAttribute("aria-disabled"), "false");
@@ -148,6 +154,15 @@ try {
     const page = await browser.newPage({ viewport, hasTouch: true });
     try {
       await page.goto(origin + "/dev/level-design/high-road.html");
+      const picker = page.locator(".tactical-tile-picker");
+      await picker.locator("summary").tap();
+      const select = picker.locator("select"), choose = picker.getByRole("button", {name:"Select tile"});
+      for(const loc of [select, choose]) { const box=await loc.boundingBox(); assert(box && box.height>=44 && box.width>=44); }
+      await select.selectOption("C3"); await choose.tap();
+      assert.match(await page.locator("#status").innerText(), /reachable tile/);
+      await select.selectOption("F3"); await choose.tap();
+      assert.equal(await page.locator("#wait").isEnabled(),true);
+      await page.locator("#reset").tap();
       await forecastCase(page, (_, loc) => loc.tap());
       await page.locator("#reset").tap();
       await forecastCase(page, (_, loc) => loc.tap(), true);

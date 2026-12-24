@@ -32,6 +32,14 @@ try{
     await expect(command("status")).toContainText("Bran is under direct threat.");
     await expect(tile("F3")).toHaveClass(/unit-npc/);await expect(tile("G2")).toHaveClass(/unit-neutral/);await expect(tile("G2")).toHaveAttribute("aria-disabled","true");
     await expect(tile("A4")).toHaveClass(/unit-support/);
+    await expect(tile("F3")).toBeDisabled();await expect(tile("G2")).toBeDisabled();
+    await expect(tile("E3")).toHaveAttribute("aria-label", /Direct threat to Bran/);
+    assert.equal(await tile("F3").evaluate(el=>getComputedStyle(el,"::before").content),'"◆"');
+    assert.equal(await tile("E3").evaluate(el=>getComputedStyle(el,"::before").content),'"!"');
+    assert.equal(await board.locator('#ww-board button[tabindex="0"]').count(),1);
+    const untouchedBefore=await bytes();
+    await tile("G2").evaluate(el=>{el.click();el.dispatchEvent(new MouseEvent("click",{bubbles:true}));});
+    assert.equal(await bytes(),untouchedBefore);
     await choose("B4","F4");await expect(command("secure")).toBeDisabled();
     await act(command("back"));await act(command("back"));
     if(!touch){await tile("B3").focus();await page.keyboard.press("Enter");await act(tile("D3"));await act(command("attack"));await act(tile("E3"));}
