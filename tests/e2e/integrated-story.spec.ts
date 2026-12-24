@@ -6,6 +6,8 @@ import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
 import { TIMELINE } from "../../src/got-wolves/model";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
 import { TOWER_CLIMB_ROUTE, towerRouteReached, towerRouteTarget, type TowerControl, type TowerRouteStep } from "../helpers/towerRoute";
+import { POST_HIGH_ROAD_SAVE_KEY, POST_HIGH_ROAD_REVIEW_KEY } from "../../src/got-story/postHighRoad/checkpoint";
+import { POST_HIGH_ROAD_PASSAGES, POST_HIGH_ROAD_BRIEFING_INDEX } from "../../src/got-story/postHighRoad/story";
 import { PASSAGES as KING_STREET_PASSAGES } from "../../src/got-story/kingsLanding/story";
 import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 
@@ -806,4 +808,66 @@ if (process.env.GOT_RELEASE_PACKAGE === "1") {
     await expect(page.getByRole("button",{name:/previous|attack|turn|escape/i})).toHaveCount(0);
     expect(await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}}))).toEqual(original);
   }
+});
+
+if(process.env.GOT_RELEASE_PACKAGE==="1"){
+  base("immutable release excludes the post-High-Road story review route",async({page})=>{
+    await page.goto("/got-game.html");
+    const response=await page.request.get("/dev/story/post-high-road.html");
+    expect(response.status()).toBe(403);
+    await expect(page.getByTestId("post-high-road")).toHaveCount(0);
+  });
+}else base("post-High-Road source review resumes every POV once and never writes campaign saves",async({page,context})=>{
+  const touch=Boolean(base.info().project.use.hasTouch);
+  const use=(locator:Locator)=>touch?locator.tap():locator.click();
+  const entry="/dev/story/post-high-road.html";
+  const preserved={
+    [POST_HIGH_ROAD_SAVE_KEY]:"campaign unchanged", "got-story:high-road-escape:v1":"four escapes",
+    "got-story:wolfswood-rescue:v1":"rescue unchanged","got-story:campaign-handoff:v1":"Crossroads unchanged",
+    "got-story:castle-black:v1":"practice unchanged","got-original:save:v1":"trials unchanged"
+  };
+  await page.goto(entry);
+  await page.evaluate(entries=>Object.entries(entries).forEach(([k,v])=>localStorage.setItem(k,v)),preserved);
+  await page.reload();
+  const panel=page.getByTestId("post-high-road"), next=page.getByTestId("post-road-next");
+  const saved=()=>page.evaluate(key=>localStorage.getItem(key),POST_HIGH_ROAD_REVIEW_KEY);
+  await page.setViewportSize({width:320,height:640});
+  const second=await context.newPage();await second.goto(entry);
+  for(const [index,p] of POST_HIGH_ROAD_PASSAGES.entries()){
+    await expect(panel).toHaveAttribute("data-stage",String(index));
+    await expect(panel.locator(".post-road-location")).toHaveText(p.location);
+    await expect(panel.locator(".post-road-text")).toHaveText(p.text);
+    if(p.kind==="speech"){
+      await expect(panel.locator(".post-road-face")).toBeVisible();
+      await expect.poll(()=>panel.locator(".post-road-face").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBe(160);
+    }else await expect(panel.locator(".post-road-face")).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await expect(panel.locator(".post-road-exchange")).toBeInViewport({ratio:0.94});
+    await expect(panel.locator(".post-road-footer")).toBeInViewport({ratio:0.94});
+    if(index===0){
+      await use(panel.locator(".post-road-text"));
+      const after=await saved();await use(second.getByTestId("post-road-next"));
+      await expect(second.getByTestId("post-high-road")).toHaveAttribute("data-stage","1");
+      expect(await saved()).toBe(after);await second.close();
+    }else if(index===1){
+      const prior=await saved();
+      await use(panel.getByText("Journal · Story"));await expect(panel.locator(".post-road-journal li")).toHaveCount(2);
+      expect(await saved()).toBe(prior);await use(panel.getByText("Journal · Story"));
+      await page.reload();await expect(panel).toHaveAttribute("data-stage","1");
+      if(touch)await use(next);else{await next.focus();await page.keyboard.press("Enter");}
+    }else{
+      if(index===3)await page.setViewportSize({width:844,height:390});
+      await use(next);
+    }
+  }
+  await expect(panel).toHaveAttribute("data-stage",String(POST_HIGH_ROAD_BRIEFING_INDEX));
+  await expect(panel).toContainText("Rescue Bran; Osha must survive.");
+  await expect(page.getByTestId("post-road-next")).toHaveCount(0);
+  await expect(page.getByTestId("post-road-begin")).toHaveCount(0);
+  const final=await saved();await page.reload();
+  await expect(panel).toHaveAttribute("data-stage",String(POST_HIGH_ROAD_BRIEFING_INDEX));
+  await use(page.getByTestId("post-road-return"));await use(page.getByRole("button",{name:"Continue story review"}));
+  await expect(panel).toContainText("Rescue Bran; Osha must survive.");
+  expect(await saved()).toBe(final);
+  expect(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(preserved))).toEqual(preserved);
 });

@@ -31,6 +31,7 @@ export async function verifyGotPackage(directory, suite) {
   const server = await launcher.startDemoServer(root, { ports: [0] });
   const origin = new URL(server.url).origin;
   const requests = [], protectedPaths = ["/src/main.ts", "/reference-roms/fe7-us.gba", "/.local-reference/fe7-us/reference.gba", "/assets/got-book-one/stark-family/sheets/eddard-02-details-v02.png", "/demo-files.json", "/verification/package-manifest.json",
+    "/dev/story/post-high-road.html", "/src/got-story/postHighRoad/review.ts",
     "/dev/story/kings-landing.html", "/src/got-story/kingsLanding/main.ts",
     "/src/got-story/kingsLanding/story.ts", "/src/got-story/kingsLanding/style.css"];
   let browserExit = null;
