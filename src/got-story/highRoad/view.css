@@ -66,3 +66,12 @@ body[data-pov-release="true"][data-pov-screen="high-road"] .high-road {
   .high-road #forecast { font-size: .8rem; margin-block: 4px; }
   .high-road #high-road-return { font-size: .8rem; min-height: 34px; margin-top: 4px; }
 }
+
+.high-road-footer { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.high-road #high-road-journal-dialog { box-sizing:border-box; width:min(92vw, 520px); max-height:85dvh; overflow:auto; color:#f3f4f6; background:#151820; border:1px solid #677486; border-radius:6px; }
+.high-road #high-road-journal-dialog::backdrop { background:#080b10bb; }
+.high-road #high-road-journal-lines { padding-inline-start:1.5rem; }
+.high-road #high-road-journal-lines li { margin-bottom:4px; }
+@media (max-width:420px), (orientation:landscape) and (max-height:480px) {
+  .high-road #high-road-journal { font-size:.8rem; min-height:34px; margin-top:4px; }
+}

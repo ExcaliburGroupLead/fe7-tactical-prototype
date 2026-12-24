@@ -38,7 +38,7 @@ function validInput(value:unknown):value is Input{
 }
 export function replayHighRoad(raw:string|null){
   const scenario=new HighRoadEscape();
-  if(raw===null)return {scenario,inputs:[] as Input[]};
+  if(raw===null)return {scenario,inputs:[] as Input[],latestFeedback:[] as string[]};
   if(raw.length>120000)throw Error("The High Road save is too large.");
   const parsed:unknown=JSON.parse(raw);
   if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw Error("Invalid High Road save.");
@@ -46,14 +46,21 @@ export function replayHighRoad(raw:string|null){
   if(Object.keys(value).length!==3||value.version!==1||value.content!=="high-road-escape-v1"||
     !Array.isArray(value.inputs)||value.inputs.length>4096||!value.inputs.every(validInput)||
     (value.inputs.length>0&&!committing(value.inputs[value.inputs.length-1])))throw Error("Invalid High Road save.");
-  for(const input of value.inputs)applyInput(scenario,input);
-  return {scenario,inputs:value.inputs};
+  // Feedback is derived from the same committed input replay, never saved as a second log.
+  let latestFeedback:string[]=[];
+  for(const input of value.inputs){
+    const before=scenario.battle.state.log.length;
+    applyInput(scenario,input);
+    if(committing(input))latestFeedback=scenario.battle.state.log.slice(before);
+  }
+  return {scenario,inputs:value.inputs,latestFeedback};
 }
 export function openHighRoad(storage:StorySaveStorage){
   const guard=createCheckpointGuard(storage,HIGH_ROAD_SAVE_KEY);
   const initial=guard.load(store=>replayHighRoad(store.getItem(HIGH_ROAD_SAVE_KEY)));
   let inputs=initial.inputs.slice(),pending:Input[]=[];
   const scenario=initial.scenario;
+  let latestFeedback=initial.latestFeedback;
   function persist(next:Input[]){
     return guard.write(store=>{
       const raw=JSON.stringify({version:1,content:"high-road-escape-v1",inputs:next});
@@ -61,14 +68,16 @@ export function openHighRoad(storage:StorySaveStorage){
       catch{return {ok:false,message:"The High Road save could not be verified."};}
     });
   }
-  return {scenario,input(input:Input){
+  return {scenario,feedback:()=>latestFeedback.slice(),input(input:Input){
     if(inputs.length+pending.length>=4096)throw Error("This review checkpoint has reached its safe action limit.");
+    const before=scenario.battle.state.log.length;
     applyInput(scenario,input);pending.push(input);
     if(!committing(input))return undefined;
+    latestFeedback=scenario.battle.state.log.slice(before);
     inputs=inputs.concat(pending);pending=[];return persist(inputs);
   },retry(){
     if(scenario.outcome()!=="defeat")throw Error("Only a defeated chapter can be retried.");
     const result=persist([]);
-    if(result.ok){scenario.reset();inputs=[];pending=[];}return result;
+    if(result.ok){scenario.reset();inputs=[];pending=[];latestFeedback=[];}return result;
   }};
 }

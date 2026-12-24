@@ -34,6 +34,29 @@ describe("committed High Road campaign replay",()=>{
     expect(()=>replayHighRoad(JSON.stringify({version:1,content:"high-road-escape-v1",inputs:[{tile:[2,2]}]}))).toThrow();
     expect(()=>replayHighRoad("malformed")).toThrow();
   });
+  it("derives fresh enemy-phase feedback and chronological Journal without replay duplication",()=>{
+    const storage=store();let s=openHighRoad(storage);
+    tile(s,1,3);tile(s,3,3);s.input({command:"attack"});tile(s,5,3);s.input({command:"confirm"});
+    const first=s.feedback();
+    expect(first.join(" ")).toContain("Morrec:");
+    move(s,"escort",5,2,"wait");
+    expect(s.feedback()).toEqual([]);
+    const before=s.scenario.battle.state.log.slice();
+    s.input({command:"end"});
+    const after=s.scenario.battle.state.log.slice();
+    expect(s.scenario.outcome()).toBe("in-progress");
+    expect(s.feedback()).toEqual(after.slice(before.length));
+    expect(s.feedback().join(" ")).toMatch(/(?:North|Road) raider:.* to Bronn\./);
+    expect(s.feedback().join(" ")).not.toContain("Morrec:");
+    expect(after).toEqual([...before,...s.feedback()]);
+    const saved=storage.getItem(HIGH_ROAD_SAVE_KEY);
+    s=openHighRoad(storage);
+    expect(s.feedback()).toEqual(after.slice(before.length));
+    expect(s.scenario.battle.state.log).toEqual(after);
+    expect(storage.getItem(HIGH_ROAD_SAVE_KEY)).toBe(saved);
+    // Opening/reloading the presentation never adds a second event.
+    expect(openHighRoad(storage).scenario.battle.state.log).toEqual(after);
+  });
   it("a genuine deterministic defeat can be retried without deleting other saves",()=>{
     const storage=store();let s=openHighRoad(storage);
     // Place Catelyn beside the raider and let actual enemy turns resolve.
@@ -41,9 +64,14 @@ describe("committed High Road campaign replay",()=>{
     for(let i=0;i<8&&s.scenario.outcome()==="in-progress";i++)s.input({command:"end"});
     expect(s.scenario.outcome()).toBe("defeat");
     expect(s.scenario.battle.state.units.traveler.stats.hp).toBe(0);
+    const fatal=s.feedback(),journal=s.scenario.battle.state.log.slice();
+    expect(fatal.join(" ")).toMatch(/(?:North|Road) raider:.* to Catelyn\./);
+    expect(journal.slice(-fatal.length)).toEqual(fatal);
     s=openHighRoad(storage);expect(s.scenario.outcome()).toBe("defeat");
+    expect(s.feedback()).toEqual(fatal);expect(s.scenario.battle.state.log).toEqual(journal);
     expect(s.retry().ok).toBe(true);
     expect(openHighRoad(storage).scenario.outcome()).toBe("in-progress");
+    expect(s.feedback()).toEqual([]);expect(openHighRoad(storage).scenario.battle.state.log).toEqual([]);
     expect(storage.getItem("trial")).toBe("protected");
   });
 });

@@ -8,11 +8,12 @@ import "./view.css";
 
 export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, onReturn:()=>void) {
   const panel=document.createElement("section");panel.className="pov-card high-road";panel.dataset.testid="high-road";container.append(panel);
-  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><button id="high-road-return" type="button">Return to story menu</button>`;
+  panel.innerHTML=`<h2 tabindex="-1">High Road Ambush</h2><p class="objective">All four must Escape at the east exit. Morrec is chapter-only support (yellow); he must escape too. Review graybox: provisional art and balance.</p><p id="status" role="status" aria-live="polite"></p><section id="play"><div class="battle-layout"><div id="board" role="group" aria-label="High Road tactical map"></div><div class="battle-controls"><div id="forecast" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="commands" role="group" aria-label="Battle commands"><button id="back" type="button">Back</button><button id="wait" type="button">Wait</button><button id="attack" type="button">Attack</button><button id="escape" type="button">Escape</button><button id="confirm" type="button">Confirm attack</button><button id="end" type="button">End turn</button><button id="reset" type="button">Retry chapter</button></div></div></div><p class="legend">C Catelyn · B Bronn · T Tyrion · M Morrec (Chapter support · Must escape) · R raider · X exit. Bow targets at two tiles.</p><p id="save-note" role="status">Committed actions save independently; tentative moves do not.</p></section><div class="high-road-footer"><button id="high-road-journal" type="button">Journal</button><button id="high-road-return" type="button">Return to story menu</button></div><dialog id="high-road-journal-dialog" aria-labelledby="high-road-journal-title"><h2 id="high-road-journal-title">High Road Journal</h2><ol id="high-road-journal-lines"></ol><p id="high-road-journal-empty">No battle events yet.</p><button id="high-road-journal-close" type="button">Close journal</button></dialog>`;
   panel.querySelector("button#high-road-return")!.addEventListener("click",onReturn);
   let session:ReturnType<typeof openHighRoad>;
   try{session=openHighRoad(storage);}catch{
     panel.querySelector<HTMLElement>("#play")!.hidden=true;
+    panel.querySelector<HTMLButtonElement>("#high-road-journal")!.disabled=true;
     panel.querySelector("#status")!.textContent="The High Road checkpoint could not be read; existing data is preserved. Return and try loading again.";
     return;
   }
@@ -28,7 +29,15 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
   const key = (x: number, y: number) => `${String.fromCharCode(65 + x)}${y + 1}`;
   const token: Record<string, string> = { traveler: "C", escort: "B", axe: "T", bow: "M" };
   let note = "";
-  let recorded = "";
+  const journal=get<HTMLDialogElement>("high-road-journal-dialog");
+  const journalLines=get<HTMLOListElement>("high-road-journal-lines");
+  const renderJournal=()=>{
+    // The engine log is already chronological; rebuild, never append copied status text.
+    journalLines.replaceChildren(...battle.state.log.map(line=>{const item=document.createElement("li");item.textContent=line;return item;}));
+    get("high-road-journal-empty").hidden=battle.state.log.length>0;
+  };
+  get("high-road-journal").addEventListener("click",()=>{renderJournal();journal.showModal();});
+  get("high-road-journal-close").addEventListener("click",()=>journal.close());
 
   grid.style.gridTemplateColumns = `repeat(${battle.state.map.width}, minmax(0, 1fr))`;
   battle.state.map.tiles.forEach((row, y) => row.forEach((_tile, x) => {
@@ -54,9 +63,9 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
     wait:()=>{const atExit=scenario.canEscape(),name=battle.state.units[battle.selectedId!].name;perform({command:"wait"});if(atExit) note=`${name} spent their action and still blocks the exit. Escape on their next available turn.`;},
     attack:()=>perform({command:"attack"}),
     escape:()=>perform({command:"escape"}),
-    confirm:()=>{const before=battle.state.log.length;perform({command:"confirm"});recorded=battle.state.log.slice(before).join(" ");},
+    confirm:()=>perform({command:"confirm"}),
     end:()=>perform({command:"end"}),
-    reset:()=>{const result=session.retry();get("save-note").textContent=result.ok?"Chapter restarted.":result.message??"Retry could not be saved.";recorded="";},
+    reset:()=>{const result=session.retry();get("save-note").textContent=result.ok?"Chapter restarted.":result.message??"Retry could not be saved.";},
   };
   for (const command of commands) get<HTMLButtonElement>(command).addEventListener("click", () => {
     if (scenario.outcome() !== "in-progress" && command !== "reset") return;
@@ -142,14 +151,15 @@ export function mountHighRoad(container:HTMLElement, storage:StorySaveStorage, o
     if(outcome==="defeat"){const fallen=HIGH_ROAD_PARTY.map(id=>state.units[id]).find(u=>u&&u.stats.hp<=0);if(fallen) status.dataset.fallen=fallen.name;}else delete status.dataset.fallen;
     const exitOccupant = unitAt(state, HIGH_ROAD_EXIT);
     const blockedExit = exitOccupant && !canEscape ? `${exitOccupant.name} blocks the exit${exitOccupant.hasActed ? " and has spent their action" : ""}.` : "";
+    const recorded=session.feedback().join(" ");
     const commandCue = canEscape && selected
       ? `${selected.name} reached the east exit. Choose Escape to depart, or Back to cancel this move.`
       : "Choose a command. Back cancels this move.";
     status.textContent = outcome === "escaped" ? "Escape complete. Catelyn’s party is safe." :
-      outcome === "defeat" ? `Escape failed. ${status.dataset.fallen??"A required party member"} fell before reaching safety. Choose Retry chapter.` :
+      outcome === "defeat" ? [recorded, `Escape failed. ${status.dataset.fallen??"A required party member"} fell before reaching safety. Choose Retry chapter.`].filter(Boolean).join(" ") :
       [`Turn ${state.turn} · escaped ${escaped}/${HIGH_ROAD_PARTY.length}.`,
         note || (mode === "command" ? commandCue : mode === "target" ? (targets.length ? "Choose a highlighted target." : "No targets in weapon range. Choose Back.") :
         mode === "forecast" ? "Review and confirm the forecast." : mode === "move" ? "Choose a reachable tile." : "Select a blue party member or yellow chapter support."),
-        blockedExit, recorded].filter(Boolean).join(" ");
+        blockedExit, mode === "idle" ? recorded : ""].filter(Boolean).join(" ");
   }
 }

@@ -12,6 +12,7 @@ import { CASTLE_BLACK_CONTENT, CASTLE_BLACK_KEY, createCastleBlackLesson } from 
 import { orderedCheckpoint } from "../../src/got-story/orderedCheckpoint";
 import { SECRETS_DIRECTED_SAVE_KEY } from "../../src/got-story/bridge";
 import { createStoryCheckpoint, STORY_PASSAGE_COUNTS } from "../../src/got-story/persistence";
+import { replayHighRoad } from "../../src/got-story/highRoad/tape";
 
 const activate = (node: Locator) => test.info().project.use.hasTouch ? node.tap() : node.click();
 const byName = (page: Page, name: string) => page.getByRole("button", {name, exact:true});
@@ -551,6 +552,37 @@ test("clean campaign reaches one High Road briefing and independent practice rep
   for(const key of [...trialSlots,RELEASE_TUTORIAL_SAVE_KEY,"got-story:secrets-canonical:save:v1","got-story:secrets:save:v1"]) expect(await snapshot(page,key)).toBeNull();
 });
 
+test("High Road enemy phase replaces old combat feedback and Journal survives reload without duplication", async ({page}) => {
+  await page.goto("/got-game.html");
+  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({version:1,content:"castle-crossroads-high-road",index:3})),CAMPAIGN_HANDOFF_KEY);
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  const road=page.getByTestId("high-road"),tile=(name:string)=>road.locator(`[data-tile="${name}"]`),cmd=(id:string)=>road.locator("#"+id);
+  await activate(tile("B4"));await activate(tile("D4"));await activate(cmd("attack"));await activate(tile("F4"));await activate(cmd("confirm"));
+  await expect(cmd("status")).toContainText("Morrec:");
+  await activate(tile("C3"));await activate(tile("F3"));await activate(cmd("wait"));
+  const before=replayHighRoad(await snapshot(page,HIGH_ROAD_SAVE_KEY));
+  await activate(cmd("end"));
+  await expect(cmd("status")).toHaveAttribute("data-outcome","in-progress");
+  const saved=await snapshot(page,HIGH_ROAD_SAVE_KEY);expect(saved).not.toBeNull();
+  const review=replayHighRoad(saved);
+  expect(review.latestFeedback.join(" ")).toMatch(/(?:North|Road) raider:.* to Bronn\./);
+  expect(review.scenario.battle.state.log.slice(before.scenario.battle.state.log.length)).toEqual(review.latestFeedback);
+  await expect(cmd("status")).toContainText(review.latestFeedback.join(" "));
+  await expect(cmd("status")).not.toContainText("Morrec:");
+  const journal=review.scenario.battle.state.log;
+  const verifyJournal=async()=>{
+    await activate(cmd("high-road-journal"));
+    await expect(cmd("high-road-journal-dialog")).toBeVisible();
+    await expect(cmd("high-road-journal-lines").locator("li")).toHaveText(journal);
+    await activate(cmd("high-road-journal-close"));
+    expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(saved);
+  };
+  await verifyJournal();await verifyJournal();
+  await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
+  await expect(cmd("status")).toContainText(review.latestFeedback.join(" "));
+  await verifyJournal();
+});
+
 test("High Road phone forecast and named defeat retry preserve independent campaign progress", async ({page}) => {
   await page.goto("/got-game.html");
   // This separate defeat/viewport fixture isolates the approved briefing; the
@@ -578,10 +610,26 @@ test("High Road phone forecast and named defeat retry preserve independent campa
   await expect(cmd("status")).toHaveAttribute("data-outcome","defeat");
   await expect(cmd("status")).toHaveAttribute("data-fallen","Catelyn");
   const defeated=await snapshot(page,HIGH_ROAD_SAVE_KEY);
+  const fatal=replayHighRoad(defeated);
+  expect(fatal.latestFeedback.join(" ")).toMatch(/(?:North|Road) raider:.* to Catelyn\./);
+  const assertFatalJournal=async()=>{
+    await expect(cmd("status")).toContainText(fatal.latestFeedback.join(" "));
+    await expect(cmd("status")).toContainText("Catelyn fell before reaching safety");
+    await activate(cmd("high-road-journal"));
+    await expect(cmd("high-road-journal-lines").locator("li")).toHaveText(fatal.scenario.battle.state.log);
+    await activate(cmd("high-road-journal-close"));
+    expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(defeated);
+  };
+  await assertFatalJournal();
   await page.reload();await activate(byName(page,"Continue campaign"));await activate(page.getByTestId("campaign-battle"));
   await expect(cmd("status")).toHaveAttribute("data-outcome","defeat");
   expect(await snapshot(page,HIGH_ROAD_SAVE_KEY)).toBe(defeated);
+  await assertFatalJournal();
   await activate(cmd("reset"));await expect(cmd("status")).toHaveAttribute("data-outcome","in-progress");
   await expect(cmd("status")).toHaveAttribute("data-escaped","0");
+  await activate(cmd("high-road-journal"));
+  await expect(cmd("high-road-journal-lines").locator("li")).toHaveCount(0);
+  await expect(cmd("high-road-journal-empty")).toBeVisible();
+  await activate(cmd("high-road-journal-close"));
   for(const key of trialSlots)expect(await snapshot(page,key)).toBeNull();
 });
