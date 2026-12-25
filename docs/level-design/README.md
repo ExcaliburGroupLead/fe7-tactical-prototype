@@ -1,5 +1,9 @@
 # Story level design: opening playable slice
 
+## December 25 · route and objective QA (active)
+
+Start from the verified #9 head `9d64538f8a2e962e20a15d125267f822bfe30c04` (integrated browser CI [51502430229](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/51502430229), accessibility [51502430267](https://github.com/ExcaliburGroupLead/fe7-tactical-prototype/actions/runs/51502430267), both successful). Keep the four-person High Road escape and Bran/Osha protection plus explicit Robb/Theon Secure Bran directive; all class/stat/AI policies remain stock and provisional. The level branch stays independent of mechanics #7, story #8 and combined #10. Current task: run repeatable alternate-order, attack/avoidance and defeat/retry route QA on exact level source; check current interaction focus and viewport behavior; fix reproducible presentation issues only. Prepare a separate owner review of next authentic encounters, not new runtime chapters. Exact source materialization and local browser/test reruns are in progress; existing green CI is historical evidence at the named parent, not proof of new work. No hosting, merge or change to the approved story objectives.
+
 Current drafts: [High Road escape preview and owner decisions](high-road-first-battle.md) and [Wolfswood rescue — next combat chapter review](wolfswood-rescue.md). The Bran I recon and tower sections below document historical prototypes, not campaign routes; they are distinct from the approved Bran V rescue.
 
 
