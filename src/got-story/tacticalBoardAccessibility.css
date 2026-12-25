@@ -1,0 +1,8 @@
+:root { --tactical-accent: #9ecafa; --tactical-surface: #273c56; }
+.tactical-tile-picker[hidden] { display:none; }
+.tactical-tile-picker { margin:4px 0; font-size:.875rem; }
+.tactical-tile-picker summary { cursor:pointer; min-height:44px; display:flex; align-items:center; text-decoration:underline; }
+.tactical-tile-picker label { display:block; }
+.tactical-tile-picker select { display:block; width:100%; min-height:44px; box-sizing:border-box; font:inherit; color:inherit; background:var(--tactical-surface); border:1px solid #728197; border-radius:4px; }
+.tactical-tile-picker button { min-height:44px; margin-top:4px; padding:4px 10px; }
+.tactical-tile-picker summary:focus-visible, .tactical-tile-picker select:focus-visible { outline:3px solid #f8d94b; outline-offset:1px; }

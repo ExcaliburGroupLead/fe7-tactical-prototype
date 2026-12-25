@@ -1,0 +1,44 @@
+.wolfswood-rescue{box-sizing:border-box;width:min(100%,900px);margin:0 auto;padding:8px;color:#f3f4f6}
+.wolfswood-rescue h2{font-size:clamp(1.15rem,4vw,1.65rem);line-height:1.2;margin:0 0 4px}
+.wolfswood-rescue p{margin:5px 0;line-height:1.3}
+.wolfswood-rescue #ww-board{display:grid;gap:2px;max-width:600px}
+.wolfswood-rescue button{color:inherit;background:#263241;border:1px solid #677486;border-radius:4px;min-height:44px;min-width:0;font:inherit}
+.wolfswood-rescue button:focus-visible{outline:3px solid #f8d94b;outline-offset:1px;z-index:1}
+.wolfswood-rescue #ww-board button{box-sizing:border-box;width:100%;min-height:0;aspect-ratio:1;padding:0;font-weight:700;cursor:pointer;position:relative}
+.wolfswood-rescue #ww-board .wall{background:#15191f;color:#8290a1}
+.wolfswood-rescue #ww-board .forest{background:#25473c}
+.wolfswood-rescue #ww-board .unit-player{background:#245992;color:white}
+.wolfswood-rescue #ww-board .unit-support{background:#f8d94b;color:#151820}
+.wolfswood-rescue #ww-board .unit-enemy{background:#822f36;color:white}
+.wolfswood-rescue #ww-board .unit-npc,.wolfswood-rescue #ww-board .unit-neutral{background:#30764c;color:white}
+.wolfswood-rescue #ww-board .protected{border:2px solid #9be0a8}
+.wolfswood-rescue #ww-board .danger{border:2px dashed #ffb0a4}
+.wolfswood-rescue #ww-board .protected::before,.wolfswood-rescue #ww-board .danger::before{position:absolute;left:2px;top:0;font-size:13px;line-height:1;color:white;text-shadow:0 1px 2px black}
+.wolfswood-rescue #ww-board .protected::before{content:"◆"}
+.wolfswood-rescue #ww-board .danger::before{content:"!"}
+.wolfswood-rescue #ww-board .reachable::after,.wolfswood-rescue #ww-board .target::after{position:absolute;right:2px;top:0;font-size:13px;line-height:1;color:white;text-shadow:0 1px 2px black}
+.wolfswood-rescue #ww-board .reachable::after{content:"+"}
+.wolfswood-rescue #ww-board .target::after{content:"×"}
+.wolfswood-rescue #ww-board .reachable{box-shadow:inset 0 0 0 2px #a8dfff}
+.wolfswood-rescue #ww-board .target{box-shadow:inset 0 0 0 2px #ffa4a4;border-style:dashed}
+.wolfswood-rescue #ww-board .forecast-target{box-shadow:inset 0 0 0 3px #ffd56b}
+.wolfswood-rescue #ww-board .spent{opacity:.65}
+.wolfswood-rescue #ww-board button[aria-disabled="true"]{cursor:default}
+.wolfswood-rescue .battle-controls{min-width:0}
+.wolfswood-rescue #ww-commands,.wolfswood-rescue .ww-footer{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.wolfswood-rescue #ww-commands button,.wolfswood-rescue .ww-footer button{min-height:44px;padding:4px 8px}
+.wolfswood-rescue #ww-commands button:disabled{opacity:1;color:#a9b3c1;background:#222a35;border-color:#596578}
+.wolfswood-rescue #ww-forecast{border-left:3px solid #a8dfff;padding:3px 8px;background:#1d2734;margin:4px 0}
+.wolfswood-rescue #ww-forecast p{margin:2px 0}
+.wolfswood-rescue .legend{font-size:.85rem}
+.wolfswood-rescue #ww-journal-dialog{box-sizing:border-box;width:min(92vw,520px);max-height:85dvh;overflow:auto;color:#f3f4f6;background:#151820;border:1px solid #677486}
+.wolfswood-rescue #ww-journal-dialog::backdrop{background:#080b10bb}
+@media(max-width:420px),(orientation:landscape) and (max-height:480px){
+ .wolfswood-rescue p,.wolfswood-rescue #ww-status,.wolfswood-rescue #ww-forecast{font-size:.85rem;line-height:1.25;margin:3px 0}
+ .wolfswood-rescue #ww-commands button,.wolfswood-rescue .ww-footer button{min-height:36px;font-size:.85rem;padding:3px 7px}
+ .wolfswood-rescue .forecast-open #ww-commands button:disabled{display:none}
+}
+@media(orientation:landscape) and (max-height:480px){
+ .wolfswood-rescue .battle-layout{display:grid;grid-template-columns:minmax(0,min(52vw,calc((100dvh - 135px)*4/3))) 1fr;gap:8px;align-items:start}
+ .wolfswood-rescue #ww-board button{font-size:.85rem}
+}

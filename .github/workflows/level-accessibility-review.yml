@@ -1,0 +1,36 @@
+name: Level design accessibility review
+on:
+  pull_request:
+    branches: ["**"]
+    paths:
+      - "dev/level-design/**"
+      - "src/got-story/tacticalBoardAccessibility.*"
+      - "src/got-story/wolfswood/**"
+      - "scripts/level-design/**"
+      - ".github/workflows/level-accessibility-review.yml"
+permissions:
+  contents: read
+jobs:
+  level-browser:
+    if: github.head_ref == 'codex/got-story-level-design'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsc --noEmit
+      - run: node scripts/level-design/high-road-browser.mjs
+      - run: node scripts/level-design/wolfswood-browser.mjs
+      - run: node scripts/level-design/winterfell-browser.mjs
+      - run: node scripts/level-design/wolfswood-rescue-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: level-accessibility-browser-evidence
+          path: test-results/wolfswood-rescue-review/
+          if-no-files-found: ignore
