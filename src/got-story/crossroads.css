@@ -1,0 +1,20 @@
+/* Presentation-only: use the verified sheet face for speech, never narration. */
+.crossroads-card { max-width: 760px; margin-inline: auto; }
+.crossroads-card h2 { color: #edddb0; }
+.crossroads-exchange {
+  display: grid; align-items: center; gap: clamp(10px, 2vw, 18px);
+  padding: clamp(10px, 2vw, 18px); margin: 8px 0 12px;
+  border: 1px solid #7b897d; background: #17282f;
+}
+.crossroads-exchange[data-kind="speech"] { grid-template-columns: minmax(64px, 104px) minmax(0,1fr); border-left: 3px solid #cdb87b; }
+.crossroads-exchange[data-kind="narration"] { border-color: #526168; background: #202e34; }
+.crossroads-exchange img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border: 1px solid #9aab9e; }
+.crossroads-copy { min-width: 0; }
+.crossroads-speaker { margin: 0 0 6px; color: #f0dba2; font-size: 13px; font-weight: 700; }
+.crossroads-exchange[data-kind="narration"] .crossroads-speaker { color: #b9cbc8; letter-spacing: .04em; }
+.crossroads-text { margin: 0; font-size: clamp(14px, 2vw, 17px); line-height: 1.45; }
+.crossroads-card details { margin: 10px 0; }
+.crossroads-card summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+@media (max-width: 410px) {
+  .crossroads-exchange[data-kind="speech"] { grid-template-columns: 72px minmax(0,1fr); align-items: start; }
+}

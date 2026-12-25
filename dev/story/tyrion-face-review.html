@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tyrion dialogue portrait · private art review</title>
+  <link rel="stylesheet" href="../../src/got-story/postHighRoad/view.css">
+  <link rel="stylesheet" href="../../src/got-story/postWolfswood/view.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#0e1920;color:#f2ead7;font:16px/1.5 system-ui,sans-serif}
+    main{max-width:1080px;margin:auto;padding:clamp(12px,3vw,32px);min-width:0}
+    header{border-bottom:1px solid #778487;padding:0 0 16px;margin-bottom:18px}
+    h1{font:clamp(26px,4vw,38px)/1.08 Georgia,serif;color:#efdaaa;margin:5px 0 8px}
+    .eyebrow{font-size:12px;letter-spacing:.09em;color:#c3d7d9;margin:0;text-transform:uppercase;font-weight:700}
+    .description{font-size:14px;color:#c3d7d9;max-width:78ch;margin:6px 0}
+    .band{margin:18px 0 8px;color:#efdaaa;font:23px Georgia,serif}
+    .comparisons{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .review-card{background:#15242d;border:1px solid #52686e;border-radius:5px;padding:12px;min-width:0}
+    .review-card h3{font-size:15px;margin:0 0 8px;color:#e9ddbd}
+    .review-card p.help{font-size:12px;color:#c1d5db;margin:8px 0 0}
+    .review-card .post-road-exchange{margin:0}
+    .candidate-card{border-left:3px solid #d4b980}
+    .current-card{grid-column:1/-1}
+    .current-card .post-road-exchange{max-width:560px}
+    .label{font-size:11px;display:inline-block;color:#fff2d4;border:1px solid #cdb87b;background:#28393e;letter-spacing:.06em;padding:3px 7px;border-radius:3px;margin-bottom:6px}
+    .notes{margin-top:18px;padding:14px;border-top:1px solid #52686e;font-size:13px;color:#c3d7d9}
+    .notes strong{color:#f2ead7}
+    @media(max-width:730px){.comparisons{grid-template-columns:minmax(0,1fr)}.current-card{grid-column:auto}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<main data-testid="tyrion-face-art-review">
+  <header>
+    <p class="eyebrow">Game of Thrones · Book I · Private art review</p>
+    <h1>Tyrion Lannister — dialogue portrait</h1>
+    <p class="description"><strong>Approval pending.</strong> Compare the current missing-portrait state to two exact face crops from the existing Tyrion detail sheet. The dialogue panels use the existing story typography and responsive face slot (64–96 CSS pixels). This page does not change story progress or any runtime art.</p>
+  </header>
+  <h2 class="band">High Hall · Tyrion V</h2>
+  <div class="comparisons post-wolfswood">
+    <article class="review-card current-card" data-testid="tyrion-current">
+      <h3>Current runtime presentation</h3>
+      <section class="post-road-exchange" data-kind="speech">
+        <span class="post-wood-missing-face">Portrait pending · Tyrion Lannister</span>
+        <div class="post-road-copy"><p class="post-road-speaker">Tyrion Lannister · adapted dialogue</p><p class="post-road-text">I deny the accusation. Let my innocence be judged by combat.</p></div>
+      </section>
+      <p class="help">The campaign remains on this honest placeholder until an owner approves the face.</p>
+    </article>
+    <article class="review-card candidate-card" data-testid="tyrion-neutral">
+      <span class="label">A · Review candidate</span>
+      <h3>Neutral — proposed default</h3>
+      <section class="post-road-exchange" data-kind="speech">
+        <img class="post-road-face" src="./art-review/tyrion-neutral-candidate.png" alt="Tyrion Lannister, neutral expression; pending approval" width="160" height="160">
+        <div class="post-road-copy"><p class="post-road-speaker">Tyrion Lannister · adapted dialogue</p><p class="post-road-text">I deny the accusation. Let my innocence be judged by combat.</p></div>
+      </section>
+      <p class="help">Neutral expression from the source. Reusable default candidate, without committing a costume or pose.</p>
+    </article>
+    <article class="review-card candidate-card" data-testid="tyrion-resolve">
+      <span class="label">B · Review candidate</span>
+      <h3>Resolve — hearing-specific option</h3>
+      <section class="post-road-exchange" data-kind="speech">
+        <img class="post-road-face" src="./art-review/tyrion-resolve-candidate.png" alt="Tyrion Lannister, resolute expression; pending approval" width="160" height="160">
+        <div class="post-road-copy"><p class="post-road-speaker">Tyrion Lannister · adapted dialogue</p><p class="post-road-text">I deny the accusation. Let my innocence be judged by combat.</p></div>
+      </section>
+      <p class="help">Same named source sheet, a firmer expression for this particular statement. Not a new generated face.</p>
+    </article>
+  </div>
+  <h2 class="band">Presentation controls</h2>
+  <div class="comparisons post-wolfswood">
+    <article class="review-card" data-testid="approved-reference">
+      <h3>Approved-size reference · Catelyn</h3>
+      <section class="post-road-exchange" data-kind="speech">
+        <img class="post-road-face" src="../../assets/got-book-one/dialogue-portraits/catelyn.png" alt="Catelyn Stark, verified existing crop" width="160" height="160">
+        <div class="post-road-copy"><p class="post-road-speaker">Catelyn Stark · adapted dialogue</p><p class="post-road-text">There is still much we do not know about the attack on Bran.</p></div>
+      </section>
+      <p class="help">Existing release crop, untouched, at the same slot size.</p>
+    </article>
+    <article class="review-card" data-testid="narration-reference">
+      <h3>Narration remains distinct</h3>
+      <section class="post-road-exchange" data-kind="narration">
+        <div class="post-road-copy"><p class="post-road-speaker">Narration</p><p class="post-road-text">Far away in the Eyrie, Tyrion is brought before Lysa Arryn and Catelyn in the High Hall to answer the charges against him.</p></div>
+      </section>
+      <p class="help">No portrait, named-speaker border or avatar on narration.</p>
+    </article>
+  </div>
+  <footer class="notes"><strong>Decision requested:</strong> approve the current Tyrion sheet face and choose A (default) or B (hearing expression), or request a source-sheet revision. The unchanged source has its own pending art review. This private static comparison is not a playable chapter, runtime portrait change or publication.</footer>
+</main>
+</body>
+</html>

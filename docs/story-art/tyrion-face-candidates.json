@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "status": "review-only; approval pending",
+  "source_commit": "8622ebaf5df56f07951efdc800380e8ee2393291",
+  "method": "pixel-center-nearest-rgb8-stored-png-v1",
+  "source_receipt": "assets/got-book-one/lannister-family/review/tyrion-02-details-v01.generation.json",
+  "purpose": "Exact existing source face crops for owner selection. Not runtime art; approved ten-portrait release manifest remains unchanged.",
+  "candidates": [
+    {
+      "id": "tyrion",
+      "source_path": "assets/got-book-one/lannister-family/sheets/tyrion-02-details-v01.png",
+      "source_git_blob": "77667d2d0ccb73598771c6871133338f29f70aa8",
+      "source_sha256": "fecedd8d1100a6aa65da97f3836b6c2b8496f917ccc9422c31bd577de1481052",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "expression": "neutral",
+      "crop_xywh": [
+        40,
+        85,
+        212,
+        212
+      ],
+      "output_path": "dev/story/art-review/tyrion-neutral-candidate.png",
+      "output_sha256": "4f63974fc82d5b119bd0f02f6105331276e5c720db6ad4736e15d2d8e833c4c5"
+    },
+    {
+      "id": "tyrion",
+      "source_path": "assets/got-book-one/lannister-family/sheets/tyrion-02-details-v01.png",
+      "source_git_blob": "77667d2d0ccb73598771c6871133338f29f70aa8",
+      "source_sha256": "fecedd8d1100a6aa65da97f3836b6c2b8496f917ccc9422c31bd577de1481052",
+      "source_dimensions": [
+        1448,
+        1086
+      ],
+      "output_dimensions": [
+        160,
+        160
+      ],
+      "expression": "resolve",
+      "crop_xywh": [
+        1200,
+        85,
+        212,
+        212
+      ],
+      "output_path": "dev/story/art-review/tyrion-resolve-candidate.png",
+      "output_sha256": "4e7ba2422b893a3081087ee31a99226a2f4550328a2d9ebfec604f06fabbb182"
+    }
+  ]
+}

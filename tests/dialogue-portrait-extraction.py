@@ -96,5 +96,42 @@ class PortraitExtractionTests(unittest.TestCase):
             self.run_recipe()
 
 
+
+class TyrionReviewCandidateTests(unittest.TestCase):
+    """The pending art review must stay outside the approved runtime recipe."""
+
+    def test_private_candidate_provenance_and_exact_source_pixels(self):
+        manifest = json.loads((ROOT / "docs/story-art/tyrion-face-candidates.json").read_text())
+        self.assertEqual(manifest["status"], "review-only; approval pending")
+        self.assertEqual(manifest["source_commit"], "8622ebaf5df56f07951efdc800380e8ee2393291")
+        self.assertEqual(manifest["method"], "pixel-center-nearest-rgb8-stored-png-v1")
+        receipt = json.loads((ROOT / manifest["source_receipt"]).read_text())
+        self.assertEqual(receipt["approval"], "pending")
+        approved = json.loads((ROOT / "docs/release/dialogue-portrait-crops.json").read_text())
+        self.assertNotIn("tyrion", extractor.PORTRAIT_IDS)
+        self.assertNotIn("tyrion", [entry["id"] for entry in approved["portraits"]])
+        self.assertEqual(len(approved["portraits"]), 10)
+        self.assertEqual([entry["expression"] for entry in manifest["candidates"]], ["neutral", "resolve"])
+        source = ROOT / "assets/got-book-one/lannister-family/sheets/tyrion-02-details-v01.png"
+        original = source.read_bytes()
+        self.assertEqual(extractor.digest(original), "fecedd8d1100a6aa65da97f3836b6c2b8496f917ccc9422c31bd577de1481052")
+        for entry in manifest["candidates"]:
+            with self.subTest(expression=entry["expression"]):
+                self.assertEqual(entry["id"], "tyrion")
+                self.assertEqual(ROOT / entry["source_path"], source)
+                self.assertEqual(entry["source_git_blob"], "77667d2d0ccb73598771c6871133338f29f70aa8")
+                self.assertEqual(entry["output_dimensions"], [160, 160])
+                candidate_path = "dev/story/art-review/tyrion-" + entry["expression"] + "-candidate.png"
+                self.assertEqual(entry["output_path"], candidate_path)
+                self.assertFalse(candidate_path.startswith(extractor.OUTPUT_PREFIX))
+                candidate = (ROOT / candidate_path).read_bytes()
+                self.assertEqual(extractor.digest(candidate), entry["output_sha256"])
+                self.assertEqual(candidate, extractor.extract(original, entry))
+                with Image.open(ROOT / candidate_path) as image:
+                    self.assertEqual((image.mode, image.size), ("RGB", (160, 160)))
+        self.assertEqual(source.read_bytes(), original)
+        self.assertFalse((ROOT / (extractor.OUTPUT_PREFIX + "tyrion.png")).exists())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,11 @@ import { STORY_SAVE_KEYS } from "../../src/got-story/persistence";
 import { TIMELINE } from "../../src/got-wolves/model";
 import { CLIMB_INDEX, PASSAGES } from "../../src/got-secrets/story";
 import { TOWER_CLIMB_ROUTE, towerRouteReached, towerRouteTarget, type TowerControl, type TowerRouteStep } from "../helpers/towerRoute";
+import { POST_WOLFSWOOD_SAVE_KEY, POST_WOLFSWOOD_REVIEW_KEY } from "../../src/got-story/postWolfswood/checkpoint";
+import { POST_WOLFSWOOD_PASSAGES, POST_WOLFSWOOD_END_INDEX } from "../../src/got-story/postWolfswood/story";
+import { POST_HIGH_ROAD_SAVE_KEY, POST_HIGH_ROAD_REVIEW_KEY } from "../../src/got-story/postHighRoad/checkpoint";
+import { POST_HIGH_ROAD_PASSAGES, POST_HIGH_ROAD_BRIEFING_INDEX } from "../../src/got-story/postHighRoad/story";
+import { PASSAGES as KING_STREET_PASSAGES } from "../../src/got-story/kingsLanding/story";
 import { ORIGINAL_SAVE_KEY } from "../../src/got-pov/originalCampaign";
 
 type Chapter = "wolves" | "secrets";
@@ -110,7 +115,7 @@ async function completeWolves(page: Page) {
   expect((await checkpoint(page, "wolves")).passageIndex).toBe(TIMELINE.length);
 }
 
-test("integrated menu opens tutorial, both chapters, workshop and trials without rewriting a real tactical save", async ({ game: page }) => {
+test("integrated menu opens the White Walker cutscene, both chapters, workshop and trials without rewriting a real tactical save", async ({ game: page }) => {
   test.setTimeout(120000);
   await page.goto("/got-game.html?encounter=1&tower=legacy");
   await screen(page, "briefing");
@@ -120,7 +125,7 @@ test("integrated menu opens tutorial, both chapters, workshop and trials without
   await activate(page.getByRole("button", { name: "Go to trials", exact: true }));
   await screen(page, "briefing");
   const unchanged = await tacticalSentinel(page);
-  await activate(page.getByRole("button", { name: "The Others Return · tutorial", exact: true }));
+  await activate(page.getByRole("button", { name: "The Others Return · cutscene", exact: true }));
   await screen(page, "prologue");
   const prologue = page.frameLocator("#pov-prologue-frame");
   await expect(prologue.locator("#asset-state")).toHaveText("The patrol is ready.", { timeout: 20000 });
@@ -737,4 +742,241 @@ test("chapter dialogue advances on scenery or text, keeps controls inert, distin
     await unchanged();
     await home(page);
   }
+});
+
+// The immutable launcher serves only its allowlist; this dev-only preview is
+// intentionally excluded. Scope the test by the verifier's established flag,
+// not by a missing DOM element or a skipped packaged-story suite.
+if (process.env.GOT_RELEASE_PACKAGE === "1") {
+  base("immutable release excludes the private King's Landing cinematic and source bundle", async ({page}) => {
+    await page.goto("/got-game.html");
+    await expect(page.locator("#pov-view")).toBeVisible();
+    await expect(page.locator("#review")).toHaveCount(0);
+    for (const path of ["/dev/story/kings-landing.html", "/src/got-story/kingsLanding/main.ts",
+      "/src/got-story/kingsLanding/story.ts", "/src/got-story/kingsLanding/style.css"]) {
+      const response = await page.request.get(path);
+      expect(response.status(), path).toBe(403);
+      expect(await response.text()).not.toContain("Private scene review");
+    }
+  });
+} else base("private cinematic uses real portraits, forward-only input and a read-only journal", async ({page}) => {
+  const touch=Boolean(base.info().project.use.hasTouch);
+  const use=(id:string)=>touch?page.locator(id).tap():page.locator(id).click();
+  await page.goto("/dev/story/kings-landing.html");
+  await page.evaluate(()=>{
+    localStorage.setItem("got-story:campaign-handoff:v1","preserve campaign");
+    localStorage.setItem("got-story:high-road-escape:v1","preserve battle");
+    sessionStorage.setItem("story-control","preserve session");
+  });
+  const original=await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}}));
+  for (const viewport of [{width:320,height:640},{width:844,height:390}]) {
+    await page.setViewportSize(viewport);
+    await page.reload();
+    const review=page.locator("#review");
+    const fits=async()=> {
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      await expect(page.locator("#exchange")).toBeInViewport({ratio:0.98});
+      await expect(page.locator("footer")).toBeInViewport({ratio:0.98});
+    };
+    for(const [index,p] of KING_STREET_PASSAGES.entries()){
+      await expect(review).toHaveAttribute("data-passage",String(index));
+      await expect(page.locator("#line")).toHaveText(p.text);
+      await expect(page.locator("#exchange")).toHaveAttribute("data-kind",p.kind);
+      await expect(page.locator("#shot")).toHaveAttribute("data-shot",p.shot);
+      if(p.kind==="speech"){
+        await expect(page.locator("#portrait")).toBeVisible();
+        await expect.poll(()=>page.locator("#portrait").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBe(160);
+        await expect(page.locator("#portrait")).toHaveAttribute("alt",p.speaker==="jaime"?"Jaime Lannister":"Eddard Stark");
+      } else await expect(page.locator("#portrait")).toBeHidden();
+      if(index<3) for(const id of ["#ned","#jaime","#horse"]) await expect.poll(()=>page.locator(id).evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await fits();
+      if(index===1){
+        await page.screenshot({path:base.info().outputPath(`kings-landing-${viewport.width}-speech.png`)});
+        await use("#journal-open");
+        await expect(page.locator("#history li")).toHaveCount(2);
+        await use("#journal-close");
+        await expect(review).toHaveAttribute("data-passage",String(index));
+        if(touch) await use("#next"); else { await page.locator("#next").focus(); await page.keyboard.press("Enter"); }
+      } else if(index===0) await use("#line");
+      else await use("#next");
+    }
+    await expect(page.locator("#next")).toBeHidden();
+    await expect(page.locator("#progress")).toHaveText("Complete");
+    await use("#line");
+    await expect(review).toHaveAttribute("data-passage",String(KING_STREET_PASSAGES.length));
+    await use("#journal-open");
+    await expect(page.locator("#history li")).toHaveCount(KING_STREET_PASSAGES.length);
+    await use("#journal-close");
+    await expect(page.getByRole("button",{name:/previous|attack|turn|escape/i})).toHaveCount(0);
+    expect(await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}}))).toEqual(original);
+  }
+});
+
+if(process.env.GOT_RELEASE_PACKAGE==="1"){
+  base("immutable release excludes the post-High-Road story review route",async({page})=>{
+    await page.goto("/got-game.html");
+    const response=await page.request.get("/dev/story/post-high-road.html");
+    expect(response.status()).toBe(403);
+    await expect(page.getByTestId("post-high-road")).toHaveCount(0);
+  });
+}else base("post-High-Road source review resumes every POV once and never writes campaign saves",async({page,context})=>{
+  const touch=Boolean(base.info().project.use.hasTouch);
+  const use=(locator:Locator)=>touch?locator.tap():locator.click();
+  const entry="/dev/story/post-high-road.html";
+  const preserved={
+    [POST_HIGH_ROAD_SAVE_KEY]:"campaign unchanged", "got-story:high-road-escape:v1":"four escapes",
+    "got-story:wolfswood-rescue:v1":"rescue unchanged","got-story:campaign-handoff:v1":"Crossroads unchanged",
+    "got-story:castle-black:v1":"practice unchanged","got-original:save:v1":"trials unchanged"
+  };
+  await page.goto(entry);
+  await page.evaluate(entries=>Object.entries(entries).forEach(([k,v])=>localStorage.setItem(k,v)),preserved);
+  await page.reload();
+  const panel=page.getByTestId("post-high-road"), next=page.getByTestId("post-road-next");
+  const saved=()=>page.evaluate(key=>localStorage.getItem(key),POST_HIGH_ROAD_REVIEW_KEY);
+  await page.setViewportSize({width:320,height:640});
+  const second=await context.newPage();await second.goto(entry);
+  for(const [index,p] of POST_HIGH_ROAD_PASSAGES.entries()){
+    await expect(panel).toHaveAttribute("data-stage",String(index));
+    await expect(panel.locator(".post-road-location")).toHaveText(p.location);
+    await expect(panel.locator(".post-road-text")).toHaveText(p.text);
+    if(p.kind==="speech"){
+      await expect(panel.locator(".post-road-face")).toBeVisible();
+      await expect.poll(()=>panel.locator(".post-road-face").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBe(160);
+    }else await expect(panel.locator(".post-road-face")).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await expect(panel.locator(".post-road-exchange")).toBeInViewport({ratio:0.94});
+    await expect(panel.locator(".post-road-footer")).toBeInViewport({ratio:0.94});
+    if(index===0){
+      await use(panel.locator(".post-road-text"));
+      const after=await saved();await use(second.getByTestId("post-road-next"));
+      await expect(second.getByTestId("post-high-road")).toHaveAttribute("data-stage","1");
+      expect(await saved()).toBe(after);await second.close();
+    }else if(index===1){
+      const prior=await saved();
+      await use(panel.getByText("Journal · Story"));await expect(panel.locator(".post-road-journal li")).toHaveCount(2);
+      expect(await saved()).toBe(prior);await use(panel.getByText("Journal · Story"));
+      await page.reload();await expect(panel).toHaveAttribute("data-stage","1");
+      if(touch)await use(next);else{await next.focus();await page.keyboard.press("Enter");}
+    }else{
+      if(index===3)await page.setViewportSize({width:844,height:390});
+      await use(next);
+    }
+  }
+  await expect(panel).toHaveAttribute("data-stage",String(POST_HIGH_ROAD_BRIEFING_INDEX));
+  await expect(panel).toContainText("Rescue Bran; Osha must survive.");
+  await expect(page.getByTestId("post-road-next")).toHaveCount(0);
+  await expect(page.getByTestId("post-road-begin")).toHaveCount(0);
+  const final=await saved();await page.reload();
+  await expect(panel).toHaveAttribute("data-stage",String(POST_HIGH_ROAD_BRIEFING_INDEX));
+  await use(page.getByTestId("post-road-return"));await use(page.getByRole("button",{name:"Continue story review"}));
+  await expect(panel).toContainText("Rescue Bran; Osha must survive.");
+  expect(await saved()).toBe(final);
+  expect(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(preserved))).toEqual(preserved);
+});
+
+if(process.env.GOT_RELEASE_PACKAGE==="1"){
+  base("immutable release excludes the post-Wolfswood cinematic review route",async({page})=>{
+    await page.goto("/got-game.html");
+    for(const path of ["/dev/story/post-wolfswood.html","/src/got-story/postWolfswood/review.ts"]){
+      const response=await page.request.get(path);expect(response.status(),path).toBe(403);
+    }
+    await expect(page.getByTestId("post-wolfswood")).toHaveCount(0);
+  });
+}else base("post-Wolfswood cinematic preserves battle Journal and all related slots through reload",async({page,context})=>{
+  const touch=Boolean(base.info().project.use.hasTouch);
+  const use=(locator:Locator)=>touch?locator.tap():locator.click();
+  const entry="/dev/story/post-wolfswood.html";
+  const preserved={
+    [POST_WOLFSWOOD_SAVE_KEY]:"canonical story preserved",[POST_HIGH_ROAD_SAVE_KEY]:"briefing preserved",
+    "got-story:high-road-escape:v1":"escape record","got-story:wolfswood-rescue:v1":"battle Journal and actions",
+    "got-story:castle-black-tutorial:save:v1":"practice","got-prologue:release:v1":"archive","got-story:secrets-directed:save:v1":"directed","got-original:save:v1":"trials"
+  };
+  await page.goto(entry);await page.evaluate(entries=>Object.entries(entries).forEach(([k,v])=>localStorage.setItem(k,v)),preserved);
+  await page.reload();await page.setViewportSize({width:320,height:640});
+  const panel=page.getByTestId("post-wolfswood"),next=page.getByTestId("post-wood-next");
+  const saved=()=>page.evaluate(key=>localStorage.getItem(key),POST_WOLFSWOOD_REVIEW_KEY);
+  const second=await context.newPage();await second.goto(entry);
+  for(const [index,p] of POST_WOLFSWOOD_PASSAGES.entries()){
+    await expect(panel).toHaveAttribute("data-stage",String(index));
+    await expect(panel.locator(".post-road-location")).toHaveText(p.location);
+    await expect(panel.locator(".post-road-text")).toHaveText(p.text);
+    if(p.kind==="speech"&&p.speaker==="catelyn"){
+      await expect(panel.locator(".post-road-face")).toHaveAttribute("alt","Catelyn Stark");
+      await expect.poll(()=>panel.locator(".post-road-face").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBe(160);
+    }else{
+      await expect(panel.locator(".post-road-face")).toHaveCount(0);
+      if(p.kind==="speech")await expect(panel.locator(".post-wood-missing-face")).toContainText("Portrait pending");
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await expect(panel.locator(".post-road-exchange")).toBeInViewport({ratio:0.94});
+    await expect(panel.locator(".post-road-footer")).toBeInViewport({ratio:0.94});
+    if(index===0){
+      await use(panel.locator(".post-road-text"));const now=await saved();
+      await use(second.getByTestId("post-wood-next"));await expect(second.getByTestId("post-wolfswood")).toHaveAttribute("data-stage","1");
+      expect(await saved()).toBe(now);await second.close();
+    }else if(index===4){
+      const prior=await saved();await use(panel.getByText("Journal · Story"));await expect(panel.locator(".post-road-journal li")).toHaveCount(5);
+      await use(panel.getByText("Journal · Story"));expect(await saved()).toBe(prior);
+      await page.reload();await expect(panel).toHaveAttribute("data-stage","4");
+      if(touch)await use(next);else{await next.focus();await page.keyboard.press("Enter");}
+    }else{
+      if(index===5)await page.setViewportSize({width:844,height:390});
+      await use(next);
+    }
+  }
+  await expect(panel).toHaveAttribute("data-stage",String(POST_WOLFSWOOD_END_INDEX));
+  await expect(panel).toContainText("No later chapter or encounter is unlocked");
+  await expect(next).toHaveCount(0);
+  const final=await saved();await page.reload();
+  await expect(panel).toHaveAttribute("data-stage",String(POST_WOLFSWOOD_END_INDEX));
+  await use(page.getByTestId("post-wood-return"));await use(page.getByRole("button",{name:"Continue story review"}));
+  await expect(panel).toContainText("Vale sequence complete");expect(await saved()).toBe(final);
+  expect(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(preserved))).toEqual(preserved);
+});
+
+if(process.env.GOT_RELEASE_PACKAGE==="1"){
+  base("immutable release excludes unapproved Tyrion portrait review and candidate files",async({page})=>{
+    await page.goto("/got-game.html");
+    for(const path of [
+      "/dev/story/tyrion-face-review.html",
+      "/dev/story/art-review/tyrion-neutral-candidate.png",
+      "/dev/story/art-review/tyrion-resolve-candidate.png"
+    ]){
+      const response=await page.request.get(path);expect(response.status(),path).toBe(403);
+    }
+    await expect(page.getByTestId("tyrion-face-art-review")).toHaveCount(0);
+  });
+}else base("private Tyrion face review shows exact candidate slot sizes without touching story checkpoints",async({page})=>{
+  const entry="/dev/story/tyrion-face-review.html";
+  const preserved={"got-story:post-wolfswood:v1":"campaign unchanged","got-story:wolfswood-rescue:v1":"battle unchanged"};
+  await page.goto(entry);
+  await page.evaluate(entries=>{
+    Object.entries(entries).forEach(([k,v])=>localStorage.setItem(k,v));
+    sessionStorage.setItem("portrait-review-test","unchanged");
+  },preserved);
+  await page.reload();
+  await expect(page.getByTestId("tyrion-face-art-review")).toContainText("Approval pending");
+  await expect(page.getByTestId("tyrion-current").locator("img")).toHaveCount(0);
+  await expect(page.getByTestId("narration-reference").locator("img")).toHaveCount(0);
+  await expect(page.getByTestId("tyrion-neutral").locator("img")).toHaveAttribute("alt",/neutral expression; pending approval/);
+  await expect(page.getByTestId("tyrion-resolve").locator("img")).toHaveAttribute("alt",/resolute expression; pending approval/);
+  await expect(page.getByTestId("approved-reference").locator("img")).toHaveAttribute("alt",/Catelyn Stark/);
+  const faces=page.locator(".post-road-face");
+  await expect(faces).toHaveCount(3);
+  for(const size of [{width:1280,height:900},{width:390,height:844},{width:320,height:640},{width:844,height:390}]){
+    await page.setViewportSize(size);
+    await expect.poll(()=>faces.evaluateAll(nodes=>nodes.map(n=>(n as HTMLImageElement).naturalWidth))).toEqual([160,160,160]);
+    const widths=await faces.evaluateAll(nodes=>nodes.map(n=>Math.round(n.getBoundingClientRect().width)));
+    expect(widths.every(width=>width>=64&&width<=96)).toBe(true);
+    await noOverflow(page);
+    await expect(page.getByTestId("narration-reference").locator("[data-kind=narration]")).toBeVisible();
+    expect(await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
+  }
+  const speech=await page.getByTestId("tyrion-neutral").locator(".post-road-exchange").evaluate(e=>getComputedStyle(e).backgroundColor);
+  const narration=await page.getByTestId("narration-reference").locator(".post-road-exchange").evaluate(e=>getComputedStyle(e).backgroundColor);
+  expect(speech).not.toBe(narration);
+  expect(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(preserved))).toEqual(preserved);
+  expect(await page.evaluate(()=>sessionStorage.getItem("portrait-review-test"))).toBe("unchanged");
+  await page.setViewportSize({width:base.info().project.use.hasTouch?390:1280,height:900});
+  await page.screenshot({path:base.info().outputPath("tyrion-face-review.png"),fullPage:true});
 });

@@ -1,0 +1,9 @@
+# Packaged prologue forecast: compact mobile layout
+
+The standalone dev lab and the normal packaged game do not give the tutorial the same viewport. The full game has its own header and controls. At outer 390 × 844 and 390 × 650, the observed embedded view was 374 × 665 and 374 × 471 respectively. The earlier forecast retained 72.1% and 0% of Will's green outline pixels in the packaged view.
+
+The narrow forecast now first measures a one-row dock. It sits in the letterbox below the map where that strip fits at 390 × 844. In the shorter view, a 156px panel chooses the least-overlapping position using padded actor outlines and the turn indicator, with hard clearances above dialogue/legend and below the chapter. It has no shadow that can dim a nearby marker. No map dimensions, input rules, tutorial outcomes, or save formats changed.
+
+The packaged regression opens the public chapter from `got-game.html` with a valid synthetic clash checkpoint, compares all three visible authored outline colors against an overlay-hidden control, checks >90% retention for each, checks boundaries and both 44px hit targets, cancels without changing the checkpoint, commits the existing parry, and reloads to the saved result. It requires the larger dock to be entirely below the artwork and does not mistake the shorter fallback for a letterbox. It covers two Chromium mobile sizes with the actual forest art, not a physical phone or browser-engine matrix. The visual lab remains dev-only.
+
+Candidate overlay: frozen #4 plus #7 `5b73aaa`, #8 `684a461` and this fix, and #9 `1a02630`. Guarded build and package verification used all 118 pinned runtime assets. Package: 142 production files, 146 served files. ZIP SHA-256 `ee9fcf5c997c0841f747ebe02900c0c788e918725d6a57f012671c4a99971ccd`. This only accepts the reported forecast scope; the broader integrated walkthrough remains separate.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>King's Landing · private cinematic review</title>
+</head>
+<body>
+  <main id="review" aria-labelledby="title">
+    <header><p class="eyebrow">Private scene review · not campaign</p>
+      <h1 id="title">King's Landing</h1><p class="subtitle">The confrontation · Eddard IX</p></header>
+    <section id="shot" aria-label="Cinematic art stage" data-shot="street">
+      <span class="art-label">Prototype street and action blocking · existing character art</span>
+      <div id="backdrop" aria-hidden="true"></div>
+      <div id="actors" aria-hidden="true">
+        <img id="ned" alt="">
+        <img id="jaime" alt="">
+        <img id="horse" alt="">
+      </div>
+      <div id="scene-caption"></div>
+    </section>
+    <section id="exchange" data-kind="narration" aria-label="Story passage">
+      <img id="portrait" alt="" hidden>
+      <div class="copy"><p id="speaker">Narration</p><p id="line" aria-live="polite"></p></div>
+    </section>
+    <footer>
+      <span id="progress" aria-label="Passage progress"></span>
+      <button id="journal-open" type="button">Journal</button>
+      <button id="next" type="button">Next</button>
+    </footer>
+  </main>
+  <dialog id="journal" aria-labelledby="journal-title">
+    <h2 id="journal-title">Journal · King's Landing</h2>
+    <ol id="history"></ol>
+    <button id="journal-close" type="button" autofocus>Close journal</button>
+  </dialog>
+  <script type="module" src="/src/got-story/kingsLanding/main.ts"></script>
+</body>
+</html>

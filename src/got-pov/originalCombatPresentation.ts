@@ -3,6 +3,7 @@ import { attackSpeed } from "../rules/combat";
 import { getEffectiveStats, getEquippedWeapon } from "../rules/stats";
 import type { GameState } from "../rules/types";
 import type { CombatClip } from "./combatPresentation";
+import type { TrialWeapon } from "./trialPixelPoses";
 import type { BattleUnit, StrikeRole } from "./types";
 
 /** A visual snapshot only, never an alternate mechanical state. Original names,
@@ -18,9 +19,14 @@ function figure(state: GameState, id: string, hp: number, position: GameState["u
   };
 }
 
+function trialWeapon(state: GameState, id: string): TrialWeapon | undefined {
+  const category = getEquippedWeapon(state, id)?.weaponType;
+  return category === "sword" || category === "axe" || category === "lance" || category === "bow" ? category : undefined;
+}
+
 /** Consume original resolver facts once. No calls to forecastCombat,
  * resolveCombat, performAction, controller methods, RNG or persistence. */
-export function buildOriginalCombatClips(before: GameState, after: GameState, results: readonly ActionResult[], actionId = "original-action"): CombatClip[] {
+export function buildOriginalCombatClips(before: GameState, after: GameState, results: readonly ActionResult[], actionId = "original-action", trialPixel = false): CombatClip[] {
   const hp = new Map(Object.values(before.units).map(unit => [unit.id, unit.stats.hp]));
   const clips: CombatClip[] = [];
   for (const [exchangeIndex, result] of results.entries()) {
@@ -40,7 +46,9 @@ export function buildOriginalCombatClips(before: GameState, after: GameState, re
       counts.set(strike.actorId, count + 1);
       const position = after.units[strike.actorId]?.position ?? actor.position;
       const targetPosition = after.units[strike.targetId]?.position ?? target.position;
+      const visualWeapon = trialPixel ? trialWeapon(before, actor.id) : undefined;
       clips.push({
+        ...(visualWeapon ? { trialPixel: { actor: visualWeapon, target: trialWeapon(before, target.id) } } : {}),
         id: `${exchangeId}:${index}`, type: "attack", exchangeId, strikeRole: role,
         actor: figure(before, strike.actorId, actorHp, position), target: figure(before, strike.targetId, targetHp, targetPosition),
         hpBefore: targetHp, hpAfter: strike.targetHpAfter, amount, damage: strike.damage,

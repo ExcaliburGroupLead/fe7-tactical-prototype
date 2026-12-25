@@ -77,10 +77,8 @@ async function chooseDialog(page: Page, choice: "Confirm" | "Cancel") {
 
 async function start(page: Page, trials = false) {
   await activate(page.locator("#pov-start-campaign"));
-  await screen(page, "prologue");
+  await screen(page, "briefing");
   if (trials) {
-    await activate(page.locator("#pov-prologue"));
-    await screen(page, "briefing");
     await activate(button(page, "Start training encounter"));
     await screen(page, "battle");
     await idle(page);
@@ -144,7 +142,8 @@ async function playTutorial(page: Page) {
       const saved = await page.evaluate(key => localStorage.getItem(key), TUTORIAL);
       await activate(page.locator("#pov-home"));
       await page.reload();
-      await continueGame(page, "prologue");
+      await activate(button(page, "Resume archived White Walker tutorial"));
+      await screen(page, "prologue");
       await expect(story.locator("#asset-state")).toHaveText("The patrol is ready.", { timeout: 20000 });
       await expect(story.locator("#passage-count")).toHaveText("9 / 28");
       expect(await page.evaluate(key => localStorage.getItem(key), TUTORIAL)).toBe(saved);
@@ -161,11 +160,14 @@ async function playTutorial(page: Page) {
   await screen(page, "briefing");
 }
 
-test("release completes the real tutorial and three original-controller trials, preserving saves and retries", async ({ game: page }) => {
+test("release completes the archived tutorial and three original-controller trials, preserving saves and retries", async ({ game: page }) => {
   test.setTimeout(600000);
   const old = await legacy(page);
   await expect(page.locator("#pov-continue")).toHaveCount(0);
   await start(page);
+  await page.goto("/got-game.html?archive=prologue");
+  await activate(button(page, "Resume archived White Walker tutorial"));
+  await screen(page, "prologue");
   await playTutorial(page);
   expect(await legacy(page)).toEqual(old);
   await activate(button(page, "Start training encounter"));
@@ -219,6 +221,7 @@ test("release completes the real tutorial and three original-controller trials, 
   await activate(button(page, "Start training encounter"));
   await playPlan(page, originalReleasePlans[2]);
   await expect(page.locator("#pov-campaign-complete")).toBeVisible();
+  await expect(page.locator("#pov-campaign-complete")).toHaveText("All three trials complete. Your final battle state is saved.");
   await expect(page.locator("#pov-next-encounter")).toHaveCount(0);
   const finished = await campaign(page);
   await activate(button(page, "Save game"));
@@ -229,6 +232,7 @@ test("release completes the real tutorial and three original-controller trials, 
     await activate(button(page, "Load saved game"));
     expect(await campaign(page)).toEqual(finished);
     await expect(page.locator("#pov-campaign-complete")).toBeVisible();
+    await expect(page.locator("#pov-campaign-complete")).toHaveText("All three trials complete. Your final battle state is saved.");
   }
   expect(await legacy(page)).toEqual(old);
   await page.screenshot({ path: test.info().outputPath("release-finished-original-company.png"), fullPage: true });
@@ -240,7 +244,7 @@ test("release completes the real tutorial and three original-controller trials, 
   await activate(page.locator("#pov-home"));
   await activate(page.locator("#pov-start-campaign"));
   await chooseDialog(page, "Confirm");
-  await screen(page, "prologue");
+  await screen(page, "briefing");
   const fresh = await campaign(page);
   expect(fresh.stageIndex).toBe(0);
   expect(fresh.battle.rngState).toBe(7);
@@ -333,6 +337,8 @@ test("release storage failures and corrupt data report recovery without replacin
   await activate(button(page, "Save game"));
   const committed = await rawSave(page);
   const old = await legacy(page);
+  const archived = "older interactive tutorial bytes";
+  await page.evaluate(({key,value}) => localStorage.setItem(key,value), {key:TUTORIAL,value:archived});
   // Fault the isolated context's storage API, not the game's campaign state.
   await page.evaluate(() => { Storage.prototype.setItem = function () { throw new DOMException("Storage full", "QuotaExceededError"); }; });
   await activate(button(page, "Save game"));
@@ -342,11 +348,17 @@ test("release storage failures and corrupt data report recovery without replacin
   await chooseDialog(page, "Confirm");
   await screen(page, "battle");
   expect(await rawSave(page)).toBe(committed);
+  expect(await page.evaluate(key=>localStorage.getItem(key),TUTORIAL)).toBe(archived);
   await page.reload();
   await continueGame(page, "battle");
   await activate(button(page, "Save game"));
   await expect(page.locator("#pov-save-error")).toBeEmpty();
   expect(await legacy(page)).toEqual(old);
+  await activate(page.locator("#pov-new")); await chooseDialog(page, "Confirm");
+  await screen(page, "briefing");
+  expect(await rawSave(page)).not.toBe(committed);
+  expect((await campaign(page)).screen).toBe("briefing");
+  expect(await page.evaluate(key=>localStorage.getItem(key),TUTORIAL)).toBe(archived);
 
   const broken = "{corrupt release checkpoint";
   // Only invalid bytes are supplied for this explicit recovery edge case.
@@ -369,7 +381,7 @@ test("release standalone entry and keyboard map controls resume the same checkpo
   const old = await legacy(page);
   // Source uses a release query; the packaged page also has a release build
   // marker. Both are actual player entry URLs, not a fabricated checkpoint.
-  await page.goto(process.env.GOT_RELEASE_PACKAGE ? "/the-others-return.html" : "/the-others-return.html?campaign=release");
+  await page.goto(process.env.GOT_RELEASE_PACKAGE ? "/the-others-return.html?archive=1" : "/the-others-return.html?campaign=release&archive=1");
   await expect(page.locator("#asset-state")).toHaveText("The patrol is ready.", { timeout: 20000 });
   await expect(page.locator("#continue-tactical")).toHaveAttribute("href", "./got-game.html?encounter=1");
   await activate(page.locator("#begin"));
@@ -378,7 +390,8 @@ test("release standalone entry and keyboard map controls resume the same checkpo
   await expect(page.locator("#passage-count")).toHaveText("2 / 28");
   const tutorial = await page.evaluate(key => localStorage.getItem(key), TUTORIAL);
   await page.goto("/got-game.html");
-  await continueGame(page, "prologue");
+  await activate(button(page, "Resume archived White Walker tutorial"));
+  await screen(page, "prologue");
   const story = page.frameLocator("#pov-prologue-frame");
   await expect(story.locator("#asset-state")).toHaveText("The patrol is ready.", { timeout: 20000 });
   await expect(story.locator("#passage-count")).toHaveText("2 / 28");
