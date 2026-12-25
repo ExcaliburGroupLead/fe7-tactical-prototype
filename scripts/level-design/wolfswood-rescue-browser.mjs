@@ -40,6 +40,14 @@ try{
     const untouchedBefore=await bytes();
     await tile("G2").evaluate(el=>{el.click();el.dispatchEvent(new MouseEvent("click",{bubbles:true}));});
     assert.equal(await bytes(),untouchedBefore);
+    // Existing control for the empty bow-target path: focus Back and
+    // leave the first checkpoint untouched through all canceled selections.
+    await choose("B4","C4");await act(command("attack"));
+    await expect(command("status")).toContainText("No targets in range. Choose Back.");
+    await expect(command("back")).toBeFocused();
+    await act(command("back"));await act(command("back"));await act(command("back"));
+    assert.equal(await bytes(),null);
+    await expect(tile("B4")).toHaveAttribute("aria-label",/Theon/);
     await choose("B4","F4");await expect(command("secure")).toBeDisabled();
     await act(command("back"));await act(command("back"));
     if(!touch){await tile("B3").focus();await page.keyboard.press("Enter");await act(tile("D3"));await act(command("attack"));await act(tile("E3"));}
@@ -84,6 +92,26 @@ try{
     await page.reload();await expect(command("status")).toHaveAttribute("data-outcome","rescued");await expect(combat).toBeHidden();assert.equal(await bytes(),rescued);
     await act(command("journal"));const journal=await command("journal-lines").locator("li").allTextContents();assert.equal(journal.filter(s=>s.includes("secured Bran")).length,1);await act(command("journal-close"));
     await act(command("journal"));assert.deepEqual(await command("journal-lines").locator("li").allTextContents(),journal);await act(command("journal-close"));assert.equal(await bytes(),rescued);
+    // Alternate rescue: let one enemy phase occur, then use Theon, Summer,
+    // Robb in a different order. Four HP is real reversible pressure, not
+    // a fabricated timer or altered unit stat.
+    await page.evaluate(k=>localStorage.removeItem(k),key);await page.reload();
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await act(command("end"));await finish();
+    await expect(command("status")).toHaveAttribute("data-brans-hp","4");
+    await attack("B4","D4","E3");await act(command("confirm"));await finish();
+    await attack("A4","E4","E3");await act(command("confirm"));await finish();
+    await attack("B3","D3","E3");await act(command("confirm"));await finish();
+    await act(command("end"));await finish();
+    await expect(command("status")).toContainText("No hostile is directly beside Bran.");
+    await choose(id==="robb"?"D4":"D3","E3");await act(command("secure"));
+    await expect(command("status")).toHaveAttribute("data-outcome","rescued");
+    await expect(command("status")).toHaveAttribute("data-secured-by",id==="robb"?"theon":"robb");
+    await expect(command("status")).toHaveAttribute("data-brans-hp","4");
+    await expect(command("status")).toHaveAttribute("data-osha-alive","true");
+    await expect(tile("G5")).toHaveClass(/unit-enemy/);await untouched();
+
+    await page.emulateMedia({reducedMotion:"no-preference"});
     await page.evaluate(k=>localStorage.removeItem(k),key);await page.reload();
     await act(command("end"));await expect(combat).toBeVisible();const endangered=await bytes();assert(endangered);
     await page.reload();await expect(combat).toBeHidden();await expect(command("status")).toHaveAttribute("data-brans-hp","4");assert.equal(await bytes(),endangered);
@@ -93,6 +121,6 @@ try{
     await act(command("retry"));await expect(command("status")).toHaveAttribute("data-outcome","in-progress");await expect(command("status")).toHaveAttribute("data-brans-hp","16");
     await act(command("journal"));await expect(command("journal-lines").locator("li")).toHaveCount(0);await act(command("journal-close"));
     await untouched();assert.deepEqual(errors,[]);
-    console.log(`${browserName} ${mode} (${touch?"touch":"pointer/keyboard"}): rescue with ${id}, forecast, real playback, reload, defeat/retry and isolated storage passed.`);await context.close();
+    console.log(`${browserName} ${mode} (${touch?"touch":"pointer/keyboard"}): rescue with ${id}, forecast, empty range, real playback, alternate delayed rescue, reload, defeat/retry and isolated storage passed.`);await context.close();
   }
 }finally{await browser?.close();server.kill("SIGTERM");}

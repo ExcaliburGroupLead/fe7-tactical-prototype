@@ -101,7 +101,7 @@ use on a miss still shows just one attempt. This is presentation only. The
 default High Road roster, escape objective, shared rules, and saves do not
 change.
 
-### Empty attack range (keyboard check pending)
+### Empty attack range (December 25: reproduced and fixed; receipt below)
 
 In a fresh preview, move Bow escort from B4 to C4, then press Attack
 with the keyboard. The target prompt says to choose Back, but the handler
@@ -178,3 +178,43 @@ The preview keeps the selected forecast defender highlighted independently of in
 ### Morrec chapter-support presentation
 
 Morrec remains a controllable player-phase unit, with unchanged bow, stats, actions and required-unit defeat behavior. The map now distinguishes his token with yellow (blue is the regular player party); the visible legend and accessible tile label both identify `Chapter support · Must escape`. The owner-approved four-person departure test now explicitly leaves Morrec until last: 3/4 is still in progress, his explicit Escape wins, and a repeated departure is refused. Unit suite 17/17, TypeScript and browser script syntax passed in the local overlay; browser launch/physical phone verification remains pending. No new rules, support bonuses, roster decisions, or campaign saves.
+
+
+## December 25 route matrix and browser checks
+
+The actual unmodified preview reproduced the empty-range defect in Chromium:
+Morrec B4 → C4, Attack yielded the intended No targets prompt, but the
+active element was the body rather than a usable command. Only High Road's
+dev-view focus fallback changed. When no eligible attack target exists, Back
+receives focus; Enter restores commands. Cancel returns Morrec to B4 without
+committing movement, turn advancement, HP, action/weapon use or departure.
+
+The new `encounterRouteMatrix.test.ts` checks **48 High Road cases**:
+each of 24 departure orders for the following two stock, fixed-seed approaches.
+
+- Move Bronn C3→F3, Catelyn B3→E3, Morrec B4→D4, Tyrion A4→C3;
+  commit Wait without initiating any player attack. Existing enemy-turn
+  actions/counters may occur. Both raiders survive this particular route.
+- Same formation, but Bronn attacks F2 in melee and Morrec attacks F4
+  at bow range two. The two-sided stock forecast checks counter eligibility;
+  confirmation consumes actual weapon uses. Both enemies are defeated by
+  turn 2, yet the objective remains in progress.
+
+In both cases each explicit Escape occurs on player turn 2, never by
+preview or mere arrival. All four required IDs are removed individually.
+All order permutations include support leaving first/last; neither the
+leader nor clearing the road triggers early victory. A last stock action
+can advance the underlying turn/phase before the scenario adapter latches
+the terminal result; tests assert the actual four commitments, not a
+spurious requirement for another player phase after terminal success. Reset
+restores the original required roster.
+
+Actual Chromium 158.0.8127.0 passed keyboard-only navigation with empty
+and ordinary attack range, pointer and 320px emulated touch with both
+escape approaches, and 320×568/844×390 forecast and controls fit. Existing
+browser defeat/retry and no-storage-write checks remained green. All 97
+level-design tests and TypeScript passed. These are reproducible successful
+routes at the current provisional fixture/seed, not evidence that every
+random seed or final character build is balanced. No rules, maps,
+roster/classes, story handoff, canonical saves, release bundle, merge or
+hosting changed; physical-device acceptance remains open.

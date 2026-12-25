@@ -61,8 +61,12 @@ function boot() {
     if (scenario.outcome() !== "in-progress") get("reset").focus();
     else if (battle.mode === "move" || battle.mode === "target" || battle.mode === "idle") {
       const selected = battle.selectedId && battle.state.units[battle.selectedId];
-      (selected && buttons.get(positionKey(selected.position))?.getAttribute("aria-disabled") === "false"
-        ? buttons.get(positionKey(selected.position)) : grid.querySelector<HTMLElement>('button[aria-disabled="false"]'))?.focus();
+      const next = selected && buttons.get(positionKey(selected.position))?.getAttribute("aria-disabled") === "false"
+        ? buttons.get(positionKey(selected.position)) : grid.querySelector<HTMLElement>('button[aria-disabled="false"]');
+      if (next) next.focus();
+      // No legal target: follow the status prompt rather than leaving focus
+      // on a disabled Attack button (or the document body).
+      else if (battle.mode === "target" && !get<HTMLButtonElement>("back").disabled) get("back").focus();
     }
   });
 

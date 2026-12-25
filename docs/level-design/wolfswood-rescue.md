@@ -38,3 +38,32 @@ BROWSER=firefox BROWSER_BIN=/path/to/firefox node scripts/level-design/wolfswood
 ```
 
 Local isolated checkout: 8/8 focused tests and TypeScript passed. Exact #9 baseline blob identities independently matched local battleController, actions/combat/phases, reference scenario, presentation mapper/player and persistence modules. Browser Firefox passed actual desktop keyboard/pointer Robb route and narrow 320×640 pointer/keyboard Theon route, 320×640 and 844×390 forecast marker/both rows/Back/Confirm bounds, melee counter and bow/no-counter/visible arrow, native Escape Skip, reload during enemy action without duplicate execution, Journal exact reopen/reload, Bran defeat/retry and untouched canonical/story storage sentinel keys; both rescues leave distant foe alive and Osha safe. This is Linux Firefox and responsive emulation, **not physical Safari/mobile nor actual touch acceptance**. The script supports real Chromium emulated touch when binary available. Screenshot evidence captured locally. Combined main-campaign acceptance, final art, owner adoption of exact level mechanics and whole-branch CI remain pending. No merge, deployment or production activation.
+
+
+## December 25 route matrix and browser checks
+
+The new `encounterRouteMatrix.test.ts` checks **24 Wolfswood cases**:
+the six Robb/Theon/Summer attack-order permutations, each with Robb or Theon
+securing Bran, and each with either the immediate attack or one deliberately
+delayed enemy phase. Preview/Back never writes; each committed input replays
+to the same exact battle state, and reload cannot re-execute Secure. The
+distant foe survives all these routes; Osha survives; simply defeating the
+adjacent threat is not victory. The separate High Road, post-battle story and
+canonical Wolfswood save keys remain untouched.
+
+At this provisional seed, three attacks remove the adjacent threat; on the
+immediate route Bran still has 16/16 HP and can be secured in turn 2. If the
+player first ends a turn without engaging, Bran falls to 4/16 HP; the three
+attacks and explicit rescue still work on turn 3. Ignoring him through three
+enemy phases still defeats the review. This is observed stock damage, not a
+new turn limit or a recommendation to delay on a different difficulty or
+random seed.
+
+Actual Chromium 158.0.8127.0 passed desktop pointer/keyboard and 320px
+emulated touch: melee/bow forecast, empty-range Back focus, animation
+playback, immediate rescue, opposite rescuer on a delayed alternate attack
+order, reload/Journal, defeat and Retry, and isolated storage. All 97
+level-design tests and TypeScript passed. Final difficulty, wolf equipment/
+poses and Osha surrender staging remain provisional. The review does not
+adopt new stats, rules, class decisions, story chapters, campaign saves,
+release/hosting or physical Safari/phone acceptance.

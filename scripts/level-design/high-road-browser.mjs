@@ -113,6 +113,23 @@ try {
     assert.match(await tile("B4").getAttribute("aria-label"), /Chapter support · Must escape/);
     assert.equal(await tile("B4").getAttribute("aria-disabled"), "false");
     assert.match(await keyboardPage.locator(".support-legend").innerText(), /Morrec · Chapter support · Must escape/);
+    // A bow moved out of range has no legal target tiles. The UI tells
+    // players to go Back; keyboard focus must actually reach that control.
+    const boardSnapshot = () => keyboardPage.locator("#board button").evaluateAll(nodes =>
+      nodes.map(n => [n.textContent, n.getAttribute("aria-label")]));
+    const emptyBefore = await boardSnapshot();
+    await move("B4", "C4");
+    await enter("attack");
+    assert.match(await status.innerText(), /No targets in weapon range.*Back/);
+    assert.equal(await keyboardPage.locator("#board button:not(:disabled)").count(), 0);
+    assert.equal(await focusKey(), "back", "Empty weapon range should focus the instructed Back control");
+    await key("Enter");
+    assert.equal(await keyboardPage.locator("#wait").isEnabled(), true);
+    await enter("back");
+    await enter("back");
+    assert.deepEqual(await boardSnapshot(), emptyBefore, "Canceling empty-range selection must restore the original board");
+    assert.equal(await status.getAttribute("data-escaped"), "0");
+    assert.match(await status.innerText(), /Turn 1/);
     await forecastCase(keyboardPage, id => enter(id));
     assert.equal(await focusKey(), "confirm");
     await enter("reset");
@@ -241,6 +258,24 @@ try {
     assert.match(await tile("F2").getAttribute("aria-label"), /North raider/);
     assert.equal(await page.locator("#end").isDisabled(), true);
 
+    // Alternative route: actually engage both enemies, then let support
+    // depart first and Catelyn last. Clearing the road must not win by rout.
+    await cmd("reset");
+    await move("C3", "F3");
+    await cmd("attack"); await tap(tile("F2")); await cmd("confirm");
+    await wait("B3", "E3");
+    await move("B4", "D4");
+    await cmd("attack"); await tap(tile("F4")); await cmd("confirm");
+    await wait("A4", "C3");
+    assert.equal(await outcome(), "in-progress");
+    assert.equal(await escaped(), "0");
+    assert.equal(await page.locator("#board .unit-enemy").count(), 0);
+    for (const [index, from] of ["D4", "C3", "F3", "E3"].entries()) {
+      await move(from, "H3"); await cmd("escape");
+      assert.equal(await escaped(), String(index + 1));
+      assert.equal(await outcome(), index === 3 ? "escaped" : "in-progress");
+    }
+
     await cmd("reset");
     // Deliberately leave a fragile party member beside the raider. Actual
     // enemy phases (not browser fixtures) produce the scenario defeat.
@@ -259,7 +294,7 @@ try {
     assert.equal(await outcome(), "in-progress");
     assert.equal(await escaped(), "0");
     assert.deepEqual(errors, []);
-    console.log(`PASS ${hasTouch ? "320px emulated touch" : "desktop pointer"}: both forecast sides, ranged attack, cancel, all four escapes, enemy-phase defeat, storage isolation`);
+    console.log(`PASS ${hasTouch ? "320px emulated touch" : "desktop pointer"}: both forecast sides, ranged attack, cancel, all four escapes, combat/rout is not victory, alternate departure order, enemy-phase defeat, storage isolation`);
     await context.close();
   }
 } finally {
