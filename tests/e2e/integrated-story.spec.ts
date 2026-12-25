@@ -933,3 +933,50 @@ if(process.env.GOT_RELEASE_PACKAGE==="1"){
   await expect(panel).toContainText("Vale sequence complete");expect(await saved()).toBe(final);
   expect(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(preserved))).toEqual(preserved);
 });
+
+if(process.env.GOT_RELEASE_PACKAGE==="1"){
+  base("immutable release excludes unapproved Tyrion portrait review and candidate files",async({page})=>{
+    await page.goto("/got-game.html");
+    for(const path of [
+      "/dev/story/tyrion-face-review.html",
+      "/dev/story/art-review/tyrion-neutral-candidate.png",
+      "/dev/story/art-review/tyrion-resolve-candidate.png"
+    ]){
+      const response=await page.request.get(path);expect(response.status(),path).toBe(403);
+    }
+    await expect(page.getByTestId("tyrion-face-art-review")).toHaveCount(0);
+  });
+}else base("private Tyrion face review shows exact candidate slot sizes without touching story checkpoints",async({page})=>{
+  const entry="/dev/story/tyrion-face-review.html";
+  const preserved={"got-story:post-wolfswood:v1":"campaign unchanged","got-story:wolfswood-rescue:v1":"battle unchanged"};
+  await page.goto(entry);
+  await page.evaluate(entries=>{
+    Object.entries(entries).forEach(([k,v])=>localStorage.setItem(k,v));
+    sessionStorage.setItem("portrait-review-test","unchanged");
+  },preserved);
+  await page.reload();
+  await expect(page.getByTestId("tyrion-face-art-review")).toContainText("Approval pending");
+  await expect(page.getByTestId("tyrion-current").locator("img")).toHaveCount(0);
+  await expect(page.getByTestId("narration-reference").locator("img")).toHaveCount(0);
+  await expect(page.getByTestId("tyrion-neutral").locator("img")).toHaveAttribute("alt",/neutral expression; pending approval/);
+  await expect(page.getByTestId("tyrion-resolve").locator("img")).toHaveAttribute("alt",/resolute expression; pending approval/);
+  await expect(page.getByTestId("approved-reference").locator("img")).toHaveAttribute("alt",/Catelyn Stark/);
+  const faces=page.locator(".post-road-face");
+  await expect(faces).toHaveCount(3);
+  for(const size of [{width:1280,height:900},{width:390,height:844},{width:320,height:640},{width:844,height:390}]){
+    await page.setViewportSize(size);
+    await expect.poll(()=>faces.evaluateAll(nodes=>nodes.map(n=>(n as HTMLImageElement).naturalWidth))).toEqual([160,160,160]);
+    const widths=await faces.evaluateAll(nodes=>nodes.map(n=>Math.round(n.getBoundingClientRect().width)));
+    expect(widths.every(width=>width>=64&&width<=96)).toBe(true);
+    await noOverflow(page);
+    await expect(page.getByTestId("narration-reference").locator("[data-kind=narration]")).toBeVisible();
+    expect(await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
+  }
+  const speech=await page.getByTestId("tyrion-neutral").locator(".post-road-exchange").evaluate(e=>getComputedStyle(e).backgroundColor);
+  const narration=await page.getByTestId("narration-reference").locator(".post-road-exchange").evaluate(e=>getComputedStyle(e).backgroundColor);
+  expect(speech).not.toBe(narration);
+  expect(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(preserved))).toEqual(preserved);
+  expect(await page.evaluate(()=>sessionStorage.getItem("portrait-review-test"))).toBe("unchanged");
+  await page.setViewportSize({width:base.info().project.use.hasTouch?390:1280,height:900});
+  await page.screenshot({path:base.info().outputPath("tyrion-face-review.png"),fullPage:true});
+});
